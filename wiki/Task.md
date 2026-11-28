@@ -24,10 +24,10 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 0 |
+| Phase 0 – Platform and spikes | 45 | 8 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
-| Release – v1.0 GA | 12 | 0 |
+| Release – v1.0 GA | 12 | 1 |
 
 ---
 
@@ -46,9 +46,9 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| P0-01 | Write ADR-001 to ADR-007 from the PRD in `docs/adr/NNNN-title.md` (MADR format) | §27 | – | TODO | |
+| P0-01 | Write ADR-001 to ADR-007 from the PRD in `docs/adr/NNNN-title.md` (MADR format) | §27 | – | DONE | `docs/adr/0001`–`0007`, all accepted |
 | P0-02 | Get product sign-off on PRD deltas D1–D7 | §29 | – | TODO | |
-| P0-03 | Choose the real npm scope and tag prefix to replace the `@acme` / `ui-` placeholders | §1 | – | TODO | |
+| P0-03 | Choose the real npm scope and tag prefix to replace the `@acme` / `ui-` placeholders | §1 | – | DONE | Scope `@heliumui`, prefix `ui-`; name mapping in TDD §1 |
 | P0-04 | Close the open technical decisions (authoring library, React generator, grid engine, virtualiser, visual testing, decorators, minimum Angular version) | §29 | Spikes S1, S2, S6, S8 | TODO | Defaults apply if not decided by the end of Phase 0 |
 
 ### 0.2 Spikes (each ends in an ADR or a short report)
@@ -68,15 +68,15 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| P0-13 | Set up the pnpm 10 workspace (`packages/*`, `apps/*`, `tools/*`), catalog, `onlyBuiltDependencies`, `minimumReleaseAge`, Node 24 `.nvmrc`, Corepack | §4 | P0-03 | TODO | |
-| P0-14 | Add Turborepo (`build`, `codegen`, `typecheck`, `lint`, `test`, `build-storybook`, `dev`) with remote cache | §4 | P0-13 | TODO | |
-| P0-15 | Add `tsconfig.base.json` with project references, and a `tsconfig.build.json` per package | §4 | P0-13 | TODO | |
-| P0-16 | Add ESLint (`lit-a11y`, banned unsafe APIs), Stylelint (`postcss-lit`, logical properties, strict colour values), commitlint, Prettier | §9, §26, §27 | P0-13 | TODO | |
-| P0-17 | Add a lint script for package dependency rules (core → only `lit`, no cycles, no imports from `apps/` or `tools/`) | §4 | P0-13 | TODO | |
+| P0-13 | Set up the pnpm 10 workspace (`packages/*`, `apps/*`, `tools/*`), catalog, `onlyBuiltDependencies`, `minimumReleaseAge`, Node 24 `.nvmrc`, Corepack | §4 | P0-03 | DONE | pnpm 10.34.9 pinned with hash; verified with Corepack on Node 24.22.3 |
+| P0-14 | Add Turborepo (`build`, `codegen`, `typecheck`, `lint`, `test`, `build-storybook`, `dev`) with remote cache | §4 | P0-13 | DONE | Remote cache via TURBO_TOKEN/TURBO_TEAM (docs/contributing/tooling.md) |
+| P0-15 | Add `tsconfig.base.json` with project references, and a `tsconfig.build.json` per package | §4 | P0-13 | DONE | Convention in docs/contributing/packages.md |
+| P0-16 | Add ESLint (`lit-a11y`, banned unsafe APIs), Stylelint (`postcss-lit`, logical properties, strict colour values), commitlint, Prettier | §9, §26, §27 | P0-13 | DONE | ESLint 9 (now EOL; consider 10), Stylelint 17 |
+| P0-17 | Add a lint script for package dependency rules (core → only `lit`, no cycles, no imports from `apps/` or `tools/`) | §4 | P0-13 | DONE | `tools/check-deps`, run by `pnpm lint` |
 | P0-18 | Set up the Vite 8 library build: unbundled ESM, `tsc` declarations, `publint`, `development` export condition for `env` | §5 | P0-15 | TODO | |
 | P0-19 | Set up the CDN build (`vite.cdn.config.ts`) and the autoloader | §5 | P0-18 | TODO | |
 | P0-20 | Add a plop generator for `pnpm new:component` (class, styles, define, test, story, MDX, exports entry, size tier) | §27 | P0-33 | TODO | |
-| P0-21 | Add a PR template (review checklist), an RFC discussion template and `CODEOWNERS` | §27 | – | TODO | |
+| P0-21 | Add a PR template (review checklist), an RFC discussion template and `CODEOWNERS` | §27 | – | DONE | Placeholder CODEOWNERS teams; create Discussion category `rfc` |
 
 ### 0.4 Tokens and theming
 
@@ -255,7 +255,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | R-01 | `release.yml`: Changesets version PR, `tools/release.ts` (pack + publish, skip existing, SRI, SBOM), docs deploy | §23, §24 | P0-09 | TODO | |
-| R-02 | Changesets config: fixed version group, GitHub changelog, prerelease `next` channel | §24 | P0-13 | TODO | |
+| R-02 | Changesets config: fixed version group, GitHub changelog, prerelease `next` channel | §24 | P0-13 | DONE | Fixed group `@heliumui/*`; private packages not versioned |
 | R-03 | `snapshot.yml` PR snapshot publishing (`pr-<n>` dist-tag) | §23 | R-01 | TODO | |
 | R-04 | `nightly.yml`: full browser/framework matrix, full visual suite, memory runs, benchmark trends | §21, §23 | P0-44 | TODO | |
 | R-05 | `visual-update.yml` (`update-snapshots` label) | §21, §23 | P0-12 | TODO | |

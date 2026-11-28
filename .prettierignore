@@ -1,0 +1,17 @@
+# Generated or vendored
+pnpm-lock.yaml
+CHANGELOG.md
+custom-elements.json
+generated/
+dist/
+cdn/
+coverage/
+storybook-static/
+.turbo/
+
+# Prose owned outside this repo's formatter
+wiki/
+.claude/
+
+# Markdown keeps the house style (compact `| --- |` tables), which Prettier would realign.
+*.md

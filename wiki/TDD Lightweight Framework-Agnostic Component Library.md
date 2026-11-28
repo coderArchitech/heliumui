@@ -14,7 +14,25 @@ This TDD explains how to build v1.0 of the library described in the PRD. It cove
 | TDD version | 0.1 |
 | Audience | Library engineers, reviewers, platform and DevOps, adopting teams' tech leads |
 | Owners | Engineering lead (TBD), with Design and Accessibility reviewers |
-| Placeholders | npm scope `@acme`, tag prefix `ui-` (same as the PRD) |
+| Placeholders | npm scope `@acme`, tag prefix `ui-` (same as the PRD). Resolved by P0-03: scope `@heliumui`, tag prefix `ui-`; see the naming table below |
+
+**Naming (P0-03).** The body of this document keeps the `@acme` placeholder. Read each name through this table; code, `package.json` files and published packages use the right-hand column.
+
+| Placeholder in this TDD / PRD | Real name |
+| --- | --- |
+| `@acme/ui-core` | `@heliumui/core` |
+| `@acme/ui` (components) | `@heliumui/ui` |
+| `@acme/tokens` | `@heliumui/tokens` |
+| `@acme/icons` | `@heliumui/icons` |
+| `@acme/ui-react` | `@heliumui/react` |
+| `@acme/ui-angular` | `@heliumui/angular` |
+| `@acme/ui-vue` | `@heliumui/vue` |
+| `@acme/codemods` | `@heliumui/codemods` |
+| `acme-tags` manifest analyzer plugin | `heliumui-tags` |
+| `acme-ui-icons` Trusted Types policy | `heliumui-icons` |
+| `Symbol.for('acme.ui.versions')` version registry (§13) | `Symbol.for('heliumui.ui.versions')` |
+| Tag prefix `ui-` (`<ui-button>`, CSS layer `ui.*`, events `ui-*`) | unchanged: `ui-` |
+| Example consumer prefix `acme` in §13 (`defineWithPrefix('acme', …)`) | unchanged: it is an example of a consumer's own prefix |
 
 **In scope:** all P0 and P1 requirements in the PRD, plus the infrastructure behind them: repo, build, codegen, tests, docs, CI/CD and releases.
 

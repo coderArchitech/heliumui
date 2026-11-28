@@ -1,0 +1,19 @@
+packages:
+  - packages/*
+  - apps/*
+  - tools/*
+
+# Shared tool versions. Reference them from a package with "catalog:".
+catalog:
+  "@types/node": ^24.19.3
+  lit: ^3.3.3
+  typescript: ~5.9.3
+  vite: ^8.4.0
+  vitest: ^4.1.12
+
+minimumReleaseAge: 4320 # minutes; skip npm versions younger than 3 days
+
+# Install scripts are blocked by default; only these may run them.
+onlyBuiltDependencies:
+  - esbuild
+  - playwright

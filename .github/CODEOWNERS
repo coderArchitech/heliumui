@@ -1,0 +1,60 @@
+# CODEOWNERS for heliumui (PRD "Governance": CODEOWNERS maps each package to its reviewers).
+#
+# PLACEHOLDER OWNERS: the TDD lists owners as TBD (engineering lead, Design and Accessibility reviewers).
+# The teams below (@heliumui/maintainers, @heliumui/design, @heliumui/accessibility, @heliumui/security)
+# do not exist yet. Replace them with real GitHub teams or users before enabling "Require review from
+# Code Owners" in branch protection; GitHub ignores owners it cannot resolve.
+#
+# Later rules override earlier ones for the same path, so general rules come first.
+
+# Default: platform engineering reviews everything.
+*                                   @heliumui/maintainers
+
+# Core runtime: shared by every component; budget-critical (7 KB runtime, TDD §7, §25).
+/packages/core/                     @heliumui/maintainers
+
+# Accessibility-sensitive core modules: focus, keyboard, overlays, live regions, forms (TDD §10–§12).
+/packages/core/src/**/*roving*      @heliumui/maintainers @heliumui/accessibility
+/packages/core/src/**/*typeahead*   @heliumui/maintainers @heliumui/accessibility
+/packages/core/src/**/*overlay*     @heliumui/maintainers @heliumui/accessibility
+/packages/core/src/**/*presence*    @heliumui/maintainers @heliumui/accessibility
+/packages/core/src/**/*focus*       @heliumui/maintainers @heliumui/accessibility
+/packages/core/src/**/*announce*    @heliumui/maintainers @heliumui/accessibility
+/packages/core/src/**/*form*        @heliumui/maintainers @heliumui/accessibility
+/packages/core/src/**/*keyboard*    @heliumui/maintainers @heliumui/accessibility
+
+# Design tokens and themes; contrast pairs are an accessibility gate (FR-THEME-5, TDD §6).
+/packages/tokens/                   @heliumui/maintainers @heliumui/design
+/packages/tokens/src/semantic/      @heliumui/maintainers @heliumui/design @heliumui/accessibility
+/packages/tokens/src/pairs.json     @heliumui/maintainers @heliumui/design @heliumui/accessibility
+
+# Icons: licence and Trusted Types/SVG sanitising concerns (NFR-SEC-7, TDD §16, §26).
+/packages/icons/                    @heliumui/maintainers @heliumui/design
+
+# Components: every new component also needs design and accessibility sign-off (PRD CI/CD step 10).
+/packages/components/               @heliumui/maintainers @heliumui/design @heliumui/accessibility
+/packages/components/src/**/*.styles.ts @heliumui/maintainers @heliumui/design
+
+# Framework adapters: generated from the manifest; hand-written parts are forms bindings (FR-FW-2, TDD §15).
+/packages/react/                    @heliumui/maintainers
+/packages/angular/                  @heliumui/maintainers
+/packages/vue/                      @heliumui/maintainers
+
+# Code generation, manifest plugins and release tooling (TDD §14, §24).
+/tools/                             @heliumui/maintainers
+/tools/release.ts                   @heliumui/maintainers @heliumui/security
+
+# Docs site and playgrounds.
+/apps/                              @heliumui/maintainers
+/apps/docs/                         @heliumui/maintainers @heliumui/design
+
+# Architecture decisions.
+/docs/adr/                          @heliumui/maintainers
+
+# CI, release workflows and supply chain (NFR-SEC-4, TDD §23, §26).
+/.github/                           @heliumui/maintainers
+/.github/workflows/                 @heliumui/maintainers @heliumui/security
+/.github/CODEOWNERS                 @heliumui/maintainers @heliumui/security
+/pnpm-lock.yaml                     @heliumui/maintainers @heliumui/security
+/pnpm-workspace.yaml                @heliumui/maintainers @heliumui/security
+/.changeset/config.json             @heliumui/maintainers

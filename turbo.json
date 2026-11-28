@@ -1,0 +1,12 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "outputs": ["dist/**", "cdn/**"] },
+    "codegen": { "dependsOn": ["build"], "outputs": ["custom-elements.json", "generated/**"] },
+    "typecheck": { "dependsOn": ["^build", "codegen"] },
+    "lint": {},
+    "test": { "dependsOn": ["^build", "codegen"], "outputs": ["coverage/**"] },
+    "build-storybook": { "dependsOn": ["^build", "^codegen"], "outputs": ["storybook-static/**"] },
+    "dev": { "cache": false, "persistent": true }
+  }
+}

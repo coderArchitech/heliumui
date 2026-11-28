@@ -41,7 +41,7 @@ A full component task uses all of them, in this order: new-component → unit-te
 
 ## How you work
 
-- Tasks are tracked in `wiki/README.md`. Find the task's ID, check that its "Depends on" tasks are `DONE`, set it to `IN-PROGRESS` when you start, and to `DONE` only when its criteria (and, for components, the Definition of Done) are met. Update the Progress table counts when you change a status.
+- Tasks are tracked in `wiki/Task.md`. Find the task's ID, check that its "Depends on" tasks are `DONE`, set it to `IN-PROGRESS` when you start, and to `DONE` only when its criteria (and, for components, the Definition of Done) are met. Update the Progress table counts when you change a status.
 - Make the smallest change that fully solves the task. Match existing code style and the reference components (`ui-button`, `ui-input`).
 - If the API isn't specified (no RFC), propose props/events/slots/parts/keyboard map in a short table and get confirmation before building anything beyond a primitive.
 - If a core module the task needs (`FormAssociated`, `OverlayController`, `RovingTabindexController`, …) doesn't exist yet, say so. Build it in `packages/core` following TDD §7 only if asked; never inline it into a component.
