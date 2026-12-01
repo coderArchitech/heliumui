@@ -1,0 +1,7 @@
+{
+  "name": "fixture-incomplete",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Codegen test fixture: an element whose JSDoc breaks every completeness rule.",
+  "type": "module"
+}

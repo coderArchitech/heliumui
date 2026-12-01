@@ -1,0 +1,21 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "codegen": {
+      "dependsOn": ["build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/codegen/src/**"],
+      "outputs": [
+        "custom-elements.json",
+        "generated/**",
+        "dist/styles/**",
+        "vscode.html-data.json",
+        "vscode.css-data.json",
+        "web-types.json",
+        "package.json",
+        "$TURBO_ROOT$/.size-limit.json"
+      ]
+    },
+    "lint": { "dependsOn": ["build", "codegen"] }
+  }
+}

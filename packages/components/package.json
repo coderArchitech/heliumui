@@ -1,0 +1,66 @@
+{
+  "name": "@heliumui/ui",
+  "version": "0.0.0",
+  "description": "Framework-agnostic ui-* web components built on Lit.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coderArchitech/heliumui.git",
+    "directory": "packages/components"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/*/define.js",
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles/global.css": "./dist/styles/global.css",
+    "./custom-elements.json": "./custom-elements.json",
+    "./jsx": {
+      "types": "./generated/jsx.d.ts"
+    },
+    "./svelte": {
+      "types": "./generated/svelte.d.ts"
+    },
+    "./vscode.html-data.json": "./vscode.html-data.json",
+    "./vscode.css-data.json": "./vscode.css-data.json",
+    "./web-types.json": "./web-types.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo",
+    "cdn",
+    "generated",
+    "custom-elements.json",
+    "vscode.html-data.json",
+    "vscode.css-data.json",
+    "web-types.json"
+  ],
+  "scripts": {
+    "build": "vite build && vite build -c vite.cdn.config.ts && tsc -p tsconfig.build.json",
+    "codegen": "heliumui-codegen",
+    "codegen:check": "heliumui-codegen --check",
+    "lint": "eslint . && stylelint \"src/**/*.styles.ts\" --allow-empty-input && publint --strict",
+    "test": "vitest run --root ../.. --passWithNoTests packages/components/",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@heliumui/core": "workspace:*",
+    "lit": "catalog:"
+  },
+  "devDependencies": {
+    "codegen": "workspace:*",
+    "publint": "^0.3.25",
+    "test-utils": "workspace:*",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "customElements": "custom-elements.json",
+  "web-types": "./web-types.json"
+}

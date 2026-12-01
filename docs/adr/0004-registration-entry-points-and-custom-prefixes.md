@@ -36,7 +36,7 @@ Rules (TDD §5, §13):
 * Exports map: `"./button"` → `dist/button/define.js`; `"./button/class"` → `dist/button/button.js` (`FR-PKG-3`). The map is generated, so a component cannot ship without both entries.
 * `define()` (core) returns silently if the tag exists; in dev builds it warns once when a different constructor or version already owns the tag.
 * Each `define.ts` records its version in a global `Set` (`Symbol.for('heliumui.ui.versions')`, adapted from the TDD's `acme.ui.versions` placeholder) for support diagnostics.
-* Three modes: default import; custom prefix (`defineWithPrefix('acme', [UiButton, …])` subclasses because one constructor can be defined once per registry); scoped registry via `attachShadow({ customElementRegistry })`.
+* Three modes: default import; custom prefix (`defineWithPrefix('acme', { button: UiButton, … })` (a record of tag suffix → class; implemented in P0-27) subclasses because one constructor can be defined once per registry); scoped registry via `attachShadow({ customElementRegistry })`.
 * Component templates never render other custom elements (TDD §13, PRD delta D4). Composites find children by `instanceof` or role, never by tag name. This is what makes prefixes and scoped registries safe.
 
 ### Consequences

@@ -1,0 +1,150 @@
+{
+  "tokens": {
+    "loaded": {
+      "$type": "number",
+      "$description": "Sentinel that components read in dev builds to warn when no theme CSS is loaded (TDD §9).",
+      "$value": 1
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$description": "Buttons, inputs, selects.",
+      "$value": "{radius.md}"
+    },
+    "surface": {
+      "$description": "Cards, dialogs, popovers.",
+      "$value": "{radius.lg}"
+    }
+  },
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    }
+  },
+  "focus": {
+    "ring-offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    }
+  },
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$description": "Disabled controls. WCAG exempts disabled controls from contrast minimums.",
+      "$value": 0.5
+    }
+  },
+  "icon": {
+    "size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{font.size.md}"
+      },
+      "md": {
+        "$value": "{font.size.xl}"
+      },
+      "lg": {
+        "$value": "{font.size.2xl}"
+      }
+    }
+  },
+  "font": {
+    "body": {
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.sm}",
+          "fontWeight": "{font.weight.regular}",
+          "lineHeight": "{font.line-height.normal}"
+        }
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.md}",
+          "fontWeight": "{font.weight.regular}",
+          "lineHeight": "{font.line-height.normal}"
+        }
+      }
+    },
+    "label": {
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.xs}",
+          "fontWeight": "{font.weight.medium}",
+          "lineHeight": "{font.line-height.tight}"
+        }
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.sm}",
+          "fontWeight": "{font.weight.medium}",
+          "lineHeight": "{font.line-height.tight}"
+        }
+      },
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.md}",
+          "fontWeight": "{font.weight.medium}",
+          "lineHeight": "{font.line-height.tight}"
+        }
+      }
+    },
+    "heading": {
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.lg}",
+          "fontWeight": "{font.weight.semibold}",
+          "lineHeight": "{font.line-height.tight}"
+        }
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.xl}",
+          "fontWeight": "{font.weight.semibold}",
+          "lineHeight": "{font.line-height.tight}"
+        }
+      },
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.2xl}",
+          "fontWeight": "{font.weight.semibold}",
+          "lineHeight": "{font.line-height.tight}"
+        }
+      }
+    },
+    "code": {
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.mono}",
+          "fontSize": "{font.size.sm}",
+          "fontWeight": "{font.weight.regular}",
+          "lineHeight": "{font.line-height.normal}"
+        }
+      }
+    }
+  }
+}

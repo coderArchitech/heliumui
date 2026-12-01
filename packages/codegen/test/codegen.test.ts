@@ -1,0 +1,376 @@
+// Codegen pipeline (TDD §14): analyzer + heliumui-tags plugin + completeness check + generators,
+// run on the fixtures in test/fixtures. Runs in the Vitest `node` project.
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { afterEach, describe, expect, test } from 'vitest';
+
+import {
+  checkCompleteness,
+  componentsOf,
+  heliumuiTagsPlugin,
+  run,
+  typeParserPlugin,
+} from '../src/index.ts';
+import type { CodegenConfig, ElementDoc, GeneratedFile, Manifest, RunResult } from '../src/index.ts';
+
+const fixture = (name: string) => resolve(import.meta.dirname, 'fixtures', name);
+
+/** Same as the fixtures' (and packages/components') custom-elements-manifest.config.mjs. */
+const config = (): CodegenConfig => ({
+  globs: ['src/**/*.ts'],
+  exclude: ['src/**/*.test.ts', 'src/**/*.stories.ts', 'src/**/*.styles.ts'],
+  litelement: true,
+  plugins: [typeParserPlugin(), heliumuiTagsPlugin()],
+  codegen: {
+    sizeLimit: {
+      extra: [{ name: 'tokens: light theme', path: 'packages/tokens/dist/light.css', limit: '6 kB' }],
+    },
+  },
+});
+
+/** Runs without writing anything; generated paths are reported relative to the package. */
+async function generate(name: string): Promise<RunResult & { file: (p: string) => string }> {
+  const packageDir = fixture(name);
+  const result = await run({ packageDir, workspaceRoot: packageDir, config: config(), mode: 'none' });
+  const byPath = new Map(result.files.map((f: GeneratedFile) => [f.path, f.content]));
+  return {
+    ...result,
+    file: (p: string) => {
+      const content = byPath.get(resolve(packageDir, p));
+      if (content === undefined) throw new Error(`not generated: ${p}`);
+      return content;
+    },
+  };
+}
+
+const element = (manifest: Manifest, tag: string) =>
+  manifest.modules
+    .flatMap((m) => m.declarations ?? [])
+    .find((d) => (d as ElementDoc).tagName === tag) as ElementDoc;
+
+describe('analyzer and heliumui-tags plugin', () => {
+  test('documents both fixture elements with module paths relative to the package', async () => {
+    const { manifest, problems } = await generate('basic');
+    expect(problems).toEqual([]);
+    expect(manifest.modules.map((m) => m.path)).toEqual([
+      'src/fixture-badge/define.ts',
+      'src/fixture-badge/fixture-badge.ts',
+      'src/fixture-input/define.ts',
+      'src/fixture-input/fixture-input.ts',
+      'src/index.ts',
+    ]);
+    expect(componentsOf(manifest).map((c) => [c.tag, c.dir, c.classModule, c.defineModule])).toEqual([
+      ['ui-fixture-badge', 'fixture-badge', 'src/fixture-badge/fixture-badge.ts', 'src/fixture-badge/define.ts'],
+      ['ui-fixture-input', 'fixture-input', 'src/fixture-input/fixture-input.ts', 'src/fixture-input/define.ts'],
+    ]);
+  });
+
+  test('reads @status, @since, @size, @model, @reserve and the exported keyboard map', async () => {
+    const { manifest } = await generate('basic');
+    const input = element(manifest, 'ui-fixture-input');
+    expect(input).toMatchObject({
+      status: 'beta',
+      since: '1.0.0',
+      size: 'medium',
+      model: { property: 'value', event: 'input' },
+      reserve: 'display: block; min-block-size: var(--ui-control-height-md)',
+      keyboardMap: {
+        name: 'fixtureInputKeyboard',
+        module: 'src/fixture-input/fixture-input.ts',
+        entries: [
+          { keys: ['Escape'], action: 'Clear the value' },
+          { keys: ['Enter', ' '], action: 'Commit the value' },
+        ],
+      },
+    });
+    expect(element(manifest, 'ui-fixture-badge')).toMatchObject({
+      status: 'stable',
+      since: '1.1.0',
+      size: 'simple',
+    });
+  });
+
+  test('expands type aliases (type-parser) and keeps private members out of the public API', async () => {
+    const { manifest } = await generate('basic');
+    const input = element(manifest, 'ui-fixture-input');
+    const size = input.attributes?.find((a) => a.name === 'size') as { parsedType?: { text: string } };
+    expect(size.parsedType?.text).toBe("'sm' | 'md' | 'lg'");
+    expect(input.members?.find((m) => m.name === '#secret')).toMatchObject({ privacy: 'private' });
+  });
+
+  test('registers define() calls from @heliumui/core/define as custom-element-definition exports', async () => {
+    const { manifest } = await generate('basic');
+    const define = manifest.modules.find((m) => m.path === 'src/fixture-input/define.ts');
+    expect(define?.exports).toContainEqual({
+      kind: 'custom-element-definition',
+      name: 'ui-fixture-input',
+      declaration: { name: 'UiFixtureInput', module: 'src/fixture-input/fixture-input.ts' },
+    });
+  });
+});
+
+describe('JSDoc completeness check', () => {
+  test('fails an element that breaks every rule, and generates nothing', async () => {
+    const { problems, files } = await generate('incomplete');
+    expect(files).toEqual([]);
+    expect(problems.map((p) => p.message)).toEqual([
+      'class has no JSDoc description.',
+      `@tag "ui-broken" does not match define('ui-broken-other', UiBroken).`,
+      '@status "alpha" must be one of experimental, beta, stable.',
+      '@since "next" is not a version.',
+      '@size "huge" must be one of simple, medium, complex.',
+      'public field "undocumented" has no JSDoc description.',
+      'public method "focusFirst" has no JSDoc description.',
+      'attribute "undocumented" has no description.',
+      'event "opened" must be "input", "change" or start with "ui-".',
+      'slot "footer" has no description.',
+      'CSS part "control" has no description.',
+      'CSS property "--broken-gap" must start with "--ui-".',
+      'CSS state "open" has no description.',
+      'form controls (FormAssociated) need @model <property> <event>.',
+      'keyboard map "brokenKeyboard" has an entry without literal keys and action.',
+      '@reserve must use logical properties (TDD §9).',
+    ]);
+    expect(new Set(problems.map((p) => p.module))).toEqual(new Set(['src/broken/broken.ts']));
+  });
+
+  test.each([
+    ['description', (el: ElementDoc) => delete el.description, 'class has no JSDoc description.'],
+    ['@tag', (el: ElementDoc) => delete el.tagName, 'missing @tag.'],
+    ['@status', (el: ElementDoc) => delete el.status, 'missing @status (experimental | beta | stable).'],
+    ['@since', (el: ElementDoc) => delete el.since, 'missing @since <version>.'],
+    ['@size', (el: ElementDoc) => delete el.size, 'missing @size (simple | medium | complex).'],
+    ['@model', (el: ElementDoc) => delete el.model, 'form controls (FormAssociated) need @model <property> <event>.'],
+    [
+      '@model property',
+      (el: ElementDoc) => (el.model = { property: 'nope', event: 'input' }),
+      '@model property "nope" is not a field of UiFixtureInput.',
+    ],
+    [
+      '@model event',
+      (el: ElementDoc) => (el.model = { property: 'value', event: 'ui-nope' }),
+      '@model event "ui-nope" is not documented with @event/@fires.',
+    ],
+    ['an event description', (el: ElementDoc) => delete el.events![0]!.description, 'event "input" has no description.'],
+    ['a slot description', (el: ElementDoc) => delete el.slots![0]!.description, 'slot "label" has no description.'],
+    ['a part description', (el: ElementDoc) => delete el.cssParts![0]!.description, 'CSS part "control" has no description.'],
+    [
+      'a CSS property description',
+      (el: ElementDoc) => delete el.cssProperties![0]!.description,
+      'CSS property "--ui-fixture-input-radius" has no description.',
+    ],
+    ['a CSS state description', (el: ElementDoc) => delete el.cssStates![0]!.description, 'CSS state "user-invalid" has no description.'],
+    [
+      'a property description',
+      (el: ElementDoc) => delete el.members!.find((m) => m.name === 'label')!.description,
+      'public field "label" has no JSDoc description.',
+    ],
+  ])('reports a missing %s', async (_what, mutate, message) => {
+    const { manifest } = await generate('basic');
+    mutate(element(manifest, 'ui-fixture-input'));
+    expect(checkCompleteness(manifest).map((p) => p.message)).toEqual([message]);
+  });
+});
+
+describe('generators', () => {
+  test('package.json: exports map per TDD §5, plus customElements and web-types', async () => {
+    const { file } = await generate('basic');
+    const pkg = JSON.parse(file('package.json')) as Record<string, unknown>;
+    expect(pkg.name).toBe('fixture-ui');
+    expect(Object.keys(pkg.exports as object)).toEqual([
+      '.',
+      './fixture-badge',
+      './fixture-badge/class',
+      './fixture-input',
+      './fixture-input/class',
+      './styles/global.css',
+      './custom-elements.json',
+      './jsx',
+      './svelte',
+      './vscode.html-data.json',
+      './vscode.css-data.json',
+      './web-types.json',
+      './package.json',
+    ]);
+    expect((pkg.exports as Record<string, unknown>)['./fixture-input']).toEqual({
+      types: './dist/fixture-input/define.d.ts',
+      default: './dist/fixture-input/define.js',
+    });
+    expect((pkg.exports as Record<string, unknown>)['./fixture-input/class']).toEqual({
+      types: './dist/fixture-input/fixture-input.d.ts',
+      default: './dist/fixture-input/fixture-input.js',
+    });
+    expect(pkg.sideEffects).toEqual(['./dist/*/define.js', '**/*.css']);
+    expect(pkg.customElements).toBe('custom-elements.json');
+    expect(pkg['web-types']).toBe('./web-types.json');
+  });
+
+  test('styles/global.css hides undefined elements and applies @reserve', async () => {
+    const { file, files } = await generate('basic');
+    expect(files.find((f) => f.path.endsWith('global.css'))?.committed).toBe(false);
+    const css = file('dist/styles/global.css');
+    expect(css).toContain('Do not edit');
+    expect(css).toContain(':where(ui-fixture-badge, ui-fixture-input):not(:defined) {\n    visibility: hidden;');
+    expect(css).toContain(
+      'ui-fixture-input:not(:defined) {\n    display: block;\n    min-block-size: var(--ui-control-height-md);\n  }',
+    );
+    expect(css).not.toContain('ui-fixture-badge:not(:defined)');
+  });
+
+  test('.size-limit.json: runtime, one entry per component with its @size tier, all, extras', async () => {
+    const { file } = await generate('basic');
+    const entries = JSON.parse(file('.size-limit.json')) as { name: string; path: string; limit: string; ignore?: string[] }[];
+    expect(entries.map((e) => [e.name, e.path, e.limit])).toEqual([
+      ['runtime (lit + core used by components)', 'generated/size/runtime.js', '7 kB'],
+      ['ui-fixture-badge (incremental, simple)', 'dist/fixture-badge/define.js', '1.5 kB'],
+      ['ui-fixture-input (incremental, medium)', 'dist/fixture-input/define.js', '4 kB'],
+      ['all components together', 'generated/size/all.js', '45 kB'],
+      ['tokens: light theme', 'packages/tokens/dist/light.css', '6 kB'],
+    ]);
+    expect(entries[1]!.ignore).toEqual(expect.arrayContaining(['lit', '@heliumui/core']));
+    // Exactly the runtime bindings the sources import; type-only imports (KeyboardMap) are left out.
+    const runtime = file('generated/size/runtime.js').replace(/s+/g, ' ');
+    expect(runtime).toContain(
+      "export { FormAssociated as m0_FormAssociated, UiElement as m0_UiElement } from '@heliumui/core';",
+    );
+    expect(runtime).toContain("export { define as m1_define } from '@heliumui/core/define';");
+    expect(runtime).toContain("export { css as m2_css, html as m2_html } from 'lit';");
+    expect(runtime).toContain("export { property as m3_property } from 'lit/decorators.js';");
+    expect(runtime).not.toContain('KeyboardMap');
+    expect(file('generated/size/all.js')).toContain("import '../../dist/fixture-input/define.js';");
+  });
+
+  test('JSX types reference each class from dist and type the events', async () => {
+    const { file } = await generate('basic');
+    const jsx = file('generated/jsx.d.ts');
+    expect(jsx.startsWith('// Generated by codegen')).toBe(true);
+    expect(jsx).toContain("from '../dist/fixture-input/fixture-input.js'");
+    expect(jsx).toMatch(/'ui-fixture-input': Partial</);
+    expect(jsx).toContain("'onui-clear'?: ((e: CustomEvent<{ value: string }>) => void) | undefined;");
+  });
+
+  test('Svelte types augment SvelteHTMLElements', async () => {
+    const { file } = await generate('basic');
+    const svelte = file('generated/svelte.d.ts');
+    expect(svelte).toContain("declare module 'svelte/elements'");
+    expect(svelte).toContain("'ui-fixture-badge': HTMLAttributes<UiFixtureBadge> & {");
+    expect(svelte).toContain("tone?: UiFixtureBadge['tone'] | null;");
+    expect(svelte).toContain("'onui-clear'?: (");
+  });
+
+  test('VS Code custom data lists tags, attribute values, CSS properties and parts', async () => {
+    const { file } = await generate('basic');
+    const html = JSON.parse(file('vscode.html-data.json')) as { tags: { name: string; attributes: { name: string; values: { name: string }[] }[] }[] };
+    expect(html.tags.map((t) => t.name)).toEqual(['ui-fixture-badge', 'ui-fixture-input']);
+    const size = html.tags[1]!.attributes.find((a) => a.name === 'size')!;
+    expect(size.values.map((v) => v.name)).toEqual(['sm', 'md', 'lg']);
+    const css = JSON.parse(file('vscode.css-data.json')) as { properties: { name: string }[]; pseudoElements: { name: string }[] };
+    expect(css.properties.map((p) => p.name)).toEqual(['--ui-fixture-input-radius']);
+    expect(css.pseudoElements.map((p) => p.name)).toEqual(['::part(control)']);
+  });
+
+  test('JetBrains web-types use the package name, version and entry point', async () => {
+    const { file } = await generate('basic');
+    const wt = JSON.parse(file('web-types.json')) as {
+      name: string;
+      version: string;
+      contributions: { html: { elements: { name: string; source: { module: string; symbol: string } }[] } };
+    };
+    expect(wt.name).toBe('fixture-ui');
+    expect(wt.version).toBe('1.2.3');
+    expect(wt.contributions.html.elements.map((e) => [e.name, e.source])).toEqual([
+      ['ui-fixture-badge', { symbol: 'UiFixtureBadge', module: 'fixture-ui/fixture-badge' }],
+      ['ui-fixture-input', { symbol: 'UiFixtureInput', module: 'fixture-ui/fixture-input' }],
+    ]);
+  });
+
+  test('is reproducible: two runs give byte-identical files', async () => {
+    const a = await generate('basic');
+    const b = await generate('basic');
+    expect(b.files).toEqual(a.files);
+  });
+});
+
+describe('with zero components', () => {
+  test('succeeds and produces valid, empty outputs', async () => {
+    const { problems, file, files } = await generate('empty');
+    expect(problems).toEqual([]);
+    for (const f of files.filter((x) => x.path.endsWith('.json'))) expect(() => JSON.parse(f.content)).not.toThrow();
+    const pkg = JSON.parse(file('package.json')) as { exports: Record<string, unknown> };
+    expect(Object.keys(pkg.exports)).not.toContain('./fixture-badge');
+    expect(Object.keys(pkg.exports)).toContain('./styles/global.css');
+    expect(file('dist/styles/global.css')).toContain('@layer ui.base;');
+    expect(file('generated/jsx.d.ts')).toContain('export type CustomElements = {};');
+    expect(file('generated/svelte.d.ts')).toContain('export {};');
+    expect(JSON.parse(file('vscode.html-data.json'))).toMatchObject({ tags: [] });
+    expect(JSON.parse(file('web-types.json'))).toMatchObject({ contributions: { html: { elements: [] } } });
+    const sizes = JSON.parse(file('.size-limit.json')) as { name: string }[];
+    expect(sizes.map((s) => s.name)).toEqual([
+      'runtime (lit + core used by components)',
+      'all components together',
+      'tokens: light theme',
+    ]);
+  });
+});
+
+describe('write and --check (staleness)', () => {
+  let dir = '';
+  afterEach(() => {
+    if (dir) rmSync(dir, { recursive: true, force: true });
+    dir = '';
+  });
+
+  /** A copy of the basic fixture outside the repo, as its own workspace root. */
+  function copyFixture(): string {
+    dir = mkdtempSync(join(tmpdir(), 'heliumui-codegen-'));
+    cpSync(fixture('basic'), dir, { recursive: true });
+    writeFileSync(
+      join(dir, 'tsconfig.json'),
+      JSON.stringify({
+        compilerOptions: { strict: true, experimentalDecorators: true, useDefineForClassFields: false, noEmit: true, types: [] },
+        include: ['src'],
+      }),
+    );
+    writeFileSync(join(dir, 'pnpm-workspace.yaml'), 'packages: []\n');
+    return dir;
+  }
+
+  test('writes every file, then --check finds nothing stale', async () => {
+    const packageDir = copyFixture();
+    const written = await run({ packageDir, config: config(), mode: 'write' });
+    expect(written.workspaceRoot).toBe(packageDir);
+    expect(readFileSync(join(packageDir, 'custom-elements.json'), 'utf8')).toBe(
+      written.files.find((f) => f.path.endsWith('custom-elements.json'))!.content,
+    );
+    const checked = await run({ packageDir, config: config(), mode: 'check' });
+    expect(checked.stale).toEqual([]);
+  });
+
+  test('--check reports edited, missing and outdated files', async () => {
+    const packageDir = copyFixture();
+    await run({ packageDir, config: config(), mode: 'write' });
+    writeFileSync(join(packageDir, 'generated/jsx.d.ts'), '// edited by hand\n');
+    rmSync(join(packageDir, 'web-types.json'));
+    // A source change the committed files do not reflect yet.
+    const source = join(packageDir, 'src/fixture-badge/fixture-badge.ts');
+    writeFileSync(source, readFileSync(source, 'utf8').replace('Colour role.', 'Colour role of the badge.'));
+    const checked = await run({ packageDir, config: config(), mode: 'check' });
+    expect(checked.stale.sort()).toEqual(
+      [
+        'custom-elements.json',
+        'generated/jsx.d.ts',
+        'generated/svelte.d.ts',
+        'vscode.html-data.json',
+        'web-types.json',
+      ].sort(),
+    );
+  });
+
+  test('build output (dist/styles/global.css) is written but not checked', async () => {
+    const packageDir = copyFixture();
+    await run({ packageDir, config: config(), mode: 'write' });
+    rmSync(join(packageDir, 'dist'), { recursive: true });
+    expect((await run({ packageDir, config: config(), mode: 'check' })).stale).toEqual([]);
+  });
+});

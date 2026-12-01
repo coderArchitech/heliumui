@@ -1,0 +1,158 @@
+{
+  "$description": "Foreground/background pairs that scripts/check-contrast.ts verifies in every theme (FR-THEME-5). Text pairs use the text threshold, ui pairs (control borders, focus rings, state fills) the ui threshold. Each bg entry is checked separately.",
+  "thresholds": {
+    "default": { "text": 4.5, "ui": 3 },
+    "high-contrast": { "text": 7, "ui": 4.5 }
+  },
+  "pairs": [
+    {
+      "kind": "text",
+      "fg": "color.text.default",
+      "bg": [
+        "color.surface.default",
+        "color.surface.raised",
+        "color.surface.sunken",
+        "color.surface.overlay",
+        "color.control.bg",
+        "color.action.secondary.bg-hover",
+        "color.action.ghost.bg-hover",
+        "color.action.ghost.bg-active"
+      ]
+    },
+    {
+      "kind": "text",
+      "fg": "color.text.muted",
+      "bg": [
+        "color.surface.default",
+        "color.surface.raised",
+        "color.surface.sunken",
+        "color.surface.overlay",
+        "color.control.bg"
+      ]
+    },
+    { "kind": "text", "fg": "color.text.inverse", "bg": ["color.surface.inverse"] },
+    {
+      "kind": "text",
+      "fg": "color.text.link",
+      "bg": [
+        "color.surface.default",
+        "color.surface.raised",
+        "color.surface.sunken",
+        "color.surface.overlay"
+      ]
+    },
+    {
+      "kind": "text",
+      "fg": "color.text.link-hover",
+      "bg": ["color.surface.default", "color.surface.raised", "color.surface.overlay"]
+    },
+    {
+      "kind": "text",
+      "fg": "color.text.danger",
+      "bg": [
+        "color.surface.default",
+        "color.surface.raised",
+        "color.surface.overlay",
+        "color.control.bg"
+      ]
+    },
+    {
+      "kind": "text",
+      "fg": "color.text.success",
+      "bg": ["color.surface.default", "color.surface.raised", "color.surface.overlay"]
+    },
+    {
+      "kind": "text",
+      "fg": "color.text.warning",
+      "bg": ["color.surface.default", "color.surface.raised", "color.surface.overlay"]
+    },
+    {
+      "kind": "text",
+      "fg": "color.text.info",
+      "bg": ["color.surface.default", "color.surface.raised", "color.surface.overlay"]
+    },
+    {
+      "kind": "text",
+      "fg": "color.action.primary.fg",
+      "bg": [
+        "color.action.primary.bg",
+        "color.action.primary.bg-hover",
+        "color.action.primary.bg-active"
+      ]
+    },
+    {
+      "kind": "text",
+      "fg": "color.action.secondary.fg",
+      "bg": [
+        "color.action.secondary.bg",
+        "color.action.secondary.bg-hover",
+        "color.action.secondary.bg-active"
+      ]
+    },
+    {
+      "kind": "text",
+      "fg": "color.action.ghost.fg",
+      "bg": [
+        "color.surface.default",
+        "color.surface.raised",
+        "color.action.ghost.bg-hover",
+        "color.action.ghost.bg-active"
+      ]
+    },
+    {
+      "kind": "text",
+      "fg": "color.action.danger.fg",
+      "bg": [
+        "color.action.danger.bg",
+        "color.action.danger.bg-hover",
+        "color.action.danger.bg-active"
+      ]
+    },
+    { "kind": "text", "fg": "color.selection.fg", "bg": ["color.selection.bg"] },
+    { "kind": "text", "fg": "color.feedback.danger.fg", "bg": ["color.feedback.danger.bg"] },
+    { "kind": "text", "fg": "color.feedback.success.fg", "bg": ["color.feedback.success.bg"] },
+    { "kind": "text", "fg": "color.feedback.warning.fg", "bg": ["color.feedback.warning.bg"] },
+    { "kind": "text", "fg": "color.feedback.info.fg", "bg": ["color.feedback.info.bg"] },
+    {
+      "kind": "ui",
+      "fg": "color.border.default",
+      "bg": [
+        "color.surface.default",
+        "color.surface.raised",
+        "color.surface.sunken",
+        "color.surface.overlay",
+        "color.control.bg"
+      ]
+    },
+    {
+      "kind": "ui",
+      "fg": "color.border.strong",
+      "bg": ["color.surface.default", "color.surface.raised", "color.surface.overlay"]
+    },
+    {
+      "kind": "ui",
+      "fg": "color.border.danger",
+      "bg": ["color.surface.default", "color.surface.raised", "color.control.bg"]
+    },
+    {
+      "kind": "ui",
+      "fg": "color.action.secondary.border",
+      "bg": ["color.surface.default", "color.surface.raised"]
+    },
+    {
+      "kind": "ui",
+      "fg": "color.focus.ring",
+      "bg": [
+        "color.surface.default",
+        "color.surface.raised",
+        "color.surface.sunken",
+        "color.surface.overlay"
+      ]
+    },
+    {
+      "kind": "ui",
+      "fg": "color.action.primary.bg",
+      "bg": ["color.surface.default", "color.surface.raised", "color.surface.overlay"]
+    }
+  ]
+}

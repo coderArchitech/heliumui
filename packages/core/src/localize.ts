@@ -1,0 +1,310 @@
+/**
+ * Translation registry, `LocalizeController`, cached `Intl` formatters and the pseudo-locale
+ * (TDD §17).
+ *
+ * No locale data is bundled: formatting uses `Intl`, English strings are built in, and other
+ * languages are registered with {@link registerTranslation}.
+ *
+ * @module
+ */
+import type { ReactiveController, ReactiveControllerHost } from 'lit';
+
+/**
+ * Every built-in string the components use. Apps registering their own translation get a
+ * type error for any missing key.
+ */
+export interface Translation {
+  /** BCP 47 language tag, for example `de` or `pt-BR`. */
+  $code: string;
+  /** Writing direction of the language. */
+  $dir: 'ltr' | 'rtl';
+  close: string;
+  clearEntry: string;
+  loading: string;
+  nextMonth: string;
+  previousMonth: string;
+  rowsPerPage: string;
+  selectedCount: (count: number) => string;
+}
+
+/** A translation key (not `$code` or `$dir`). */
+export type TranslationKey = Exclude<keyof Translation, `$${string}`>;
+
+/** Arguments a key's function takes (none for plain strings). */
+export type TranslationArgs<K extends TranslationKey> = Translation[K] extends (
+  ...args: infer A
+) => string
+  ? A
+  : [];
+
+/** The built-in English strings. Always registered; the last fallback. */
+export const en: Translation = {
+  $code: 'en',
+  $dir: 'ltr',
+  close: 'Close',
+  clearEntry: 'Clear entry',
+  loading: 'Loading',
+  nextMonth: 'Next month',
+  previousMonth: 'Previous month',
+  rowsPerPage: 'Rows per page',
+  selectedCount: (count) => (count === 1 ? '1 item selected' : `${count} items selected`),
+};
+
+const translations = new Map<string, Translation>([['en', en]]);
+const subscribers = new Set<ReactiveControllerHost>();
+let observer: MutationObserver | undefined;
+
+const notify = () => subscribers.forEach((host) => host.requestUpdate());
+
+/**
+ * Registers one or more translations and re-renders every connected component. Registering
+ * a code again replaces the earlier translation.
+ *
+ * ```ts
+ * import de from '@heliumui/ui/translations/de.js';
+ * registerTranslation(de);
+ * ```
+ *
+ * @param translation - Translations to add, keyed by `$code` (case-insensitive).
+ */
+export function registerTranslation(...translation: Translation[]): void {
+  for (const t of translation) translations.set(t.$code.toLowerCase(), t);
+  notify();
+}
+
+/**
+ * Finds the translation for `lang`: exact tag (`de-CH`), then the language (`de`), then
+ * English.
+ *
+ * @param lang - A BCP 47 language tag.
+ */
+export function getTranslation(lang: string): Translation {
+  const code = lang.toLowerCase();
+  return translations.get(code) ?? translations.get(code.split('-')[0]!) ?? en;
+}
+
+const formatters = new Map<string, unknown>();
+
+/** Returns a cached `Intl` formatter for the constructor, locale and options. */
+function cached<T>(
+  Ctor: new (locale: string, options?: object) => T,
+  locale: string,
+  options?: object,
+): T {
+  const key = `${Ctor.name}|${locale}|${JSON.stringify(options ?? {})}`;
+  let formatter = formatters.get(key) as T | undefined;
+  if (!formatter) {
+    formatter = new Ctor(locale, options);
+    formatters.set(key, formatter);
+  }
+  return formatter;
+}
+
+/** Plain ISO dates (`2026-11-26`) are local dates, not UTC midnight, to avoid a day shift. */
+function toDate(value: Date | string): Date {
+  const plain = typeof value === 'string' && /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  return plain ? new Date(+plain[1]!, +plain[2]! - 1, +plain[3]!) : new Date(value);
+}
+
+/** Walks `node` and its ancestors, crossing shadow boundaries to the host. */
+function* ancestors(node: Node | null): Generator<Element> {
+  while (node) {
+    if (node instanceof Element) yield node;
+    node = node instanceof ShadowRoot ? node.host : node.parentNode;
+  }
+}
+
+/**
+ * Localises a component: language, direction, translated strings and cached `Intl`
+ * formatters. The host re-renders when `<html lang>` or `<html dir>` changes, or when a
+ * translation is registered.
+ *
+ * ```ts
+ * readonly #localize = new LocalizeController(this);
+ * render() {
+ *   return html`<button aria-label=${this.#localize.term('close')}>${close()}</button>`;
+ * }
+ * ```
+ */
+export class LocalizeController implements ReactiveController {
+  readonly #host: ReactiveControllerHost & HTMLElement;
+
+  /** @param host - The component. */
+  constructor(host: ReactiveControllerHost & HTMLElement) {
+    this.#host = host;
+    host.addController(this);
+  }
+
+  /**
+   * The nearest `lang` attribute, crossing shadow boundaries, else `<html lang>`, else `en`.
+   */
+  get lang(): string {
+    for (const el of ancestors(this.#host)) {
+      const lang = el.getAttribute('lang');
+      if (lang) return lang;
+    }
+    return document.documentElement.lang || 'en';
+  }
+
+  /**
+   * The host's direction. Uses `:dir()`, which inherits through shadow roots and resolves
+   * `dir="auto"`. Engines without `:dir()` fall back to the nearest `dir` attribute.
+   */
+  get dir(): 'ltr' | 'rtl' {
+    try {
+      return this.#host.matches(':dir(rtl)') ? 'rtl' : 'ltr';
+    } catch {
+      for (const el of ancestors(this.#host)) {
+        const dir = el.getAttribute('dir');
+        if (dir === 'rtl' || dir === 'ltr') return dir;
+      }
+      return 'ltr';
+    }
+  }
+
+  /**
+   * A translated string: `de-CH`, then `de`, then English. Function entries are called
+   * with `args`.
+   *
+   * @param key - The translation key.
+   * @param args - Arguments for keys whose value is a function, for example a count.
+   */
+  term<K extends TranslationKey>(key: K, ...args: TranslationArgs<K>): string {
+    const value = getTranslation(this.lang)[key] ?? en[key];
+    return typeof value === 'function' ? (value as (...a: unknown[]) => string)(...args) : value;
+  }
+
+  /**
+   * Formats a date. Plain ISO dates (`2026-11-26`) are read as local dates.
+   *
+   * @param value - A `Date` or an ISO 8601 string.
+   * @param options - `Intl.DateTimeFormat` options.
+   */
+  date(value: Date | string, options?: Intl.DateTimeFormatOptions): string {
+    return cached(Intl.DateTimeFormat, this.lang, options).format(toDate(value));
+  }
+
+  /**
+   * Formats a number.
+   *
+   * @param value - The number.
+   * @param options - `Intl.NumberFormat` options.
+   */
+  number(value: number, options?: Intl.NumberFormatOptions): string {
+    return cached(Intl.NumberFormat, this.lang, options).format(value);
+  }
+
+  /**
+   * Formats a relative time, for example "in 3 days".
+   *
+   * @param value - Amount; negative values are in the past.
+   * @param unit - The unit.
+   * @param options - `Intl.RelativeTimeFormat` options. Default `{ numeric: 'auto' }`.
+   */
+  relativeTime(
+    value: number,
+    unit: Intl.RelativeTimeFormatUnit,
+    options: Intl.RelativeTimeFormatOptions = { numeric: 'auto' },
+  ): string {
+    return cached(Intl.RelativeTimeFormat, this.lang, options).format(value, unit);
+  }
+
+  hostConnected(): void {
+    subscribers.add(this.#host);
+    if (!observer) {
+      // One observer per page, only while a localised component is connected.
+      observer = new MutationObserver(notify);
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['lang', 'dir'],
+      });
+    }
+  }
+
+  hostDisconnected(): void {
+    subscribers.delete(this.#host);
+    if (!subscribers.size) {
+      observer?.disconnect();
+      observer = undefined;
+    }
+  }
+}
+
+const ACCENTS: Record<string, string> = {
+  a: 'á',
+  b: 'ƀ',
+  c: 'ĉ',
+  d: 'ď',
+  e: 'é',
+  f: 'ƒ',
+  g: 'ĝ',
+  h: 'ĥ',
+  i: 'í',
+  j: 'ĵ',
+  k: 'ķ',
+  l: 'ĺ',
+  n: 'ñ',
+  o: 'ö',
+  r: 'ŕ',
+  s: 'ş',
+  t: 'ţ',
+  u: 'ü',
+  w: 'ŵ',
+  y: 'ý',
+  z: 'ž',
+  A: 'Á',
+  C: 'Ĉ',
+  D: 'Ď',
+  E: 'É',
+  G: 'Ĝ',
+  H: 'Ĥ',
+  I: 'Í',
+  J: 'Ĵ',
+  L: 'Ĺ',
+  N: 'Ñ',
+  O: 'Ö',
+  R: 'Ŕ',
+  S: 'Ş',
+  T: 'Ţ',
+  U: 'Ü',
+  W: 'Ŵ',
+  Y: 'Ý',
+  Z: 'Ž',
+};
+
+/**
+ * Pseudo-localises `text`: accents every letter, pads it by about 40% and brackets it
+ * (`Close` → `[Ĉĺöşé ··]`), so clipped or hard-coded strings stand out (FR-I18N-5).
+ *
+ * @param text - The source string.
+ */
+export function pseudoLocalize(text: string): string {
+  const accented = text.replace(/[a-zA-Z]/g, (ch) => ACCENTS[ch] ?? ch);
+  const padding = '·'.repeat(Math.max(1, Math.ceil(text.length * 0.4)));
+  return `[${accented} ${padding}]`;
+}
+
+/**
+ * Builds a pseudo-locale translation from `base` (default English) by running every string
+ * and every string function through {@link pseudoLocalize}. Storybook's locale toolbar
+ * registers it and sets `lang="en-XA"`.
+ *
+ * ```ts
+ * registerTranslation(createPseudoTranslation());
+ * document.documentElement.lang = 'en-XA';
+ * ```
+ *
+ * @param base - The translation to transform.
+ * @param code - The language tag to register it under. Default `en-XA`.
+ */
+export function createPseudoTranslation(base: Translation = en, code = 'en-XA'): Translation {
+  const out: Record<string, unknown> = { $code: code, $dir: base.$dir };
+  for (const [key, value] of Object.entries(base)) {
+    if (key.startsWith('$')) continue;
+    out[key] =
+      typeof value === 'function'
+        ? (...args: unknown[]) => pseudoLocalize((value as (...a: unknown[]) => string)(...args))
+        : pseudoLocalize(value as string);
+  }
+  return out as unknown as Translation;
+}

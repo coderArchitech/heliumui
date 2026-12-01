@@ -974,7 +974,7 @@ Defining twice never throws. In dev builds, a version mismatch warns once with a
 | Custom prefix | `customElements.define('acme-button', class extends UiButton {})` using `@acme/ui/button/class` | Two library versions on one page in browsers without scoped registries |
 | Scoped registry | Define into a `CustomElementRegistry` attached to a shadow root | Micro-frontends in browsers that support scoped registries |
 
-Custom-prefix registration needs a subclass, because one constructor can be defined only once per registry. A helper `defineWithPrefix('acme', [UiButton, UiInput])` does this for a list of classes.
+Custom-prefix registration needs a subclass, because one constructor can be defined only once per registry. A helper `defineWithPrefix('acme', [UiButton, UiInput])` does this for a list of classes. *Implemented (P0-27) as a record, `defineWithPrefix('acme', { button: UiButton, input: UiInput })`, because minified class names give no reliable tag; see `docs/contributing/packages.md`.*
 
 **Scoped registry example (micro-frontend shell)**
 

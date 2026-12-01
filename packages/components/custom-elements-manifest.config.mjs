@@ -1,0 +1,34 @@
+// Custom Elements Manifest analyzer config for @heliumui/ui (TDD §14), read by `pnpm codegen`
+// (packages/codegen). The analyzer fields have the shape `cem analyze` expects; `codegen` holds
+// the generator options. Output plugins (JSX, VS Code, JetBrains) run as generators after the
+// completeness check rather than as analyzer plugins; see docs/contributing/codegen.md.
+import { heliumuiTagsPlugin, typeParserPlugin } from 'codegen';
+
+export default {
+  globs: ['src/**/*.ts'],
+  exclude: ['src/**/*.test.ts', 'src/**/*.stories.ts', 'src/**/*.styles.ts', 'src/autoload.ts', 'src/autoloader.ts'],
+  litelement: true,
+  outdir: '.',
+  plugins: [
+    typeParserPlugin(), // expands type aliases into readable unions (`parsedType`)
+    heliumuiTagsPlugin(), // @status, @since, @size, @model, @reserve, keyboard maps, define()
+  ],
+  codegen: {
+    tagPrefix: 'ui-',
+    sizeLimit: {
+      file: '.size-limit.json',
+      tiers: { simple: '1.5 kB', medium: '4 kB', complex: '20 kB' },
+      runtime: '7 kB',
+      all: '45 kB',
+      extra: [
+        // CSS is measured as a file (brotli), not bundled.
+        {
+          name: 'tokens: light theme',
+          path: 'packages/tokens/dist/light.css',
+          limit: '6 kB',
+          rolldown: false,
+        },
+      ],
+    },
+  },
+};

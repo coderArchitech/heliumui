@@ -17,6 +17,12 @@ What runs where, plus the decisions this repo made where the TDD (§4, §9, §26
 | `pnpm new:component` | Prints a notice until the plop generator lands (P0-20) |
 | `pnpm dev` | `turbo run dev --filter=docs...`; needs `apps/docs` (Storybook) to exist |
 
+## Catalog versions and `minimumReleaseAge`
+
+`pnpm-workspace.yaml` skips npm versions younger than 3 days. A catalog range whose only matching versions are newer than that cannot install. `vite` is `^8.3.8` rather than `^8.4.0` for this reason: 8.4.0 came out on 2026-11-26. The `^` range moves to 8.4.x by itself once it is old enough.
+
+The Vitest packages are pinned to `4.1.12` (`@vitest/browser-playwright`, `@vitest/coverage-istanbul`), because they must match `vitest` exactly. Vitest 5 is out, but the TDD (§21) and the catalog use 4.
+
 ## Turborepo remote cache (Vercel)
 
 `turbo.json` holds no remote-cache settings. Turborepo reads the credentials from the environment, so nothing secret is committed:

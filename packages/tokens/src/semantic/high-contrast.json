@@ -1,0 +1,235 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "default": {
+        "$description": "Page and default container background.",
+        "$value": "{color.white}"
+      },
+      "raised": {
+        "$description": "Cards and panels above the page.",
+        "$value": "{color.white}"
+      },
+      "sunken": {
+        "$description": "Wells, table headers, inset areas.",
+        "$value": "{color.neutral.50}"
+      },
+      "overlay": {
+        "$description": "Popovers, menus, dialogs.",
+        "$value": "{color.white}"
+      },
+      "inverse": {
+        "$description": "Tooltips and other inverted surfaces.",
+        "$value": "{color.black}"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{color.black}"
+      },
+      "muted": {
+        "$description": "Secondary text, hints, placeholders.",
+        "$value": "{color.neutral.800}"
+      },
+      "disabled": {
+        "$description": "Disabled text. Exempt from WCAG contrast minimums, so not in pairs.json.",
+        "$value": "{color.neutral.600}"
+      },
+      "inverse": {
+        "$description": "Text on surface.inverse.",
+        "$value": "{color.white}"
+      },
+      "link": {
+        "$value": "{color.brand.800}"
+      },
+      "link-hover": {
+        "$value": "{color.brand.900}"
+      },
+      "danger": {
+        "$value": "{color.red.800}"
+      },
+      "success": {
+        "$value": "{color.green.800}"
+      },
+      "warning": {
+        "$value": "{color.amber.800}"
+      },
+      "info": {
+        "$value": "{color.blue.800}"
+      }
+    },
+    "border": {
+      "default": {
+        "$description": "Control borders: meets 3:1 against surfaces (WCAG 1.4.11).",
+        "$value": "{color.neutral.800}"
+      },
+      "subtle": {
+        "$description": "Decorative dividers. Not a UI boundary, so not in pairs.json.",
+        "$value": "{color.neutral.600}"
+      },
+      "strong": {
+        "$value": "{color.black}"
+      },
+      "danger": {
+        "$description": "Invalid control border.",
+        "$value": "{color.red.800}"
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{color.brand.800}"
+        },
+        "bg-hover": {
+          "$value": "{color.brand.900}"
+        },
+        "bg-active": {
+          "$value": "{color.brand.950}"
+        },
+        "fg": {
+          "$value": "{color.white}"
+        }
+      },
+      "secondary": {
+        "bg": {
+          "$value": "{color.white}"
+        },
+        "bg-hover": {
+          "$value": "{color.neutral.100}"
+        },
+        "bg-active": {
+          "$value": "{color.neutral.150}"
+        },
+        "fg": {
+          "$value": "{color.black}"
+        },
+        "border": {
+          "$value": "{color.neutral.950}"
+        }
+      },
+      "ghost": {
+        "bg-hover": {
+          "$value": "{color.neutral.100}"
+        },
+        "bg-active": {
+          "$value": "{color.neutral.150}"
+        },
+        "fg": {
+          "$value": "{color.black}"
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{color.red.800}"
+        },
+        "bg-hover": {
+          "$value": "{color.red.900}"
+        },
+        "bg-active": {
+          "$value": "{color.red.950}"
+        },
+        "fg": {
+          "$value": "{color.white}"
+        }
+      }
+    },
+    "control": {
+      "bg": {
+        "$description": "Input, select and textarea fields.",
+        "$value": "{color.white}"
+      },
+      "bg-disabled": {
+        "$value": "{color.neutral.100}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$description": "Focus outline: meets 3:1 against every surface.",
+        "$value": "{color.brand.900}"
+      }
+    },
+    "selection": {
+      "bg": {
+        "$description": "Selected rows, options and items.",
+        "$value": "{color.brand.800}"
+      },
+      "fg": {
+        "$value": "{color.white}"
+      }
+    },
+    "feedback": {
+      "danger": {
+        "bg": {
+          "$description": "Alert, banner and badge backgrounds.",
+          "$value": "{color.white}"
+        },
+        "border": {
+          "$value": "{color.red.800}"
+        },
+        "fg": {
+          "$value": "{color.red.900}"
+        }
+      },
+      "success": {
+        "bg": {
+          "$value": "{color.white}"
+        },
+        "border": {
+          "$value": "{color.green.800}"
+        },
+        "fg": {
+          "$value": "{color.green.900}"
+        }
+      },
+      "warning": {
+        "bg": {
+          "$value": "{color.white}"
+        },
+        "border": {
+          "$value": "{color.amber.800}"
+        },
+        "fg": {
+          "$value": "{color.amber.900}"
+        }
+      },
+      "info": {
+        "bg": {
+          "$value": "{color.white}"
+        },
+        "border": {
+          "$value": "{color.blue.800}"
+        },
+        "fg": {
+          "$value": "{color.blue.900}"
+        }
+      }
+    },
+    "backdrop": {
+      "$description": "Modal backdrop.",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.215, 0.015, 260],
+        "alpha": 0.5
+      }
+    }
+  },
+  "focus": {
+    "ring-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    }
+  },
+  "elevation": {
+    "raised": {
+      "$type": "shadow",
+      "$value": "{elevation.1}"
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": "{elevation.3}"
+    }
+  }
+}

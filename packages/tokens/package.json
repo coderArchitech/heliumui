@@ -1,0 +1,44 @@
+{
+  "name": "@heliumui/tokens",
+  "version": "0.0.0",
+  "description": "Design tokens for heliumui: theme CSS (light, dark, high contrast), density, TypeScript constants, Figma variables, a Tailwind v4 theme and runtime brand themes.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./brand": {
+      "types": "./dist/brand.d.ts",
+      "default": "./dist/brand.js"
+    },
+    "./all.css": "./dist/all.css",
+    "./light.css": "./dist/light.css",
+    "./dark.css": "./dist/dark.css",
+    "./high-contrast.css": "./dist/high-contrast.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./figma-variables.json": "./dist/figma-variables.json",
+    "./tokens.docs.json": "./dist/tokens.docs.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/*.tsbuildinfo"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts && tsc -p tsconfig.build.json && publint --strict",
+    "test": "node scripts/check-contrast.ts && node --test \"test/**/*.test.ts\"",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "publint": "^0.3.25",
+    "style-dictionary": "^5.8.0",
+    "typescript": "catalog:"
+  }
+}

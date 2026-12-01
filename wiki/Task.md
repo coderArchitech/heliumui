@@ -24,7 +24,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 8 |
+| Phase 0 – Platform and spikes | 45 | 16 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 12 | 1 |
@@ -73,7 +73,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | P0-15 | Add `tsconfig.base.json` with project references, and a `tsconfig.build.json` per package | §4 | P0-13 | DONE | Convention in docs/contributing/packages.md |
 | P0-16 | Add ESLint (`lit-a11y`, banned unsafe APIs), Stylelint (`postcss-lit`, logical properties, strict colour values), commitlint, Prettier | §9, §26, §27 | P0-13 | DONE | ESLint 9 (now EOL; consider 10), Stylelint 17 |
 | P0-17 | Add a lint script for package dependency rules (core → only `lit`, no cycles, no imports from `apps/` or `tools/`) | §4 | P0-13 | DONE | `tools/check-deps`, run by `pnpm lint` |
-| P0-18 | Set up the Vite 8 library build: unbundled ESM, `tsc` declarations, `publint`, `development` export condition for `env` | §5 | P0-15 | TODO | |
+| P0-18 | Set up the Vite 8 library build: unbundled ESM, `tsc` declarations, `publint`, `development` export condition for `env` | §5 | P0-15 | DONE | Core imports `#env` (package `imports`) so the `development` condition works unbundled |
 | P0-19 | Set up the CDN build (`vite.cdn.config.ts`) and the autoloader | §5 | P0-18 | TODO | |
 | P0-20 | Add a plop generator for `pnpm new:component` (class, styles, define, test, story, MDX, exports entry, size tier) | §27 | P0-33 | TODO | |
 | P0-21 | Add a PR template (review checklist), an RFC discussion template and `CODEOWNERS` | §27 | – | DONE | Placeholder CODEOWNERS teams; create Discussion category `rfc` |
@@ -82,17 +82,17 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| P0-22 | Write DTCG token sources: primitive, semantic (light, dark, high contrast), density, `pairs.json` | §6 | P0-13 | TODO | |
-| P0-23 | Set up the Style Dictionary build: theme CSS in `@layer ui.tokens`, `tokens.ts`, Figma variables, Tailwind v4, `tokens.docs.json` | §6 | P0-22 | TODO | |
-| P0-24 | Add the contrast check (`tools/check-contrast.ts`, 4.5:1 text, 3:1 UI) to the tokens `test` task | §6 | P0-23 | TODO | |
-| P0-25 | Add runtime brand themes and the reduced-motion token overrides | §6 | P0-23 | TODO | |
+| P0-22 | Write DTCG token sources: primitive, semantic (light, dark, high contrast), density, `pairs.json` | §6 | P0-13 | DONE | Densities compact/comfortable/spacious; palette needs design sign-off |
+| P0-23 | Set up the Style Dictionary build: theme CSS in `@layer ui.tokens`, `tokens.ts`, Figma variables, Tailwind v4, `tokens.docs.json` | §6 | P0-22 | DONE | Style Dictionary 5.8; Figma and Tailwind outputs not yet tried in the real tools |
+| P0-24 | Add the contrast check (`tools/check-contrast.ts`, 4.5:1 text, 3:1 UI) to the tokens `test` task | §6 | P0-23 | DONE | Lives in `packages/tokens/scripts` (packages may not depend on tools); high contrast uses 7:1 / 4.5:1 |
+| P0-25 | Add runtime brand themes and the reduced-motion token overrides | §6 | P0-23 | DONE | `@heliumui/tokens/brand`; brand entry may exceed the ~1.5 KB budget, measure in P0-34 |
 
 ### 0.5 Core runtime (`@acme/ui-core`)
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| P0-26 | `UiElement` base class (`baseStyles`, `emit()`, `warn()`, `version`) and the `env` dev/prod split | §7 | P0-18 | TODO | |
-| P0-27 | `define()` with version guard, `defineWithPrefix()`, global version registry | §13 | P0-26 | TODO | |
+| P0-26 | `UiElement` base class (`baseStyles`, `emit()`, `warn()`, `version`) and the `env` dev/prod split | §7 | P0-18 | DONE | |
+| P0-27 | `define()` with version guard, `defineWithPrefix()`, global version registry | §13 | P0-26 | DONE | `defineWithPrefix` takes a record (TDD §13, ADR-004 updated) |
 | P0-28 | `FormAssociated` mixin over `ElementInternals` and the `focusFirstInvalid()` helper | §10 | P0-26 | TODO | |
 | P0-29 | `HasSlotController`, `focusRing()` style helper, internal glyph template functions (`icons/*`) | §7, §9 | P0-26 | TODO | |
 | P0-30 | `OverlayController`, `PresenceController` and lazy `position-fallback` (≤ 1.5 KB) | §11 | P0-26 | TODO | |
@@ -114,7 +114,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| P0-39 | Vitest 4 config: `node`, `browser` (Chromium, Firefox, WebKit) and `storybook` projects; istanbul coverage 90/85; `fixture()` and `testKeyboardMap()` helpers | §21 | P0-14 | TODO | |
+| P0-39 | Vitest 4 config: `node`, `browser` (Chromium, Firefox, WebKit) and `storybook` projects; istanbul coverage 90/85; `fixture()` and `testKeyboardMap()` helpers | §21 | P0-14 | DONE | `storybook` project added with P0-40; helpers in `tools/test` (`test-utils`); tokens keep `node --test` |
 | P0-40 | Storybook 10 app (`apps/docs`): manifest args, theme/density/dir/locale toolbar, a11y as errors | §22 | P0-23, P0-33 | TODO | |
 | P0-41 | Custom doc blocks: `FrameworkTabs`, `ApiTables`, `KeyboardTable`, `StatusBadge`, `SizeBadge`, `TokenTable`; MDX completeness check | §22 | P0-40 | TODO | |
 | P0-42 | Vercel project: PR previews with `turbo-ignore`, production deploys only from the release workflow | §22 | P0-40 | TODO | |

@@ -1,0 +1,10 @@
+{
+  "name": "fixture-ui",
+  "version": "1.2.3",
+  "private": true,
+  "description": "Codegen test fixture: a components package with two elements. Not a workspace package.",
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json"
+  }
+}
