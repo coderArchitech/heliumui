@@ -34,6 +34,8 @@ This TDD explains how to build v1.0 of the library described in the PRD. It cove
 | Tag prefix `ui-` (`<ui-button>`, CSS layer `ui.*`, events `ui-*`) | unchanged: `ui-` |
 | Example consumer prefix `acme` in §13 (`defineWithPrefix('acme', …)`) | unchanged: it is an example of a consumer's own prefix |
 
+**Implementation notes.** Where the code differs from a code sample or decision in this document, the reason is recorded next to the code: `docs/contributing/` (`packages.md`, `core.md`, `codegen.md`, `testing.md`, `tooling.md`, `releasing.md`), package READMEs, `docs/adr/` and `docs/spikes/`. The Notes column of `wiki/Task.md` summarises each one.
+
 **In scope:** all P0 and P1 requirements in the PRD, plus the infrastructure behind them: repo, build, codegen, tests, docs, CI/CD and releases.
 
 **Out of scope:** the internals of individual P2 components (the patterns here still apply), the Figma kit, and consumer application architecture.

@@ -26,7 +26,11 @@ export interface AnalyzerConfig {
   litelement?: boolean;
   /** Ignored here: codegen decides where outputs go. Kept so the file also works with `cem analyze`. */
   outdir?: string;
-  plugins?: Plugin[];
+  /**
+   * Analyzer plugins. Typed loosely: plugin factories such as `typeParserPlugin()` may return
+   * `undefined` (when skipped), and their hook parameter types differ from the analyzer's.
+   */
+  plugins?: readonly unknown[];
   /** The analyzer CLI hook. Ignored here: `analyze()` always builds a type-checked program. */
   overrideModuleCreation?: unknown;
   /** tsconfig used for the type checker (type-parser plugin). Default `tsconfig.json`. */
@@ -65,7 +69,10 @@ export function analyze(packageDir: string, config: AnalyzerConfig): Manifest {
         return source as unknown as SourceFile;
       });
     }
-    const plugins = [...(config.litelement ? litPlugin() : []), ...(config.plugins ?? [])];
+    const plugins = [
+      ...(config.litelement ? litPlugin() : []),
+      ...((config.plugins ?? []).filter(Boolean) as Plugin[]),
+    ];
     const manifest = create({ modules, plugins, context: { dev: false } });
     return normalizePaths(manifest, dir);
   } finally {

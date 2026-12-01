@@ -25,7 +25,9 @@ afterEach(() => {
 
 describe('autoload()', () => {
   test('loads modules for undefined tags already in the document, once per module', () => {
-    add('<ui-al-one></ui-al-one><ui-al-one></ui-al-one><ui-al-two></ui-al-two><ui-al-three></ui-al-three>');
+    add(
+      '<ui-al-one></ui-al-one><ui-al-one></ui-al-one><ui-al-two></ui-al-two><ui-al-three></ui-al-three>',
+    );
     const load = vi.fn(() => Promise.resolve());
     stop = autoload({ tags, load });
     expect(load.mock.calls).toEqual([['one'], ['two']]);

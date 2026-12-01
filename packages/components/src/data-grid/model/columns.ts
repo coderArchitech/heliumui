@@ -1,0 +1,71 @@
+/**
+ * Column state: display order, visibility, pinning and widths.
+ *
+ * @module
+ */
+import type { ColumnDef, ColumnLayout, GridState } from './types.js';
+
+/** Default column width in pixels when neither state nor definition sets one. */
+export const DEFAULT_COLUMN_WIDTH = 150;
+
+/**
+ * Splits the visible columns into pinned-start, unpinned and pinned-end groups. Within each
+ * group columns follow `state.columnOrder`; ids not listed there follow in definition order.
+ */
+export function layoutColumns<Row>(
+  columns: readonly ColumnDef<Row>[],
+  state: Pick<GridState, 'columnOrder' | 'columnVisibility' | 'columnPinning'>,
+): ColumnLayout<Row> {
+  const byId = new Map(columns.map((c) => [c.id, c]));
+  const ordered: ColumnDef<Row>[] = [];
+  const seen = new Set<string>();
+  for (const id of state.columnOrder) {
+    const column = byId.get(id);
+    if (column && !seen.has(id)) {
+      ordered.push(column);
+      seen.add(id);
+    }
+  }
+  for (const column of columns) if (!seen.has(column.id)) ordered.push(column);
+
+  const start: ColumnDef<Row>[] = [];
+  const center: ColumnDef<Row>[] = [];
+  const end: ColumnDef<Row>[] = [];
+  for (const column of ordered) {
+    if (state.columnVisibility[column.id] === false) continue;
+    const pin = column.id in state.columnPinning ? state.columnPinning[column.id] : column.pinned;
+    (pin === 'start' ? start : pin === 'end' ? end : center).push(column);
+  }
+  return { start, center, end, all: [...start, ...center, ...end] };
+}
+
+/** Width of a column: the user's width or the definition's, clamped to `minWidth`/`maxWidth`. */
+export function columnWidth<Row>(
+  column: ColumnDef<Row>,
+  widths: GridState['columnWidths'],
+): number {
+  const width = widths[column.id] ?? column.width ?? DEFAULT_COLUMN_WIDTH;
+  return Math.min(column.maxWidth ?? Infinity, Math.max(column.minWidth ?? 0, width));
+}
+
+/**
+ * Moves column `id` to `toIndex` in the full display order (all columns, hidden ones included),
+ * returning the new `columnOrder`.
+ */
+export function moveColumn<Row>(
+  columns: readonly ColumnDef<Row>[],
+  order: readonly string[],
+  id: string,
+  toIndex: number,
+): readonly string[] {
+  const full = layoutColumns(columns, {
+    columnOrder: order,
+    columnVisibility: {},
+    columnPinning: Object.fromEntries(columns.map((c) => [c.id, false as const])),
+  }).all.map((c) => c.id);
+  const from = full.indexOf(id);
+  if (from === -1) return order;
+  full.splice(from, 1);
+  full.splice(Math.max(0, Math.min(toIndex, full.length)), 0, id);
+  return full;
+}

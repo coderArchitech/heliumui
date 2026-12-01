@@ -11,7 +11,7 @@ import type {
   Export,
   JavaScriptModule,
   Package,
-} from 'custom-elements-manifest/schema';
+} from 'custom-elements-manifest/schema.js';
 
 export type { CustomElementDeclaration, CustomElementExport, JavaScriptModule, Package };
 

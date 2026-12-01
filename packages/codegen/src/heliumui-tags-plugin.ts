@@ -18,7 +18,7 @@
  * @module
  */
 import type * as TS from 'typescript';
-import type { JavaScriptModule } from 'custom-elements-manifest/schema';
+import type { JavaScriptModule } from 'custom-elements-manifest/schema.js';
 
 import { resolveModuleOrPackageSpecifier } from '@custom-elements-manifest/analyzer/src/utils/index.js';
 
@@ -98,8 +98,7 @@ function hasExportModifier(ts: Ts, node: TS.VariableStatement): boolean {
 
 function findClass(moduleDoc: JavaScriptModule, name: string): ElementDoc | undefined {
   return moduleDoc.declarations?.find((d) => d.kind === 'class' && d.name === name) as
-    | ElementDoc
-    | undefined;
+    ElementDoc | undefined;
 }
 
 export function heliumuiTagsPlugin(options: HeliumTagsOptions = {}) {
@@ -183,7 +182,11 @@ export function heliumuiTagsPlugin(options: HeliumTagsOptions = {}) {
       );
       for (const klass of elements) {
         const ref = keyboardRefs.get(klass);
-        const match = ref ? docs.find((d) => d.name === ref) : docs.length === 1 ? docs[0] : undefined;
+        const match = ref
+          ? docs.find((d) => d.name === ref)
+          : docs.length === 1
+            ? docs[0]
+            : undefined;
         if (match) klass.keyboardMap = match;
       }
     },

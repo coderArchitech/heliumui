@@ -27,15 +27,19 @@ if (result.problems.length > 0) {
 } else if (values.check) {
   if (result.stale.length > 0) {
     for (const file of result.stale) console.error(`✖ stale: ${file}`);
-    console.error(`\ncodegen: ${result.stale.length} generated file(s) out of date. Run \`pnpm codegen\` and commit the result.`);
+    console.error(
+      `\ncodegen: ${result.stale.length} generated file(s) out of date. Run \`pnpm codegen\` and commit the result.`,
+    );
     process.exitCode = 1;
   } else {
-    console.log(`codegen: ${result.files.filter((f) => f.committed).length} generated file(s) up to date.`);
+    console.log(
+      `codegen: ${result.files.filter((f) => f.committed).length} generated file(s) up to date.`,
+    );
   }
 } else {
-  const elements = result.manifest.modules.flatMap((m) => m.declarations ?? []).filter(
-    (d) => 'customElement' in d && d.customElement,
-  ).length;
+  const elements = result.manifest.modules
+    .flatMap((m) => m.declarations ?? [])
+    .filter((d) => 'customElement' in d && d.customElement).length;
   console.log(`codegen: ${elements} element(s); wrote ${result.files.length} file(s):`);
   for (const file of result.files) console.log(`  ${rel(file.path)}`);
 }

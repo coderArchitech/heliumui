@@ -3,6 +3,7 @@
   "tasks": {
     "build": { "dependsOn": ["^build"], "outputs": ["dist/**", "cdn/**"] },
     "codegen": { "dependsOn": ["build"], "outputs": ["custom-elements.json", "generated/**"] },
+    "codegen:check": { "cache": false },
     "typecheck": { "dependsOn": ["^build", "codegen"] },
     "lint": {},
     "test": { "dependsOn": ["^build", "codegen"], "outputs": ["coverage/**"] },

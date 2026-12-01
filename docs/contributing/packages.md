@@ -55,7 +55,7 @@ Turborepo runs a task only in packages that define a script of that name (TDD §
 | Script | Typical command |
 | --- | --- |
 | `build` | `vite build && tsc -p tsconfig.build.json` |
-| `codegen` | Manifest and generated files (P0-33) |
+| `codegen` | Manifest and generated files ([codegen.md](codegen.md)) |
 | `typecheck` | `tsc -p tsconfig.json` |
 | `lint` | `eslint . && stylelint "src/**/*.styles.ts" --allow-empty-input`, plus `publint --strict` in published packages |
 | `test` | `vitest run --root ../.. packages/<dir>/` (root config, see [testing.md](testing.md)), or `node --test` for tool packages |
@@ -76,10 +76,10 @@ Turborepo's `test` task declares `coverage/**` as outputs. A package that writes
 
 ### Exports
 
-The exports maps are written by hand for now. P0-34 generates them from the component list.
+`@heliumui/core`'s exports map is written by hand. `@heliumui/ui`'s is generated from the component list by `pnpm codegen` (P0-34, [codegen.md](codegen.md)); do not edit its `exports`, `sideEffects`, `files`, `customElements` or `web-types` fields.
 
 - `@heliumui/core`: `.` (`UiElement`, `KeyboardMap` types and the runtime modules), one subpath per module (`./announce`, `./define`, `./form-associated`, `./has-slot`, `./icons`, `./localize`, `./overlay`, `./position-fallback`, `./presence`, `./resize`, `./styles`), `./env`, `./package.json`. `sideEffects: false`. What each module does: [core.md](core.md).
-- `@heliumui/ui`: `.` (an empty placeholder until the first component) and `./package.json`. `sideEffects` and `files` are as in TDD §5. The `customElements` and `web-types` fields, and the `./custom-elements.json` and `./jsx` exports, are left out until codegen (P0-33, P0-34) creates those files, because publint fails on missing targets.
+- `@heliumui/ui`: `.`, `./<name>` and `./<name>/class` per component, `./styles/global.css`, `./custom-elements.json`, `./jsx`, `./svelte`, the IDE data files and `./package.json`; see [codegen.md](codegen.md#exports-map).
 
 ### Dev and production builds (`env`)
 

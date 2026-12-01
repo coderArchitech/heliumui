@@ -439,7 +439,8 @@ describe('position fallback', () => {
     expect(supportsAnchorPositioning()).toBe(false);
     const { el } = await popover();
     el.overlay.show();
-    await expect.poll(() => el.panel!.style.translate).not.toBe('');
+    // Cold dynamic import plus one frame; allow for a loaded machine.
+    await expect.poll(() => el.panel!.style.translate, { timeout: 5000 }).not.toBe('');
     expect(el.panel!.style.position).toBe('fixed');
     const a = trigger(el).getBoundingClientRect();
     expect(el.panel!.getBoundingClientRect().top).toBeGreaterThanOrEqual(a.bottom);

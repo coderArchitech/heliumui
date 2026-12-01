@@ -51,7 +51,10 @@ export function elementsOf(manifest: Manifest): { module: string; element: Eleme
   return out;
 }
 
-export function checkCompleteness(manifest: Manifest, options: CompletenessOptions = {}): Problem[] {
+export function checkCompleteness(
+  manifest: Manifest,
+  options: CompletenessOptions = {},
+): Problem[] {
   const prefix = options.tagPrefix ?? 'ui-';
   const problems: Problem[] = [];
   const definitions = new Map<string, string>();

@@ -1,0 +1,422 @@
+{
+  "menu": {
+    "category": "navigation",
+    "keywords": [
+      "hamburger",
+      "navigation",
+      "sidebar",
+      "toggle"
+    ]
+  },
+  "home": {
+    "category": "navigation",
+    "keywords": [
+      "house",
+      "start",
+      "dashboard",
+      "main"
+    ]
+  },
+  "layout-grid": {
+    "category": "navigation",
+    "keywords": [
+      "dashboard",
+      "apps",
+      "tiles",
+      "overview"
+    ]
+  },
+  "chevron-down": {
+    "category": "navigation",
+    "keywords": [
+      "expand",
+      "dropdown",
+      "open",
+      "caret"
+    ]
+  },
+  "chevron-up": {
+    "category": "navigation",
+    "keywords": [
+      "collapse",
+      "close",
+      "caret"
+    ]
+  },
+  "chevron-left": {
+    "category": "navigation",
+    "keywords": [
+      "back",
+      "previous",
+      "caret"
+    ],
+    "flip": true
+  },
+  "chevron-right": {
+    "category": "navigation",
+    "keywords": [
+      "forward",
+      "next",
+      "caret",
+      "breadcrumb"
+    ],
+    "flip": true
+  },
+  "arrow-left": {
+    "category": "navigation",
+    "keywords": [
+      "back",
+      "previous",
+      "direction"
+    ],
+    "flip": true
+  },
+  "arrow-right": {
+    "category": "navigation",
+    "keywords": [
+      "forward",
+      "next",
+      "direction"
+    ],
+    "flip": true
+  },
+  "arrow-up": {
+    "category": "navigation",
+    "keywords": [
+      "ascending",
+      "sort",
+      "direction"
+    ]
+  },
+  "arrow-down": {
+    "category": "navigation",
+    "keywords": [
+      "descending",
+      "sort",
+      "direction"
+    ]
+  },
+  "external-link": {
+    "category": "navigation",
+    "keywords": [
+      "open",
+      "new window",
+      "new tab",
+      "outbound"
+    ],
+    "flip": true
+  },
+  "more-horizontal": {
+    "category": "navigation",
+    "keywords": [
+      "ellipsis",
+      "overflow",
+      "options",
+      "menu"
+    ]
+  },
+  "more-vertical": {
+    "category": "navigation",
+    "keywords": [
+      "ellipsis",
+      "overflow",
+      "options",
+      "kebab"
+    ]
+  },
+  "log-out": {
+    "category": "navigation",
+    "keywords": [
+      "sign out",
+      "exit",
+      "leave"
+    ],
+    "flip": true
+  },
+  "plus": {
+    "category": "actions",
+    "keywords": [
+      "add",
+      "new",
+      "create"
+    ]
+  },
+  "minus": {
+    "category": "actions",
+    "keywords": [
+      "remove",
+      "subtract",
+      "collapse"
+    ]
+  },
+  "close": {
+    "category": "actions",
+    "keywords": [
+      "dismiss",
+      "cancel",
+      "clear",
+      "x"
+    ]
+  },
+  "check": {
+    "category": "actions",
+    "keywords": [
+      "done",
+      "confirm",
+      "selected",
+      "tick"
+    ]
+  },
+  "search": {
+    "category": "actions",
+    "keywords": [
+      "find",
+      "magnifier",
+      "lookup",
+      "query"
+    ]
+  },
+  "edit": {
+    "category": "actions",
+    "keywords": [
+      "pencil",
+      "write",
+      "modify",
+      "rename"
+    ]
+  },
+  "trash": {
+    "category": "actions",
+    "keywords": [
+      "delete",
+      "remove",
+      "bin",
+      "discard"
+    ]
+  },
+  "copy": {
+    "category": "actions",
+    "keywords": [
+      "duplicate",
+      "clipboard",
+      "clone"
+    ]
+  },
+  "download": {
+    "category": "actions",
+    "keywords": [
+      "export",
+      "save",
+      "get"
+    ]
+  },
+  "upload": {
+    "category": "actions",
+    "keywords": [
+      "import",
+      "send",
+      "attach"
+    ]
+  },
+  "refresh": {
+    "category": "actions",
+    "keywords": [
+      "reload",
+      "sync",
+      "retry",
+      "update"
+    ]
+  },
+  "filter": {
+    "category": "actions",
+    "keywords": [
+      "funnel",
+      "narrow",
+      "refine"
+    ]
+  },
+  "settings": {
+    "category": "actions",
+    "keywords": [
+      "preferences",
+      "options",
+      "sliders",
+      "configure",
+      "adjust"
+    ]
+  },
+  "save": {
+    "category": "actions",
+    "keywords": [
+      "floppy",
+      "store",
+      "persist"
+    ]
+  },
+  "link": {
+    "category": "actions",
+    "keywords": [
+      "url",
+      "chain",
+      "hyperlink",
+      "connect"
+    ]
+  },
+  "eye": {
+    "category": "actions",
+    "keywords": [
+      "show",
+      "view",
+      "visible",
+      "preview"
+    ]
+  },
+  "eye-off": {
+    "category": "actions",
+    "keywords": [
+      "hide",
+      "hidden",
+      "invisible",
+      "conceal"
+    ]
+  },
+  "info": {
+    "category": "status",
+    "keywords": [
+      "information",
+      "details",
+      "about",
+      "notice"
+    ]
+  },
+  "warning": {
+    "category": "status",
+    "keywords": [
+      "alert",
+      "caution",
+      "attention",
+      "triangle"
+    ]
+  },
+  "error": {
+    "category": "status",
+    "keywords": [
+      "danger",
+      "failure",
+      "invalid",
+      "critical"
+    ]
+  },
+  "success": {
+    "category": "status",
+    "keywords": [
+      "done",
+      "complete",
+      "valid",
+      "ok"
+    ]
+  },
+  "help": {
+    "category": "status",
+    "keywords": [
+      "question",
+      "support",
+      "faq",
+      "hint"
+    ]
+  },
+  "bell": {
+    "category": "status",
+    "keywords": [
+      "notification",
+      "alert",
+      "reminder"
+    ]
+  },
+  "file": {
+    "category": "files",
+    "keywords": [
+      "document",
+      "page",
+      "paper"
+    ]
+  },
+  "folder": {
+    "category": "files",
+    "keywords": [
+      "directory",
+      "project",
+      "collection"
+    ]
+  },
+  "attachment": {
+    "category": "files",
+    "keywords": [
+      "paperclip",
+      "attach",
+      "clip"
+    ]
+  },
+  "user": {
+    "category": "people",
+    "keywords": [
+      "person",
+      "account",
+      "profile",
+      "avatar"
+    ]
+  },
+  "users": {
+    "category": "people",
+    "keywords": [
+      "people",
+      "team",
+      "group",
+      "members"
+    ]
+  },
+  "mail": {
+    "category": "communication",
+    "keywords": [
+      "email",
+      "message",
+      "envelope",
+      "inbox"
+    ]
+  },
+  "calendar": {
+    "category": "time",
+    "keywords": [
+      "date",
+      "schedule",
+      "event",
+      "day"
+    ]
+  },
+  "clock": {
+    "category": "time",
+    "keywords": [
+      "time",
+      "history",
+      "pending",
+      "recent"
+    ]
+  },
+  "lock": {
+    "category": "security",
+    "keywords": [
+      "locked",
+      "secure",
+      "private",
+      "password"
+    ]
+  },
+  "unlock": {
+    "category": "security",
+    "keywords": [
+      "unlocked",
+      "open",
+      "public"
+    ]
+  }
+}

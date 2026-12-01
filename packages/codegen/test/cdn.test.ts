@@ -33,10 +33,11 @@ const read = (file: string) => readFileSync(join(outDir, file), 'utf8');
 describe('CDN build', () => {
   test('emits the autoloader and one entry per component directory', () => {
     expect(existsSync(join(outDir, 'autoloader.js'))).toBe(true);
-    expect(readdirSync(join(outDir, 'components')).filter((f) => f.endsWith('.js')).sort()).toEqual([
-      'cdn-badge.js',
-      'cdn-tabs.js',
-    ]);
+    expect(
+      readdirSync(join(outDir, 'components'))
+        .filter((f) => f.endsWith('.js'))
+        .sort(),
+    ).toEqual(['cdn-badge.js', 'cdn-tabs.js']);
   });
 
   test('bundles Lit and core into shared chunks instead of leaving bare imports', () => {
@@ -59,8 +60,12 @@ describe('CDN build', () => {
   test('bakes the tag → module map into the autoloader and resolves modules next to it', () => {
     const code = read('autoloader.js');
     // The minifier may print string values with any quote style.
-    const q = "['\"`]";
-    for (const [tag, dir] of [["ui-cdn-badge", "cdn-badge"], ["ui-cdn-tab", "cdn-tabs"], ["ui-cdn-tabs", "cdn-tabs"]]) {
+    const q = '[\'"`]';
+    for (const [tag, dir] of [
+      ['ui-cdn-badge', 'cdn-badge'],
+      ['ui-cdn-tab', 'cdn-tabs'],
+      ['ui-cdn-tabs', 'cdn-tabs'],
+    ]) {
       expect(code).toMatch(new RegExp(`${q}${tag}${q}:${q}${dir}${q}`));
     }
     expect(code).toContain('components/${');
@@ -72,9 +77,17 @@ describe('CDN build', () => {
 
   test('writes SRI hashes that match every script', () => {
     const sri = JSON.parse(read('sri.json')) as Record<string, string>;
-    expect(Object.keys(sri)).toEqual(expect.arrayContaining(['autoloader.js', 'components/cdn-badge.js', 'components/cdn-tabs.js']));
+    expect(Object.keys(sri)).toEqual(
+      expect.arrayContaining([
+        'autoloader.js',
+        'components/cdn-badge.js',
+        'components/cdn-tabs.js',
+      ]),
+    );
     for (const [file, hash] of Object.entries(sri)) {
-      const digest = createHash('sha384').update(readFileSync(join(outDir, file))).digest('base64');
+      const digest = createHash('sha384')
+        .update(readFileSync(join(outDir, file)))
+        .digest('base64');
       expect(hash).toBe(`sha384-${digest}`);
     }
   });

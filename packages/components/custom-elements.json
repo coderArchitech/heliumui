@@ -4,6 +4,1093 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/data-grid/model/columns.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "DEFAULT_COLUMN_WIDTH",
+          "type": {
+            "text": "number"
+          },
+          "default": "150",
+          "description": "Default column width in pixels when neither state nor definition sets one."
+        },
+        {
+          "kind": "function",
+          "name": "layoutColumns",
+          "return": {
+            "type": {
+              "text": "ColumnLayout<Row>"
+            }
+          },
+          "parameters": [
+            {
+              "name": "columns",
+              "type": {
+                "text": "readonly ColumnDef<Row>[]"
+              }
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "Pick<GridState, 'columnOrder' | 'columnVisibility' | 'columnPinning'>"
+              }
+            }
+          ],
+          "description": "Splits the visible columns into pinned-start, unpinned and pinned-end groups. Within each\ngroup columns follow `state.columnOrder`; ids not listed there follow in definition order."
+        },
+        {
+          "kind": "function",
+          "name": "columnWidth",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "column",
+              "type": {
+                "text": "ColumnDef<Row>"
+              }
+            },
+            {
+              "name": "widths",
+              "type": {
+                "text": "GridState['columnWidths']"
+              }
+            }
+          ],
+          "description": "Width of a column: the user's width or the definition's, clamped to `minWidth`/`maxWidth`."
+        },
+        {
+          "kind": "function",
+          "name": "moveColumn",
+          "return": {
+            "type": {
+              "text": "readonly string[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "columns",
+              "type": {
+                "text": "readonly ColumnDef<Row>[]"
+              }
+            },
+            {
+              "name": "order",
+              "type": {
+                "text": "readonly string[]"
+              }
+            },
+            {
+              "name": "id",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "toIndex",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Moves column `id` to `toIndex` in the full display order (all columns, hidden ones included),\nreturning the new `columnOrder`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "DEFAULT_COLUMN_WIDTH",
+          "declaration": {
+            "name": "DEFAULT_COLUMN_WIDTH",
+            "module": "src/data-grid/model/columns.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "layoutColumns",
+          "declaration": {
+            "name": "layoutColumns",
+            "module": "src/data-grid/model/columns.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "columnWidth",
+          "declaration": {
+            "name": "columnWidth",
+            "module": "src/data-grid/model/columns.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "moveColumn",
+          "declaration": {
+            "name": "moveColumn",
+            "module": "src/data-grid/model/columns.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/model/filter.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "compileFilter",
+          "return": {
+            "type": {
+              "text": "Predicate"
+            }
+          },
+          "parameters": [
+            {
+              "name": "filter",
+              "type": {
+                "text": "ColumnFilter"
+              }
+            },
+            {
+              "name": "locale",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Compiles one built-in filter to a value predicate, or `always` when it filters nothing."
+        },
+        {
+          "kind": "function",
+          "name": "filterRows",
+          "return": {
+            "type": {
+              "text": "readonly Row[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "rows",
+              "type": {
+                "text": "readonly Row[]"
+              }
+            },
+            {
+              "name": "columns",
+              "type": {
+                "text": "readonly ColumnDef<Row>[]"
+              }
+            },
+            {
+              "name": "filters",
+              "type": {
+                "text": "FilterModel"
+              }
+            },
+            {
+              "name": "locale",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns the rows that match every filter. Filters on unknown columns are ignored. A column's\n`filterFn` replaces the built-in predicate. When no filter applies the input array itself is\nreturned, so the next stage's memo still hits."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "compileFilter",
+          "declaration": {
+            "name": "compileFilter",
+            "module": "src/data-grid/model/filter.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "filterRows",
+          "declaration": {
+            "name": "filterRows",
+            "module": "src/data-grid/model/filter.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/model/pipeline.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "inHouseEngine",
+          "type": {
+            "text": "GridEngine"
+          },
+          "default": "{ filterRows, sortRows, layoutColumns }",
+          "description": "The default, in-house engine (chosen by spike S6, see `docs/spikes/s6-data-grid-model.md`)."
+        },
+        {
+          "kind": "function",
+          "name": "memo",
+          "return": {
+            "type": {
+              "text": "(...args: Args) => Result"
+            }
+          },
+          "parameters": [
+            {
+              "name": "fn",
+              "type": {
+                "text": "(...args: Args) => Result"
+              }
+            }
+          ],
+          "description": "Wraps `fn` so it recomputes only when an argument changes identity (`Object.is`). Keeps one\ncached result, which is all a pipeline stage needs."
+        },
+        {
+          "kind": "function",
+          "name": "pageRange",
+          "return": {
+            "type": {
+              "text": "{ start: number; end: number; pageIndex: number; pageCount: number }"
+            }
+          },
+          "parameters": [
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "pagination",
+              "type": {
+                "text": "PaginationState | null"
+              }
+            }
+          ],
+          "description": "Computes the page slice for a result of `total` rows."
+        },
+        {
+          "kind": "function",
+          "name": "clampRange",
+          "return": {
+            "type": {
+              "text": "RowRange"
+            }
+          },
+          "parameters": [
+            {
+              "name": "viewport",
+              "type": {
+                "text": "RowRange | null"
+              }
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Clamps a viewport to `[0, count)`; a `null` viewport covers everything."
+        },
+        {
+          "kind": "function",
+          "name": "createRowPipeline",
+          "return": {
+            "type": {
+              "text": "RowPipeline<Row>"
+            }
+          },
+          "parameters": [
+            {
+              "name": "engine",
+              "default": "inHouseEngine",
+              "type": {
+                "text": "GridEngine"
+              }
+            },
+            {
+              "name": "locale",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Creates the memoised stages over `engine`. One pipeline per model instance."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "inHouseEngine",
+          "declaration": {
+            "name": "inHouseEngine",
+            "module": "src/data-grid/model/pipeline.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "memo",
+          "declaration": {
+            "name": "memo",
+            "module": "src/data-grid/model/pipeline.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "pageRange",
+          "declaration": {
+            "name": "pageRange",
+            "module": "src/data-grid/model/pipeline.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "clampRange",
+          "declaration": {
+            "name": "clampRange",
+            "module": "src/data-grid/model/pipeline.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createRowPipeline",
+          "declaration": {
+            "name": "createRowPipeline",
+            "module": "src/data-grid/model/pipeline.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/model/selection.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "NO_SELECTION",
+          "type": {
+            "text": "SelectionState"
+          },
+          "description": "Empty selection."
+        },
+        {
+          "kind": "function",
+          "name": "isKeySelected",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "selection",
+              "type": {
+                "text": "SelectionState"
+              }
+            },
+            {
+              "name": "key",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "`true` when the row with `key` is selected."
+        },
+        {
+          "kind": "function",
+          "name": "selectKey",
+          "return": {
+            "type": {
+              "text": "SelectionState"
+            }
+          },
+          "parameters": [
+            {
+              "name": "selection",
+              "type": {
+                "text": "SelectionState"
+              }
+            },
+            {
+              "name": "mode",
+              "type": {
+                "text": "SelectionMode"
+              }
+            },
+            {
+              "name": "key",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "selected",
+              "default": "!isKeySelected(selection, key)"
+            }
+          ],
+          "description": "Selects or deselects one row. `selected` defaults to the opposite of the current state. In\n`single` mode selecting a row replaces the selection; in `none` mode nothing changes."
+        },
+        {
+          "kind": "function",
+          "name": "selectedCount",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "selection",
+              "type": {
+                "text": "SelectionState"
+              }
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Number of selected rows. `total` is needed for the `all` form (rows in the result set)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "NO_SELECTION",
+          "declaration": {
+            "name": "NO_SELECTION",
+            "module": "src/data-grid/model/selection.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isKeySelected",
+          "declaration": {
+            "name": "isKeySelected",
+            "module": "src/data-grid/model/selection.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "selectKey",
+          "declaration": {
+            "name": "selectKey",
+            "module": "src/data-grid/model/selection.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "selectedCount",
+          "declaration": {
+            "name": "selectedCount",
+            "module": "src/data-grid/model/selection.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/model/server.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Sparse row cache over a ServerDataSource.\n\n- setQuery with a new sort or filter model drops the cache and the known total.\n- setRange requests the rows a view needs; already-loaded ranges send nothing.\n- Requests are debounced. Sending one aborts the request in flight, and a response for an\n  older query or range is ignored even if the data source does not honour the signal.",
+          "name": "ServerRowSource",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#source",
+              "privacy": "private",
+              "type": {
+                "text": "ServerDataSource<Row>"
+              },
+              "default": "source"
+            },
+            {
+              "kind": "field",
+              "name": "#debounce",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#initialBlock",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sort",
+              "privacy": "private",
+              "type": {
+                "text": "SortModel"
+              },
+              "default": "[]",
+              "parsedType": {
+                "text": "{ id: string, direction: 'asc' | 'desc' }[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#filters",
+              "privacy": "private",
+              "type": {
+                "text": "FilterModel"
+              },
+              "default": "[]",
+              "parsedType": {
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@74: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@74: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#range",
+              "privacy": "private",
+              "type": {
+                "text": "RowRange | null"
+              },
+              "default": "null",
+              "parsedType": {
+                "text": "null | { start: number, end: number }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#rows",
+              "privacy": "private",
+              "type": {
+                "text": "(Row | undefined)[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#status",
+              "privacy": "private",
+              "type": {
+                "text": "ServerStatus"
+              },
+              "default": "{ loading: false, error: null, total: 0, totalKnown: false }"
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "parsedType": {
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@74: {  }, __@dispose@237: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#controller",
+              "privacy": "private",
+              "type": {
+                "text": "AbortController | undefined"
+              },
+              "parsedType": {
+                "text": "{ signal: { aborted: boolean, onabort: null | {  }, reason: any, throwIfAborted: {  }, addEventListener: {  }, removeEventListener: {  }, dispatchEvent: {  } }, abort: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#inflight",
+              "privacy": "private",
+              "type": {
+                "text": "RowRange | undefined"
+              },
+              "parsedType": {
+                "text": "{ start: number, end: number } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#requestId",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#destroyed",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "ServerStatus"
+              },
+              "description": "Current status. A new object whenever it changes.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "getRow",
+              "return": {
+                "type": {
+                  "text": "Row | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Loaded row at absolute `index`, or `undefined` while it loads."
+            },
+            {
+              "kind": "method",
+              "name": "isLoaded",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "range",
+                  "type": {
+                    "text": "RowRange"
+                  }
+                }
+              ],
+              "description": "`true` when every row in `[start, end)` (clamped to the known total) is loaded."
+            },
+            {
+              "kind": "method",
+              "name": "setQuery",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "sort",
+                  "type": {
+                    "text": "SortModel"
+                  }
+                },
+                {
+                  "name": "filters",
+                  "type": {
+                    "text": "FilterModel"
+                  }
+                }
+              ],
+              "description": "Sets the sort and filter models. A change in either (by identity) drops the loaded rows and\nschedules a request for the current range."
+            },
+            {
+              "kind": "method",
+              "name": "setRange",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "range",
+                  "type": {
+                    "text": "RowRange | null"
+                  }
+                }
+              ],
+              "description": "Sets the absolute row range the view needs (`null`: the first `initialBlock` rows)."
+            },
+            {
+              "kind": "method",
+              "name": "retry",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Sends the current request again immediately, for example after an error."
+            },
+            {
+              "kind": "method",
+              "name": "destroy",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Aborts pending work and stops all further requests and notifications."
+            },
+            {
+              "kind": "method",
+              "name": "#wanted",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "RowRange"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#schedule",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#abort",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Aborts the request in flight. Bumping the id also drops its result if it still arrives."
+            },
+            {
+              "kind": "method",
+              "name": "#settle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#fetch",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#setStatus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "status",
+                  "type": {
+                    "text": "ServerStatus"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ServerRowSource",
+          "declaration": {
+            "name": "ServerRowSource",
+            "module": "src/data-grid/model/server.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/model/sort.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "sortRows",
+          "return": {
+            "type": {
+              "text": "readonly Row[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "rows",
+              "type": {
+                "text": "readonly Row[]"
+              }
+            },
+            {
+              "name": "columns",
+              "type": {
+                "text": "readonly ColumnDef<Row>[]"
+              }
+            },
+            {
+              "name": "sort",
+              "type": {
+                "text": "SortModel"
+              }
+            },
+            {
+              "name": "locale",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Returns `rows` sorted by `sort`. Stable: rows that compare equal keep their input order.\nEmpty values (`null`, `undefined`, `NaN`, invalid dates) sort last in both directions.\nEntries for unknown or unsortable columns are ignored. When nothing applies the input array\nitself is returned, so the next stage's memo still hits.\n\nEach cell value is read once per sorted column before sorting (not once per comparison)."
+        },
+        {
+          "kind": "function",
+          "name": "nextSortModel",
+          "return": {
+            "type": {
+              "text": "SortModel"
+            }
+          },
+          "parameters": [
+            {
+              "name": "sort",
+              "type": {
+                "text": "SortModel"
+              }
+            },
+            {
+              "name": "column",
+              "type": {
+                "text": "ColumnDef<Row> | undefined"
+              }
+            },
+            {
+              "name": "multi",
+              "default": "false"
+            }
+          ],
+          "description": "Next sort model after the user activates a column header.\n\n- The column cycles none → ascending → descending → none.\n- Without `multi`, the column becomes the only sorted column.\n- With `multi` (Shift+click), the column is added at the end, cycled in place, or removed.\n\nReturns the input model unchanged when the column is unsortable or unknown."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "sortRows",
+          "declaration": {
+            "name": "sortRows",
+            "module": "src/data-grid/model/sort.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "nextSortModel",
+          "declaration": {
+            "name": "nextSortModel",
+            "module": "src/data-grid/model/sort.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/model/types.ts",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/model/values.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "getCellValue",
+          "return": {
+            "type": {
+              "text": "unknown"
+            }
+          },
+          "parameters": [
+            {
+              "name": "row",
+              "type": {
+                "text": "Row"
+              }
+            },
+            {
+              "name": "column",
+              "type": {
+                "text": "ColumnDef<Row>"
+              }
+            }
+          ],
+          "description": "Reads a cell value: `accessor(row)`, else `row[field]`, else `row[id]`."
+        },
+        {
+          "kind": "function",
+          "name": "toTime",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "Converts a date-like value (Date, epoch milliseconds or a parseable string) to epoch\nmilliseconds, or `NaN`."
+        },
+        {
+          "kind": "function",
+          "name": "getCollator",
+          "return": {
+            "type": {
+              "text": "Intl.Collator"
+            }
+          },
+          "parameters": [
+            {
+              "name": "locale",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Cached `Intl.Collator` per locale, with numeric collation and the locale's default\nsensitivity. Created on first use, never at import time (SSR-safe)."
+        },
+        {
+          "kind": "function",
+          "name": "isEmpty",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "`true` for `null`, `undefined`, `NaN` and invalid dates: these sort last in both directions."
+        },
+        {
+          "kind": "function",
+          "name": "compareValues",
+          "return": {
+            "type": {
+              "text": "number"
+            }
+          },
+          "parameters": [
+            {
+              "name": "a",
+              "type": {
+                "text": "unknown"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "text": "unknown"
+              }
+            },
+            {
+              "name": "collator",
+              "type": {
+                "text": "Intl.Collator"
+              }
+            }
+          ],
+          "description": "Default ascending comparison of two non-empty values: numbers, bigints, booleans and dates by\nvalue, everything else as strings with the locale collator (numeric, so \"item 2\" < \"item 10\")."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "getCellValue",
+          "declaration": {
+            "name": "getCellValue",
+            "module": "src/data-grid/model/values.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toTime",
+          "declaration": {
+            "name": "toTime",
+            "module": "src/data-grid/model/values.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "getCollator",
+          "declaration": {
+            "name": "getCollator",
+            "module": "src/data-grid/model/values.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "isEmpty",
+          "declaration": {
+            "name": "isEmpty",
+            "module": "src/data-grid/model/values.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "compareValues",
+          "declaration": {
+            "name": "compareValues",
+            "module": "src/data-grid/model/values.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/index.ts",
       "declarations": [],
       "exports": []

@@ -83,10 +83,9 @@ export async function run(options: RunOptions): Promise<RunResult> {
     .map((f) => f.split(sep).join('/'))
     .filter((f) => !/\.(test|stories|test-d)\.ts$|\.d\.ts$/.test(f))
     .sort();
-  const packageJson = JSON.parse(readFileSync(resolve(packageDir, 'package.json'), 'utf8')) as Record<
-    string,
-    unknown
-  >;
+  const packageJson = JSON.parse(
+    readFileSync(resolve(packageDir, 'package.json'), 'utf8'),
+  ) as Record<string, unknown>;
   const raw = await generateAll({
     manifest,
     packageDir,
@@ -101,7 +100,8 @@ export async function run(options: RunOptions): Promise<RunResult> {
   if (mode === 'check') {
     for (const file of files.filter((f) => f.committed)) {
       const current = existsSync(file.path) ? lf(readFileSync(file.path, 'utf8')) : undefined;
-      if (current !== file.content) stale.push(relative(workspaceRoot, file.path).split(sep).join('/'));
+      if (current !== file.content)
+        stale.push(relative(workspaceRoot, file.path).split(sep).join('/'));
     }
   } else if (mode === 'write') {
     for (const file of files) {

@@ -6,7 +6,13 @@ import { heliumuiTagsPlugin, typeParserPlugin } from 'codegen';
 
 export default {
   globs: ['src/**/*.ts'],
-  exclude: ['src/**/*.test.ts', 'src/**/*.stories.ts', 'src/**/*.styles.ts', 'src/autoload.ts', 'src/autoloader.ts'],
+  exclude: [
+    'src/**/*.test.ts',
+    'src/**/*.stories.ts',
+    'src/**/*.styles.ts',
+    'src/autoload.ts',
+    'src/autoloader.ts',
+  ],
   litelement: true,
   outdir: '.',
   plugins: [

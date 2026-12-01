@@ -57,3 +57,7 @@ TDD §4 says no package may depend on or import `tools/*`, but TDD §21 has pack
 - `packages/tokens` is not in the `node` project or in coverage. `@heliumui/tokens` tests with `node --test` (its own `test` script), and Vitest reports those files as "No test suite found". Put it back in both if tokens moves to Vitest.
 - The `node` project also takes `packages/{core,components}/src/**/*.node.test.ts`, which the browser project excludes.
 - `tools/test/**/*.test.ts` (tests for the helpers themselves) run in the browser project. They are outside the coverage `include`.
+
+## Running the whole suite
+
+`pnpm test` runs turbo with `--concurrency=1`. Core, `@heliumui/ui` and codegen each start Vitest from the root config, which launches Chromium, Firefox and WebKit; several of those runs at once crashed the browser processes on Windows (`0xC0000409`, "Browser connection was closed"). Running the packages one at a time is reliable. Revisit when CI (P0-44) shards browser tests per engine.

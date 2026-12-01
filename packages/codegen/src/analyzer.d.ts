@@ -15,7 +15,7 @@ declare module '@custom-elements-manifest/analyzer/src/features/framework-plugin
 
 declare module '@custom-elements-manifest/analyzer/index.js' {
   import type { Plugin } from '@custom-elements-manifest/analyzer';
-  import type { Package } from 'custom-elements-manifest/schema';
+  import type { Package } from 'custom-elements-manifest/schema.js';
   import type * as TS from 'typescript';
   /** The analyzer's own TypeScript (5.4). Source files must come from it, not the workspace's. */
   export const ts: typeof TS;
