@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "generated",
+    "outDir": "dist",
+    "declarationMap": true,
+    "tsBuildInfoFile": "dist/tsconfig.build.tsbuildinfo",
+    "types": []
+  },
+  "include": ["generated"],
+  "references": [{ "path": "../components/tsconfig.build.json" }]
+}

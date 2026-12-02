@@ -14,5 +14,6 @@ export { checkCompleteness, elementsOf, formatProblems } from './completeness.ts
 export type { CompletenessOptions, Problem } from './completeness.ts';
 export { componentsOf, distStem, entryPointsOf } from './components.ts';
 export * from './generators.ts';
-export { CONFIG_FILE, findWorkspaceRoot, loadConfig, run } from './run.ts';
-export type { CodegenConfig, RunOptions, RunResult } from './run.ts';
+export { CONFIG_FILE, findWorkspaceRoot, loadConfig, run, runAdapter } from './run.ts';
+export type { AdapterRunOptions, CodegenConfig, RunOptions, RunResult } from './run.ts';
+export * from './adapters/index.ts';

@@ -24,7 +24,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 32 |
+| Phase 0 – Platform and spikes | 45 | 33 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 14 | 1 |
@@ -105,7 +105,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | --- | --- | --- | --- | --- | --- |
 | P0-33 | Custom Elements Manifest analyzer config, `acme-tags` plugin (`@status`, `@since`, `@model`, `@size`), JSDoc completeness check | §14 | P0-18 | DONE | `packages/codegen` (not `tools/`); plugin `heliumui-tags`; adds `@reserve`, `@keyboard` |
 | P0-34 | Generators: exports map, `global.css` (`:not(:defined)`), `.size-limit.json`, JSX, Svelte, VS Code and JetBrains data | §14, §25 | P0-33 | DONE | `pnpm codegen:check` detects stale files; release must re-run codegen after `changeset version` |
-| P0-35 | React adapter generator (`@lit/react` wrappers + JSX types) | §15 | P0-33 | TODO | |
+| P0-35 | React adapter generator (`@lit/react` wrappers + JSX types) | §15 | P0-33 | DONE | `@heliumui/react` (`packages/react/generated`, `heliumui-codegen --adapter react`); `'use client'` wrappers, events typed with the element as `currentTarget`, `expect-type` tests in `typecheck`; JSX types for raw tags stay in `@heliumui/ui/jsx`. `@lit/react` kept over `@wc-toolkit/react-wrappers` (TDD §29 default). Adapter budget checked by `scripts/adapter-size.ts` in `pnpm size` (wrappers 144–162 B, `@lit/react` 454 B). docs/contributing/adapters.md |
 | P0-36 | Angular adapter generator (standalone proxies, `ControlValueAccessor` families, `UiModule`, ng-packagr) | §15 | P0-33 | TODO | |
 | P0-37 | Vue adapter generator (form-control wrappers with `v-model`, `GlobalComponents` types) | §15 | P0-33 | TODO | |
 | P0-38 | API diff tool against the last published manifest (`tools/api-diff.ts`) | §24 | P0-33 | DONE | `tools/api-diff` package, `pnpm api-diff`; npm tarball → `--base`/`--fallback-base`; `--changesets` check ready for R-08 (docs/contributing/releasing.md) |

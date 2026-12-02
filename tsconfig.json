@@ -9,6 +9,9 @@
     },
     {
       "path": "./packages/tokens/tsconfig.build.json"
+    },
+    {
+      "path": "./packages/react/tsconfig.build.json"
     }
   ]
 }

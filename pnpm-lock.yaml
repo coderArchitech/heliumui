@@ -86,6 +86,9 @@ importers:
       prettier:
         specifier: ^3.10.1
         version: 3.10.1
+      rolldown:
+        specifier: 1.2.19
+        version: 1.2.19
       size-limit:
         specifier: ^14.3.0
         version: 14.3.0
@@ -281,6 +284,34 @@ importers:
       svgo:
         specifier: ^4.1.0
         version: 4.1.0
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
+  packages/react:
+    dependencies:
+      '@heliumui/ui':
+        specifier: workspace:*
+        version: link:../components
+      '@lit/react':
+        specifier: ^1.0.8
+        version: 1.0.8(@types/react@19.3.3)
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.3.3
+      codegen:
+        specifier: workspace:*
+        version: link:../codegen
+      expect-type:
+        specifier: ^1.2.2
+        version: 1.4.0
+      publint:
+        specifier: ^0.3.25
+        version: 0.3.25
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -1058,6 +1089,11 @@ packages:
 
   '@lit-labs/ssr-dom-shim@1.6.0':
     resolution: {integrity: sha512-VHb0ALPMTlgKjM6yIxxoQNnpKyUKLD04VzeQdsiXkMqkvYlAHxq9glGLmgbb889/1GsohSOAjvQYoiBppXFqrQ==}
+
+  '@lit/react@1.0.8':
+    resolution: {integrity: sha512-p2+YcF+JE67SRX3mMlJ1TKCSTsgyOVdAwd/nxp3NuV1+Cb6MWALbN6nT7Ld4tpmYofcE5kcaSY1YBB9erY+6fw==}
+    peerDependencies:
+      '@types/react': 17 || 18 || 19
 
   '@lit/reactive-element@2.1.2':
     resolution: {integrity: sha512-pbCDiVMnne1lYUIaYNN5wrwQXDtHaYtg7YEFPeW+hws6U47WeFvISGUWekPGKWOP1ygrs0ef0o1VJMk1exos5A==}
@@ -5305,6 +5341,10 @@ snapshots:
   '@keyv/serialize@1.1.1': {}
 
   '@lit-labs/ssr-dom-shim@1.6.0': {}
+
+  '@lit/react@1.0.8(@types/react@19.3.3)':
+    dependencies:
+      '@types/react': 19.3.3
 
   '@lit/reactive-element@2.1.2':
     dependencies:
