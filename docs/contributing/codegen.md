@@ -59,6 +59,7 @@ The plugin adds to each element in the manifest:
 | `export const xKeyboard = [...] as const satisfies KeyboardMap` in the class module | `keyboardMap: { name, module, entries }` |
 | `@keyboard <exportName>` | picks the map when a module exports several, or one from another module |
 | `define('ui-x', UiX)` imported from `@heliumui/core/define` | a `custom-element-definition` export (the analyzer only knows `customElements.define`) |
+| `extends FormAssociated(…)` (mixin from `@heliumui/core`) | the mixin's public members and attributes, marked `inheritedFrom` (`src/form-associated-api.ts`), unless the element declares them itself |
 
 Keyboard maps are read statically, so `keys` and `action` must be literals.
 
