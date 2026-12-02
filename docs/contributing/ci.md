@@ -1,0 +1,41 @@
+# CI and branch protection
+
+Pull-request CI is [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) (TDD §23, task P0-44). It runs on `pull_request` and `merge_group`. Shared setup (pnpm from `packageManager`, Node from `.nvmrc`, pnpm store cache, frozen install) is the composite action [`.github/actions/setup`](../../.github/actions/setup/action.yml). Target: 15 minutes or less at p90, through Turborepo remote cache (`TURBO_TOKEN` secret, `TURBO_TEAM` variable; [tooling.md](tooling.md#turborepo-remote-cache-vercel)), `--affected` lint/typecheck, and sharded browser tests.
+
+## Jobs
+
+| Check name | Runs |
+| --- | --- |
+| `pr-title` | commitlint on the PR title (squash merges use it as the commit message). Re-run on title or description edits by [`pr-title.yml`](../../.github/workflows/pr-title.yml) with the same check name |
+| `verify` | `turbo run build codegen`; `turbo run lint typecheck --affected`; `pnpm lint:repo` (check-deps, root ESLint, Prettier); `pnpm codegen:check` and `git diff --exit-code`; `changeset status --since=origin/<base>`; Vitest `node` project (blob report with coverage); `node --test` suites of tokens (includes `check-contrast`), icons and `tools/*` |
+| `browser-tests` | Aggregates `browser-tests (<engine> <n>/3)`: the Vitest `browser` project in the pinned Playwright container, Chromium, Firefox and WebKit × 3 shards, each uploading a blob report with coverage |
+| `stories` | Vitest `storybook` project (interaction, axe, screenshots). Skipped until `apps/docs/package.json` exists (P0-40) |
+| `e2e-frameworks` | Aggregates `e2e-frameworks (<project>)`: Playwright against react19, next, angular, vue, html-cdn. Skipped until `e2e/playwright.config.ts` exists (P0-43) |
+| `quality-gates` | `pnpm size` (fails over budget; table in the job summary); `pnpm api-diff` against `@heliumui/ui@latest`, falling back to the base branch's manifest (report only until R-08); merged coverage per engine (node + browser blobs, 90% lines / 85% branches) |
+
+Skipped jobs count as passing, which is how `stories` and `e2e-frameworks` stay green until their prerequisites land. The matrix jobs report through small aggregate jobs so that the required check names do not depend on the matrix.
+
+### Known gaps
+
+- **Coverage is not blocking yet** (`continue-on-error`): merged node + Chromium coverage is about 82% lines / 69% branches today, mostly the data-grid model (`server.ts`, `csv.ts`; P2-01) and the codegen CLI. Remove `continue-on-error` once P0-45 and P2-01 land. The coverage merge (`vitest --merge-reports`) has not been run on GitHub yet; it worked locally with Chromium blobs.
+- **No size PR comment.** TDD §23 mentions a size action that comments the diff; the job writes a table to the job summary instead. Add a comment action (pinned) if reviewers want it.
+- **`attw`** (Are the Types Wrong) from TDD §23 is not installed. `publint --strict` runs in each package's `lint`.
+- `verify` runs `build codegen` across all packages (not `--affected`) because `codegen:check` compares every package and needs built types; with remote cache this is mostly cache hits.
+- Build/codegen and lint run in separate Turborepo invocations: `codegen` rewrites `packages/components/package.json`, and a concurrent `pnpm run` in another package can read it half-written ("Unexpected end of JSON input").
+- The workflows have not been through `actionlint` (not available in the authoring container). Run it, or watch the first PR run, when this lands.
+
+### Pinning
+
+Actions are pinned to commit SHAs with the release tag in a comment (checkout v7.0.1, setup-node v7.2.0, pnpm/action-setup v6.1.1, upload-artifact v7.0.2, download-artifact v8.0.2), and the Playwright image to `v1.65.1-noble@sha256:…`, which must match the `playwright` devDependency. Keeping them current (Dependabot or Renovate for `github-actions` and the image) is part of R-06.
+
+## Branch protection for `main`
+
+Set these in **Settings → Rules → Rulesets** (or classic branch protection) for `main`. They need a repository admin.
+
+- **Require a pull request before merging**: 1 approval; dismiss stale approvals on new commits; **require review from Code Owners** (first replace the placeholder teams in `.github/CODEOWNERS`); require conversation resolution.
+- **Require status checks to pass**, with "require branches to be up to date" off (the merge queue tests the merged result instead). Required checks: `pr-title`, `verify`, `browser-tests`, `stories`, `e2e-frameworks`, `quality-gates`. Pick them from the list after the first CI run, so the source is GitHub Actions.
+- **Require merge queue**: merge method squash; build concurrency 5; minimum group size 1; status check timeout 30 minutes. `ci.yml` listens to `merge_group` for this.
+- **Allowed merge methods**: squash only (repository setting), with the default commit message set to "Pull request title".
+- **Block force pushes** and **restrict deletions**; require linear history.
+- Do not allow bypassing, except a release bot if `release.yml` needs to push the version commit (decide in the release tasks).
+- Later: `security.yml` checks (R-06) and the `api-diff-override` label flow (R-08) add to this list.

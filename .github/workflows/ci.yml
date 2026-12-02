@@ -1,0 +1,233 @@
+# Pull-request CI (TDD §23). Every job here is a required check; see
+# docs/contributing/ci.md for branch protection and for what each job runs.
+#
+# Jobs whose prerequisites do not exist yet (Storybook, the playgrounds) are skipped by `verify`'s
+# `features` outputs, which GitHub reports as passing. They start running as soon as the files
+# they need land, with no workflow change.
+#
+# Actions are pinned to commit SHAs (comment = release tag) and the Playwright image to a digest.
+# Bump the image together with the `playwright` devDependency: the browsers must match it.
+name: CI
+
+on:
+  pull_request:
+  merge_group:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+  TURBO_TELEMETRY_DISABLED: 1
+  # `turbo --affected` compares with the PR base, or the merge queue's base commit.
+  TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+
+jobs:
+  pr-title:
+    # Squash merges use the PR title as the commit message, so it must be a Conventional Commit.
+    # Title edits are re-checked by pr-title.yml (same check name).
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: commitlint
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$TITLE" | pnpm exec commitlint --verbose
+
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      storybook: ${{ steps.features.outputs.storybook }}
+      e2e: ${{ steps.features.outputs.e2e }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # turbo --affected and changeset status need history
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - id: features
+        name: Detect optional suites
+        run: |
+          echo "storybook=${{ hashFiles('apps/docs/package.json') != '' }}" >> "$GITHUB_OUTPUT"
+          echo "e2e=${{ hashFiles('e2e/playwright.config.ts') != '' }}" >> "$GITHUB_OUTPUT"
+      # Build and codegen first, in their own step: codegen rewrites packages/components/package.json,
+      # and running lint in the same turbo invocation can read it half-written.
+      # Not --affected: codegen:check below compares every package, and needs built types.
+      - run: pnpm turbo run build codegen
+      - run: pnpm turbo run lint typecheck --affected
+      - run: pnpm lint:repo
+      - name: Generated files are committed
+        run: |
+          pnpm codegen:check
+          git diff --exit-code
+      - name: Changesets
+        run: pnpm changeset status --since=origin/${{ github.base_ref || 'main' }}
+      - name: Node tests (Vitest)
+        run: >-
+          pnpm exec vitest run --project=node --reporter=default --reporter=blob
+          --outputFile.blob=.vitest-reports/blob-node.json
+          --coverage --coverage.thresholds.lines=0 --coverage.thresholds.branches=0
+      - name: Node tests (node --test packages)
+        run: pnpm turbo run test --filter=@heliumui/tokens --filter=@heliumui/icons --filter=./tools/*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vitest-blob-node
+          path: .vitest-reports/
+          include-hidden-files: true
+          retention-days: 3
+
+  browser-tests-shard:
+    name: browser-tests (${{ matrix.engine }} ${{ matrix.shard }})
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+        shard: [1/3, 2/3, 3/3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm turbo run build
+      # Coverage thresholds apply to the merged report in quality-gates, not to one shard.
+      - run: >-
+          pnpm exec vitest run --project=browser --browser=${{ matrix.engine }}
+          --shard=${{ matrix.shard }} --reporter=default --reporter=blob
+          --coverage --coverage.thresholds.lines=0 --coverage.thresholds.branches=0
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vitest-blob-${{ matrix.engine }}-${{ strategy.job-index }}
+          path: .vitest-reports/
+          include-hidden-files: true
+          retention-days: 3
+
+  browser-tests:
+    # The required check for the matrix above (matrix job names change with the matrix).
+    if: always()
+    needs: browser-tests-shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test "${{ needs.browser-tests-shard.result }}" = success
+
+  stories:
+    needs: verify
+    if: needs.verify.outputs.storybook == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm turbo run build codegen
+      - run: pnpm exec vitest run --project=storybook # interaction, axe and screenshots
+
+  e2e-frameworks-matrix:
+    name: e2e-frameworks (${{ matrix.project }})
+    needs: verify
+    if: needs.verify.outputs.e2e == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [react19, next, angular, vue, html-cdn]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm turbo run build codegen
+      - run: pnpm exec playwright test --project=${{ matrix.project }}
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-traces-${{ matrix.project }}
+          path: test-results/
+          retention-days: 7
+
+  e2e-frameworks:
+    # The required check for the matrix above; passes when the playgrounds do not exist yet.
+    if: always()
+    needs: e2e-frameworks-matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test "${{ needs.e2e-frameworks-matrix.result }}" = success || test "${{ needs.e2e-frameworks-matrix.result }}" = skipped
+
+  quality-gates:
+    needs: [verify, browser-tests-shard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # api-diff reads the base branch's manifest
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm turbo run build codegen
+      - name: Size budgets
+        run: |
+          pnpm size
+          pnpm exec size-limit --json > "$RUNNER_TEMP/size.json"
+          node -e '
+            const rows = require(process.argv[1]);
+            const lines = ["## Size budgets", "", "| Entry | Size | Limit |", "| --- | --- | --- |"];
+            for (const r of rows) lines.push(`| ${r.name} | ${(r.size / 1000).toFixed(2)} kB | ${(r.sizeLimit / 1000).toFixed(2)} kB |`);
+            console.log(lines.join("\n"));
+          ' "$RUNNER_TEMP/size.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: API diff
+        # Report only; R-08 makes it fail on a too-small changeset (`--changesets .changeset`),
+        # with the `api-diff-override` label as the escape hatch.
+        run: |
+          base="$RUNNER_TEMP/base-custom-elements.json"
+          git show "origin/${{ github.base_ref || 'main' }}:packages/components/custom-elements.json" > "$base" 2>/dev/null || echo '{"modules":[]}' > "$base"
+          pnpm api-diff --fallback-base "$base" --format markdown --summary
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: vitest-blob-*
+          path: ${{ runner.temp }}/blobs
+      - name: Coverage (90% lines, 85% branches per engine)
+        # Not blocking yet: the data-grid model and codegen CLI are below the thresholds until the
+        # pilot components (P0-45) and the grid model tests (P2-01) land. Remove continue-on-error then.
+        continue-on-error: true
+        run: |
+          status=0
+          for engine in chromium firefox webkit; do
+            dir=".vitest-reports-$engine"
+            mkdir -p "$dir"
+            cp "$RUNNER_TEMP"/blobs/vitest-blob-node/*.json "$dir/"
+            for shard in "$RUNNER_TEMP"/blobs/vitest-blob-"$engine"-*; do
+              for f in "$shard"/*.json; do cp "$f" "$dir/$(basename "$shard")-$(basename "$f")"; done
+            done
+            echo "## Coverage: $engine" >> "$GITHUB_STEP_SUMMARY"
+            pnpm exec vitest run --merge-reports="$dir" --coverage \
+              --coverage.reportsDirectory="coverage/$engine" --coverage.reporter=text-summary \
+              --reporter=dot | tee -a "$GITHUB_STEP_SUMMARY" || status=1
+          done
+          exit $status

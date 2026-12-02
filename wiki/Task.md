@@ -24,7 +24,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 27 |
+| Phase 0 – Platform and spikes | 45 | 28 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 12 | 1 |
@@ -119,7 +119,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | P0-41 | Custom doc blocks: `FrameworkTabs`, `ApiTables`, `KeyboardTable`, `StatusBadge`, `SizeBadge`, `TokenTable`; MDX completeness check | §22 | P0-40 | TODO | |
 | P0-42 | Vercel project: PR previews with `turbo-ignore`, production deploys only from the release workflow | §22 | P0-40 | TODO | |
 | P0-43 | Playgrounds (React 18/19 + Next, Angular + zoneless, Vue + Nuxt, HTML/CDN with strict CSP) and the Playwright `e2e/` config | §15, §21 | P0-35, P0-36, P0-37 | TODO | |
-| P0-44 | `ci.yml`: `verify`, `browser-tests`, `stories`, `e2e-frameworks`, `quality-gates`; branch protection; target ≤ 15 min p90 | §23 | P0-39 | TODO | |
+| P0-44 | `ci.yml`: `verify`, `browser-tests`, `stories`, `e2e-frameworks`, `quality-gates`; branch protection; target ≤ 15 min p90 | §23 | P0-39 | DONE | `ci.yml` + `pr-title.yml` + `.github/actions/setup`; actions SHA-pinned. Left for people: apply branch protection (docs/contributing/ci.md), confirm first run and p90. Coverage gate non-blocking until P0-45/P2-01; no `attw` |
 | P0-45 | Pilot components `ui-button`, `ui-input`, `ui-checkbox` to Definition of Done (reference implementations) | §8 | P0-28, P0-29, P0-39, P0-40 | TODO | Gate A |
 
 ---

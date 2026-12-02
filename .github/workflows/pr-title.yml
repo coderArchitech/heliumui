@@ -1,0 +1,30 @@
+# Re-checks the PR title when it is edited after the last push (ci.yml checks it on every push).
+# Same job name as ci.yml's `pr-title`, so the one required check covers both. Kept separate so a
+# description or title edit does not re-run or cancel the full CI. It runs on every edit (not only
+# title changes): a skipped job counts as passing and would mask an earlier failure.
+name: PR title
+
+on:
+  pull_request:
+    types: [edited]
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: commitlint
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$TITLE" | pnpm exec commitlint --verbose

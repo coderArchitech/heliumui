@@ -72,7 +72,7 @@ Markdown is not formatted (see `.prettierignore`). The docs and wiki use compact
 
 ## Commit messages
 
-[`commitlint.config.js`](../../commitlint.config.js) extends `@commitlint/config-conventional` (TDD §27). The TDD checks PR titles in CI because PRs are squash-merged. It does not ask for a local Git hook, so the repo has no Husky or lefthook. The CI check belongs to the CI workflow task.
+[`commitlint.config.js`](../../commitlint.config.js) extends `@commitlint/config-conventional` (TDD §27). The TDD checks PR titles in CI because PRs are squash-merged. It does not ask for a local Git hook, so the repo has no Husky or lefthook. CI checks it in the `pr-title` job ([ci.md](ci.md)).
 
 The two commits made before this setup (`Initial commit`, `First commit`) do not follow the convention, so `commitlint --from HEAD~1` reports them. Check from `origin/main` instead.
 

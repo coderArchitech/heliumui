@@ -11,6 +11,7 @@ storybook-static/
 test-results/
 playwright-report/
 .vitest-attachments/
+.vitest-reports/
 
 # Logs and local env
 *.log
