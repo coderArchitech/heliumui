@@ -459,6 +459,732 @@
       "path": "src/index.ts",
       "declarations": [],
       "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/input/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/input/input.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-input",
+          "declaration": {
+            "name": "UiInput",
+            "module": "src/input/input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/input/input.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "inputKeyboard",
+          "default": "[ { keys: ['Enter'], action: 'Submit the form (through its first submit button, if any)' }, { keys: ['Escape'], action: 'Clear the value when clearable' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support beyond native text editing."
+        },
+        {
+          "kind": "class",
+          "description": "A single-line text field with a label, hint and inline validation, associated with its form.",
+          "name": "UiInput",
+          "cssProperties": [
+            {
+              "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
+              "name": "--ui-input-radius"
+            },
+            {
+              "description": "Minimum block size of the field. Defaults to the size's `--ui-control-height-*`.",
+              "name": "--ui-input-height"
+            },
+            {
+              "description": "Field background. Defaults to `--ui-color-control-bg`.",
+              "name": "--ui-input-bg"
+            },
+            {
+              "description": "Field border colour. Defaults to `--ui-color-border-default`.",
+              "name": "--ui-input-border-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<label>`.",
+              "name": "label"
+            },
+            {
+              "description": "The box around prefix, control and suffix.",
+              "name": "field"
+            },
+            {
+              "description": "The native `<input>`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the prefix slot. Not rendered when the slot is empty.",
+              "name": "prefix"
+            },
+            {
+              "description": "Wrapper around the suffix slot. Not rendered when the slot is empty.",
+              "name": "suffix"
+            },
+            {
+              "description": "The help text. Not rendered when there is none.",
+              "name": "hint"
+            },
+            {
+              "description": "The validation message, a polite live region.",
+              "name": "error"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Help text under the field. Use the `hint` attribute for plain text.",
+              "name": "hint"
+            },
+            {
+              "description": "Content before the text, usually an icon.",
+              "name": "prefix"
+            },
+            {
+              "description": "Content after the text, for example a unit.",
+              "name": "suffix"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Every input needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the field. The `hint` slot takes rich content.",
+              "attribute": "hint",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "InputType"
+              },
+              "default": "'text'",
+              "description": "Input type.",
+              "attribute": "type",
+              "reflects": true,
+              "parsedType": {
+                "text": "'text' | 'email' | 'password' | 'search' | 'tel' | 'url'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "InputSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Example of the expected value. Not a substitute for a label.",
+              "attribute": "placeholder",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "minlength",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Minimum length, checked by constraint validation.",
+              "attribute": "minlength",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxlength",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Maximum length. The user cannot type more.",
+              "attribute": "maxlength",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pattern",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Regular expression the whole value must match.",
+              "attribute": "pattern",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Autofill hint, for example `email` or `current-password`.",
+              "attribute": "autocomplete",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "clearable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a clear button while there is a value; Escape clears too.",
+              "attribute": "clearable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "validationTarget",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "protected",
+              "default": "null",
+              "description": "The inner `<input>`, whose validity the element mirrors. Set after the first render.",
+              "parsedType": {
+                "text": "null | HTMLInputElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'hint', 'prefix', 'suffix'])"
+            },
+            {
+              "kind": "method",
+              "name": "#onInput",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#canClear",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#clear",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#submit",
+              "privacy": "private",
+              "description": "Implicit submission: the inner `<input>` is in a shadow root, outside the form."
+            },
+            {
+              "kind": "method",
+              "name": "#slot",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "'prefix' | 'suffix'"
+                  }
+                }
+              ],
+              "description": "A named slot, wrapped in its part only when it has content."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated `<form>`, or `null`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "The validity state.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's (or the custom) validation message. Empty when valid.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the control takes part in constraint validation.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Returns `true` when valid; fires `invalid` otherwise.",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Like `checkValidity()`, and shows the error inline (no native bubble).",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Sets a custom validation error. An empty string clears it.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the user commits a value (blur after editing, or clearing). Not fired when `value` is set from code."
+            },
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires on each user edit, including clearing. Not fired when `value` is set from code."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Every input needs one, from this attribute or the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the field. The `hint` slot takes rich content.",
+              "fieldName": "hint"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "InputType"
+              },
+              "default": "'text'",
+              "description": "Input type.",
+              "fieldName": "type",
+              "parsedType": {
+                "text": "'text' | 'email' | 'password' | 'search' | 'tel' | 'url'"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "InputSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Example of the expected value. Not a substitute for a label.",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "minlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Minimum length, checked by constraint validation.",
+              "fieldName": "minlength"
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Maximum length. The user cannot type more.",
+              "fieldName": "maxlength"
+            },
+            {
+              "name": "pattern",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Regular expression the whole value must match.",
+              "fieldName": "pattern"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Autofill hint, for example `email` or `current-password`.",
+              "fieldName": "autocomplete"
+            },
+            {
+              "name": "clearable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a clear button while there is a value; Escape clears too.",
+              "fieldName": "clearable"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "fieldName": "name",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "fieldName": "defaultValue",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "fieldName": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "fieldName": "required",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "fieldName": "readonly",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The value is invalid and the user has left the field or tried to submit.",
+              "name": "user-invalid"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "FormAssociated",
+              "package": "@heliumui/core/form-associated"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-input",
+          "customElement": true,
+          "status": "beta",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)",
+          "model": {
+            "property": "value",
+            "event": "input"
+          },
+          "keyboardMap": {
+            "name": "inputKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter"],
+                "action": "Submit the form (through its first submit button, if any)"
+              },
+              {
+                "keys": ["Escape"],
+                "action": "Clear the value when clearable"
+              }
+            ],
+            "module": "src/input/input.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "inputKeyboard",
+          "declaration": {
+            "name": "inputKeyboard",
+            "module": "src/input/input.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiInput",
+          "declaration": {
+            "name": "UiInput",
+            "module": "src/input/input.ts"
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,79 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/input/input.stories';
+
+<Meta of={Stories} />
+
+# Input <StatusBadge tag="ui-input" /> <SizeBadge tag="ui-input" />
+
+A single-line text field with a label, hint and inline validation, associated with its form.
+
+## Overview
+
+Use `ui-input` for short free text: names, emails, passwords, search terms, URLs and phone numbers. It renders its label, a native `<input>`, the hint and the validation message in one shadow root, so the label and descriptions always resolve, and it is a form-associated custom element: its value is in `FormData` under `name`, `form.reset()` restores the `value` attribute, and constraint validation (`required`, `type`, `minlength`, `maxlength`, `pattern`, `setCustomValidity()`) blocks submission.
+
+- Use `ui-textarea` for multi-line text, `ui-number-input` for numbers and `ui-date-picker` for dates.
+- Errors appear only after the user leaves the field or tries to submit, never on first render, and render inline (no browser bubble).
+- Pressing Enter submits the form through its first submit button, as native inputs do.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Sizes} />
+
+Hints describe the field; prefix and suffix hold icons or units. The `label` and `hint` slots take rich content.
+
+<Canvas of={Stories.WithHintPrefixAndSuffix} />
+
+<Canvas of={Stories.Types} />
+
+<Canvas of={Stories.Clearable} />
+
+<Canvas of={Stories.DisabledAndReadonly} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.InForm} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-input" />
+
+`value` and the `input` event are the two-way binding pair (`@model value input`): Vue `v-model`, Angular `[(ngModel)]` and `formControlName`, and React `value` plus `onInput`.
+
+## API
+
+<ApiTables tag="ui-input" />
+
+## Accessibility
+
+- **Role:** `textbox` (or `searchbox` for `type="search"`), from the native `<input>` in the shadow root.
+- **Labelling:** the `label` attribute or `label` slot renders a `<label for>` in the same shadow root, so the name always resolves. A missing label logs a development warning. Placeholders are not labels.
+- **Description:** the hint and the error message are linked with `aria-describedby`. The error part is a polite live region, so new messages are announced, and `aria-invalid="true"` is set while the error shows.
+- **Required:** the native `required` is set; the visual asterisk is hidden from assistive technology.
+- **Keyboard:** <KeyboardTable tag="ui-input" />
+- **Clear button:** `clearable` adds a pointer-only clear button, hidden from assistive technology and out of the tab order, like the native search field's. Escape is its keyboard equivalent. Clearing fires `input` and `change` and keeps focus in the field.
+- **Focus:** `focus()` moves focus to the inner input (`delegatesFocus`). The focus ring is drawn on the field box and uses `Highlight` in forced-colours mode.
+- **Screen readers:** announced as "Full name, edit text, required" followed by the hint; after an invalid entry, "invalid entry" and the message.
+
+## Do and don't
+
+- **Do** always give a visible label, even when a placeholder shows an example.
+- **Do** use `hint` for format requirements before the user types, not only in the error.
+- **Do** set `type` and `autocomplete` so mobile keyboards and autofill help.
+- **Don't** validate on every keystroke with custom errors; errors show after the user leaves the field.
+- **Don't** put interactive controls in `prefix` or `suffix`; they are decorative or units.
+
+## Related components
+
+- `ui-button`: submits and resets the form the input belongs to.
+- `ui-checkbox`: on/off choices.
+- `ui-textarea`, `ui-number-input`, `ui-select`: other form controls with the same label, hint and error pattern.
+- `ui-field`: groups a label, hint and error around controls that do not render their own.
+
+## Changelog
+
+Added in 0.1.0 (beta): label, hint, prefix and suffix, text-like types, clearable, size, inline validation and full form association.

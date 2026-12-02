@@ -2,6 +2,7 @@
 // Svelte 5: typed attributes and events for every element (TDD §15).
 import type { HTMLAttributes } from 'svelte/elements';
 import type { UiButton } from '../dist/button/button.js';
+import type { UiInput } from '../dist/input/input.js';
 
 declare module 'svelte/elements' {
   interface SvelteHTMLElements {
@@ -25,6 +26,42 @@ declare module 'svelte/elements' {
       href?: UiButton['href'] | null;
       /** Where to open `href`. `_blank` adds `rel="noopener noreferrer"`. */
       target?: UiButton['target'] | null;
+    };
+    'ui-input': HTMLAttributes<UiInput> & {
+      /** Visible label. Every input needs one, from this attribute or the `label` slot. */
+      label?: UiInput['label'] | null;
+      /** Help text under the field. The `hint` slot takes rich content. */
+      hint?: UiInput['hint'] | null;
+      /** Input type. */
+      type?: UiInput['type'] | null;
+      /** Control size. */
+      size?: UiInput['size'] | null;
+      /** Example of the expected value. Not a substitute for a label. */
+      placeholder?: UiInput['placeholder'] | null;
+      /** Minimum length, checked by constraint validation. */
+      minlength?: UiInput['minlength'] | null;
+      /** Maximum length. The user cannot type more. */
+      maxlength?: UiInput['maxlength'] | null;
+      /** Regular expression the whole value must match. */
+      pattern?: UiInput['pattern'] | null;
+      /** Autofill hint, for example `email` or `current-password`. */
+      autocomplete?: UiInput['autocomplete'] | null;
+      /** Shows a clear button while there is a value; Escape clears too. */
+      clearable?: UiInput['clearable'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiInput['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiInput['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiInput['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiInput['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiInput['readonly'] | null;
+      /** Fires when the user commits a value (blur after editing, or clearing). Not fired when `value` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiInput }) => void;
+      /** Fires on each user edit, including clearing. Not fired when `value` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiInput }) => void;
     };
   }
 }

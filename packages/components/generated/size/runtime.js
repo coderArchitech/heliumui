@@ -2,8 +2,15 @@
 // size-limit entry: the Lit and core bindings that @heliumui/ui imports (TDD §25).
 export { UiElement as m0_UiElement } from '@heliumui/core';
 export { define as m1_define } from '@heliumui/core/define';
-export { focusFirstInvalid as m2_focusFirstInvalid } from '@heliumui/core/form-associated';
+export {
+  FormAssociated as m2_FormAssociated,
+  focusFirstInvalid as m2_focusFirstInvalid,
+} from '@heliumui/core/form-associated';
 export { HasSlotController as m3_HasSlotController } from '@heliumui/core/has-slot';
-export { glyphStyles as m4_glyphStyles, spinner as m4_spinner } from '@heliumui/core/icons';
+export {
+  close as m4_close,
+  glyphStyles as m4_glyphStyles,
+  spinner as m4_spinner,
+} from '@heliumui/core/icons';
 export { focusRing as m5_focusRing } from '@heliumui/core/styles';
 export { css as m6_css, html as m6_html, nothing as m6_nothing } from 'lit';

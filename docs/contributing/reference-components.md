@@ -22,6 +22,21 @@
 - **CSS custom properties**: `--ui-button-radius`, `-height`, `-padding-inline`, `-gap`, and background and text colour for `primary` and `danger` (the TDD shows `--ui-button-primary-bg`). More can be added without a breaking change.
 - `@reserve display: inline-block; min-block-size: var(--ui-control-height-md)` gives the TDD §9 `:not(:defined)` rule in `global.css`.
 
+## `ui-input`
+
+- **`validationTarget` is a field set in `firstUpdated()`**, not `@query` (no decorators). The mixin's `updated()` runs after `firstUpdated()`, so validity is mirrored from the first update.
+- **The native value is bound with `.value=${this.value}`**, without `live()`. `value` always mirrors what the user typed (`setUserValue()` on every `input`), so the last committed binding value matches the field and Lit re-applies any value set from code.
+- **`hint` attribute** next to the `hint` slot, like `label`, so plain help text needs no markup (frameworks, CDN pages). The label, hint and affix wrappers are not rendered (or `hidden`) when empty; the error part always exists, because a live region must be in the tree before its text changes.
+- **Implicit submission.** The inner `<input>` sits in a shadow root, outside the form, so the browser never submits on Enter. `ui-input` does: it clicks the form's first element with `type === 'submit'` (native or `ui-button`) unless it is disabled; with no submit button it validates (`checkValidity()`, then `focusFirstInvalid()`) and calls `requestSubmit()`. The native rule that blocks implicit submission for forms with several fields and no button is not copied. Listed in `inputKeyboard` with Escape.
+- **Clear button** (`clearable`, from the TDD's prop list): pointer-only (`tabindex="-1"`, `aria-hidden="true"`), like the native search field's, with Escape as the keyboard equivalent. An exposed button would need a translated name ("Clear entry") from `LocalizeController`, which does not fit the runtime budget. Escape clears only when there is a value, and then stops propagation so a surrounding dialog stays open. Clearing fires `input` and `change`.
+- **Focus ring** on the `field` part with `:focus-within` instead of `focusRing()` on the native input, so the ring surrounds prefix and suffix too. Text inputs match `:focus-visible` whenever focused, so this is equivalent.
+- **`@size medium`**: form controls with label, hint, validation and form association do not fit the 1.5 kB `simple` tier (input is 1.91 kB). The TDD names only the button's tier.
+- `checkValidity()` and `reportValidity()` fire `invalid`, which `FormAssociated` treats as a submit attempt, so calling them shows the inline error, as `form.requestSubmit()` does.
+
+## Manifest: inherited form API
+
+The analyzer reads only `@heliumui/ui`'s sources, so the members `FormAssociated` adds (`name`, `value`, `defaultValue`/`value` attribute, `disabled`, `required`, `readonly`, `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()`, `setCustomValidity()`) were missing from the manifest, and with them from the API tables, the JSX and IDE types and the `@model` check. `heliumuiTagsPlugin` now adds them to every element that uses the mixin, marked `inheritedFrom` (`packages/codegen/src/form-associated-api.ts`); a member the component declares itself wins. `test/form-associated-api.test.ts` fails if the list drifts from `FormAssociatedElement` in core.
+
 ## Size
 
 Budgets are brotli, from `.size-limit.json` (TDD §25). The `css` templates are minified at build time (docs/contributing/codegen.md, "CSS minification in the builds").
@@ -29,6 +44,8 @@ Budgets are brotli, from `.size-limit.json` (TDD §25). The `css` templates are 
 | Entry | Budget | Measured |
 | --- | --- | --- |
 | `ui-button` (simple) | 1.5 kB | 1.49 kB |
-| runtime (Lit + core used by components) | 7 kB | 6.2 kB with `ui-button` |
+| `ui-input` (medium) | 4 kB | 1.91 kB |
+| runtime (Lit + core used by components) | 7 kB | 6.93 kB |
+| all components together | 45 kB | 9.21 kB |
 
-Lit alone is about 5.3 kB of the 7 kB runtime budget, so the remaining core modules have little room: `LocalizeController` (0.6 kB) or `OverlayController` will not fit alongside `FormAssociated`, `HasSlotController`, the glyphs and `focusRing`. Raise this with P0-04 / R-10 before the overlay components land.
+Lit alone is about 5.3 kB of the 7 kB runtime budget. With `ui-button` and `ui-input` the runtime is 6.93 kB (`UiElement`, `define`, `FormAssociated`, `focusFirstInvalid`, `HasSlotController`, `focusRing`, the glyphs), so there is no room left: `LocalizeController` (about 0.6 kB) or `OverlayController` will push it over. Raise the budget or the measuring rule with P0-04 / R-10 before the first component with translated strings or an overlay lands.
