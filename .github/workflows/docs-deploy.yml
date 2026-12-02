@@ -1,0 +1,59 @@
+# Production deploy of the docs site (TDD §22, task P0-42). Reusable only: the release workflow
+# (R-01) calls it after a publish, so docs never get ahead of npm. There is no push or manual
+# trigger, and Vercel's automatic production deploys from `main` are off (apps/docs/vercel.json).
+# Pull-request previews come from Vercel's Git integration, not from GitHub Actions.
+#
+# Caller (release.yml):
+#   docs:
+#     needs: release
+#     if: needs.release.outputs.published == 'true'
+#     uses: ./.github/workflows/docs-deploy.yml
+#     secrets: inherit
+name: Docs deploy
+
+on:
+  workflow_call:
+    secrets:
+      VERCEL_TOKEN:
+        required: true
+      VERCEL_ORG_ID:
+        required: true
+      VERCEL_PROJECT_ID:
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Holds the Vercel secrets and requires a release approval (docs/contributing/docs-site.md).
+    environment:
+      name: production-docs
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      TURBO_TELEMETRY_DISABLED: 1
+      VERCEL_CLI: vercel@67.0.0 # pinned; bump deliberately
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Pull production settings
+        run: npx --yes "$VERCEL_CLI" pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - name: Build (vercel.json buildCommand)
+        run: npx --yes "$VERCEL_CLI" build --prod --token="$VERCEL_TOKEN"
+      - id: deploy
+        name: Deploy prebuilt output
+        run: |
+          url="$(npx --yes "$VERCEL_CLI" deploy --prebuilt --prod --token="$VERCEL_TOKEN")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed docs: $url" >> "$GITHUB_STEP_SUMMARY"

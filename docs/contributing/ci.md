@@ -1,5 +1,7 @@
 # CI and branch protection
 
+Docs previews and production deploys are not part of this workflow: see [docs-site.md](docs-site.md#deploying-vercel).
+
 Pull-request CI is [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) (TDD §23, task P0-44). It runs on `pull_request` and `merge_group`. Shared setup (pnpm from `packageManager`, Node from `.nvmrc`, pnpm store cache, frozen install) is the composite action [`.github/actions/setup`](../../.github/actions/setup/action.yml). Target: 15 minutes or less at p90, through Turborepo remote cache (`TURBO_TOKEN` secret, `TURBO_TEAM` variable; [tooling.md](tooling.md#turborepo-remote-cache-vercel)), `--affected` lint/typecheck, and sharded browser tests.
 
 ## Jobs

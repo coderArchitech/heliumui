@@ -77,6 +77,28 @@ PW_CHROMIUM_PATH=/path/to/chromium pnpm vitest run --project=storybook
 
 The variable is read in the root `vitest.config.ts`; CI leaves it unset and uses the Playwright image.
 
+## Deploying (Vercel)
+
+| What | Where | How |
+| --- | --- | --- |
+| PR previews | Vercel Git integration | Every PR builds `pnpm turbo run build-storybook --filter=docs` and serves `apps/docs/storybook-static`. `ignoreCommand` runs `turbo-ignore --task=build-storybook`, which skips the build when nothing `docs` depends on changed |
+| Production | [`.github/workflows/docs-deploy.yml`](../../.github/workflows/docs-deploy.yml) | A reusable workflow (`workflow_call` only) that the release workflow calls after a publish: `vercel pull --environment=production`, `vercel build --prod`, `vercel deploy --prebuilt --prod`. Nothing else deploys production |
+| Automatic deploys from `main` | Off | `git.deploymentEnabled.main: false` in `apps/docs/vercel.json` |
+
+`apps/docs/vercel.json` also sets immutable caching for `/assets/*` (hashed file names) and `X-Content-Type-Options` and `Referrer-Policy` on every response.
+
+### One-time setup (people, not code)
+
+These need a Vercel team admin and a GitHub repository admin. Until they are done, PRs get no preview and `docs-deploy.yml` has nothing to deploy to.
+
+1. **Vercel project.** Import `coderArchitech/heliumui` into the team's Vercel account as a new project named `heliumui-docs`. Set **Root Directory** to `apps/docs` (Vercel then reads `apps/docs/vercel.json`; framework preset "Other"), turn on "Include source files outside of the Root Directory", and set the Node.js version to 24.x.
+2. **Production branch.** Leave `main` as the production branch; `vercel.json` already stops Git deploys from it. Previews for other branches stay on.
+3. **Remote cache.** The same team serves Turborepo's remote cache ([tooling.md](tooling.md#turborepo-remote-cache-vercel)); Vercel builds use it automatically.
+4. **GitHub environment `production-docs`.** Create it under Settings → Environments, add required reviewers (the release approvers), restrict it to the `main` branch, and add the secrets `VERCEL_TOKEN` (a token scoped to the team), `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (from `vercel link` → `.vercel/project.json`, or the project settings).
+5. **Release workflow.** R-01's `release.yml` calls `docs-deploy.yml` after a successful publish (snippet at the top of the workflow file). Until then, production is never deployed.
+6. **Versioned docs** (FR-DOCS-5): when `release/v1` exists, add a second project `docs-v1` with the same root directory and `release/v1` as its production branch.
+7. Check the first preview: open a PR that touches `apps/docs`, confirm the preview URL loads and a PR that touches only `wiki/` is skipped by `turbo-ignore`.
+
 ## Differences from TDD §21 and §22
 
 - **No `vitest.setup.ts`.** Since Storybook 10.3, `@storybook/addon-vitest` applies the preview annotations itself; a setup file calling `setProjectAnnotations` switches that off. The root config's storybook project has only the plugin and the Chromium browser.
@@ -89,4 +111,5 @@ The variable is read in the root `vitest.config.ts`; CI leaves it unset and uses
 - **`<KeyboardTable>`** takes `tag` (the manifest's `keyboardMap`, as the generator's template uses) as well as the exported map.
 - **Production builds keep `define.ts` imports**: stories import a component's source `define.ts`, which `@heliumui/ui`'s `sideEffects` (only `dist/*/define.js`) would let the bundler drop. A small Vite plugin in `main.ts` marks those modules as side-effectful.
 - Doc block styles (`blocks/blocks.css`) use plain colours, not tokens: docs pages render in Storybook's own light docs theme. Story canvases use tokens.
+- **Vercel**: `vercel.json` lives in `apps/docs` (the project's root directory), so `outputDirectory` is relative to it. `ignoreCommand` pins `turbo-ignore@2.11.13` and passes `--task=build-storybook` (it defaults to `build`, which the docs app does not have). `turbo-ignore` now prints a deprecation notice pointing at `turbo query affected`; it still works, and switching is a one-line change when it stops. The production steps from the TDD's `release.yml` `docs` job live in the reusable `docs-deploy.yml`, with the Vercel CLI pinned (`vercel@67.0.0`) and the token passed from an environment variable.
 - `@heliumui/ui` lists `@storybook/web-components-vite`, `@wc-toolkit/storybook-helpers` and `storybook` as devDependencies so its stories type-check.
