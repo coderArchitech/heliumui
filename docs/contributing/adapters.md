@@ -61,6 +61,16 @@ Input types come from the element through `ProxyInputs<El, …>` (interface merg
 
 **Publishing.** ng-packagr writes `dist/package.json`; the package's `publishConfig.directory` is `dist` (with `linkDirectory`, so workspace apps resolve the built package). The release flow (P0-09/R-xx) must check that `workspace:*` is rewritten in `dist/package.json`.
 
+## Vue (`@heliumui/vue`)
+
+TDD §15 and §29 D7: elements are used natively, and form controls also get a wrapper so `v-model` works the same for value and checked controls.
+
+- `packages/vue/generated/Ui<Name>.ts`: one `defineComponent` wrapper per `@model` element (`UiInput`, `UiCheckbox`). `modelValue` is typed from the model property; when it is set, the wrapper writes it as a DOM property (`'.value'` / `'.checked'` in `h()`), and it emits `update:modelValue` with the property's value on the model event, only when the event's target is the element itself. Every other attribute, listener and the default slot pass through (`inheritAttrs: false` + `mergeProps`, so an app's own `@input` still runs). Leaving `modelValue` unset keeps the control uncontrolled.
+- `generated/index.ts` augments Vue's `GlobalComponents` with the wrappers and with every raw tag (`'ui-button': UiElementType<UiButton, 'variant' | …, { … }>`), the pattern from Vue's "Web Components and TypeScript" guide, so `vue-tsc` checks `<ui-button variant="…">` and `@change` handlers. `UiElementType` is in `src/types.ts`.
+- `isCustomElement` (from `src/index.ts`) goes into the Vue compiler options of the app (Vite plugin or `nuxt.config.ts`).
+- `ui-*` events are plain DOM events, so `@ui-clear="…"` works on raw tags and wrappers without generated code.
+- `vue` `^3.4.0` is the peer dependency (PRD proposal "Vue 3.4+"). Type tests: `packages/vue/test/wrappers.test-d.ts`.
+
 ## Size budgets
 
 PRD FR-FW-4 allows 0.3 kB per component; TDD §29 D1 adds a one-time shared adapter runtime of at most 1.5 kB. `scripts/adapter-size.ts` (part of `pnpm size`, so CI's `quality-gates` runs it) bundles each export of each built adapter on its own with Rolldown, minified, with the framework, `@heliumui/ui`, Lit and `@lit/react` external, and reports Brotli sizes like size-limit. It exits 1 when an entry is over budget. size-limit itself is not used for this because its JSON config cannot fold `ngDevMode` or run the Angular linker.

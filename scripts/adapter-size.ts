@@ -25,6 +25,7 @@ import { componentsOf } from '../packages/codegen/src/components.ts';
 import type { Manifest } from '../packages/codegen/src/types.ts';
 import { accessorFamilies } from '../packages/codegen/src/adapters/angular.ts';
 import { baseName } from '../packages/codegen/src/adapters/shared.ts';
+import { vueWrapperName } from '../packages/codegen/src/adapters/vue.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const PER_COMPONENT = 300;
@@ -60,6 +61,17 @@ const ADAPTERS: Adapter[] = [
       label: '@lit/react createComponent',
       source: () => "export { createComponent } from '@lit/react';",
     },
+  },
+  {
+    name: 'vue',
+    dir: 'packages/vue',
+    entry: 'dist/src/index.js',
+    external: /^(vue|lit|@lit\/|@heliumui\/)/,
+    // Only form controls get wrappers; the other elements are used natively.
+    exports: (m) =>
+      componentsOf(m)
+        .filter((c) => c.declaration.model)
+        .map((c) => ({ tag: c.tag, name: vueWrapperName(c.tag) })),
   },
   {
     name: 'angular',
@@ -216,7 +228,7 @@ for (const adapter of ADAPTERS) {
   writeFileSync(
     prepared,
     built.replace(
-      /(from\s*|import\s*)(['"])\.\/([^'"]+)\2/g,
+      /(from\s*|import\s*)(['"])(\.\.?\/[^'"]+)\2/g,
       (_, kw: string, q: string, p: string) =>
         `${kw}${q}${resolve(entry, '..', p).replace(/\\/g, '/')}${q}`,
     ),

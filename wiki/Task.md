@@ -24,7 +24,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 34 |
+| Phase 0 – Platform and spikes | 45 | 35 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 14 | 1 |
@@ -107,7 +107,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | P0-34 | Generators: exports map, `global.css` (`:not(:defined)`), `.size-limit.json`, JSX, Svelte, VS Code and JetBrains data | §14, §25 | P0-33 | DONE | `pnpm codegen:check` detects stale files; release must re-run codegen after `changeset version` |
 | P0-35 | React adapter generator (`@lit/react` wrappers + JSX types) | §15 | P0-33 | DONE | `@heliumui/react` (`packages/react/generated`, `heliumui-codegen --adapter react`); `'use client'` wrappers, events typed with the element as `currentTarget`, `expect-type` tests in `typecheck`; JSX types for raw tags stay in `@heliumui/ui/jsx`. `@lit/react` kept over `@wc-toolkit/react-wrappers` (TDD §29 default). Adapter budget checked by `scripts/adapter-size.ts` in `pnpm size` (wrappers 144–162 B, `@lit/react` 454 B). docs/contributing/adapters.md |
 | P0-36 | Angular adapter generator (standalone proxies, `ControlValueAccessor` families, `UiModule`, ng-packagr) | §15 | P0-33 | DONE | `@heliumui/angular` (`src/generated`, `heliumui-codegen --adapter angular`, ng-packagr). Min Angular 17 (TDD default; peer `>=17`), built with Angular 21 because 22 needs TypeScript 6. Deviations to meet 0.3 kB: proxies are directives (keep `UiXComponent` names) with one `inputs` list and a shared `proxyInputs()` instead of setters (316 B alone / 98 B marginal for `ui-input`). Value accessor families per `@model`; `ngNativeValidate` keeps native validation. Known limit: single entry point registers every element. Angular 22 CI and secondary entry points left open (docs/contributing/adapters.md) |
-| P0-37 | Vue adapter generator (form-control wrappers with `v-model`, `GlobalComponents` types) | §15 | P0-33 | TODO | |
+| P0-37 | Vue adapter generator (form-control wrappers with `v-model`, `GlobalComponents` types) | §15 | P0-33 | DONE | `@heliumui/vue` (`packages/vue/generated`, `heliumui-codegen --adapter vue`): wrappers for `@model` elements only (`UiInput`, `UiCheckbox`; `'.prop'` binding, `mergeProps` keeps app listeners), `GlobalComponents` for wrappers and every raw tag (Vue guide's custom-element pattern), `isCustomElement` helper; peer `vue ^3.4`. Wrappers 39–44 B marginal / ≤ 273 B alone (docs/contributing/adapters.md) |
 | P0-38 | API diff tool against the last published manifest (`tools/api-diff.ts`) | §24 | P0-33 | DONE | `tools/api-diff` package, `pnpm api-diff`; npm tarball → `--base`/`--fallback-base`; `--changesets` check ready for R-08 (docs/contributing/releasing.md) |
 
 ### 0.7 Testing, docs and CI

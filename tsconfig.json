@@ -12,6 +12,9 @@
     },
     {
       "path": "./packages/react/tsconfig.build.json"
+    },
+    {
+      "path": "./packages/vue/tsconfig.build.json"
     }
   ]
 }

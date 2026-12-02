@@ -11,7 +11,7 @@ import {
   runAdapter,
   typeParserPlugin,
 } from '../src/index.ts';
-import type { AdapterContext, Framework, Manifest } from '../src/index.ts';
+import type { AdapterContext, ElementDoc, Framework, Manifest } from '../src/index.ts';
 
 vi.setConfig({ testTimeout: 30_000 });
 
@@ -209,5 +209,60 @@ describe('Angular (proxy directives, value accessors, UiModule)', () => {
     const files = await adapter('angular', empty);
     expect(files['src/generated/value-accessors.ts']).toContain('export {};');
     expect(files['src/generated/index.ts']).toContain('export const UI_COMPONENTS = [] as const;');
+  });
+});
+
+describe('Vue (v-model wrappers and template types)', () => {
+  test('writes a wrapper only for @model elements, plus the barrel with GlobalComponents', async () => {
+    const files = await adapter('vue');
+    expect(Object.keys(files).sort()).toEqual([
+      'generated/UiFixtureInput.ts',
+      'generated/index.ts',
+    ]);
+    const index = files['generated/index.ts']!;
+    expect(index).toContain("import { UiFixtureInput } from './UiFixtureInput.js';");
+    expect(index).toContain('UiFixtureInput: typeof UiFixtureInput;');
+    // Raw tags (with or without a wrapper) are typed for templates.
+    expect(index).toMatch(
+      /'ui-fixture-badge': UiElementType<UiFixtureBadgeElement, 'tone', \{\s*\}>;/,
+    );
+    expect(index).toMatch(
+      /'ui-fixture-input': UiElementType<\s*UiFixtureInputElement,\s*'label' \| 'size' \| 'value'/,
+    );
+    expect(index).toContain(
+      "'ui-clear': CustomEvent<{ value: string }> & { currentTarget: UiFixtureInputElement };",
+    );
+  });
+
+  test('a wrapper sets the model property as a DOM property and emits it on the model event', async () => {
+    const input = (await adapter('vue'))['generated/UiFixtureInput.ts']!;
+    expect(input).toContain("import 'fixture-ui/fixture-input';");
+    expect(input).toContain(
+      "modelValue: { type: String as PropType<UiFixtureInputElement['value']>, default: undefined }",
+    );
+    expect(input).toContain(
+      "...(props.modelValue === undefined ? {} : { '.value': props.modelValue })",
+    );
+    expect(input).toContain('onInput: (event: Event) => {');
+    expect(input).toContain(
+      "if (event.target === target) emit('update:modelValue', target.value);",
+    );
+    expect(input).toContain('mergeProps(attrs, {');
+  });
+
+  test('the prop runtime type follows the model property (checked → Boolean, change → onChange)', async () => {
+    const m = structuredClone(manifest);
+    const el = m.modules
+      .flatMap((mod) => mod.declarations ?? [])
+      .find((d) => (d as ElementDoc).tagName === 'ui-fixture-input') as ElementDoc;
+    el.members!.push({ name: 'checked', kind: 'field', type: { text: 'boolean' } });
+    el.model = { property: 'checked', event: 'change' };
+    const input = (await adapter('vue', m))['generated/UiFixtureInput.ts']!;
+    expect(input).toContain("type: Boolean as PropType<UiFixtureInputElement['checked']>");
+    expect(input).toContain('onChange: (event: Event) => {');
+  });
+
+  test('with no components the barrel is still a module', async () => {
+    expect((await adapter('vue', empty))['generated/index.ts']).toContain('export {};');
   });
 });
