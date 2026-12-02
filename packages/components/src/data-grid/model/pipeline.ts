@@ -104,7 +104,11 @@ export function clampRange(viewport: RowRange | null, count: number): RowRange {
 
 /** Memoised client-side pipeline stages. */
 export interface RowPipeline<Row> {
-  filter(rows: readonly Row[], columns: readonly ColumnDef<Row>[], filters: FilterModel): readonly Row[];
+  filter(
+    rows: readonly Row[],
+    columns: readonly ColumnDef<Row>[],
+    filters: FilterModel,
+  ): readonly Row[];
   sort(rows: readonly Row[], columns: readonly ColumnDef<Row>[], sort: SortModel): readonly Row[];
   page(rows: readonly Row[], pagination: PaginationState | null): PageSlice<Row>;
   window(page: PageSlice<Row>, viewport: RowRange | null): RowWindow<Row>;

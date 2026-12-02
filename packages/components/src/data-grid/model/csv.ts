@@ -58,7 +58,9 @@ export function guardFormula(text: string): string {
 
 /** Quotes a field when RFC 4180 requires it. */
 export function quoteCsvField(text: string, delimiter = ','): string {
-  return NEEDS_QUOTES.test(text) || text.includes(delimiter) ? `"${text.replaceAll('"', '""')}"` : text;
+  return NEEDS_QUOTES.test(text) || text.includes(delimiter)
+    ? `"${text.replaceAll('"', '""')}"`
+    : text;
 }
 
 /** Serialises `rows` × `columns` to a CSV string. */

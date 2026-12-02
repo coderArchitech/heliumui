@@ -32,7 +32,9 @@ export interface ServerRowSourceOptions {
 }
 
 const isAbort = (error: unknown) =>
-  typeof error === 'object' && error !== null && (error as { name?: unknown }).name === 'AbortError';
+  typeof error === 'object' &&
+  error !== null &&
+  (error as { name?: unknown }).name === 'AbortError';
 
 /**
  * Sparse row cache over a {@link ServerDataSource}.
@@ -174,7 +176,12 @@ export class ServerRowSource<Row> {
         this.#settle();
         for (let i = 0; i < rows.length; i++) this.#rows[start + i] = rows[i];
         if (this.#rows.length > total) this.#rows.length = total;
-        this.#setStatus({ loading: this.#timer !== undefined, error: null, total, totalKnown: true });
+        this.#setStatus({
+          loading: this.#timer !== undefined,
+          error: null,
+          total,
+          totalKnown: true,
+        });
       },
       (error: unknown) => {
         if (id !== this.#requestId || this.#destroyed || isAbort(error)) return;

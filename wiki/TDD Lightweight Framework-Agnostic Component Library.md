@@ -2081,7 +2081,7 @@ This design changes or sharpens seven PRD points; they need product sign-off at 
 
 - [ ] Authoring library: Lit (default) or Stencil, from spike S1.
 - [ ] React wrapper generator: `@lit/react` + in-house generator (default) or `@wc-toolkit/react-wrappers`.
-- [ ] Data grid engine: in-house (default) or `@tanstack/table-core`, from spike S6.
+- [x] Data grid engine: in-house (default) or `@tanstack/table-core`, from spike S6. Decided: in-house ([ADR-008](../docs/adr/0008-in-house-data-grid-model-engine.md)).
 - [ ] Virtualiser: in-house controller (default) or `@lit-labs/virtualizer`.
 - [ ] Visual testing: self-hosted Vitest screenshots (default) or Chromatic.
 - [ ] Decorators: TypeScript experimental decorators (default) or standard decorators with `accessor`.

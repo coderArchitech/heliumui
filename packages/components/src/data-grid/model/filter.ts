@@ -35,7 +35,12 @@ export function compileFilter(filter: ColumnFilter, locale?: string): Predicate 
       const { min, max } = filter;
       if (min == null && max == null) return always;
       return (value) => {
-        const n = typeof value === 'number' ? value : typeof value === 'string' && value.trim() !== '' ? Number(value) : Number.NaN;
+        const n =
+          typeof value === 'number'
+            ? value
+            : typeof value === 'string' && value.trim() !== ''
+              ? Number(value)
+              : Number.NaN;
         return !Number.isNaN(n) && (min == null || n >= min) && (max == null || n <= max);
       };
     }

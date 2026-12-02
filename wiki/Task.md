@@ -24,7 +24,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 24 |
+| Phase 0 – Platform and spikes | 45 | 25 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 12 | 1 |
@@ -60,7 +60,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | P0-07 | **S3** Scoped registries with Lit in Chrome 146 and Safari 26 | §13 | P0-27 | TODO | |
 | P0-08 | **S4** Anchor positioning inside Shadow DOM, nested auto popovers across shadow roots, toast-over-modal ordering | §11 | P0-30 | TODO | |
 | P0-09 | **S5** Trusted publishing dry run: `pnpm pack` + `npm publish` to a test scope from Actions | §24 | P0-18 | TODO | |
-| P0-10 | **S6** Data grid model: in-house vs `@tanstack/table-core` against shared model tests | §19 | – | TODO | |
+| P0-10 | **S6** Data grid model: in-house vs `@tanstack/table-core` against shared model tests | §19 | – | DONE | In-house engine kept: `docs/spikes/s6-data-grid-model.md`, ADR-008. Both engines pass the 26-test contract; TanStack 15.2 KB gz vs 1.3 KB, 4–7× slower |
 | P0-11 | **S7** `aria-activedescendant` and element reflection across engines and screen readers | §12, §20 | – | TODO | |
 | P0-12 | **S8** Screenshot determinism for three engines in the Playwright Docker image | §21 | P0-39 | TODO | |
 
