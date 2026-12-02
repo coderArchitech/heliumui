@@ -156,6 +156,213 @@
           }
         },
         {
+          "name": "ui-checkbox",
+          "description": "A checkbox for a single on/off choice, associated with its form, with an indeterminate state.\n\n---\n\n\n### **Events:**\n - **change** - Fires when the user toggles the box. Not fired when `checked` is set from code.\n- **input** - Fires when the user toggles the box. Not fired when `checked` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-checkbox-size** - Size of the box. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n- **--ui-checkbox-radius** - Corner radius of the box. Defaults to `--ui-radius-sm`. _(default: undefined)_\n- **--ui-checkbox-checked-bg** - Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<input type=\"checkbox\">`, drawn as the box.\n- **label** - The label text.\n- **icon** - The check or dash glyph inside the box.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label. Every checkbox needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Control size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "checked",
+              "description": "Initial checked state, from the `checked` attribute. `form.reset()` restores it, as on\nnative checkboxes.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "indeterminate",
+              "description": "Shows the mixed state. The user's next toggle clears it; it does not change `checked`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": "Event",
+              "description": "Fires when the user toggles the box. Not fired when `checked` is set from code."
+            },
+            {
+              "name": "input",
+              "description": "Fires when the user toggles the box. Not fired when `checked` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible label. Every checkbox needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the label. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "size",
+                "description": "Control size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "defaultChecked",
+                "description": "Initial checked state, from the `checked` attribute. `form.reset()` restores it, as on\nnative checkboxes.",
+                "type": "boolean"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Value submitted when checked, from the `value` attribute. Defaults to `on`, as on native checkboxes.",
+                "type": "string"
+              },
+              {
+                "name": "indeterminate",
+                "description": "Shows the mixed state. The user's next toggle clears it; it does not change `checked`.",
+                "type": "boolean"
+              },
+              {
+                "name": "checked",
+                "description": "Whether the box is checked. Setting it from code fires no events.",
+                "type": "boolean"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's (or the custom) validation message. Empty when valid.",
+                "type": "string"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "change",
+                "type": "Event",
+                "description": "Fires when the user toggles the box. Not fired when `checked` is set from code."
+              },
+              {
+                "name": "input",
+                "description": "Fires when the user toggles the box. Not fired when `checked` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiCheckbox",
+            "module": "@heliumui/ui/checkbox"
+          }
+        },
+        {
           "name": "ui-input",
           "description": "A single-line text field with a label, hint and inline validation, associated with its form.\n\n---\n\n\n### **Events:**\n - **change** - Fires when the user commits a value (blur after editing, or clearing). Not fired when `value` is set from code.\n- **input** - Fires on each user edit, including clearing. Not fired when `value` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n- **prefix** - Content before the text, usually an icon.\n- **suffix** - Content after the text, for example a unit.\n\n### **CSS Properties:**\n - **--ui-input-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-input-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-input-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-input-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around prefix, control and suffix.\n- **control** - The native `<input>`.\n- **prefix** - Wrapper around the prefix slot. Not rendered when the slot is empty.\n- **suffix** - Wrapper around the suffix slot. Not rendered when the slot is empty.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
           "doc-url": "",
@@ -464,6 +671,18 @@
           "description": "Danger text colour. Defaults to `--ui-color-action-danger-fg`."
         },
         {
+          "name": "--ui-checkbox-size",
+          "description": "Size of the box. Defaults to the size's `--ui-icon-size-*`."
+        },
+        {
+          "name": "--ui-checkbox-radius",
+          "description": "Corner radius of the box. Defaults to `--ui-radius-sm`."
+        },
+        {
+          "name": "--ui-checkbox-checked-bg",
+          "description": "Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
           "name": "--ui-input-radius",
           "description": "Corner radius of the field. Defaults to `--ui-radius-control`."
         },
@@ -496,6 +715,26 @@
         {
           "name": "part(suffix)",
           "description": "Wrapper around the suffix slot. Not rendered when the slot is empty."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native `<input type=\"checkbox\">`, drawn as the box."
+        },
+        {
+          "name": "part(label)",
+          "description": "The label text."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The check or dash glyph inside the box."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
         },
         {
           "name": "part(label)",

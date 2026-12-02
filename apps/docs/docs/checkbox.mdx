@@ -1,0 +1,76 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/checkbox/checkbox.stories';
+
+<Meta of={Stories} />
+
+# Checkbox <StatusBadge tag="ui-checkbox" /> <SizeBadge tag="ui-checkbox" />
+
+A checkbox for a single on/off choice, associated with its form, with an indeterminate state.
+
+## Overview
+
+Use `ui-checkbox` for an independent yes/no choice ("Send me the newsletter") or for each item in a list of choices where several can be picked. It renders a native `<input type="checkbox">` with its label, hint and error in one shadow root, and is a form-associated custom element: when checked it submits `value` (default `on`) under `name`, when unchecked it submits nothing, and `form.reset()` restores the `checked` attribute.
+
+- Use `ui-switch` for settings that take effect immediately, and `ui-radio-group` when exactly one option of several may be picked.
+- Use `ui-checkbox-group` for a set of checkboxes with one label and group validation.
+- `indeterminate` shows the mixed state for a "select all" parent; the user's next toggle clears it.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.States} />
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.WithHint} />
+
+<Canvas of={Stories.DisabledAndReadonly} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.SelectAll} />
+
+<Canvas of={Stories.InForm} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-checkbox" />
+
+`checked` and the `change` event are the two-way binding pair (`@model checked change`): Vue `v-model`, Angular `[(ngModel)]` and `formControlName`, and React `checked` plus `onChange`.
+
+## API
+
+<ApiTables tag="ui-checkbox" />
+
+## Accessibility
+
+- **Role:** `checkbox`, from the native `<input type="checkbox">` in the shadow root. `indeterminate` exposes the mixed state (`aria-checked="mixed"`).
+- **Labelling:** the `label` attribute or `label` slot is inside a `<label>` that wraps the checkbox, so the name always resolves and clicking the text toggles the box. A missing label logs a development warning.
+- **Description:** the hint and the error message are linked with `aria-describedby`; the error part is a polite live region and `aria-invalid="true"` is set while it shows.
+- **Read-only:** `readonly` keeps the checkbox focusable, sets `aria-readonly="true"` and ignores toggles. `disabled` removes it from the tab order.
+- **Keyboard:** <KeyboardTable tag="ui-checkbox" />
+- **Target size:** the whole label row is the target, at least 24 px high in every density.
+- **Forced colours:** the checked box uses `Highlight` with a `HighlightText` glyph.
+- **Screen readers:** announced as "Email me about product updates, checkbox, not checked"; with `indeterminate`, "half checked" or "mixed".
+
+## Do and don't
+
+- **Do** write labels as positive statements ("Send me updates", not "Don't send me updates").
+- **Do** use `hint` to explain consequences of the choice.
+- **Don't** use a checkbox for an action that happens immediately; use `ui-switch` or a button.
+- **Don't** set `indeterminate` as a third value to submit; it is a visual state only.
+
+## Related components
+
+- `ui-checkbox-group`: several checkboxes with one label and group validation.
+- `ui-switch`: on/off settings that apply immediately.
+- `ui-radio-group`: one choice out of several.
+- `ui-input`, `ui-button`: the other pilot form components.
+
+## Changelog
+
+Added in 0.1.0 (beta): checked, indeterminate, label and hint, sizes, read-only, required validation and full form association.

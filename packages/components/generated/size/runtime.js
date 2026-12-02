@@ -8,8 +8,10 @@ export {
 } from '@heliumui/core/form-associated';
 export { HasSlotController as m3_HasSlotController } from '@heliumui/core/has-slot';
 export {
+  check as m4_check,
   close as m4_close,
   glyphStyles as m4_glyphStyles,
+  minus as m4_minus,
   spinner as m4_spinner,
 } from '@heliumui/core/icons';
 export { focusRing as m5_focusRing } from '@heliumui/core/styles';

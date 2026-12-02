@@ -43,6 +43,21 @@
       "values": []
     },
     {
+      "name": "--ui-checkbox-size",
+      "description": "Size of the box. Defaults to the size's `--ui-icon-size-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-checkbox-radius",
+      "description": "Corner radius of the box. Defaults to `--ui-radius-sm`.",
+      "values": []
+    },
+    {
+      "name": "--ui-checkbox-checked-bg",
+      "description": "Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
       "name": "--ui-input-radius",
       "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
       "values": []
@@ -79,6 +94,26 @@
     {
       "name": "::part(suffix)",
       "description": "Wrapper around the suffix slot. Not rendered when the slot is empty."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<input type=\"checkbox\">`, drawn as the box."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The label text."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The check or dash glyph inside the box."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
     },
     {
       "name": "::part(label)",

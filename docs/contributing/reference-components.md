@@ -33,6 +33,17 @@
 - **`@size medium`**: form controls with label, hint, validation and form association do not fit the 1.5 kB `simple` tier (input is 1.91 kB). The TDD names only the button's tier.
 - `checkValidity()` and `reportValidity()` fire `invalid`, which `FormAssociated` treats as a submit attempt, so calling them shows the inline error, as `form.requestSubmit()` does.
 
+## `ui-checkbox`
+
+- **`checked` and `defaultChecked`** mirror the native pair: the `checked` attribute is `defaultChecked` (restored by `form.reset()`), the `checked` property is the live state and is not an attribute (the PRD's "primitives reflect" rule yields to the native reset semantics, as `value`/`defaultValue` do in `FormAssociated`). Setting `checked` from code marks it dirty, so a later `checked` attribute change no longer applies. `checked` has its own accessor (`noAccessor`), like the mixin's `value`.
+- **Form value** (TDD §10 table): `value` (default `on`) when checked, otherwise `null`; restore state `"checked"` or `""`.
+- **`@model checked change`**: the PRD's Vue/Angular binding pair for a checkbox. `input` fires too, before `change`, on each user toggle.
+- **Custom states** `:state(checked)` and `:state(indeterminate)` (TDD §9), plus `user-invalid` from the mixin. Styles use `:state(checked)` and the reflected `indeterminate` attribute.
+- **The native checkbox is the box** (`appearance: none`, part `control`), with the glyph from `@heliumui/core/icons` (`check`, `minus`) stacked over it in part `icon`. The `<label>` wraps both, so the whole row is the click target and at least 24 px high.
+- **`readonly`**: native checkboxes ignore `readonly`, so the component prevents the click (and the Space key's click) and sets `aria-readonly="true"`; the box stays focusable.
+- **Label**: `label` attribute and `label` slot only (no default slot), the same as `ui-input`. `hint` attribute and slot as on `ui-input`.
+- **`@size medium`**, for the same reason as `ui-input` (1.65 kB).
+
 ## Manifest: inherited form API
 
 The analyzer reads only `@heliumui/ui`'s sources, so the members `FormAssociated` adds (`name`, `value`, `defaultValue`/`value` attribute, `disabled`, `required`, `readonly`, `form`, `validity`, `validationMessage`, `willValidate`, `checkValidity()`, `reportValidity()`, `setCustomValidity()`) were missing from the manifest, and with them from the API tables, the JSX and IDE types and the `@model` check. `heliumuiTagsPlugin` now adds them to every element that uses the mixin, marked `inheritedFrom` (`packages/codegen/src/form-associated-api.ts`); a member the component declares itself wins. `test/form-associated-api.test.ts` fails if the list drifts from `FormAssociatedElement` in core.
@@ -45,7 +56,8 @@ Budgets are brotli, from `.size-limit.json` (TDD §25). The `css` templates are 
 | --- | --- | --- |
 | `ui-button` (simple) | 1.5 kB | 1.49 kB |
 | `ui-input` (medium) | 4 kB | 1.91 kB |
-| runtime (Lit + core used by components) | 7 kB | 6.93 kB |
-| all components together | 45 kB | 9.21 kB |
+| `ui-checkbox` (medium) | 4 kB | 1.65 kB |
+| runtime (Lit + core used by components) | 7 kB | 6.96 kB |
+| all components together | 45 kB | 9.9 kB |
 
-Lit alone is about 5.3 kB of the 7 kB runtime budget. With `ui-button` and `ui-input` the runtime is 6.93 kB (`UiElement`, `define`, `FormAssociated`, `focusFirstInvalid`, `HasSlotController`, `focusRing`, the glyphs), so there is no room left: `LocalizeController` (about 0.6 kB) or `OverlayController` will push it over. Raise the budget or the measuring rule with P0-04 / R-10 before the first component with translated strings or an overlay lands.
+Lit alone is about 5.3 kB of the 7 kB runtime budget. With the three pilots the runtime is 6.96 kB (`UiElement`, `define`, `FormAssociated`, `focusFirstInvalid`, `HasSlotController`, `focusRing`, four glyphs and `glyphStyles`), so there is no room left: `LocalizeController` (about 0.6 kB) or `OverlayController` will push it over. Raise the budget or the measuring rule with P0-04 / R-10 before the first component with translated strings or an overlay lands.

@@ -2,6 +2,7 @@
 // Svelte 5: typed attributes and events for every element (TDD §15).
 import type { HTMLAttributes } from 'svelte/elements';
 import type { UiButton } from '../dist/button/button.js';
+import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiInput } from '../dist/input/input.js';
 
 declare module 'svelte/elements' {
@@ -26,6 +27,33 @@ declare module 'svelte/elements' {
       href?: UiButton['href'] | null;
       /** Where to open `href`. `_blank` adds `rel="noopener noreferrer"`. */
       target?: UiButton['target'] | null;
+    };
+    'ui-checkbox': HTMLAttributes<UiCheckbox> & {
+      /** Visible label. Every checkbox needs one, from this attribute or the `label` slot. */
+      label?: UiCheckbox['label'] | null;
+      /** Help text under the label. The `hint` slot takes rich content. */
+      hint?: UiCheckbox['hint'] | null;
+      /** Control size. */
+      size?: UiCheckbox['size'] | null;
+      /** Initial checked state, from the `checked` attribute. `form.reset()` restores it, as on
+      native checkboxes. */
+      checked?: UiCheckbox['defaultChecked'] | null;
+      /** Shows the mixed state. The user's next toggle clears it; it does not change `checked`. */
+      indeterminate?: UiCheckbox['indeterminate'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiCheckbox['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiCheckbox['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiCheckbox['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiCheckbox['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiCheckbox['readonly'] | null;
+      /** Fires when the user toggles the box. Not fired when `checked` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiCheckbox }) => void;
+      /** Fires when the user toggles the box. Not fired when `checked` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiCheckbox }) => void;
     };
     'ui-input': HTMLAttributes<UiInput> & {
       /** Visible label. Every input needs one, from this attribute or the `label` slot. */

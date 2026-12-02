@@ -26,6 +26,14 @@
       "types": "./dist/button/button.d.ts",
       "default": "./dist/button/button.js"
     },
+    "./checkbox": {
+      "types": "./dist/checkbox/define.d.ts",
+      "default": "./dist/checkbox/define.js"
+    },
+    "./checkbox/class": {
+      "types": "./dist/checkbox/checkbox.d.ts",
+      "default": "./dist/checkbox/checkbox.js"
+    },
     "./input": {
       "types": "./dist/input/define.d.ts",
       "default": "./dist/input/define.js"

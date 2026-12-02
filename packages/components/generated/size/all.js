@@ -2,4 +2,5 @@
 // size-limit entry: every component plus the runtime (TDD §25).
 export * from './runtime.js';
 import '../../dist/button/define.js';
+import '../../dist/checkbox/define.js';
 import '../../dist/input/define.js';
