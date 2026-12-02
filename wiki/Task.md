@@ -24,7 +24,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 25 |
+| Phase 0 – Platform and spikes | 45 | 26 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 12 | 1 |
@@ -108,7 +108,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | P0-35 | React adapter generator (`@lit/react` wrappers + JSX types) | §15 | P0-33 | TODO | |
 | P0-36 | Angular adapter generator (standalone proxies, `ControlValueAccessor` families, `UiModule`, ng-packagr) | §15 | P0-33 | TODO | |
 | P0-37 | Vue adapter generator (form-control wrappers with `v-model`, `GlobalComponents` types) | §15 | P0-33 | TODO | |
-| P0-38 | API diff tool against the last published manifest (`tools/api-diff.ts`) | §24 | P0-33 | TODO | |
+| P0-38 | API diff tool against the last published manifest (`tools/api-diff.ts`) | §24 | P0-33 | DONE | `tools/api-diff` package, `pnpm api-diff`; npm tarball → `--base`/`--fallback-base`; `--changesets` check ready for R-08 (docs/contributing/releasing.md) |
 
 ### 0.7 Testing, docs and CI
 

@@ -47,3 +47,28 @@ pnpm changeset version             # final versions, e.g. 2.0.0
 Then merge `next` into `main` and the normal stable release runs. Do not merge `next` into `main` while `.changeset/pre.json` is in pre mode.
 
 The `next` branch trigger in `release.yml` and the dist-tag handling in `tools/release.ts` are part of the release tasks, not this config.
+
+## API diff (`pnpm api-diff`)
+
+`tools/api-diff` compares the public API in `packages/components/custom-elements.json` with the manifest of the last published `@heliumui/ui` and prints the minimum semver bump (TDD §24). It is a workspace tool package rather than the TDD's single `tools/api-diff.ts` file, so it can carry its own tests (`node --test`, run by `pnpm test`). It is a root script, not a per-package Turborepo task, because packages may not depend on `tools/*` ([packages.md](packages.md#dependency-rules)).
+
+```sh
+pnpm api-diff                                          # against @heliumui/ui@latest on npm
+pnpm api-diff --base old/custom-elements.json          # against a file
+pnpm api-diff --fallback-base base.json                # npm first; the file if nothing is published or npm is down
+pnpm api-diff --changesets .changeset                  # exit 1 if the changesets ask for less than the diff needs
+pnpm api-diff --format markdown --summary              # also append the report to the GitHub job summary
+```
+
+Where the baseline comes from, in order: `--base`; the `customElements` file (default `custom-elements.json`) inside the tarball of `--package` (default `@heliumui/ui`) at `--tag` (default `latest`) on `$npm_config_registry` or registry.npmjs.org; `--fallback-base`. With none of them (nothing published yet, no fallback) it prints a note and exits 0. CI uses the manifest on `origin/main` as the fallback until the first release.
+
+| Change (per tag) | Bump |
+| --- | --- |
+| Removed tag, property, attribute, method, event, slot, part, CSS property or CSS state (a rename is a removal plus an addition) | major |
+| Property, attribute or CSS property syntax type that no longer accepts every old value; any event detail or method signature change; changed default; property became read-only, lost its attribute or stopped reflecting; `@model` changed or removed | major |
+| New tag or member; widened union type; new deprecation; `@model` added; property became writable or started reflecting | minor |
+| Description, summary, `@status`, `@since` or deprecation note changed | patch |
+
+Only custom element declarations with a tag are compared, and only public instance members (no `private`, `protected`, `#private` or `static`). Type texts are compared after collapsing whitespace and quote style, and unions are compared as sets, so reformatting is not a change. A narrowing hidden behind a named type alias (`type: { text: 'ButtonVariant' }`) is not seen; give the manifest the expanded union (the analyzer does this for inline unions).
+
+While the version is `0.x`, Changesets turns a `major` changeset into `1.0.0`; ask for `minor` in pre-1.0 betas and use the `api-diff-override` label. The CI enforcement and the label are task R-08; until then CI only reports.

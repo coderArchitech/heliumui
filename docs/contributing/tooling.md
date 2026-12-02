@@ -13,6 +13,7 @@ What runs where, plus the decisions this repo made where the TDD (§4, §9, §26
 | `pnpm format` | `prettier --write .` |
 | `pnpm codegen:check` | Fails if a committed generated file is stale ([codegen.md](codegen.md)) |
 | `pnpm size` | `size-limit` with the `.size-limit.json` budgets that `pnpm codegen` generates |
+| `pnpm api-diff` | Compare the manifest with the last published one and print the minimum semver bump ([releasing.md](releasing.md#api-diff-pnpm-api-diff)) |
 | `pnpm changeset` | Record a change ([releasing.md](releasing.md)) |
 | `pnpm commitlint` | Check commit messages, e.g. `pnpm commitlint --from origin/main` |
 | `pnpm new:component` | Prints a notice until the plop generator lands (P0-20) |
