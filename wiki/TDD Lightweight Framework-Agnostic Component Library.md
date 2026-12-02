@@ -1904,6 +1904,14 @@ Performance is enforced by three automated measurements: bundle size per entry p
 
 Tachometer runs each benchmark against `main` and the PR in the same CI job and browser, so machine noise cancels out. A regression past the threshold fails the `quality-gates` job.
 
+**Competitor comparison** (`apps/benchmarks/compare`, every PR)
+
+The same harness also bundles and renders the equivalent components from Web Awesome, Shoelace and Material Web (exact versions pinned in `apps/benchmarks/compare/package.json`, bumped deliberately). For each component it reports bundle size (esbuild, minified, brotli and gzip, theme CSS excluded for every library) and the median time to create, render and lay out 1,000 instances. Results go to the job summary and a sticky PR comment, with the change against `main` for every heliumui number.
+
+- Competitor numbers are report-only: their releases move on their own schedule.
+- A heliumui number that is worse than on `main` (size above the size-limit tolerance, render time more than 5% slower) fails `quality-gates` unless the PR carries the `perf-regression-accepted` label with a reason in the description.
+- Before GA (task R-14) the full suite runs for every comparable component and a typical page. Any metric where heliumui is not ahead is fixed or its gap explained, and the results are published on the docs site.
+
 **Runtime techniques** (lint rules or review checklist items)
 
 - Derive state in `willUpdate`, not `updated`, to avoid a second render.
