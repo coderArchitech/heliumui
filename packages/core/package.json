@@ -1,0 +1,96 @@
+{
+  "name": "@heliumui/core",
+  "version": "0.0.0",
+  "description": "Shared runtime for @heliumui/ui: the UiElement base class, form association, overlay, presence, localisation, slot, resize and live-region controllers, and safe registration.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coderArchitech/heliumui.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./announce": {
+      "types": "./dist/announce.d.ts",
+      "default": "./dist/announce.js"
+    },
+    "./define": {
+      "types": "./dist/define.d.ts",
+      "default": "./dist/define.js"
+    },
+    "./form-associated": {
+      "types": "./dist/form-associated.d.ts",
+      "default": "./dist/form-associated.js"
+    },
+    "./has-slot": {
+      "types": "./dist/has-slot.d.ts",
+      "default": "./dist/has-slot.js"
+    },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "default": "./dist/icons.js"
+    },
+    "./localize": {
+      "types": "./dist/localize.d.ts",
+      "default": "./dist/localize.js"
+    },
+    "./overlay": {
+      "types": "./dist/overlay.d.ts",
+      "default": "./dist/overlay.js"
+    },
+    "./position-fallback": {
+      "types": "./dist/position-fallback.d.ts",
+      "default": "./dist/position-fallback.js"
+    },
+    "./presence": {
+      "types": "./dist/presence.d.ts",
+      "default": "./dist/presence.js"
+    },
+    "./resize": {
+      "types": "./dist/resize.d.ts",
+      "default": "./dist/resize.js"
+    },
+    "./styles": {
+      "types": "./dist/styles.d.ts",
+      "default": "./dist/styles.js"
+    },
+    "./env": {
+      "types": "./dist/env.prod.d.ts",
+      "development": "./dist/env.dev.js",
+      "default": "./dist/env.prod.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "imports": {
+    "#env": {
+      "types": "./dist/env.prod.d.ts",
+      "development": "./dist/env.dev.js",
+      "default": "./dist/env.prod.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "lint": "eslint . && stylelint \"src/**/*.styles.ts\" --allow-empty-input && publint --strict",
+    "test": "vitest run --root ../.. packages/core/",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "lit": "catalog:"
+  },
+  "devDependencies": {
+    "publint": "^0.3.25",
+    "test-utils": "workspace:*",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

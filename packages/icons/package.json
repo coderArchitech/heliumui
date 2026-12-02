@@ -1,0 +1,37 @@
+{
+  "name": "@heliumui/icons",
+  "version": "0.0.0",
+  "description": "SVG icons for heliumui: one tree-shakable ES module per icon, plain SVG files for the CDN and icons.json metadata.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./icons.json": "./dist/icons.json",
+    "./svg/*": "./dist/svg/*",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "check": "node scripts/check.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "lint": "node scripts/check.ts && eslint . && publint --strict",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "publint": "^0.3.25",
+    "svgo": "^4.1.0",
+    "typescript": "catalog:"
+  }
+}

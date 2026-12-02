@@ -1,0 +1,7 @@
+{
+  "name": "fixture-empty",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Codegen test fixture: a components package with no components yet.",
+  "type": "module"
+}

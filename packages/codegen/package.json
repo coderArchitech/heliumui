@@ -1,0 +1,36 @@
+{
+  "name": "codegen",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Custom Elements Manifest analyzer config, the heliumui-tags plugin, the JSDoc completeness check and the generators that turn the manifest into exports, types, IDE data, CSS and size budgets (TDD §14).",
+  "type": "module",
+  "bin": {
+    "heliumui-codegen": "./src/cli.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run --root ../.. packages/codegen/",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@wc-toolkit/jsx-types": "^1.8.2",
+    "@wc-toolkit/type-parser": "^1.3.1",
+    "custom-element-jet-brains-integration": "^1.8.0",
+    "custom-element-vs-code-integration": "^1.5.0",
+    "custom-elements-manifest": "^2.1.0",
+    "prettier": "^3.10.1"
+  },
+  "devDependencies": {
+    "@heliumui/core": "workspace:*",
+    "@types/node": "catalog:",
+    "lit": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

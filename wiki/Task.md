@@ -1,0 +1,294 @@
+# Development task list
+
+Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lightweight%20Framework-Agnostic%20Component%20Library.md) (section numbers shown as §N) and the [PRD](PRD%20Lightweight%20Framework-Agnostic%20Component%20Library.md). The order follows the TDD's implementation plan (§28): Phase 0 platform → Phase 1 P0 components in four waves → Phase 2 P1 components and data grid → Release.
+
+## How to use this list
+
+**Status values**
+
+| Status | Meaning |
+| --- | --- |
+| `TODO` | Not started |
+| `IN-PROGRESS` | Someone is working on it (put a name or branch in Notes) |
+| `DONE` | Merged to `main` and meets its "done when" criteria |
+
+**Rules**
+
+- Change the status in the same PR that does the work. Set `IN-PROGRESS` when you open the branch and `DONE` when it merges.
+- Don't start a task until the tasks in its **Depends on** column are `DONE`.
+- A **component** task is `DONE` only when every item in the [Definition of Done](#component-definition-of-done) is true.
+- Claude Code helpers for this repo: the `component-engineer` agent and the `new-component`, `unit-tests`, `storybook-stories`, `playwright-e2e` and `component-review` skills.
+
+## Progress
+
+| Phase | Tasks | DONE |
+| --- | --- | --- |
+| Setup | 2 | 2 |
+| Phase 0 – Platform and spikes | 45 | 24 |
+| Phase 1 – P0 components | 32 | 0 |
+| Phase 2 – P1 components and data grid | 39 | 0 |
+| Release – v1.0 GA | 12 | 1 |
+
+---
+
+## Setup
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| S-01 | Write PRD and TDD | wiki | – | DONE | |
+| S-02 | Add Claude Code agent and skills (`.claude/`) | – | S-01 | DONE | |
+
+---
+
+## Phase 0 – Platform and spikes (weeks 1–4)
+
+### 0.1 Decisions and ADRs
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P0-01 | Write ADR-001 to ADR-007 from the PRD in `docs/adr/NNNN-title.md` (MADR format) | §27 | – | DONE | `docs/adr/0001`–`0007`, all accepted |
+| P0-02 | Get product sign-off on PRD deltas D1–D7 | §29 | – | TODO | |
+| P0-03 | Choose the real npm scope and tag prefix to replace the `@acme` / `ui-` placeholders | §1 | – | DONE | Scope `@heliumui`, prefix `ui-`; name mapping in TDD §1 |
+| P0-04 | Close the open technical decisions (authoring library, React generator, grid engine, virtualiser, visual testing, decorators, minimum Angular version) | §29 | Spikes S1, S2, S6, S8 | TODO | Defaults apply if not decided by the end of Phase 0 |
+
+### 0.2 Spikes (each ends in an ADR or a short report)
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P0-05 | **S1** Lit vs Stencil: build Button and Select in both, compare size, DX and adapter output | §28 | – | TODO | |
+| P0-06 | **S2** Generate React, Angular and Vue adapters for Button and Input (with forms) and run them in the playgrounds | §15, §28 | P0-35, P0-36, P0-37 | TODO | |
+| P0-07 | **S3** Scoped registries with Lit in Chrome 146 and Safari 26 | §13 | P0-27 | TODO | |
+| P0-08 | **S4** Anchor positioning inside Shadow DOM, nested auto popovers across shadow roots, toast-over-modal ordering | §11 | P0-30 | TODO | |
+| P0-09 | **S5** Trusted publishing dry run: `pnpm pack` + `npm publish` to a test scope from Actions | §24 | P0-18 | TODO | |
+| P0-10 | **S6** Data grid model: in-house vs `@tanstack/table-core` against shared model tests | §19 | – | TODO | |
+| P0-11 | **S7** `aria-activedescendant` and element reflection across engines and screen readers | §12, §20 | – | TODO | |
+| P0-12 | **S8** Screenshot determinism for three engines in the Playwright Docker image | §21 | P0-39 | TODO | |
+
+### 0.3 Repo and toolchain
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P0-13 | Set up the pnpm 10 workspace (`packages/*`, `apps/*`, `tools/*`), catalog, `onlyBuiltDependencies`, `minimumReleaseAge`, Node 24 `.nvmrc`, Corepack | §4 | P0-03 | DONE | pnpm 10.34.9 pinned with hash; verified with Corepack on Node 24.22.3 |
+| P0-14 | Add Turborepo (`build`, `codegen`, `typecheck`, `lint`, `test`, `build-storybook`, `dev`) with remote cache | §4 | P0-13 | DONE | Remote cache via TURBO_TOKEN/TURBO_TEAM (docs/contributing/tooling.md) |
+| P0-15 | Add `tsconfig.base.json` with project references, and a `tsconfig.build.json` per package | §4 | P0-13 | DONE | Convention in docs/contributing/packages.md |
+| P0-16 | Add ESLint (`lit-a11y`, banned unsafe APIs), Stylelint (`postcss-lit`, logical properties, strict colour values), commitlint, Prettier | §9, §26, §27 | P0-13 | DONE | ESLint 9 (now EOL; consider 10), Stylelint 17 |
+| P0-17 | Add a lint script for package dependency rules (core → only `lit`, no cycles, no imports from `apps/` or `tools/`) | §4 | P0-13 | DONE | `tools/check-deps`, run by `pnpm lint` |
+| P0-18 | Set up the Vite 8 library build: unbundled ESM, `tsc` declarations, `publint`, `development` export condition for `env` | §5 | P0-15 | DONE | Core imports `#env` (package `imports`) so the `development` condition works unbundled |
+| P0-19 | Set up the CDN build (`vite.cdn.config.ts`) and the autoloader | §5 | P0-18 | DONE | Autoloader is CDN-only; CDN build writes `sri.json` |
+| P0-20 | Add a plop generator for `pnpm new:component` (class, styles, define, test, story, MDX, exports entry, size tier) | §27 | P0-33 | TODO | |
+| P0-21 | Add a PR template (review checklist), an RFC discussion template and `CODEOWNERS` | §27 | – | DONE | Placeholder CODEOWNERS teams; create Discussion category `rfc` |
+
+### 0.4 Tokens and theming
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P0-22 | Write DTCG token sources: primitive, semantic (light, dark, high contrast), density, `pairs.json` | §6 | P0-13 | DONE | Densities compact/comfortable/spacious; palette needs design sign-off |
+| P0-23 | Set up the Style Dictionary build: theme CSS in `@layer ui.tokens`, `tokens.ts`, Figma variables, Tailwind v4, `tokens.docs.json` | §6 | P0-22 | DONE | Style Dictionary 5.8; Figma and Tailwind outputs not yet tried in the real tools |
+| P0-24 | Add the contrast check (`tools/check-contrast.ts`, 4.5:1 text, 3:1 UI) to the tokens `test` task | §6 | P0-23 | DONE | Lives in `packages/tokens/scripts` (packages may not depend on tools); high contrast uses 7:1 / 4.5:1 |
+| P0-25 | Add runtime brand themes and the reduced-motion token overrides | §6 | P0-23 | DONE | `@heliumui/tokens/brand`; brand entry may exceed the ~1.5 KB budget, measure in P0-34 |
+
+### 0.5 Core runtime (`@acme/ui-core`)
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P0-26 | `UiElement` base class (`baseStyles`, `emit()`, `warn()`, `version`) and the `env` dev/prod split | §7 | P0-18 | DONE | |
+| P0-27 | `define()` with version guard, `defineWithPrefix()`, global version registry | §13 | P0-26 | DONE | `defineWithPrefix` takes a record (TDD §13, ADR-004 updated) |
+| P0-28 | `FormAssociated` mixin over `ElementInternals` and the `focusFirstInvalid()` helper | §10 | P0-26 | DONE | Fieldset disabling kept separate from `disabled` (docs/contributing/core.md) |
+| P0-29 | `HasSlotController`, `focusRing()` style helper, internal glyph template functions (`icons/*`) | §7, §9 | P0-26 | DONE | |
+| P0-30 | `OverlayController`, `PresenceController` and lazy `position-fallback` (≤ 1.5 KB) | §11 | P0-26 | DONE | `position-fallback` 567 B min+brotli; light dismiss fires a non-cancelable `ui-close` |
+| P0-31 | `LocalizeController`, translation registry, cached `Intl` formatters, pseudo-locale | §17 | P0-26 | DONE | |
+| P0-32 | `announce()` live-region service and `ResizeController` (shared observer) | §7, §12 | P0-26 | DONE | `announce()` regions are inert under a modal dialog; handled in P1-24/P1-25 |
+
+### 0.6 Manifest, codegen and adapters
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P0-33 | Custom Elements Manifest analyzer config, `acme-tags` plugin (`@status`, `@since`, `@model`, `@size`), JSDoc completeness check | §14 | P0-18 | DONE | `packages/codegen` (not `tools/`); plugin `heliumui-tags`; adds `@reserve`, `@keyboard` |
+| P0-34 | Generators: exports map, `global.css` (`:not(:defined)`), `.size-limit.json`, JSX, Svelte, VS Code and JetBrains data | §14, §25 | P0-33 | DONE | `pnpm codegen:check` detects stale files; release must re-run codegen after `changeset version` |
+| P0-35 | React adapter generator (`@lit/react` wrappers + JSX types) | §15 | P0-33 | TODO | |
+| P0-36 | Angular adapter generator (standalone proxies, `ControlValueAccessor` families, `UiModule`, ng-packagr) | §15 | P0-33 | TODO | |
+| P0-37 | Vue adapter generator (form-control wrappers with `v-model`, `GlobalComponents` types) | §15 | P0-33 | TODO | |
+| P0-38 | API diff tool against the last published manifest (`tools/api-diff.ts`) | §24 | P0-33 | TODO | |
+
+### 0.7 Testing, docs and CI
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P0-39 | Vitest 4 config: `node`, `browser` (Chromium, Firefox, WebKit) and `storybook` projects; istanbul coverage 90/85; `fixture()` and `testKeyboardMap()` helpers | §21 | P0-14 | DONE | `storybook` project added with P0-40; helpers in `tools/test` (`test-utils`); tokens keep `node --test` |
+| P0-40 | Storybook 10 app (`apps/docs`): manifest args, theme/density/dir/locale toolbar, a11y as errors | §22 | P0-23, P0-33 | TODO | |
+| P0-41 | Custom doc blocks: `FrameworkTabs`, `ApiTables`, `KeyboardTable`, `StatusBadge`, `SizeBadge`, `TokenTable`; MDX completeness check | §22 | P0-40 | TODO | |
+| P0-42 | Vercel project: PR previews with `turbo-ignore`, production deploys only from the release workflow | §22 | P0-40 | TODO | |
+| P0-43 | Playgrounds (React 18/19 + Next, Angular + zoneless, Vue + Nuxt, HTML/CDN with strict CSP) and the Playwright `e2e/` config | §15, §21 | P0-35, P0-36, P0-37 | TODO | |
+| P0-44 | `ci.yml`: `verify`, `browser-tests`, `stories`, `e2e-frameworks`, `quality-gates`; branch protection; target ≤ 15 min p90 | §23 | P0-39 | TODO | |
+| P0-45 | Pilot components `ui-button`, `ui-input`, `ui-checkbox` to Definition of Done (reference implementations) | §8 | P0-28, P0-29, P0-39, P0-40 | TODO | Gate A |
+
+---
+
+## Phase 1 – P0 components (weeks 5–12)
+
+Each wave starts when its core modules are stable. Every row is a component task and needs the [Definition of Done](#component-definition-of-done).
+
+### Wave 1 – Primitives (weeks 5–6)
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P1-01 | Icons package pipeline (SVGO, one module per icon, `icons.json`, unsafe SVG rejected in CI) | §16 | P0-18 | TODO | |
+| P1-02 | `ui-icon` (registry, resolver, `acme-ui-icons` Trusted Types policy, SVG sanitiser) | §16, §26 | P1-01 | TODO | |
+| P1-03 | `ui-icon-button` (required `label`) | §8 | P0-45 | TODO | |
+| P1-04 | `ui-link` | §8 | P0-45 | TODO | |
+| P1-05 | `ui-badge` | §8 | P0-45 | TODO | |
+| P1-06 | `ui-tag` | §8 | P0-45 | TODO | |
+| P1-07 | `ui-divider` | §8 | P0-45 | TODO | |
+| P1-08 | `ui-stack` (and CSS classes) | §8 | P0-45 | TODO | |
+| P1-09 | `ui-card` | §8 | P0-45 | TODO | |
+| P1-10 | `ui-spinner` | §8 | P0-45 | TODO | |
+| P1-11 | `ui-progress` | §8 | P0-45 | TODO | |
+| P1-12 | `ui-visually-hidden` | §8 | P0-45 | TODO | |
+| P1-13 | `ui-theme` (theme, density, brand scope) | §6 | P0-23 | TODO | |
+
+### Wave 2 – Forms (weeks 7–9)
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P1-14 | `RovingTabindexController` and `TypeaheadController` (RTL aware) | §7 | P0-26 | TODO | |
+| P1-15 | `ui-field` | §10 | P0-28 | TODO | |
+| P1-16 | `ui-textarea` (auto-resize, character count) | §10 | P0-28 | TODO | |
+| P1-17 | `ui-checkbox-group` (group validation) | §10 | P0-45 | TODO | |
+| P1-18 | `ui-radio-group` and `ui-radio` | §10, §12 | P1-14 | TODO | |
+| P1-19 | `ui-switch` | §10 | P0-28 | TODO | |
+| P1-20 | `ui-select` (typeahead, option groups) | §10, §11, §20 | P1-14, P0-30 | TODO | Critical path |
+
+### Wave 3 – Overlays (weeks 8–10)
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P1-21 | `ui-popover` | §11 | P0-30 | TODO | |
+| P1-22 | `ui-tooltip` (adds a description, never the only name) | §11, §12 | P0-30 | TODO | |
+| P1-23 | `ui-menu` and `ui-menu-item` (checkable items, groups, submenus, typeahead) | §11 | P0-30, P1-14 | TODO | |
+| P1-24 | `ui-dialog` (`confirm()` and `alert()` helpers, scroll lock, cancelable close) | §11 | P0-30 | TODO | |
+| P1-25 | `ui-toast` and the `toast()` API (queue, pause on hover/focus, sits above modals) | §11 | P0-30, P0-32 | TODO | |
+| P1-26 | `ui-alert` | §8 | P0-45 | TODO | |
+
+### Wave 4 – Navigation and data (weeks 10–12)
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P1-27 | `ui-tabs` (automatic/manual activation, overflow, lazy panels) | §12 | P1-14 | TODO | |
+| P1-28 | `ui-accordion` and `ui-details` | §12 | P0-45 | TODO | |
+| P1-29 | `ui-pagination` | §8 | P1-20 | TODO | |
+| P1-30 | `ui-table` (sortable headers, row selection, sticky header) | §8 | P0-45 | TODO | |
+| P1-31 | `VirtualizerController` and `ui-virtual-list` (built early to protect the grid stream) | §19 | P0-26 | TODO | Weeks 9–10, critical path |
+| P1-32 | Pilot app integration support and accessibility hardening | §28 | Waves 1–4 | TODO | Gate B (beta) |
+
+---
+
+## Phase 2 – P1 components and data grid (weeks 13–20)
+
+### Data grid stream (two engineers, from week 13)
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P2-01 | Grid state model and row pipeline (Node-tested, memoised stages) | §19 | P0-10 | TODO | |
+| P2-02 | `ui-data-grid` renderer with virtualised rows and columns, sticky pinned columns | §19 | P2-01, P1-31 | TODO | |
+| P2-03 | APG grid keyboard, `aria-rowcount`/`aria-colcount`, announcements | §19 | P2-02 | TODO | |
+| P2-04 | Sorting and selection features (core) | §19 | P2-02 | TODO | |
+| P2-05 | Filtering feature | §19 | P2-02 | TODO | |
+| P2-06 | Column resize feature | §19 | P2-02 | TODO | |
+| P2-07 | Column reorder and pinning UI | §19 | P2-02 | TODO | |
+| P2-08 | Inline editing (`ui-cell-edit-commit`, cancelable) | §19 | P2-03 | TODO | |
+| P2-09 | CSV export | §19 | P2-01 | TODO | |
+| P2-10 | Server-side data source mode | §19 | P2-01 | TODO | |
+
+### Dates
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P2-11 | Date helpers (`{ year, month, day }`, locale parsing via `formatToParts`, week info) | §17 | P0-31 | TODO | |
+| P2-12 | `ui-calendar` (APG grid keyboard) | §17, §20 | P2-11 | TODO | |
+| P2-13 | `ui-date-picker` | §17 | P2-12, P0-30 | TODO | |
+| P2-14 | `ui-date-range-picker` (presets, two months) | §17 | P2-13 | TODO | |
+
+### Advanced form controls
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P2-15 | `ui-combobox` (data-driven `options`, async search, virtualised) | §20 | P1-31, P0-11 | TODO | Critical path |
+| P2-16 | `ui-multi-select` | §20 | P2-15 | TODO | |
+| P2-17 | `ui-number-input` | §10 | P0-28 | TODO | |
+| P2-18 | `ui-file-upload` | §10 | P0-28, P0-32 | TODO | |
+
+### Other P1 components
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P2-19 | `ui-grid` | §8 | P0-45 | TODO | |
+| P2-20 | `ui-app-shell` | §8 | P0-45 | TODO | |
+| P2-21 | `ui-button-group` | §8 | P1-14 | TODO | |
+| P2-22 | `ui-split-button` | §11 | P1-23 | TODO | |
+| P2-23 | `ui-segmented-control` | §10 | P1-14 | TODO | |
+| P2-24 | `ui-avatar` and `ui-avatar-group` | §8 | P0-45 | TODO | |
+| P2-25 | `ui-description-list` | §8 | P0-45 | TODO | |
+| P2-26 | `ui-stat` | §8 | P0-45 | TODO | |
+| P2-27 | `ui-empty-state` | §8 | P0-45 | TODO | |
+| P2-28 | `ui-list` (selectable, virtualisable) | §19 | P1-31 | TODO | |
+| P2-29 | `ui-tree` (APG tree keyboard, lazy children) | §12 | P1-14 | TODO | |
+| P2-30 | Formatters: `ui-format-date`, `ui-format-number`, `ui-relative-time` | §17 | P0-31 | TODO | |
+| P2-31 | `ui-skeleton` | §8 | P0-45 | TODO | |
+| P2-32 | `ui-drawer` (modal and non-modal) | §11 | P0-30 | TODO | |
+| P2-33 | `ui-breadcrumbs` | §8 | P0-45 | TODO | |
+| P2-34 | `ui-side-nav` | §8 | P0-45 | TODO | |
+| P2-35 | `ui-stepper` | §8 | P0-45 | TODO | |
+
+### Platform work in Phase 2
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P2-36 | Translation packs (`@acme/ui/translations/<code>.js`) | §17 | P0-31 | TODO | |
+| P2-37 | SSR: `@lit-labs/ssr` snapshot tests, hydration-mismatch test, plain-Node import test; SSR level on each docs page | §18 | P0-39 | TODO | |
+| P2-38 | Storybook pattern recipes (CRUD list, filter bar, settings, sign-in, wizard, dashboard, empty/error/loading pages) | §22 | P0-40 | TODO | |
+| P2-39 | Figma parity support and accessibility conformance report (ACR) draft | §28 | – | TODO | Gate C |
+
+---
+
+## Release – v1.0 GA (weeks 21–24)
+
+| ID | Task | Ref | Depends on | Status | Notes |
+| --- | --- | --- | --- | --- | --- |
+| R-01 | `release.yml`: Changesets version PR, `tools/release.ts` (pack + publish, skip existing, SRI, SBOM), docs deploy | §23, §24 | P0-09 | TODO | |
+| R-02 | Changesets config: fixed version group, GitHub changelog, prerelease `next` channel | §24 | P0-13 | DONE | Fixed group `@heliumui/*`; private packages not versioned |
+| R-03 | `snapshot.yml` PR snapshot publishing (`pr-<n>` dist-tag) | §23 | R-01 | TODO | |
+| R-04 | `nightly.yml`: full browser/framework matrix, full visual suite, memory runs, benchmark trends | §21, §23 | P0-44 | TODO | |
+| R-05 | `visual-update.yml` (`update-snapshots` label) | §21, §23 | P0-12 | TODO | |
+| R-06 | `security.yml`: CodeQL, dependency review, OpenSSF Scorecard; licence allowlist; actions pinned to SHAs; no-telemetry check | §26 | P0-44 | TODO | |
+| R-07 | Tachometer benchmarks in `apps/benchmarks` and the grid scroll trace; wire into `quality-gates` | §25 | P0-44 | TODO | |
+| R-08 | Semver check from the API diff in CI (with `api-diff-override` label) | §24 | P0-38 | TODO | |
+| R-09 | External accessibility audit and fixes | §28 | Phase 2 | TODO | |
+| R-10 | Performance pass: all size budgets and benchmarks green | §25 | Phase 2 | TODO | |
+| R-11 | Docs completion: every component page complete, versioned docs project set up | §22 | Phase 2 | TODO | |
+| R-12 | Release candidate, then v1.0 GA | §24, §28 | R-01 to R-11 | TODO | GA |
+
+---
+
+## Component Definition of Done
+
+From the PRD. Copy this into each component task's issue or PR.
+
+- [ ] RFC or API proposal approved: props, events, slots, parts, CSS custom properties
+- [ ] Follows the Component API standard; JSDoc complete, so the manifest and API tables are complete
+- [ ] Styles use tokens only; correct in light, dark and high contrast, and in all three densities
+- [ ] Form-associated with validation and reset (input components)
+- [ ] Keyboard support matches the APG pattern; focus management verified
+- [ ] 0 axe violations in all stories; manual check with NVDA and VoiceOver at minimum
+- [ ] RTL verified; all built-in strings translatable
+- [ ] Unit and interaction tests at ≥ 90% line coverage, passing in Chromium, Firefox and WebKit
+- [ ] Visual baselines for every variant, state and theme
+- [ ] Within its size budget, with a size-limit entry added
+- [ ] SSR-safe import; SSR level documented
+- [ ] Verified in the React, Angular and Vue playgrounds, including forms binding
+- [ ] Storybook docs page complete, with HTML, React, Angular and Vue examples
+- [ ] Changeset added
+- [ ] Design sign-off (matches Figma) and accessibility sign-off
+
+## After GA (Phase 3, not tracked here yet)
+
+The 13 P2 components (split pane, copy button, time picker, slider, OTP input, colour picker, timeline, code/kbd, progress ring, context menu, hover card, toolbar, command palette), plus the theme builder, AI-ready docs and tree data in the grid. Add them as tasks when Phase 3 planning starts.

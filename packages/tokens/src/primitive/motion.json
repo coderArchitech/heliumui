@@ -1,0 +1,17 @@
+{
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "$description": "Every duration drops to 0 ms under prefers-reduced-motion: reduce.",
+      "fast": { "$value": { "value": 100, "unit": "ms" } },
+      "base": { "$value": { "value": 200, "unit": "ms" } },
+      "slow": { "$value": { "value": 300, "unit": "ms" } }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "standard": { "$value": [0.2, 0, 0, 1] },
+      "enter": { "$value": [0, 0, 0, 1] },
+      "exit": { "$value": [0.3, 0, 1, 1] }
+    }
+  }
+}

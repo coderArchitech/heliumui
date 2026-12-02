@@ -1,0 +1,102 @@
+{
+  "control": {
+    "height": {
+      "$type": "dimension",
+      "$description": "Control block size. The smallest step is at least 24 px (WCAG 2.5.8).",
+      "sm": {
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 1.75,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 2.25,
+          "unit": "rem"
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "inline": {
+      "$description": "Inline padding inside controls.",
+      "sm": {
+        "$value": {
+          "value": 0.375,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        }
+      }
+    },
+    "gap": {
+      "$description": "Gap between items in a control or a group of controls.",
+      "sm": {
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 0.375,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      }
+    },
+    "inset": {
+      "$description": "Padding inside containers: cards, dialogs, popovers.",
+      "sm": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      }
+    }
+  },
+  "row": {
+    "height": {
+      "$type": "dimension",
+      "$description": "Data grid and list row height.",
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    }
+  }
+}

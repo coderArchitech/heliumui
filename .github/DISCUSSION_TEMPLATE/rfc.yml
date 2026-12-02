@@ -1,0 +1,208 @@
+# Component RFC (TDD §27, step 1). GitHub uses this form for the Discussion category whose slug is `rfc`;
+# create that category in the repository settings before use.
+title: "[RFC] ui-<name>: "
+labels: ["rfc"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to propose a new component or a breaking change. The core team, Design and Accessibility approve it before any code beyond a skeleton is written (TDD §27, step 2).
+
+        Follow the **Component API standard** in the PRD: shared prop names (`size`, `variant`, `disabled`, `readonly`, `required`, `loading`, `name`, `value`, `label`, `placeholder`), native `input`/`change` for form controls, `ui-`-prefixed bubbling composed events for everything else, events on user interaction only.
+        Templates must not render other custom elements (TDD §13), and `lit` is the only runtime dependency.
+
+  - type: input
+    id: tag
+    attributes:
+      label: Tag and class
+      description: "`ui-<name>` and `Ui<Name>`. List child elements too (e.g. `ui-tab`, `ui-tab-panel`)."
+      placeholder: ui-select / UiSelect; ui-option / UiOption
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority (PRD component inventory)
+      options:
+        - P0 (beta)
+        - P1 (v1.0 GA)
+        - P2 (after GA)
+        - Not in the inventory (explain below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and use cases
+      description: What B2B screens need this? When should it not be used? Which existing component is closest, and why is it not enough?
+    validations:
+      required: true
+
+  - type: textarea
+    id: props
+    attributes:
+      label: Properties and attributes
+      description: Primitive props reflect to attributes; arrays and objects are properties only. Mark which prop is the `@model` value for form controls.
+      value: |
+        | Property | Attribute | Type | Default | Reflects | Description |
+        | --- | --- | --- | --- | --- | --- |
+        |  |  |  |  |  |  |
+    validations:
+      required: true
+
+  - type: textarea
+    id: events
+    attributes:
+      label: Events
+      description: Form controls use native `input`/`change`. Others use the `ui-` prefix, bubble and are composed. State the trigger (user action only), the `detail` type and whether it is cancelable.
+      value: |
+        | Event | Fires when (user action) | `detail` type | Cancelable | Default action prevented |
+        | --- | --- | --- | --- | --- |
+        |  |  |  |  |  |
+    validations:
+      required: true
+
+  - type: textarea
+    id: slots
+    attributes:
+      label: Slots
+      description: "Default slot plus names from the fixed vocabulary only: `prefix`, `suffix`, `label`, `hint`, `error`, `header`, `footer`, `actions`, `icon`."
+      value: |
+        | Slot | Content |
+        | --- | --- |
+        | (default) |  |
+
+  - type: textarea
+    id: parts
+    attributes:
+      label: CSS parts and custom states
+      description: "Parts from the fixed list: `control`, `label`, `field`, `prefix`, `suffix`, `hint`, `error`, `panel`, `header`, `body`, `footer`, `icon`. Custom states are exposed as `:state(<name>)`."
+      value: |
+        | Part / state | Element or meaning |
+        | --- | --- |
+        |  |  |
+
+  - type: textarea
+    id: cssprops
+    attributes:
+      label: CSS custom properties
+      description: Public hooks named `--ui-<component>-<property>`, each falling back to a semantic token. No literal colour fallbacks.
+      value: |
+        | Custom property | Falls back to token | Purpose |
+        | --- | --- | --- |
+        |  |  |  |
+
+  - type: textarea
+    id: methods
+    attributes:
+      label: Methods
+      description: Small imperative API only (`show()`, `hide()`, `focus()`). Animated methods return a Promise.
+
+  - type: textarea
+    id: keyboard
+    attributes:
+      label: Keyboard map
+      description: Exported as data (`<name>Keyboard`) and used by the implementation, docs and `testKeyboardMap`. Note RTL behaviour for arrow keys.
+      value: |
+        | Keys | Action |
+        | --- | --- |
+        |  |  |
+    validations:
+      required: true
+
+  - type: dropdown
+    id: placement
+    attributes:
+      label: Semantics placement (TDD §12)
+      options:
+        - Single native control in the shadow root
+        - Composite with light-DOM items (roles via ElementInternals)
+        - Composite with data-driven items in the shadow root
+        - Overlay (native dialog or popover in the shadow root)
+        - Non-interactive / presentational
+    validations:
+      required: true
+
+  - type: textarea
+    id: a11y
+    attributes:
+      label: Accessibility pattern
+      description: APG pattern (with link), roles and states, labelling (`label` attribute + slot), focus management, live announcements, and the consumer's responsibilities. Confirm no ID reference crosses a shadow boundary.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: forms
+    attributes:
+      label: Form association
+      options:
+        - Not a form control
+        - Form-associated (FormAssociated mixin; describe form value and @model below)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size tier (`@size`)
+      description: Incremental, min + brotli, excluding lit and @heliumui/core.
+      options:
+        - simple (≤ 1.5 KB)
+        - medium (≤ 4 KB)
+        - complex (≤ 8 KB)
+        - other budget (justify below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: core
+    attributes:
+      label: Core modules and size impact
+      description: Which `@heliumui/core` controllers or mixins it needs (FormAssociated, OverlayController, RovingTabindexController, TypeaheadController, …), any that do not exist yet, and the expected size.
+
+  - type: dropdown
+    id: ssr
+    attributes:
+      label: SSR level (TDD §18)
+      options:
+        - Full
+        - Full shell, client content
+        - Client only
+    validations:
+      required: true
+
+  - type: textarea
+    id: i18n
+    attributes:
+      label: Built-in strings and formatting
+      description: Translatable strings (registry keys), `Intl` formatters used, RTL mirroring.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other API shapes, native elements, composition of existing components, or not building it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: open
+    attributes:
+      label: Open questions
+      description: Anything reviewers must decide, including PRD/TDD deltas this proposal introduces.
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmations
+      options:
+        - label: The template renders no other custom elements; shared visuals come from core template functions.
+          required: true
+        - label: No new runtime dependency beyond `lit` (otherwise a separate RFC with a size review is attached).
+          required: true
+        - label: Events fire on user interaction only, never on programmatic property changes.
+          required: true
+        - label: Styles will use tokens and logical properties only, with a forced-colours block.
+          required: true
