@@ -2019,7 +2019,7 @@ Phase 1 waves overlap where their core modules allow. From week 13 the data grid
 | Spike | Question | Decides |
 | --- | --- | --- |
 | S1 | Lit vs Stencil: build Button and Select in both; compare size, DX, adapter output | Authoring library (PRD open question) |
-| S2 | Generate React, Angular and Vue adapters for Button and Input, including forms, and run them in the playgrounds | Adapter generator choices (section 15) |
+| S2 | Generate React, Angular and Vue adapters for Button and Input, including forms, and run them in the playgrounds | Adapter generator choices (section 15). Done: [s2-adapters.md](../docs/spikes/s2-adapters.md) |
 | S3 | Scoped registries with Lit in Chrome 146 and Safari 26 | Micro-frontend guidance (section 13) |
 | S4 | Anchor positioning inside Shadow DOM, nested auto popovers across shadow roots, toast-over-modal ordering | Overlay fallbacks (section 11) |
 | S5 | Trusted publishing dry run: `pnpm pack` + `npm publish` to a test scope from Actions | Release script (section 24) |
