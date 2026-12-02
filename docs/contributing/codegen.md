@@ -90,6 +90,12 @@ Per component directory: `./<name>` → `dist/<name>/define.js` and `./<name>/cl
 
 The installed `@size-limit/preset-small-lib` 14 bundles with Rolldown, not esbuild as TDD §25 says.
 
+## CSS minification in the builds
+
+`css` template literals pass through the JS minifier untouched, so indentation and comments in `*.styles.ts` would ship in every component and count against the size budgets. `codegen/minify-css` (`packages/codegen/src/minify-css.ts`) holds a small Vite plugin, `minifyCssPlugin()`, that both `vite.config.ts` and `vite.cdn.config.ts` run on `*.styles.ts` modules after TypeScript is stripped. It rewrites only the literal text of each `` css`…` `` template (comments removed, whitespace collapsed, spaces around `{`, `}`, `;`, after `,` and after a declaration's `:` dropped) and copies `${…}` expressions unchanged. A space before `:` is kept because it is a descendant combinator in selectors. Repeated spaces inside CSS strings are collapsed too, so styles must not depend on them. Tests and Storybook run the source as written. It saves about 40 B (brotli) on `ui-button`, which put it back under the 1.5 kB `simple` budget (P0-45). Tests: `packages/codegen/test/minify-css.test.ts`.
+
+TDD §25 does not mention it; `@heliumui/core` does not use it, because codegen depends on core (a cycle).
+
 ## CDN build and autoloader
 
 `vite build -c vite.cdn.config.ts` (part of `build`) writes `cdn/`:

@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { minifyCssPlugin } from 'codegen/minify-css';
 import { defineConfig, type Plugin } from 'vite';
 import pkg from './package.json' with { type: 'json' };
 
@@ -62,7 +63,7 @@ export default defineConfig({
     __VERSION__: JSON.stringify(pkg.version),
     __HELIUMUI_AUTOLOAD__: JSON.stringify(autoloadMap),
   },
-  plugins: [sri()],
+  plugins: [minifyCssPlugin(), sri()],
   build: {
     outDir: 'cdn',
     emptyOutDir: true,
