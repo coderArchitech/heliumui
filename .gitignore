@@ -10,6 +10,12 @@ storybook-static/
 *.tsbuildinfo
 test-results/
 playwright-report/
+# Playground framework output (apps/playground-*)
+.next/
+.nuxt/
+.output/
+.angular/
+next-env.d.ts
 .vitest-attachments/
 .vitest-reports/
 

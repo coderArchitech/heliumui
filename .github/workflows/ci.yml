@@ -1,9 +1,9 @@
 # Pull-request CI (TDD §23). Every job here is a required check; see
 # docs/contributing/ci.md for branch protection and for what each job runs.
 #
-# Jobs whose prerequisites do not exist yet (the playgrounds) are skipped by `verify`'s
-# `features` outputs, which GitHub reports as passing. They start running as soon as the files
-# they need land, with no workflow change. `stories` runs now that apps/docs exists (P0-40).
+# Optional suites are switched on by `verify`'s `features` outputs (a skipped job reports as
+# passing): `stories` since apps/docs exists (P0-40), `e2e-frameworks` since e2e/ and the
+# playgrounds exist (P0-43). Jobs that do not need the playgrounds build without them.
 #
 # Actions are pinned to commit SHAs (comment = release tag) and the Playwright image to a digest.
 # Bump the image together with the `playwright` devDependency: the browsers must match it.
@@ -105,7 +105,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: pnpm turbo run build
+      - run: pnpm turbo run build --filter='!./apps/playground-*'
       # Coverage thresholds apply to the merged report in quality-gates, not to one shard.
       - run: >-
           pnpm exec vitest run --project=browser --browser=${{ matrix.engine }}
@@ -141,7 +141,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: pnpm turbo run build codegen
+      - run: pnpm turbo run build codegen --filter='!./apps/playground-*'
       - name: Build Storybook
         run: pnpm turbo run build-storybook --filter=docs
       # Every story renders, runs its play function and passes axe (violations are errors),
@@ -158,7 +158,8 @@ jobs:
           STORYBOOK_THEME: high-contrast
 
   e2e-frameworks-matrix:
-    name: e2e-frameworks (${{ matrix.project }})
+    # One job per playground app; each runs the shared specs against its builds (TDD §15, §21).
+    name: e2e-frameworks (${{ matrix.app }})
     needs: verify
     if: needs.verify.outputs.e2e == 'true'
     runs-on: ubuntu-latest
@@ -169,23 +170,35 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [react19, next, angular, vue, html-cdn]
+        include:
+          - app: playground-react
+            projects: --project=react19 --project=react18 --project=next
+          - app: playground-angular
+            projects: --project=angular --project=angular-zoneless
+          - app: playground-vue
+            projects: --project=vue --project=nuxt
+          - app: playground-html
+            projects: --project=html-cdn
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      NUXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: pnpm turbo run build codegen
-      - run: pnpm exec playwright test --project=${{ matrix.project }}
+      # The app and everything it depends on (adapters, components, tokens).
+      - run: pnpm turbo run build --filter=${{ matrix.app }}...
+      - run: pnpm e2e ${{ matrix.projects }}
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-traces-${{ matrix.project }}
+          name: playwright-traces-${{ matrix.app }}
           path: test-results/
           retention-days: 7
 
   e2e-frameworks:
-    # The required check for the matrix above; passes when the playgrounds do not exist yet.
+    # The required check for the matrix above (also passes if `verify` skipped it).
     if: always()
     needs: e2e-frameworks-matrix
     runs-on: ubuntu-latest
@@ -203,7 +216,7 @@ jobs:
           fetch-depth: 0 # api-diff reads the base branch's manifest
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: pnpm turbo run build codegen
+      - run: pnpm turbo run build codegen --filter='!./apps/playground-*'
       - name: Size budgets
         run: |
           pnpm size

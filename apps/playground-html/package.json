@@ -1,0 +1,16 @@
+{
+  "name": "playground-html",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plain HTML playground (TDD §15, §21, §26): no build, the CDN autoloader, and a strict Content-Security-Policy with Trusted Types.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../e2e/playgrounds.ts serve html-cdn",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@heliumui/tokens": "workspace:*",
+    "@heliumui/ui": "workspace:*"
+  }
+}

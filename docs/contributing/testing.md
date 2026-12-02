@@ -62,3 +62,29 @@ TDD §4 says no package may depend on or import `tools/*`, but TDD §21 has pack
 ## Running the whole suite
 
 `pnpm test` runs turbo with `--concurrency=1`. Core, `@heliumui/ui` and codegen each start Vitest from the root config, which launches Chromium, Firefox and WebKit; several of those runs at once crashed the browser processes on Windows (`0xC0000409`, "Browser connection was closed"). Running the packages one at a time is reliable. Revisit when CI (P0-44) shards browser tests per engine.
+
+## Cross-framework e2e (Playwright)
+
+TDD §15 and §21; task P0-43. The scenario contract (routes, test IDs) is in [`e2e/README.md`](../../e2e/README.md).
+
+| Path | What |
+| --- | --- |
+| `apps/playground-react` | Vite with React 19 (`dist/react19`) and React 18 (`vite build --mode react18`, aliasing `react`/`react-dom` to the `react18`/`react-dom18` npm aliases), plus a Next.js App Router build (`.next/`) of the same `src/PilotForm.tsx` |
+| `apps/playground-angular` | Angular 21 standalone app, OnPush; `dist/zoneless` (default) and `dist/zone` (`ng build -c zone`: `zone.js` polyfill and `provideZoneChangeDetection`) |
+| `apps/playground-vue` | Vite (`dist/`) and Nuxt 4 SSR (`.output/`) builds of the same `src/PilotForm.vue` |
+| `apps/playground-html` | No build: raw tags, the CDN autoloader, served with the TDD §26 CSP (Trusted Types) |
+| `e2e/playgrounds.ts` | Projects, ports and serve commands; `node e2e/playgrounds.ts serve <project>` serves one |
+| `e2e/playwright.config.ts` | One project per playground build; starts only the selected projects' servers |
+| `e2e/fixtures.ts` | Fails a test on any console error or page error; `pilot` fixture opens the scenario |
+| `e2e/serve.ts` | Static server for Angular and HTML (SPA fallback, headers, mounts, CSP report collection) |
+
+```sh
+pnpm turbo run build --filter=./apps/playground-*...   # build the playgrounds and what they use
+pnpm e2e                                               # every project
+pnpm e2e --project=react19 e2e/input-form.spec.ts       # one project, one spec
+PW_CHROMIUM_PATH=/path/to/chromium pnpm e2e             # a local Chromium (no `playwright install`)
+```
+
+Projects: `react19`, `react18`, `next`, `angular` (Zone.js), `angular-zoneless`, `vue`, `nuxt`, `html-cdn`. Deviations from TDD §21: Next.js lives in `playground-react` and Nuxt in `playground-vue` (as the playwright-e2e skill lays them out), and `nuxt` is a project of its own. Builds are served from production output (`vite preview`, `next start`, the Nitro server, `e2e/serve.ts`), not dev servers.
+
+`checkbox-form.spec.ts` has one `test.fail` for a known `FormAssociated` bug (stale inline error until the next update); it starts failing when the bug is fixed, which is the cue to drop the annotation. Specs submit with the keyboard after checking the box for the same reason (see the S2 report).

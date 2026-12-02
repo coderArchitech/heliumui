@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": { "analytics": false, "packageManager": "pnpm" },
+  "newProjectRoot": "projects",
+  "projects": {
+    "playground": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/zoneless",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "styles": [
+              "node_modules/@heliumui/tokens/dist/all.css",
+              "node_modules/@heliumui/ui/dist/styles/global.css",
+              "src/styles.css"
+            ],
+            "budgets": [{ "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" }],
+            "outputHashing": "all"
+          },
+          "configurations": {
+            "zone": {
+              "outputPath": "dist/zone",
+              "polyfills": ["zone.js"],
+              "fileReplacements": [
+                {
+                  "replace": "src/app/change-detection.ts",
+                  "with": "src/app/change-detection.zone.ts"
+                }
+              ]
+            },
+            "development": { "optimization": false, "sourceMap": true, "outputHashing": "none" }
+          },
+          "defaultConfiguration": ""
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": { "buildTarget": "playground:build:development", "port": 4204 }
+        }
+      }
+    }
+  }
+}

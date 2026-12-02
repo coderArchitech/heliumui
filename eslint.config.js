@@ -42,6 +42,12 @@ export default defineConfig(
       '**/storybook-static/**',
       '**/generated/**',
       '**/.turbo/**',
+      // Playground framework build output and caches
+      '**/.next/**',
+      '**/.nuxt/**',
+      '**/.output/**',
+      '**/.angular/**',
+      '**/next-env.d.ts',
     ],
   },
   js.configs.recommended,

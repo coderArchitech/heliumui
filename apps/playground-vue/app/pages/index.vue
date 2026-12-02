@@ -1,0 +1,6 @@
+<template>
+  <h1>Nuxt playground</h1>
+  <ul>
+    <li><a href="/scenarios/pilot-form">Pilot form</a></li>
+  </ul>
+</template>

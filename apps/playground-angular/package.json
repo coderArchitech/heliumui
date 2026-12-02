@@ -1,0 +1,35 @@
+{
+  "name": "playground-angular",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Angular playground for @heliumui/angular (TDD §15, §21): zoneless (default) and Zone.js builds of the shared e2e scenarios.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "ng build && ng build --configuration zone",
+    "dev": "ng serve",
+    "lint": "eslint .",
+    "serve": "node ../../e2e/playgrounds.ts serve angular-zoneless",
+    "serve:zone": "node ../../e2e/playgrounds.ts serve angular",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit"
+  },
+  "dependencies": {
+    "@angular/common": "~21.2.24",
+    "@angular/compiler": "~21.2.24",
+    "@angular/core": "~21.2.24",
+    "@angular/forms": "~21.2.24",
+    "@angular/platform-browser": "~21.2.24",
+    "@heliumui/angular": "workspace:*",
+    "@heliumui/tokens": "workspace:*",
+    "@heliumui/ui": "workspace:*",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1",
+    "zone.js": "~0.16.0"
+  },
+  "devDependencies": {
+    "@angular/build": "~21.2.24",
+    "@angular/cli": "~21.2.24",
+    "@angular/compiler-cli": "~21.2.24",
+    "typescript": "catalog:"
+  }
+}

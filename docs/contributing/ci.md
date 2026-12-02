@@ -12,10 +12,10 @@ Pull-request CI is [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) 
 | `verify` | `turbo run build codegen`; `turbo run lint typecheck --affected` (includes the docs MDX completeness check, [docs-site.md](docs-site.md#mdx-completeness-check)); `pnpm lint:repo` (check-deps, root ESLint, Prettier); `pnpm codegen:check` and `git diff --exit-code`; `changeset status --since=origin/<base>`; Vitest `node` project (blob report with coverage); `node --test` suites of tokens (includes `check-contrast`), icons and `tools/*` |
 | `browser-tests` | Aggregates `browser-tests (<engine> <n>/3)`: the Vitest `browser` project in the pinned Playwright container, Chromium, Firefox and WebKit × 3 shards, each uploading a blob report with coverage |
 | `stories` | `turbo run build-storybook --filter=docs`, then the Vitest `storybook` project (render, `play`, axe as errors) three times: light, dark and high-contrast (`STORYBOOK_THEME`). Visual screenshots join it with the visual-regression work |
-| `e2e-frameworks` | Aggregates `e2e-frameworks (<project>)`: Playwright against react19, next, angular, vue, html-cdn. Skipped until `e2e/playwright.config.ts` exists (P0-43) |
+| `e2e-frameworks` | Aggregates `e2e-frameworks (<app>)`, one job per playground app: builds the app and its dependencies (`turbo run build --filter=<app>...`), then `pnpm e2e` for its projects: react19, react18, next / angular, angular-zoneless / vue, nuxt / html-cdn ([testing.md](testing.md#cross-framework-e2e-playwright)) |
 | `quality-gates` | `pnpm size` (fails over budget; table in the job summary); `pnpm api-diff` against `@heliumui/ui@latest`, falling back to the base branch's manifest (report only until R-08); merged coverage per engine (node + browser blobs, 90% lines / 85% branches) |
 
-Skipped jobs count as passing, which is how `e2e-frameworks` stays green until the playgrounds land (`stories` runs since P0-40). The matrix jobs report through small aggregate jobs so that the required check names do not depend on the matrix.
+Skipped jobs count as passing (the `features` outputs of `verify` switch `stories` and `e2e-frameworks` on when their files exist). Jobs that do not need the playgrounds build with `--filter='!./apps/playground-*'`; `verify` builds them, which also type-checks their templates (Angular `strictTemplates`, `vue-tsc`). The matrix jobs report through small aggregate jobs so that the required check names do not depend on the matrix.
 
 ### Known gaps
 
@@ -24,6 +24,7 @@ Skipped jobs count as passing, which is how `e2e-frameworks` stays green until t
 - **`attw`** (Are the Types Wrong) from TDD §23 is not installed. `publint --strict` runs in each package's `lint`.
 - `verify` runs `build codegen` across all packages (not `--affected`) because `codegen:check` compares every package and needs built types; with remote cache this is mostly cache hits.
 - Build/codegen and lint run in separate Turborepo invocations: `codegen` rewrites `packages/components/package.json`, and a concurrent `pnpm run` in another package can read it half-written ("Unexpected end of JSON input").
+- **e2e runs every project on each PR** (8 projects in 4 jobs). TDD §23 runs a subset on PRs and the full matrix nightly; split it when `nightly.yml` exists. The Angular jobs use Angular 21 only (TDD: current and previous major; [adapters.md](adapters.md#angular-heliumuiangular)).
 - The workflows have not been through `actionlint` (not available in the authoring container). Run it, or watch the first PR run, when this lands.
 
 ### Pinning

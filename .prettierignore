@@ -8,6 +8,12 @@ cdn/
 coverage/
 storybook-static/
 .turbo/
+.next/
+.nuxt/
+.output/
+.angular/
+next-env.d.ts
+test-results/
 
 # Prose owned outside this repo's formatter
 wiki/
