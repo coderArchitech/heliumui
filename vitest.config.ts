@@ -2,8 +2,10 @@
 //   pnpm vitest --project=node
 //   pnpm vitest --project=browser                       # Chromium, Firefox and WebKit
 //   pnpm vitest --project=browser --browser=chromium <path>   # fast loop
+//   pnpm vitest --project=storybook                     # every story as a test (Chromium)
 // Packages run their slice from their own directory: `vitest run --root ../.. <path>`.
 import { fileURLToPath } from 'node:url';
+import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 import corePkg from './packages/core/package.json' with { type: 'json' };
@@ -15,6 +17,23 @@ const browser = (engines: Engine[]) => ({
   headless: true,
   provider: playwright(),
   instances: engines.map((engine) => ({ browser: engine })),
+});
+
+/**
+ * A Chromium other than the one Playwright downloaded, for machines that cannot run
+ * `playwright install` (`PW_CHROMIUM_PATH=/path/to/chromium`). Only the Chromium-only
+ * storybook project uses it; CI runs in the Playwright image and leaves it unset.
+ */
+const chromiumPath = process.env.PW_CHROMIUM_PATH;
+const chromium = () => ({
+  enabled: true,
+  headless: true,
+  provider: playwright(
+    chromiumPath
+      ? { launchOptions: { executablePath: chromiumPath, args: ['--no-sandbox'] } }
+      : undefined,
+  ),
+  instances: [{ browser: 'chromium' as const }],
 });
 
 const fromRoot = (path: string) => fileURLToPath(new URL(path, import.meta.url));
@@ -75,15 +94,16 @@ export default defineConfig({
           browser: browser(['chromium', 'firefox', 'webkit']),
         },
       },
-      // TODO(P0-40): add the `storybook` project once apps/docs (Storybook 10) exists:
-      // {
-      //   plugins: [storybookTest({ configDir: 'apps/docs/.storybook' })],  // @storybook/addon-vitest/vitest-plugin
-      //   test: {
-      //     name: 'storybook',
-      //     setupFiles: ['apps/docs/.storybook/vitest.setup.ts'],
-      //     browser: browser(['chromium']),
-      //   },
-      // },
+      {
+        // Every story in apps/docs (and next to components) renders, runs its `play` function,
+        // and passes axe (`parameters.a11y.test = 'error'`). Since Storybook 10.3 the plugin
+        // applies the preview annotations itself, so there is no vitest.setup.ts (TDD §21 lists one).
+        plugins: [storybookTest({ configDir: fromRoot('./apps/docs/.storybook') })],
+        test: {
+          name: 'storybook',
+          browser: chromium(),
+        },
+      },
     ],
   },
 });

@@ -9,11 +9,11 @@ Pull-request CI is [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) 
 | `pr-title` | commitlint on the PR title (squash merges use it as the commit message). Re-run on title or description edits by [`pr-title.yml`](../../.github/workflows/pr-title.yml) with the same check name |
 | `verify` | `turbo run build codegen`; `turbo run lint typecheck --affected`; `pnpm lint:repo` (check-deps, root ESLint, Prettier); `pnpm codegen:check` and `git diff --exit-code`; `changeset status --since=origin/<base>`; Vitest `node` project (blob report with coverage); `node --test` suites of tokens (includes `check-contrast`), icons and `tools/*` |
 | `browser-tests` | Aggregates `browser-tests (<engine> <n>/3)`: the Vitest `browser` project in the pinned Playwright container, Chromium, Firefox and WebKit × 3 shards, each uploading a blob report with coverage |
-| `stories` | Vitest `storybook` project (interaction, axe, screenshots). Skipped until `apps/docs/package.json` exists (P0-40) |
+| `stories` | `turbo run build-storybook --filter=docs`, then the Vitest `storybook` project (render, `play`, axe as errors) three times: light, dark and high-contrast (`STORYBOOK_THEME`). Visual screenshots join it with the visual-regression work |
 | `e2e-frameworks` | Aggregates `e2e-frameworks (<project>)`: Playwright against react19, next, angular, vue, html-cdn. Skipped until `e2e/playwright.config.ts` exists (P0-43) |
 | `quality-gates` | `pnpm size` (fails over budget; table in the job summary); `pnpm api-diff` against `@heliumui/ui@latest`, falling back to the base branch's manifest (report only until R-08); merged coverage per engine (node + browser blobs, 90% lines / 85% branches) |
 
-Skipped jobs count as passing, which is how `stories` and `e2e-frameworks` stay green until their prerequisites land. The matrix jobs report through small aggregate jobs so that the required check names do not depend on the matrix.
+Skipped jobs count as passing, which is how `e2e-frameworks` stays green until the playgrounds land (`stories` runs since P0-40). The matrix jobs report through small aggregate jobs so that the required check names do not depend on the matrix.
 
 ### Known gaps
 

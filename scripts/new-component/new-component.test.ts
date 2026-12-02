@@ -84,9 +84,9 @@ describe('pnpm new:component', () => {
     const styles = read('packages/components/src/date-picker/date-picker.styles.ts');
     expect(styles).toContain('var(--ui-date-picker-color, var(--ui-color-text-default))');
     expect(styles).toContain('@media (forced-colors: active)');
-    expect(read('packages/components/src/date-picker/date-picker.stories.ts')).toContain(
-      "title: 'Experimental/Date picker'",
-    );
+    const story = read('packages/components/src/date-picker/date-picker.stories.ts');
+    expect(story).toContain("title: 'Experimental/Date picker'");
+    expect(story).toContain("getStorybookHelpers('ui-date-picker')");
     const mdx = read('apps/docs/docs/date-picker.mdx');
     for (const section of [
       'Overview',

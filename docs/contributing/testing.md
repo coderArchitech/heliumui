@@ -6,7 +6,7 @@ One root [`vitest.config.ts`](../../vitest.config.ts) (Vitest 4, TDD §21) with 
 | --- | --- | --- |
 | `node` | Pure logic, no DOM | `packages/codegen/**/*.test.ts`, `packages/{core,components}/src/**/*.node.test.ts`, `packages/components/src/data-grid/model/**/*.test.ts`, `scripts/**/*.test.ts` (the `new:component` generator) |
 | `browser` | Components, core and the test helpers in real Chromium, Firefox and WebKit (`@vitest/browser-playwright`) | `packages/{core,components}/src/**/*.test.ts` (minus `*.node.test.ts`), `tools/test/**/*.test.ts` |
-| `storybook` | Every story as a test | Not added yet: commented out in the config until `apps/docs` exists (P0-40) |
+| `storybook` | Every story as a test in Chromium: renders, `play` passes, no axe violations (`@storybook/addon-vitest` plugin) | `apps/docs/docs/**/*.mdx`, `apps/docs/stories/**/*.stories.ts`, `packages/components/src/**/*.stories.ts` (from `apps/docs/.storybook/main.ts`); see [docs-site.md](docs-site.md) |
 
 Coverage: istanbul, `packages/*/src/**/*.ts`, thresholds 90% lines and 85% branches. It only runs with `--coverage`.
 
@@ -18,6 +18,7 @@ Coverage: istanbul, `packages/*/src/**/*.ts`, thresholds 90% lines and 85% branc
 | `pnpm vitest --project=browser` | All browser tests in all three engines |
 | `pnpm vitest --project=browser --browser=chromium packages/core/src/define.test.ts` | Fast loop |
 | `pnpm vitest --project=node` | Node tests |
+| `pnpm vitest --project=storybook` | Stories as tests (`STORYBOOK_THEME=dark` for another theme; `PW_CHROMIUM_PATH` for a local Chromium) |
 | `pnpm vitest run --coverage` | Everything, with coverage thresholds |
 
 First run on a new machine: `pnpm exec playwright install chromium firefox webkit`.

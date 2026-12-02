@@ -27,7 +27,7 @@ The skeleton passes `pnpm lint`, `pnpm codegen:check`, its browser test and `pnp
 ## Differences from the TDD
 
 - The generator does not take a component "type" (control, composite, overlay, form): the skeleton is the shared minimum, and the skill explains each pattern. Adding typed variants later is a template change.
-- Until Storybook exists (P0-40), the story uses no Storybook imports (plain CSF objects, so it type-checks), and the MDX page imports doc blocks (`../blocks`) that P0-41 adds. `apps/docs/docs/` is created by the first generated component; it has no `package.json`, so pnpm and `check-deps` ignore it. When P0-40 lands, move the story template to `@wc-toolkit/storybook-helpers` args.
+- The story takes args, argTypes and `template` from the manifest through `@wc-toolkit/storybook-helpers` (P0-40), and imports `./define.js` (source) rather than `@heliumui/ui/<name>`, so the storybook Vitest project needs no build of `@heliumui/ui`. The MDX page uses the doc blocks in `apps/docs/blocks` (P0-41).
 - The plopfile lives in `scripts/new-component/` rather than the repo root, so the root script passes `--plopfile` and `--dest .`.
 
 ## Tests

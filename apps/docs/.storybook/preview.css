@@ -1,0 +1,6 @@
+/* The story canvas follows the token theme, so dark and high-contrast stories are legible. */
+html {
+  background: var(--ui-color-surface-default);
+  color: var(--ui-color-text-default);
+  font: var(--ui-font-body-md);
+}

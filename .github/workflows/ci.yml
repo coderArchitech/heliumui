@@ -1,9 +1,9 @@
 # Pull-request CI (TDD §23). Every job here is a required check; see
 # docs/contributing/ci.md for branch protection and for what each job runs.
 #
-# Jobs whose prerequisites do not exist yet (Storybook, the playgrounds) are skipped by `verify`'s
+# Jobs whose prerequisites do not exist yet (the playgrounds) are skipped by `verify`'s
 # `features` outputs, which GitHub reports as passing. They start running as soon as the files
-# they need land, with no workflow change.
+# they need land, with no workflow change. `stories` runs now that apps/docs exists (P0-40).
 #
 # Actions are pinned to commit SHAs (comment = release tag) and the Playwright image to a digest.
 # Bump the image together with the `playwright` devDependency: the browsers must match it.
@@ -142,7 +142,20 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm turbo run build codegen
-      - run: pnpm exec vitest run --project=storybook # interaction, axe and screenshots
+      - name: Build Storybook
+        run: pnpm turbo run build-storybook --filter=docs
+      # Every story renders, runs its play function and passes axe (violations are errors),
+      # once per theme (TDD §21): preview.ts reads STORYBOOK_THEME for the initial theme global.
+      - name: Stories (light)
+        run: pnpm exec vitest run --project=storybook
+      - name: Stories (dark)
+        run: pnpm exec vitest run --project=storybook
+        env:
+          STORYBOOK_THEME: dark
+      - name: Stories (high contrast)
+        run: pnpm exec vitest run --project=storybook
+        env:
+          STORYBOOK_THEME: high-contrast
 
   e2e-frameworks-matrix:
     name: e2e-frameworks (${{ matrix.project }})

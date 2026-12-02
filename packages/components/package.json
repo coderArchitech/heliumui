@@ -54,8 +54,11 @@
     "lit": "catalog:"
   },
   "devDependencies": {
+    "@storybook/web-components-vite": "^10.6.9",
+    "@wc-toolkit/storybook-helpers": "^10.7.7",
     "codegen": "workspace:*",
     "publint": "^0.3.25",
+    "storybook": "^10.6.9",
     "test-utils": "workspace:*",
     "typescript": "catalog:",
     "vite": "catalog:",

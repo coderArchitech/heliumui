@@ -1,15 +1,23 @@
-// Storybook CSF 3 stories for ui-{{name}}. They use no Storybook imports until apps/docs exists
-// (P0-40); then switch to manifest args with the storybook-stories skill
-// (.claude/skills/storybook-stories/SKILL.md) and cover every variant and state.
+// Storybook stories for ui-{{name}} (TDD §22). Args, controls and API tables come from the
+// Custom Elements Manifest; follow the storybook-stories skill
+// (.claude/skills/storybook-stories/SKILL.md) to cover every variant and state.
+import type { Meta, StoryObj } from '@storybook/web-components-vite';
+import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 
 import './define.js';
 
-export default {
+const { args, argTypes, template } = getStorybookHelpers('ui-{{name}}');
+
+const meta: Meta = {
   title: 'Experimental/{{title name}}',
   component: 'ui-{{name}}',
+  args,
+  argTypes,
+  render: (a) => template(a, html`{{title name}} content`),
 };
+export default meta;
 
-export const Default = {
-  render: () => html`<ui-{{name}}>{{title name}} content</ui-{{name}}>`,
-};
+type Story = StoryObj;
+
+export const Default: Story = {};

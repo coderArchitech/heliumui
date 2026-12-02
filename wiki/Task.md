@@ -24,7 +24,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 28 |
+| Phase 0 – Platform and spikes | 45 | 29 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 12 | 1 |
@@ -115,7 +115,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | P0-39 | Vitest 4 config: `node`, `browser` (Chromium, Firefox, WebKit) and `storybook` projects; istanbul coverage 90/85; `fixture()` and `testKeyboardMap()` helpers | §21 | P0-14 | DONE | `storybook` project added with P0-40; helpers in `tools/test` (`test-utils`); tokens keep `node --test` |
-| P0-40 | Storybook 10 app (`apps/docs`): manifest args, theme/density/dir/locale toolbar, a11y as errors | §22 | P0-23, P0-33 | TODO | |
+| P0-40 | Storybook 10 app (`apps/docs`): manifest args, theme/density/dir/locale toolbar, a11y as errors | §22 | P0-23, P0-33 | DONE | Storybook 10.6; `storybook` Vitest project (Chromium, `PW_CHROMIUM_PATH` for a local build), `STORYBOOK_THEME` sweep in CI `stories`; no `vitest.setup.ts` (plugin applies annotations since 10.3); story template moved to manifest args (docs/contributing/docs-site.md) |
 | P0-41 | Custom doc blocks: `FrameworkTabs`, `ApiTables`, `KeyboardTable`, `StatusBadge`, `SizeBadge`, `TokenTable`; MDX completeness check | §22 | P0-40 | TODO | |
 | P0-42 | Vercel project: PR previews with `turbo-ignore`, production deploys only from the release workflow | §22 | P0-40 | TODO | |
 | P0-43 | Playgrounds (React 18/19 + Next, Angular + zoneless, Vue + Nuxt, HTML/CDN with strict CSP) and the Playwright `e2e/` config | §15, §21 | P0-35, P0-36, P0-37 | TODO | |

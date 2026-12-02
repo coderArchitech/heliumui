@@ -17,7 +17,7 @@ What runs where, plus the decisions this repo made where the TDD (§4, §9, §26
 | `pnpm changeset` | Record a change ([releasing.md](releasing.md)) |
 | `pnpm commitlint` | Check commit messages, e.g. `pnpm commitlint --from origin/main` |
 | `pnpm new:component <name>` | Plop generator for a component skeleton, then `pnpm codegen` ([new-component.md](new-component.md)) |
-| `pnpm dev` | `turbo run dev --filter=docs...`; needs `apps/docs` (Storybook) to exist |
+| `pnpm dev` | `turbo run dev --filter=docs...`: Storybook on `localhost:6006` ([docs-site.md](docs-site.md)) |
 
 ## Catalog versions and `minimumReleaseAge`
 

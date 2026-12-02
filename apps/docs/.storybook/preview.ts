@@ -1,0 +1,68 @@
+// Storybook preview (TDD §22): manifest-driven args, token CSS and the theme, density,
+// direction and locale toolbar globals. The a11y addon runs axe on every story and reports
+// violations as errors, so they fail the `storybook` Vitest project (NFR-A11Y-9).
+import type { Decorator, Preview } from '@storybook/web-components-vite';
+import { setCustomElementsManifest } from '@storybook/web-components-vite';
+import manifest from '@heliumui/ui/custom-elements.json';
+import '@heliumui/tokens/all.css';
+import '@heliumui/ui/styles/global.css';
+import './preview.css';
+
+setCustomElementsManifest(manifest);
+
+const THEMES = ['light', 'dark', 'high-contrast'] as const;
+const DENSITIES = ['compact', 'comfortable', 'spacious'] as const;
+
+/**
+ * CI sweeps themes by running the storybook project once per theme (TDD §21):
+ * `STORYBOOK_THEME=dark vitest run --project=storybook`. Unset, stories start in light.
+ */
+const envTheme = import.meta.env.STORYBOOK_THEME as string | undefined;
+const initialTheme = (THEMES as readonly string[]).includes(envTheme ?? '') ? envTheme! : 'light';
+
+const withGlobals: Decorator = (story, { globals }) => {
+  const root = document.documentElement;
+  root.dataset.uiTheme = globals.theme;
+  root.dataset.uiDensity = globals.density;
+  root.dir = globals.dir;
+  root.lang = globals.locale === 'pseudo' ? 'en-XA' : globals.locale;
+  return story();
+};
+
+const preview: Preview = {
+  globalTypes: {
+    theme: {
+      description: 'Colour theme (data-ui-theme)',
+      toolbar: { title: 'Theme', icon: 'paintbrush', items: [...THEMES], dynamicTitle: true },
+    },
+    density: {
+      description: 'Density (data-ui-density)',
+      toolbar: { title: 'Density', icon: 'component', items: [...DENSITIES], dynamicTitle: true },
+    },
+    dir: {
+      description: 'Text direction',
+      toolbar: { title: 'Direction', icon: 'transfer', items: ['ltr', 'rtl'], dynamicTitle: true },
+    },
+    locale: {
+      description: 'Locale (lang); pseudo is en-XA',
+      toolbar: {
+        title: 'Locale',
+        icon: 'globe',
+        items: ['en', 'de', 'ar', 'pseudo'],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: initialTheme, density: 'comfortable', dir: 'ltr', locale: 'en' },
+  decorators: [withGlobals],
+  parameters: {
+    a11y: { test: 'error' },
+    controls: { expanded: true },
+    options: {
+      storySort: { order: ['Introduction', 'Foundations', '*'] },
+    },
+  },
+  tags: ['autodocs'],
+};
+
+export default preview;
