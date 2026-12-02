@@ -1,0 +1,22 @@
+// Browser tests for ui-{{name}}. Extend them with the unit-tests skill
+// (.claude/skills/unit-tests/SKILL.md): props, events, accessibility, keyboard, forms.
+import { html } from 'lit';
+import { fixture } from 'test-utils/fixture';
+import { describe, expect, test } from 'vitest';
+
+import './define.js';
+import { Ui{{pascalCase name}} } from './{{name}}.js';
+
+describe('ui-{{name}}', () => {
+  test('defines ui-{{name}}', async () => {
+    const el = await fixture<Ui{{pascalCase name}}>(html`<ui-{{name}}>Content</ui-{{name}}>`);
+    expect(customElements.get('ui-{{name}}')).toBe(Ui{{pascalCase name}});
+    expect(el).toBeInstanceOf(Ui{{pascalCase name}});
+  });
+
+  test('renders slotted content in the default slot', async () => {
+    const el = await fixture<Ui{{pascalCase name}}>(html`<ui-{{name}}>Content</ui-{{name}}>`);
+    const slot = el.shadowRoot!.querySelector('slot:not([name])') as HTMLSlotElement;
+    expect(slot.assignedNodes().map((n) => n.textContent)).toEqual(['Content']);
+  });
+});

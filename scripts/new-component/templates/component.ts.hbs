@@ -1,0 +1,22 @@
+import { html } from 'lit';
+import { UiElement } from '@heliumui/core';
+
+import styles from './{{name}}.styles.js';
+
+/**
+ * {{{summary}}}
+ *
+ * @tag ui-{{name}}
+ * @status experimental
+ * @since {{since}}
+ * @size {{size}}
+ * @slot - The {{words name}} content.
+ * @cssprop --ui-{{name}}-color - Text colour. Defaults to `--ui-color-text-default`.
+ */
+export class Ui{{pascalCase name}} extends UiElement {
+  static override styles = [UiElement.baseStyles, styles];
+
+  override render() {
+    return html`<slot></slot>`;
+  }
+}

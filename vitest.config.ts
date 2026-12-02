@@ -55,6 +55,7 @@ export default defineConfig({
             'packages/codegen/**/*.test.ts',
             'packages/{core,components}/src/**/*.node.test.ts',
             'packages/components/src/data-grid/model/**/*.test.ts',
+            'scripts/**/*.test.ts',
           ],
           exclude: ['**/node_modules/**', '**/dist/**'],
         },

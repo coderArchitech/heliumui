@@ -24,7 +24,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 26 |
+| Phase 0 – Platform and spikes | 45 | 27 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 12 | 1 |
@@ -75,7 +75,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | P0-17 | Add a lint script for package dependency rules (core → only `lit`, no cycles, no imports from `apps/` or `tools/`) | §4 | P0-13 | DONE | `tools/check-deps`, run by `pnpm lint` |
 | P0-18 | Set up the Vite 8 library build: unbundled ESM, `tsc` declarations, `publint`, `development` export condition for `env` | §5 | P0-15 | DONE | Core imports `#env` (package `imports`) so the `development` condition works unbundled |
 | P0-19 | Set up the CDN build (`vite.cdn.config.ts`) and the autoloader | §5 | P0-18 | DONE | Autoloader is CDN-only; CDN build writes `sri.json` |
-| P0-20 | Add a plop generator for `pnpm new:component` (class, styles, define, test, story, MDX, exports entry, size tier) | §27 | P0-33 | TODO | |
+| P0-20 | Add a plop generator for `pnpm new:component` (class, styles, define, test, story, MDX, exports entry, size tier) | §27 | P0-33 | DONE | `scripts/new-component/` (plop 4); exports and size entries come from `pnpm codegen`, which it runs; story has no Storybook imports until P0-40 (docs/contributing/new-component.md) |
 | P0-21 | Add a PR template (review checklist), an RFC discussion template and `CODEOWNERS` | §27 | – | DONE | Placeholder CODEOWNERS teams; create Discussion category `rfc` |
 
 ### 0.4 Tokens and theming

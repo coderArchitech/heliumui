@@ -15,3 +15,6 @@ wiki/
 
 # Markdown keeps the house style (compact `| --- |` tables), which Prettier would realign.
 *.md
+
+# Plop templates (not valid source until rendered; the generator test checks the rendered output)
+*.hbs

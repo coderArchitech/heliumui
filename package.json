@@ -21,7 +21,7 @@
     "format": "prettier --write .",
     "size": "size-limit",
     "api-diff": "node tools/api-diff/src/cli.ts",
-    "new:component": "node scripts/new-component.js",
+    "new:component": "plop --plopfile scripts/new-component/plopfile.js --dest . component",
     "changeset": "changeset",
     "commitlint": "commitlint"
   },
@@ -42,6 +42,7 @@
     "eslint-plugin-wc": "^3.1.0",
     "globals": "^17.14.0",
     "playwright": "^1.65.1",
+    "plop": "^4.0.5",
     "postcss-lit": "^1.4.1",
     "prettier": "^3.10.1",
     "size-limit": "^14.3.0",

@@ -4,7 +4,7 @@ One root [`vitest.config.ts`](../../vitest.config.ts) (Vitest 4, TDD §21) with 
 
 | Project | Runs | Files |
 | --- | --- | --- |
-| `node` | Pure logic, no DOM | `packages/codegen/**/*.test.ts`, `packages/{core,components}/src/**/*.node.test.ts`, `packages/components/src/data-grid/model/**/*.test.ts` |
+| `node` | Pure logic, no DOM | `packages/codegen/**/*.test.ts`, `packages/{core,components}/src/**/*.node.test.ts`, `packages/components/src/data-grid/model/**/*.test.ts`, `scripts/**/*.test.ts` (the `new:component` generator) |
 | `browser` | Components, core and the test helpers in real Chromium, Firefox and WebKit (`@vitest/browser-playwright`) | `packages/{core,components}/src/**/*.test.ts` (minus `*.node.test.ts`), `tools/test/**/*.test.ts` |
 | `storybook` | Every story as a test | Not added yet: commented out in the config until `apps/docs` exists (P0-40) |
 

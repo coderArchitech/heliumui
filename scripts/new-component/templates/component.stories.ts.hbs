@@ -1,0 +1,15 @@
+// Storybook CSF 3 stories for ui-{{name}}. They use no Storybook imports until apps/docs exists
+// (P0-40); then switch to manifest args with the storybook-stories skill
+// (.claude/skills/storybook-stories/SKILL.md) and cover every variant and state.
+import { html } from 'lit';
+
+import './define.js';
+
+export default {
+  title: 'Experimental/{{title name}}',
+  component: 'ui-{{name}}',
+};
+
+export const Default = {
+  render: () => html`<ui-{{name}}>{{title name}} content</ui-{{name}}>`,
+};

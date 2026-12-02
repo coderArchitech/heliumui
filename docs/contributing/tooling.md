@@ -16,7 +16,7 @@ What runs where, plus the decisions this repo made where the TDD (§4, §9, §26
 | `pnpm api-diff` | Compare the manifest with the last published one and print the minimum semver bump ([releasing.md](releasing.md#api-diff-pnpm-api-diff)) |
 | `pnpm changeset` | Record a change ([releasing.md](releasing.md)) |
 | `pnpm commitlint` | Check commit messages, e.g. `pnpm commitlint --from origin/main` |
-| `pnpm new:component` | Prints a notice until the plop generator lands (P0-20) |
+| `pnpm new:component <name>` | Plop generator for a component skeleton, then `pnpm codegen` ([new-component.md](new-component.md)) |
 | `pnpm dev` | `turbo run dev --filter=docs...`; needs `apps/docs` (Storybook) to exist |
 
 ## Catalog versions and `minimumReleaseAge`

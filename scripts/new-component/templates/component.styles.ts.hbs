@@ -1,0 +1,15 @@
+import { css } from 'lit';
+
+export default css`
+  :host {
+    display: block;
+    color: var(--ui-{{name}}-color, var(--ui-color-text-default));
+    font: var(--ui-font-body-md);
+  }
+
+  @media (forced-colors: active) {
+    :host {
+      color: CanvasText;
+    }
+  }
+`;
