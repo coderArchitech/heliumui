@@ -24,7 +24,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 31 |
+| Phase 0 – Platform and spikes | 45 | 32 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 12 | 1 |
@@ -120,7 +120,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | P0-42 | Vercel project: PR previews with `turbo-ignore`, production deploys only from the release workflow | §22 | P0-40 | DONE | Code done: `apps/docs/vercel.json` (Git deploys of `main` off, `turbo-ignore --task=build-storybook`), reusable `.github/workflows/docs-deploy.yml` for R-01 to call. Left for people: create the Vercel project (root `apps/docs`), the `production-docs` environment and its secrets, check the first preview (docs/contributing/docs-site.md) |
 | P0-43 | Playgrounds (React 18/19 + Next, Angular + zoneless, Vue + Nuxt, HTML/CDN with strict CSP) and the Playwright `e2e/` config | §15, §21 | P0-35, P0-36, P0-37 | TODO | |
 | P0-44 | `ci.yml`: `verify`, `browser-tests`, `stories`, `e2e-frameworks`, `quality-gates`; branch protection; target ≤ 15 min p90 | §23 | P0-39 | DONE | `ci.yml` + `pr-title.yml` + `.github/actions/setup`; actions SHA-pinned. Left for people: apply branch protection (docs/contributing/ci.md), confirm first run and p90. Coverage gate non-blocking until P0-45/P2-01; no `attw` |
-| P0-45 | Pilot components `ui-button`, `ui-input`, `ui-checkbox` to Definition of Done (reference implementations) | §8 | P0-28, P0-29, P0-39, P0-40 | TODO | Gate A |
+| P0-45 | Pilot components `ui-button`, `ui-input`, `ui-checkbox` to Definition of Done (reference implementations) | §8 | P0-28, P0-29, P0-39, P0-40 | DONE | Gate A. All three `@status beta`; Chromium tests 100% lines, stories pass axe in light/dark/high-contrast; sizes button 1.49/1.5 kB, input and checkbox `medium`, runtime 6.96/7 kB (no headroom left: flag for P0-04/R-10). Added build-time CSS minification and the inherited FormAssociated API in the manifest. Decisions and TDD deviations (no decorators, no `spinner` part, pointer-only clear button) in docs/contributing/reference-components.md. Left for people: design and accessibility sign-off, NVDA/VoiceOver pass, Firefox/WebKit runs (not installed here), visual baselines (P0-12), React/Angular/Vue playground and forms-binding checks plus Playwright e2e (P0-43 not done yet), then promote to `stable` |
 
 ---
 
