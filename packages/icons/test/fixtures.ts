@@ -32,7 +32,7 @@ export const UNSAFE: readonly Fixture[] = [
   { name: 'uppercase ONCLICK', svg: svg('<path d="M0 0" ONCLICK="alert(1)"/>'), code: 'event-handler' },
   { name: 'onbegin on a group', svg: svg('<g onbegin="alert(1)"/>'), code: 'event-handler' },
   {
-    name: 'javascript: URL in a value',
+    name: 'URL with the javascript: scheme in a value',
     svg: svg('<path d="M0 0" transform="javascript:alert(1)"/>'),
     code: 'javascript-url',
   },

@@ -3,7 +3,7 @@ node_modules/
 
 # Build and tool output
 dist/
-cdn/
+/packages/*/cdn/
 coverage/
 storybook-static/
 .turbo/
