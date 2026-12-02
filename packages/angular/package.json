@@ -1,0 +1,46 @@
+{
+  "name": "@heliumui/angular",
+  "version": "0.0.0",
+  "description": "Angular standalone proxies and form value accessors for @heliumui/ui, generated from its Custom Elements Manifest.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coderArchitech/heliumui.git",
+    "directory": "packages/angular"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "build": "ng-packagr -p ng-package.json -c tsconfig.build.json",
+    "codegen": "heliumui-codegen --adapter angular",
+    "codegen:check": "heliumui-codegen --adapter angular --check",
+    "lint": "eslint . && publint --strict --pack npm dist",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@heliumui/ui": "workspace:*",
+    "tslib": "^2.3.0"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=17.0.0",
+    "@angular/forms": ">=17.0.0"
+  },
+  "devDependencies": {
+    "@angular/common": "~21.2.24",
+    "@angular/compiler": "~21.2.24",
+    "@angular/compiler-cli": "~21.2.24",
+    "@angular/core": "~21.2.24",
+    "@angular/forms": "~21.2.24",
+    "@angular/platform-browser": "~21.2.24",
+    "@babel/core": "^7.29.0",
+    "codegen": "workspace:*",
+    "ng-packagr": "~21.2.7",
+    "publint": "^0.3.25",
+    "rxjs": "^7.8.2",
+    "typescript": "catalog:"
+  },
+  "publishConfig": {
+    "directory": "dist",
+    "linkDirectory": true
+  }
+}

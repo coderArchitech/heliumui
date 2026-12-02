@@ -1106,7 +1106,7 @@ const [email, setEmail] = useState('');
 
 ### Angular (`@acme/ui-angular`)
 
-The proven pattern from Stencil's Angular output: a proxy **component whose selector is the custom element's own tag**. Angular creates `<ui-input>` (the real element), and the proxy forwards inputs to its properties. Angular then knows the tag, so `CUSTOM_ELEMENTS_SCHEMA` is not needed and templates stay type-checked.
+The proven pattern from Stencil's Angular output: a proxy **component whose selector is the custom element's own tag**. (Implemented as a directive with the same selector and the `UiInputComponent` name, with inputs listed in `inputs` and forwarded by a shared `proxyInputs()` helper instead of one setter each, to stay within 0.3 kB per component; see docs/contributing/adapters.md.) Angular creates `<ui-input>` (the real element), and the proxy forwards inputs to its properties. Angular then knows the tag, so `CUSTOM_ELEMENTS_SCHEMA` is not needed and templates stay type-checked.
 
 ```ts
 // generated/ui-input.ts
@@ -2093,7 +2093,7 @@ This design changes or sharpens seven PRD points; they need product sign-off at 
 - [ ] Virtualiser: in-house controller (default) or `@lit-labs/virtualizer`.
 - [ ] Visual testing: self-hosted Vitest screenshots (default) or Chromatic.
 - [ ] Decorators: TypeScript experimental decorators (default) or standard decorators with `accessor`.
-- [ ] Minimum Angular version: 17 (default, decorator inputs) or raise to use signal inputs.
+- [x] Minimum Angular version: 17 (default, decorator inputs) or raise to use signal inputs. Default kept (P0-36): peer `>=17`, no signal inputs; built with Angular 21 because Angular 22 needs TypeScript 6.
 
 ## 30. Appendix: references
 

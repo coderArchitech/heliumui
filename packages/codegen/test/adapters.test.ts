@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 
 import {
+  accessorFamilies,
   componentsOf,
   heliumuiTagsPlugin,
   run,
@@ -93,5 +94,120 @@ describe('React (@lit/react wrappers)', () => {
     expect(await adapter('react', empty)).toEqual({
       'generated/index.ts': expect.stringContaining('export {};'),
     });
+  });
+});
+
+describe('Angular (proxy directives, value accessors, UiModule)', () => {
+  test('writes a proxy per element, the accessor families, a barrel and UiModule', async () => {
+    const files = await adapter('angular');
+    expect(Object.keys(files).sort()).toEqual([
+      'src/generated/fixture-badge.ts',
+      'src/generated/fixture-input.ts',
+      'src/generated/index.ts',
+      'src/generated/ui.module.ts',
+      'src/generated/value-accessors.ts',
+    ]);
+    expect(files['src/generated/index.ts']).toContain(
+      'export const UI_COMPONENTS = [UiFixtureBadgeComponent, UiFixtureInputComponent] as const;',
+    );
+    expect(files['src/generated/index.ts']).toContain(
+      'export const UI_VALUE_ACCESSORS = [UiTextValueAccessor] as const;',
+    );
+    expect(files['src/generated/ui.module.ts']).toContain(
+      'imports: [...UI_COMPONENTS, ...UI_VALUE_ACCESSORS]',
+    );
+  });
+
+  test('a proxy selects the tag, lists every writable property once and types them from the element', async () => {
+    const input = (await adapter('angular'))['src/generated/fixture-input.ts']!;
+    expect(input).toContain("import 'fixture-ui/fixture-input';");
+    expect(input).toContain(
+      "import type { UiFixtureInput as UiFixtureInputElement } from 'fixture-ui/fixture-input';",
+    );
+    expect(input).toContain("selector: 'ui-fixture-input',");
+    // Own fields, then the ones FormAssociated adds; read-only `form`/`validity` are left out.
+    expect(input).toMatch(/const inputs = \[\s*'label',\s*'size',\s*'value',\s*'name',/);
+    expect(input).not.toMatch(/'(form|validity|validationMessage|willValidate)'/);
+    expect(input).toContain('proxyInputs(this, inputs);');
+    expect(input).toMatch(
+      /export interface UiFixtureInputComponent extends ProxyInputs<\s*UiFixtureInputElement,/,
+    );
+  });
+
+  test('ui-* events become typed outputs re-entered into the zone; native events are not wrapped', async () => {
+    const input = (await adapter('angular'))['src/generated/fixture-input.ts']!;
+    expect(input).toContain(
+      '@Output() readonly uiClear = new EventEmitter<CustomEvent<{ value: string }>>();',
+    );
+    expect(input).toContain("this.el.addEventListener('ui-clear', (event) =>");
+    expect(input).toContain(
+      'zone.run(() => this.uiClear.emit(event as CustomEvent<{ value: string }>))',
+    );
+    expect(input).not.toMatch(/readonly (input|change) =/);
+    const badge = (await adapter('angular'))['src/generated/fixture-badge.ts']!;
+    expect(badge).not.toContain('Output');
+  });
+
+  test('one accessor family per @model pair, selected by form directives', async () => {
+    const accessors = (await adapter('angular'))['src/generated/value-accessors.ts']!;
+    expect(accessors).toContain(
+      "'ui-fixture-input[formControlName],ui-fixture-input[formControl],ui-fixture-input[ngModel]'",
+    );
+    expect(accessors).toContain(
+      "host: { '(input)': 'handleEvent($event)', '(focusout)': 'onTouched()' }",
+    );
+    expect(accessors).toContain(
+      'export class UiTextValueAccessor extends UiValueAccessor<string> {',
+    );
+    expect(accessors).toContain("protected readonly property = 'value';");
+  });
+
+  test('families group elements by @model and name unknown pairs from the pair', () => {
+    const components = componentsOf(manifest);
+    const input = components.find((c) => c.tag === 'ui-fixture-input')!;
+    const variants = [
+      {
+        ...input,
+        tag: 'ui-a',
+        declaration: { ...input.declaration, model: { property: 'checked', event: 'change' } },
+      },
+      {
+        ...input,
+        tag: 'ui-b',
+        declaration: { ...input.declaration, model: { property: 'checked', event: 'change' } },
+      },
+      {
+        ...input,
+        tag: 'ui-c',
+        declaration: {
+          ...input.declaration,
+          model: { property: 'range', event: 'ui-range-change' },
+        },
+      },
+    ];
+    expect(accessorFamilies(variants)).toEqual([
+      {
+        className: 'UiBooleanValueAccessor',
+        type: 'boolean',
+        empty: 'false',
+        property: 'checked',
+        event: 'change',
+        tags: ['ui-a', 'ui-b'],
+      },
+      {
+        className: 'UiRangeUiRangeChangeValueAccessor',
+        type: 'unknown',
+        empty: 'null',
+        property: 'range',
+        event: 'ui-range-change',
+        tags: ['ui-c'],
+      },
+    ]);
+  });
+
+  test('with no components every file is still valid', async () => {
+    const files = await adapter('angular', empty);
+    expect(files['src/generated/value-accessors.ts']).toContain('export {};');
+    expect(files['src/generated/index.ts']).toContain('export const UI_COMPONENTS = [] as const;');
   });
 });

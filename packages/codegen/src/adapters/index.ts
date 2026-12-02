@@ -5,14 +5,18 @@
  *
  * @module
  */
+import { angularAdapter } from './angular.ts';
 import { reactAdapter } from './react.ts';
 import type { AdapterContext, AdapterFile } from './shared.ts';
 
 export const ADAPTERS = {
   react: reactAdapter,
+  angular: angularAdapter,
 } as const satisfies Record<string, (ctx: AdapterContext) => AdapterFile[]>;
 
 export type Framework = keyof typeof ADAPTERS;
 
+export { accessorFamilies, angularAdapter, angularComponentName, angularProxy } from './angular.ts';
+export type { AccessorFamily } from './angular.ts';
 export { reactAdapter, reactModule, reactWrapper } from './react.ts';
 export * from './shared.ts';
