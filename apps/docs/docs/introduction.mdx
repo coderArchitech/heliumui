@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# heliumui
+
+A lightweight component library for B2B web apps, built on Web Components. One set of `ui-*` elements works in React, Angular, Vue, Svelte and plain HTML. The only runtime dependency is [Lit](https://lit.dev).
+
+## Packages
+
+| Package                                                 | What it gives you                                                                                                                            |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@heliumui/ui`                                          | The `ui-*` custom elements, one entry point per component (`@heliumui/ui/<name>`), plus `styles/global.css` and the Custom Elements Manifest |
+| `@heliumui/tokens`                                      | Design tokens as CSS custom properties: light, dark and high-contrast themes and three densities                                             |
+| `@heliumui/icons`                                       | The icon set, one module per icon                                                                                                            |
+| `@heliumui/react`, `@heliumui/angular`, `@heliumui/vue` | Thin generated adapters for idiomatic props, events and form binding (in progress)                                                           |
+
+## Quick start
+
+```sh
+pnpm add @heliumui/ui @heliumui/tokens
+```
+
+```js
+// Load the tokens and the pre-upgrade styles once, then each component you use.
+import '@heliumui/tokens/all.css';
+import '@heliumui/ui/styles/global.css';
+import '@heliumui/ui/button';
+```
+
+Without a build step, the CDN autoloader registers elements as they appear on the page:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@heliumui/tokens@1/dist/all.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@heliumui/ui@1/dist/styles/global.css" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/@heliumui/ui@1/cdn/autoloader.js"></script>
+```
+
+## Theme, density and direction
+
+Set attributes on `<html>` (or any subtree) to switch the look; custom properties inherit through shadow roots, so every component below follows:
+
+```html
+<html data-ui-theme="dark" data-ui-density="compact" dir="rtl" lang="ar"></html>
+```
+
+Use the toolbar above the canvas to try each theme, density, direction and locale on any story. See [Foundations / Tokens](?path=/docs/foundations-tokens--docs) for every token.
+
+## Reading a component page
+
+Each component page has the same sections: overview, playground, variants, framework usage, API, accessibility, do and don't, related components and changelog. The badges next to the title show:
+
+- **Status**: _Experimental_ (API may change in a minor release), _Beta_ (API stable, still being hardened) or _Stable_.
+- **Size**: the component's size tier (`simple`, `medium` or `complex`) and, in published builds, its measured size, minified and brotlied, without Lit and the shared core.
+
+Every story is also an automated test: it must render, pass its interaction checks and have no axe accessibility violations.

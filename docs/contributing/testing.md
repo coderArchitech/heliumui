@@ -4,7 +4,7 @@ One root [`vitest.config.ts`](../../vitest.config.ts) (Vitest 4, TDD §21) with 
 
 | Project | Runs | Files |
 | --- | --- | --- |
-| `node` | Pure logic, no DOM | `packages/codegen/**/*.test.ts`, `packages/{core,components}/src/**/*.node.test.ts`, `packages/components/src/data-grid/model/**/*.test.ts`, `scripts/**/*.test.ts` (the `new:component` generator) |
+| `node` | Pure logic, no DOM | `packages/codegen/**/*.test.ts`, `packages/{core,components}/src/**/*.node.test.ts`, `packages/components/src/data-grid/model/**/*.test.ts`, `scripts/**/*.test.ts` (the `new:component` generator), `apps/docs/{blocks,scripts}/**/*.test.ts` (doc block helpers, MDX check) |
 | `browser` | Components, core and the test helpers in real Chromium, Firefox and WebKit (`@vitest/browser-playwright`) | `packages/{core,components}/src/**/*.test.ts` (minus `*.node.test.ts`), `tools/test/**/*.test.ts` |
 | `storybook` | Every story as a test in Chromium: renders, `play` passes, no axe violations (`@storybook/addon-vitest` plugin) | `apps/docs/docs/**/*.mdx`, `apps/docs/stories/**/*.stories.ts`, `packages/components/src/**/*.stories.ts` (from `apps/docs/.storybook/main.ts`); see [docs-site.md](docs-site.md) |
 

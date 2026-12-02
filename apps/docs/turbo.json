@@ -4,12 +4,25 @@
   "tasks": {
     "build-storybook": {
       "dependsOn": ["^build", "^codegen"],
-      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/components/src/**/*.stories.ts"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!size-report.json",
+        "$TURBO_ROOT$/packages/components/src/**/*.stories.ts",
+        "$TURBO_ROOT$/.size-limit.json"
+      ],
       "env": ["STORYBOOK_*"],
       "outputs": ["storybook-static/**"]
     },
-    "typecheck": { "dependsOn": ["^build", "^codegen"] },
-    "lint": { "dependsOn": ["^build", "^codegen"] },
-    "dev": { "dependsOn": ["^build", "^codegen"], "cache": false, "persistent": true }
+    "typecheck": {
+      "dependsOn": ["^build", "^codegen"]
+    },
+    "lint": {
+      "dependsOn": ["^build", "^codegen"]
+    },
+    "dev": {
+      "dependsOn": ["^build", "^codegen"],
+      "cache": false,
+      "persistent": true
+    }
   }
 }

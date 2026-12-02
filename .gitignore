@@ -23,3 +23,6 @@ playwright-report/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+# Docs size badge data, written by apps/docs/scripts/size-report.ts
+apps/docs/size-report.json

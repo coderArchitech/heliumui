@@ -1,0 +1,64 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '../../blocks';
+
+<Meta title="Foundations/Tokens" />
+
+# Tokens
+
+Design tokens are CSS custom properties from `@heliumui/tokens`, named `--ui-*`. Components read semantic and theme tokens only, so changing a token re-themes every component. Swatches below show each theme side by side, whatever the toolbar is set to. Contrast ratios are checked in CI: 4.5:1 for text and 3:1 for UI in light and dark, 7:1 and 4.5:1 in high contrast.
+
+```css
+.my-panel {
+  background: var(--ui-color-surface-raised);
+  color: var(--ui-color-text-default);
+  padding: var(--ui-space-inset-md);
+  border-radius: var(--ui-radius-surface);
+}
+```
+
+## Surfaces
+
+<TokenTable prefix="color.surface" caption="Surface colours" />
+
+## Text
+
+<TokenTable prefix="color.text" caption="Text colours" />
+
+## Borders and focus
+
+<TokenTable prefix="color.border" caption="Border colours" />
+<TokenTable prefix="color.focus" caption="Focus ring" />
+
+## Actions
+
+<TokenTable prefix="color.action" caption="Action colours" />
+
+## Controls and selection
+
+<TokenTable prefix="color.control" caption="Control colours" />
+<TokenTable prefix="color.selection" caption="Selection colours" />
+
+## Feedback
+
+<TokenTable prefix="color.feedback" caption="Feedback colours" />
+
+## Density
+
+Spacing and sizes that change with `data-ui-density`.
+
+<TokenTable tier="density" caption="Density tokens" />
+
+## Typography
+
+<TokenTable prefix="font" tier="semantic" caption="Text styles" />
+
+## Radius and elevation
+
+<TokenTable prefix="radius" caption="Radius" />
+<TokenTable prefix="elevation" caption="Elevation" />
+
+## Primitive palette
+
+Primitives feed the semantic tokens. Components never use them directly.
+
+<TokenTable prefix="color" tier="primitive" caption="Primitive colours" contrast={false} />

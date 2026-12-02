@@ -75,6 +75,7 @@ export default defineConfig({
             'packages/{core,components}/src/**/*.node.test.ts',
             'packages/components/src/data-grid/model/**/*.test.ts',
             'scripts/**/*.test.ts',
+            'apps/docs/{blocks,scripts}/**/*.test.ts',
           ],
           exclude: ['**/node_modules/**', '**/dist/**'],
         },

@@ -1,5 +1,21 @@
 // Storybook 10 configuration for the docs site (TDD §22).
 import type { StorybookConfig } from '@storybook/web-components-vite';
+import type { Plugin } from 'vite';
+
+/**
+ * Stories import a component's source `define.ts` for its side effect (registering the tag).
+ * `@heliumui/ui` declares only `dist/*\/define.js` as side-effectful, so a production build
+ * would drop the source import and the element would never be defined. Mark it explicitly.
+ */
+const defineSideEffects: Plugin = {
+  name: 'heliumui:define-side-effects',
+  transform(code, id) {
+    if (/[\\/]packages[\\/]components[\\/]src[\\/][^\\/]+[\\/]define\.ts$/.test(id)) {
+      return { code, map: null, moduleSideEffects: true };
+    }
+    return undefined;
+  },
+};
 
 const config: StorybookConfig = {
   framework: '@storybook/web-components-vite',
@@ -12,7 +28,11 @@ const config: StorybookConfig = {
   staticDirs: ['../public'],
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
   // Storybook's own manager and docs chunks are large by design; this is not shipped code.
-  viteFinal: (vite) => ({ ...vite, build: { ...vite.build, chunkSizeWarningLimit: 1500 } }),
+  viteFinal: (vite) => ({
+    ...vite,
+    plugins: [...(vite.plugins ?? []), defineSideEffects],
+    build: { ...vite.build, chunkSizeWarningLimit: 1500 },
+  }),
 };
 
 export default config;
