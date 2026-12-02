@@ -18,6 +18,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./button": {
+      "types": "./dist/button/define.d.ts",
+      "default": "./dist/button/define.js"
+    },
+    "./button/class": {
+      "types": "./dist/button/button.d.ts",
+      "default": "./dist/button/button.js"
+    },
     "./styles/global.css": "./dist/styles/global.css",
     "./custom-elements.json": "./custom-elements.json",
     "./jsx": {

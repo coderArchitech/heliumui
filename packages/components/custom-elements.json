@@ -4,6 +4,458 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/button/button.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "buttonKeyboard",
+          "default": "[ { keys: ['Enter'], action: 'Activate (or follow the link)' }, { keys: [' '], action: 'Activate (buttons only)' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support (APG button pattern). The inner native `<button>` provides it; this map\ndocuments it and drives the keyboard test."
+        },
+        {
+          "kind": "class",
+          "description": "Triggers an action, submits or resets a form, or navigates when `href` is set.",
+          "name": "UiButton",
+          "cssProperties": [
+            {
+              "description": "Corner radius. Defaults to `--ui-radius-control`.",
+              "name": "--ui-button-radius"
+            },
+            {
+              "description": "Minimum block size. Defaults to the size's `--ui-control-height-*`.",
+              "name": "--ui-button-height"
+            },
+            {
+              "description": "Inline padding. Defaults to the size's `--ui-space-inline-*`.",
+              "name": "--ui-button-padding-inline"
+            },
+            {
+              "description": "Space between prefix, label and suffix. Defaults to `--ui-space-2`.",
+              "name": "--ui-button-gap"
+            },
+            {
+              "description": "Primary background. Defaults to `--ui-color-action-primary-bg`.",
+              "name": "--ui-button-primary-bg"
+            },
+            {
+              "description": "Primary text colour. Defaults to `--ui-color-action-primary-fg`.",
+              "name": "--ui-button-primary-fg"
+            },
+            {
+              "description": "Danger background. Defaults to `--ui-color-action-danger-bg`.",
+              "name": "--ui-button-danger-bg"
+            },
+            {
+              "description": "Danger text colour. Defaults to `--ui-color-action-danger-fg`.",
+              "name": "--ui-button-danger-fg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<button>`, or `<a>` when `href` is set.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the default slot.",
+              "name": "label"
+            },
+            {
+              "description": "Wrapper around the prefix slot. Not rendered when the slot is empty.",
+              "name": "prefix"
+            },
+            {
+              "description": "Wrapper around the suffix slot. Not rendered when the slot is empty.",
+              "name": "suffix"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The button label.",
+              "name": ""
+            },
+            {
+              "description": "Content before the label, usually an icon.",
+              "name": "prefix"
+            },
+            {
+              "description": "Content after the label, for example an icon or a count.",
+              "name": "suffix"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "readonly": true,
+              "default": "true",
+              "parsedType": {
+                "text": "true"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonVariant"
+              },
+              "default": "'secondary'",
+              "description": "Visual weight. Use one `primary` button per view.",
+              "attribute": "variant",
+              "reflects": true,
+              "parsedType": {
+                "text": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the button. A disabled ancestor `<fieldset>` disables it too.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a spinner and blocks activation while keeping the button focusable, so keyboard and\nscreen-reader users keep their place.",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonType"
+              },
+              "default": "'button'",
+              "description": "What the button does in a form. Unlike the native `<button>`, the default is `button`.",
+              "attribute": "type",
+              "reflects": true,
+              "parsedType": {
+                "text": "'button' | 'submit' | 'reset'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with `value` when this button submits its form.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value submitted under `name` when this button submits its form.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Renders a link (`<a>`) to this URL instead of a button.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonTarget | undefined"
+              },
+              "description": "Where to open `href`. `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "attribute": "target",
+              "reflects": true,
+              "parsedType": {
+                "text": "'_blank' | '_self' | '_parent' | '_top' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disabled by an ancestor `<fieldset>` (`formDisabledCallback`)."
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['prefix', 'suffix'])"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The button's form owner, or `null`.",
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLFormElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#isDisabled",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#submit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "form",
+                  "type": {
+                    "text": "HTMLFormElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#slot",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "'prefix' | 'suffix'"
+                  }
+                }
+              ],
+              "description": "A named slot, wrapped in its part only when it has content."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "ButtonVariant"
+              },
+              "default": "'secondary'",
+              "description": "Visual weight. Use one `primary` button per view.",
+              "fieldName": "variant",
+              "parsedType": {
+                "text": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "ButtonSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the button. A disabled ancestor `<fieldset>` disables it too.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a spinner and blocks activation while keeping the button focusable, so keyboard and\nscreen-reader users keep their place.",
+              "fieldName": "loading"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "ButtonType"
+              },
+              "default": "'button'",
+              "description": "What the button does in a form. Unlike the native `<button>`, the default is `button`.",
+              "fieldName": "type",
+              "parsedType": {
+                "text": "'button' | 'submit' | 'reset'"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name submitted with `value` when this button submits its form.",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Value submitted under `name` when this button submits its form.",
+              "fieldName": "value"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Renders a link (`<a>`) to this URL instead of a button.",
+              "fieldName": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "ButtonTarget | undefined"
+              },
+              "description": "Where to open `href`. `_blank` adds `rel=\"noopener noreferrer\"`.",
+              "fieldName": "target",
+              "parsedType": {
+                "text": "'_blank' | '_self' | '_parent' | '_top' | undefined"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-button",
+          "customElement": true,
+          "status": "beta",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: inline-block; min-block-size: var(--ui-control-height-md)",
+          "keyboardMap": {
+            "name": "buttonKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter"],
+                "action": "Activate (or follow the link)"
+              },
+              {
+                "keys": [" "],
+                "action": "Activate (buttons only)"
+              }
+            ],
+            "module": "src/button/button.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "buttonKeyboard",
+          "declaration": {
+            "name": "buttonKeyboard",
+            "module": "src/button/button.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiButton",
+          "declaration": {
+            "name": "UiButton",
+            "module": "src/button/button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/button/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/button/button.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-button",
+          "declaration": {
+            "name": "UiButton",
+            "module": "src/button/button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/index.ts",
       "declarations": [],
       "exports": []

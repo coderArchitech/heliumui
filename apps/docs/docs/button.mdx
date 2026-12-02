@@ -1,0 +1,81 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/button/button.stories';
+
+<Meta of={Stories} />
+
+# Button <StatusBadge tag="ui-button" /> <SizeBadge tag="ui-button" />
+
+Triggers an action, submits or resets a form, or navigates when `href` is set.
+
+## Overview
+
+Use `ui-button` for actions people take: saving, submitting a form, opening a dialog. It renders a native `<button>` inside its shadow root, so role, keyboard activation and focus behave like the platform's button, and it takes part in forms: `type="submit"` validates and submits its form, `type="reset"` resets it.
+
+- Use one `primary` button per view for the main action, `secondary` (the default) for the rest, `tertiary` or `ghost` for low-emphasis actions, and `danger` for destructive ones.
+- Set `href` for navigation that should look like a button; it renders a link (`<a>`), so it opens in a new tab with the usual gestures.
+- For an icon-only action, use `ui-icon-button`, which requires a `label`.
+- Unlike the native `<button>`, the default `type` is `button`, so a button in a form never submits it by accident.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Variants} />
+
+Sizes `sm`, `md` (default) and `lg` follow the density's control heights; every size keeps at least a 24 × 24 px target in compact density.
+
+<Canvas of={Stories.Sizes} />
+
+Icons and counts go in the `prefix` and `suffix` slots. Empty slots leave no gap.
+
+<Canvas of={Stories.WithPrefixAndSuffix} />
+
+`disabled` removes the button from the tab order. `loading` keeps it focusable, shows a spinner and blocks activation.
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.Loading} />
+
+<Canvas of={Stories.AsLink} />
+
+<Canvas of={Stories.InForm} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-button" />
+
+## API
+
+<ApiTables tag="ui-button" />
+
+## Accessibility
+
+- **Role:** `button`, from the native `<button>` in the shadow root. With `href` it is a `link` (`<a href>`); a disabled link renders a disabled button, because links cannot be disabled.
+- **Labelling:** the accessible name is the slotted text. Icons in `prefix` or `suffix` should be decorative (`aria-hidden="true"`).
+- **States:** `disabled` sets the native `disabled` (not focusable). `loading` sets `aria-busy="true"` and `aria-disabled="true"` but keeps the button focusable, so keyboard and screen-reader users keep their place. A disabled `<fieldset>` disables the button.
+- **Forms:** a submit button validates the form first. Invalid controls show their inline errors and the first one receives focus.
+- **Keyboard:** <KeyboardTable tag="ui-button" />
+- **Focus:** `focus()` moves focus to the inner control (`delegatesFocus`); the focus ring shows on `:focus-visible` only and uses `Highlight` in forced-colours mode.
+- **Screen readers:** announced as "Save changes, button". When loading, screen readers that support `aria-busy` report it as busy and `aria-disabled` reports it as unavailable; announce the result of a long action with `announce()` from `@heliumui/core`.
+
+## Do and don't
+
+- **Do** write labels as verbs that say what happens: "Save changes", "Delete project".
+- **Do** keep one `primary` button per view.
+- **Do** use `loading` instead of `disabled` while an action runs, so focus is not lost.
+- **Don't** use a button for navigation without `href`; links and buttons are announced differently.
+- **Don't** put interactive content (links, other buttons) inside a button.
+- **Don't** rely on colour alone to mark a destructive action; say it in the label.
+
+## Related components
+
+- `ui-icon-button`: icon-only actions with a required `label`.
+- `ui-link`: inline text links.
+- `ui-input`, `ui-checkbox`: form controls that a submit button validates.
+
+## Changelog
+
+Added in 0.1.0 (beta): variants, sizes, prefix and suffix slots, `loading`, link mode, and form submit and reset.

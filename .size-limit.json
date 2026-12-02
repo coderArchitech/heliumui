@@ -5,6 +5,12 @@
     "limit": "7 kB"
   },
   {
+    "name": "ui-button (incremental, simple)",
+    "path": "packages/components/dist/button/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "all components together",
     "path": "packages/components/generated/size/all.js",
     "limit": "45 kB"
