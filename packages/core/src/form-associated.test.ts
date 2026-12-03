@@ -83,6 +83,16 @@ describe('FormAssociated', () => {
       expect(el.getAttribute('name')).toBe('email');
     });
 
+    test('writes no attributes for its untouched defaults', async () => {
+      const { el } = await inForm(html`<test-form-input></test-form-input>`);
+      expect(el.getAttributeNames()).toEqual([]);
+      el.disabled = true;
+      await el.updateComplete;
+      expect(el.hasAttribute('disabled')).toBe(true);
+      el.removeAttribute('disabled');
+      expect(el.disabled).toBe(false);
+    });
+
     test('takes the initial value from the value attribute', async () => {
       const { el, form } = await inForm(
         html`<test-form-input name="q" value="x"></test-form-input>`,
@@ -197,6 +207,16 @@ describe('FormAssociated', () => {
       await el.updateComplete;
       expect(el.validity.valid).toBe(true);
       expect(el.checkValidity()).toBe(true);
+    });
+
+    test('mirrors every flag of the inner control, e.g. typeMismatch', async () => {
+      const { el, field } = await inForm(html`<test-form-input></test-form-input>`);
+      el.shadowRoot!.querySelector('input')!.type = 'email';
+      await userEvent.fill(field, 'not-an-email');
+      await el.updateComplete;
+      expect(el.validity.typeMismatch).toBe(true);
+      expect(el.validity.valueMissing).toBe(false);
+      expect(el.validity.valid).toBe(false);
     });
 
     test('shows no error before interaction', async () => {

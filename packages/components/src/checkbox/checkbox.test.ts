@@ -28,6 +28,30 @@ describe('ui-checkbox', () => {
       expect(part(el, 'icon')).not.toBeNull();
     });
 
+    test('writes no attributes for untouched defaults; removing one restores the default', async () => {
+      const el = await fixture<UiCheckbox>(html`<ui-checkbox label="Accept"></ui-checkbox>`);
+      expect(el.getAttributeNames().sort()).toEqual(['label']);
+      el.size = 'lg';
+      el.indeterminate = true;
+      await el.updateComplete;
+      expect(el.getAttribute('size')).toBe('lg');
+      expect(el.hasAttribute('indeterminate')).toBe(true);
+      el.removeAttribute('size');
+      expect(el.size).toBe('md');
+    });
+
+    test('draws the glyph only when checked or indeterminate', async () => {
+      const el = await fixture<UiCheckbox>(html`<ui-checkbox label="Accept"></ui-checkbox>`);
+      expect(part(el, 'icon')!.querySelector('svg')).toBeNull();
+      el.checked = true;
+      await el.updateComplete;
+      expect(part(el, 'icon')!.querySelector('svg')).not.toBeNull();
+      el.checked = false;
+      el.indeterminate = true;
+      await el.updateComplete;
+      expect(part(el, 'icon')!.querySelector('svg')).not.toBeNull();
+    });
+
     test('is a checkbox named by the label attribute', async () => {
       await fixture(html`<ui-checkbox label="Accept terms"></ui-checkbox>`);
       await expect.element(page.getByRole('checkbox', { name: 'Accept terms' })).not.toBeChecked();

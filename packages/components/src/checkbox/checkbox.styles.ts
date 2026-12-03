@@ -1,8 +1,11 @@
 import { css } from 'lit';
 import { focusRing } from '@heliumui/core/styles';
 
-// The native checkbox is the box (appearance: none), with the glyph stacked on top in the
-// same grid cell. The whole label row is the target, at least 24px high (WCAG 2.5.8).
+// The native checkbox is the box (appearance: none), with the glyph laid over it. The glyph
+// is rendered only when checked or indeterminate: an SVG in every unchecked box doubled the
+// layout cost of 1,000 checkboxes (R-13). The label is a shrink-wrapped flex box rather than
+// inline-flex, so no line box is laid out around it. The whole label row is the target, at
+// least 24px high (WCAG 2.5.8).
 export default css`
   :host {
     display: block;
@@ -21,7 +24,8 @@ export default css`
   }
 
   label {
-    display: inline-flex;
+    display: flex;
+    inline-size: fit-content;
     align-items: center;
     gap: var(--ui-space-2);
     min-block-size: 24px;
@@ -30,15 +34,20 @@ export default css`
   }
 
   .box {
-    display: inline-grid;
+    display: flex;
     flex: none;
   }
 
+  /* The glyph overlaps the box (flex, not grid: grid layout cost more than the rest of the
+     checkbox). 1em keeps the box visible if the token stylesheet is missing. */
   [part='control'],
   [part='icon'] {
-    grid-area: 1 / 1;
-    inline-size: var(--_size);
-    block-size: var(--_size);
+    inline-size: var(--_size, 1em);
+    block-size: var(--_size, 1em);
+  }
+
+  [part='icon'] {
+    margin-inline-start: calc(-1 * var(--_size, 1em));
   }
 
   [part='control'] {
@@ -53,23 +62,18 @@ export default css`
   ${focusRing('[part="control"]')}
 
   [part='icon'] {
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: var(--ui-color-action-primary-fg);
     font-size: calc(var(--_size) * 0.75);
     pointer-events: none;
-    visibility: hidden;
   }
 
   :host(:state(checked)) [part='control'],
   :host([indeterminate]) [part='control'] {
     border-color: transparent;
     background: var(--ui-checkbox-checked-bg, var(--ui-color-action-primary-bg));
-  }
-
-  :host(:state(checked)) [part='icon'],
-  :host([indeterminate]) [part='icon'] {
-    visibility: visible;
   }
 
   :host(:state(user-invalid)) [part='control'] {

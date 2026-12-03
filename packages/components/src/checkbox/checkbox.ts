@@ -48,13 +48,15 @@ export class UiCheckbox extends FormAssociated(UiElement) {
   };
 
   // `static properties` rather than decorators (size budgets; docs/contributing/reference-components.md).
+  // `useDefault`: defaults are not reflected on first render and come back when the attribute
+  // is removed (TDD §25: no attribute writes for untouched defaults).
   static override properties: PropertyDeclarations = {
-    label: { reflect: true },
-    hint: { reflect: true },
-    size: { reflect: true },
+    label: { reflect: true, useDefault: true },
+    hint: { reflect: true, useDefault: true },
+    size: { reflect: true, useDefault: true },
     checked: { type: Boolean, attribute: false, noAccessor: true },
     defaultChecked: { type: Boolean, attribute: 'checked' },
-    indeterminate: { type: Boolean, reflect: true },
+    indeterminate: { type: Boolean, reflect: true, useDefault: true },
   };
 
   /** Visible label. Every checkbox needs one, from this attribute or the `label` slot. */
@@ -137,7 +139,8 @@ export class UiCheckbox extends FormAssociated(UiElement) {
   }
 
   protected override updated(changed: PropertyValues): void {
-    if (changed.has('checked')) this.updateFormValue();
+    // The first render's form value is synced by `FormAssociated` (old value `undefined`).
+    if (changed.get('checked') !== undefined) this.updateFormValue();
     super.updated(changed); // validity, after the native checkbox reflects `checked`
     this.#state('checked', this.#checked);
     this.#state('indeterminate', this.indeterminate);
@@ -182,7 +185,9 @@ export class UiCheckbox extends FormAssociated(UiElement) {
             @input=${this.#onInput}
             @change=${this.#onChange}
             @blur=${this.markTouched}
-          /><span part="icon">${this.indeterminate ? minus() : check()}</span>
+          /><span part="icon"
+            >${this.indeterminate ? minus() : this.#checked ? check() : nothing}</span
+          >
         </span>
         <span part="label"><slot name="label">${this.label}</slot></span>
       </label>

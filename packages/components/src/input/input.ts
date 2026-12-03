@@ -58,17 +58,19 @@ export class UiInput extends FormAssociated(UiElement) {
   };
 
   // `static properties` rather than decorators (size budgets; docs/contributing/reference-components.md).
+  // `useDefault`: defaults are not reflected on first render and come back when the attribute
+  // is removed (TDD §25: no attribute writes for untouched defaults).
   static override properties: PropertyDeclarations = {
-    label: { reflect: true },
-    hint: { reflect: true },
-    type: { reflect: true },
-    size: { reflect: true },
+    label: { reflect: true, useDefault: true },
+    hint: { reflect: true, useDefault: true },
+    type: { reflect: true, useDefault: true },
+    size: { reflect: true, useDefault: true },
     placeholder: { reflect: true },
     minlength: { type: Number, reflect: true },
     maxlength: { type: Number, reflect: true },
     pattern: { reflect: true },
     autocomplete: { reflect: true },
-    clearable: { type: Boolean, reflect: true },
+    clearable: { type: Boolean, reflect: true, useDefault: true },
   };
 
   /** Visible label. Every input needs one, from this attribute or the `label` slot. */

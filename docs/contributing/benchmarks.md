@@ -55,3 +55,8 @@ The components are data in [`compare/src/components.ts`](../../apps/benchmarks/c
 - **Output:** `dist/compare.md` and `dist/compare.json`; the table goes to the job summary, and a later step posts or updates one PR comment (found by the `<!-- heliumui-compare -->` marker) with `GITHUB_TOKEN`. Only `quality-gates` gets `pull-requests: write`; fork PRs get the summary but no comment.
 
 The `perf-regression-accepted` label also turns Tachometer failures into a report (same rule in TDD §25). Put the reason in the PR description.
+
+### Findings so far
+
+- **Checkbox, 2026-12-03.** The first run had Shoelace's checkbox rendering 1,000 instances faster than `ui-checkbox` (~106 vs ~126 ms). A trace split the time into script ~29 ms, style ~22 ms and layout ~44 ms (Shoelace: 28 / 17 / 16). The layout came from an SVG glyph in every box (hidden with `visibility`, still laid out), a CSS grid to stack glyph and box, and an `inline-flex` label inside a line box; the script from attribute writes for defaults (`size="md"`, `hint=""`, removing absent boolean attributes) and a second `setFormValue`. After the fix (glyph only when shown, flexbox, `useDefault` on reflected properties): ~74 ms, layout 12.5 ms. Lessons for new components: render glyphs only when visible, prefer flexbox to grid for small fixed layouts in components rendered in bulk, and give reflected properties with defaults `useDefault: true`.
+
