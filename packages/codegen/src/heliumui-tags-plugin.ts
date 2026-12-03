@@ -6,7 +6,7 @@
  * | --- | --- |
  * | `@status experimental\|beta\|stable` | `status` |
  * | `@since <version>` | `since` |
- * | `@size simple\|medium\|complex` | `size` (size-limit tier, TDD §25) |
+ * | `@size simple\|medium\|complex\|grid` | `size` (size-limit tier, TDD §25) |
  * | `@model <prop> <event>` | `model: { property, event }` |
  * | `@reserve <declarations>` | `reserve` (the `:not(:defined)` rule in `styles/global.css`, TDD §9) |
  * | `export const xKeyboard = [...] satisfies KeyboardMap` | `keyboardMap: { name, module, entries }` (TDD §12) |

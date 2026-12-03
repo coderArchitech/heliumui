@@ -17,3 +17,5 @@ minimumReleaseAge: 4320 # minutes; skip npm versions younger than 3 days
 onlyBuiltDependencies:
   - esbuild
   - playwright
+patchedDependencies:
+  tachometer@0.7.2: patches/tachometer@0.7.2.patch

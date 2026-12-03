@@ -27,7 +27,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase 0 – Platform and spikes | 45 | 37 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
-| Release – v1.0 GA | 14 | 1 |
+| Release – v1.0 GA | 14 | 2 |
 
 ---
 
@@ -260,7 +260,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | R-04 | `nightly.yml`: full browser/framework matrix, full visual suite, memory runs, benchmark trends | §21, §23 | P0-44 | TODO | |
 | R-05 | `visual-update.yml` (`update-snapshots` label) | §21, §23 | P0-12 | TODO | |
 | R-06 | `security.yml`: CodeQL, dependency review, OpenSSF Scorecard; licence allowlist; actions pinned to SHAs; no-telemetry check | §26 | P0-44 | TODO | |
-| R-07 | Tachometer benchmarks in `apps/benchmarks` and the grid scroll trace; wire into `quality-gates` | §25 | P0-44 | TODO | |
+| R-07 | Tachometer benchmarks in `apps/benchmarks` and the grid scroll trace; wire into `quality-gates` | §25 | P0-44 | DONE | Benchmarks as data (`src/benchmarks.ts`): `render-1000-buttons` and `form-200-fields` run; `select-open-10k`, `dialog-cycle-100` and the `grid-100k-scroll` Playwright trace are scaffolds skipped until their components exist. `quality-gates` builds the base commit in a worktree and runs Tachometer PR vs base (fails on > 5% slower at 95% CI, or a long task > 50 ms in the median run); absolute budgets report-only until R-10 (button 65–75 ms vs 30 ms here). Tachometer patched to use the runner's chromedriver. Size tiers: complex 8 kB, new `grid` tier 20 kB (PRD). docs/contributing/benchmarks.md. Left: confirm the first CI run (not run on GitHub; Tachometer ran here only with a mismatched chromedriver and `--disable-build-check`) |
 | R-08 | Semver check from the API diff in CI (with `api-diff-override` label) | §24 | P0-38 | TODO | |
 | R-09 | External accessibility audit and fixes | §28 | Phase 2 | TODO | |
 | R-10 | Performance pass: all size budgets and benchmarks green | §25 | Phase 2 | TODO | |

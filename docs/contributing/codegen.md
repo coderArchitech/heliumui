@@ -55,7 +55,7 @@ The plugin adds to each element in the manifest:
 | --- | --- |
 | `@status experimental\|beta\|stable` | `status` |
 | `@since <version>` | `since` |
-| `@size simple\|medium\|complex` | `size` (size-limit tier) |
+| `@size simple\|medium\|complex\|grid` | `size` (size-limit tier) |
 | `@model <property> <event>` | `model: { property, event }` |
 | `@reserve <declarations>` | `reserve` (its `:not(:defined)` rule in `global.css`) |
 | `export const xKeyboard = [...] as const satisfies KeyboardMap` in the class module | `keyboardMap: { name, module, entries }` |
@@ -87,7 +87,7 @@ Per component directory: `./<name>` → `dist/<name>/define.js` and `./<name>/cl
 `.size-limit.json` lists:
 
 1. **runtime**: `generated/size/runtime.js` re-exports exactly the Lit and core bindings that component sources import (type-only imports excluded), plus `UiElement` and `html`, which every component uses. This stands in for TDD §25's `packages/core/dist/p0-runtime.js`: it is generated from the component sources instead of being hand-written in core, and it measures what is imported rather than whole modules. Budget 7 kB.
-2. **one entry per component directory**: `dist/<name>/define.js` with Lit and core ignored, budget from the element's `@size` tier (simple 1.5 kB, medium 4 kB, complex 20 kB; a directory defining several elements takes the largest tier).
+2. **one entry per component directory**: `dist/<name>/define.js` with Lit and core ignored, budget from the element's `@size` tier (simple 1.5 kB, medium 4 kB, complex 8 kB, grid 20 kB for the data grid core only, as PRD NFR-PERF sets them; a directory defining several elements takes the largest tier).
 3. **all components together**: `generated/size/all.js` (runtime plus every `define.js`), 45 kB. TDD §25 calls this "all P0 together"; the manifest has no priority field, so it covers every component.
 4. Entries from the config's `codegen.sizeLimit.extra` (the tokens light theme, measured as a file with `rolldown: false`).
 

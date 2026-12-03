@@ -20,7 +20,7 @@ The name is kebab-case without the `ui-` prefix (`ui-date-picker`, `DatePicker` 
 | `packages/components/src/<name>/<name>.stories.ts` | `Default` story under `Experimental/` |
 | `apps/docs/docs/<name>.mdx` | Docs page with every required section (overview, playground, variants, framework tabs, API tables, accessibility, do and don't, related, changelog) |
 
-Then it runs `pnpm codegen`, which adds the **exports entries** (`./<name>`, `./<name>/class`) to `packages/components/package.json` and the **size-limit entry** for the `@size` tier to `.size-limit.json` (simple 1.5 kB, medium 4 kB, complex 20 kB). Those files are generated from the manifest ([codegen.md](codegen.md)), so the generator never edits them itself. Set `NEW_COMPONENT_SKIP_CODEGEN=1` to skip that step.
+Then it runs `pnpm codegen`, which adds the **exports entries** (`./<name>`, `./<name>/class`) to `packages/components/package.json` and the **size-limit entry** for the `@size` tier to `.size-limit.json` (simple 1.5 kB, medium 4 kB, complex 8 kB, grid 20 kB for the data grid core only). Those files are generated from the manifest ([codegen.md](codegen.md)), so the generator never edits them itself. Set `NEW_COMPONENT_SKIP_CODEGEN=1` to skip that step.
 
 The skeleton passes `pnpm lint`, `pnpm codegen:check`, its browser test and `pnpm size` as generated. Next, follow the `new-component` skill (`.claude/skills/new-component/SKILL.md`): API from the RFC, semantics, keyboard map, full tests, stories and docs.
 

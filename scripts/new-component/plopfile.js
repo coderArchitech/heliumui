@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const SIZE_TIERS = ['simple', 'medium', 'complex'];
+export const SIZE_TIERS = ['simple', 'medium', 'complex', 'grid'];
 const NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 
 /** `ui-date-picker`, `DatePicker` or `date picker` → `date-picker`. */
@@ -103,7 +103,8 @@ export default function newComponent(plop) {
         choices: [
           { name: 'simple: 1.5 kB (button, badge, switch)', value: 'simple' },
           { name: 'medium: 4 kB (select, tabs, dialog)', value: 'medium' },
-          { name: 'complex: 20 kB (data grid, date picker)', value: 'complex' },
+          { name: 'complex: 8 kB (date picker, combobox)', value: 'complex' },
+          { name: 'grid: 20 kB (data grid core only)', value: 'grid' },
         ],
         default: 'simple',
       },

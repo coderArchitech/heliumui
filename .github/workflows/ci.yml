@@ -209,7 +209,7 @@ jobs:
   quality-gates:
     needs: [verify, browser-tests-shard]
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -234,6 +234,25 @@ jobs:
           base="$RUNNER_TEMP/base-custom-elements.json"
           git show "origin/${{ github.base_ref || 'main' }}:packages/components/custom-elements.json" > "$base" 2>/dev/null || echo '{"modules":[]}' > "$base"
           pnpm api-diff --fallback-base "$base" --format markdown --summary
+      - name: Build the base branch for benchmarks
+        # The PR's numbers are compared with the base commit's, built in a worktree with its own
+        # lockfile. Skipped (PR-only numbers) when the base has no @heliumui/ui yet.
+        run: |
+          base="$RUNNER_TEMP/base"
+          git worktree add --detach "$base" "$TURBO_SCM_BASE"
+          if [ -f "$base/packages/components/package.json" ]; then
+            (cd "$base" && pnpm install --frozen-lockfile && pnpm turbo run build --filter=@heliumui/ui...)
+            echo "BENCH_BASE_DIR=$base" >> "$GITHUB_ENV"
+          else
+            echo "Base branch has no @heliumui/ui: benchmarks report PR numbers only."
+          fi
+      - name: Render benchmarks (Tachometer, PR vs base)
+        # TDD §25: fails when a benchmark is more than 5% slower than the base (95% CI) or the
+        # median run of form-200-fields has a long task over 50 ms. The runner's Chrome and the
+        # chromedriver that matches it come with the GitHub image.
+        run: CHROMEDRIVER="$CHROMEWEBDRIVER/chromedriver" pnpm --filter benchmarks bench
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: vitest-blob-*

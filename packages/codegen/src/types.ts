@@ -20,7 +20,8 @@ export const STATUSES = ['experimental', 'beta', 'stable'] as const;
 export type Status = (typeof STATUSES)[number];
 
 /** `@size`: picks the component's size-limit budget (TDD §25). */
-export const SIZE_TIERS = ['simple', 'medium', 'complex'] as const;
+/** `@size` tiers, smallest first (PRD NFR-PERF; TDD §25). `grid` is only for the data grid core. */
+export const SIZE_TIERS = ['simple', 'medium', 'complex', 'grid'] as const;
 export type SizeTier = (typeof SIZE_TIERS)[number];
 
 /** One row of an exported keyboard map, read statically from the source (TDD §12). */

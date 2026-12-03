@@ -73,7 +73,8 @@ export interface GeneratorContext {
 export const DEFAULT_TIERS: Record<SizeTier, string> = {
   simple: '1.5 kB',
   medium: '4 kB',
-  complex: '20 kB',
+  complex: '8 kB',
+  grid: '20 kB',
 };
 const DEFAULT_IGNORE = [
   'lit',

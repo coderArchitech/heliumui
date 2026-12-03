@@ -1,0 +1,15 @@
+diff --git a/lib/browser.js b/lib/browser.js
+index 320b2503c54ae9512671e9de52d0ba2bb9a5e6a8..0dab5f351656ee0534e97b5ec31e4529c41f3a0e 100644
+--- a/lib/browser.js
++++ b/lib/browser.js
+@@ -102,7 +102,9 @@ export function validateBrowserConfig({ name, headless, remoteUrl, windowSize, }
+ export async function makeDriver(config) {
+     const browserName = config.name;
+     const webdriverModuleName = browserWebdriverModules.get(browserName);
+-    if (webdriverModuleName != null) {
++    // heliumui patch: with a remoteUrl the caller runs the driver, so do not install or
++    // import the npm driver package (its version would have to match the browser).
++    if (webdriverModuleName != null && config.remoteUrl === undefined) {
+         await installOnDemand(webdriverModuleName);
+         await import(webdriverModuleName);
+     }

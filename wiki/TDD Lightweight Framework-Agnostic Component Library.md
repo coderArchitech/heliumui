@@ -1888,7 +1888,7 @@ Performance is enforced by three automated measurements: bundle size per entry p
 ]
 ```
 
-- Per-component limits come from a `size` tier in the component's JSDoc (`@size simple|medium|complex`), so the generator writes the right budget.
+- Per-component limits come from a `size` tier in the component's JSDoc (`@size simple|medium|complex|grid`), so the generator writes the right budget: simple 1.5 KB, medium 4 KB, complex 8 KB (date picker, combobox) and grid 20 KB, which only the data grid core uses (PRD NFR-PERF).
 - `p0-runtime.js` imports every core module that any P0 component uses, so the 7 KB runtime budget covers what a real P0 page loads.
 - The size report also feeds the docs size badge (`size-report.json`).
 
@@ -1902,7 +1902,7 @@ Performance is enforced by three automated measurements: bundle size per entry p
 | `dialog-cycle-100` | Open and close 100 dialogs | ≤ 5% slower than `main` |
 | `grid-100k-scroll` | Scroll 100,000 × 20 grid for 5 s (Playwright trace, not Tachometer) | ≥ 58 fps average; no frame > 50 ms |
 
-Tachometer runs each benchmark against `main` and the PR in the same CI job and browser, so machine noise cancels out. A regression past the threshold fails the `quality-gates` job.
+Tachometer runs each benchmark against `main` and the PR in the same CI job and browser, so machine noise cancels out. A regression past the threshold fails the `quality-gates` job. Implementation (R-07, [benchmarks.md](../docs/contributing/benchmarks.md)): the benchmark list is data in `apps/benchmarks/src/benchmarks.ts`; a regression means the whole 95% confidence interval is past +5%; absolute budgets are reported but not blocking until R-10; the long-task rule is checked on the median run.
 
 **Competitor comparison** (`apps/benchmarks/compare`, every PR)
 
