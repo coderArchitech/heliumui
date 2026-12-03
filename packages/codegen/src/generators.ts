@@ -38,8 +38,16 @@ export interface GeneratorOptions {
     file?: string;
     /** Budget per `@size` tier for one component's own code (Lit and core ignored). */
     tiers?: Record<SizeTier, string>;
-    /** Lit plus every core module the components import. */
+    /** Base runtime: Lit plus the base core modules the components import (ADR-013). */
     runtime?: string;
+    /** Core modules that count toward the base runtime. Default {@link BASE_CORE_MODULES}. */
+    baseModules?: string[];
+    /** Budget for each other core module (a shared controller). Default 1.5 kB. */
+    controller?: string;
+    /** Per-controller budgets that differ from `controller`, by specifier. */
+    controllers?: Record<string, string>;
+    /** Lit plus every core module the components import: base runtime and controllers. */
+    shared?: string;
     /** Every component plus the runtime. */
     all?: string;
     /** Packages left out of the per-component entries. */
@@ -76,6 +84,30 @@ export const DEFAULT_TIERS: Record<SizeTier, string> = {
   complex: '8 kB',
   grid: '20 kB',
 };
+/**
+ * Core modules in the base runtime (ADR-013): what nearly every page loads. Every other core
+ * module is a shared controller with its own budget, paid only by pages whose components use it.
+ */
+export const BASE_CORE_MODULES = [
+  '@heliumui/core',
+  '@heliumui/core/define',
+  '@heliumui/core/form-associated',
+  '@heliumui/core/has-slot',
+  '@heliumui/core/icons',
+  '@heliumui/core/styles',
+];
+/** Bindings components may import from the `@heliumui/core` root: the base runtime only. */
+const BASE_ROOT_BINDINGS = new Set([
+  'UiElement',
+  'FormAssociated',
+  'focusFirstInvalid',
+  'HasSlotController',
+  'DEFAULT_SLOT',
+  'focusRing',
+]);
+const LIT_PACKAGE = /^(lit|lit-html|lit-element|@lit\/[^/]+)(\/|$)/;
+const LIT_IGNORE = ['lit', 'lit-html', 'lit-element', '@lit/reactive-element'];
+
 const DEFAULT_IGNORE = [
   'lit',
   'lit-html',
@@ -220,7 +252,10 @@ export function runtimeImports(packageDir: string, sourceFiles: string[]): Runti
  * Re-exports exactly the bindings the components import, so the bundler keeps what a real page
  * loads and tree-shakes the rest (TDD §25 `p0-runtime.js`).
  */
-export function sizeRuntimeModule(imports: RuntimeImports): string {
+export function sizeRuntimeModule(
+  imports: RuntimeImports,
+  what = 'the Lit and core bindings that @heliumui/ui imports',
+): string {
   const specs = [...imports.keys()].sort();
   const lines = specs.map((spec, i) => {
     const names = [...imports.get(spec)!].sort();
@@ -234,10 +269,64 @@ export function sizeRuntimeModule(imports: RuntimeImports): string {
     return out.join('\n');
   });
   return (
-    `${comment('js')}// size-limit entry: the Lit and core bindings that @heliumui/ui imports (TDD §25).\n` +
-    `${lines.join('\n')}\n`
+    `${comment('js')}// size-limit entry: ${what} (TDD §25, ADR-013).\n` + `${lines.join('\n')}\n`
   );
 }
+
+/** The runtime imports split into the base runtime and one group per shared controller. */
+export interface RuntimeSplit {
+  base: RuntimeImports;
+  /** Core module specifier (`@heliumui/core/overlay`) → its imported bindings. */
+  controllers: RuntimeImports;
+}
+
+/**
+ * Splits what the components import into the base runtime (Lit and the base core modules) and
+ * shared controllers (every other core module). Throws when a component imports a controller
+ * from the `@heliumui/core` root, because the budgets could not attribute it.
+ */
+export function splitRuntime(
+  imports: RuntimeImports,
+  baseModules: readonly string[] = BASE_CORE_MODULES,
+): RuntimeSplit {
+  const base: RuntimeImports = new Map();
+  const controllers: RuntimeImports = new Map();
+  for (const [spec, names] of imports) {
+    if (spec === '@heliumui/core') {
+      const other = [...names].filter((n) => !BASE_ROOT_BINDINGS.has(n));
+      if (other.length > 0) {
+        throw new Error(
+          `codegen: import ${other.join(', ')} from its own module ('@heliumui/core/<module>'), ` +
+            "not from '@heliumui/core': the size budgets count controllers per module (ADR-013).",
+        );
+      }
+    }
+    const isBase = LIT_PACKAGE.test(spec) || baseModules.includes(spec);
+    (isBase ? base : controllers).set(spec, names);
+  }
+  return { base, controllers };
+}
+
+/**
+ * Every `@heliumui/core/<module>` subpath export that is a module (not `.`, `./env` or
+ * `./package.json`), read from the core package the components resolve. Empty when it cannot be
+ * found (fixtures), so only imported controllers are budgeted there.
+ */
+export function coreModules(packageDir: string): string[] {
+  try {
+    const pkg = JSON.parse(
+      readFileSync(resolve(packageDir, 'node_modules/@heliumui/core/package.json'), 'utf8'),
+    ) as { exports?: Record<string, unknown> };
+    return Object.keys(pkg.exports ?? {})
+      .filter((key) => key !== '.' && key !== './env' && !key.endsWith('.json'))
+      .map((key) => `@heliumui/core/${key.slice(2)}`);
+  } catch {
+    return [];
+  }
+}
+
+/** `@heliumui/core/overlay` → `core-overlay`. */
+const controllerStem = (spec: string) => spec.replace(/^@heliumui\//, '').replace(/\//g, '-');
 
 export function sizeAllModule(components: ComponentInfo[]): string {
   const dirs = [...entryPointsOf(components).keys()];
@@ -247,7 +336,7 @@ export function sizeAllModule(components: ComponentInfo[]): string {
     .join('\n');
   return (
     `${comment('js')}// size-limit entry: every component plus the runtime (TDD §25).\n` +
-    `export * from './runtime.js';\n${imports ? `${imports}\n` : ''}`
+    `export * from './shared.js';\n${imports ? `${imports}\n` : ''}`
   );
 }
 
@@ -255,16 +344,30 @@ export function sizeLimitEntries(
   components: ComponentInfo[],
   packagePath: string,
   options: GeneratorOptions['sizeLimit'] = {},
+  split?: RuntimeSplit,
 ): SizeLimitEntry[] {
   const tiers = { ...DEFAULT_TIERS, ...options.tiers };
   const ignore = options.ignore ?? DEFAULT_IGNORE;
   const entries: SizeLimitEntry[] = [
     {
-      name: 'runtime (lit + core used by components)',
+      name: 'runtime (lit + base core used by components)',
       path: posix.join(packagePath, 'generated/size/runtime.js'),
       limit: options.runtime ?? '7 kB',
     },
   ];
+  for (const spec of [...(split?.controllers.keys() ?? [])].sort()) {
+    entries.push({
+      name: `${spec} (shared controller, incremental)`,
+      path: posix.join(packagePath, `generated/size/${controllerStem(spec)}.js`),
+      ignore: LIT_IGNORE,
+      limit: options.controllers?.[spec] ?? options.controller ?? '1.5 kB',
+    });
+  }
+  entries.push({
+    name: 'shared runtime (lit + all core used by components)',
+    path: posix.join(packagePath, 'generated/size/shared.js'),
+    limit: options.shared ?? '12 kB',
+  });
   for (const [dir, list] of entryPointsOf(components)) {
     const tier = list
       .map((c) => c.declaration.size as SizeTier)
@@ -385,6 +488,16 @@ export async function generateAll(ctx: GeneratorContext): Promise<GeneratedFile[
   const at = (p: string) => resolve(packageDir, p);
   const packagePath = toPosix(relative(workspaceRoot, packageDir)) || '.';
   const sizeFile = resolve(workspaceRoot, options.sizeLimit?.file ?? '.size-limit.json');
+  const imports = runtimeImports(packageDir, ctx.sourceFiles);
+  const baseModules = options.sizeLimit?.baseModules ?? BASE_CORE_MODULES;
+  const split = splitRuntime(imports, baseModules);
+  // Core controllers no component imports yet are budgeted too, whole (`export *`), so they
+  // stay small before their first user lands (ADR-013).
+  for (const spec of coreModules(packageDir)) {
+    if (!baseModules.includes(spec) && !split.controllers.has(spec)) {
+      split.controllers.set(spec, new Set(['*']));
+    }
+  }
 
   return [
     { path: at('custom-elements.json'), content: json(manifest), committed: true },
@@ -405,13 +518,23 @@ export async function generateAll(ctx: GeneratorContext): Promise<GeneratedFile[
     },
     {
       path: at('generated/size/runtime.js'),
-      content: sizeRuntimeModule(runtimeImports(packageDir, ctx.sourceFiles)),
+      content: sizeRuntimeModule(split.base, 'Lit and the base core bindings @heliumui/ui imports'),
+      committed: true,
+    },
+    ...[...split.controllers].map(([spec, names]) => ({
+      path: at(`generated/size/${controllerStem(spec)}.js`),
+      content: sizeRuntimeModule(new Map([[spec, names]]), `shared controller ${spec}`),
+      committed: true,
+    })),
+    {
+      path: at('generated/size/shared.js'),
+      content: sizeRuntimeModule(imports, 'every Lit and core binding @heliumui/ui imports'),
       committed: true,
     },
     { path: at('generated/size/all.js'), content: sizeAllModule(components), committed: true },
     {
       path: sizeFile,
-      content: json(sizeLimitEntries(components, packagePath, options.sizeLimit)),
+      content: json(sizeLimitEntries(components, packagePath, options.sizeLimit, split)),
       committed: true,
     },
   ];

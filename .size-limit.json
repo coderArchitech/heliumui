@@ -1,8 +1,49 @@
 [
   {
-    "name": "runtime (lit + core used by components)",
+    "name": "runtime (lit + base core used by components)",
     "path": "packages/components/generated/size/runtime.js",
     "limit": "7 kB"
+  },
+  {
+    "name": "@heliumui/core/announce (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-announce.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "@heliumui/core/localize (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-localize.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "@heliumui/core/overlay (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-overlay.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "2 kB"
+  },
+  {
+    "name": "@heliumui/core/position-fallback (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-position-fallback.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "@heliumui/core/presence (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-presence.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "@heliumui/core/resize (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-resize.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "shared runtime (lit + all core used by components)",
+    "path": "packages/components/generated/size/shared.js",
+    "limit": "12 kB"
   },
   {
     "name": "ui-button (incremental, simple)",

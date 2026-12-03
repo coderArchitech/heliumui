@@ -10,6 +10,8 @@ import {
   componentsOf,
   heliumuiTagsPlugin,
   run,
+  sizeLimitEntries,
+  splitRuntime,
   typeParserPlugin,
 } from '../src/index.ts';
 import type {
@@ -287,13 +289,14 @@ describe('generators', () => {
       ignore?: string[];
     }[];
     expect(entries.map((e) => [e.name, e.path, e.limit])).toEqual([
-      ['runtime (lit + core used by components)', 'generated/size/runtime.js', '7 kB'],
+      ['runtime (lit + base core used by components)', 'generated/size/runtime.js', '7 kB'],
+      ['shared runtime (lit + all core used by components)', 'generated/size/shared.js', '12 kB'],
       ['ui-fixture-badge (incremental, simple)', 'dist/fixture-badge/define.js', '1.5 kB'],
       ['ui-fixture-input (incremental, medium)', 'dist/fixture-input/define.js', '4 kB'],
       ['all components together', 'generated/size/all.js', '45 kB'],
       ['tokens: light theme', 'packages/tokens/dist/light.css', '6 kB'],
     ]);
-    expect(entries[1]!.ignore).toEqual(expect.arrayContaining(['lit', '@heliumui/core']));
+    expect(entries[2]!.ignore).toEqual(expect.arrayContaining(['lit', '@heliumui/core']));
     // Exactly the runtime bindings the sources import; type-only imports (KeyboardMap) are left out.
     const runtime = file('generated/size/runtime.js').replace(/\s+/g, ' ');
     expect(runtime).toContain(
@@ -303,9 +306,52 @@ describe('generators', () => {
     expect(runtime).toContain("export { css as m2_css, html as m2_html } from 'lit';");
     expect(runtime).toContain("export { property as m3_property } from 'lit/decorators.js';");
     expect(runtime).not.toContain('KeyboardMap');
+    // No controllers imported: the shared runtime is the base runtime.
+    expect(file('generated/size/shared.js').replace(/\s+/g, ' ')).toContain(
+      "export { define as m1_define } from '@heliumui/core/define';",
+    );
     expect(file('generated/size/all.js')).toContain(
       ['import', "'../../dist/fixture-input/define.js';"].join(' '),
     );
+  });
+
+  test('runtime split (ADR-013): base runtime, one entry per shared controller, root imports checked', () => {
+    const imports = new Map([
+      ['lit', new Set(['html'])],
+      ['@heliumui/core', new Set(['UiElement'])],
+      ['@heliumui/core/form-associated', new Set(['FormAssociated'])],
+      ['@heliumui/core/overlay', new Set(['OverlayController'])],
+    ]);
+    const split = splitRuntime(imports);
+    expect([...split.base.keys()]).toEqual([
+      'lit',
+      '@heliumui/core',
+      '@heliumui/core/form-associated',
+    ]);
+    expect([...split.controllers.keys()]).toEqual(['@heliumui/core/overlay']);
+    const entries = sizeLimitEntries([], 'packages/components', { controller: '1.5 kB' }, split);
+    expect(entries.map((e) => [e.name, e.path, e.limit])).toEqual([
+      [
+        'runtime (lit + base core used by components)',
+        'packages/components/generated/size/runtime.js',
+        '7 kB',
+      ],
+      [
+        '@heliumui/core/overlay (shared controller, incremental)',
+        'packages/components/generated/size/core-overlay.js',
+        '1.5 kB',
+      ],
+      [
+        'shared runtime (lit + all core used by components)',
+        'packages/components/generated/size/shared.js',
+        '12 kB',
+      ],
+      ['all components together', 'packages/components/generated/size/all.js', '45 kB'],
+    ]);
+    expect(entries[1]!.ignore).toEqual(['lit', 'lit-html', 'lit-element', '@lit/reactive-element']);
+    expect(() =>
+      splitRuntime(new Map([['@heliumui/core', new Set(['UiElement', 'OverlayController'])]])),
+    ).toThrow(/import OverlayController from its own module/);
   });
 
   test('JSX types reference each class from dist and type the events', async () => {
@@ -386,7 +432,8 @@ describe('with zero components', () => {
     });
     const sizes = JSON.parse(file('.size-limit.json')) as { name: string }[];
     expect(sizes.map((s) => s.name)).toEqual([
-      'runtime (lit + core used by components)',
+      'runtime (lit + base core used by components)',
+      'shared runtime (lit + all core used by components)',
       'all components together',
       'tokens: light theme',
     ]);

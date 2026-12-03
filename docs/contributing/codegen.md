@@ -86,10 +86,12 @@ Per component directory: `./<name>` → `dist/<name>/define.js` and `./<name>/cl
 
 `.size-limit.json` lists:
 
-1. **runtime**: `generated/size/runtime.js` re-exports exactly the Lit and core bindings that component sources import (type-only imports excluded), plus `UiElement` and `html`, which every component uses. This stands in for TDD §25's `packages/core/dist/p0-runtime.js`: it is generated from the component sources instead of being hand-written in core, and it measures what is imported rather than whole modules. Budget 7 kB.
-2. **one entry per component directory**: `dist/<name>/define.js` with Lit and core ignored, budget from the element's `@size` tier (simple 1.5 kB, medium 4 kB, complex 8 kB, grid 20 kB for the data grid core only, as PRD NFR-PERF sets them; a directory defining several elements takes the largest tier).
-3. **all components together**: `generated/size/all.js` (runtime plus every `define.js`), 45 kB. TDD §25 calls this "all P0 together"; the manifest has no priority field, so it covers every component.
-4. Entries from the config's `codegen.sizeLimit.extra` (the tokens light theme, measured as a file with `rolldown: false`).
+1. **runtime** (base runtime, ADR-013): `generated/size/runtime.js` re-exports exactly the Lit and base core bindings that component sources import (type-only imports excluded), plus `UiElement` and `html`, which every component uses. Base core modules are `@heliumui/core` (root), `define`, `form-associated`, `has-slot`, `icons` and `styles` (`BASE_CORE_MODULES`, overridable with `codegen.sizeLimit.baseModules`). This stands in for TDD §25's `packages/core/dist/p0-runtime.js`: it is generated from the component sources instead of being hand-written in core, and it measures what is imported rather than whole modules. Budget 7 kB.
+1. **one entry per shared controller**: every other `@heliumui/core/<module>` export gets `generated/size/core-<module>.js` with Lit ignored: the bindings the components import, or the whole module while no component imports it yet. Budget `controller` (1.5 kB), per module in `controllers` (`overlay` 2 kB). Components must import controllers from their module; importing one from the `@heliumui/core` root fails codegen.
+1. **shared runtime**: `generated/size/shared.js`, every Lit and core binding the components import (base plus controllers). Budget 12 kB.
+1. **one entry per component directory**: `dist/<name>/define.js` with Lit and core ignored, budget from the element's `@size` tier (simple 1.5 kB, medium 4 kB, complex 8 kB, grid 20 kB for the data grid core only, as PRD NFR-PERF sets them; a directory defining several elements takes the largest tier).
+1. **all components together**: `generated/size/all.js` (shared runtime plus every `define.js`), 45 kB. TDD §25 calls this "all P0 together"; the manifest has no priority field, so it covers every component.
+1. Entries from the config's `codegen.sizeLimit.extra` (the tokens light theme, measured as a file with `rolldown: false`).
 
 The installed `@size-limit/preset-small-lib` 14 bundles with Rolldown, not esbuild as TDD §25 says.
 

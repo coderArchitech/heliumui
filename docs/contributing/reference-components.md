@@ -55,9 +55,9 @@ Budgets are brotli, from `.size-limit.json` (TDD §25). The `css` templates are 
 | Entry | Budget | Measured |
 | --- | --- | --- |
 | `ui-button` (simple) | 1.5 kB | 1.49 kB |
-| `ui-input` (medium) | 4 kB | 1.91 kB |
-| `ui-checkbox` (medium) | 4 kB | 1.65 kB |
-| runtime (Lit + core used by components) | 7 kB | 6.96 kB |
+| `ui-input` (medium) | 4 kB | 1.92 kB |
+| `ui-checkbox` (medium) | 4 kB | 1.67 kB |
+| base runtime (Lit + base core used by components) | 7 kB | 6.91 kB |
 | all components together | 45 kB | 9.9 kB |
 
-Lit alone is about 5.3 kB of the 7 kB runtime budget. With the three pilots the runtime is 6.96 kB (`UiElement`, `define`, `FormAssociated`, `focusFirstInvalid`, `HasSlotController`, `focusRing`, four glyphs and `glyphStyles`), so there is no room left: `LocalizeController` (about 0.6 kB) or `OverlayController` will push it over. Raise the budget or the measuring rule with P0-04 / R-10 before the first component with translated strings or an overlay lands.
+Measured 2026-12-03, after the R-13 checkbox optimisation (`perf(checkbox)`), which made the runtime 92 B smaller. Lit alone is about 5.3 kB of the 7 kB base runtime (`UiElement`, `define`, `FormAssociated`, `focusFirstInvalid`, `HasSlotController`, `focusRing`, the glyphs and `glyphStyles`). Since P0-04, `LocalizeController`, `OverlayController` and the other controllers do not count toward the 7 kB: each has its own 1.5 kB entry (overlay 2 kB) and the whole shared runtime is capped at 12 kB ([ADR-013](../adr/0013-runtime-budget-base-runtime-and-shared-controllers.md)).

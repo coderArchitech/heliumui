@@ -48,6 +48,12 @@ Then merge `next` into `main` and the normal stable release runs. Do not merge `
 
 The `next` branch trigger in `release.yml` and the dist-tag handling in `tools/release.ts` are part of the release tasks, not this config.
 
+## Pack check and trusted publishing
+
+`pnpm pack:check` ([`scripts/pack-check.ts`](../../scripts/pack-check.ts)) packs every public `@heliumui/*` package with `pnpm pack` and fails if a tarball still has a `workspace:` or `catalog:` range, misses a file its `exports` point at, lacks `LICENSE`, ships build or test leftovers, or has an internal dependency off the fixed version. `--npm-dry-run` adds `npm publish <tarball> --dry-run`; `--out <dir>` keeps the tarballs for the publish step. Run it after `pnpm build`.
+
+Publishing uses npm trusted publishing (OIDC, provenance, no `NPM_TOKEN`) with npm 11.5.1 or later. The manual **Publish dry run** workflow (`.github/workflows/publish-dry-run.yml`) runs the pack check and can publish a throwaway canary to a test scope to prove the OIDC setup. What has to be set up on npmjs.com first (by people) is in the [spike S5 report](../spikes/s5-trusted-publishing.md). `pnpm publish` also works (it runs `npm publish` on its own tarball), but the release script uses `pnpm pack` + `npm publish` so it publishes exactly the tarballs it checked.
+
 ## API diff (`pnpm api-diff`)
 
 `tools/api-diff` compares the public API in `packages/components/custom-elements.json` with the manifest of the last published `@heliumui/ui` and prints the minimum semver bump (TDD §24). It is a workspace tool package rather than the TDD's single `tools/api-diff.ts` file, so it can carry its own tests (`node --test`, run by `pnpm test`). It is a root script, not a per-package Turborepo task, because packages may not depend on `tools/*` ([packages.md](packages.md#dependency-rules)).

@@ -61,7 +61,7 @@ v1.0 succeeds when a team on any major framework can build a full B2B screen wit
 
 | Metric | Target | How it is measured |
 | --- | --- | --- |
-| Shared runtime (Lit + core utilities) | ≤ 7 KB min+brotli | size-limit in CI |
+| Base runtime (Lit + base core: element, forms, registration, slots, glyphs, styles) | ≤ 7 KB min+brotli; each further shared controller ≤ 1.5 KB; whole shared runtime ≤ 12 KB (ADR-013) | size-limit in CI |
 | Simple component, incremental | ≤ 1.5 KB min+brotli | size-limit per entry point |
 | Typical B2B page (about 15 components) | ≤ 40 KB JS + ≤ 12 KB CSS, brotli | Reference app build |
 | Render 1,000 buttons | ≤ 30 ms median, mid-tier laptop | Tachometer benchmark |
@@ -401,7 +401,9 @@ Every entry point has a hard size budget checked in CI. A pull request that goes
 
 | Item | Budget |
 | --- | --- |
-| Shared runtime: Lit + `@acme/ui-core` | ≤ 7 KB |
+| Base runtime: Lit + base `@acme/ui-core` modules (base element, form mixin, registration, slot controller, glyphs, style helpers) | ≤ 7 KB |
+| Each other shared core controller (overlay ≤ 2 KB, localise, presence, announcer, roving focus, typeahead, virtualiser) | ≤ 1.5 KB each |
+| Whole shared runtime: Lit + every core module the components use | ≤ 12 KB |
 | Simple component (button, badge, icon, divider) | ≤ 1.5 KB each |
 | Medium component (input, select, tabs, dialog, menu) | ≤ 4 KB each |
 | Complex component (date picker, combobox) | ≤ 8 KB each |

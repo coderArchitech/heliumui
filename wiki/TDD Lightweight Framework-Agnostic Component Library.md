@@ -52,7 +52,7 @@ The library is Lit 3 + TypeScript, built per component with Vite, described by a
 
 | Area | Decision | Why |
 | --- | --- | --- |
-| Authoring | Lit 3, TypeScript strict, Lit decorators in TypeScript's `experimentalDecorators` mode with `useDefineForClassFields: false` | Lit's documented TS setup; compact output; the manifest analyzer reads it fully |
+| Authoring | Lit 3 \[ADR-009\], TypeScript strict, `useDefineForClassFields: false`; reactive properties in `static properties`, no decorators in components \[ADR-012\] | Lit's documented TS setup; compact output (decorators added a helper module and `lit/decorators.js` to every bundle); the manifest analyzer reads it fully |
 | Encapsulation | Shadow DOM; `delegatesFocus` for single-control components | Style isolation; native focus behaviour \[ADR-001\] |
 | Internal composition | Component templates never render other custom elements; shared behaviour lives in controllers and shared template functions | Makes custom prefixes and scoped registries safe; avoids nested upgrade timing bugs |
 | Styles | `css` tagged templates in `*.styles.ts`, shared as one constructable stylesheet per class | One parse per class; CSP-friendly \[ADR-006\] |
@@ -382,7 +382,7 @@ The same function runs at build time for the Storybook theme builder \[FR-THEME-
 
 ## 7. Core runtime: base class and controllers
 
-`@acme/ui-core` holds everything components share: a thin base class, a form mixin, and small Lit reactive controllers. The whole package plus Lit must fit the 7 KB shared-runtime budget \[NFR-PERF\], so each controller is a separate module and is imported only by the components that use it.
+`@acme/ui-core` holds everything components share: a thin base class, a form mixin, and small Lit reactive controllers. Lit plus the base modules (base class, form mixin, registration, slot controller, glyphs, style helpers) must fit the 7 KB base-runtime budget \[NFR-PERF\]; every other controller is a separate module with its own 1.5 KB budget, imported only by the components that use it, and all of core plus Lit stays under 12 KB \[ADR-013\].
 
 **`UiElement` base class**
 
@@ -468,6 +468,8 @@ export class HasSlotController implements ReactiveController {
 ## 8. Component implementation pattern
 
 Every component is one class file, one styles file and one `define.ts`, written to the PRD's API standard. `ui-button` and `ui-input` below are the reference implementations that the generator templates copy.
+
+*Implementation note (ADR-012):* the shipped components declare reactive properties with `static properties` (`{ reflect: true, useDefault: true }` for reflected properties with defaults) and plain class fields with JSDoc, not the decorators shown below, and avoid Lit directives such as `ifDefined`; both cost bytes against the size budgets. The repository's `packages/components/src/button` and `input` are the current reference.
 
 **Reference: `ui-button`**
 
@@ -886,8 +888,8 @@ Every instance can reuse the name `--ui-anchor`, because each shadow root is its
 
 **Stacking edge cases**
 
-- **Toasts above modals.** Top-layer order follows insertion order, so a toast region opened before a modal sits under it. Each time a dialog opens, the toast region hides and re-shows itself to move to the top.
-- **Submenus.** A submenu panel is rendered inside its parent menu's panel, so the parent stays open while the child is open. Phase 0 spike S4 confirms this nesting across shadow roots; the fallback is `popover="manual"` with our own outside-click handling.
+- **Toasts above modals.** Top-layer order follows insertion order, so a toast region opened before a modal sits under it. Re-showing the region paints it above the modal, but a modal makes everything outside its flat-tree subtree inert, so the toast could not be clicked or focused (spike S4, [report](../docs/spikes/s4-overlays.md)). So while a modal is open, the toast region moves its host into the topmost open modal's light DOM (a dedicated slot in `ui-dialog`) and re-shows itself; when that modal closes, it moves back (to the next modal down, or `document.body`). The region keeps its queue and timers across the move.
+- **Submenus.** A submenu panel is rendered inside its parent menu's panel, so the parent stays open while the child is open. Spike S4 confirmed this in Chromium, also across shadow roots (a child element slotted into the parent's panel), because the popover ancestor check follows the flat tree. Where nesting is impossible, `showPopover({ source })` with a source inside the parent panel keeps the parent open; no `popover="manual"` fallback is needed.
 
 ## 12. Accessibility implementation
 
@@ -1466,7 +1468,7 @@ The remaining complex components reuse the same building blocks: overlay, roving
 | Tabs (`ui-tabs`) | Light-DOM `ui-tab` and `ui-tab-panel` siblings; IDs generated if missing | Roving tabindex across tabs; `activation="manual"` option | `aria-controls` and `aria-labelledby` are set between light-DOM siblings in one tree |
 | Date picker | `ui-input`-style field plus a calendar grid in a popover | Typing works without opening; the calendar uses the APG grid pattern | Parsing from `formatToParts` patterns; `isDateDisabled(date)` callback; ISO value |
 | Date range picker | Two-month calendar and a preset list | Range hover preview; Escape clears the in-progress range | Value as `start` and `end`; presets are data |
-| Toast | `toast({ message, variant, action, duration })` returns a handle; a lazily created `ui-toast-region` in the top layer | Toasts never steal focus; F6 or a documented shortcut moves to the region | At most 3 visible; timers pause on hover and focus; toasts with actions do not auto-dismiss, per WCAG 2.2.1 timing |
+| Toast | `toast({ message, variant, action, duration })` returns a handle; a lazily created `ui-toast-region` in the top layer | Toasts never steal focus; F6 or a documented shortcut moves to the region | At most 3 visible; timers pause on hover and focus; toasts with actions do not auto-dismiss, per WCAG 2.2.1 timing; while a modal is open the region lives inside it, so it stays interactive (section 11) |
 | File upload | Hidden native `input type=file` plus drop zone | Drop zone is a button; Enter or Space opens the picker | `accept` and `max-size` validated before upload; upload is the app's job through an `upload(file, onProgress, signal)` callback |
 | Tree (`ui-tree`) | Light-DOM `ui-tree-item` with nested items | APG tree: roving focus, typeahead, `*` expands siblings | `ui-load-children` event with a promise for lazy branches |
 | Tooltip | Manual popover anchored to the slotted trigger | Shows on hover after 500 ms and on keyboard focus; never on touch | Description only, never the name (section 12) |
@@ -1561,7 +1563,7 @@ Role-based locators prove accessible names compute through the shadow root; test
 **Visual regression**
 
 - `await expect(page.getByTestId('story-root')).toMatchScreenshot()` on every story × light/dark × LTR/RTL, plus forced colours for a subset.
-- Screenshots are taken inside the official Playwright Docker image so fonts and anti-aliasing match on every machine; baselines are committed per engine.
+- Screenshots are taken inside the official Playwright Docker image so fonts and anti-aliasing match on every machine; baselines are committed per engine. Chromium runs with `--disable-partial-raster`, without which consecutive captures alternate between two images (spike S8, ADR-010).
 - A PR label `update-snapshots` triggers a workflow that regenerates baselines and pushes a commit for review.
 - Chromatic is the alternative if the team prefers a hosted review UI (open decision).
 
@@ -1876,7 +1878,10 @@ Performance is enforced by three automated measurements: bundle size per entry p
 
 ```json
 [
-  { "name": "runtime (lit + core used by P0)", "path": "packages/core/dist/p0-runtime.js", "limit": "7 kB" },
+  { "name": "runtime (lit + base core used by components)", "path": "packages/components/generated/size/runtime.js", "limit": "7 kB" },
+  { "name": "@acme/ui-core/overlay (shared controller, incremental)", "path": "packages/components/generated/size/core-overlay.js",
+    "ignore": ["lit"], "limit": "2 kB" },
+  { "name": "shared runtime (lit + all core used by components)", "path": "packages/components/generated/size/shared.js", "limit": "12 kB" },
   { "name": "ui-button (incremental)", "path": "packages/components/dist/button/define.js",
     "ignore": ["lit", "@acme/ui-core"], "limit": "1.5 kB" },
   { "name": "ui-select (incremental)", "path": "packages/components/dist/select/define.js",
@@ -1889,7 +1894,7 @@ Performance is enforced by three automated measurements: bundle size per entry p
 ```
 
 - Per-component limits come from a `size` tier in the component's JSDoc (`@size simple|medium|complex|grid`), so the generator writes the right budget: simple 1.5 KB, medium 4 KB, complex 8 KB (date picker, combobox) and grid 20 KB, which only the data grid core uses (PRD NFR-PERF).
-- `p0-runtime.js` imports every core module that any P0 component uses, so the 7 KB runtime budget covers what a real P0 page loads.
+- The runtime is split \[ADR-013\]: the **base runtime** (Lit plus `UiElement`, `define`, `FormAssociated`, `HasSlotController`, glyphs and style helpers, as the components import them) has the 7 KB budget; **each other core module** (overlay, localise, presence, announcer, roving focus, typeahead, virtualiser) is a shared controller with its own entry and a 1.5 KB budget (overlay 2 KB); the **shared runtime** (Lit plus every core binding the components import) is capped at 12 KB. Codegen writes these entries from the component sources, and fails when a component imports a controller from the core root instead of its module.
 - The size report also feeds the docs size badge (`size-report.json`).
 
 **Render benchmarks** (Tachometer, `apps/benchmarks`)
@@ -2019,14 +2024,14 @@ Phase 1 waves overlap where their core modules allow. From week 13 the data grid
 
 | Spike | Question | Decides |
 | --- | --- | --- |
-| S1 | Lit vs Stencil: build Button and Select in both; compare size, DX, adapter output | Authoring library (PRD open question) |
+| S1 | Lit vs Stencil: build Button and Select in both; compare size, DX, adapter output | Authoring library (PRD open question). Done: Lit, [s1-lit-vs-stencil.md](../docs/spikes/s1-lit-vs-stencil.md), [ADR-009](../docs/adr/0009-lit-as-the-authoring-library.md) |
 | S2 | Generate React, Angular and Vue adapters for Button and Input, including forms, and run them in the playgrounds | Adapter generator choices (section 15). Done: [s2-adapters.md](../docs/spikes/s2-adapters.md) |
-| S3 | Scoped registries with Lit in Chrome 146 and Safari 26 | Micro-frontend guidance (section 13) |
-| S4 | Anchor positioning inside Shadow DOM, nested auto popovers across shadow roots, toast-over-modal ordering | Overlay fallbacks (section 11) |
-| S5 | Trusted publishing dry run: `pnpm pack` + `npm publish` to a test scope from Actions | Release script (section 24) |
+| S3 | Scoped registries with Lit in Chrome 146 and Safari 26 | Micro-frontend guidance (section 13). Done: [s3-scoped-registries.md](../docs/spikes/s3-scoped-registries.md) |
+| S4 | Anchor positioning inside Shadow DOM, nested auto popovers across shadow roots, toast-over-modal ordering | Overlay fallbacks (section 11). Done: [s4-overlays.md](../docs/spikes/s4-overlays.md) (toast region moves into the open modal) |
+| S5 | Trusted publishing dry run: `pnpm pack` + `npm publish` to a test scope from Actions | Release script (section 24). Done: [s5-trusted-publishing.md](../docs/spikes/s5-trusted-publishing.md); the real publish needs npm access |
 | S6 | Data grid model: in-house vs `@tanstack/table-core` against the shared model tests | Grid engine (section 19) |
-| S7 | `aria-activedescendant` and element reflection across engines and screen readers | Combobox and select focus models (section 20) |
-| S8 | Screenshot determinism for three engines in the Playwright container | Visual testing tool (section 21) |
+| S7 | `aria-activedescendant` and element reflection across engines and screen readers | Combobox and select focus models (section 20). Done: [s7-activedescendant.md](../docs/spikes/s7-activedescendant.md) |
+| S8 | Screenshot determinism for three engines in the Playwright container | Visual testing tool (section 21). Done: self-hosted Vitest, [s8-screenshot-determinism.md](../docs/spikes/s8-screenshot-determinism.md), [ADR-010](../docs/adr/0010-self-hosted-vitest-visual-tests.md) |
 
 **Effort by epic** (person-weeks; 4 engineers give about 96 over 24 weeks)
 
@@ -2088,12 +2093,13 @@ This design changes or sharpens seven PRD points; they need product sign-off at 
 
 **Open technical decisions** (owner: engineering lead; default applies if no decision by end of Phase 0)
 
-- [ ] Authoring library: Lit (default) or Stencil, from spike S1.
+- [x] Authoring library: Lit (default) or Stencil, from spike S1. Decided: Lit ([ADR-009](../docs/adr/0009-lit-as-the-authoring-library.md)); Stencil was slower and larger per component, and would replace the build and codegen pipeline.
 - [x] React wrapper generator: `@lit/react` + in-house generator (default) or `@wc-toolkit/react-wrappers`. Decided: default (P0-35, [adapters.md](../docs/contributing/adapters.md)).
 - [x] Data grid engine: in-house (default) or `@tanstack/table-core`, from spike S6. Decided: in-house ([ADR-008](../docs/adr/0008-in-house-data-grid-model-engine.md)).
-- [ ] Virtualiser: in-house controller (default) or `@lit-labs/virtualizer`.
-- [ ] Visual testing: self-hosted Vitest screenshots (default) or Chromatic.
-- [ ] Decorators: TypeScript experimental decorators (default) or standard decorators with `accessor`.
+- [x] Virtualiser: in-house controller (default) or `@lit-labs/virtualizer`. Decided: in-house `VirtualizerController` ([ADR-011](../docs/adr/0011-in-house-virtualizer-controller.md)); the labs package is a second dependency at about 7.5 KB brotli.
+- [x] Visual testing: self-hosted Vitest screenshots (default) or Chromatic. Decided: self-hosted, baselines only in the Playwright image, Chromium with `--disable-partial-raster` ([ADR-010](../docs/adr/0010-self-hosted-vitest-visual-tests.md), spike S8).
+- [x] Decorators: TypeScript experimental decorators (default) or standard decorators with `accessor`. Decided: neither in components; `static properties` ([ADR-012](../docs/adr/0012-static-properties-instead-of-decorators.md)), because decorators cost bytes against the size budgets. Tests may use them.
+- [x] Shared runtime budget (raised in P0-45, runtime at 6,998 of 7,000 B). Decided: 7 KB for the base runtime, 1.5 KB per further core controller (overlay 2 KB), 12 KB for the whole shared runtime ([ADR-013](../docs/adr/0013-runtime-budget-base-runtime-and-shared-controllers.md)); PRD budgets updated.
 - [x] Minimum Angular version: 17 (default, decorator inputs) or raise to use signal inputs. Default kept (P0-36): peer `>=17`, no signal inputs; built with Angular 21 because Angular 22 needs TypeScript 6.
 
 ## 30. Appendix: references
