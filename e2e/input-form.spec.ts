@@ -23,7 +23,7 @@ test.describe('ui-input in a form', () => {
     await pilot.submit.click();
     await expect(pilot.email).toHaveAttribute('aria-invalid', 'true');
     await pilot.email.fill('ada@example.com');
-    await pilot.email.press('Tab');
+    await expect(pilot.email).toBeFocused(); // cleared while typing, not on blur
     await expect(pilot.email).toHaveAttribute('aria-invalid', 'false');
   });
 

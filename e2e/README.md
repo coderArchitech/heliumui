@@ -36,7 +36,7 @@ Angular forms get `ngNativeValidate`, so all playgrounds keep the components' na
 | --- | --- |
 | `button.spec.ts` | Properties from the framework, click events, validate-then-submit, FormData |
 | `input-form.spec.ts` | Value binding both ways, no events for values set from code, error after a submit attempt, Escape to clear |
-| `checkbox-form.spec.ts` | Checked binding both ways, no events from code, required blocks submit; one `test.fail` for a known bug |
+| `checkbox-form.spec.ts` | Checked binding both ways, no events from code, required blocks submit, error clears while focused (no blur) |
 | `ssr.spec.ts` | `next` and `nuxt`: server HTML contains the tags, hydration without console errors |
 | `csp.spec.ts` | `html-cdn`: autoloader requests each used component once; the CSP header is sent and no violation is reported |
 

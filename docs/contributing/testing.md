@@ -87,4 +87,4 @@ PW_CHROMIUM_PATH=/path/to/chromium pnpm e2e             # a local Chromium (no `
 
 Projects: `react19`, `react18`, `next`, `angular` (Zone.js), `angular-zoneless`, `vue`, `nuxt`, `html-cdn`. Deviations from TDD §21: Next.js lives in `playground-react` and Nuxt in `playground-vue` (as the playwright-e2e skill lays them out), and `nuxt` is a project of its own. Builds are served from production output (`vite preview`, `next start`, the Nitro server, `e2e/serve.ts`), not dev servers.
 
-`checkbox-form.spec.ts` has one `test.fail` for a known `FormAssociated` bug (stale inline error until the next update); it starts failing when the bug is fixed, which is the cue to drop the annotation. Specs submit with the keyboard after checking the box for the same reason (see the S2 report).
+`checkbox-form.spec.ts` and `input-form.spec.ts` check that the inline error clears while the control still has focus (S2 report, finding 5, fixed in `FormAssociated`), and the specs submit with a real click right after fixing a field, which a late error removal (layout shift) used to swallow.

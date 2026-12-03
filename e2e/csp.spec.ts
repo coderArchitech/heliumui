@@ -26,8 +26,7 @@ test.describe('HTML page with the CDN autoloader and a strict CSP', () => {
     );
     await pilot.email.fill('ada@example.com'); // also renders the clear button and its icon
     await pilot.terms.check();
-    await pilot.terms.press('Tab');
-    await pilot.page.keyboard.press('Enter');
+    await pilot.submit.click();
     await expect(pilot.out('form-result')).not.toBeEmpty();
     const reports = (await (await request.get('/__reports')).json()) as unknown[];
     expect(reports).toEqual([]);

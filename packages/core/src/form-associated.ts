@@ -144,6 +144,8 @@ export const FormAssociated = <B extends AbstractConstructor<UiElement>>(
     #touched = false;
     #customError = '';
     #synced = false;
+    /** The inline error last synced (`false` when hidden), to re-render when it changes. */
+    #error: string | false = false;
 
     get value(): string {
       return this.#value;
@@ -192,8 +194,7 @@ export const FormAssociated = <B extends AbstractConstructor<UiElement>>(
 
     protected markTouched = () => {
       this.#touched = true;
-      this.#syncUserInvalid();
-      this.requestUpdate(); // re-render so the inline error shows
+      this.#syncUserInvalid(); // re-renders if the inline error now shows
     };
 
     protected setUserValue(value: string) {
@@ -249,11 +250,23 @@ export const FormAssociated = <B extends AbstractConstructor<UiElement>>(
       this.#syncUserInvalid();
     }
 
+    /**
+     * Syncs the `user-invalid` state, and re-renders at once when the inline error changed.
+     * Validity is read from the inner control after `render()`, so a value that became valid
+     * (or a new message) would otherwise stay on screen until the next update, e.g. blur, and
+     * its removal would shift the layout under the user's next click. The re-render is flushed
+     * synchronously (`performUpdate()`), so `updateComplete` already includes it.
+     */
     #syncUserInvalid() {
       const on = this.showError;
-      if (on) this.internals.states.add('user-invalid');
-      else this.internals.states.delete('user-invalid');
+      const error = on && this.validationMessage;
+      this.internals.states[on ? 'add' : 'delete']('user-invalid');
       this.toggleAttribute('data-user-invalid', on);
+      if (error !== this.#error) {
+        this.#error = error;
+        this.requestUpdate();
+        this.performUpdate();
+      }
     }
 
     formResetCallback() {
