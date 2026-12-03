@@ -14,7 +14,8 @@
  * chromedriver finds), `CHROMEDRIVER` (driver binary; default `chromedriver` on `PATH`),
  * `CHROMEDRIVER_DISABLE_BUILD_CHECK=1` (allow a driver of another major version, local runs
  * only), `BENCH_SAMPLES` (default 30), `BENCH_TIMEOUT_MIN` (auto-sample minutes per benchmark,
- * default 2), `BENCH_REPORT` (also write the report to this file).
+ * default 2), `BENCH_REPORT` (also write the report to this file), `PERF_REGRESSION_ACCEPTED=true`
+ * (the PR's `perf-regression-accepted` label: report failures but exit 0).
  *
  * @module
  */
@@ -195,5 +196,8 @@ if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, `${report}\
 if (env.BENCH_REPORT) writeFileSync(env.BENCH_REPORT, `${report}\n`);
 if (failures.length) {
   console.error(`\n${failures.length} benchmark rule(s) failed:\n- ${failures.join('\n- ')}`);
-  process.exitCode = 1;
+  // The `perf-regression-accepted` label (TDD §25) accepts the change; the table still shows it.
+  if (env.PERF_REGRESSION_ACCEPTED === 'true')
+    console.error('Accepted by the perf-regression-accepted label.');
+  else process.exitCode = 1;
 }

@@ -27,7 +27,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase 0 – Platform and spikes | 45 | 37 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
-| Release – v1.0 GA | 14 | 2 |
+| Release – v1.0 GA | 14 | 3 |
 
 ---
 
@@ -265,7 +265,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | R-09 | External accessibility audit and fixes | §28 | Phase 2 | TODO | |
 | R-10 | Performance pass: all size budgets and benchmarks green | §25 | Phase 2 | TODO | |
 | R-11 | Docs completion: every component page complete, versioned docs project set up | §22 | Phase 2 | TODO | |
-| R-13 | Competitor benchmark on every PR: `apps/benchmarks/compare` bundles and renders the same components from heliumui and popular libraries (Web Awesome, Shoelace, Material Web; pinned versions), reports size (min+brotli) and render time in the PR job summary and a sticky PR comment, and flags any heliumui number that got worse than on `main`. A heliumui regression must be reduced in the same PR or justified with the `perf-regression-accepted` label | §25 | R-07 | TODO | Report-only for competitor numbers; heliumui-vs-`main` regressions fail `quality-gates` (§25). First manual baseline on 2026-12-02 for the button: heliumui 7.4 KB / 105 ms (1,000 renders), Material Web 12.6 KB / 329 ms, Shoelace 15.7 KB / 180 ms, Web Awesome 33.6 KB / 214 ms (CI container, Chromium) |
+| R-13 | Competitor benchmark on every PR: `apps/benchmarks/compare` bundles and renders the same components from heliumui and popular libraries (Web Awesome, Shoelace, Material Web; pinned versions), reports size (min+brotli) and render time in the PR job summary and a sticky PR comment, and flags any heliumui number that got worse than on `main`. A heliumui regression must be reduced in the same PR or justified with the `perf-regression-accepted` label | §25 | R-07 | DONE | `apps/benchmarks/compare` (in the `benchmarks` package, pins in its package.json: Web Awesome 3.15.0, Shoelace 2.20.1, Material Web 2.5.0 pinned): components as data (`src/components.ts`, button/input/checkbox now), esbuild min/gzip/brotli (theme CSS excluded) and median create+render+layout of 1,000 instances (21 rotating samples in CI). Job summary + sticky PR comment (`gh api` step, `GITHUB_TOKEN`; `quality-gates` alone has `pull-requests: write`). heliumui vs base fails on brotli > +1% or render > +5% (median and Mann–Whitney p < 0.05) unless `perf-regression-accepted` (read live; also covers Tachometer). Run here 2026-12-03 (Chromium 158), brotli / render: button heliumui 7.4 KB / 62 ms, Web Awesome 33.6 / 114, Shoelace 15.7 / 107, Material Web 12.6 / 227; input 8.4 / 93 vs 33.5 / 153, 15.6 / 158, 16.6 / 452; checkbox 8.1 / 126 vs 28.5 / 212, Shoelace 13.2 / 106 (faster than heliumui: needs an issue for R-14), 12.1 / 208. Competitor numbers report-only. Left: confirm the first CI run and the comment on GitHub. docs/contributing/benchmarks.md |
 | R-14 | Final head-to-head comparison: run the full R-13 suite for every comparable component (button, input, checkbox, select, dialog, tabs, menu, tooltip, data grid, date picker, combobox) plus a typical B2B page against the same libraries; publish the results on the docs site. Any metric where heliumui is not better gets an issue and is fixed (or the gap explained) before GA | §25 | R-13, R-10 | TODO | Gate before R-12 |
 | R-12 | Release candidate, then v1.0 GA | §24, §28 | R-01 to R-11, R-13, R-14 | TODO | GA |
 

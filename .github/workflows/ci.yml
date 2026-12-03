@@ -210,6 +210,11 @@ jobs:
     needs: [verify, browser-tests-shard]
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The only job that writes: the sticky competitor-comparison comment (R-13).
+    permissions:
+      contents: read
+      issues: read # the PR's labels
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -234,25 +239,6 @@ jobs:
           base="$RUNNER_TEMP/base-custom-elements.json"
           git show "origin/${{ github.base_ref || 'main' }}:packages/components/custom-elements.json" > "$base" 2>/dev/null || echo '{"modules":[]}' > "$base"
           pnpm api-diff --fallback-base "$base" --format markdown --summary
-      - name: Build the base branch for benchmarks
-        # The PR's numbers are compared with the base commit's, built in a worktree with its own
-        # lockfile. Skipped (PR-only numbers) when the base has no @heliumui/ui yet.
-        run: |
-          base="$RUNNER_TEMP/base"
-          git worktree add --detach "$base" "$TURBO_SCM_BASE"
-          if [ -f "$base/packages/components/package.json" ]; then
-            (cd "$base" && pnpm install --frozen-lockfile && pnpm turbo run build --filter=@heliumui/ui...)
-            echo "BENCH_BASE_DIR=$base" >> "$GITHUB_ENV"
-          else
-            echo "Base branch has no @heliumui/ui: benchmarks report PR numbers only."
-          fi
-      - name: Render benchmarks (Tachometer, PR vs base)
-        # TDD §25: fails when a benchmark is more than 5% slower than the base (95% CI) or the
-        # median run of form-200-fields has a long task over 50 ms. The runner's Chrome and the
-        # chromedriver that matches it come with the GitHub image.
-        run: CHROMEDRIVER="$CHROMEWEBDRIVER/chromedriver" pnpm --filter benchmarks bench
-        env:
-          CHROME_BIN: /usr/bin/google-chrome
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: vitest-blob-*
@@ -276,3 +262,67 @@ jobs:
               --reporter=dot | tee -a "$GITHUB_STEP_SUMMARY" || status=1
           done
           exit $status
+      - name: Read the perf-regression-accepted label
+        # Read live (not from the event payload), so adding the label and re-running the job works.
+        id: perf-label
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          accepted=false
+          if [ -n "$PR" ] && gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" --jq '.[].name' | grep -qx 'perf-regression-accepted'; then
+            accepted=true
+          fi
+          echo "accepted=$accepted" >> "$GITHUB_OUTPUT"
+      - name: Build the base branch for benchmarks
+        if: ${{ !cancelled() }}
+        # The PR's numbers are compared with the base commit's, built in a worktree with its own
+        # lockfile. Skipped (PR-only numbers) when the base has no @heliumui/ui yet.
+        run: |
+          base="$RUNNER_TEMP/base"
+          git worktree add --detach "$base" "$TURBO_SCM_BASE"
+          if [ -f "$base/packages/components/package.json" ]; then
+            (cd "$base" && pnpm install --frozen-lockfile && pnpm turbo run build --filter=@heliumui/ui...)
+            echo "BENCH_BASE_DIR=$base" >> "$GITHUB_ENV"
+          else
+            echo "Base branch has no @heliumui/ui: benchmarks report PR numbers only."
+          fi
+      - name: Render benchmarks (Tachometer, PR vs base)
+        if: ${{ !cancelled() }}
+        # TDD §25: fails when a benchmark is more than 5% slower than the base (95% CI) or the
+        # median run of form-200-fields has a long task over 50 ms. The runner's Chrome and the
+        # chromedriver that matches it come with the GitHub image.
+        run: CHROMEDRIVER="$CHROMEWEBDRIVER/chromedriver" pnpm --filter benchmarks bench
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
+          PERF_REGRESSION_ACCEPTED: ${{ steps.perf-label.outputs.accepted }}
+      - name: Competitor comparison (heliumui vs Web Awesome, Shoelace, Material Web)
+        # TDD §25 / R-13: sizes and render times; heliumui worse than the base fails unless the
+        # PR has the perf-regression-accepted label. Uses the runner's Chrome.
+        id: compare
+        if: ${{ !cancelled() }}
+        run: pnpm --filter benchmarks compare
+        env:
+          PW_CHROMIUM_PATH: /usr/bin/google-chrome
+          COMPARE_RUNS: 21
+          COMPARE_REPORT: ${{ runner.temp }}/compare.md
+          PERF_REGRESSION_ACCEPTED: ${{ steps.perf-label.outputs.accepted }}
+      - name: Sticky PR comment with the comparison
+        # Same-repository PRs only: a fork's GITHUB_TOKEN cannot write comments.
+        if: >-
+          ${{ !cancelled() && github.event_name == 'pull_request'
+          && github.event.pull_request.head.repo.full_name == github.repository
+          && hashFiles('apps/benchmarks/compare/dist/compare.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          file="$RUNNER_TEMP/compare.md"
+          id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- heliumui-compare -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F "body=@$file" > /dev/null
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F "body=@$file" > /dev/null
+          fi

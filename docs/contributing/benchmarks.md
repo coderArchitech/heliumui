@@ -40,3 +40,18 @@ chromedriver must match Chrome's major version; `CHROMEDRIVER_DISABLE_BUILD_CHEC
 - **Regression = the whole 95% confidence interval is past +5%** (Tachometer's `percentChange.low > 5`), so an inconclusive run does not fail.
 - **Tachometer is patched** (`patches/tachometer@0.7.2.patch`, pnpm `patchedDependencies`): with a `remoteUrl` it no longer imports the `chromedriver` npm package, whose version would have to match the runner's Chrome and whose install script pnpm blocks. `bench.ts` starts the driver and passes its URL.
 - **`grid-100k-scroll`** records frames with `requestAnimationFrame` and saves a Chromium trace (`dist/grid-100k-scroll.trace.json`); it is not wired into CI until the grid renderer exists (then add it to `quality-gates` or `nightly.yml`, R-04).
+
+## Competitor comparison
+
+TDD §25 "Competitor comparison"; task R-13. Code: [`apps/benchmarks/compare`](../../apps/benchmarks/compare), part of the `benchmarks` package. The competitor versions are exact pins in [`apps/benchmarks/package.json`](../../apps/benchmarks/package.json), bumped deliberately and at least 3 days old for pnpm `minimumReleaseAge`: Web Awesome 3.15.0, Shoelace 2.20.1, Material Web 2.5.0. (TDD §25 put them in `compare/package.json`; a separate package could not share the build helpers with `apps/benchmarks`, because the TDD §4 dependency rules forbid depending on another app.)
+
+The components are data in [`compare/src/components.ts`](../../apps/benchmarks/compare/src/components.ts): per library, the module that defines the element (component JS only), the tag, and the text or attributes of one instance (`{i}` is the instance number). Button, input and checkbox are in; add each new component when it lands (R-14 lists the full set). A library without an equivalent leaves its entry out.
+
+`pnpm --filter benchmarks compare`:
+
+- **Size:** esbuild bundles each entry on its own (minified ESM, `production` condition, Lit and every import included, theme CSS excluded for every library) and reports min, gzip (level 9) and brotli (quality 11).
+- **Render:** Playwright's Chromium (or `PW_CHROMIUM_PATH`), a fresh page per sample, the bundle added with `page.addScriptTag`; the time from creating 1,000 instances to the frame after they are rendered and laid out. Median of `COMPARE_RUNS` (15 locally, 21 in CI); the samples rotate through all libraries so machine drift does not favour one.
+- **heliumui vs base:** with `BENCH_BASE_DIR` (set by `quality-gates`), heliumui is also bundled from the base checkout. Brotli more than 1% larger, or a render median more than 5% slower that is also significant (one-sided Mann–Whitney U, p < 0.05), is a regression and fails the step, unless the PR has the `perf-regression-accepted` label (read live through the API, so add the label and re-run the job). Competitor numbers are report-only. In repeated runs of identical builds here the render median moved by up to 4.9% at 21 samples, which is why the median rule alone would be flaky.
+- **Output:** `dist/compare.md` and `dist/compare.json`; the table goes to the job summary, and a later step posts or updates one PR comment (found by the `<!-- heliumui-compare -->` marker) with `GITHUB_TOKEN`. Only `quality-gates` gets `pull-requests: write`; fork PRs get the summary but no comment.
+
+The `perf-regression-accepted` label also turns Tachometer failures into a report (same rule in TDD §25). Put the reason in the PR description.
