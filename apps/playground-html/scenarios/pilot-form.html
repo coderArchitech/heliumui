@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Pilot form · HTML playground</title>
+    <!--
+      The CDN setup from TDD §15. The e2e server maps /cdn/ui/ to @heliumui/ui (dist/ and cdn/)
+      and /cdn/tokens/ to @heliumui/tokens/dist; a published page uses jsDelivr URLs instead:
+      https://cdn.jsdelivr.net/npm/@heliumui/ui@1/cdn/autoloader.js
+    -->
+    <link rel="stylesheet" href="/cdn/tokens/all.css" />
+    <link rel="stylesheet" href="/cdn/ui/dist/styles/global.css" />
+    <link rel="stylesheet" href="/playground.css" />
+    <script type="module" src="/cdn/ui/cdn/autoloader.js"></script>
+    <script type="module" src="/scenarios/pilot-form.js"></script>
+  </head>
+  <body>
+    <h1>Pilot form</h1>
+    <p data-testid="framework">HTML (CDN autoloader)</p>
+    <form data-testid="pilot-form">
+      <ui-input
+        label="Email"
+        type="email"
+        name="email"
+        hint="We never share it."
+        required
+        clearable
+      ></ui-input>
+      <ui-checkbox label="Accept terms" name="terms" required></ui-checkbox>
+      <div class="actions">
+        <ui-button type="submit" variant="primary" data-action="submit">Submit</ui-button>
+        <ui-button type="button" data-action="fill">Fill from code</ui-button>
+        <ui-button type="button" disabled>Disabled</ui-button>
+      </div>
+    </form>
+    <dl>
+      <dt>Email (bound)</dt>
+      <dd><output data-testid="email-value"></output></dd>
+      <dt>Terms (bound)</dt>
+      <dd><output data-testid="terms-value">false</output></dd>
+      <dt>Submit clicks</dt>
+      <dd><output data-testid="click-count">0</output></dd>
+      <dt>Events</dt>
+      <dd><output data-testid="event-log"></output></dd>
+      <dt>Submitted FormData</dt>
+      <dd><output data-testid="form-result"></output></dd>
+    </dl>
+  </body>
+</html>

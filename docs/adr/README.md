@@ -13,6 +13,7 @@ Decisions that shape `@heliumui/*` are recorded here in [MADR 4](https://adr.git
 | [ADR-005](0005-custom-elements-manifest-as-single-source-of-truth.md) | Custom Elements Manifest is the single source of truth | accepted | TDD §14, §15, §24; `FR-FW-2` |
 | [ADR-006](0006-static-token-driven-styles.md) | Tokens as CSS custom properties; static constructable stylesheets; no runtime CSS-in-JS | accepted | TDD §6, §9; `FR-THEME-1..6` |
 | [ADR-007](0007-esm-only-es2022-output.md) | ESM only, ES2022, no polyfills | accepted | TDD §4, §5; `FR-PKG-1`, `NFR-COMPAT-1..3` |
+| [ADR-008](0008-in-house-data-grid-model-engine.md) | The data grid model uses the in-house engine, not `@tanstack/table-core` | accepted | TDD §19, §25, §29; spike S6 |
 
 Phase 0 spikes S1–S8 (TDD §28) each end in a new ADR or a short report. Spikes S3 and S4 validate ADR-004 and ADR-003; they do not reopen them. Open technical decisions in TDD §29 (authoring library, React wrapper generator, grid engine, virtualiser, visual testing tool, decorators, minimum Angular version) get their own ADRs as they are settled.
 

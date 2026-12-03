@@ -1,0 +1,48 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/{{name}}/{{name}}.stories';
+
+<Meta of={Stories} />
+
+# {{title name}} <StatusBadge tag="ui-{{name}}" /> <SizeBadge tag="ui-{{name}}" />
+
+{{{summary}}}
+
+## Overview
+
+TODO: when to use `ui-{{name}}`, and when to use something else.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+TODO: one story per variant group and size, shown here with `<Canvas>`.
+
+## Framework usage
+
+<FrameworkTabs tag="ui-{{name}}" />
+
+## API
+
+<ApiTables tag="ui-{{name}}" />
+
+## Accessibility
+
+- **Role:** TODO
+- **Labelling:** TODO
+- **Keyboard:** <KeyboardTable tag="ui-{{name}}" />
+- **Screen readers:** TODO
+
+## Do and don't
+
+TODO
+
+## Related components
+
+TODO
+
+## Changelog
+
+Added in {{since}} as experimental.

@@ -26,10 +26,15 @@ const DIST = fileURLToPath(new URL('dist/', ROOT));
 
 export function build(): number {
   const result = run(
-    readSources(fileURLToPath(new URL('src/svg/', ROOT)), fileURLToPath(new URL('src/metadata.json', ROOT))),
+    readSources(
+      fileURLToPath(new URL('src/svg/', ROOT)),
+      fileURLToPath(new URL('src/metadata.json', ROOT)),
+    ),
   );
   if (result.errors.length) {
-    console.error(`Icon build failed, ${result.errors.length} problem(s):\n${result.errors.map((e) => `  ${e}`).join('\n')}`);
+    console.error(
+      `Icon build failed, ${result.errors.length} problem(s):\n${result.errors.map((e) => `  ${e}`).join('\n')}`,
+    );
     return 1;
   }
 

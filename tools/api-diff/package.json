@@ -1,0 +1,19 @@
+{
+  "name": "api-diff",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Compares custom-elements.json with the last published manifest and works out the minimum semver bump (TDD §24).",
+  "type": "module",
+  "bin": {
+    "api-diff": "./src/cli.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

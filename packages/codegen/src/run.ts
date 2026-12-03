@@ -6,14 +6,18 @@
  */
 import { existsSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
+import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
 import * as prettier from 'prettier';
 
+import { ADAPTERS } from './adapters/index.ts';
+import type { Framework } from './adapters/index.ts';
 import { analyze } from './analyze.ts';
 import type { AnalyzerConfig } from './analyze.ts';
 import { checkCompleteness, formatProblems } from './completeness.ts';
 import type { Problem } from './completeness.ts';
+import { componentsOf } from './components.ts';
 import { generateAll } from './generators.ts';
 import type { GeneratedFile, GeneratorOptions } from './generators.ts';
 import type { Manifest } from './types.ts';
@@ -69,6 +73,29 @@ async function format(file: GeneratedFile): Promise<GeneratedFile> {
   return { ...file, content: lf(content) };
 }
 
+/** Writes, compares (`check`) or only returns formatted files; returns the stale ones. */
+async function emit(
+  files: GeneratedFile[],
+  mode: 'write' | 'check' | 'none',
+  workspaceRoot: string,
+): Promise<string[]> {
+  const stale: string[] = [];
+  if (mode === 'check') {
+    for (const file of files.filter((f) => f.committed)) {
+      const current = existsSync(file.path) ? lf(readFileSync(file.path, 'utf8')) : undefined;
+      if (current !== file.content)
+        stale.push(relative(workspaceRoot, file.path).split(sep).join('/'));
+    }
+  } else if (mode === 'write') {
+    for (const file of files) {
+      mkdirSync(dirname(file.path), { recursive: true });
+      const current = existsSync(file.path) ? readFileSync(file.path, 'utf8') : undefined;
+      if (current !== file.content) writeFileSync(file.path, file.content);
+    }
+  }
+  return stale;
+}
+
 export async function run(options: RunOptions): Promise<RunResult> {
   const packageDir = resolve(options.packageDir);
   const workspaceRoot = resolve(options.workspaceRoot ?? findWorkspaceRoot(packageDir));
@@ -95,22 +122,51 @@ export async function run(options: RunOptions): Promise<RunResult> {
     options: config.codegen ?? {},
   });
   const files = await Promise.all(raw.map(format));
-
-  const stale: string[] = [];
-  if (mode === 'check') {
-    for (const file of files.filter((f) => f.committed)) {
-      const current = existsSync(file.path) ? lf(readFileSync(file.path, 'utf8')) : undefined;
-      if (current !== file.content)
-        stale.push(relative(workspaceRoot, file.path).split(sep).join('/'));
-    }
-  } else if (mode === 'write') {
-    for (const file of files) {
-      mkdirSync(dirname(file.path), { recursive: true });
-      const current = existsSync(file.path) ? readFileSync(file.path, 'utf8') : undefined;
-      if (current !== file.content) writeFileSync(file.path, file.content);
-    }
-  }
+  const stale = await emit(files, mode, workspaceRoot);
   return { manifest, files, problems, stale, workspaceRoot };
+}
+
+export interface AdapterRunOptions {
+  /** The adapter package directory, for example `packages/react`. */
+  packageDir: string;
+  framework: Framework;
+  /** Components package whose manifest the adapter wraps. Default `@heliumui/ui`. */
+  uiPackage?: string;
+  /** Manifest object; default: `<uiPackage>/custom-elements.json` resolved from the adapter. */
+  manifest?: Manifest;
+  workspaceRoot?: string;
+  tagPrefix?: string;
+  mode?: 'write' | 'check' | 'none';
+}
+
+/** Generates one framework adapter's sources from the components package's manifest (TDD §15). */
+export async function runAdapter(options: AdapterRunOptions): Promise<Omit<RunResult, 'problems'>> {
+  const packageDir = resolve(options.packageDir);
+  const workspaceRoot = resolve(options.workspaceRoot ?? findWorkspaceRoot(packageDir));
+  const uiPackage = options.uiPackage ?? '@heliumui/ui';
+  const manifest =
+    options.manifest ??
+    (JSON.parse(
+      readFileSync(
+        createRequire(resolve(packageDir, 'package.json')).resolve(
+          `${uiPackage}/custom-elements.json`,
+        ),
+        'utf8',
+      ),
+    ) as Manifest);
+  const raw = ADAPTERS[options.framework]({
+    manifest,
+    components: componentsOf(manifest),
+    uiPackage,
+    tagPrefix: options.tagPrefix,
+  });
+  const files = await Promise.all(
+    raw.map((f) =>
+      format({ path: resolve(packageDir, f.path), content: f.content, committed: true }),
+    ),
+  );
+  const stale = await emit(files, options.mode ?? 'write', workspaceRoot);
+  return { manifest, files, stale, workspaceRoot };
 }
 
 export { formatProblems };

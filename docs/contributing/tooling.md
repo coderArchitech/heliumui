@@ -13,10 +13,11 @@ What runs where, plus the decisions this repo made where the TDD (§4, §9, §26
 | `pnpm format` | `prettier --write .` |
 | `pnpm codegen:check` | Fails if a committed generated file is stale ([codegen.md](codegen.md)) |
 | `pnpm size` | `size-limit` with the `.size-limit.json` budgets that `pnpm codegen` generates |
+| `pnpm api-diff` | Compare the manifest with the last published one and print the minimum semver bump ([releasing.md](releasing.md#api-diff-pnpm-api-diff)) |
 | `pnpm changeset` | Record a change ([releasing.md](releasing.md)) |
 | `pnpm commitlint` | Check commit messages, e.g. `pnpm commitlint --from origin/main` |
-| `pnpm new:component` | Prints a notice until the plop generator lands (P0-20) |
-| `pnpm dev` | `turbo run dev --filter=docs...`; needs `apps/docs` (Storybook) to exist |
+| `pnpm new:component <name>` | Plop generator for a component skeleton, then `pnpm codegen` ([new-component.md](new-component.md)) |
+| `pnpm dev` | `turbo run dev --filter=docs...`: Storybook on `localhost:6006` ([docs-site.md](docs-site.md)) |
 
 ## Catalog versions and `minimumReleaseAge`
 
@@ -71,7 +72,7 @@ Markdown is not formatted (see `.prettierignore`). The docs and wiki use compact
 
 ## Commit messages
 
-[`commitlint.config.js`](../../commitlint.config.js) extends `@commitlint/config-conventional` (TDD §27). The TDD checks PR titles in CI because PRs are squash-merged. It does not ask for a local Git hook, so the repo has no Husky or lefthook. The CI check belongs to the CI workflow task.
+[`commitlint.config.js`](../../commitlint.config.js) extends `@commitlint/config-conventional` (TDD §27). The TDD checks PR titles in CI because PRs are squash-merged. It does not ask for a local Git hook, so the repo has no Husky or lefthook. CI checks it in the `pr-title` job ([ci.md](ci.md)).
 
 The two commits made before this setup (`Initial commit`, `First commit`) do not follow the convention, so `commitlint --from HEAD~1` reports them. Check from `origin/main` instead.
 

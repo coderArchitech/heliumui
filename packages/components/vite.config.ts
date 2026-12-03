@@ -4,6 +4,7 @@
 // reached through imports) plus top-level modules such as `index.ts`. The CDN-only autoloader
 // (`src/autoload*.ts`) is built by `vite.cdn.config.ts` only.
 import { globSync } from 'node:fs';
+import { minifyCssPlugin } from 'codegen/minify-css';
 import { defineConfig } from 'vite';
 import pkg from './package.json' with { type: 'json' };
 
@@ -16,6 +17,7 @@ const entries = Object.fromEntries(
 );
 
 export default defineConfig({
+  plugins: [minifyCssPlugin()], // collapses whitespace in css`` templates (size budgets)
   define: { __VERSION__: JSON.stringify(pkg.version) },
   build: {
     target: 'es2022',

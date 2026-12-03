@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "allowJs": false,
+    "incremental": true,
+    "plugins": [{ "name": "next" }]
+  },
+  "include": ["app", "src", "next-env.d.ts", ".next/types/**/*.ts"],
+  "exclude": ["node_modules", "src/main.tsx"]
+}

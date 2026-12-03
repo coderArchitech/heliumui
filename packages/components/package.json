@@ -18,6 +18,30 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./button": {
+      "types": "./dist/button/define.d.ts",
+      "default": "./dist/button/define.js"
+    },
+    "./button/class": {
+      "types": "./dist/button/button.d.ts",
+      "default": "./dist/button/button.js"
+    },
+    "./checkbox": {
+      "types": "./dist/checkbox/define.d.ts",
+      "default": "./dist/checkbox/define.js"
+    },
+    "./checkbox/class": {
+      "types": "./dist/checkbox/checkbox.d.ts",
+      "default": "./dist/checkbox/checkbox.js"
+    },
+    "./input": {
+      "types": "./dist/input/define.d.ts",
+      "default": "./dist/input/define.js"
+    },
+    "./input/class": {
+      "types": "./dist/input/input.d.ts",
+      "default": "./dist/input/input.js"
+    },
     "./styles/global.css": "./dist/styles/global.css",
     "./custom-elements.json": "./custom-elements.json",
     "./jsx": {
@@ -54,8 +78,11 @@
     "lit": "catalog:"
   },
   "devDependencies": {
+    "@storybook/web-components-vite": "^10.6.9",
+    "@wc-toolkit/storybook-helpers": "^10.7.7",
     "codegen": "workspace:*",
     "publint": "^0.3.25",
+    "storybook": "^10.6.9",
     "test-utils": "workspace:*",
     "typescript": "catalog:",
     "vite": "catalog:",

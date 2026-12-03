@@ -1,6 +1,147 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/vscode-css-languageservice/main/docs/customData.schema.json",
   "version": 1.1,
-  "properties": [],
-  "pseudoElements": []
+  "properties": [
+    {
+      "name": "--ui-button-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-button-height",
+      "description": "Minimum block size. Defaults to the size's `--ui-control-height-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-button-padding-inline",
+      "description": "Inline padding. Defaults to the size's `--ui-space-inline-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-button-gap",
+      "description": "Space between prefix, label and suffix. Defaults to `--ui-space-2`.",
+      "values": []
+    },
+    {
+      "name": "--ui-button-primary-bg",
+      "description": "Primary background. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-button-primary-fg",
+      "description": "Primary text colour. Defaults to `--ui-color-action-primary-fg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-button-danger-bg",
+      "description": "Danger background. Defaults to `--ui-color-action-danger-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-button-danger-fg",
+      "description": "Danger text colour. Defaults to `--ui-color-action-danger-fg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-checkbox-size",
+      "description": "Size of the box. Defaults to the size's `--ui-icon-size-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-checkbox-radius",
+      "description": "Corner radius of the box. Defaults to `--ui-radius-sm`.",
+      "values": []
+    },
+    {
+      "name": "--ui-checkbox-checked-bg",
+      "description": "Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-input-radius",
+      "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-input-height",
+      "description": "Minimum block size of the field. Defaults to the size's `--ui-control-height-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-input-bg",
+      "description": "Field background. Defaults to `--ui-color-control-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-input-border-color",
+      "description": "Field border colour. Defaults to `--ui-color-border-default`.",
+      "values": []
+    }
+  ],
+  "pseudoElements": [
+    {
+      "name": "::part(control)",
+      "description": "The native `<button>`, or `<a>` when `href` is set."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the default slot."
+    },
+    {
+      "name": "::part(prefix)",
+      "description": "Wrapper around the prefix slot. Not rendered when the slot is empty."
+    },
+    {
+      "name": "::part(suffix)",
+      "description": "Wrapper around the suffix slot. Not rendered when the slot is empty."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<input type=\"checkbox\">`, drawn as the box."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The label text."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The check or dash glyph inside the box."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The `<label>`."
+    },
+    {
+      "name": "::part(field)",
+      "description": "The box around prefix, control and suffix."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<input>`."
+    },
+    {
+      "name": "::part(prefix)",
+      "description": "Wrapper around the prefix slot. Not rendered when the slot is empty."
+    },
+    {
+      "name": "::part(suffix)",
+      "description": "Wrapper around the suffix slot. Not rendered when the slot is empty."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
+    }
+  ]
 }

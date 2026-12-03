@@ -1,0 +1,17 @@
+// SSR smoke (TDD §15): Next.js and Nuxt render the scenario on the server and hydrate without
+// errors (the console fixture fails on hydration mismatches).
+import { expect, test } from './fixtures.ts';
+
+test('server-renders the form and hydrates it', async ({ page, request }, testInfo) => {
+  test.skip(!['next', 'nuxt'].includes(testInfo.project.name), 'client-rendered playground');
+  const html = await (await request.get('/scenarios/pilot-form')).text();
+  if (testInfo.project.name === 'nuxt') expect(html).toMatch(/<ui-input[^>]*label="Email"/);
+  // @lit/react renders element properties on the client only (unless @lit-labs/ssr-react is
+  // set up), so Next sends bare tags; global.css hides them until they upgrade.
+  else expect(html).toContain('<ui-input></ui-input>');
+  expect(html).toContain('<ui-checkbox');
+  expect(html).toContain('<ui-button');
+  await page.goto('/scenarios/pilot-form');
+  await page.getByRole('textbox', { name: 'Email' }).fill('ada@example.com');
+  await expect(page.getByTestId('email-value')).toHaveText('ada@example.com');
+});

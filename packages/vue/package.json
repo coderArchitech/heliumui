@@ -1,0 +1,44 @@
+{
+  "name": "@heliumui/vue",
+  "version": "0.0.0",
+  "description": "Vue 3 v-model wrappers and template types for @heliumui/ui, generated from its Custom Elements Manifest.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coderArchitech/heliumui.git",
+    "directory": "packages/vue"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "codegen": "heliumui-codegen --adapter vue",
+    "codegen:check": "heliumui-codegen --adapter vue --check",
+    "lint": "eslint . && publint --strict",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@heliumui/ui": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "codegen": "workspace:*",
+    "expect-type": "^1.2.2",
+    "publint": "^0.3.25",
+    "typescript": "catalog:",
+    "vue": "^3.5.0"
+  }
+}

@@ -109,7 +109,8 @@ const NUMBER = /^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
 const LENGTH = /^-?(?:\d+\.?\d*|\.\d+)(?:px|%)?$/;
 const NUMBER_LIST = /^[\d\s,.eE+-]*$/;
 const PATH_DATA = /^[MmZzLlHhVvCcSsQqTtAa\d\s,.eE+-]*$/;
-const TRANSFORM = /^(?:\s*(?:matrix|translate|scale|rotate|skewX|skewY)\s*\([\d\s,.eE+-]*\)\s*,?)*\s*$/;
+const TRANSFORM =
+  /^(?:\s*(?:matrix|translate|scale|rotate|skewX|skewY)\s*\([\d\s,.eE+-]*\)\s*,?)*\s*$/;
 const ID = /^[A-Za-z][\w-]*$/;
 const LOCAL_URL = /^url\(#[A-Za-z][\w-]*\)$/;
 /**
@@ -303,7 +304,8 @@ function checkAttributes(el: XastElement, stack: readonly XastElement[], mode: M
       continue;
     }
     if (UNSAFE_CHARS.test(value) || !valueRule(name, mode)(v)) {
-      const code = (name === 'fill' || name === 'stroke') && mode === 'output' ? 'colour' : 'invalid-value';
+      const code =
+        (name === 'fill' || name === 'stroke') && mode === 'output' ? 'colour' : 'invalid-value';
       issues.push({ code, message: `${name}="${value}" is not allowed`, at });
     }
   }
@@ -350,7 +352,11 @@ function walk(
         const path = [...stack, node];
         const named = NAMED_ELEMENTS[node.name.toLowerCase()];
         if (named) {
-          issues.push({ code: named, message: `<${node.name}> is not allowed`, at: elementPath(path) });
+          issues.push({
+            code: named,
+            message: `<${node.name}> is not allowed`,
+            at: elementPath(path),
+          });
           break;
         }
         if (!ELEMENTS.has(node.name) || (mode === 'output' && node.name === 'title')) {
@@ -381,13 +387,26 @@ function checkRoot(root: XastRoot, mode: Mode): Issue[] {
   const issues: Issue[] = [];
   if (svg.attributes.xmlns !== SVG_NS)
     issues.push({ code: 'root', message: `root <svg> needs xmlns="${SVG_NS}"`, at: 'svg' });
-  if (svg.attributes.viewBox?.trim().split(/[\s,]+/).join(' ') !== '0 0 24 24')
-    issues.push({ code: 'view-box', message: 'icons are drawn on a 24 px grid: viewBox="0 0 24 24"', at: 'svg' });
+  if (
+    svg.attributes.viewBox
+      ?.trim()
+      .split(/[\s,]+/)
+      .join(' ') !== '0 0 24 24'
+  )
+    issues.push({
+      code: 'view-box',
+      message: 'icons are drawn on a 24 px grid: viewBox="0 0 24 24"',
+      at: 'svg',
+    });
   if (mode === 'source') {
     for (const dim of ['width', 'height'] as const) {
       const v = svg.attributes[dim];
       if (v !== undefined && v !== '24' && v !== '24px')
-        issues.push({ code: 'dimensions', message: `${dim}="${v}"; use 24 or leave it out`, at: 'svg' });
+        issues.push({
+          code: 'dimensions',
+          message: `${dim}="${v}"; use 24 or leave it out`,
+          at: 'svg',
+        });
     }
   }
   return issues;
@@ -415,4 +434,3 @@ export function validateSvg(svg: string, mode: Mode): Issue[] {
   walk(root.children, [], mode, issues);
   return issues;
 }
-

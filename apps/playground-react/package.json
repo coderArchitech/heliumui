@@ -1,0 +1,32 @@
+{
+  "name": "playground-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React playground for @heliumui/react (TDD §15, §21): Vite with React 19 and React 18, and a Next.js App Router build, all rendering the shared e2e scenarios.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "vite build && vite build --mode react18 && next build",
+    "dev": "vite",
+    "dev:next": "next dev -p 4203",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@heliumui/react": "workspace:*",
+    "@heliumui/tokens": "workspace:*",
+    "@heliumui/ui": "workspace:*",
+    "next": "^16.4.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-dom18": "npm:react-dom@^18.3.1",
+    "react18": "npm:react@^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

@@ -69,14 +69,26 @@ describe('names and metadata', () => {
   });
 
   it('rejects names that are not kebab-case or are reserved', () => {
-    for (const bad of ['Chevron', 'chevron_down', 'chevron--down', '-a', '2fa', 'delete', 'index', 'icons'])
+    for (const bad of [
+      'Chevron',
+      'chevron_down',
+      'chevron--down',
+      '-a',
+      '2fa',
+      'delete',
+      'index',
+      'icons',
+    ])
       assert.notDeepEqual(checkName(bad), [], bad);
     assert.deepEqual(checkName('chevron-down'), []);
   });
 
   it('validates metadata entries', () => {
     assert.deepEqual(checkMeta('x', { category: 'actions', keywords: ['add'] }), []);
-    assert.deepEqual(checkMeta('x', { category: 'actions', keywords: ['add new'], flip: true }), []);
+    assert.deepEqual(
+      checkMeta('x', { category: 'actions', keywords: ['add new'], flip: true }),
+      [],
+    );
     for (const bad of [
       null,
       { category: 'misc', keywords: ['a'] },

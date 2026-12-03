@@ -7,7 +7,10 @@ import type { IssueCode } from '../scripts/validate.ts';
 const NS = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"';
 const svg = (inner: string, attrs = '') => `<svg ${NS}${attrs}>${inner}</svg>`;
 
-export const SAFE = svg('<path d="M4 12h16" stroke="currentColor"/>', ' fill="none" stroke-width="2"');
+export const SAFE = svg(
+  '<path d="M4 12h16" stroke="currentColor"/>',
+  ' fill="none" stroke-width="2"',
+);
 
 export interface Fixture {
   name: string;
@@ -28,8 +31,16 @@ export const UNSAFE: readonly Fixture[] = [
     svg: svg('<svg:script xmlns:svg="http://www.w3.org/2000/svg">alert(1)</svg:script>'),
     code: 'forbidden-element',
   },
-  { name: 'onload on the root', svg: svg('<path d="M0 0"/>', ' onload="alert(1)"'), code: 'event-handler' },
-  { name: 'uppercase ONCLICK', svg: svg('<path d="M0 0" ONCLICK="alert(1)"/>'), code: 'event-handler' },
+  {
+    name: 'onload on the root',
+    svg: svg('<path d="M0 0"/>', ' onload="alert(1)"'),
+    code: 'event-handler',
+  },
+  {
+    name: 'uppercase ONCLICK',
+    svg: svg('<path d="M0 0" ONCLICK="alert(1)"/>'),
+    code: 'event-handler',
+  },
   { name: 'onbegin on a group', svg: svg('<g onbegin="alert(1)"/>'), code: 'event-handler' },
   {
     name: 'URL with the javascript: scheme in a value',
@@ -86,8 +97,16 @@ export const UNSAFE: readonly Fixture[] = [
     svg: svg('<a href="javascript:alert(1)"><path d="M0 0"/></a>'),
     code: 'external-reference',
   },
-  { name: 'feImage', svg: svg('<feImage href="https://evil.example/x.png"/>'), code: 'external-reference' },
-  { name: 'src attribute', svg: svg('<path d="M0 0" src="https://evil.example"/>'), code: 'external-reference' },
+  {
+    name: 'feImage',
+    svg: svg('<feImage href="https://evil.example/x.png"/>'),
+    code: 'external-reference',
+  },
+  {
+    name: 'src attribute',
+    svg: svg('<path d="M0 0" src="https://evil.example"/>'),
+    code: 'external-reference',
+  },
   // CSS injection
   {
     name: 'style element with @import',
@@ -109,7 +128,11 @@ export const UNSAFE: readonly Fixture[] = [
     svg: svg('<path d="M0 0" clip-path="url(https://evil.example/#c)"/>'),
     code: 'url',
   },
-  { name: 'local url() outside clip-path', svg: svg('<path d="M0 0" fill="url(#p)"/>'), code: 'url' },
+  {
+    name: 'local url() outside clip-path',
+    svg: svg('<path d="M0 0" fill="url(#p)"/>'),
+    code: 'url',
+  },
   {
     name: 'CSS smuggled into a colour',
     svg: svg('<path d="M0 0" fill="red;background:red"/>'),
@@ -158,7 +181,11 @@ export const UNSAFE: readonly Fixture[] = [
     svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0"></svg>',
     code: 'parse-error',
   },
-  { name: 'oversized file', svg: svg(`<path d="M0 0${' L1 1'.repeat(4000)}"/>`), code: 'too-large' },
+  {
+    name: 'oversized file',
+    svg: svg(`<path d="M0 0${' L1 1'.repeat(4000)}"/>`),
+    code: 'too-large',
+  },
   // Structure
   { name: 'nested svg', svg: svg(`<svg ${NS}><path d="M0 0"/></svg>`), code: 'root' },
   {
@@ -176,6 +203,14 @@ export const UNSAFE: readonly Fixture[] = [
     svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 0"/></svg>',
     code: 'view-box',
   },
-  { name: 'unknown attribute', svg: svg('<path d="M0 0" class="x"/>'), code: 'forbidden-attribute' },
-  { name: 'xml:base', svg: svg('<g xml:base="https://evil.example/"/>'), code: 'forbidden-attribute' },
+  {
+    name: 'unknown attribute',
+    svg: svg('<path d="M0 0" class="x"/>'),
+    code: 'forbidden-attribute',
+  },
+  {
+    name: 'xml:base',
+    svg: svg('<g xml:base="https://evil.example/"/>'),
+    code: 'forbidden-attribute',
+  },
 ];

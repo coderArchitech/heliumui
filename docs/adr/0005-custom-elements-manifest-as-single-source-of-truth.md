@@ -34,7 +34,7 @@ Chosen option: "JSDoc + TypeScript → analyzer → manifest → generators", be
 
 Rules (TDD §14):
 
-* Required JSDoc: `@tag`, `@status`, `@since`, `@slot` (including default `-`), `@csspart`, `@cssprop`, `@cssstate`, `@event`/`@fires` with `detail` type, `@model <prop> <event>` for form controls, `@deprecated` when deprecated, `@size simple|medium|complex` (TDD §25), and a description on every public member.
+* Required JSDoc: `@tag`, `@status`, `@since`, `@slot` (including default `-`), `@csspart`, `@cssprop`, `@cssstate`, `@event`/`@fires` with `detail` type, `@model <prop> <event>` for form controls, `@deprecated` when deprecated, `@size simple|medium|complex|grid` (TDD §25; `grid` is the data grid core's own tier), and a description on every public member.
 * Custom tags are read by an in-house analyzer plugin, `heliumui-tags` (`acme-tags` in the TDD).
 * Generators in `tools/codegen` read the manifest and write React wrappers, Angular proxies and value accessors, Vue wrappers and `GlobalComponents` types, Svelte types, global CSS, exports entries, size-limit entries, Storybook API data, a docs completeness report and the API diff.
 * Generated files are committed under `generated/`; CI runs `pnpm codegen` and fails on `git diff`. Generated files are never edited by hand.

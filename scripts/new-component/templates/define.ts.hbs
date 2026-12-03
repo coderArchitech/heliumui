@@ -1,0 +1,12 @@
+import { define } from '@heliumui/core/define';
+import { Ui{{pascalCase name}} } from './{{name}}.js';
+
+export * from './{{name}}.js';
+
+define('ui-{{name}}', Ui{{pascalCase name}});
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'ui-{{name}}': Ui{{pascalCase name}};
+  }
+}

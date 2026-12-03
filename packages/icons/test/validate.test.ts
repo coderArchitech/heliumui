@@ -75,13 +75,20 @@ describe('validateSvg: output mode', () => {
     ['a title', out('<title>x</title>'), 'forbidden-element'],
     ['a root width', out('<path d="M0 0"/>', ' width="24"'), 'dimensions'],
     ['a literal colour', out('<path d="M0 0" fill="#000"/>'), 'colour'],
-    ['an XML declaration', `<?xml version="1.0"?>${out('<path d="M0 0"/>')}`, 'processing-instruction'],
+    [
+      'an XML declaration',
+      `<?xml version="1.0"?>${out('<path d="M0 0"/>')}`,
+      'processing-instruction',
+    ],
     ['trailing text', `${out('<path d="M0 0"/>')}x`, 'unsafe-output'],
     ['leading whitespace', ` ${out('<path d="M0 0"/>')}`, 'unsafe-output'],
   ];
   for (const [what, svg, code] of cases) {
     it(`rejects ${what}`, () => {
-      assert.ok(codes(svg, 'output').includes(code as never), JSON.stringify(validateSvg(svg, 'output')));
+      assert.ok(
+        codes(svg, 'output').includes(code as never),
+        JSON.stringify(validateSvg(svg, 'output')),
+      );
     });
   }
 });

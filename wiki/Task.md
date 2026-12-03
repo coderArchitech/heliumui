@@ -24,10 +24,10 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 24 |
+| Phase 0 – Platform and spikes | 45 | 37 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
-| Release – v1.0 GA | 12 | 1 |
+| Release – v1.0 GA | 14 | 3 |
 
 ---
 
@@ -56,11 +56,11 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | P0-05 | **S1** Lit vs Stencil: build Button and Select in both, compare size, DX and adapter output | §28 | – | TODO | |
-| P0-06 | **S2** Generate React, Angular and Vue adapters for Button and Input (with forms) and run them in the playgrounds | §15, §28 | P0-35, P0-36, P0-37 | TODO | |
+| P0-06 | **S2** Generate React, Angular and Vue adapters for Button and Input (with forms) and run them in the playgrounds | §15, §28 | P0-35, P0-36, P0-37 | DONE | `docs/spikes/s2-adapters.md`: all three pilots in 8 playground builds pass (92 e2e tests, Chromium); per-component adapter cost 19–98 B marginal (React shared 454 B, Angular shared 738 B). Angular proxy reshaped to fit 0.3 kB (directive + `proxyInputs`). Found: FormAssociated stale inline error until blur (core fix needed, `test.fail` in e2e); Angular single entry registers all elements; Next SSR renders bare tags. Left: Firefox/WebKit runs, Angular 17/22 jobs |
 | P0-07 | **S3** Scoped registries with Lit in Chrome 146 and Safari 26 | §13 | P0-27 | TODO | |
 | P0-08 | **S4** Anchor positioning inside Shadow DOM, nested auto popovers across shadow roots, toast-over-modal ordering | §11 | P0-30 | TODO | |
 | P0-09 | **S5** Trusted publishing dry run: `pnpm pack` + `npm publish` to a test scope from Actions | §24 | P0-18 | TODO | |
-| P0-10 | **S6** Data grid model: in-house vs `@tanstack/table-core` against shared model tests | §19 | – | TODO | |
+| P0-10 | **S6** Data grid model: in-house vs `@tanstack/table-core` against shared model tests | §19 | – | DONE | In-house engine kept: `docs/spikes/s6-data-grid-model.md`, ADR-008. Both engines pass the 26-test contract; TanStack 15.2 KB gz vs 1.3 KB, 4–7× slower |
 | P0-11 | **S7** `aria-activedescendant` and element reflection across engines and screen readers | §12, §20 | – | TODO | |
 | P0-12 | **S8** Screenshot determinism for three engines in the Playwright Docker image | §21 | P0-39 | TODO | |
 
@@ -75,7 +75,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | P0-17 | Add a lint script for package dependency rules (core → only `lit`, no cycles, no imports from `apps/` or `tools/`) | §4 | P0-13 | DONE | `tools/check-deps`, run by `pnpm lint` |
 | P0-18 | Set up the Vite 8 library build: unbundled ESM, `tsc` declarations, `publint`, `development` export condition for `env` | §5 | P0-15 | DONE | Core imports `#env` (package `imports`) so the `development` condition works unbundled |
 | P0-19 | Set up the CDN build (`vite.cdn.config.ts`) and the autoloader | §5 | P0-18 | DONE | Autoloader is CDN-only; CDN build writes `sri.json` |
-| P0-20 | Add a plop generator for `pnpm new:component` (class, styles, define, test, story, MDX, exports entry, size tier) | §27 | P0-33 | TODO | |
+| P0-20 | Add a plop generator for `pnpm new:component` (class, styles, define, test, story, MDX, exports entry, size tier) | §27 | P0-33 | DONE | `scripts/new-component/` (plop 4); exports and size entries come from `pnpm codegen`, which it runs; story has no Storybook imports until P0-40 (docs/contributing/new-component.md) |
 | P0-21 | Add a PR template (review checklist), an RFC discussion template and `CODEOWNERS` | §27 | – | DONE | Placeholder CODEOWNERS teams; create Discussion category `rfc` |
 
 ### 0.4 Tokens and theming
@@ -105,22 +105,22 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | --- | --- | --- | --- | --- | --- |
 | P0-33 | Custom Elements Manifest analyzer config, `acme-tags` plugin (`@status`, `@since`, `@model`, `@size`), JSDoc completeness check | §14 | P0-18 | DONE | `packages/codegen` (not `tools/`); plugin `heliumui-tags`; adds `@reserve`, `@keyboard` |
 | P0-34 | Generators: exports map, `global.css` (`:not(:defined)`), `.size-limit.json`, JSX, Svelte, VS Code and JetBrains data | §14, §25 | P0-33 | DONE | `pnpm codegen:check` detects stale files; release must re-run codegen after `changeset version` |
-| P0-35 | React adapter generator (`@lit/react` wrappers + JSX types) | §15 | P0-33 | TODO | |
-| P0-36 | Angular adapter generator (standalone proxies, `ControlValueAccessor` families, `UiModule`, ng-packagr) | §15 | P0-33 | TODO | |
-| P0-37 | Vue adapter generator (form-control wrappers with `v-model`, `GlobalComponents` types) | §15 | P0-33 | TODO | |
-| P0-38 | API diff tool against the last published manifest (`tools/api-diff.ts`) | §24 | P0-33 | TODO | |
+| P0-35 | React adapter generator (`@lit/react` wrappers + JSX types) | §15 | P0-33 | DONE | `@heliumui/react` (`packages/react/generated`, `heliumui-codegen --adapter react`); `'use client'` wrappers, events typed with the element as `currentTarget`, `expect-type` tests in `typecheck`; JSX types for raw tags stay in `@heliumui/ui/jsx`. `@lit/react` kept over `@wc-toolkit/react-wrappers` (TDD §29 default). Adapter budget checked by `scripts/adapter-size.ts` in `pnpm size` (wrappers 144–162 B, `@lit/react` 454 B). docs/contributing/adapters.md |
+| P0-36 | Angular adapter generator (standalone proxies, `ControlValueAccessor` families, `UiModule`, ng-packagr) | §15 | P0-33 | DONE | `@heliumui/angular` (`src/generated`, `heliumui-codegen --adapter angular`, ng-packagr). Min Angular 17 (TDD default; peer `>=17`), built with Angular 21 because 22 needs TypeScript 6. Deviations to meet 0.3 kB: proxies are directives (keep `UiXComponent` names) with one `inputs` list and a shared `proxyInputs()` instead of setters (316 B alone / 98 B marginal for `ui-input`). Value accessor families per `@model`; `ngNativeValidate` keeps native validation. Known limit: single entry point registers every element. Angular 22 CI and secondary entry points left open (docs/contributing/adapters.md) |
+| P0-37 | Vue adapter generator (form-control wrappers with `v-model`, `GlobalComponents` types) | §15 | P0-33 | DONE | `@heliumui/vue` (`packages/vue/generated`, `heliumui-codegen --adapter vue`): wrappers for `@model` elements only (`UiInput`, `UiCheckbox`; `'.prop'` binding, `mergeProps` keeps app listeners), `GlobalComponents` for wrappers and every raw tag (Vue guide's custom-element pattern), `isCustomElement` helper; peer `vue ^3.4`. Wrappers 39–44 B marginal / ≤ 273 B alone (docs/contributing/adapters.md) |
+| P0-38 | API diff tool against the last published manifest (`tools/api-diff.ts`) | §24 | P0-33 | DONE | `tools/api-diff` package, `pnpm api-diff`; npm tarball → `--base`/`--fallback-base`; `--changesets` check ready for R-08 (docs/contributing/releasing.md) |
 
 ### 0.7 Testing, docs and CI
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | P0-39 | Vitest 4 config: `node`, `browser` (Chromium, Firefox, WebKit) and `storybook` projects; istanbul coverage 90/85; `fixture()` and `testKeyboardMap()` helpers | §21 | P0-14 | DONE | `storybook` project added with P0-40; helpers in `tools/test` (`test-utils`); tokens keep `node --test` |
-| P0-40 | Storybook 10 app (`apps/docs`): manifest args, theme/density/dir/locale toolbar, a11y as errors | §22 | P0-23, P0-33 | TODO | |
-| P0-41 | Custom doc blocks: `FrameworkTabs`, `ApiTables`, `KeyboardTable`, `StatusBadge`, `SizeBadge`, `TokenTable`; MDX completeness check | §22 | P0-40 | TODO | |
-| P0-42 | Vercel project: PR previews with `turbo-ignore`, production deploys only from the release workflow | §22 | P0-40 | TODO | |
-| P0-43 | Playgrounds (React 18/19 + Next, Angular + zoneless, Vue + Nuxt, HTML/CDN with strict CSP) and the Playwright `e2e/` config | §15, §21 | P0-35, P0-36, P0-37 | TODO | |
-| P0-44 | `ci.yml`: `verify`, `browser-tests`, `stories`, `e2e-frameworks`, `quality-gates`; branch protection; target ≤ 15 min p90 | §23 | P0-39 | TODO | |
-| P0-45 | Pilot components `ui-button`, `ui-input`, `ui-checkbox` to Definition of Done (reference implementations) | §8 | P0-28, P0-29, P0-39, P0-40 | TODO | Gate A |
+| P0-40 | Storybook 10 app (`apps/docs`): manifest args, theme/density/dir/locale toolbar, a11y as errors | §22 | P0-23, P0-33 | DONE | Storybook 10.6; `storybook` Vitest project (Chromium, `PW_CHROMIUM_PATH` for a local build), `STORYBOOK_THEME` sweep in CI `stories`; no `vitest.setup.ts` (plugin applies annotations since 10.3); story template moved to manifest args (docs/contributing/docs-site.md) |
+| P0-41 | Custom doc blocks: `FrameworkTabs`, `ApiTables`, `KeyboardTable`, `StatusBadge`, `SizeBadge`, `TokenTable`; MDX completeness check | §22 | P0-40 | DONE | `apps/docs/blocks` (logic in `blocks/lib`, node-tested); `check-mdx` in the docs `lint` task; Introduction and Foundations/Tokens pages; size badge reads `size-report.json` written by `build-storybook` (docs/contributing/docs-site.md). Block styling needs design review |
+| P0-42 | Vercel project: PR previews with `turbo-ignore`, production deploys only from the release workflow | §22 | P0-40 | DONE | Code done: `apps/docs/vercel.json` (Git deploys of `main` off, `turbo-ignore --task=build-storybook`), reusable `.github/workflows/docs-deploy.yml` for R-01 to call. Left for people: create the Vercel project (root `apps/docs`), the `production-docs` environment and its secrets, check the first preview (docs/contributing/docs-site.md) |
+| P0-43 | Playgrounds (React 18/19 + Next, Angular + zoneless, Vue + Nuxt, HTML/CDN with strict CSP) and the Playwright `e2e/` config | §15, §21 | P0-35, P0-36, P0-37 | DONE | `apps/playground-{react,angular,vue,html}` (Next inside react, Nuxt inside vue), one `/scenarios/pilot-form` contract (`e2e/README.md`); `e2e/` config with 8 projects (`react19`, `react18`, `next`, `angular`, `angular-zoneless`, `vue`, `nuxt`, `html-cdn`), console-error fixture, specs per pilot (forms binding), SSR smoke, CSP/autoloader spec; `PW_CHROMIUM_PATH` for a local Chromium; `e2e-frameworks` CI job on, one job per app. All 8 built and passing in Chromium here (92 passed, 20 skipped by design). Angular 21 only (22 needs TS 6); one `test.fail` for a FormAssociated stale-error bug (S2 report). docs/contributing/testing.md |
+| P0-44 | `ci.yml`: `verify`, `browser-tests`, `stories`, `e2e-frameworks`, `quality-gates`; branch protection; target ≤ 15 min p90 | §23 | P0-39 | DONE | `ci.yml` + `pr-title.yml` + `.github/actions/setup`; actions SHA-pinned. Left for people: apply branch protection (docs/contributing/ci.md), confirm first run and p90. Coverage gate non-blocking until P0-45/P2-01; no `attw` |
+| P0-45 | Pilot components `ui-button`, `ui-input`, `ui-checkbox` to Definition of Done (reference implementations) | §8 | P0-28, P0-29, P0-39, P0-40 | DONE | Gate A. All three `@status beta`; Chromium tests 100% lines, stories pass axe in light/dark/high-contrast; sizes button 1.49/1.5 kB, input and checkbox `medium`, runtime 6.96/7 kB (no headroom left: flag for P0-04/R-10). Added build-time CSS minification and the inherited FormAssociated API in the manifest. Decisions and TDD deviations (no decorators, no `spinner` part, pointer-only clear button) in docs/contributing/reference-components.md. Left for people: design and accessibility sign-off, NVDA/VoiceOver pass, Firefox/WebKit runs (not installed here), visual baselines (P0-12), Firefox/WebKit e2e runs; React/Angular/Vue playground and forms-binding checks pass in Chromium (P0-43, S2), S2's `FormAssociated` bug (inline error stayed until blur after the value became valid, docs/spikes/s2-adapters.md finding 5) is fixed (2026-12-03: synchronous re-render when the shown error changes; runtime 6.998/7 kB), e2e `test.fail` and keyboard-submit workarounds removed. Then promote to `stable` |
 
 ---
 
@@ -254,18 +254,20 @@ Each wave starts when its core modules are stable. Every row is a component task
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| R-01 | `release.yml`: Changesets version PR, `tools/release.ts` (pack + publish, skip existing, SRI, SBOM), docs deploy | §23, §24 | P0-09 | TODO | |
+| R-01 | `release.yml`: Changesets version PR, `tools/release.ts` (pack + publish, skip existing, SRI, SBOM), docs deploy | §23, §24 | P0-09 | TODO | Docs deploy: call `.github/workflows/docs-deploy.yml` (P0-42) after a publish |
 | R-02 | Changesets config: fixed version group, GitHub changelog, prerelease `next` channel | §24 | P0-13 | DONE | Fixed group `@heliumui/*`; private packages not versioned |
 | R-03 | `snapshot.yml` PR snapshot publishing (`pr-<n>` dist-tag) | §23 | R-01 | TODO | |
 | R-04 | `nightly.yml`: full browser/framework matrix, full visual suite, memory runs, benchmark trends | §21, §23 | P0-44 | TODO | |
 | R-05 | `visual-update.yml` (`update-snapshots` label) | §21, §23 | P0-12 | TODO | |
 | R-06 | `security.yml`: CodeQL, dependency review, OpenSSF Scorecard; licence allowlist; actions pinned to SHAs; no-telemetry check | §26 | P0-44 | TODO | |
-| R-07 | Tachometer benchmarks in `apps/benchmarks` and the grid scroll trace; wire into `quality-gates` | §25 | P0-44 | TODO | |
+| R-07 | Tachometer benchmarks in `apps/benchmarks` and the grid scroll trace; wire into `quality-gates` | §25 | P0-44 | DONE | Benchmarks as data (`src/benchmarks.ts`): `render-1000-buttons` and `form-200-fields` run; `select-open-10k`, `dialog-cycle-100` and the `grid-100k-scroll` Playwright trace are scaffolds skipped until their components exist. `quality-gates` builds the base commit in a worktree and runs Tachometer PR vs base (fails on > 5% slower at 95% CI, or a long task > 50 ms in the median run); absolute budgets report-only until R-10 (button 65–75 ms vs 30 ms here). Tachometer patched to use the runner's chromedriver. Size tiers: complex 8 kB, new `grid` tier 20 kB (PRD). docs/contributing/benchmarks.md. Left: confirm the first CI run (not run on GitHub; Tachometer ran here only with a mismatched chromedriver and `--disable-build-check`) |
 | R-08 | Semver check from the API diff in CI (with `api-diff-override` label) | §24 | P0-38 | TODO | |
 | R-09 | External accessibility audit and fixes | §28 | Phase 2 | TODO | |
 | R-10 | Performance pass: all size budgets and benchmarks green | §25 | Phase 2 | TODO | |
 | R-11 | Docs completion: every component page complete, versioned docs project set up | §22 | Phase 2 | TODO | |
-| R-12 | Release candidate, then v1.0 GA | §24, §28 | R-01 to R-11 | TODO | GA |
+| R-13 | Competitor benchmark on every PR: `apps/benchmarks/compare` bundles and renders the same components from heliumui and popular libraries (Web Awesome, Shoelace, Material Web; pinned versions), reports size (min+brotli) and render time in the PR job summary and a sticky PR comment, and flags any heliumui number that got worse than on `main`. A heliumui regression must be reduced in the same PR or justified with the `perf-regression-accepted` label | §25 | R-07 | DONE | `apps/benchmarks/compare` (in the `benchmarks` package, pins in its package.json: Web Awesome 3.15.0, Shoelace 2.20.1, Material Web 2.5.0 pinned): components as data (`src/components.ts`, button/input/checkbox now), esbuild min/gzip/brotli (theme CSS excluded) and median create+render+layout of 1,000 instances (21 rotating samples in CI). Job summary + sticky PR comment (`gh api` step, `GITHUB_TOKEN`; `quality-gates` alone has `pull-requests: write`). heliumui vs base fails on brotli > +1% or render > +5% (median and Mann–Whitney p < 0.05) unless `perf-regression-accepted` (read live; also covers Tachometer). Run here 2026-12-03 (Chromium 158), brotli / render: button heliumui 7.4 KB / 62 ms, Web Awesome 33.6 / 114, Shoelace 15.7 / 107, Material Web 12.6 / 227; input 8.4 / 93 vs 33.5 / 153, 15.6 / 158, 16.6 / 452; checkbox 8.1 / 126 vs 28.5 / 212, Shoelace 13.2 / 106 (faster than heliumui), 12.1 / 208. Fixed 2026-12-03 (`perf(checkbox)`): profiling showed layout at 2.6x Shoelace's (an SVG glyph in every unchecked box, grid layout, an inline-flex line box) plus redundant attribute writes for defaults; glyph only when checked/indeterminate, flexbox, `useDefault` on reflected props, one `setFormValue` on first render. Checkbox 126 -> 74 ms in a phase run (layout 44 -> 12.5 ms); full comparison after: checkbox heliumui 8.0 KB / 82.5 ms vs Shoelace 129, Web Awesome 244, Material Web 221 (that run's machine was ~25% slower for every library); runtime 6998 -> 6906 B. Competitor numbers report-only. Left: confirm the first CI run and the comment on GitHub. docs/contributing/benchmarks.md |
+| R-14 | Final head-to-head comparison: run the full R-13 suite for every comparable component (button, input, checkbox, select, dialog, tabs, menu, tooltip, data grid, date picker, combobox) plus a typical B2B page against the same libraries; publish the results on the docs site. Any metric where heliumui is not better gets an issue and is fixed (or the gap explained) before GA | §25 | R-13, R-10 | TODO | Gate before R-12 |
+| R-12 | Release candidate, then v1.0 GA | §24, §28 | R-01 to R-11, R-13, R-14 | TODO | GA |
 
 ---
 

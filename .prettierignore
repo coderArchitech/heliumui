@@ -8,6 +8,12 @@ cdn/
 coverage/
 storybook-static/
 .turbo/
+.next/
+.nuxt/
+.output/
+.angular/
+next-env.d.ts
+test-results/
 
 # Prose owned outside this repo's formatter
 wiki/
@@ -15,3 +21,6 @@ wiki/
 
 # Markdown keeps the house style (compact `| --- |` tables), which Prettier would realign.
 *.md
+
+# Plop templates (not valid source until rendered; the generator test checks the rendered output)
+*.hbs

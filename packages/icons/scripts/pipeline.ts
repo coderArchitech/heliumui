@@ -74,7 +74,8 @@ export function checkMeta(name: string, meta: unknown): string[] {
   if (typeof meta !== 'object' || meta === null) return [`${name}: metadata must be an object`];
   const m = meta as Record<string, unknown>;
   for (const key of Object.keys(m))
-    if (!['category', 'keywords', 'flip'].includes(key)) errors.push(`${name}: unknown key "${key}"`);
+    if (!['category', 'keywords', 'flip'].includes(key))
+      errors.push(`${name}: unknown key "${key}"`);
   if (!CATEGORIES.includes(m.category as Category))
     errors.push(`${name}: category must be one of ${CATEGORIES.join(', ')}`);
   if (

@@ -83,6 +83,16 @@ describe('FormAssociated', () => {
       expect(el.getAttribute('name')).toBe('email');
     });
 
+    test('writes no attributes for its untouched defaults', async () => {
+      const { el } = await inForm(html`<test-form-input></test-form-input>`);
+      expect(el.getAttributeNames()).toEqual([]);
+      el.disabled = true;
+      await el.updateComplete;
+      expect(el.hasAttribute('disabled')).toBe(true);
+      el.removeAttribute('disabled');
+      expect(el.disabled).toBe(false);
+    });
+
     test('takes the initial value from the value attribute', async () => {
       const { el, form } = await inForm(
         html`<test-form-input name="q" value="x"></test-form-input>`,
@@ -199,6 +209,16 @@ describe('FormAssociated', () => {
       expect(el.checkValidity()).toBe(true);
     });
 
+    test('mirrors every flag of the inner control, e.g. typeMismatch', async () => {
+      const { el, field } = await inForm(html`<test-form-input></test-form-input>`);
+      el.shadowRoot!.querySelector('input')!.type = 'email';
+      await userEvent.fill(field, 'not-an-email');
+      await el.updateComplete;
+      expect(el.validity.typeMismatch).toBe(true);
+      expect(el.validity.valueMissing).toBe(false);
+      expect(el.validity.valid).toBe(false);
+    });
+
     test('shows no error before interaction', async () => {
       const { el } = await inForm(html`<test-form-input required></test-form-input>`);
       expect(el.errorShown).toBe(false);
@@ -244,6 +264,57 @@ describe('FormAssociated', () => {
       await userEvent.type(field, 'ok');
       await el.updateComplete;
       expect(el.matches(':state(user-invalid)')).toBe(false);
+    });
+
+    test('removes the inline error in the same update that makes the value valid', async () => {
+      const { el, field } = await inForm(html`<test-form-input required></test-form-input>`);
+      const error = () => el.shadowRoot!.querySelector('[part="error"]')!.textContent;
+      el.reportValidity();
+      await el.updateComplete;
+      expect(error()).toBe(el.validationMessage);
+      await userEvent.type(field, 'ok'); // focus stays in the field: no blur
+      await el.updateComplete;
+      expect(error()).toBe('');
+      expect(el.errorShown).toBe(false);
+    });
+
+    test('removes the inline error when a valid value is set from code', async () => {
+      const { el } = await inForm(html`<test-form-input required></test-form-input>`);
+      const error = () => el.shadowRoot!.querySelector('[part="error"]')!.textContent;
+      el.reportValidity();
+      await el.updateComplete;
+      expect(error()).not.toBe('');
+      el.value = 'set from code';
+      await el.updateComplete;
+      expect(error()).toBe('');
+    });
+
+    test('renders a changed custom message right away, and still only after interaction', async () => {
+      const { el } = await inForm(html`<test-form-input></test-form-input>`);
+      const error = () => el.shadowRoot!.querySelector('[part="error"]')!.textContent;
+      el.setCustomValidity('Taken');
+      await el.updateComplete;
+      expect(error()).toBe(''); // not touched yet
+      el.reportValidity();
+      await el.updateComplete;
+      expect(error()).toBe('Taken');
+      el.setCustomValidity('Too short');
+      await el.updateComplete;
+      expect(error()).toBe('Too short');
+      el.setCustomValidity('');
+      await el.updateComplete;
+      expect(error()).toBe('');
+    });
+
+    test('form.reset() removes a shown inline error', async () => {
+      const { el, form } = await inForm(html`<test-form-input required></test-form-input>`);
+      const error = () => el.shadowRoot!.querySelector('[part="error"]')!.textContent;
+      el.reportValidity();
+      await el.updateComplete;
+      expect(error()).not.toBe('');
+      form.reset();
+      await el.updateComplete;
+      expect(error()).toBe('');
     });
 
     test('setCustomValidity() sets a custom error until cleared', async () => {

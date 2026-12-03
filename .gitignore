@@ -10,7 +10,14 @@ storybook-static/
 *.tsbuildinfo
 test-results/
 playwright-report/
+# Playground framework output (apps/playground-*)
+.next/
+.nuxt/
+.output/
+.angular/
+next-env.d.ts
 .vitest-attachments/
+.vitest-reports/
 
 # Logs and local env
 *.log
@@ -22,3 +29,9 @@ playwright-report/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+# Docs size badge data, written by apps/docs/scripts/size-report.ts
+apps/docs/size-report.json
+
+# Vercel CLI project link and prebuilt output
+.vercel/

@@ -1106,7 +1106,7 @@ const [email, setEmail] = useState('');
 
 ### Angular (`@acme/ui-angular`)
 
-The proven pattern from Stencil's Angular output: a proxy **component whose selector is the custom element's own tag**. Angular creates `<ui-input>` (the real element), and the proxy forwards inputs to its properties. Angular then knows the tag, so `CUSTOM_ELEMENTS_SCHEMA` is not needed and templates stay type-checked.
+The proven pattern from Stencil's Angular output: a proxy **component whose selector is the custom element's own tag**. (Implemented as a directive with the same selector and the `UiInputComponent` name, with inputs listed in `inputs` and forwarded by a shared `proxyInputs()` helper instead of one setter each, to stay within 0.3 kB per component; see docs/contributing/adapters.md.) Angular creates `<ui-input>` (the real element), and the proxy forwards inputs to its properties. Angular then knows the tag, so `CUSTOM_ELEMENTS_SCHEMA` is not needed and templates stay type-checked.
 
 ```ts
 // generated/ui-input.ts
@@ -1888,7 +1888,7 @@ Performance is enforced by three automated measurements: bundle size per entry p
 ]
 ```
 
-- Per-component limits come from a `size` tier in the component's JSDoc (`@size simple|medium|complex`), so the generator writes the right budget.
+- Per-component limits come from a `size` tier in the component's JSDoc (`@size simple|medium|complex|grid`), so the generator writes the right budget: simple 1.5 KB, medium 4 KB, complex 8 KB (date picker, combobox) and grid 20 KB, which only the data grid core uses (PRD NFR-PERF).
 - `p0-runtime.js` imports every core module that any P0 component uses, so the 7 KB runtime budget covers what a real P0 page loads.
 - The size report also feeds the docs size badge (`size-report.json`).
 
@@ -1902,7 +1902,16 @@ Performance is enforced by three automated measurements: bundle size per entry p
 | `dialog-cycle-100` | Open and close 100 dialogs | ≤ 5% slower than `main` |
 | `grid-100k-scroll` | Scroll 100,000 × 20 grid for 5 s (Playwright trace, not Tachometer) | ≥ 58 fps average; no frame > 50 ms |
 
-Tachometer runs each benchmark against `main` and the PR in the same CI job and browser, so machine noise cancels out. A regression past the threshold fails the `quality-gates` job.
+Tachometer runs each benchmark against `main` and the PR in the same CI job and browser, so machine noise cancels out. A regression past the threshold fails the `quality-gates` job. Implementation (R-07, [benchmarks.md](../docs/contributing/benchmarks.md)): the benchmark list is data in `apps/benchmarks/src/benchmarks.ts`; a regression means the whole 95% confidence interval is past +5%; absolute budgets are reported but not blocking until R-10; the long-task rule is checked on the median run.
+
+**Competitor comparison** (`apps/benchmarks/compare`, every PR)
+
+The same harness also bundles and renders the equivalent components from Web Awesome, Shoelace and Material Web (exact versions pinned in `apps/benchmarks/package.json`, bumped deliberately; one package with the benchmarks, since apps may not depend on each other, §4). For each component it reports bundle size (esbuild, minified, brotli and gzip, theme CSS excluded for every library) and the median time to create, render and lay out 1,000 instances. Results go to the job summary and a sticky PR comment, with the change against `main` for every heliumui number.
+
+- Implementation (R-13, [benchmarks.md](../docs/contributing/benchmarks.md#competitor-comparison)): the component list is data (`apps/benchmarks/compare/src/components.ts`), render samples rotate through the libraries, "size above the tolerance" means brotli more than 1% larger, and the label is read live so a re-run picks it up. The sticky comment is posted by a `gh api` step with `GITHUB_TOKEN`; `quality-gates` is the only job with `pull-requests: write`.
+- Competitor numbers are report-only: their releases move on their own schedule.
+- A heliumui number that is worse than on `main` (size above the size-limit tolerance, render time more than 5% slower) fails `quality-gates` unless the PR carries the `perf-regression-accepted` label with a reason in the description.
+- Before GA (task R-14) the full suite runs for every comparable component and a typical page. Any metric where heliumui is not ahead is fixed or its gap explained, and the results are published on the docs site.
 
 **Runtime techniques** (lint rules or review checklist items)
 
@@ -2011,7 +2020,7 @@ Phase 1 waves overlap where their core modules allow. From week 13 the data grid
 | Spike | Question | Decides |
 | --- | --- | --- |
 | S1 | Lit vs Stencil: build Button and Select in both; compare size, DX, adapter output | Authoring library (PRD open question) |
-| S2 | Generate React, Angular and Vue adapters for Button and Input, including forms, and run them in the playgrounds | Adapter generator choices (section 15) |
+| S2 | Generate React, Angular and Vue adapters for Button and Input, including forms, and run them in the playgrounds | Adapter generator choices (section 15). Done: [s2-adapters.md](../docs/spikes/s2-adapters.md) |
 | S3 | Scoped registries with Lit in Chrome 146 and Safari 26 | Micro-frontend guidance (section 13) |
 | S4 | Anchor positioning inside Shadow DOM, nested auto popovers across shadow roots, toast-over-modal ordering | Overlay fallbacks (section 11) |
 | S5 | Trusted publishing dry run: `pnpm pack` + `npm publish` to a test scope from Actions | Release script (section 24) |
@@ -2080,12 +2089,12 @@ This design changes or sharpens seven PRD points; they need product sign-off at 
 **Open technical decisions** (owner: engineering lead; default applies if no decision by end of Phase 0)
 
 - [ ] Authoring library: Lit (default) or Stencil, from spike S1.
-- [ ] React wrapper generator: `@lit/react` + in-house generator (default) or `@wc-toolkit/react-wrappers`.
-- [ ] Data grid engine: in-house (default) or `@tanstack/table-core`, from spike S6.
+- [x] React wrapper generator: `@lit/react` + in-house generator (default) or `@wc-toolkit/react-wrappers`. Decided: default (P0-35, [adapters.md](../docs/contributing/adapters.md)).
+- [x] Data grid engine: in-house (default) or `@tanstack/table-core`, from spike S6. Decided: in-house ([ADR-008](../docs/adr/0008-in-house-data-grid-model-engine.md)).
 - [ ] Virtualiser: in-house controller (default) or `@lit-labs/virtualizer`.
 - [ ] Visual testing: self-hosted Vitest screenshots (default) or Chromatic.
 - [ ] Decorators: TypeScript experimental decorators (default) or standard decorators with `accessor`.
-- [ ] Minimum Angular version: 17 (default, decorator inputs) or raise to use signal inputs.
+- [x] Minimum Angular version: 17 (default, decorator inputs) or raise to use signal inputs. Default kept (P0-36): peer `>=17`, no signal inputs; built with Angular 21 because Angular 22 needs TypeScript 6.
 
 ## 30. Appendix: references
 

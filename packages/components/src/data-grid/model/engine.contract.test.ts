@@ -29,7 +29,15 @@ export const people: readonly Person[] = Object.freeze([
 
 export const personColumns: readonly ColumnDef<Person>[] = [
   { id: 'name', header: 'Name', field: 'name', filter: 'text' },
-  { id: 'age', header: 'Age', field: 'age', filter: 'number', width: 80, minWidth: 60, maxWidth: 120 },
+  {
+    id: 'age',
+    header: 'Age',
+    field: 'age',
+    filter: 'number',
+    width: 80,
+    minWidth: 60,
+    maxWidth: 120,
+  },
   { id: 'joined', header: 'Joined', field: 'joined', filter: 'date' },
   { id: 'team', header: 'Team', accessor: (p) => p.team.toUpperCase(), filter: 'set' },
   { id: 'active', header: 'Active', field: 'active' },
@@ -69,13 +77,22 @@ export function describeGridEngine(name: string, engine: GridEngine): void {
         const m = model();
         m.setSort([{ id: 'name', direction: 'asc' }]);
         expect(m.getSortedRows().map((p) => p.name)).toEqual([
-          'Ada', 'bob', 'Cleo', 'Dan', 'Eve', 'item 2', 'item 10',
+          'Ada',
+          'bob',
+          'Cleo',
+          'Dan',
+          'Eve',
+          'item 2',
+          'item 10',
         ]);
       });
 
       test('sorts booleans and accessor values', () => {
         const m = model();
-        m.setSort([{ id: 'active', direction: 'asc' }, { id: 'team', direction: 'desc' }]);
+        m.setSort([
+          { id: 'active', direction: 'asc' },
+          { id: 'team', direction: 'desc' },
+        ]);
         expect(ids(m.getSortedRows())).toBe('begdfac');
       });
 
@@ -88,8 +105,9 @@ export function describeGridEngine(name: string, engine: GridEngine): void {
           { id: 'name', direction: 'asc' },
         ]);
         expect(ids(m.getSortedRows())).toBe('bdgfaec');
+        // Age ties are now ordered by name descending: Dan before bob, "item 10" before "item 2".
         m.toggleSort('name', true);
-        expect(ids(m.getSortedRows())).toBe('bdfgaec'.replace('fg', 'fg'));
+        expect(ids(m.getSortedRows())).toBe('dbfgaec');
         expect(m.getState().sort[1]).toEqual({ id: 'name', direction: 'desc' });
         m.toggleSort('name', true);
         expect(m.getState().sort).toEqual([{ id: 'age', direction: 'asc' }]);
@@ -104,16 +122,26 @@ export function describeGridEngine(name: string, engine: GridEngine): void {
         m.toggleSort('id');
         m.toggleSort('nope');
         expect(m.getState().sort).toEqual([]);
-        m.setSort([{ id: 'id', direction: 'desc' }, { id: 'nope', direction: 'asc' }]);
+        m.setSort([
+          { id: 'id', direction: 'desc' },
+          { id: 'nope', direction: 'asc' },
+        ]);
         expect(m.getSortedRows()).toBe(m.getFilteredRows());
       });
 
       test('uses a column sortFn', () => {
         const byLength = vi.fn((a: unknown, b: unknown) => String(a).length - String(b).length);
-        const columns = personColumns.map((c) => (c.id === 'name' ? { ...c, sortFn: byLength } : c));
+        const columns = personColumns.map((c) =>
+          c.id === 'name' ? { ...c, sortFn: byLength } : c,
+        );
         const m = model({ columns });
         m.setSort([{ id: 'name', direction: 'desc' }]);
-        expect(m.getSortedRows().map((p) => p.name).slice(0, 2)).toEqual(['item 10', 'item 2']);
+        expect(
+          m
+            .getSortedRows()
+            .map((p) => p.name)
+            .slice(0, 2),
+        ).toEqual(['item 10', 'item 2']);
         expect(byLength).toHaveBeenCalled();
       });
     });
@@ -122,8 +150,7 @@ export function describeGridEngine(name: string, engine: GridEngine): void {
       test('text filter: case-insensitive contains, equals, startsWith, endsWith', () => {
         const m = model();
         m.setFilter({ id: 'name', type: 'text', value: 'E' });
-        expect(ids(m.getSortedRows())).toBe('ce'.replace('ce', 'ce') && ids(m.getSortedRows()));
-        expect(ids(m.getSortedRows())).toBe('ceefg'.replace('ceefg', 'cefg'));
+        expect(ids(m.getSortedRows())).toBe('cefg');
         m.setFilter({ id: 'name', type: 'text', value: 'BOB', op: 'equals' });
         expect(ids(m.getSortedRows())).toBe('b');
         m.setFilter({ id: 'name', type: 'text', value: 'item', op: 'startsWith' });
@@ -190,14 +217,18 @@ export function describeGridEngine(name: string, engine: GridEngine): void {
         const m = model({ columns });
         m.setFilter({ id: 'team', type: 'text', value: 'ignored' });
         expect(ids(m.getSortedRows())).toBe('be');
-        expect(filterFn).toHaveBeenCalledWith('web', { id: 'team', type: 'text', value: 'ignored' }, people[1]);
+        expect(filterFn).toHaveBeenCalledWith(
+          'web',
+          { id: 'team', type: 'text', value: 'ignored' },
+          people[1],
+        );
       });
 
       test('filters then sorts', () => {
         const m = model();
         m.setFilter({ id: 'team', type: 'set', values: ['WEB', 'DATA'] });
         m.setSort([{ id: 'age', direction: 'desc' }]);
-        expect(ids(m.getSortedRows())).toBe('efbd'.replace('efbd', 'efbd'));
+        expect(ids(m.getSortedRows())).toBe('efbd');
       });
     });
 
@@ -284,11 +315,15 @@ export function describeGridEngine(name: string, engine: GridEngine): void {
 
     describe('columns', () => {
       test('order, visibility and pinning (definition and state)', () => {
-        const columns = personColumns.map((c) => (c.id === 'id' ? { ...c, pinned: 'start' as const } : c));
+        const columns = personColumns.map((c) =>
+          c.id === 'id' ? { ...c, pinned: 'start' as const } : c,
+        );
         const m = model({ columns });
         const layoutIds = () => {
           const l = m.getColumnLayout();
-          return [l.start, l.center, l.end].map((part) => part.map((c) => c.id).join(',')).join(' | ');
+          return [l.start, l.center, l.end]
+            .map((part) => part.map((c) => c.id).join(','))
+            .join(' | ');
         };
         expect(layoutIds()).toBe('id | name,age,joined,team,active | ');
         m.moveColumn('team', 0);
@@ -298,7 +333,12 @@ export function describeGridEngine(name: string, engine: GridEngine): void {
         m.setColumnPinned('id', false);
         m.setColumnVisible('joined', true);
         expect(m.getColumnLayout().all.map((c) => c.id)).toEqual([
-          'team', 'name', 'age', 'joined', 'id', 'active',
+          'team',
+          'name',
+          'age',
+          'joined',
+          'id',
+          'active',
         ]);
       });
 
@@ -349,12 +389,16 @@ export function describeGridEngine(name: string, engine: GridEngine): void {
       }));
       const m = model({ rows });
       m.setFilter({ id: 'age', type: 'number', min: 50 });
-      m.setSort([{ id: 'age', direction: 'desc' }, { id: 'name', direction: 'asc' }]);
+      m.setSort([
+        { id: 'age', direction: 'desc' },
+        { id: 'name', direction: 'asc' },
+      ]);
       const sorted = m.getSortedRows();
       expect(sorted).toHaveLength(50_000);
       expect(sorted[0]!.age).toBe(99);
       expect(sorted.at(-1)!.age).toBe(50);
-      for (let i = 1; i < sorted.length; i++) expect(sorted[i - 1]!.age! >= sorted[i]!.age!).toBe(true);
+      for (let i = 1; i < sorted.length; i++)
+        expect(sorted[i - 1]!.age! >= sorted[i]!.age!).toBe(true);
     });
   });
 }

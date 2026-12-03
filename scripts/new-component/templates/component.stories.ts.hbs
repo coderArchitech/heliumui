@@ -1,0 +1,23 @@
+// Storybook stories for ui-{{name}} (TDD §22). Args, controls and API tables come from the
+// Custom Elements Manifest; follow the storybook-stories skill
+// (.claude/skills/storybook-stories/SKILL.md) to cover every variant and state.
+import type { Meta, StoryObj } from '@storybook/web-components-vite';
+import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
+import { html } from 'lit';
+
+import './define.js';
+
+const { args, argTypes, template } = getStorybookHelpers('ui-{{name}}');
+
+const meta: Meta = {
+  title: 'Experimental/{{title name}}',
+  component: 'ui-{{name}}',
+  args,
+  argTypes,
+  render: (a) => template(a, html`{{title name}} content`),
+};
+export default meta;
+
+type Story = StoryObj;
+
+export const Default: Story = {};

@@ -6,12 +6,13 @@
  * | --- | --- |
  * | `@status experimental\|beta\|stable` | `status` |
  * | `@since <version>` | `since` |
- * | `@size simple\|medium\|complex` | `size` (size-limit tier, TDD §25) |
+ * | `@size simple\|medium\|complex\|grid` | `size` (size-limit tier, TDD §25) |
  * | `@model <prop> <event>` | `model: { property, event }` |
  * | `@reserve <declarations>` | `reserve` (the `:not(:defined)` rule in `styles/global.css`, TDD §9) |
  * | `export const xKeyboard = [...] satisfies KeyboardMap` | `keyboardMap: { name, module, entries }` (TDD §12) |
  * | `@keyboard <exportName>` | picks the keyboard map when a module exports several, or one from another module |
  * | `define('ui-x', UiX)` from `@heliumui/core/define` | a `custom-element-definition` export (the analyzer only knows `customElements.define`) |
+ * | `extends FormAssociated(...)` | the mixin's public members and attributes, marked `inheritedFrom` (`form-associated-api.ts`) |
  *
  * The plugin records values as written. `completeness.ts` validates them.
  *
@@ -22,6 +23,7 @@ import type { JavaScriptModule } from 'custom-elements-manifest/schema.js';
 
 import { resolveModuleOrPackageSpecifier } from '@custom-elements-manifest/analyzer/src/utils/index.js';
 
+import { addFormAssociatedApi, usesFormAssociated } from './form-associated-api.ts';
 import type { ElementDoc, KeyboardEntryDoc, KeyboardMapDoc, Manifest } from './types.ts';
 
 type Ts = typeof TS;
@@ -195,6 +197,7 @@ export function heliumuiTagsPlugin(options: HeliumTagsOptions = {}) {
       for (const mod of customElementsManifest.modules) {
         for (const decl of mod.declarations ?? []) {
           const klass = decl as ElementDoc;
+          if (klass.kind === 'class' && usesFormAssociated(klass)) addFormAssociatedApi(klass);
           const ref = keyboardRefs.get(klass);
           if (!ref || klass.keyboardMap) continue;
           const match = allMaps.find((m) => m.name === ref);

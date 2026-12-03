@@ -7,7 +7,10 @@
 import type { SelectionMode, SelectionState } from './types.js';
 
 /** Empty selection. */
-export const NO_SELECTION: SelectionState = Object.freeze({ mode: 'some', keys: new Set<string>() });
+export const NO_SELECTION: SelectionState = Object.freeze({
+  mode: 'some',
+  keys: new Set<string>(),
+});
 
 /** `true` when the row with `key` is selected. */
 export function isKeySelected(selection: SelectionState, key: string): boolean {
@@ -42,5 +45,7 @@ export function selectKey(
  * Number of selected rows. `total` is needed for the `all` form (rows in the result set).
  */
 export function selectedCount(selection: SelectionState, total: number): number {
-  return selection.mode === 'some' ? selection.keys.size : Math.max(0, total - selection.except.size);
+  return selection.mode === 'some'
+    ? selection.keys.size
+    : Math.max(0, total - selection.except.size);
 }

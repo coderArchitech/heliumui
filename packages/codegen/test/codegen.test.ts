@@ -149,7 +149,7 @@ describe('JSDoc completeness check', () => {
       `@tag "ui-broken" does not match define('ui-broken-other', UiBroken).`,
       '@status "alpha" must be one of experimental, beta, stable.',
       '@since "next" is not a version.',
-      '@size "huge" must be one of simple, medium, complex.',
+      '@size "huge" must be one of simple, medium, complex, grid.',
       'public field "undocumented" has no JSDoc description.',
       'public method "focusFirst" has no JSDoc description.',
       'attribute "undocumented" has no description.',
@@ -174,7 +174,11 @@ describe('JSDoc completeness check', () => {
       'missing @status (experimental | beta | stable).',
     ],
     ['@since', (el: ElementDoc) => delete el.since, 'missing @since <version>.'],
-    ['@size', (el: ElementDoc) => delete el.size, 'missing @size (simple | medium | complex).'],
+    [
+      '@size',
+      (el: ElementDoc) => delete el.size,
+      'missing @size (simple | medium | complex | grid).',
+    ],
     [
       '@model',
       (el: ElementDoc) => delete el.model,

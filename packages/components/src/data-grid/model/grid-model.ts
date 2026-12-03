@@ -126,7 +126,8 @@ export class GridModel<Row> {
   #rows: readonly Row[];
   #state: GridState;
   #serverRange: RowRange | null = null;
-  #selectAll: { rows: readonly Row[]; selection: GridState['selection']; result: SelectAllState } | undefined;
+  #selectAll:
+    { rows: readonly Row[]; selection: GridState['selection']; result: SelectAllState } | undefined;
 
   constructor(options: GridModelOptions<Row>) {
     this.mode = options.dataSource ? 'server' : 'client';
@@ -242,7 +243,10 @@ export class GridModel<Row> {
   /** Current page. In server mode `rows` holds `undefined` for rows still loading. */
   getPage(): PageSlice<Row | undefined> {
     if (!this.#server) return this.#pipeline.page(this.getSortedRows(), this.#state.pagination);
-    const { start, end, pageIndex, pageCount } = pageRange(this.#server.status.total, this.#state.pagination);
+    const { start, end, pageIndex, pageCount } = pageRange(
+      this.#server.status.total,
+      this.#state.pagination,
+    );
     const rows: (Row | undefined)[] = [];
     for (let i = start; i < end; i++) rows.push(this.#server.getRow(i));
     return { rows, start, pageIndex, pageCount };
@@ -303,13 +307,16 @@ export class GridModel<Row> {
 
   /** Adds or replaces the filter for `filter.id`. */
   setFilter(filter: ColumnFilter): void {
-    this.setState(({ filters }) => ({ filters: [...filters.filter((f) => f.id !== filter.id), filter] }));
+    this.setState(({ filters }) => ({
+      filters: [...filters.filter((f) => f.id !== filter.id), filter],
+    }));
   }
 
   /** Removes the filter on column `id`, if any. */
   removeFilter(id: string): void {
     const filters = this.#state.filters;
-    if (filters.some((f) => f.id === id)) this.setState({ filters: filters.filter((f) => f.id !== id) });
+    if (filters.some((f) => f.id === id))
+      this.setState({ filters: filters.filter((f) => f.id !== id) });
   }
 
   /** Replaces the filter model. */
@@ -326,7 +333,9 @@ export class GridModel<Row> {
 
   /** Selects, deselects or (without `selected`) toggles a row, following `selectionMode`. */
   toggleRowSelected(key: string, selected?: boolean): void {
-    this.setState({ selection: selectKey(this.#state.selection, this.selectionMode, key, selected) });
+    this.setState({
+      selection: selectKey(this.#state.selection, this.selectionMode, key, selected),
+    });
   }
 
   /**
@@ -413,7 +422,9 @@ export class GridModel<Row> {
   /** Shows or hides a column. */
   setColumnVisible(id: string, visible: boolean): void {
     if ((this.#state.columnVisibility[id] !== false) === visible) return;
-    this.setState(({ columnVisibility }) => ({ columnVisibility: { ...columnVisibility, [id]: visible } }));
+    this.setState(({ columnVisibility }) => ({
+      columnVisibility: { ...columnVisibility, [id]: visible },
+    }));
   }
 
   /** Pins a column to the start or end, or unpins it (`false`). */

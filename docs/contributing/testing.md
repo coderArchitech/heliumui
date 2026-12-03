@@ -4,9 +4,9 @@ One root [`vitest.config.ts`](../../vitest.config.ts) (Vitest 4, TDD §21) with 
 
 | Project | Runs | Files |
 | --- | --- | --- |
-| `node` | Pure logic, no DOM | `packages/codegen/**/*.test.ts`, `packages/{core,components}/src/**/*.node.test.ts`, `packages/components/src/data-grid/model/**/*.test.ts` |
+| `node` | Pure logic, no DOM | `packages/codegen/**/*.test.ts`, `packages/{core,components}/src/**/*.node.test.ts`, `packages/components/src/data-grid/model/**/*.test.ts`, `scripts/**/*.test.ts` (the `new:component` generator), `apps/docs/{blocks,scripts}/**/*.test.ts` (doc block helpers, MDX check) |
 | `browser` | Components, core and the test helpers in real Chromium, Firefox and WebKit (`@vitest/browser-playwright`) | `packages/{core,components}/src/**/*.test.ts` (minus `*.node.test.ts`), `tools/test/**/*.test.ts` |
-| `storybook` | Every story as a test | Not added yet: commented out in the config until `apps/docs` exists (P0-40) |
+| `storybook` | Every story as a test in Chromium: renders, `play` passes, no axe violations (`@storybook/addon-vitest` plugin) | `apps/docs/docs/**/*.mdx`, `apps/docs/stories/**/*.stories.ts`, `packages/components/src/**/*.stories.ts` (from `apps/docs/.storybook/main.ts`); see [docs-site.md](docs-site.md) |
 
 Coverage: istanbul, `packages/*/src/**/*.ts`, thresholds 90% lines and 85% branches. It only runs with `--coverage`.
 
@@ -18,6 +18,7 @@ Coverage: istanbul, `packages/*/src/**/*.ts`, thresholds 90% lines and 85% branc
 | `pnpm vitest --project=browser` | All browser tests in all three engines |
 | `pnpm vitest --project=browser --browser=chromium packages/core/src/define.test.ts` | Fast loop |
 | `pnpm vitest --project=node` | Node tests |
+| `pnpm vitest --project=storybook` | Stories as tests (`STORYBOOK_THEME=dark` for another theme; `PW_CHROMIUM_PATH` for a local Chromium) |
 | `pnpm vitest run --coverage` | Everything, with coverage thresholds |
 
 First run on a new machine: `pnpm exec playwright install chromium firefox webkit`.
@@ -61,3 +62,29 @@ TDD §4 says no package may depend on or import `tools/*`, but TDD §21 has pack
 ## Running the whole suite
 
 `pnpm test` runs turbo with `--concurrency=1`. Core, `@heliumui/ui` and codegen each start Vitest from the root config, which launches Chromium, Firefox and WebKit; several of those runs at once crashed the browser processes on Windows (`0xC0000409`, "Browser connection was closed"). Running the packages one at a time is reliable. Revisit when CI (P0-44) shards browser tests per engine.
+
+## Cross-framework e2e (Playwright)
+
+TDD §15 and §21; task P0-43. The scenario contract (routes, test IDs) is in [`e2e/README.md`](../../e2e/README.md).
+
+| Path | What |
+| --- | --- |
+| `apps/playground-react` | Vite with React 19 (`dist/react19`) and React 18 (`vite build --mode react18`, aliasing `react`/`react-dom` to the `react18`/`react-dom18` npm aliases), plus a Next.js App Router build (`.next/`) of the same `src/PilotForm.tsx` |
+| `apps/playground-angular` | Angular 21 standalone app, OnPush; `dist/zoneless` (default) and `dist/zone` (`ng build -c zone`: `zone.js` polyfill and `provideZoneChangeDetection`) |
+| `apps/playground-vue` | Vite (`dist/`) and Nuxt 4 SSR (`.output/`) builds of the same `src/PilotForm.vue` |
+| `apps/playground-html` | No build: raw tags, the CDN autoloader, served with the TDD §26 CSP (Trusted Types) |
+| `e2e/playgrounds.ts` | Projects, ports and serve commands; `node e2e/playgrounds.ts serve <project>` serves one |
+| `e2e/playwright.config.ts` | One project per playground build; starts only the selected projects' servers |
+| `e2e/fixtures.ts` | Fails a test on any console error or page error; `pilot` fixture opens the scenario |
+| `e2e/serve.ts` | Static server for Angular and HTML (SPA fallback, headers, mounts, CSP report collection) |
+
+```sh
+pnpm turbo run build --filter=./apps/playground-*...   # build the playgrounds and what they use
+pnpm e2e                                               # every project
+pnpm e2e --project=react19 e2e/input-form.spec.ts       # one project, one spec
+PW_CHROMIUM_PATH=/path/to/chromium pnpm e2e             # a local Chromium (no `playwright install`)
+```
+
+Projects: `react19`, `react18`, `next`, `angular` (Zone.js), `angular-zoneless`, `vue`, `nuxt`, `html-cdn`. Deviations from TDD §21: Next.js lives in `playground-react` and Nuxt in `playground-vue` (as the playwright-e2e skill lays them out), and `nuxt` is a project of its own. Builds are served from production output (`vite preview`, `next start`, the Nitro server, `e2e/serve.ts`), not dev servers.
+
+`checkbox-form.spec.ts` and `input-form.spec.ts` check that the inline error clears while the control still has focus (S2 report, finding 5, fixed in `FormAssociated`), and the specs submit with a real click right after fixing a field, which a late error removal (layout shift) used to swallow.
