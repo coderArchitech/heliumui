@@ -81,7 +81,8 @@ describe('ui-input', () => {
       expect(input.minLength).toBe(3);
       expect(input.maxLength).toBe(20);
       expect(input.pattern).toBe('.+@.+');
-      expect(input.autocomplete).toBe('email');
+      // The attribute, not the IDL property: Firefox reports `autocomplete` as '' on a read-only input.
+      expect(input.getAttribute('autocomplete')).toBe('email');
       expect(input.readOnly).toBe(true);
       expect(el.getAttribute('maxlength')).toBe('20');
     });

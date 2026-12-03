@@ -3,7 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "^codegen"],
       "env": ["NEXT_TELEMETRY_DISABLED"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     }

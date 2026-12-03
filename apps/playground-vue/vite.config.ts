@@ -6,6 +6,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [vue({ template: { compilerOptions: { isCustomElement } } })],
   build: { outDir: 'dist', emptyOutDir: true },
-  preview: { port: 4206, strictPort: true },
+  // Bind IPv4 explicitly: in the CI container `localhost` resolves to ::1 and Playwright waits on 127.0.0.1.
+  preview: { host: '127.0.0.1', port: 4206, strictPort: true },
   server: { port: 4206 },
 });

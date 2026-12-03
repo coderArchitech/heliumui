@@ -22,7 +22,8 @@ export default defineConfig(({ mode }) => {
         : [],
     },
     build: { outDir: react18 ? 'dist/react18' : 'dist/react19', emptyOutDir: true },
-    preview: { port: react18 ? 4202 : 4201, strictPort: true },
+    // Bind IPv4 explicitly: in the CI container `localhost` resolves to ::1 and Playwright waits on 127.0.0.1.
+    preview: { host: '127.0.0.1', port: react18 ? 4202 : 4201, strictPort: true },
     server: { port: 4201 },
   };
 });
