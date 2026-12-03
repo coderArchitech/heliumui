@@ -1,0 +1,92 @@
+# Spike S5 (TDD §24, task P0-09): trusted-publishing dry run. Manual only.
+#
+# 1. `pack`: builds, packs every public @heliumui/* package with `pnpm pack`, verifies the
+#    tarballs (scripts/pack-check.ts) and runs `npm publish <tarball> --dry-run` on each. This
+#    is the exact sequence tools/release.ts (R-01) runs for real. No secrets, no registry writes.
+# 2. `canary` (only with `publish: true`): publishes a throwaway package,
+#    `<scope>/trusted-publishing-canary@0.0.0-spike.<run>`, with npm trusted publishing (OIDC,
+#    no NPM_TOKEN) and provenance, then checks the provenance attestation on the registry.
+#    Before the first run a person must (docs/spikes/s5-trusted-publishing.md):
+#      - create the scope on npmjs.com and publish the canary once by hand (npm only lets you
+#        add a trusted publisher to a package that exists);
+#      - add this repository, this workflow file (publish-dry-run.yml) and the environment
+#        `npm-spike` as the canary's trusted publisher;
+#      - create the `npm-spike` environment in the repository settings (required reviewers).
+name: Publish dry run
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Also publish the canary package to the test scope (needs the npm setup above)
+        type: boolean
+        default: false
+      scope:
+        description: Test scope for the canary (an npm scope you own, with the @)
+        type: string
+        default: "@heliumui-spike"
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TURBO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - name: Pack and verify tarballs, npm publish --dry-run
+        run: node scripts/pack-check.ts --out pack --npm-dry-run --tag spike | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tarballs
+          path: pack/
+          retention-days: 7
+
+  canary:
+    if: inputs.publish
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm-spike
+    permissions:
+      contents: read
+      id-token: write # OIDC token for npm trusted publishing and provenance
+    env:
+      SCOPE: ${{ inputs.scope }}
+      VERSION: 0.0.0-spike.${{ github.run_number }}
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later. Pinned; bump deliberately.
+      - run: npm install --global npm@11.21.3
+      - name: Write the canary package
+        run: |
+          mkdir canary && cd canary
+          cat > package.json <<EOF
+          {
+            "name": "$SCOPE/trusted-publishing-canary",
+            "version": "$VERSION",
+            "description": "Throwaway package for the heliumui trusted-publishing spike (S5). Do not use.",
+            "license": "MIT",
+            "repository": { "type": "git", "url": "git+https://github.com/${{ github.repository }}.git" }
+          }
+          EOF
+          echo 'export {};' > index.js
+      # No NODE_AUTH_TOKEN: npm exchanges the GitHub OIDC token itself and adds provenance.
+      - name: npm publish (trusted publishing)
+        working-directory: canary
+        run: npm publish --access public --tag spike
+      - name: Check the provenance attestation
+        run: |
+          sleep 10
+          npm view "$SCOPE/trusted-publishing-canary@$VERSION" dist.attestations --json | tee attestations.json
+          grep -q '"provenance"' attestations.json

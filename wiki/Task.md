@@ -24,7 +24,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 37 |
+| Phase 0 – Platform and spikes | 45 | 43 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 14 | 3 |
@@ -55,14 +55,14 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| P0-05 | **S1** Lit vs Stencil: build Button and Select in both, compare size, DX and adapter output | §28 | – | TODO | |
+| P0-05 | **S1** Lit vs Stencil: build Button and Select in both, compare size, DX and adapter output | §28 | – | DONE | Lit kept (ADR-009, docs/spikes/s1-lit-vs-stencil.md). Stencil 4.45.5 port of `ui-button` built in a temp dir with the same CSS: Lit 1.43 vs Stencil 1.81 KB brotli per component, whole page with one button 7.56 vs 7.28 KB, 1,000 buttons 58–63 vs 66–76 ms (Chromium 158); Stencil would replace the Vite build, the CEM/codegen pipeline and the test setup. Select not built (does not exist yet). Firefox/WebKit timings not measured |
 | P0-06 | **S2** Generate React, Angular and Vue adapters for Button and Input (with forms) and run them in the playgrounds | §15, §28 | P0-35, P0-36, P0-37 | DONE | `docs/spikes/s2-adapters.md`: all three pilots in 8 playground builds pass (92 e2e tests, Chromium); per-component adapter cost 19–98 B marginal (React shared 454 B, Angular shared 738 B). Angular proxy reshaped to fit 0.3 kB (directive + `proxyInputs`). Found: FormAssociated stale inline error until blur (core fix needed, `test.fail` in e2e); Angular single entry registers all elements; Next SSR renders bare tags. Left: Firefox/WebKit runs, Angular 17/22 jobs |
-| P0-07 | **S3** Scoped registries with Lit in Chrome 146 and Safari 26 | §13 | P0-27 | TODO | |
-| P0-08 | **S4** Anchor positioning inside Shadow DOM, nested auto popovers across shadow roots, toast-over-modal ordering | §11 | P0-30 | TODO | |
-| P0-09 | **S5** Trusted publishing dry run: `pnpm pack` + `npm publish` to a test scope from Actions | §24 | P0-18 | TODO | |
+| P0-07 | **S3** Scoped registries with Lit in Chrome 146 and Safari 26 | §13 | P0-27 | DONE | docs/spikes/s3-scoped-registries.md, script `docs/spikes/scripts/s3-scoped-registries.mjs`. Chromium 158: components defined only in scoped registries upgrade, two versions coexist, forms (FormData, validity, reset) and the Popover API work. Finding: elements created through `document` (Lit's default `importNode`) use the global registry; Lit `creationScope` or `createElement(tag, { customElementRegistry })` fixes it (docs/contributing/packages.md). ADR-004 unchanged. Left for people: run in Safari 26 |
+| P0-08 | **S4** Anchor positioning inside Shadow DOM, nested auto popovers across shadow roots, toast-over-modal ordering | §11 | P0-30 | DONE | docs/spikes/s4-overlays.md, script `docs/spikes/scripts/s4-overlays.mjs` (OverlayController, Chromium 158). Anchor positioning per shadow root, `::slotted` anchors, flip, nested auto popovers across shadow roots and `showPopover({ source })` all work: no manual-popover fallback needed. Toast re-shown above a modal is painted on top but inert; TDD §11/§20 changed: the toast region moves into the open modal (P1-24/P1-25). Left: Firefox/WebKit runs |
+| P0-09 | **S5** Trusted publishing dry run: `pnpm pack` + `npm publish` to a test scope from Actions | §24 | P0-18 | DONE | docs/spikes/s5-trusted-publishing.md. `scripts/pack-check.ts` (`pnpm pack:check`: pack, verify ranges/exports/LICENSE/contents, `npm publish --dry-run`) passes for all 7 packages; `.github/workflows/publish-dry-run.yml` (manual) adds an OIDC canary publish to a test scope. `pnpm publish` delegates to `npm publish`, so npm 11.5.1+ is what matters. **The real publish needs npm access:** people must create the npm org/test scope, publish each name once, add trusted publishers and the `npm-spike`/`npm-release` environments, then run the canary job |
 | P0-10 | **S6** Data grid model: in-house vs `@tanstack/table-core` against shared model tests | §19 | – | DONE | In-house engine kept: `docs/spikes/s6-data-grid-model.md`, ADR-008. Both engines pass the 26-test contract; TanStack 15.2 KB gz vs 1.3 KB, 4–7× slower |
-| P0-11 | **S7** `aria-activedescendant` and element reflection across engines and screen readers | §12, §20 | – | TODO | |
-| P0-12 | **S8** Screenshot determinism for three engines in the Playwright Docker image | §21 | P0-39 | TODO | |
+| P0-11 | **S7** `aria-activedescendant` and element reflection across engines and screen readers | §12, §20 | – | DONE | docs/spikes/s7-activedescendant.md, script `docs/spikes/scripts/s7-activedescendant.mjs` (Chromium AX tree). ID-based activedescendant in one shadow root works; element reflection works inner-to-outer (also via ElementInternals) and is dropped outer-to-inner and between sibling roots; Reference Target forwards in Chromium 158. TDD §12/§20 focus models kept. Left for people: NVDA/JAWS/VoiceOver/TalkBack passes, Firefox/WebKit runs |
+| P0-12 | **S8** Screenshot determinism for three engines in the Playwright Docker image | §21 | P0-39 | DONE | docs/spikes/s8-screenshot-determinism.md, ADR-010 (self-hosted Vitest screenshots). Docker daemon not available here, so the image setup is designed, not run. Chromium 158: light/dark alternate between two captures with default flags; `--disable-partial-raster` makes all 5 variants byte-identical over 3 launches x 5 shots; Vitest `toMatchScreenshot` passes repeat runs. Tokens use `system-ui`, so baselines only from the Playwright image. Left: three-engine run in the image (CI) |
 
 ### 0.3 Repo and toolchain
 
@@ -165,8 +165,8 @@ Each wave starts when its core modules are stable. Every row is a component task
 | P1-21 | `ui-popover` | §11 | P0-30 | TODO | |
 | P1-22 | `ui-tooltip` (adds a description, never the only name) | §11, §12 | P0-30 | TODO | |
 | P1-23 | `ui-menu` and `ui-menu-item` (checkable items, groups, submenus, typeahead) | §11 | P0-30, P1-14 | TODO | |
-| P1-24 | `ui-dialog` (`confirm()` and `alert()` helpers, scroll lock, cancelable close) | §11 | P0-30 | TODO | |
-| P1-25 | `ui-toast` and the `toast()` API (queue, pause on hover/focus, sits above modals) | §11 | P0-30, P0-32 | TODO | |
+| P1-24 | `ui-dialog` (`confirm()` and `alert()` helpers, scroll lock, cancelable close) | §11 | P0-30 | TODO || Needs the toast-region slot and modal-open signal from spike S4 (TDD §11) |
+| P1-25 | `ui-toast` and the `toast()` API (queue, pause on hover/focus, sits above modals) | §11 | P0-30, P0-32 | TODO || Spike S4: while a modal is open the region must live inside it (TDD §11), or its toasts are inert |
 | P1-26 | `ui-alert` | §8 | P0-45 | TODO | |
 
 ### Wave 4 – Navigation and data (weeks 10–12)

@@ -103,6 +103,12 @@ Components (later) import `DEV` from `@heliumui/core/env`, as the TDD shows.
 
 Every `define()` call adds `ctor.version` to `globalThis[Symbol.for('heliumui.ui.versions')]` (a `Set`), including calls that are ignored, so the set shows every copy of the library that loaded. The symbol is exported as `VERSION_REGISTRY`.
 
+### Scoped registries
+
+Spike S3 ([report](../spikes/s3-scoped-registries.md)) confirmed that components defined only in a scoped `CustomElementRegistry` work, including forms and the Popover API. `define()` and `defineWithPrefix()` always use the global registry; for a scoped one, call `registry.define('ui-button', class extends UiButton {})` with the class-only entry (`@heliumui/ui/button/class`).
+
+What decides the registry is how the element is created. Markup parsed into the scoped shadow root (`innerHTML`, `setHTMLUnsafe`) and `document.createElement(tag, { customElementRegistry })` use the scoped registry. `document.createElement(tag)` and `document.importNode()` (Lit's default template cloning, and most frameworks) use the global one, so the element stays undefined. With Lit, pass `creationScope: { importNode: (node, deep) => document.importNode(node, { selfOnly: !deep, customElementRegistry }) }` in the render options, or use `@lit-labs/scoped-registry-mixin`. Put this in the micro-frontend guide when the docs site gets one.
+
 ## Dependency rules
 
 `pnpm lint` runs [`tools/check-deps`](../../tools/check-deps) over every workspace package. It enforces TDD §4:
