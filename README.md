@@ -73,7 +73,7 @@ npm install @heliumui/ui @heliumui/tokens
 npm install @heliumui/react      # or @heliumui/angular, @heliumui/vue
 ```
 
-`@heliumui/ui` brings `lit` and `@heliumui/core` with it. `@heliumui/tokens` holds the theme CSS; components fall back to built-in values without it, but they will not follow your theme.
+`@heliumui/ui` brings `lit` and `@heliumui/core` with it. `@heliumui/tokens` holds the theme CSS. It is a separate install, but load one of its CSS files: the components take their colours, spacing and sizes from its custom properties and have no built-in theme.
 
 ### Using the packages before they are published
 
@@ -243,7 +243,7 @@ Details: [packages/tokens](packages/tokens/README.md).
 - Keyboard maps follow the APG patterns, are exported as data (`buttonKeyboard`, `inputKeyboard`, `checkboxKeyboard`) and are tested key by key.
 - Validation errors appear only after interaction or a submit attempt (`:state(user-invalid)`) and are announced through a polite live region.
 - Styles use CSS logical properties only, so `dir="rtl"` works without extra CSS; direction-implying glyphs mirror.
-- Built-in strings come from a translation registry (`registerTranslation()` in `@heliumui/core`), selected by the nearest `lang` attribute. Formatting uses the browser's `Intl` APIs, so no locale data ships.
+- Built-in strings come from a translation registry (`registerTranslation()` in `@heliumui/core`), selected by the nearest `lang` attribute. The current three components have no built-in strings; later ones (dialog, pagination, date picker) use the registry. Formatting uses the browser's `Intl` APIs, so no locale data ships.
 - Still to do before 1.0: manual NVDA and VoiceOver passes and accessibility sign-off for each component (Definition of Done).
 
 ## Packages

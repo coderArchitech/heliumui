@@ -1,0 +1,97 @@
+# @heliumui/ui
+
+Framework-agnostic `ui-*` web components built on [Lit](https://lit.dev): small, fast, form-associated and accessible. They work in plain HTML, React, Angular, Vue, Svelte or any other framework.
+
+> **Pre-release.** This package is at `0.0.0` and not published to npm yet; the components are `@status beta` and their API may change before 1.0. To use it today, build it from the [heliumui repository](https://github.com/coderArchitech/heliumui#using-the-packages-before-they-are-published).
+
+## Install
+
+```sh
+npm install @heliumui/ui @heliumui/tokens
+```
+
+Dependencies: `lit` and `@heliumui/core` (installed with it). Also install `@heliumui/tokens` and load one of its CSS files: the components read their colours, spacing, sizes and motion from its custom properties and have no built-in theme.
+
+## Use
+
+```ts
+import '@heliumui/tokens/all.css'; // theme tokens (light, dark, high contrast, densities)
+import '@heliumui/ui/styles/global.css'; // hides elements until defined and reserves their size
+import '@heliumui/ui/input'; // defines <ui-input>
+import '@heliumui/ui/checkbox'; // defines <ui-checkbox>
+import '@heliumui/ui/button'; // defines <ui-button>
+```
+
+```html
+<form>
+  <ui-input label="Email" type="email" name="email" hint="We never share it." required clearable></ui-input>
+  <ui-checkbox label="Accept terms" name="terms" required></ui-checkbox>
+  <ui-button type="submit" variant="primary">Submit</ui-button>
+</form>
+```
+
+The inputs are form-associated custom elements: their values appear in `FormData`, they validate with the browser's constraint validation, and they follow `form.reset()` and `<fieldset disabled>`. They fire native `input` and `change` events, only on user interaction, never when a property is set from code.
+
+### From a CDN (no build)
+
+The tarball contains a `cdn/` folder (Lit and core bundled and minified), served by jsDelivr and unpkg:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@heliumui/tokens@VERSION/dist/all.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@heliumui/ui@VERSION/dist/styles/global.css" />
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/@heliumui/ui@VERSION/cdn/autoloader.js"
+  integrity="sha384-…"
+  crossorigin="anonymous"
+></script>
+```
+
+The autoloader loads `cdn/components/<name>.js` the first time a tag appears. Pin an exact `VERSION`; `cdn/sri.json` lists the `sha384` hash of every script (the autoloader, each component and the shared chunks). The `integrity` attribute covers the autoloader itself; the files it imports can be pinned through an import map's `integrity` field, or by self-hosting `cdn/`.
+
+## Components
+
+| Element | Status | Attributes | Events | Slots | Size (incremental, min + brotli) |
+| --- | --- | --- | --- | --- | --- |
+| `<ui-button>` | beta | `variant` (`primary`, `secondary`, `tertiary`, `danger`, `ghost`), `size` (`sm`, `md`, `lg`), `disabled`, `loading`, `type` (`button` default, `submit`, `reset`), `name`, `value`, `href`, `target` | native `click` | default, `prefix`, `suffix` | 1.49 kB |
+| `<ui-input>` | beta | `label`, `hint`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `size`, `placeholder`, `minlength`, `maxlength`, `pattern`, `autocomplete`, `clearable`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint`, `prefix`, `suffix` | 1.92 kB |
+| `<ui-checkbox>` | beta | `label`, `hint`, `size`, `checked`, `indeterminate`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.67 kB |
+
+The shared runtime (Lit and the base of `@heliumui/core`) adds 6.91 kB once; all three components together come to 9.88 kB. CSS parts, CSS custom properties, custom states and keyboard maps for each element are in `custom-elements.json` and on the Storybook docs pages (`pnpm dev` in the repository).
+
+## Entry points
+
+| Import | What it is |
+| --- | --- |
+| `@heliumui/ui/<name>` | Defines `<ui-<name>>` and exports its class and types (`UiButton`, `ButtonVariant`, `buttonKeyboard`, …) |
+| `@heliumui/ui/<name>/class` | The class only, without defining the element: for custom tag prefixes (`defineWithPrefix` from `@heliumui/core/define`) and scoped registries |
+| `@heliumui/ui` | Root entry; empty. Import components by subpath |
+| `@heliumui/ui/styles/global.css` | `:not(:defined)` rules that hide elements until they upgrade and reserve their size (no layout shift) |
+| `@heliumui/ui/custom-elements.json` | The [Custom Elements Manifest](https://custom-elements-manifest.open-wc.org) |
+| `@heliumui/ui/jsx` | JSX types for the raw tags (React 19 and other JSX frameworks) |
+| `@heliumui/ui/svelte` | Svelte 5 types for the raw tags (augments `svelte/elements`) |
+| `@heliumui/ui/vscode.html-data.json`, `vscode.css-data.json`, `web-types.json` | Editor completions for VS Code and JetBrains IDEs |
+| `@heliumui/ui/cdn/…` | The CDN build (files, not package exports) |
+
+Registering a tag twice with a different class keeps the first definition (and warns once in development builds). Every module can be imported on a server (no `window` or `document` at import time).
+
+## Framework adapters
+
+Raw tags work in every framework. For typed props, framework-native events and two-way form binding use [`@heliumui/react`](../react), [`@heliumui/angular`](../angular) or [`@heliumui/vue`](../vue).
+
+## Theming
+
+Components read `--ui-*` tokens from [`@heliumui/tokens`](../tokens), and each one has its own hooks (`--ui-button-radius`, `--ui-input-bg`, …) and `::part()` names. Set `data-ui-theme` (`light`, `dark`, `high-contrast`) and `data-ui-density` (`compact`, `comfortable`, `spacious`) on any ancestor.
+
+## Browser support
+
+The last two major versions of Chrome, Edge, Firefox and Safari (macOS and iOS), plus the current Firefox ESR. ESM only, ES2022, no polyfills.
+
+## Links
+
+- [heliumui README](https://github.com/coderArchitech/heliumui#readme): quick starts for every framework, theming, accessibility
+- [Contributing](https://github.com/coderArchitech/heliumui/blob/main/CONTRIBUTING.md) · [Security policy](https://github.com/coderArchitech/heliumui/blob/main/SECURITY.md)
+
+## License
+
+MIT
