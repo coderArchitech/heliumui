@@ -1,0 +1,211 @@
+diff --git a/packages/components/src/checkbox/checkbox.styles.ts b/packages/components/src/checkbox/checkbox.styles.ts
+index 4aec7de..57f47d1 100644
+--- a/packages/components/src/checkbox/checkbox.styles.ts
++++ b/packages/components/src/checkbox/checkbox.styles.ts
+@@ -2,7 +2,9 @@ import { css } from 'lit';
+ import { focusRing } from '@heliumui/core/styles';
+ 
+ // The native checkbox is the box (appearance: none), with the glyph stacked on top in the
+-// same grid cell. The whole label row is the target, at least 24px high (WCAG 2.5.8).
++// same grid cell. The glyph is rendered only when checked or indeterminate (an SVG per
++// unchecked box doubled the layout cost of 1,000 checkboxes). The label is a shrink-wrapped
++// flex box rather than inline-flex, so no line box is laid out around it. The whole label row is the target, at least 24px high (WCAG 2.5.8).
+ export default css`
+   :host {
+     display: block;
+@@ -21,7 +23,8 @@ export default css`
+   }
+ 
+   label {
+-    display: inline-flex;
++    display: flex;
++    inline-size: fit-content;
+     align-items: center;
+     gap: var(--ui-space-2);
+     min-block-size: 24px;
+@@ -30,13 +33,16 @@ export default css`
+   }
+ 
+   .box {
+-    display: inline-grid;
++    display: flex;
+     flex: none;
+   }
+ 
++  [part='icon'] {
++    margin-inline-start: calc(-1 * var(--_size));
++  }
++
+   [part='control'],
+   [part='icon'] {
+-    grid-area: 1 / 1;
+     inline-size: var(--_size);
+     block-size: var(--_size);
+   }
+@@ -53,12 +59,12 @@ export default css`
+   ${focusRing('[part="control"]')}
+ 
+   [part='icon'] {
+-    display: grid;
+-    place-items: center;
++    display: flex;
++    align-items: center;
++    justify-content: center;
+     color: var(--ui-color-action-primary-fg);
+     font-size: calc(var(--_size) * 0.75);
+     pointer-events: none;
+-    visibility: hidden;
+   }
+ 
+   :host(:state(checked)) [part='control'],
+@@ -67,11 +73,6 @@ export default css`
+     background: var(--ui-checkbox-checked-bg, var(--ui-color-action-primary-bg));
+   }
+ 
+-  :host(:state(checked)) [part='icon'],
+-  :host([indeterminate]) [part='icon'] {
+-    visibility: visible;
+-  }
+-
+   :host(:state(user-invalid)) [part='control'] {
+     border-color: var(--ui-color-border-danger);
+   }
+diff --git a/packages/components/src/checkbox/checkbox.ts b/packages/components/src/checkbox/checkbox.ts
+index d870433..9be0284 100644
+--- a/packages/components/src/checkbox/checkbox.ts
++++ b/packages/components/src/checkbox/checkbox.ts
+@@ -48,13 +48,15 @@ export class UiCheckbox extends FormAssociated(UiElement) {
+   };
+ 
+   // `static properties` rather than decorators (size budgets; docs/contributing/reference-components.md).
++  // `useDefault`: defaults are not reflected on first render and come back when the attribute
++  // is removed (TDD §25: no attribute writes for untouched defaults).
+   static override properties: PropertyDeclarations = {
+-    label: { reflect: true },
+-    hint: { reflect: true },
+-    size: { reflect: true },
++    label: { reflect: true, useDefault: true },
++    hint: { reflect: true, useDefault: true },
++    size: { reflect: true, useDefault: true },
+     checked: { type: Boolean, attribute: false, noAccessor: true },
+     defaultChecked: { type: Boolean, attribute: 'checked' },
+-    indeterminate: { type: Boolean, reflect: true },
++    indeterminate: { type: Boolean, reflect: true, useDefault: true },
+   };
+ 
+   /** Visible label. Every checkbox needs one, from this attribute or the `label` slot. */
+@@ -137,7 +139,8 @@ export class UiCheckbox extends FormAssociated(UiElement) {
+   }
+ 
+   protected override updated(changed: PropertyValues): void {
+-    if (changed.has('checked')) this.updateFormValue();
++    // The first render's form value is synced by `FormAssociated` (old value `undefined`).
++    if (changed.get('checked') !== undefined) this.updateFormValue();
+     super.updated(changed); // validity, after the native checkbox reflects `checked`
+     this.#state('checked', this.#checked);
+     this.#state('indeterminate', this.indeterminate);
+@@ -182,7 +185,9 @@ export class UiCheckbox extends FormAssociated(UiElement) {
+             @input=${this.#onInput}
+             @change=${this.#onChange}
+             @blur=${this.markTouched}
+-          /><span part="icon">${this.indeterminate ? minus() : check()}</span>
++          /><span part="icon"
++            >${this.indeterminate ? minus() : this.#checked ? check() : nothing}</span
++          >
+         </span>
+         <span part="label"><slot name="label">${this.label}</slot></span>
+       </label>
+diff --git a/packages/components/src/input/input.ts b/packages/components/src/input/input.ts
+index 77a39ee..0928e91 100644
+--- a/packages/components/src/input/input.ts
++++ b/packages/components/src/input/input.ts
+@@ -58,17 +58,19 @@ export class UiInput extends FormAssociated(UiElement) {
+   };
+ 
+   // `static properties` rather than decorators (size budgets; docs/contributing/reference-components.md).
++  // `useDefault`: defaults are not reflected on first render and come back when the attribute
++  // is removed (TDD §25: no attribute writes for untouched defaults).
+   static override properties: PropertyDeclarations = {
+-    label: { reflect: true },
+-    hint: { reflect: true },
+-    type: { reflect: true },
+-    size: { reflect: true },
++    label: { reflect: true, useDefault: true },
++    hint: { reflect: true, useDefault: true },
++    type: { reflect: true, useDefault: true },
++    size: { reflect: true, useDefault: true },
+     placeholder: { reflect: true },
+     minlength: { type: Number, reflect: true },
+     maxlength: { type: Number, reflect: true },
+     pattern: { reflect: true },
+     autocomplete: { reflect: true },
+-    clearable: { type: Boolean, reflect: true },
++    clearable: { type: Boolean, reflect: true, useDefault: true },
+   };
+ 
+   /** Visible label. Every input needs one, from this attribute or the `label` slot. */
+diff --git a/packages/core/src/form-associated.ts b/packages/core/src/form-associated.ts
+index d2bb755..03702a0 100644
+--- a/packages/core/src/form-associated.ts
++++ b/packages/core/src/form-associated.ts
+@@ -118,13 +118,19 @@ export const FormAssociated = <B extends AbstractConstructor<UiElement>>(
+ 
+     // `static properties` rather than decorators, so the build emits no decorator helper.
+     // Lit merges these with the base class's and subclasses' declarations.
++    // `useDefault`: the initial value is not reflected (no attribute writes on first render,
++    // TDD §25) and removing the attribute restores it.
+     static properties: PropertyDeclarations = {
+-      name: { reflect: true, converter: { toAttribute: (v: string) => v || null } },
++      name: {
++        reflect: true,
++        useDefault: true,
++        converter: { toAttribute: (v: string) => v || null },
++      },
+       value: { attribute: false, noAccessor: true }, // own accessor below
+       defaultValue: { attribute: 'value' },
+-      disabled: { type: Boolean, reflect: true },
+-      required: { type: Boolean, reflect: true },
+-      readonly: { type: Boolean, reflect: true },
++      disabled: { type: Boolean, reflect: true, useDefault: true },
++      required: { type: Boolean, reflect: true, useDefault: true },
++      readonly: { type: Boolean, reflect: true, useDefault: true },
+       formDisabled: { state: true },
+     };
+ 
+@@ -243,7 +249,8 @@ export const FormAssociated = <B extends AbstractConstructor<UiElement>>(
+       if (this.#customError) {
+         this.internals.setValidity({ customError: true }, this.#customError, target);
+       } else if (target && !target.validity.valid) {
+-        this.internals.setValidity(copyFlags(target.validity), target.validationMessage, target);
++        // A `ValidityState` converts to `ValidityStateFlags` as is (WebIDL reads each flag).
++        this.internals.setValidity(target.validity, target.validationMessage, target);
+       } else {
+         this.internals.setValidity({});
+       }
+@@ -292,26 +299,6 @@ export const FormAssociated = <B extends AbstractConstructor<UiElement>>(
+   return FormElement as unknown as FormAssociatedConstructor<B>;
+ };
+ 
+-const FLAGS = [
+-  'badInput',
+-  'customError',
+-  'patternMismatch',
+-  'rangeOverflow',
+-  'rangeUnderflow',
+-  'stepMismatch',
+-  'tooLong',
+-  'tooShort',
+-  'typeMismatch',
+-  'valueMissing',
+-] as const;
+-
+-/** Copies a `ValidityState` into a plain `ValidityStateFlags` object. */
+-function copyFlags(validity: ValidityState): ValidityStateFlags {
+-  const flags: ValidityStateFlags = {};
+-  for (const flag of FLAGS) if (validity[flag]) flags[flag] = true;
+-  return flags;
+-}
+-
+ /** An element in `form.elements` that may take part in constraint validation. */
+ type Validatable = Element & {
+   validity?: ValidityState;
