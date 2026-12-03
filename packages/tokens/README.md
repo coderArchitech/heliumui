@@ -2,6 +2,16 @@
 
 Design tokens for heliumui (TDD §6). DTCG JSON sources compiled by Style Dictionary 5 into theme CSS, TypeScript constants, Figma variables, a Tailwind v4 theme and docs data, plus a small runtime for brand themes.
 
+> **Pre-release.** This package is at `0.0.0` and not published to npm yet. Token names may still change before 1.0. To use it today, build it from the [heliumui repository](https://github.com/coderArchitech/heliumui#using-the-packages-before-they-are-published).
+
+## Install
+
+```sh
+npm install @heliumui/tokens
+```
+
+No dependencies and no peer dependencies. [`@heliumui/ui`](../components) components read these tokens and have no built-in theme, so load one of the CSS files wherever you use them. From a CDN: `https://cdn.jsdelivr.net/npm/@heliumui/tokens@VERSION/dist/all.css`.
+
 ## Use
 
 ```css
@@ -127,3 +137,12 @@ Names follow `--ui-<category>-<role>-<variant>-<state>`, from the token path (`c
 | Contrast thresholds | Also 7:1 / 4.5:1 for `high-contrast` | A high-contrast theme that only meets AA is not worth shipping. |
 | Package build | `tsc` emits JS as well as declarations (no Vite) | The runtime is three small modules; no bundling needed. `rewriteRelativeImportExtensions` lets the same `.ts` imports run directly in Node for scripts and tests. |
 | PRD token list includes z-index and breakpoints | Not added | TDD §11 removes z-index for overlays (top layer); custom properties cannot be used in media queries. |
+
+## Links
+
+- [heliumui README](https://github.com/coderArchitech/heliumui#readme): quick starts and theming overview
+- [Contributing](https://github.com/coderArchitech/heliumui/blob/main/CONTRIBUTING.md) · [Security policy](https://github.com/coderArchitech/heliumui/blob/main/SECURITY.md)
+
+## License
+
+MIT
