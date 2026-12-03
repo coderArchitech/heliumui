@@ -25,8 +25,14 @@ export default {
     tagPrefix: 'ui-',
     sizeLimit: {
       file: '.size-limit.json',
-      tiers: { simple: '1.5 kB', medium: '4 kB', complex: '20 kB' },
+      // PRD size budgets; runtime split per ADR-013 (base runtime, shared controllers, total).
+      tiers: { simple: '1.5 kB', medium: '4 kB', complex: '8 kB', grid: '20 kB' },
       runtime: '7 kB',
+      controller: '1.5 kB',
+      // Dialogs and popovers, dismissal, the Escape stack and focus return; the measurement
+      // includes the lazily loaded position-fallback chunk.
+      controllers: { '@heliumui/core/overlay': '2 kB' },
+      shared: '12 kB',
       all: '45 kB',
       extra: [
         // CSS is measured as a file (brotli), not bundled.

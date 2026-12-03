@@ -24,7 +24,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase | Tasks | DONE |
 | --- | --- | --- |
 | Setup | 2 | 2 |
-| Phase 0 – Platform and spikes | 45 | 43 |
+| Phase 0 – Platform and spikes | 45 | 44 |
 | Phase 1 – P0 components | 32 | 0 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 14 | 3 |
@@ -49,7 +49,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | P0-01 | Write ADR-001 to ADR-007 from the PRD in `docs/adr/NNNN-title.md` (MADR format) | §27 | – | DONE | `docs/adr/0001`–`0007`, all accepted |
 | P0-02 | Get product sign-off on PRD deltas D1–D7 | §29 | – | TODO | |
 | P0-03 | Choose the real npm scope and tag prefix to replace the `@acme` / `ui-` placeholders | §1 | – | DONE | Scope `@heliumui`, prefix `ui-`; name mapping in TDD §1 |
-| P0-04 | Close the open technical decisions (authoring library, React generator, grid engine, virtualiser, visual testing, decorators, minimum Angular version) | §29 | Spikes S1, S2, S6, S8 | TODO | Defaults apply if not decided by the end of Phase 0 |
+| P0-04 | Close the open technical decisions (authoring library, React generator, grid engine, virtualiser, visual testing, decorators, minimum Angular version) | §29 | Spikes S1, S2, S6, S8 | DONE | All §29 decisions closed. Authoring: Lit (ADR-009, S1); React generator, grid engine, Angular 17: already decided; virtualiser: in-house `VirtualizerController` (ADR-011; `@lit-labs/virtualizer` is ~7.5 KB brotli and a second dependency); visual testing: self-hosted Vitest in the Playwright image (ADR-010, S8); decorators: none, `static properties` (ADR-012, as built in P0-45). Runtime budget (ADR-013): 7 kB base runtime (Lit + base core: element, forms, define, slots, glyphs, styles; now 6.91 kB), every other core controller its own 1.5 kB entry (overlay 2 kB), whole shared runtime 12 kB; codegen generates the entries and rejects controller imports from the core root. PRD/TDD §2, §7, §8, §25, §29 updated; `complex` tier in the codegen config corrected from 20 to 8 kB (PRD). Needs product sign-off on the PRD budget change at the TDD review |
 
 ### 0.2 Spikes (each ends in an ADR or a short report)
 
