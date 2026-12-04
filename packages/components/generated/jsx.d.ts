@@ -2,6 +2,13 @@
 
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
 import type { checkboxKeyboard, UiCheckbox } from '../dist/checkbox/checkbox.js';
+import type {
+  registerIcons,
+  setIconResolver,
+  IconResolver,
+  ICON_POLICY,
+  UiIcon,
+} from '../dist/icon/icon.js';
 import type { inputKeyboard, UiInput } from '../dist/input/input.js';
 
 /**
@@ -189,6 +196,33 @@ native checkboxes. */
   'on:change'?: ((e: Event) => void) | undefined;
   /** Fires when the user toggles the box. Not fired when `checked` is set from code. */
   'on:input'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiIconProps = {
+  /** Name of a registered icon, or one the icon resolver can load. */
+  name?: UiIcon['name'] | undefined;
+  /** Accessible name. With a label the icon is an image (`role="img"`); without one it is
+decorative and hidden from assistive technology. */
+  label?: UiIcon['label'] | undefined;
+  /** URL of an SVG file to load instead of `name`. The response is sanitised before it
+renders. Same-origin or CORS-enabled URLs only. */
+  src?: UiIcon['src'] | undefined;
+};
+
+export type UiIconSolidJsProps = {
+  /** Name of a registered icon, or one the icon resolver can load. */
+  'prop:name'?: UiIcon['name'] | undefined;
+  /** Accessible name. With a label the icon is an image (`role="img"`); without one it is
+decorative and hidden from assistive technology. */
+  'prop:label'?: UiIcon['label'] | undefined;
+  /** URL of an SVG file to load instead of `name`. The response is sanitised before it
+renders. Same-origin or CORS-enabled URLs only. */
+  'prop:src'?: UiIcon['src'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -408,6 +442,32 @@ export type CustomElements = {
   'ui-checkbox': Partial<UiCheckboxProps & BaseProps<UiCheckbox> & BaseEvents>;
 
   /**
+   * Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default;
+   * set `label` when the icon carries meaning on its own.
+   *
+   * Register icons once with `registerIcons({ save, mail })` (for example from
+   * `@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and
+   * parsed once, through the `heliumui-icons` Trusted Types policy.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `name`: Name of a registered icon, or one the icon resolver can load.
+   * - `label`: Accessible name. With a label the icon is an image (`role="img"`); without one it is
+   * decorative and hidden from assistive technology.
+   * - `src`: URL of an SVG file to load instead of `name`. The response is sanitised before it
+   * renders. Same-origin or CORS-enabled URLs only.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-icon-size`: Width and height. Defaults to `1em`, so the icon follows `font-size`. (default: `undefined`)
+   */
+  'ui-icon': Partial<UiIconProps & BaseProps<UiIcon> & BaseEvents>;
+
+  /**
    * A single-line text field with a label, hint and inline validation, associated with its form.
    *
    * ## Attributes & Properties
@@ -619,6 +679,32 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default;
+   * set `label` when the icon carries meaning on its own.
+   *
+   * Register icons once with `registerIcons({ save, mail })` (for example from
+   * `@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and
+   * parsed once, through the `heliumui-icons` Trusted Types policy.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `name`: Name of a registered icon, or one the icon resolver can load.
+   * - `label`: Accessible name. With a label the icon is an image (`role="img"`); without one it is
+   * decorative and hidden from assistive technology.
+   * - `src`: URL of an SVG file to load instead of `name`. The response is sanitised before it
+   * renders. Same-origin or CORS-enabled URLs only.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-icon-size`: Width and height. Defaults to `1em`, so the icon follows `font-size`. (default: `undefined`)
+   */
+  'ui-icon': Partial<UiIconProps & UiIconSolidJsProps & BaseProps<UiIcon> & BaseEvents>;
+
+  /**
    * A single-line text field with a label, hint and inline validation, associated with its form.
    *
    * ## Attributes & Properties
@@ -723,6 +809,8 @@ export type CustomCssProperties = {
   '--ui-checkbox-radius'?: string | undefined;
   /** Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-checkbox-checked-bg'?: string | undefined;
+  /** Width and height. Defaults to `1em`, so the icon follows `font-size`. */
+  '--ui-icon-size'?: string | undefined;
   /** Corner radius of the field. Defaults to `--ui-radius-control`. */
   '--ui-input-radius'?: string | undefined;
   /** Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. */

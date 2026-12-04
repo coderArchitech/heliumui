@@ -1260,6 +1260,8 @@ registerIcons({ save, mail, 'chevron-down': chevronDown });
 - Size follows `font-size` (`--ui-icon-size`, default `1em`); colour follows `currentColor`.
 - Directional icons carry `data-flip` and mirror in RTL (section 9).
 
+**As built (P1-02, RFC-0001).** The registry, resolver and sanitiser live in `@acme/ui/icon` (`packages/components/src/icon/`), not in core. Every string, registered or fetched, is sanitised once (the TDD §26 allowlist): the string goes through the private `acme-ui-icons` policy into an inert `DOMParser` document, is filtered, and the cleaned `<svg>` is adopted with `importNode`, cached per string and cloned per instance, so no HTML sink is used. `src` loads one SVG by URL and wins over `name`. Semantics live in the shadow root: a wrapper `<span>` carries `role="img"` and `aria-label` when `label` is set, `aria-hidden="true"` otherwise. The CDN entry (`src/icon/cdn.ts`) sets the resolver, and the CDN build copies `@acme/icons`' SVG files to `cdn/icons/`. Measured 1.47 kB (`simple` tier), not "about 1 KB".
+
 **Internal glyphs are not `<ui-icon>`.** The few glyphs components need internally (chevron, close, check, spinner, calendar) are tiny template functions in `@acme/ui-core/icons`, per the no-nested-elements rule in section 13.
 
 ## 17. Internationalisation and RTL implementation

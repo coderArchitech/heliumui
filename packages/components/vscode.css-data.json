@@ -58,6 +58,11 @@
       "values": []
     },
     {
+      "name": "--ui-icon-size",
+      "description": "Width and height. Defaults to `1em`, so the icon follows `font-size`.",
+      "values": []
+    },
+    {
       "name": "--ui-input-radius",
       "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
       "values": []

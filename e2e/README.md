@@ -30,6 +30,10 @@ Outputs (`<output data-testid="…">`):
 
 Angular forms get `ngNativeValidate`, so all playgrounds keep the components' native validation (Angular adds `novalidate` otherwise).
 
+### `/scenarios/icons` (`html-cdn` only)
+
+`ui-icon` from the CDN under the strict CSP: `save` (decorative), `mail` (img "Email"), `warning` (img "Warning"), and `download` in a `ui-button` prefix. The CDN resolver loads `cdn/icons/<name>.svg`; parsing goes through the `heliumui-icons` Trusted Types policy.
+
 ## Specs
 
 | Spec | Covers |
@@ -38,6 +42,6 @@ Angular forms get `ngNativeValidate`, so all playgrounds keep the components' na
 | `input-form.spec.ts` | Value binding both ways, no events for values set from code, error after a submit attempt, Escape to clear |
 | `checkbox-form.spec.ts` | Checked binding both ways, no events from code, required blocks submit, error clears while focused (no blur) |
 | `ssr.spec.ts` | `next` and `nuxt`: server HTML contains the tags, hydration without console errors |
-| `csp.spec.ts` | `html-cdn`: autoloader requests each used component once; the CSP header is sent and no violation is reported |
+| `csp.spec.ts` | `html-cdn`: autoloader requests each used component once; the CSP header is sent and no violation is reported; CDN icons render through the `heliumui-icons` policy, one request per name |
 
 The shared fixture (`fixtures.ts`) fails any test that logs a console error or throws, which catches hydration mismatches and CSP violations in every project.

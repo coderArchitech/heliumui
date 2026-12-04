@@ -440,6 +440,9 @@ importers:
         specifier: 'catalog:'
         version: 3.3.3
     devDependencies:
+      '@heliumui/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@storybook/web-components-vite':
         specifier: ^10.6.9
         version: 10.6.9(lit@3.3.3)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vite@8.3.8(@types/node@24.19.3)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))

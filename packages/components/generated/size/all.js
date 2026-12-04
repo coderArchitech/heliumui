@@ -3,4 +3,5 @@
 export * from './shared.js';
 import '../../dist/button/define.js';
 import '../../dist/checkbox/define.js';
+import '../../dist/icon/define.js';
 import '../../dist/input/define.js';

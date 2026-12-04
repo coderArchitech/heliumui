@@ -1104,6 +1104,332 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/icon/cdn.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/icon/define.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/icon/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/icon/icon.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-icon",
+          "declaration": {
+            "name": "UiIcon",
+            "module": "src/icon/icon.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/icon/icon.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default;\nset `label` when the icon carries meaning on its own.\n\nRegister icons once with `registerIcons({ save, mail })` (for example from\n`@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and\nparsed once, through the `heliumui-icons` Trusted Types policy.",
+          "name": "UiIcon",
+          "cssProperties": [
+            {
+              "description": "Width and height. Defaults to `1em`, so the icon follows `font-size`.",
+              "name": "--ui-icon-size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name of a registered icon, or one the icon resolver can load.",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name. With a label the icon is an image (`role=\"img\"`); without one it is\ndecorative and hidden from assistive technology.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "URL of an SVG file to load instead of `name`. The response is sanitised before it\nrenders. Same-origin or CORS-enabled URLs only.",
+              "attribute": "src",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#source",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Markup currently shown, so repeated resolutions of the same string do nothing."
+            },
+            {
+              "kind": "field",
+              "name": "#svg",
+              "privacy": "private",
+              "type": {
+                "text": "SVGSVGElement | null"
+              },
+              "default": "null",
+              "parsedType": {
+                "text": "null | SVGSVGElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#load",
+              "privacy": "private",
+              "description": "Resolves `src` or `name`: registry first, then the resolver (TDD §16)."
+            },
+            {
+              "kind": "method",
+              "name": "#missing",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#show",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "string | undefined"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Name of a registered icon, or one the icon resolver can load.",
+              "fieldName": "name"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Accessible name. With a label the icon is an image (`role=\"img\"`); without one it is\ndecorative and hidden from assistive technology.",
+              "fieldName": "label"
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "URL of an SVG file to load instead of `name`. The response is sanitised before it\nrenders. Same-origin or CORS-enabled URLs only.",
+              "fieldName": "src"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-icon",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: inline-block; inline-size: var(--ui-icon-size, 1em); block-size: var(--ui-icon-size, 1em)"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "registerIcons",
+          "declaration": {
+            "name": "registerIcons",
+            "module": "registry.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "setIconResolver",
+          "declaration": {
+            "name": "setIconResolver",
+            "module": "registry.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "IconResolver",
+          "declaration": {
+            "name": "IconResolver",
+            "module": "registry.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ICON_POLICY",
+          "declaration": {
+            "name": "ICON_POLICY",
+            "module": "sanitize.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiIcon",
+          "declaration": {
+            "name": "UiIcon",
+            "module": "src/icon/icon.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/icon/registry.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "registerIcons",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "icons",
+              "type": {
+                "text": "Record<string, string>"
+              },
+              "description": "Map of icon name to SVG markup."
+            }
+          ],
+          "description": "Registers icons by name. Values are SVG strings, for example the exports of\n`@heliumui/icons`. Registering a name again replaces it, and icons already on the page\nupdate."
+        },
+        {
+          "kind": "function",
+          "name": "setIconResolver",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "fn",
+              "type": {
+                "text": "IconResolver | null"
+              },
+              "description": "Returns the SVG markup for a name, or rejects."
+            }
+          ],
+          "description": "Sets the function that loads icons missing from the registry, or `null` to remove it.\nResults are cached by name until the resolver changes; a failed load is retried the next\ntime the name is used. The CDN build of `ui-icon` sets a resolver that loads\n`cdn/icons/<name>.svg`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "registerIcons",
+          "declaration": {
+            "name": "registerIcons",
+            "module": "src/icon/registry.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "setIconResolver",
+          "declaration": {
+            "name": "setIconResolver",
+            "module": "src/icon/registry.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/icon/sanitize.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "ICON_POLICY",
+          "type": {
+            "text": "string"
+          },
+          "default": "'heliumui-icons'",
+          "description": "Name of the Trusted Types policy the icon parser uses (TDD §26). Add it to your CSP."
+        },
+        {
+          "kind": "function",
+          "name": "parseIcon",
+          "return": {
+            "type": {
+              "text": "SVGSVGElement | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "source",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Parses and sanitises an SVG string. Returns a fresh `<svg>` element owned by the current\ndocument, or `null` when the string is not a well-formed SVG document or there is no DOM."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ICON_POLICY",
+          "declaration": {
+            "name": "ICON_POLICY",
+            "module": "src/icon/sanitize.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parseIcon",
+          "declaration": {
+            "name": "parseIcon",
+            "module": "src/icon/sanitize.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/index.ts",
       "declarations": [],
       "exports": []

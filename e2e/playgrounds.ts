@@ -16,7 +16,8 @@ export interface Playground {
 
 /**
  * The strict policy from TDD §26 for the plain-HTML page. Lit's Trusted Types policy is
- * `lit-html`; no component creates another one. jsDelivr stays allowed for published pages.
+ * `lit-html`; the only other one is `heliumui-icons`, ui-icon's SVG parser. jsDelivr stays
+ * allowed for published pages.
  */
 export const CSP = [
   "default-src 'self'",
@@ -24,7 +25,7 @@ export const CSP = [
   "style-src 'self' https://cdn.jsdelivr.net",
   "img-src 'self' data:",
   "require-trusted-types-for 'script'",
-  'trusted-types lit-html',
+  'trusted-types lit-html heliumui-icons',
   'report-uri /csp-report',
 ].join('; ');
 
@@ -89,6 +90,7 @@ export const PLAYGROUNDS: Playground[] = [
         '--mount /cdn/ui/cdn/=packages/components/cdn',
         '--mount /cdn/tokens/=packages/tokens/dist',
         '--route /scenarios/pilot-form=scenarios/pilot-form.html',
+        '--route /scenarios/icons=scenarios/icons.html',
         '--reports',
       ].join(' '),
     ),

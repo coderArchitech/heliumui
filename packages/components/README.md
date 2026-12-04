@@ -47,7 +47,7 @@ The tarball contains a `cdn/` folder (Lit and core bundled and minified), served
 ></script>
 ```
 
-The autoloader loads `cdn/components/<name>.js` the first time a tag appears. Pin an exact `VERSION`; `cdn/sri.json` lists the `sha384` hash of every script (the autoloader, each component and the shared chunks). The `integrity` attribute covers the autoloader itself; the files it imports can be pinned through an import map's `integrity` field, or by self-hosting `cdn/`.
+The autoloader loads `cdn/components/<name>.js` the first time a tag appears. `<ui-icon name="…">` loads `cdn/icons/<name>.svg` (the `@heliumui/icons` set) with no registration. Pin an exact `VERSION`; `cdn/sri.json` lists the `sha384` hash of every script (the autoloader, each component and the shared chunks). The `integrity` attribute covers the autoloader itself; the files it imports can be pinned through an import map's `integrity` field, or by self-hosting `cdn/`.
 
 ## Components
 
@@ -56,8 +56,11 @@ The autoloader loads `cdn/components/<name>.js` the first time a tag appears. Pi
 | `<ui-button>` | beta | `variant` (`primary`, `secondary`, `tertiary`, `danger`, `ghost`), `size` (`sm`, `md`, `lg`), `disabled`, `loading`, `type` (`button` default, `submit`, `reset`), `name`, `value`, `href`, `target` | native `click` | default, `prefix`, `suffix` | 1.49 kB |
 | `<ui-input>` | beta | `label`, `hint`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `size`, `placeholder`, `minlength`, `maxlength`, `pattern`, `autocomplete`, `clearable`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint`, `prefix`, `suffix` | 1.92 kB |
 | `<ui-checkbox>` | beta | `label`, `hint`, `size`, `checked`, `indeterminate`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.67 kB |
+| `<ui-icon>` | experimental | `name`, `label`, `src` | – | – | 1.47 kB |
 
-The shared runtime (Lit and the base of `@heliumui/core`) adds 6.91 kB once; all three components together come to 9.88 kB. CSS parts, CSS custom properties, custom states and keyboard maps for each element are in `custom-elements.json` and on the Storybook docs pages (`pnpm dev` in the repository).
+`@heliumui/ui/icon` also exports `registerIcons({ name: svg })` (for example with `@heliumui/icons`), `setIconResolver(name => Promise<string>)` and `ICON_POLICY`. Every SVG is sanitised and parsed through the `heliumui-icons` Trusted Types policy; under `require-trusted-types-for 'script'` allow it next to Lit's: `trusted-types lit-html heliumui-icons`.
+
+The shared runtime (Lit and the base of `@heliumui/core`) adds 6.91 kB once; the pilot components and `ui-icon` together come to 10.88 kB. CSS parts, CSS custom properties, custom states and keyboard maps for each element are in `custom-elements.json` and on the Storybook docs pages (`pnpm dev` in the repository).
 
 ## Entry points
 

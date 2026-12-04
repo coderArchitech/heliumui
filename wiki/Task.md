@@ -25,7 +25,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | --- | --- | --- |
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
-| Phase 1 – P0 components | 32 | 1 |
+| Phase 1 – P0 components | 32 | 2 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 14 | 3 |
 
@@ -133,7 +133,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | P1-01 | Icons package pipeline (SVGO, one module per icon, `icons.json`, unsafe SVG rejected in CI) | §16 | P0-18 | DONE | `packages/icons` (built in P0, finished here): `scripts/validate.ts` element/attribute allowlist on source and optimised output, SVGO (`currentColor`, no width/height, `data-flip` for `flip` icons), `dist/<name>.js` + index + `dist/svg/` + `icons.json`; `scripts/check.ts` is the CI gate (package `lint`, so `verify`), and the build refuses to write on any issue. Added `test/check.test.ts` (CLI exits 1 for each unsafe fixture, writes nothing) and `test/dist.test.ts` (dist matches sources, outputs re-validated); 156 `node --test` cases. 48 icons; the open-source set and design sign-off on the glyphs stay with Design (TDD §29) |
-| P1-02 | `ui-icon` (registry, resolver, `acme-ui-icons` Trusted Types policy, SVG sanitiser) | §16, §26 | P1-01 | TODO | |
+| P1-02 | `ui-icon` (registry, resolver, `acme-ui-icons` Trusted Types policy, SVG sanitiser) | §16, §26 | P1-01 | DONE | RFC-0001 (accepted pending PR merge; backfill RFC-0002–0004 for button, input, checkbox added to the index). `packages/components/src/icon/`: `registerIcons`, `setIconResolver`, `src`, TDD §26 allowlist sanitiser applied to every string (registered too) through the private `heliumui-icons` policy into an inert `DOMParser` doc, adopted with `importNode` (no HTML sink), cached per string; semantics on a shadow-root wrapper (`role="img"` + `aria-label`, or `aria-hidden`), not `ElementInternals`; no events, no `label` slot (RFC open question). Registry stays out of core (ADR-013 budgets unchanged). CDN: `src/icon/cdn.ts` entry sets a resolver for `cdn/icons/<name>.svg`, which the CDN build copies from `@heliumui/icons`; `html-cdn` CSP now allows `heliumui-icons` and `csp.spec.ts` checks CDN icons with no violation. `@status experimental`, 1.47/1.5 kB (`simple`; TDD said ~1 KB). Chromium: 42 unit tests (100% lines, 96% branches), 8 stories pass axe, html-cdn e2e. TDD §16 "As built" note. Left for people: design and accessibility sign-off, NVDA/VoiceOver pass, Firefox/WebKit runs (not installed here), visual baselines |
 | P1-03 | `ui-icon-button` (required `label`) | §8 | P0-45 | TODO | |
 | P1-04 | `ui-link` | §8 | P0-45 | TODO | |
 | P1-05 | `ui-badge` | §8 | P0-45 | TODO | |

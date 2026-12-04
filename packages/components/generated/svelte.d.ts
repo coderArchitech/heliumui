@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from 'svelte/elements';
 import type { UiButton } from '../dist/button/button.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
+import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiInput } from '../dist/input/input.js';
 
 declare module 'svelte/elements' {
@@ -54,6 +55,16 @@ declare module 'svelte/elements' {
       onchange?: (event: Event & { currentTarget: UiCheckbox }) => void;
       /** Fires when the user toggles the box. Not fired when `checked` is set from code. */
       oninput?: (event: Event & { currentTarget: UiCheckbox }) => void;
+    };
+    'ui-icon': HTMLAttributes<UiIcon> & {
+      /** Name of a registered icon, or one the icon resolver can load. */
+      name?: UiIcon['name'] | null;
+      /** Accessible name. With a label the icon is an image (`role="img"`); without one it is
+      decorative and hidden from assistive technology. */
+      label?: UiIcon['label'] | null;
+      /** URL of an SVG file to load instead of `name`. The response is sanitised before it
+      renders. Same-origin or CORS-enabled URLs only. */
+      src?: UiIcon['src'] | null;
     };
     'ui-input': HTMLAttributes<UiInput> & {
       /** Visible label. Every input needs one, from this attribute or the `label` slot. */

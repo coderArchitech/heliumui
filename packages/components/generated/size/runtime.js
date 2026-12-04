@@ -15,4 +15,9 @@ export {
   spinner as m4_spinner,
 } from '@heliumui/core/icons';
 export { focusRing as m5_focusRing } from '@heliumui/core/styles';
-export { css as m6_css, html as m6_html, nothing as m6_nothing } from 'lit';
+export {
+  css as m6_css,
+  html as m6_html,
+  isServer as m6_isServer,
+  nothing as m6_nothing,
+} from 'lit';

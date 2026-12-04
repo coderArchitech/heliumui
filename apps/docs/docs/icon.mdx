@@ -1,0 +1,98 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/icon/icon.stories';
+
+<Meta of={Stories} />
+
+# Icon <StatusBadge tag="ui-icon" /> <SizeBadge tag="ui-icon" />
+
+Shows an SVG icon by name from the icon registry, or from a URL.
+
+## Overview
+
+`ui-icon` draws one SVG icon at the current font size and text colour. Icons come from a registry you fill with the icons your app uses, so unused icons never reach your bundle:
+
+```ts
+import { registerIcons } from '@heliumui/ui/icon';
+import { save, mail, chevronDown } from '@heliumui/icons';
+
+registerIcons({ save, mail, 'chevron-down': chevronDown });
+```
+
+```html
+<ui-icon name="save"></ui-icon>
+<!-- decorative -->
+<ui-icon name="mail" label="Email"></ui-icon>
+<!-- meaningful: an image named "Email" -->
+```
+
+Names the registry does not have go to the resolver set with `setIconResolver(name => Promise<string>)`; the CDN build sets one that loads `cdn/icons/<name>.svg`. `src` loads one SVG file by URL instead. Every SVG, registered or fetched, is sanitised once and cached: only shapes and presentation attributes survive (no scripts, event handlers, styles or external references). Parsing uses the `heliumui-icons` Trusted Types policy; add it to your CSP next to `lit-html`:
+
+```text
+require-trusted-types-for 'script'; trusted-types lit-html heliumui-icons
+```
+
+When neither the registry nor the resolver has the icon, nothing renders and development builds log a warning with the name.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+Every icon in `@heliumui/icons`:
+
+<Canvas of={Stories.Gallery} />
+
+Size follows `font-size`; set `--ui-icon-size` to fix it. Colour follows `currentColor`.
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.Colours} />
+
+<Canvas of={Stories.Labelled} />
+
+<Canvas of={Stories.InButton} />
+
+Directional icons (`flip: true` in `icons.json`) mirror in right-to-left layouts.
+
+<Canvas of={Stories.RTL} />
+
+<Canvas of={Stories.FromUrl} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-icon" />
+
+## API
+
+<ApiTables tag="ui-icon" />
+
+Module exports from `@heliumui/ui/icon`: `registerIcons(icons)`, `setIconResolver(fn | null)`, the `IconResolver` type and `ICON_POLICY` (`'heliumui-icons'`).
+
+## Accessibility
+
+- **Role:** without `label` the icon is decorative and hidden (`aria-hidden="true"`). With `label` it is an image (`role="img"`) named by the label. The semantics live in the icon's shadow root; the SVG itself is always hidden.
+- **Labelling:** use `label` only when the icon carries meaning that no nearby text gives, such as a status icon in a table cell. An icon next to text that says the same stays decorative.
+- **Keyboard:** <KeyboardTable tag="ui-icon" />
+- **Interactive icons:** `ui-icon` is never focusable or clickable. For an icon-only action use `ui-icon-button`, which requires a `label`.
+- **Forced colours:** icons draw with `currentColor`, so they take the system text colour in Windows High Contrast.
+- **Screen readers:** a labelled icon is announced as "Email, image"; a decorative one is skipped.
+
+## Do and don't
+
+- **Do** register only the icons your app uses.
+- **Do** give an icon a `label` when it is the only thing that carries the meaning.
+- **Don't** put a `label` on an icon inside a button or link whose text already says the same.
+- **Don't** load icons from origins you do not control with `src`; the SVG is sanitised, but the request still goes to that origin.
+- **Don't** rely on colour alone (red error icon) to carry a status; pair it with text or a label.
+
+## Related components
+
+- `ui-icon-button`: an icon-only button with a required `label`.
+- `ui-button`: put icons in its `prefix` and `suffix` slots.
+- `@heliumui/icons`: the icon set, with `icons.json` metadata.
+
+## Changelog
+
+Added in 0.1.0 (experimental): registry, resolver, `src`, SVG sanitiser and the `heliumui-icons` Trusted Types policy.

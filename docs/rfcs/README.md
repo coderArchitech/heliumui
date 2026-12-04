@@ -20,3 +20,7 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 
 | RFC | Component | Status |
 | --- | --- | --- |
+| [RFC-0001](0001-ui-icon.md) | `ui-icon` | accepted |
+| [RFC-0002](0002-ui-button.md) | `ui-button` (backfill, as shipped in P0-45) | accepted |
+| [RFC-0003](0003-ui-input.md) | `ui-input` (backfill, as shipped in P0-45) | accepted |
+| [RFC-0004](0004-ui-checkbox.md) | `ui-checkbox` (backfill, as shipped in P0-45) | accepted |
