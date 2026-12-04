@@ -1985,8 +1985,8 @@ A new engineer goes from clone to a running Storybook in under 5 minutes, and fr
 
 **Component lifecycle**
 
-1. **RFC:** a GitHub Discussion from the RFC template: problem, API proposal (props, events, slots, parts, CSS properties), keyboard map, accessibility notes, size tier, alternatives.
-2. **API review:** core team, Design and Accessibility approve the RFC.
+1. **RFC:** a Markdown file in `docs/rfcs/` from `docs/rfcs/template.md` (ADR-0014): problem, API proposal (props, events, slots, parts, CSS properties), keyboard map, accessibility notes, size tier, alternatives.
+2. **API review:** core team, Design and Accessibility approve the RFC by approving and merging its pull request (it may ship with the implementation).
 3. **Build:** generated skeleton, `@status experimental`, hidden from the docs sidebar except under an "Experimental" group.
 4. **Harden:** Definition of Done from the PRD, including the manual screen-reader pass.
 5. **Promote:** `@status beta`, then `stable` after one minor release with no API changes.
