@@ -171,6 +171,83 @@
       "references": []
     },
     {
+      "name": "ui-icon-button",
+      "description": "A square button that shows only an icon, for compact actions such as close, edit or more.\n`label` is required: it is the button's accessible name.\n\nThe icon comes from the icon registry by name (`icon`, the same registry and resolver as\n`ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`.\n---\n\n\n### **Slots:**\n - _default_ - Icon content, used when `icon` is not set. It is decorative; the name comes from `label`.\n- **label** - Rich accessible name, visually hidden. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-icon-button-size** - Width and height. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-icon-button-radius** - Corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-icon-button-icon-size** - Icon size. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<button>`.\n- **icon** - Wrapper around the icon.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Accessible name. Required: an icon alone does not name the button.",
+          "values": []
+        },
+        {
+          "name": "icon",
+          "description": "Name of a registered icon (`registerIcons()`), or one the icon resolver can load.",
+          "values": []
+        },
+        {
+          "name": "variant",
+          "description": "Visual weight.",
+          "values": [
+            {
+              "name": "primary"
+            },
+            {
+              "name": "secondary"
+            },
+            {
+              "name": "danger"
+            },
+            {
+              "name": "ghost"
+            }
+          ]
+        },
+        {
+          "name": "size",
+          "description": "Control size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the button.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-icon",
+      "description": "Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default;\nset `label` when the icon carries meaning on its own.\n\nRegister icons once with `registerIcons({ save, mail })` (for example from\n`@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and\nparsed once, through the `heliumui-icons` Trusted Types policy.\n---\n\n\n### **CSS Properties:**\n - **--ui-icon-size** - Width and height. Defaults to `1em`, so the icon follows `font-size`. _(default: undefined)_",
+      "attributes": [
+        {
+          "name": "name",
+          "description": "Name of a registered icon, or one the icon resolver can load.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "Accessible name. With a label the icon is an image (`role=\"img\"`); without one it is\ndecorative and hidden from assistive technology.",
+          "values": []
+        },
+        {
+          "name": "src",
+          "description": "URL of an SVG file to load instead of `name`. The response is sanitised before it\nrenders. Same-origin or CORS-enabled URLs only.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-input",
       "description": "A single-line text field with a label, hint and inline validation, associated with its form.\n---\n\n\n### **Events:**\n - **change** - Fires when the user commits a value (blur after editing, or clearing). Not fired when `value` is set from code.\n- **input** - Fires on each user edit, including clearing. Not fired when `value` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n- **prefix** - Content before the text, usually an icon.\n- **suffix** - Content after the text, for example a unit.\n\n### **CSS Properties:**\n - **--ui-input-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-input-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-input-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-input-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around prefix, control and suffix.\n- **control** - The native `<input>`.\n- **prefix** - Wrapper around the prefix slot. Not rendered when the slot is empty.\n- **suffix** - Wrapper around the suffix slot. Not rendered when the slot is empty.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
       "attributes": [

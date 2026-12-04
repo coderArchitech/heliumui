@@ -8,7 +8,7 @@ Delete sections that do not apply. Leave a checkbox unticked and say why rather 
 <!-- What changes for consumers, and why. One or two sentences. -->
 
 Closes #
-RFC / Discussion: <!-- link, required for new components and breaking changes -->
+RFC: <!-- docs/rfcs/NNNN-ui-<name>.md, required for new components and breaking changes -->
 Task ID (wiki tracker): <!-- e.g. P1-12 -->
 
 ## Type of change

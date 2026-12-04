@@ -31,4 +31,25 @@ test.describe('HTML page with the CDN autoloader and a strict CSP', () => {
     const reports = (await (await request.get('/__reports')).json()) as unknown[];
     expect(reports).toEqual([]);
   });
+
+  test('renders CDN icons through the heliumui-icons policy with no violation', async ({
+    page,
+    request,
+  }) => {
+    const svgs: string[] = [];
+    page.on('request', (r) => {
+      const match = /\/cdn\/ui\/cdn\/icons\/([\w-]+)\.svg$/.exec(r.url());
+      if (match) svgs.push(match[1]!);
+    });
+    await page.goto('/scenarios/icons');
+    await expect(page.getByRole('img', { name: 'Email' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Warning' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Download' })).toBeVisible();
+    for (const name of ['save', 'mail', 'warning', 'download'])
+      await expect(page.locator(`ui-icon[name="${name}"]`).locator('svg')).toBeVisible();
+    // One request per name, however many icons use it.
+    expect(svgs.sort()).toEqual(['download', 'mail', 'save', 'warning']);
+    const reports = (await (await request.get('/__reports')).json()) as unknown[];
+    expect(reports).toEqual([]);
+  });
 });

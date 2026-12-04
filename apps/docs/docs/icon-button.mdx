@@ -1,0 +1,90 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/icon-button/icon-button.stories';
+
+<Meta of={Stories} />
+
+# Icon button <StatusBadge tag="ui-icon-button" /> <SizeBadge tag="ui-icon-button" />
+
+A square button that shows only an icon. `label` is required: it is the button's accessible name.
+
+## Overview
+
+Use `ui-icon-button` for compact, well-known actions where a text label would crowd the layout: close, edit, delete, more actions, toolbar commands. It renders a native `<button>` in its shadow root, so role, keyboard activation and focus behave like the platform's button.
+
+```ts
+import '@heliumui/ui/icon-button';
+import { registerIcons } from '@heliumui/ui/icon';
+import { close } from '@heliumui/icons';
+
+registerIcons({ close });
+```
+
+```html
+<ui-icon-button icon="close" label="Close dialog"></ui-icon-button>
+```
+
+- `icon` names an icon from the same registry and resolver as `ui-icon` (`registerIcons()`, `setIconResolver()`). The icon button draws it itself, through the shared icon module; it does not nest a `<ui-icon>` element, and the SVG is sanitised the same way.
+- Without `icon`, put the icon in the default slot: a `<ui-icon>` or an inline SVG.
+- `label` (or the `label` slot) is visually hidden and names the button. Development builds warn when both are missing.
+- For an action with visible text, use `ui-button` with an icon in its `prefix` slot. Prefer visible text when there is room; not every icon is understood by everyone.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+`ghost` (the default) suits toolbars and table rows; `secondary` adds a border; `primary` and `danger` are for the main or a destructive action.
+
+<Canvas of={Stories.Variants} />
+
+Sizes `sm`, `md` (default) and `lg` follow the density's control heights. The button is square and at least 24 × 24 px in every density.
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.SlottedIcon} />
+
+<Canvas of={Stories.LabelSlot} />
+
+<Canvas of={Stories.Toolbar} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-icon-button" />
+
+## API
+
+<ApiTables tag="ui-icon-button" />
+
+## Accessibility
+
+- **Role:** `button`, from the native `<button>` in the shadow root.
+- **Labelling:** the accessible name is `label` (or the `label` slot), rendered as visually hidden text inside the button, so it is also translated by in-page translation tools. The icon, from `icon` or the default slot, is hidden from assistive technology. A missing label logs a warning in development builds.
+- **States:** `disabled` sets the native `disabled` (not focusable).
+- **Keyboard:** <KeyboardTable tag="ui-icon-button" />
+- **Focus:** `focus()` moves focus to the inner button (`delegatesFocus`); the focus ring shows on `:focus-visible` only and uses `Highlight` in forced-colours mode.
+- **Screen readers:** announced as "Close dialog, button".
+- **Tooltips:** the PRD lists an optional tooltip. Until `ui-tooltip` ships, sighted users see only the icon; use well-known icons, or a `ui-button` with text. A tooltip will add a description, never replace `label`.
+
+## Do and don't
+
+- **Do** write the label as the action: "Close dialog", "Delete invoice", not the icon's name ("X", "Trash").
+- **Do** make labels unique when several icon buttons act on different items: "Delete invoice 1042".
+- **Do** use `secondary` or a visible text button for the main action of a page.
+- **Don't** put a `label` on a slotted `<ui-icon>`; the icon button's `label` names the action.
+- **Don't** use an icon button for an action whose icon is not widely understood; use `ui-button` with text.
+
+## Related components
+
+- `ui-button`: actions with visible text, icons in `prefix` and `suffix`.
+- `ui-icon`: the icon registry, resolver and sanitiser this component uses.
+- `ui-tag`: its remove button is an icon-only button with a translated name.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `icon` from the shared icon registry, default and `label` slots, variants, sizes and `disabled`.

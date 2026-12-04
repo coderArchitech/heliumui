@@ -2,7 +2,7 @@
 
 48 SVG icons for heliumui (24 × 24 outline, `currentColor` stroke): one tree-shakable ES module per icon, plain SVG files for CDNs and `<img>`, and `icons.json` metadata for search and galleries.
 
-> **Pre-release.** This package is at `0.0.0` and not published to npm yet. The `<ui-icon>` component that renders these icons with a sanitiser and a Trusted Types policy is planned (task P1-02) and not built yet.
+> **Pre-release.** This package is at `0.0.0` and not published to npm yet.
 
 ## Install
 
@@ -27,7 +27,21 @@ The plain SVG files work wherever an image URL does:
 <img src="https://cdn.jsdelivr.net/npm/@heliumui/icons@VERSION/dist/svg/check.svg" alt="" width="16" height="16" />
 ```
 
-Until `<ui-icon>` exists, insert the markup strings only through your framework's trusted-HTML mechanism; every icon is checked against an element and attribute allowlist before and after optimisation, so the strings contain no scripts, event handlers or external references.
+Render them with `<ui-icon>` from `@heliumui/ui`, which sanitises each string and parses it through the `heliumui-icons` Trusted Types policy:
+
+```ts
+import { registerIcons } from '@heliumui/ui/icon';
+import { save, mail, chevronDown } from '@heliumui/icons';
+
+registerIcons({ save, mail, 'chevron-down': chevronDown });
+```
+
+```html
+<ui-icon name="save"></ui-icon>
+<ui-icon name="mail" label="Email"></ui-icon>
+```
+
+The CDN build of `@heliumui/ui` ships these SVG files as `cdn/icons/<name>.svg` and loads them by name, with no registration. Every icon is checked against an element and attribute allowlist before and after optimisation, so the strings contain no scripts, event handlers or external references.
 
 ## Entry points
 
@@ -48,7 +62,7 @@ Categories: navigation, actions, status, files, people, communication, time, sec
 
 ## Adding an icon
 
-In the repository: add `src/svg/<name>.svg` and its entry in `src/metadata.json`, then `pnpm --filter @heliumui/icons build`. The build (`scripts/build.ts`, TDD §16) checks and optimises every icon with SVGO and fails without writing anything if one is rejected; `pnpm --filter @heliumui/icons test` runs the `node --test` suites.
+In the repository: add `src/svg/<name>.svg` and its entry in `src/metadata.json`, then `pnpm --filter @heliumui/icons build`. The build (`scripts/build.ts`, TDD §16) checks and optimises every icon with SVGO and fails without writing anything if one is rejected; `pnpm --filter @heliumui/icons lint` runs the same checks without building (`scripts/check.ts`, the CI gate), and `pnpm --filter @heliumui/icons test` runs the `node --test` suites, including one that checks the built `dist/` against the sources.
 
 ## Links
 

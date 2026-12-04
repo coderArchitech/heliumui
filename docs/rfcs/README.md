@@ -1,0 +1,27 @@
+# RFCs
+
+Every new component and every breaking change starts with an RFC (TDD §27, step 1; PRD "Contribution model"). RFCs are
+Markdown files in this folder, reviewed and approved through a pull request — see
+[ADR-0014](../adr/0014-rfcs-as-files-approved-by-pull-request.md).
+
+## Process
+
+1. Copy [`template.md`](template.md) to `NNNN-ui-<name>.md` (next free number) with `status: proposed`.
+2. Open a pull request. The RFC may ship in the same PR as the implementation, or in a PR of its own when the API is
+   uncertain and you want agreement before building.
+3. **Approval** is the merge of that pull request by a maintainer, with the review from Design and Accessibility the
+   `CODEOWNERS` file asks for on `docs/rfcs/`. On approval, set `status: accepted` (the PR author does this before merge,
+   or the merge itself accepts an RFC that is part of an implementation PR).
+4. API changes after acceptance edit the RFC in the same PR as the code, so the RFC always matches the shipped API. The
+   API diff report (`tools/api-diff`) shows reviewers the public-API change.
+5. A rejected RFC stays in the folder with `status: rejected` and a short reason, so the decision is not lost.
+
+## Index
+
+| RFC | Component | Status |
+| --- | --- | --- |
+| [RFC-0001](0001-ui-icon.md) | `ui-icon` | accepted |
+| [RFC-0002](0002-ui-button.md) | `ui-button` (backfill, as shipped in P0-45) | accepted |
+| [RFC-0003](0003-ui-input.md) | `ui-input` (backfill, as shipped in P0-45) | accepted |
+| [RFC-0004](0004-ui-checkbox.md) | `ui-checkbox` (backfill, as shipped in P0-45) | accepted |
+| [RFC-0005](0005-ui-icon-button.md) | `ui-icon-button` | accepted |

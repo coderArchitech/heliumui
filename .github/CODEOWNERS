@@ -58,3 +58,6 @@
 /pnpm-lock.yaml                     @heliumui/maintainers @heliumui/security
 /pnpm-workspace.yaml                @heliumui/maintainers @heliumui/security
 /.changeset/config.json             @heliumui/maintainers
+
+# Component RFCs: Design and Accessibility review the API (ADR-0014).
+/docs/rfcs/                         @heliumui/maintainers @heliumui/design @heliumui/accessibility

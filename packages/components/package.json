@@ -34,6 +34,22 @@
       "types": "./dist/checkbox/checkbox.d.ts",
       "default": "./dist/checkbox/checkbox.js"
     },
+    "./icon": {
+      "types": "./dist/icon/define.d.ts",
+      "default": "./dist/icon/define.js"
+    },
+    "./icon/class": {
+      "types": "./dist/icon/icon.d.ts",
+      "default": "./dist/icon/icon.js"
+    },
+    "./icon-button": {
+      "types": "./dist/icon-button/define.d.ts",
+      "default": "./dist/icon-button/define.js"
+    },
+    "./icon-button/class": {
+      "types": "./dist/icon-button/icon-button.d.ts",
+      "default": "./dist/icon-button/icon-button.js"
+    },
     "./input": {
       "types": "./dist/input/define.d.ts",
       "default": "./dist/input/define.js"
@@ -78,6 +94,7 @@
     "lit": "catalog:"
   },
   "devDependencies": {
+    "@heliumui/icons": "workspace:*",
     "@storybook/web-components-vite": "^10.6.9",
     "@wc-toolkit/storybook-helpers": "^10.7.7",
     "codegen": "workspace:*",
