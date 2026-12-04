@@ -4,6 +4,7 @@ import { UiCheckboxComponent } from './checkbox';
 import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
+import { UiLinkComponent } from './link';
 import { UiBooleanValueAccessor, UiTextValueAccessor } from './value-accessors';
 
 export { UiButtonComponent } from './button';
@@ -11,6 +12,7 @@ export { UiCheckboxComponent } from './checkbox';
 export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
+export { UiLinkComponent } from './link';
 export { UiBooleanValueAccessor, UiTextValueAccessor } from './value-accessors';
 
 /** Every proxy component, for a standalone component's `imports`. */
@@ -20,6 +22,7 @@ export const UI_COMPONENTS = [
   UiIconComponent,
   UiIconButtonComponent,
   UiInputComponent,
+  UiLinkComponent,
 ] as const;
 
 /** Every value accessor, for a standalone component's `imports`. */

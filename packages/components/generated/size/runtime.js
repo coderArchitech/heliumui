@@ -10,6 +10,7 @@ export { HasSlotController as m3_HasSlotController } from '@heliumui/core/has-sl
 export {
   check as m4_check,
   close as m4_close,
+  externalLink as m4_externalLink,
   glyphStyles as m4_glyphStyles,
   minus as m4_minus,
   spinner as m4_spinner,

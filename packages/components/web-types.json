@@ -776,6 +776,91 @@
             "symbol": "UiInput",
             "module": "@heliumui/ui/input"
           }
+        },
+        {
+          "name": "ui-link",
+          "description": "Navigates to another page or place: inside running text (`inline`, underlined) or on its\nown (`standalone`). `external` marks a link to another site with an icon and opens it in a\nnew tab, which screen readers announce.\n\n---\n\n\n### **Slots:**\n - _default_ - The link text.\n\n### **CSS Properties:**\n - **--ui-link-color** - Text colour. Defaults to `--ui-color-text-link`. _(default: undefined)_\n- **--ui-link-color-hover** - Text colour on hover. Defaults to `--ui-color-text-link-hover`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<a>`.\n- **icon** - Wrapper around the external-link icon. Rendered only with `external`.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "href",
+              "description": "The URL the link goes to. Without it the link is not focusable and not announced as a link.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "target",
+              "description": "Where to open `href`. `_blank` adds `rel=\"noopener noreferrer\"` (unless `rel` is set) and\ntells screen readers that the link opens in a new tab.",
+              "value": {
+                "type": "'_blank' | '_self' | '_parent' | '_top' | undefined"
+              }
+            },
+            {
+              "name": "rel",
+              "description": "Relationship of the linked page, for example `nofollow`.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "variant",
+              "description": "`inline` (underlined, inherits the surrounding font) or `standalone` (label font).",
+              "value": {
+                "type": "'inline' | 'standalone'",
+                "default": "'inline'"
+              }
+            },
+            {
+              "name": "external",
+              "description": "The link goes to another site: shows the external-link icon and opens in a new tab unless\n`target` is set.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The link text."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "href",
+                "description": "The URL the link goes to. Without it the link is not focusable and not announced as a link.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "target",
+                "description": "Where to open `href`. `_blank` adds `rel=\"noopener noreferrer\"` (unless `rel` is set) and\ntells screen readers that the link opens in a new tab.",
+                "type": "'_blank' | '_self' | '_parent' | '_top' | undefined"
+              },
+              {
+                "name": "rel",
+                "description": "Relationship of the linked page, for example `nofollow`.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "variant",
+                "description": "`inline` (underlined, inherits the surrounding font) or `standalone` (label font).",
+                "type": "'inline' | 'standalone'"
+              },
+              {
+                "name": "external",
+                "description": "The link goes to another site: shows the external-link icon and opens in a new tab unless\n`target` is set.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiLink",
+            "module": "@heliumui/ui/link"
+          }
         }
       ]
     },
@@ -856,6 +941,14 @@
         {
           "name": "--ui-input-border-color",
           "description": "Field border colour. Defaults to `--ui-color-border-default`."
+        },
+        {
+          "name": "--ui-link-color",
+          "description": "Text colour. Defaults to `--ui-color-text-link`."
+        },
+        {
+          "name": "--ui-link-color-hover",
+          "description": "Text colour on hover. Defaults to `--ui-color-text-link-hover`."
         }
       ],
       "pseudo-elements": [
@@ -930,6 +1023,14 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native `<a>`."
+        },
+        {
+          "name": "part(icon)",
+          "description": "Wrapper around the external-link icon. Rendered only with `external`."
         }
       ]
     }

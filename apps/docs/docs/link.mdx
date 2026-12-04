@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/link/link.stories';
+
+<Meta of={Stories} />
+
+# Link <StatusBadge tag="ui-link" /> <SizeBadge tag="ui-link" />
+
+Navigates to another page or place, inside running text or on its own.
+
+## Overview
+
+Use `ui-link` to go somewhere: another page, a section of this page, a file, another site. It renders a native `<a href>` in its shadow root, so middle-click, "open in new tab", the context menu and screen-reader link lists all work.
+
+```html
+<p>Read <ui-link href="/billing">how billing works</ui-link>.</p>
+<ui-link variant="standalone" href="/invoices">View all invoices</ui-link>
+<ui-link href="https://partner.example" external>Partner site</ui-link>
+```
+
+- `inline` (the default) is underlined and takes the surrounding font, so it reads as part of the sentence and is not marked by colour alone.
+- `standalone` is for links on their own line (card footers, "view all"): label font, underlined on hover.
+- `external` marks a link to another site: it shows the external-link icon and opens in a new tab unless you set `target`. Any link that opens a new tab (`target="_blank"`) gets `rel="noopener noreferrer"` and visually hidden text, "(opens in a new tab)", translated through `registerTranslation()` (key `opensInNewTab`).
+- For actions that do not navigate (save, open a dialog), use `ui-button`; for a button that looks like a link, use `ui-button variant="tertiary"`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Inline} />
+
+<Canvas of={Stories.Standalone} />
+
+<Canvas of={Stories.External} />
+
+<Canvas of={Stories.LongText} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-link" />
+
+## API
+
+<ApiTables tag="ui-link" />
+
+## Accessibility
+
+- **Role:** `link`, from the native `<a href>` in the shadow root. Without `href` it is not a link (not focusable, no role) and development builds warn.
+- **Labelling:** the accessible name is the slotted text, plus "(opens in a new tab)" when the link opens a new tab. The external icon is decorative.
+- **Keyboard:** <KeyboardTable tag="ui-link" />
+- **Focus:** `focus()` moves focus to the inner link (`delegatesFocus`); the focus ring shows on `:focus-visible` only and uses `Highlight` in forced-colours mode, where links take the `LinkText` colour.
+- **Inline links** stay underlined, so they are distinguishable without colour (WCAG 1.4.1). Inline links are exempt from the 24 × 24 px target size; standalone links in dense lists need enough spacing.
+- **Screen readers:** announced as "Partner site (opens in a new tab), link".
+
+## Do and don't
+
+- **Do** write link text that makes sense out of context: "Read the billing guide", not "click here".
+- **Do** use `external` for links that leave your product, so people know what to expect.
+- **Don't** use a link for an action that changes data; use `ui-button`.
+- **Don't** open new tabs for links within your product.
+- **Don't** remove the underline from inline links.
+
+## Related components
+
+- `ui-button`: actions, and button-styled navigation with `href`.
+- `ui-breadcrumbs`: a trail of links to parent pages (Phase 2).
+
+## Changelog
+
+Added in 0.1.0 (experimental): `inline` and `standalone` variants, `external` indicator and the translated new-tab text.

@@ -2447,6 +2447,251 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/link/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/link/link.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-link",
+          "declaration": {
+            "name": "UiLink",
+            "module": "src/link/link.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/link/link.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "linkKeyboard",
+          "default": "[ { keys: ['Enter'], action: 'Follow the link' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support. The inner native `<a href>` provides it; this map documents it and drives\nthe keyboard test."
+        },
+        {
+          "kind": "class",
+          "description": "Navigates to another page or place: inside running text (`inline`, underlined) or on its\nown (`standalone`). `external` marks a link to another site with an icon and opens it in a\nnew tab, which screen readers announce.",
+          "name": "UiLink",
+          "cssProperties": [
+            {
+              "description": "Text colour. Defaults to `--ui-color-text-link`.",
+              "name": "--ui-link-color"
+            },
+            {
+              "description": "Text colour on hover. Defaults to `--ui-color-text-link-hover`.",
+              "name": "--ui-link-color-hover"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<a>`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the external-link icon. Rendered only with `external`.",
+              "name": "icon"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The link text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The URL the link goes to. Without it the link is not focusable and not announced as a link.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "LinkTarget | undefined"
+              },
+              "description": "Where to open `href`. `_blank` adds `rel=\"noopener noreferrer\"` (unless `rel` is set) and\ntells screen readers that the link opens in a new tab.",
+              "attribute": "target",
+              "reflects": true,
+              "parsedType": {
+                "text": "'_blank' | '_self' | '_parent' | '_top' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Relationship of the linked page, for example `nofollow`.",
+              "attribute": "rel",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "LinkVariant"
+              },
+              "default": "'inline'",
+              "description": "`inline` (underlined, inherits the surrounding font) or `standalone` (label font).",
+              "attribute": "variant",
+              "reflects": true,
+              "parsedType": {
+                "text": "'inline' | 'standalone'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "external",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The link goes to another site: shows the external-link icon and opens in a new tab unless\n`target` is set.",
+              "attribute": "external",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#target",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The URL the link goes to. Without it the link is not focusable and not announced as a link.",
+              "fieldName": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "LinkTarget | undefined"
+              },
+              "description": "Where to open `href`. `_blank` adds `rel=\"noopener noreferrer\"` (unless `rel` is set) and\ntells screen readers that the link opens in a new tab.",
+              "fieldName": "target",
+              "parsedType": {
+                "text": "'_blank' | '_self' | '_parent' | '_top' | undefined"
+              }
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Relationship of the linked page, for example `nofollow`.",
+              "fieldName": "rel"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "LinkVariant"
+              },
+              "default": "'inline'",
+              "description": "`inline` (underlined, inherits the surrounding font) or `standalone` (label font).",
+              "fieldName": "variant",
+              "parsedType": {
+                "text": "'inline' | 'standalone'"
+              }
+            },
+            {
+              "name": "external",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The link goes to another site: shows the external-link icon and opens in a new tab unless\n`target` is set.",
+              "fieldName": "external"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-link",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: inline",
+          "keyboardMap": {
+            "name": "linkKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter"],
+                "action": "Follow the link"
+              }
+            ],
+            "module": "src/link/link.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "linkKeyboard",
+          "declaration": {
+            "name": "linkKeyboard",
+            "module": "src/link/link.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiLink",
+          "declaration": {
+            "name": "UiLink",
+            "module": "src/link/link.ts"
+          }
+        }
+      ]
     }
   ]
 }

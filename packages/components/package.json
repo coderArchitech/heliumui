@@ -58,6 +58,14 @@
       "types": "./dist/input/input.d.ts",
       "default": "./dist/input/input.js"
     },
+    "./link": {
+      "types": "./dist/link/define.d.ts",
+      "default": "./dist/link/define.js"
+    },
+    "./link/class": {
+      "types": "./dist/link/link.d.ts",
+      "default": "./dist/link/link.js"
+    },
     "./styles/global.css": "./dist/styles/global.css",
     "./custom-elements.json": "./custom-elements.json",
     "./jsx": {

@@ -6,6 +6,7 @@ import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
+import type { UiLink } from '../dist/link/link.js';
 
 declare module 'svelte/elements' {
   interface SvelteHTMLElements {
@@ -114,6 +115,20 @@ declare module 'svelte/elements' {
       onchange?: (event: Event & { currentTarget: UiInput }) => void;
       /** Fires on each user edit, including clearing. Not fired when `value` is set from code. */
       oninput?: (event: Event & { currentTarget: UiInput }) => void;
+    };
+    'ui-link': HTMLAttributes<UiLink> & {
+      /** The URL the link goes to. Without it the link is not focusable and not announced as a link. */
+      href?: UiLink['href'] | null;
+      /** Where to open `href`. `_blank` adds `rel="noopener noreferrer"` (unless `rel` is set) and
+      tells screen readers that the link opens in a new tab. */
+      target?: UiLink['target'] | null;
+      /** Relationship of the linked page, for example `nofollow`. */
+      rel?: UiLink['rel'] | null;
+      /** `inline` (underlined, inherits the surrounding font) or `standalone` (label font). */
+      variant?: UiLink['variant'] | null;
+      /** The link goes to another site: shows the external-link icon and opens in a new tab unless
+      `target` is set. */
+      external?: UiLink['external'] | null;
     };
   }
 }
