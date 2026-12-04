@@ -4,6 +4,7 @@ import type { HTMLAttributes } from 'svelte/elements';
 import type { UiButton } from '../dist/button/button.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiIcon } from '../dist/icon/icon.js';
+import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
 
 declare module 'svelte/elements' {
@@ -65,6 +66,18 @@ declare module 'svelte/elements' {
       /** URL of an SVG file to load instead of `name`. The response is sanitised before it
       renders. Same-origin or CORS-enabled URLs only. */
       src?: UiIcon['src'] | null;
+    };
+    'ui-icon-button': HTMLAttributes<UiIconButton> & {
+      /** Accessible name. Required: an icon alone does not name the button. */
+      label?: UiIconButton['label'] | null;
+      /** Name of a registered icon (`registerIcons()`), or one the icon resolver can load. */
+      icon?: UiIconButton['icon'] | null;
+      /** Visual weight. */
+      variant?: UiIconButton['variant'] | null;
+      /** Control size. */
+      size?: UiIconButton['size'] | null;
+      /** Disables the button. */
+      disabled?: UiIconButton['disabled'] | null;
     };
     'ui-input': HTMLAttributes<UiInput> & {
       /** Visible label. Every input needs one, from this attribute or the `label` slot. */

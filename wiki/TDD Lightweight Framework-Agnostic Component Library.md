@@ -1897,6 +1897,7 @@ Performance is enforced by three automated measurements: bundle size per entry p
 
 - Per-component limits come from a `size` tier in the component's JSDoc (`@size simple|medium|complex|grid`), so the generator writes the right budget: simple 1.5 KB, medium 4 KB, complex 8 KB (date picker, combobox) and grid 20 KB, which only the data grid core uses (PRD NFR-PERF).
 - The runtime is split \[ADR-013\]: the **base runtime** (Lit plus `UiElement`, `define`, `FormAssociated`, `HasSlotController`, glyphs and style helpers, as the components import them) has the 7 KB budget; **each other core module** (overlay, localise, presence, announcer, roving focus, typeahead, virtualiser) is a shared controller with its own entry and a 1.5 KB budget (overlay 2 KB); the **shared runtime** (Lit plus every core binding the components import) is capped at 12 KB. Codegen writes these entries from the component sources, and fails when a component imports a controller from the core root instead of its module.
+- A component that imports another component's module (`ui-icon-button` uses the icon registry and sanitiser from `@acme/ui/icon`) is measured without it: that module is budgeted once, in its owner's entry (`ui-icon`), and "all components together" counts it once. Codegen adds such `../<dir>/<module>.js` imports to the importer's `ignore` list (P1-03, [codegen.md](../docs/contributing/codegen.md)).
 - The size report also feeds the docs size badge (`size-report.json`).
 
 **Render benchmarks** (Tachometer, `apps/benchmarks`)

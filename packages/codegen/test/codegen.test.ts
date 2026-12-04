@@ -1,6 +1,6 @@
 // Codegen pipeline (TDD §14): analyzer + heliumui-tags plugin + completeness check + generators,
 // run on the fixtures in test/fixtures. Runs in the Vitest `node` project.
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -10,6 +10,7 @@ import {
   componentsOf,
   heliumuiTagsPlugin,
   run,
+  siblingImports,
   sizeLimitEntries,
   splitRuntime,
   typeParserPlugin,
@@ -352,6 +353,45 @@ describe('generators', () => {
     expect(() =>
       splitRuntime(new Map([['@heliumui/core', new Set(['UiElement', 'OverlayController'])]])),
     ).toThrow(/import OverlayController from its own module/);
+  });
+
+  test("a component's entry ignores modules it imports from another component directory", () => {
+    const dir = mkdtempSync(join(tmpdir(), 'codegen-siblings-'));
+    try {
+      const write = (file: string, text: string) => {
+        mkdirSync(join(dir, file, '..'), { recursive: true });
+        writeFileSync(join(dir, file), text);
+      };
+      write('src/icon/icon.ts', "import { iconNode } from './registry.js';\n");
+      write(
+        'src/icon-button/icon-button.ts',
+        "import { iconNode } from '../icon/registry.js';\n" +
+          "import type { UiIcon } from '../icon/icon.js';\n" +
+          "import styles from './icon-button.styles.js';\n",
+      );
+      write('src/icon-button/cdn.ts', "import '../icon/cdn.js';\n");
+      const files = [
+        'src/icon/icon.ts',
+        'src/icon-button/icon-button.ts',
+        'src/icon-button/cdn.ts',
+      ];
+      const siblings = siblingImports(dir, files);
+      expect([...siblings]).toEqual([['icon-button', new Set(['../icon/registry.js'])]]);
+      const component = (dirName: string) =>
+        ({ tag: `ui-${dirName}`, dir: dirName, declaration: { size: 'simple' } }) as never;
+      const entries = sizeLimitEntries(
+        [component('icon'), component('icon-button')],
+        'pkg',
+        {},
+        undefined,
+        siblings,
+      );
+      const ignoreOf = (path: string) => entries.find((e) => e.path === path)!.ignore;
+      expect(ignoreOf('pkg/dist/icon-button/define.js')).toContain('../icon/registry.js');
+      expect(ignoreOf('pkg/dist/icon/define.js')).not.toContain('../icon/registry.js');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   test('JSX types reference each class from dist and type the events', async () => {

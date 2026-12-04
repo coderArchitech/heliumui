@@ -363,6 +363,96 @@
           }
         },
         {
+          "name": "ui-icon-button",
+          "description": "A square button that shows only an icon, for compact actions such as close, edit or more.\n`label` is required: it is the button's accessible name.\n\nThe icon comes from the icon registry by name (`icon`, the same registry and resolver as\n`ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`.\n\n---\n\n\n### **Slots:**\n - _default_ - Icon content, used when `icon` is not set. It is decorative; the name comes from `label`.\n- **label** - Rich accessible name, visually hidden. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-icon-button-size** - Width and height. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-icon-button-radius** - Corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-icon-button-icon-size** - Icon size. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<button>`.\n- **icon** - Wrapper around the icon.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Accessible name. Required: an icon alone does not name the button.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "icon",
+              "description": "Name of a registered icon (`registerIcons()`), or one the icon resolver can load.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "variant",
+              "description": "Visual weight.",
+              "value": {
+                "type": "'primary' | 'secondary' | 'danger' | 'ghost'",
+                "default": "'ghost'"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Control size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the button.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Icon content, used when `icon` is not set. It is decorative; the name comes from `label`."
+            },
+            {
+              "name": "label",
+              "description": "Rich accessible name, visually hidden. Use the `label` attribute for plain text."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Accessible name. Required: an icon alone does not name the button.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "icon",
+                "description": "Name of a registered icon (`registerIcons()`), or one the icon resolver can load.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "variant",
+                "description": "Visual weight.",
+                "type": "'primary' | 'secondary' | 'danger' | 'ghost'"
+              },
+              {
+                "name": "size",
+                "description": "Control size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the button.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiIconButton",
+            "module": "@heliumui/ui/icon-button"
+          }
+        },
+        {
           "name": "ui-icon",
           "description": "Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default;\nset `label` when the icon carries meaning on its own.\n\nRegister icons once with `registerIcons({ save, mail })` (for example from\n`@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and\nparsed once, through the `heliumui-icons` Trusted Types policy.\n\n---\n\n\n### **CSS Properties:**\n - **--ui-icon-size** - Width and height. Defaults to `1em`, so the icon follows `font-size`. _(default: undefined)_",
           "doc-url": "",
@@ -736,6 +826,18 @@
           "description": "Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`."
         },
         {
+          "name": "--ui-icon-button-size",
+          "description": "Width and height. Defaults to the size's `--ui-control-height-*`."
+        },
+        {
+          "name": "--ui-icon-button-radius",
+          "description": "Corner radius. Defaults to `--ui-radius-control`."
+        },
+        {
+          "name": "--ui-icon-button-icon-size",
+          "description": "Icon size. Defaults to the size's `--ui-icon-size-*`."
+        },
+        {
           "name": "--ui-icon-size",
           "description": "Width and height. Defaults to `1em`, so the icon follows `font-size`."
         },
@@ -792,6 +894,14 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native `<button>`."
+        },
+        {
+          "name": "part(icon)",
+          "description": "Wrapper around the icon."
         },
         {
           "name": "part(label)",
