@@ -4,6 +4,222 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A small status or count marker: short text (\"Draft\", \"Overdue\"), a number (`count`, capped\nat `max` as \"99+\") or a dot (`dot`). It is static text, not a control.\n\n`label` replaces what screen readers hear (\"3 unread messages\" for a count of 3); the\nvisual content is then hidden from them. A `dot` has no text, so it needs `label`.",
+          "name": "UiBadge",
+          "cssProperties": [
+            {
+              "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`).",
+              "name": "--ui-badge-bg"
+            },
+            {
+              "description": "Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`).",
+              "name": "--ui-badge-color"
+            },
+            {
+              "description": "Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`).",
+              "name": "--ui-badge-border-color"
+            },
+            {
+              "description": "Corner radius. Defaults to `--ui-radius-full`.",
+              "name": "--ui-badge-radius"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The badge text. Ignored with `count` or `dot`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "default": "'neutral'",
+              "description": "Status colour.",
+              "attribute": "variant",
+              "reflects": true,
+              "parsedType": {
+                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "default": "'md'",
+              "description": "Badge size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "A number to show instead of the slotted text. Values above `max` show as `max+`.",
+              "attribute": "count",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "99",
+              "description": "The largest `count` shown as is.",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dot",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows only a coloured dot. Set `label` to say what it means.",
+              "attribute": "dot",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What screen readers hear instead of the visual content, for example \"3 unread messages\".",
+              "attribute": "label",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "default": "'neutral'",
+              "description": "Status colour.",
+              "fieldName": "variant",
+              "parsedType": {
+                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "default": "'md'",
+              "description": "Badge size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "A number to show instead of the slotted text. Values above `max` show as `max+`.",
+              "fieldName": "count"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "99",
+              "description": "The largest `count` shown as is.",
+              "fieldName": "max"
+            },
+            {
+              "name": "dot",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows only a coloured dot. Set `label` to say what it means.",
+              "fieldName": "dot"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What screen readers hear instead of the visual content, for example \"3 unread messages\".",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-badge",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: inline-flex"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiBadge",
+          "declaration": {
+            "name": "UiBadge",
+            "module": "src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/badge/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/badge/badge.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-badge",
+          "declaration": {
+            "name": "UiBadge",
+            "module": "src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/button/button.ts",
       "declarations": [
         {
@@ -117,7 +333,7 @@
               "attribute": "variant",
               "reflects": true,
               "parsedType": {
-                "text": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'"
+                "text": "'danger' | 'primary' | 'secondary' | 'tertiary' | 'ghost'"
               }
             },
             {
@@ -305,7 +521,7 @@
               "description": "Visual weight. Use one `primary` button per view.",
               "fieldName": "variant",
               "parsedType": {
-                "text": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'"
+                "text": "'danger' | 'primary' | 'secondary' | 'tertiary' | 'ghost'"
               }
             },
             {
@@ -1232,7 +1448,7 @@
               "attribute": "variant",
               "reflects": true,
               "parsedType": {
-                "text": "'primary' | 'secondary' | 'danger' | 'ghost'"
+                "text": "'danger' | 'primary' | 'secondary' | 'ghost'"
               }
             },
             {
@@ -1320,7 +1536,7 @@
               "description": "Visual weight.",
               "fieldName": "variant",
               "parsedType": {
-                "text": "'primary' | 'secondary' | 'danger' | 'ghost'"
+                "text": "'danger' | 'primary' | 'secondary' | 'ghost'"
               }
             },
             {

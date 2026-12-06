@@ -53,6 +53,7 @@ The autoloader loads `cdn/components/<name>.js` the first time a tag appears. `<
 
 | Element | Status | Attributes | Events | Slots | Size (incremental, min + brotli) |
 | --- | --- | --- | --- | --- | --- |
+| `<ui-badge>` | experimental | `variant` (`neutral` default, `info`, `success`, `warning`, `danger`), `size`, `count`, `max`, `dot`, `label` | – | default | 816 B |
 | `<ui-button>` | beta | `variant` (`primary`, `secondary`, `tertiary`, `danger`, `ghost`), `size` (`sm`, `md`, `lg`), `disabled`, `loading`, `type` (`button` default, `submit`, `reset`), `name`, `value`, `href`, `target` | native `click` | default, `prefix`, `suffix` | 1.49 kB |
 | `<ui-input>` | beta | `label`, `hint`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `size`, `placeholder`, `minlength`, `maxlength`, `pattern`, `autocomplete`, `clearable`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint`, `prefix`, `suffix` | 1.92 kB |
 | `<ui-checkbox>` | beta | `label`, `hint`, `size`, `checked`, `indeterminate`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.67 kB |
@@ -62,7 +63,7 @@ The autoloader loads `cdn/components/<name>.js` the first time a tag appears. `<
 
 `@heliumui/ui/icon` also exports `registerIcons({ name: svg })` (for example with `@heliumui/icons`), `setIconResolver(name => Promise<string>)` and `ICON_POLICY`. Every SVG is sanitised and parsed through the `heliumui-icons` Trusted Types policy; under `require-trusted-types-for 'script'` allow it next to Lit's: `trusted-types lit-html heliumui-icons`.
 
-The shared runtime (Lit and the base of `@heliumui/core`) adds 6.98 kB once; all components together come to 12.32 kB. CSS parts, CSS custom properties, custom states and keyboard maps for each element are in `custom-elements.json` and on the Storybook docs pages (`pnpm dev` in the repository).
+The shared runtime (Lit and the base of `@heliumui/core`) adds 6.98 kB once; all components together come to 12.73 kB. CSS parts, CSS custom properties, custom states and keyboard maps for each element are in `custom-elements.json` and on the Storybook docs pages (`pnpm dev` in the repository).
 
 ## Entry points
 

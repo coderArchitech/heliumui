@@ -18,6 +18,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./badge": {
+      "types": "./dist/badge/define.d.ts",
+      "default": "./dist/badge/define.js"
+    },
+    "./badge/class": {
+      "types": "./dist/badge/badge.d.ts",
+      "default": "./dist/badge/badge.js"
+    },
     "./button": {
       "types": "./dist/button/define.d.ts",
       "default": "./dist/button/define.js"

@@ -3,6 +3,26 @@
   "version": 1.1,
   "properties": [
     {
+      "name": "--ui-badge-bg",
+      "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`).",
+      "values": []
+    },
+    {
+      "name": "--ui-badge-color",
+      "description": "Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`).",
+      "values": []
+    },
+    {
+      "name": "--ui-badge-border-color",
+      "description": "Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`).",
+      "values": []
+    },
+    {
+      "name": "--ui-badge-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-full`.",
+      "values": []
+    },
+    {
       "name": "--ui-button-radius",
       "description": "Corner radius. Defaults to `--ui-radius-control`.",
       "values": []

@@ -3,6 +3,69 @@
   "version": 1.1,
   "tags": [
     {
+      "name": "ui-badge",
+      "description": "A small status or count marker: short text (\"Draft\", \"Overdue\"), a number (`count`, capped\nat `max` as \"99+\") or a dot (`dot`). It is static text, not a control.\n\n`label` replaces what screen readers hear (\"3 unread messages\" for a count of 3); the\nvisual content is then hidden from them. A `dot` has no text, so it needs `label`.\n---\n\n\n### **Slots:**\n - _default_ - The badge text. Ignored with `count` or `dot`.\n\n### **CSS Properties:**\n - **--ui-badge-bg** - Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`). _(default: undefined)_\n- **--ui-badge-color** - Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`). _(default: undefined)_\n- **--ui-badge-border-color** - Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`). _(default: undefined)_\n- **--ui-badge-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_",
+      "attributes": [
+        {
+          "name": "variant",
+          "description": "Status colour.",
+          "values": [
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            },
+            {
+              "name": "danger"
+            }
+          ]
+        },
+        {
+          "name": "size",
+          "description": "Badge size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "count",
+          "description": "A number to show instead of the slotted text. Values above `max` show as `max+`.",
+          "values": []
+        },
+        {
+          "name": "max",
+          "description": "The largest `count` shown as is.",
+          "values": []
+        },
+        {
+          "name": "dot",
+          "description": "Shows only a coloured dot. Set `label` to say what it means.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "What screen readers hear instead of the visual content, for example \"3 unread messages\".",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-button",
       "description": "Triggers an action, submits or resets a form, or navigates when `href` is set.\n---\n\n\n### **Slots:**\n - _default_ - The button label.\n- **prefix** - Content before the label, usually an icon.\n- **suffix** - Content after the label, for example an icon or a count.\n\n### **CSS Properties:**\n - **--ui-button-radius** - Corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-button-height** - Minimum block size. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-button-padding-inline** - Inline padding. Defaults to the size's `--ui-space-inline-*`. _(default: undefined)_\n- **--ui-button-gap** - Space between prefix, label and suffix. Defaults to `--ui-space-2`. _(default: undefined)_\n- **--ui-button-primary-bg** - Primary background. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n- **--ui-button-primary-fg** - Primary text colour. Defaults to `--ui-color-action-primary-fg`. _(default: undefined)_\n- **--ui-button-danger-bg** - Danger background. Defaults to `--ui-color-action-danger-bg`. _(default: undefined)_\n- **--ui-button-danger-fg** - Danger text colour. Defaults to `--ui-color-action-danger-fg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<button>`, or `<a>` when `href` is set.\n- **label** - Wrapper around the default slot.\n- **prefix** - Wrapper around the prefix slot. Not rendered when the slot is empty.\n- **suffix** - Wrapper around the suffix slot. Not rendered when the slot is empty.",
       "attributes": [
@@ -11,6 +74,9 @@
           "description": "Visual weight. Use one `primary` button per view.",
           "values": [
             {
+              "name": "danger"
+            },
+            {
               "name": "primary"
             },
             {
@@ -18,9 +84,6 @@
             },
             {
               "name": "tertiary"
-            },
-            {
-              "name": "danger"
             },
             {
               "name": "ghost"
@@ -189,13 +252,13 @@
           "description": "Visual weight.",
           "values": [
             {
+              "name": "danger"
+            },
+            {
               "name": "primary"
             },
             {
               "name": "secondary"
-            },
-            {
-              "name": "danger"
             },
             {
               "name": "ghost"
