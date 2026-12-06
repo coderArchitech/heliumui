@@ -14,6 +14,7 @@ import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
 import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
+import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
 import type { UiTag as UiTagElement, TagChangeDetail } from '@heliumui/ui/tag';
 import type { UiTextarea as UiTextareaElement } from '@heliumui/ui/textarea';
 import type { UiTheme as UiThemeElement } from '@heliumui/ui/theme';
@@ -21,11 +22,13 @@ import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/v
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiCheckboxGroup } from './UiCheckboxGroup.js';
 import { UiInput } from './UiInput.js';
+import { UiSwitch } from './UiSwitch.js';
 import { UiTextarea } from './UiTextarea.js';
 
 export { UiCheckbox };
 export { UiCheckboxGroup };
 export { UiInput };
+export { UiSwitch };
 export { UiTextarea };
 
 declare module 'vue' {
@@ -36,6 +39,8 @@ declare module 'vue' {
     UiCheckboxGroup: typeof UiCheckboxGroup;
     /** `v-model` wrapper for `<ui-input>`. */
     UiInput: typeof UiInput;
+    /** `v-model` wrapper for `<ui-switch>`. */
+    UiSwitch: typeof UiSwitch;
     /** `v-model` wrapper for `<ui-textarea>`. */
     UiTextarea: typeof UiTextarea;
     /** A small status or count marker: short text ("Draft", "Overdue"), a number (`count`, capped at `max` as "99+") or a dot (`dot`). It is static text, not a control. `label` replaces what screen readers hear ("3 unread messages" for a count of 3); the visual content is then hidden from them. A `dot` has no text, so it needs `label`. */
@@ -137,6 +142,25 @@ declare module 'vue' {
       UiStackElement,
       'direction' | 'gap' | 'wrap' | 'align' | 'justify',
       {}
+    >;
+    /** An on/off switch for a setting, associated with its form like a checkbox. */
+    'ui-switch': UiElementType<
+      UiSwitchElement,
+      | 'label'
+      | 'hint'
+      | 'size'
+      | 'defaultChecked'
+      | 'defaultValue'
+      | 'checked'
+      | 'name'
+      | 'value'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiSwitchElement };
+        input: Event & { currentTarget: UiSwitchElement };
+      }
     >;
     /** A compact label for a keyword, filter or chosen value. `removable` adds a remove button; `selectable` makes the tag a toggle button (a filter chip). The tag does not remove itself: `ui-remove` tells the app, which removes it from its data and moves focus to a sensible place (the next tag, or the input that adds tags). */
     'ui-tag': UiElementType<

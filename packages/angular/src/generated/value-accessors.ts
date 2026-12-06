@@ -4,9 +4,10 @@ import { NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import { UiValueAccessor } from '../value-accessor';
 
-/** Reactive Forms and `ngModel` for `<ui-checkbox>`: writes `checked`, reads it on `change`. */
+/** Reactive Forms and `ngModel` for `<ui-checkbox>`, `<ui-switch>`: writes `checked`, reads it on `change`. */
 @Directive({
-  selector: 'ui-checkbox[formControlName],ui-checkbox[formControl],ui-checkbox[ngModel]',
+  selector:
+    'ui-checkbox[formControlName],ui-checkbox[formControl],ui-checkbox[ngModel],ui-switch[formControlName],ui-switch[formControl],ui-switch[ngModel]',
   standalone: true,
   providers: [
     {

@@ -130,6 +130,14 @@
       "types": "./dist/stack/stack.d.ts",
       "default": "./dist/stack/stack.js"
     },
+    "./switch": {
+      "types": "./dist/switch/define.d.ts",
+      "default": "./dist/switch/define.js"
+    },
+    "./switch/class": {
+      "types": "./dist/switch/switch.d.ts",
+      "default": "./dist/switch/switch.js"
+    },
     "./tag": {
       "types": "./dist/tag/define.d.ts",
       "default": "./dist/tag/define.js"

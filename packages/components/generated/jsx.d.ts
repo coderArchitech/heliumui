@@ -23,6 +23,7 @@ import type { linkKeyboard, UiLink } from '../dist/link/link.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
+import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
 import type { tagKeyboard, UiTag, TagChangeDetail } from '../dist/tag/tag.js';
 import type { UiTextarea } from '../dist/textarea/textarea.js';
 import type { UiTheme } from '../dist/theme/theme.js';
@@ -625,6 +626,70 @@ export type UiStackSolidJsProps = {
   'prop:align'?: UiStack['align'] | undefined;
   /** Main-axis distribution of the children. `between` puts the free space between them. */
   'prop:justify'?: UiStack['justify'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSwitchProps = {
+  /** Visible label. Every switch needs one, from this attribute or the `label` slot. */
+  label?: UiSwitch['label'] | undefined;
+  /** Help text under the label. The `hint` slot takes rich content. */
+  hint?: UiSwitch['hint'] | undefined;
+  /** Control size. */
+  size?: UiSwitch['size'] | undefined;
+  /** Initial state, from the `checked` attribute. `form.reset()` restores it. */
+  checked?: UiSwitch['defaultChecked'] | undefined;
+  /** Initial state, from the `checked` attribute. `form.reset()` restores it. */
+  defaultChecked?: UiSwitch['defaultChecked'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiSwitch['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiSwitch['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiSwitch['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiSwitch['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiSwitch['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiSwitch['readonly'] | undefined;
+
+  /** Fires when the user turns the switch on or off. Not fired when `checked` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+  /** Fires when the user turns the switch on or off. Not fired when `checked` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+};
+
+export type UiSwitchSolidJsProps = {
+  /** Visible label. Every switch needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiSwitch['label'] | undefined;
+  /** Help text under the label. The `hint` slot takes rich content. */
+  'prop:hint'?: UiSwitch['hint'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiSwitch['size'] | undefined;
+  /** Initial state, from the `checked` attribute. `form.reset()` restores it. */
+  'bool:checked'?: UiSwitch['defaultChecked'] | undefined;
+  /** Initial state, from the `checked` attribute. `form.reset()` restores it. */
+  'prop:defaultChecked'?: UiSwitch['defaultChecked'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiSwitch['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiSwitch['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiSwitch['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiSwitch['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiSwitch['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiSwitch['readonly'] | undefined;
+  /** Fires when the user turns the switch on or off. Not fired when `checked` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
+  /** Fires when the user turns the switch on or off. Not fired when `checked` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1443,6 +1508,78 @@ export type CustomElements = {
    * - `--ui-stack-gap`: Space between children. Overrides `gap`. (default: `undefined`)
    */
   'ui-stack': Partial<UiStackProps & BaseProps<UiStack> & BaseEvents>;
+
+  /**
+   * An on/off switch for a setting, associated with its form like a checkbox.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every switch needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the label. The `hint` slot takes rich content.
+   * - `size`: Control size.
+   * - `checked`/`defaultChecked`: Initial state, from the `checked` attribute. `form.reset()` restores it.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `checked`: Whether the switch is on. Setting it from code fires no events. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fires when the user turns the switch on or off. Not fired when `checked` is set from code.
+   * - `input`: Fires when the user turns the switch on or off. Not fired when `checked` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the label. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-switch-width`: Inline size of the track. Defaults to twice the height. (default: `undefined`)
+   * - `--ui-switch-height`: Block size of the track. Defaults to the size's `--ui-icon-size-*`. (default: `undefined`)
+   * - `--ui-switch-checked-bg`: Track colour when on. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<input type="checkbox" role="switch">`, drawn as the track.
+   * - `icon`: The thumb that slides along the track.
+   * - `label`: The label text.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `checked`: The switch is on.
+   * - `user-invalid`: The switch is invalid (required and off) and the user has left it or tried to submit.
+   */
+  'ui-switch': Partial<UiSwitchProps & BaseProps<UiSwitch> & BaseEvents>;
 
   /**
    * A compact label for a keyword, filter or chosen value. `removable` adds a remove button;
@@ -2273,6 +2410,78 @@ export type CustomElementsSolidJs = {
   'ui-stack': Partial<UiStackProps & UiStackSolidJsProps & BaseProps<UiStack> & BaseEvents>;
 
   /**
+   * An on/off switch for a setting, associated with its form like a checkbox.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every switch needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the label. The `hint` slot takes rich content.
+   * - `size`: Control size.
+   * - `checked`/`defaultChecked`: Initial state, from the `checked` attribute. `form.reset()` restores it.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `checked`: Whether the switch is on. Setting it from code fires no events. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fires when the user turns the switch on or off. Not fired when `checked` is set from code.
+   * - `input`: Fires when the user turns the switch on or off. Not fired when `checked` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the label. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-switch-width`: Inline size of the track. Defaults to twice the height. (default: `undefined`)
+   * - `--ui-switch-height`: Block size of the track. Defaults to the size's `--ui-icon-size-*`. (default: `undefined`)
+   * - `--ui-switch-checked-bg`: Track colour when on. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<input type="checkbox" role="switch">`, drawn as the track.
+   * - `icon`: The thumb that slides along the track.
+   * - `label`: The label text.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `checked`: The switch is on.
+   * - `user-invalid`: The switch is invalid (required and off) and the user has left it or tried to submit.
+   */
+  'ui-switch': Partial<UiSwitchProps & UiSwitchSolidJsProps & BaseProps<UiSwitch> & BaseEvents>;
+
+  /**
    * A compact label for a keyword, filter or chosen value. `removable` adds a remove button;
    * `selectable` makes the tag a toggle button (a filter chip).
    *
@@ -2535,6 +2744,12 @@ export type CustomCssProperties = {
   '--ui-spinner-size'?: string | undefined;
   /** Space between children. Overrides `gap`. */
   '--ui-stack-gap'?: string | undefined;
+  /** Inline size of the track. Defaults to twice the height. */
+  '--ui-switch-width'?: string | undefined;
+  /** Block size of the track. Defaults to the size's `--ui-icon-size-*`. */
+  '--ui-switch-height'?: string | undefined;
+  /** Track colour when on. Defaults to `--ui-color-action-primary-bg`. */
+  '--ui-switch-checked-bg'?: string | undefined;
   /** Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. */
   '--ui-tag-bg'?: string | undefined;
   /** Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. */

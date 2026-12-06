@@ -15,6 +15,7 @@ import type { UiLink } from '../dist/link/link.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
+import type { UiSwitch } from '../dist/switch/switch.js';
 import type { UiTag } from '../dist/tag/tag.js';
 import type { UiTextarea } from '../dist/textarea/textarea.js';
 import type { UiTheme } from '../dist/theme/theme.js';
@@ -225,6 +226,30 @@ declare module 'svelte/elements' {
       align?: UiStack['align'] | null;
       /** Main-axis distribution of the children. `between` puts the free space between them. */
       justify?: UiStack['justify'] | null;
+    };
+    'ui-switch': HTMLAttributes<UiSwitch> & {
+      /** Visible label. Every switch needs one, from this attribute or the `label` slot. */
+      label?: UiSwitch['label'] | null;
+      /** Help text under the label. The `hint` slot takes rich content. */
+      hint?: UiSwitch['hint'] | null;
+      /** Control size. */
+      size?: UiSwitch['size'] | null;
+      /** Initial state, from the `checked` attribute. `form.reset()` restores it. */
+      checked?: UiSwitch['defaultChecked'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiSwitch['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiSwitch['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiSwitch['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiSwitch['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiSwitch['readonly'] | null;
+      /** Fires when the user turns the switch on or off. Not fired when `checked` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiSwitch }) => void;
+      /** Fires when the user turns the switch on or off. Not fired when `checked` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiSwitch }) => void;
     };
     'ui-tag': HTMLAttributes<UiTag> & {
       /** Tag size. */

@@ -91,6 +91,6 @@ New translation key `characterCount(count, max)` (en: "12 of 200 characters").
 ## Open questions
 
 - Decided (autonomous run): the count shows whenever `maxlength` is set; there is no separate switch.
-- Decided: `count` part. It is not in the TDD §9 part vocabulary; no listed name fits a counter. Added to the RFC and
+- Decided: `count` part. It was not in the TDD §9 part vocabulary (no listed name fits a counter); TDD §9 now lists it. Added to the RFC and
   docs.
 - Open: an announcement when the limit is reached (manual screen-reader pass).

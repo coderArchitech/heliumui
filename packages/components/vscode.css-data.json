@@ -213,6 +213,21 @@
       "values": []
     },
     {
+      "name": "--ui-switch-width",
+      "description": "Inline size of the track. Defaults to twice the height.",
+      "values": []
+    },
+    {
+      "name": "--ui-switch-height",
+      "description": "Block size of the track. Defaults to the size's `--ui-icon-size-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-switch-checked-bg",
+      "description": "Track colour when on. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
       "name": "--ui-tag-bg",
       "description": "Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`.",
       "values": []
@@ -389,6 +404,26 @@
     {
       "name": "::part(control)",
       "description": "The track, which has the `progressbar` role."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<input type=\"checkbox\" role=\"switch\">`, drawn as the track."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The thumb that slides along the track."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The label text."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
     },
     {
       "name": "::part(control)",

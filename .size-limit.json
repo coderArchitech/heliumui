@@ -149,6 +149,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-switch (incremental, medium)",
+    "path": "packages/components/dist/switch/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-tag (incremental, simple)",
     "path": "packages/components/dist/tag/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

@@ -25,7 +25,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | --- | --- | --- |
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
-| Phase 1 – P0 components | 32 | 17 |
+| Phase 1 – P0 components | 32 | 18 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 14 | 3 |
 
@@ -155,7 +155,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | P1-16 | `ui-textarea` (auto-resize, character count) | §10 | P0-28 | DONE | RFC-0017. `resize="vertical|none|auto"`: `auto` measures `scrollHeight` in `updated()` and on width changes (lazy `ResizeController`, refit next frame), not `field-sizing` (not Baseline). Character count whenever `maxlength` is set, translated (new core key `characterCount`), part of the description, not live. New `count` part (not in the §9 vocabulary; recorded in the RFC). 1.75/4 kB. Chromium unit (100% lines) and story tests pass. Left for people: design and accessibility sign-off, NVDA/VoiceOver pass (count reading, limit announcement), Firefox/WebKit runs (not installed here) |
 | P1-17 | `ui-checkbox-group` (group validation) | §10 | P0-45 | DONE | RFC-0018. Form-associated group: `FormData` with one entry per checked value, `@model values change` (Angular `UiMultiValueAccessor`, Vue wrapper generated), `role="group"` in the shadow root around the slotted checkboxes. `required` = at least one, via a hidden `<select multiple required>` as `validationTarget` (browser message, no core change). Stops the checkboxes' `input`/`change` and fires its own; sets the checkboxes on reset itself (child reset callbacks may run later). 1.67/4 kB. Chromium unit (100% lines/branches) and story tests pass. Left for people: design and accessibility sign-off, NVDA/VoiceOver pass (group announcement, error), Firefox/WebKit runs (not installed here) |
 | P1-18 | `ui-radio-group` and `ui-radio` | §10, §12 | P1-14 | TODO | |
-| P1-19 | `ui-switch` | §10 | P0-28 | TODO | |
+| P1-19 | `ui-switch` | §10 | P0-28 | DONE | RFC-0019. Native `<input type="checkbox" role="switch">` as the track, thumb in part `icon`; same form semantics as `ui-checkbox` (`@model checked change`, value when on). Enter toggles too (APG optional). Thumb slides with a transform mirrored in RTL (`:dir(rtl)`), no motion under reduced motion. 1.79/4 kB. Chromium unit (100% lines/branches) and story tests (axe, compact target size, RTL thumb) pass. Left for people: design and accessibility sign-off (track non-text contrast in each theme), NVDA/VoiceOver pass, Firefox/WebKit runs (not installed here) |
 | P1-20 | `ui-select` (typeahead, option groups) | §10, §11, §20 | P1-14, P0-30 | TODO | Critical path |
 
 ### Wave 3 – Overlays (weeks 8–10)

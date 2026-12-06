@@ -67,6 +67,7 @@ The autoloader loads `cdn/components/<name>.js` the first time a tag appears. `<
 | `<ui-progress>` | experimental | `value` (unset: indeterminate), `max` (100), `label` | – | `label` | 968 B |
 | `<ui-spinner>` | experimental | `size` (`sm`, `md` default, `lg`), `label` (default: translated "Loading") | – | – | 468 B |
 | `<ui-stack>` | experimental | `direction` (`column` default, `row`), `gap` (`none`, `sm`, `md` default, `lg`), `wrap`, `align`, `justify` | – | default | 457 B |
+| `<ui-switch>` | experimental | `label`, `hint`, `size`, `checked`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.79 kB |
 | `<ui-tag>` | experimental | `size`, `removable`, `selectable`, `selected`, `disabled` | `ui-remove`, `ui-change` (`{ selected }`, cancelable) | default | 1.19 kB |
 | `<ui-textarea>` | experimental | `label`, `hint`, `size`, `placeholder`, `rows`, `resize` (`vertical`, `none`, `auto`), `minlength`, `maxlength` (adds a count), `autocomplete`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.75 kB |
 | `<ui-theme>` | experimental | `data-ui-theme` (`light`, `dark`, `high-contrast`), `data-ui-density` (`compact`, `comfortable`, `spacious`), `data-ui-brand` (properties `theme`, `density`, `brand`) | – | default | 282 B |
@@ -74,7 +75,7 @@ The autoloader loads `cdn/components/<name>.js` the first time a tag appears. `<
 
 `@heliumui/ui/icon` also exports `registerIcons({ name: svg })` (for example with `@heliumui/icons`), `setIconResolver(name => Promise<string>)` and `ICON_POLICY`. Every SVG is sanitised and parsed through the `heliumui-icons` Trusted Types policy; under `require-trusted-types-for 'script'` allow it next to Lit's: `trusted-types lit-html heliumui-icons`.
 
-The shared runtime (Lit and the base of `@heliumui/core`) adds 6.98 kB once; all components together come to 14.84 kB. CSS parts, CSS custom properties, custom states and keyboard maps for each element are in `custom-elements.json` and on the Storybook docs pages (`pnpm dev` in the repository).
+The shared runtime (Lit and the base of `@heliumui/core`) adds 6.98 kB once; all components together come to 17.34 kB. CSS parts, CSS custom properties, custom states and keyboard maps for each element are in `custom-elements.json` and on the Storybook docs pages (`pnpm dev` in the repository).
 
 ## Entry points
 

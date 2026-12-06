@@ -13,6 +13,7 @@ export { Link } from './link.js';
 export { Progress } from './progress.js';
 export { Spinner } from './spinner.js';
 export { Stack } from './stack.js';
+export { Switch } from './switch.js';
 export { Tag } from './tag.js';
 export { Textarea } from './textarea.js';
 export { Theme } from './theme.js';

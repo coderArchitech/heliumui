@@ -1527,6 +1527,200 @@
           }
         },
         {
+          "name": "ui-switch",
+          "description": "An on/off switch for a setting, associated with its form like a checkbox.\n\n---\n\n\n### **Events:**\n - **change** - Fires when the user turns the switch on or off. Not fired when `checked` is set from code.\n- **input** - Fires when the user turns the switch on or off. Not fired when `checked` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-switch-width** - Inline size of the track. Defaults to twice the height. _(default: undefined)_\n- **--ui-switch-height** - Block size of the track. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n- **--ui-switch-checked-bg** - Track colour when on. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<input type=\"checkbox\" role=\"switch\">`, drawn as the track.\n- **icon** - The thumb that slides along the track.\n- **label** - The label text.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label. Every switch needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Control size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "checked",
+              "description": "Initial state, from the `checked` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": "Event",
+              "description": "Fires when the user turns the switch on or off. Not fired when `checked` is set from code."
+            },
+            {
+              "name": "input",
+              "description": "Fires when the user turns the switch on or off. Not fired when `checked` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible label. Every switch needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the label. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "size",
+                "description": "Control size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "defaultChecked",
+                "description": "Initial state, from the `checked` attribute. `form.reset()` restores it.",
+                "type": "boolean"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Value submitted when on, from the `value` attribute. Defaults to `on`, as on checkboxes.",
+                "type": "string"
+              },
+              {
+                "name": "checked",
+                "description": "Whether the switch is on. Setting it from code fires no events.",
+                "type": "boolean"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's (or the custom) validation message. Empty when valid.",
+                "type": "string"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "change",
+                "type": "Event",
+                "description": "Fires when the user turns the switch on or off. Not fired when `checked` is set from code."
+              },
+              {
+                "name": "input",
+                "description": "Fires when the user turns the switch on or off. Not fired when `checked` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiSwitch",
+            "module": "@heliumui/ui/switch"
+          }
+        },
+        {
           "name": "ui-tag",
           "description": "A compact label for a keyword, filter or chosen value. `removable` adds a remove button;\n`selectable` makes the tag a toggle button (a filter chip).\n\nThe tag does not remove itself: `ui-remove` tells the app, which removes it from its data\nand moves focus to a sensible place (the next tag, or the input that adds tags).\n\n---\n\n\n### **Events:**\n - **ui-remove** - The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code.\n- **ui-change** - The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code.\n\n### **Slots:**\n - _default_ - The tag text. It also names the remove button (\"Remove Design\" for a tag \"Design\").\n\n### **CSS Properties:**\n - **--ui-tag-bg** - Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-tag-color** - Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. _(default: undefined)_\n- **--ui-tag-border-color** - Border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-tag-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native toggle `<button>`. Rendered only with `selectable`.\n- **label** - Wrapper around the text. Rendered only without `selectable`.\n- **icon** - The remove `<button>`. Rendered only with `removable`.",
           "doc-url": "",
@@ -2139,6 +2333,18 @@
           "description": "Space between children. Overrides `gap`."
         },
         {
+          "name": "--ui-switch-width",
+          "description": "Inline size of the track. Defaults to twice the height."
+        },
+        {
+          "name": "--ui-switch-height",
+          "description": "Block size of the track. Defaults to the size's `--ui-icon-size-*`."
+        },
+        {
+          "name": "--ui-switch-checked-bg",
+          "description": "Track colour when on. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
           "name": "--ui-tag-bg",
           "description": "Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`."
         },
@@ -2307,6 +2513,26 @@
         {
           "name": "part(control)",
           "description": "The track, which has the `progressbar` role."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native `<input type=\"checkbox\" role=\"switch\">`, drawn as the track."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The thumb that slides along the track."
+        },
+        {
+          "name": "part(label)",
+          "description": "The label text."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
         },
         {
           "name": "part(control)",
