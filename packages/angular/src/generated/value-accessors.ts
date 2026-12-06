@@ -22,6 +22,25 @@ export class UiBooleanValueAccessor extends UiValueAccessor<boolean> {
   protected readonly empty: boolean = false;
 }
 
+/** Reactive Forms and `ngModel` for `<ui-checkbox-group>`: writes `values`, reads it on `change`. */
+@Directive({
+  selector:
+    'ui-checkbox-group[formControlName],ui-checkbox-group[formControl],ui-checkbox-group[ngModel]',
+  standalone: true,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => UiMultiValueAccessor),
+      multi: true,
+    },
+  ],
+  host: { '(change)': 'handleEvent($event)', '(focusout)': 'onTouched()' },
+})
+export class UiMultiValueAccessor extends UiValueAccessor<string[]> {
+  protected readonly property = 'values';
+  protected readonly empty: string[] = [];
+}
+
 /** Reactive Forms and `ngModel` for `<ui-input>`, `<ui-textarea>`: writes `value`, reads it on `input`. */
 @Directive({
   selector:

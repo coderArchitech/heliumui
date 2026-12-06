@@ -302,6 +302,194 @@
           }
         },
         {
+          "name": "ui-checkbox-group",
+          "description": "A labelled group of `ui-checkbox` elements that submits the checked values under one name\nand validates as a whole (at least one checked when `required`).\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code.\n- **change** - Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the first checked checkbox that is enabled, else the first enabled one.\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - _default_ - The `ui-checkbox` elements, directly or inside layout wrappers. Leave their `name` empty.\n- **label** - Rich group label. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-checkbox-group-gap** - Space between the checkboxes. Defaults to `--ui-space-2`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The group label.\n- **hint** - The help text. Not rendered when there is none.\n- **body** - The box around the checkboxes.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "orientation",
+              "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
+              "value": {
+                "type": "'vertical' | 'horizontal'",
+                "default": "'vertical'"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-checkbox` elements, directly or inside layout wrappers. Leave their `name` empty."
+            },
+            {
+              "name": "label",
+              "description": "Rich group label. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "description": "Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code."
+            },
+            {
+              "name": "change",
+              "description": "Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the label. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "orientation",
+                "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
+                "type": "'vertical' | 'horizontal'"
+              },
+              {
+                "name": "checkboxes",
+                "description": "The checkboxes in the group, in tree order.",
+                "type": "Checkbox[]"
+              },
+              {
+                "name": "values",
+                "description": "Values of the checked checkboxes, in tree order. Setting it checks exactly the checkboxes\nwhose `value` is listed, and fires no events.",
+                "type": "string[]"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's (or the custom) validation message. Empty when valid.",
+                "type": "string"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "input",
+                "description": "Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code."
+              },
+              {
+                "name": "change",
+                "description": "Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiCheckboxGroup",
+            "module": "@heliumui/ui/checkbox-group"
+          }
+        },
+        {
           "name": "ui-checkbox",
           "description": "A checkbox for a single on/off choice, associated with its form, with an indeterminate state.\n\n---\n\n\n### **Events:**\n - **change** - Fires when the user toggles the box. Not fired when `checked` is set from code.\n- **input** - Fires when the user toggles the box. Not fired when `checked` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-checkbox-size** - Size of the box. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n- **--ui-checkbox-radius** - Corner radius of the box. Defaults to `--ui-radius-sm`. _(default: undefined)_\n- **--ui-checkbox-checked-bg** - Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<input type=\"checkbox\">`, drawn as the box.\n- **label** - The label text.\n- **icon** - The check or dash glyph inside the box.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
           "doc-url": "",
@@ -517,7 +705,7 @@
               "name": "orientation",
               "description": "Direction of the line. A vertical divider stretches to the height of its row.",
               "value": {
-                "type": "'horizontal' | 'vertical'",
+                "type": "'vertical' | 'horizontal'",
                 "default": "'horizontal'"
               }
             },
@@ -541,7 +729,7 @@
               {
                 "name": "orientation",
                 "description": "Direction of the line. A vertical divider stretches to the height of its row.",
-                "type": "'horizontal' | 'vertical'"
+                "type": "'vertical' | 'horizontal'"
               },
               {
                 "name": "label",
@@ -1496,7 +1684,7 @@
               "name": "resize",
               "description": "`vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks\nwith the content, from `rows` up to `--ui-textarea-max-height`.",
               "value": {
-                "type": "'none' | 'vertical' | 'auto'",
+                "type": "'vertical' | 'none' | 'auto'",
                 "default": "'vertical'"
               }
             },
@@ -1613,7 +1801,7 @@
               {
                 "name": "resize",
                 "description": "`vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks\nwith the content, from `rows` up to `--ui-textarea-max-height`.",
-                "type": "'none' | 'vertical' | 'auto'"
+                "type": "'vertical' | 'none' | 'auto'"
               },
               {
                 "name": "minlength",
@@ -1851,6 +2039,10 @@
           "description": "Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover."
         },
         {
+          "name": "--ui-checkbox-group-gap",
+          "description": "Space between the checkboxes. Defaults to `--ui-space-2`."
+        },
+        {
           "name": "--ui-checkbox-size",
           "description": "Size of the box. Defaults to the size's `--ui-icon-size-*`."
         },
@@ -2011,6 +2203,22 @@
         {
           "name": "part(control)",
           "description": "The native link of a card with `href`, around the header content."
+        },
+        {
+          "name": "part(label)",
+          "description": "The group label."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(body)",
+          "description": "The box around the checkboxes."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
         },
         {
           "name": "part(control)",

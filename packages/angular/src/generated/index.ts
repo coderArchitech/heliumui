@@ -3,6 +3,7 @@ import { UiBadgeComponent } from './badge';
 import { UiButtonComponent } from './button';
 import { UiCardComponent } from './card';
 import { UiCheckboxComponent } from './checkbox';
+import { UiCheckboxGroupComponent } from './checkbox-group';
 import { UiDividerComponent } from './divider';
 import { UiFieldComponent } from './field';
 import { UiIconComponent } from './icon';
@@ -16,12 +17,17 @@ import { UiTagComponent } from './tag';
 import { UiTextareaComponent } from './textarea';
 import { UiThemeComponent } from './theme';
 import { UiVisuallyHiddenComponent } from './visually-hidden';
-import { UiBooleanValueAccessor, UiTextValueAccessor } from './value-accessors';
+import {
+  UiBooleanValueAccessor,
+  UiMultiValueAccessor,
+  UiTextValueAccessor,
+} from './value-accessors';
 
 export { UiBadgeComponent } from './badge';
 export { UiButtonComponent } from './button';
 export { UiCardComponent } from './card';
 export { UiCheckboxComponent } from './checkbox';
+export { UiCheckboxGroupComponent } from './checkbox-group';
 export { UiDividerComponent } from './divider';
 export { UiFieldComponent } from './field';
 export { UiIconComponent } from './icon';
@@ -35,7 +41,11 @@ export { UiTagComponent } from './tag';
 export { UiTextareaComponent } from './textarea';
 export { UiThemeComponent } from './theme';
 export { UiVisuallyHiddenComponent } from './visually-hidden';
-export { UiBooleanValueAccessor, UiTextValueAccessor } from './value-accessors';
+export {
+  UiBooleanValueAccessor,
+  UiMultiValueAccessor,
+  UiTextValueAccessor,
+} from './value-accessors';
 
 /** Every proxy component, for a standalone component's `imports`. */
 export const UI_COMPONENTS = [
@@ -43,6 +53,7 @@ export const UI_COMPONENTS = [
   UiButtonComponent,
   UiCardComponent,
   UiCheckboxComponent,
+  UiCheckboxGroupComponent,
   UiDividerComponent,
   UiFieldComponent,
   UiIconComponent,
@@ -59,4 +70,8 @@ export const UI_COMPONENTS = [
 ] as const;
 
 /** Every value accessor, for a standalone component's `imports`. */
-export const UI_VALUE_ACCESSORS = [UiBooleanValueAccessor, UiTextValueAccessor] as const;
+export const UI_VALUE_ACCESSORS = [
+  UiBooleanValueAccessor,
+  UiMultiValueAccessor,
+  UiTextValueAccessor,
+] as const;

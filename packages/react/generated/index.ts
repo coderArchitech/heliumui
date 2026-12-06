@@ -3,6 +3,7 @@ export { Badge } from './badge.js';
 export { Button } from './button.js';
 export { Card } from './card.js';
 export { Checkbox } from './checkbox.js';
+export { CheckboxGroup } from './checkbox-group.js';
 export { Divider } from './divider.js';
 export { Field } from './field.js';
 export { Icon } from './icon.js';

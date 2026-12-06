@@ -179,6 +179,60 @@
       "references": []
     },
     {
+      "name": "ui-checkbox-group",
+      "description": "A labelled group of `ui-checkbox` elements that submits the checked values under one name\nand validates as a whole (at least one checked when `required`).\n---\n\n\n### **Events:**\n - **input** - Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code.\n- **change** - Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the first checked checkbox that is enabled, else the first enabled one.\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - _default_ - The `ui-checkbox` elements, directly or inside layout wrappers. Leave their `name` empty.\n- **label** - Rich group label. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-checkbox-group-gap** - Space between the checkboxes. Defaults to `--ui-space-2`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The group label.\n- **hint** - The help text. Not rendered when there is none.\n- **body** - The box around the checkboxes.\n- **error** - The validation message, a polite live region.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the label. The `hint` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "orientation",
+          "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
+          "values": [
+            {
+              "name": "vertical"
+            },
+            {
+              "name": "horizontal"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "description": "Form field name. The value is submitted under it.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "The control must have a value to submit.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "The value cannot be edited. Read-only controls are not validated.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-checkbox",
       "description": "A checkbox for a single on/off choice, associated with its form, with an indeterminate state.\n---\n\n\n### **Events:**\n - **change** - Fires when the user toggles the box. Not fired when `checked` is set from code.\n- **input** - Fires when the user toggles the box. Not fired when `checked` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-checkbox-size** - Size of the box. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n- **--ui-checkbox-radius** - Corner radius of the box. Defaults to `--ui-radius-sm`. _(default: undefined)_\n- **--ui-checkbox-checked-bg** - Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<input type=\"checkbox\">`, drawn as the box.\n- **label** - The label text.\n- **icon** - The check or dash glyph inside the box.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
       "attributes": [
@@ -254,10 +308,10 @@
           "description": "Direction of the line. A vertical divider stretches to the height of its row.",
           "values": [
             {
-              "name": "horizontal"
+              "name": "vertical"
             },
             {
-              "name": "vertical"
+              "name": "horizontal"
             }
           ]
         },
@@ -752,10 +806,10 @@
           "description": "`vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks\nwith the content, from `rows` up to `--ui-textarea-max-height`.",
           "values": [
             {
-              "name": "none"
+              "name": "vertical"
             },
             {
-              "name": "vertical"
+              "name": "none"
             },
             {
               "name": "auto"

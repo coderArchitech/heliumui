@@ -814,6 +814,621 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/checkbox-group/checkbox-group.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "checkboxGroupKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'Move to the next checkbox, then out of the group' }, { keys: ['Shift+Tab'], action: 'Move to the previous checkbox' }, { keys: [' '], action: 'Toggle the focused checkbox' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support (APG checkbox pattern): each checkbox is its own tab stop."
+        },
+        {
+          "kind": "class",
+          "description": "A labelled group of `ui-checkbox` elements that submits the checked values under one name\nand validates as a whole (at least one checked when `required`).",
+          "name": "UiCheckboxGroup",
+          "cssProperties": [
+            {
+              "description": "Space between the checkboxes. Defaults to `--ui-space-2`.",
+              "name": "--ui-checkbox-group-gap"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The group label.",
+              "name": "label"
+            },
+            {
+              "description": "The help text. Not rendered when there is none.",
+              "name": "hint"
+            },
+            {
+              "description": "The box around the checkboxes.",
+              "name": "body"
+            },
+            {
+              "description": "The validation message, a polite live region.",
+              "name": "error"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-checkbox` elements, directly or inside layout wrappers. Leave their `name` empty.",
+              "name": ""
+            },
+            {
+              "description": "Rich group label. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Help text under the label. Use the `hint` attribute for plain text.",
+              "name": "hint"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "attribute": "hint",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "CheckboxGroupOrientation"
+              },
+              "default": "'vertical'",
+              "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationTarget",
+              "type": {
+                "text": "HTMLSelectElement | null"
+              },
+              "privacy": "protected",
+              "default": "null",
+              "description": "Hidden `<select multiple>` whose `required` validity stands for the group's.",
+              "parsedType": {
+                "text": "null | HTMLSelectElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'hint'])"
+            },
+            {
+              "kind": "field",
+              "name": "#pending",
+              "privacy": "private",
+              "type": {
+                "text": "readonly string[] | undefined"
+              },
+              "description": "Values set from code before the checkboxes were there; applied when they arrive.",
+              "parsedType": {
+                "text": "string[] | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#forced",
+              "privacy": "private",
+              "type": {
+                "text": "object"
+              },
+              "readonly": true,
+              "default": "{ disabled: new WeakSet<Checkbox>(), readonly: new WeakSet<Checkbox>() }",
+              "description": "Checkboxes this group disabled or made read-only, so it only undoes its own changes."
+            },
+            {
+              "kind": "field",
+              "name": "checkboxes",
+              "type": {
+                "text": "Checkbox[]"
+              },
+              "description": "The checkboxes in the group, in tree order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "values",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "Values of the checked checkboxes, in tree order. Setting it checks exactly the checkboxes\nwhose `value` is listed, and fires no events."
+            },
+            {
+              "kind": "method",
+              "name": "#apply",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the first checked checkbox that is enabled, else the first enabled one."
+            },
+            {
+              "kind": "field",
+              "name": "#onChildEvent",
+              "privacy": "private",
+              "description": "A checkbox's `input` or `change`: the group fires its own instead (one form control)."
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#changed",
+              "privacy": "private",
+              "description": "The checked set changed: push the form value and re-render (validity follows)."
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "FormValue"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formState",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "FormValue"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#force",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "box",
+                  "type": {
+                    "text": "Checkbox"
+                  }
+                },
+                {
+                  "name": "flag",
+                  "type": {
+                    "text": "'disabled' | 'readonly'"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Turns `flag` on for a checkbox while the group has it, and back off only if it did so."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated `<form>`, or `null`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "The validity state.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's (or the custom) validation message. Empty when valid.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the control takes part in constraint validation.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Returns `true` when valid; fires `invalid` otherwise.",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Like `checkValidity()`, and shows the error inline (no native bubble).",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Sets a custom validation error. An empty string clears it.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code.",
+              "name": "input"
+            },
+            {
+              "description": "Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "fieldName": "hint"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "CheckboxGroupOrientation"
+              },
+              "default": "'vertical'",
+              "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
+              "fieldName": "orientation",
+              "parsedType": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "fieldName": "name",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "fieldName": "defaultValue",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "fieldName": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "fieldName": "required",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "fieldName": "readonly",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The group is invalid (for example required and nothing checked) and the user has left it or tried to submit.",
+              "name": "user-invalid"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "FormAssociated",
+              "package": "@heliumui/core/form-associated"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-checkbox-group",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: block",
+          "model": {
+            "property": "values",
+            "event": "change"
+          },
+          "keyboardMap": {
+            "name": "checkboxGroupKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "Move to the next checkbox, then out of the group"
+              },
+              {
+                "keys": ["Shift+Tab"],
+                "action": "Move to the previous checkbox"
+              },
+              {
+                "keys": [" "],
+                "action": "Toggle the focused checkbox"
+              }
+            ],
+            "module": "src/checkbox-group/checkbox-group.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "checkboxGroupKeyboard",
+          "declaration": {
+            "name": "checkboxGroupKeyboard",
+            "module": "src/checkbox-group/checkbox-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiCheckboxGroup",
+          "declaration": {
+            "name": "UiCheckboxGroup",
+            "module": "src/checkbox-group/checkbox-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/checkbox-group/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/checkbox-group/checkbox-group.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-checkbox-group",
+          "declaration": {
+            "name": "UiCheckboxGroup",
+            "module": "src/checkbox-group/checkbox-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/checkbox/checkbox.ts",
       "declarations": [
         {
@@ -1530,7 +2145,7 @@
               "attribute": "orientation",
               "reflects": true,
               "parsedType": {
-                "text": "'horizontal' | 'vertical'"
+                "text": "'vertical' | 'horizontal'"
               }
             },
             {
@@ -1562,7 +2177,7 @@
               "description": "Direction of the line. A vertical divider stretches to the height of its row.",
               "fieldName": "orientation",
               "parsedType": {
-                "text": "'horizontal' | 'vertical'"
+                "text": "'vertical' | 'horizontal'"
               }
             },
             {
@@ -4505,7 +5120,7 @@
               "attribute": "resize",
               "reflects": true,
               "parsedType": {
-                "text": "'none' | 'vertical' | 'auto'"
+                "text": "'vertical' | 'none' | 'auto'"
               }
             },
             {
@@ -4861,7 +5476,7 @@
               "description": "`vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks\nwith the content, from `rows` up to `--ui-textarea-max-height`.",
               "fieldName": "resize",
               "parsedType": {
-                "text": "'none' | 'vertical' | 'auto'"
+                "text": "'vertical' | 'none' | 'auto'"
               }
             },
             {

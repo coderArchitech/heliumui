@@ -88,6 +88,11 @@
       "values": []
     },
     {
+      "name": "--ui-checkbox-group-gap",
+      "description": "Space between the checkboxes. Defaults to `--ui-space-2`.",
+      "values": []
+    },
+    {
       "name": "--ui-checkbox-size",
       "description": "Size of the box. Defaults to the size's `--ui-icon-size-*`.",
       "values": []
@@ -280,6 +285,22 @@
     {
       "name": "::part(control)",
       "description": "The native link of a card with `href`, around the header content."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The group label."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The box around the checkboxes."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
     },
     {
       "name": "::part(control)",

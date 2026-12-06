@@ -82,6 +82,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-checkbox-group (incremental, medium)",
+    "path": "packages/components/dist/checkbox-group/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-divider (incremental, simple)",
     "path": "packages/components/dist/divider/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

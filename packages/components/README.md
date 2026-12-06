@@ -57,6 +57,7 @@ The autoloader loads `cdn/components/<name>.js` the first time a tag appears. `<
 | `<ui-button>` | beta | `variant` (`primary`, `secondary`, `tertiary`, `danger`, `ghost`), `size` (`sm`, `md`, `lg`), `disabled`, `loading`, `type` (`button` default, `submit`, `reset`), `name`, `value`, `href`, `target` | native `click` | default, `prefix`, `suffix` | 1.49 kB |
 | `<ui-input>` | beta | `label`, `hint`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `size`, `placeholder`, `minlength`, `maxlength`, `pattern`, `autocomplete`, `clearable`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint`, `prefix`, `suffix` | 1.92 kB |
 | `<ui-checkbox>` | beta | `label`, `hint`, `size`, `checked`, `indeterminate`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.67 kB |
+| `<ui-checkbox-group>` | experimental | `label`, `hint`, `orientation` (`vertical`, `horizontal`), `name`, `disabled`, `required` (at least one), `readonly`; property `values` | `input`, `change` | default (the checkboxes), `label`, `hint` | 1.67 kB |
 | `<ui-card>` | experimental | `href` (makes the whole card a link named by its header) | – | default, `media`, `header`, `footer` | 864 B |
 | `<ui-divider>` | experimental | `orientation` (`horizontal` default, `vertical`), `label` | – | `label` | 680 B |
 | `<ui-field>` | experimental | `label`, `hint`, `error`, `required` (marker) | – | default (the control), `label`, `hint`, `error` | 1.33 kB |

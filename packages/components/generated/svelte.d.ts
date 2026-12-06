@@ -5,6 +5,7 @@ import type { UiBadge } from '../dist/badge/badge.js';
 import type { UiButton } from '../dist/button/button.js';
 import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
+import type { UiCheckboxGroup } from '../dist/checkbox-group/checkbox-group.js';
 import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiField } from '../dist/field/field.js';
 import type { UiIcon } from '../dist/icon/icon.js';
@@ -86,6 +87,28 @@ declare module 'svelte/elements' {
       onchange?: (event: Event & { currentTarget: UiCheckbox }) => void;
       /** Fires when the user toggles the box. Not fired when `checked` is set from code. */
       oninput?: (event: Event & { currentTarget: UiCheckbox }) => void;
+    };
+    'ui-checkbox-group': HTMLAttributes<UiCheckboxGroup> & {
+      /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
+      label?: UiCheckboxGroup['label'] | null;
+      /** Help text under the label. The `hint` slot takes rich content. */
+      hint?: UiCheckboxGroup['hint'] | null;
+      /** Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`). */
+      orientation?: UiCheckboxGroup['orientation'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiCheckboxGroup['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiCheckboxGroup['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiCheckboxGroup['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiCheckboxGroup['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiCheckboxGroup['readonly'] | null;
+      /** Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
+      /** Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
     };
     'ui-divider': HTMLAttributes<UiDivider> & {
       /** Direction of the line. A vertical divider stretches to the height of its row. */

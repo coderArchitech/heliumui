@@ -50,6 +50,14 @@
       "types": "./dist/checkbox/checkbox.d.ts",
       "default": "./dist/checkbox/checkbox.js"
     },
+    "./checkbox-group": {
+      "types": "./dist/checkbox-group/define.d.ts",
+      "default": "./dist/checkbox-group/define.js"
+    },
+    "./checkbox-group/class": {
+      "types": "./dist/checkbox-group/checkbox-group.d.ts",
+      "default": "./dist/checkbox-group/checkbox-group.js"
+    },
     "./divider": {
       "types": "./dist/divider/define.d.ts",
       "default": "./dist/divider/define.js"

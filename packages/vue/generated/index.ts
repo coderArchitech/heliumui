@@ -4,6 +4,7 @@ import type { UiBadge as UiBadgeElement } from '@heliumui/ui/badge';
 import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
 import type { UiCard as UiCardElement } from '@heliumui/ui/card';
 import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
+import type { UiCheckboxGroup as UiCheckboxGroupElement } from '@heliumui/ui/checkbox-group';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
 import type { UiField as UiFieldElement } from '@heliumui/ui/field';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
@@ -18,10 +19,12 @@ import type { UiTextarea as UiTextareaElement } from '@heliumui/ui/textarea';
 import type { UiTheme as UiThemeElement } from '@heliumui/ui/theme';
 import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/visually-hidden';
 import { UiCheckbox } from './UiCheckbox.js';
+import { UiCheckboxGroup } from './UiCheckboxGroup.js';
 import { UiInput } from './UiInput.js';
 import { UiTextarea } from './UiTextarea.js';
 
 export { UiCheckbox };
+export { UiCheckboxGroup };
 export { UiInput };
 export { UiTextarea };
 
@@ -29,6 +32,8 @@ declare module 'vue' {
   interface GlobalComponents {
     /** `v-model` wrapper for `<ui-checkbox>`. */
     UiCheckbox: typeof UiCheckbox;
+    /** `v-model` wrapper for `<ui-checkbox-group>`. */
+    UiCheckboxGroup: typeof UiCheckboxGroup;
     /** `v-model` wrapper for `<ui-input>`. */
     UiInput: typeof UiInput;
     /** `v-model` wrapper for `<ui-textarea>`. */
@@ -65,6 +70,24 @@ declare module 'vue' {
       {
         change: Event & { currentTarget: UiCheckboxElement };
         input: Event & { currentTarget: UiCheckboxElement };
+      }
+    >;
+    /** A labelled group of `ui-checkbox` elements that submits the checked values under one name and validates as a whole (at least one checked when `required`). */
+    'ui-checkbox-group': UiElementType<
+      UiCheckboxGroupElement,
+      | 'label'
+      | 'hint'
+      | 'orientation'
+      | 'values'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiCheckboxGroupElement };
+        input: Event & { currentTarget: UiCheckboxGroupElement };
       }
     >;
     /** A line that separates groups of content, horizontal (between sections) or vertical (between items in a row), with an optional label in the middle ("or"). */

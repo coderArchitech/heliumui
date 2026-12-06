@@ -3,6 +3,10 @@
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
 import type { UiCard } from '../dist/card/card.js';
+import type {
+  checkboxGroupKeyboard,
+  UiCheckboxGroup,
+} from '../dist/checkbox-group/checkbox-group.js';
 import type { checkboxKeyboard, UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiField } from '../dist/field/field.js';
@@ -187,6 +191,68 @@ export type UiCardProps = {
 export type UiCardSolidJsProps = {
   /** Makes the whole card a link to this URL, named by the header content. */
   'prop:href'?: UiCard['href'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiCheckboxGroupProps = {
+  /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
+  label?: UiCheckboxGroup['label'] | undefined;
+  /** Help text under the label. The `hint` slot takes rich content. */
+  hint?: UiCheckboxGroup['hint'] | undefined;
+  /** Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`). */
+  orientation?: UiCheckboxGroup['orientation'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiCheckboxGroup['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiCheckboxGroup['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiCheckboxGroup['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiCheckboxGroup['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiCheckboxGroup['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiCheckboxGroup['readonly'] | undefined;
+  /** Values of the checked checkboxes, in tree order. Setting it checks exactly the checkboxes
+whose `value` is listed, and fires no events. */
+  values?: UiCheckboxGroup['values'] | undefined;
+
+  /** Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+};
+
+export type UiCheckboxGroupSolidJsProps = {
+  /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiCheckboxGroup['label'] | undefined;
+  /** Help text under the label. The `hint` slot takes rich content. */
+  'prop:hint'?: UiCheckboxGroup['hint'] | undefined;
+  /** Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`). */
+  'prop:orientation'?: UiCheckboxGroup['orientation'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiCheckboxGroup['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiCheckboxGroup['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiCheckboxGroup['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiCheckboxGroup['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiCheckboxGroup['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiCheckboxGroup['readonly'] | undefined;
+  /** Values of the checked checkboxes, in tree order. Setting it checks exactly the checkboxes
+whose `value` is listed, and fires no events. */
+  'prop:values'?: UiCheckboxGroup['values'] | undefined;
+  /** Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -862,6 +928,78 @@ export type CustomElements = {
    * - `control`: The native link of a card with `href`, around the header content.
    */
   'ui-card': Partial<UiCardProps & BaseProps<UiCard> & BaseEvents>;
+
+  /**
+   * A labelled group of `ui-checkbox` elements that submits the checked values under one name
+   * and validates as a whole (at least one checked when `required`).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible group label. Every group needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the label. The `hint` slot takes rich content.
+   * - `orientation`: Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `checkboxes`: The checkboxes in the group, in tree order. (property only) (readonly)
+   * - `values`: Values of the checked checkboxes, in tree order. Setting it checks exactly the checkboxes
+   * whose `value` is listed, and fires no events. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code.
+   * - `change`: Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-checkbox` elements, directly or inside layout wrappers. Leave their `name` empty.
+   * - `label`: Rich group label. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the label. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the first checked checkbox that is enabled, else the first enabled one.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-checkbox-group-gap`: Space between the checkboxes. Defaults to `--ui-space-2`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group label.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `body`: The box around the checkboxes.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: The group is invalid (for example required and nothing checked) and the user has left it or tried to submit.
+   */
+  'ui-checkbox-group': Partial<UiCheckboxGroupProps & BaseProps<UiCheckboxGroup> & BaseEvents>;
 
   /**
    * A checkbox for a single on/off choice, associated with its form, with an indeterminate state.
@@ -1612,6 +1750,80 @@ export type CustomElementsSolidJs = {
   'ui-card': Partial<UiCardProps & UiCardSolidJsProps & BaseProps<UiCard> & BaseEvents>;
 
   /**
+   * A labelled group of `ui-checkbox` elements that submits the checked values under one name
+   * and validates as a whole (at least one checked when `required`).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible group label. Every group needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the label. The `hint` slot takes rich content.
+   * - `orientation`: Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `checkboxes`: The checkboxes in the group, in tree order. (property only) (readonly)
+   * - `values`: Values of the checked checkboxes, in tree order. Setting it checks exactly the checkboxes
+   * whose `value` is listed, and fires no events. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code.
+   * - `change`: Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-checkbox` elements, directly or inside layout wrappers. Leave their `name` empty.
+   * - `label`: Rich group label. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the label. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the first checked checkbox that is enabled, else the first enabled one.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-checkbox-group-gap`: Space between the checkboxes. Defaults to `--ui-space-2`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group label.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `body`: The box around the checkboxes.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: The group is invalid (for example required and nothing checked) and the user has left it or tried to submit.
+   */
+  'ui-checkbox-group': Partial<
+    UiCheckboxGroupProps & UiCheckboxGroupSolidJsProps & BaseProps<UiCheckboxGroup> & BaseEvents
+  >;
+
+  /**
    * A checkbox for a single on/off choice, associated with its form, with an indeterminate state.
    *
    * ## Attributes & Properties
@@ -2273,6 +2485,8 @@ export type CustomCssProperties = {
   '--ui-card-padding'?: string | undefined;
   /** Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover. */
   '--ui-card-shadow'?: string | undefined;
+  /** Space between the checkboxes. Defaults to `--ui-space-2`. */
+  '--ui-checkbox-group-gap'?: string | undefined;
   /** Size of the box. Defaults to the size's `--ui-icon-size-*`. */
   '--ui-checkbox-size'?: string | undefined;
   /** Corner radius of the box. Defaults to `--ui-radius-sm`. */
