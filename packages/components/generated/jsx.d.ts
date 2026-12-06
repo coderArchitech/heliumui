@@ -15,6 +15,7 @@ import type {
 } from '../dist/icon/icon.js';
 import type { inputKeyboard, UiInput } from '../dist/input/input.js';
 import type { linkKeyboard, UiLink } from '../dist/link/link.js';
+import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { tagKeyboard, UiTag, TagChangeDetail } from '../dist/tag/tag.js';
@@ -450,6 +451,29 @@ tells screen readers that the link opens in a new tab. */
   /** The link goes to another site: shows the external-link icon and opens in a new tab unless
 `target` is set. */
   'prop:external'?: UiLink['external'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiProgressProps = {
+  /** Work done, from 0 to `max`. Leave it unset for an indeterminate bar. */
+  value?: UiProgress['value'] | undefined;
+  /** The value of finished work. */
+  max?: UiProgress['max'] | undefined;
+  /** Text above the bar, also its accessible name. */
+  label?: UiProgress['label'] | undefined;
+};
+
+export type UiProgressSolidJsProps = {
+  /** Work done, from 0 to `max`. Leave it unset for an indeterminate bar. */
+  'prop:value'?: UiProgress['value'] | undefined;
+  /** The value of finished work. */
+  'prop:max'?: UiProgress['max'] | undefined;
+  /** Text above the bar, also its accessible name. */
+  'prop:label'?: UiProgress['label'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -972,6 +996,44 @@ export type CustomElements = {
    * - `icon`: Wrapper around the external-link icon. Rendered only with `external`.
    */
   'ui-link': Partial<UiLinkProps & BaseProps<UiLink> & BaseEvents>;
+
+  /**
+   * A horizontal bar that shows how far a task has got: determinate with `value` (out of
+   * `max`), or indeterminate without one. The label above the bar names it for screen readers.
+   *
+   * Use `ui-spinner` for a short wait with no label.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: Work done, from 0 to `max`. Leave it unset for an indeterminate bar.
+   * - `max`: The value of finished work.
+   * - `label`: Text above the bar, also its accessible name.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-progress-height`: Thickness of the bar. Defaults to `--ui-space-2`. (default: `undefined`)
+   * - `--ui-progress-track-color`: Track colour. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   * - `--ui-progress-indicator-color`: Colour of the filled part. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   * - `--ui-progress-radius`: Corner radius of the track. Defaults to `--ui-radius-full`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: Wrapper around the label. Hidden without a label.
+   * - `control`: The track, which has the `progressbar` role.
+   */
+  'ui-progress': Partial<UiProgressProps & BaseProps<UiProgress> & BaseEvents>;
 
   /**
    * A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers
@@ -1510,6 +1572,46 @@ export type CustomElementsSolidJs = {
   'ui-link': Partial<UiLinkProps & UiLinkSolidJsProps & BaseProps<UiLink> & BaseEvents>;
 
   /**
+   * A horizontal bar that shows how far a task has got: determinate with `value` (out of
+   * `max`), or indeterminate without one. The label above the bar names it for screen readers.
+   *
+   * Use `ui-spinner` for a short wait with no label.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: Work done, from 0 to `max`. Leave it unset for an indeterminate bar.
+   * - `max`: The value of finished work.
+   * - `label`: Text above the bar, also its accessible name.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-progress-height`: Thickness of the bar. Defaults to `--ui-space-2`. (default: `undefined`)
+   * - `--ui-progress-track-color`: Track colour. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   * - `--ui-progress-indicator-color`: Colour of the filled part. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   * - `--ui-progress-radius`: Corner radius of the track. Defaults to `--ui-radius-full`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: Wrapper around the label. Hidden without a label.
+   * - `control`: The track, which has the `progressbar` role.
+   */
+  'ui-progress': Partial<
+    UiProgressProps & UiProgressSolidJsProps & BaseProps<UiProgress> & BaseEvents
+  >;
+
+  /**
    * A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers
    * announce it as a busy progress bar named "Loading" (translated), or `label`.
    *
@@ -1682,6 +1784,14 @@ export type CustomCssProperties = {
   '--ui-link-color'?: string | undefined;
   /** Text colour on hover. Defaults to `--ui-color-text-link-hover`. */
   '--ui-link-color-hover'?: string | undefined;
+  /** Thickness of the bar. Defaults to `--ui-space-2`. */
+  '--ui-progress-height'?: string | undefined;
+  /** Track colour. Defaults to `--ui-color-surface-sunken`. */
+  '--ui-progress-track-color'?: string | undefined;
+  /** Colour of the filled part. Defaults to `--ui-color-action-primary-bg`. */
+  '--ui-progress-indicator-color'?: string | undefined;
+  /** Corner radius of the track. Defaults to `--ui-radius-full`. */
+  '--ui-progress-radius'?: string | undefined;
   /** Colour of the arc. Defaults to the text colour (`currentColor`). */
   '--ui-spinner-color'?: string | undefined;
   /** Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. */

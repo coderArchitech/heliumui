@@ -8,6 +8,7 @@ import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
 import { UiLinkComponent } from './link';
+import { UiProgressComponent } from './progress';
 import { UiSpinnerComponent } from './spinner';
 import { UiStackComponent } from './stack';
 import { UiTagComponent } from './tag';
@@ -22,6 +23,7 @@ export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
 export { UiLinkComponent } from './link';
+export { UiProgressComponent } from './progress';
 export { UiSpinnerComponent } from './spinner';
 export { UiStackComponent } from './stack';
 export { UiTagComponent } from './tag';
@@ -38,6 +40,7 @@ export const UI_COMPONENTS = [
   UiIconButtonComponent,
   UiInputComponent,
   UiLinkComponent,
+  UiProgressComponent,
   UiSpinnerComponent,
   UiStackComponent,
   UiTagComponent,

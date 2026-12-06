@@ -3190,6 +3190,183 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/progress/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/progress/progress.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-progress",
+          "declaration": {
+            "name": "UiProgress",
+            "module": "src/progress/progress.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/progress/progress.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A horizontal bar that shows how far a task has got: determinate with `value` (out of\n`max`), or indeterminate without one. The label above the bar names it for screen readers.\n\nUse `ui-spinner` for a short wait with no label.",
+          "name": "UiProgress",
+          "cssProperties": [
+            {
+              "description": "Thickness of the bar. Defaults to `--ui-space-2`.",
+              "name": "--ui-progress-height"
+            },
+            {
+              "description": "Track colour. Defaults to `--ui-color-surface-sunken`.",
+              "name": "--ui-progress-track-color"
+            },
+            {
+              "description": "Colour of the filled part. Defaults to `--ui-color-action-primary-bg`.",
+              "name": "--ui-progress-indicator-color"
+            },
+            {
+              "description": "Corner radius of the track. Defaults to `--ui-radius-full`.",
+              "name": "--ui-progress-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wrapper around the label. Hidden without a label.",
+              "name": "label"
+            },
+            {
+              "description": "The track, which has the `progressbar` role.",
+              "name": "control"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Work done, from 0 to `max`. Leave it unset for an indeterminate bar.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "description": "The value of finished work.",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text above the bar, also its accessible name.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#max",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "description": "`max`, or 100 when it is not a positive number."
+            },
+            {
+              "kind": "field",
+              "name": "#now",
+              "privacy": "private",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "`value` clamped to 0…`max`, or `undefined` when indeterminate."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Work done, from 0 to `max`. Leave it unset for an indeterminate bar.",
+              "fieldName": "value"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "description": "The value of finished work.",
+              "fieldName": "max"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text above the bar, also its accessible name.",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-progress",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: block; min-block-size: var(--ui-space-2)"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiProgress",
+          "declaration": {
+            "name": "UiProgress",
+            "module": "src/progress/progress.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/spinner/define.ts",
       "declarations": [],
       "exports": [

@@ -168,6 +168,26 @@
       "values": []
     },
     {
+      "name": "--ui-progress-height",
+      "description": "Thickness of the bar. Defaults to `--ui-space-2`.",
+      "values": []
+    },
+    {
+      "name": "--ui-progress-track-color",
+      "description": "Track colour. Defaults to `--ui-color-surface-sunken`.",
+      "values": []
+    },
+    {
+      "name": "--ui-progress-indicator-color",
+      "description": "Colour of the filled part. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-progress-radius",
+      "description": "Corner radius of the track. Defaults to `--ui-radius-full`.",
+      "values": []
+    },
+    {
       "name": "--ui-spinner-color",
       "description": "Colour of the arc. Defaults to the text colour (`currentColor`).",
       "values": []
@@ -303,6 +323,14 @@
     {
       "name": "::part(icon)",
       "description": "Wrapper around the external-link icon. Rendered only with `external`."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the label. Hidden without a label."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The track, which has the `progressbar` role."
     },
     {
       "name": "::part(control)",

@@ -90,6 +90,14 @@
       "types": "./dist/link/link.d.ts",
       "default": "./dist/link/link.js"
     },
+    "./progress": {
+      "types": "./dist/progress/define.d.ts",
+      "default": "./dist/progress/define.js"
+    },
+    "./progress/class": {
+      "types": "./dist/progress/progress.d.ts",
+      "default": "./dist/progress/progress.js"
+    },
     "./spinner": {
       "types": "./dist/spinner/define.d.ts",
       "default": "./dist/spinner/define.js"

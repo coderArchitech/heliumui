@@ -10,6 +10,7 @@ import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
 import type { UiLink } from '../dist/link/link.js';
+import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiTag } from '../dist/tag/tag.js';
@@ -159,6 +160,14 @@ declare module 'svelte/elements' {
       /** The link goes to another site: shows the external-link icon and opens in a new tab unless
       `target` is set. */
       external?: UiLink['external'] | null;
+    };
+    'ui-progress': HTMLAttributes<UiProgress> & {
+      /** Work done, from 0 to `max`. Leave it unset for an indeterminate bar. */
+      value?: UiProgress['value'] | null;
+      /** The value of finished work. */
+      max?: UiProgress['max'] | null;
+      /** Text above the bar, also its accessible name. */
+      label?: UiProgress['label'] | null;
     };
     'ui-spinner': HTMLAttributes<UiSpinner> & {
       /** Spinner size. */

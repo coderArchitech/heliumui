@@ -1057,6 +1057,66 @@
           }
         },
         {
+          "name": "ui-progress",
+          "description": "A horizontal bar that shows how far a task has got: determinate with `value` (out of\n`max`), or indeterminate without one. The label above the bar names it for screen readers.\n\nUse `ui-spinner` for a short wait with no label.\n\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-progress-height** - Thickness of the bar. Defaults to `--ui-space-2`. _(default: undefined)_\n- **--ui-progress-track-color** - Track colour. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-progress-indicator-color** - Colour of the filled part. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n- **--ui-progress-radius** - Corner radius of the track. Defaults to `--ui-radius-full`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label. Hidden without a label.\n- **control** - The track, which has the `progressbar` role.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "Work done, from 0 to `max`. Leave it unset for an indeterminate bar.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "max",
+              "description": "The value of finished work.",
+              "value": {
+                "type": "number",
+                "default": "100"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Text above the bar, also its accessible name.",
+              "value": {
+                "type": "string | undefined"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "Work done, from 0 to `max`. Leave it unset for an indeterminate bar.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "max",
+                "description": "The value of finished work.",
+                "type": "number"
+              },
+              {
+                "name": "label",
+                "description": "Text above the bar, also its accessible name.",
+                "type": "string | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiProgress",
+            "module": "@heliumui/ui/progress"
+          }
+        },
+        {
           "name": "ui-spinner",
           "description": "A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers\nannounce it as a busy progress bar named \"Loading\" (translated), or `label`.\n\nUse `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a\nbutton's own action.\n\n---\n\n\n### **CSS Properties:**\n - **--ui-spinner-color** - Colour of the arc. Defaults to the text colour (`currentColor`). _(default: undefined)_\n- **--ui-spinner-size** - Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. _(default: undefined)_",
           "doc-url": "",
@@ -1433,6 +1493,22 @@
           "description": "Text colour on hover. Defaults to `--ui-color-text-link-hover`."
         },
         {
+          "name": "--ui-progress-height",
+          "description": "Thickness of the bar. Defaults to `--ui-space-2`."
+        },
+        {
+          "name": "--ui-progress-track-color",
+          "description": "Track colour. Defaults to `--ui-color-surface-sunken`."
+        },
+        {
+          "name": "--ui-progress-indicator-color",
+          "description": "Colour of the filled part. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
+          "name": "--ui-progress-radius",
+          "description": "Corner radius of the track. Defaults to `--ui-radius-full`."
+        },
+        {
           "name": "--ui-spinner-color",
           "description": "Colour of the arc. Defaults to the text colour (`currentColor`)."
         },
@@ -1561,6 +1637,14 @@
         {
           "name": "part(icon)",
           "description": "Wrapper around the external-link icon. Rendered only with `external`."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the label. Hidden without a label."
+        },
+        {
+          "name": "part(control)",
+          "description": "The track, which has the `progressbar` role."
         },
         {
           "name": "part(control)",
