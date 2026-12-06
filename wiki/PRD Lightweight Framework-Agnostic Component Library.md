@@ -677,7 +677,7 @@ The library follows strict semantic versioning, and B2B consumers get a predicta
 **Governance**
 
 - A core team owns the library. Product teams contribute through pull requests.
-- RFCs are required for new components and breaking changes. The template covers the problem, the API proposal, accessibility, size impact and alternatives considered.
+- RFCs are required for new components and breaking changes. They are Markdown files in `docs/rfcs/`, approved by merging their pull request (ADR-0014). The template covers the problem, the API proposal, accessibility, size impact and alternatives considered.
 - Every new component passes design review and accessibility review before merge.
 - CODEOWNERS maps each package to its reviewers.
 

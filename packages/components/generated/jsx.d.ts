@@ -2,6 +2,14 @@
 
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
 import type { checkboxKeyboard, UiCheckbox } from '../dist/checkbox/checkbox.js';
+import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
+import type {
+  registerIcons,
+  setIconResolver,
+  IconResolver,
+  ICON_POLICY,
+  UiIcon,
+} from '../dist/icon/icon.js';
 import type { inputKeyboard, UiInput } from '../dist/input/input.js';
 
 /**
@@ -189,6 +197,64 @@ native checkboxes. */
   'on:change'?: ((e: Event) => void) | undefined;
   /** Fires when the user toggles the box. Not fired when `checked` is set from code. */
   'on:input'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiIconButtonProps = {
+  /** Accessible name. Required: an icon alone does not name the button. */
+  label?: UiIconButton['label'] | undefined;
+  /** Name of a registered icon (`registerIcons()`), or one the icon resolver can load. */
+  icon?: UiIconButton['icon'] | undefined;
+  /** Visual weight. */
+  variant?: UiIconButton['variant'] | undefined;
+  /** Control size. */
+  size?: UiIconButton['size'] | undefined;
+  /** Disables the button. */
+  disabled?: UiIconButton['disabled'] | undefined;
+};
+
+export type UiIconButtonSolidJsProps = {
+  /** Accessible name. Required: an icon alone does not name the button. */
+  'prop:label'?: UiIconButton['label'] | undefined;
+  /** Name of a registered icon (`registerIcons()`), or one the icon resolver can load. */
+  'prop:icon'?: UiIconButton['icon'] | undefined;
+  /** Visual weight. */
+  'prop:variant'?: UiIconButton['variant'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiIconButton['size'] | undefined;
+  /** Disables the button. */
+  'prop:disabled'?: UiIconButton['disabled'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiIconProps = {
+  /** Name of a registered icon, or one the icon resolver can load. */
+  name?: UiIcon['name'] | undefined;
+  /** Accessible name. With a label the icon is an image (`role="img"`); without one it is
+decorative and hidden from assistive technology. */
+  label?: UiIcon['label'] | undefined;
+  /** URL of an SVG file to load instead of `name`. The response is sanitised before it
+renders. Same-origin or CORS-enabled URLs only. */
+  src?: UiIcon['src'] | undefined;
+};
+
+export type UiIconSolidJsProps = {
+  /** Name of a registered icon, or one the icon resolver can load. */
+  'prop:name'?: UiIcon['name'] | undefined;
+  /** Accessible name. With a label the icon is an image (`role="img"`); without one it is
+decorative and hidden from assistive technology. */
+  'prop:label'?: UiIcon['label'] | undefined;
+  /** URL of an SVG file to load instead of `name`. The response is sanitised before it
+renders. Same-origin or CORS-enabled URLs only. */
+  'prop:src'?: UiIcon['src'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -408,6 +474,73 @@ export type CustomElements = {
   'ui-checkbox': Partial<UiCheckboxProps & BaseProps<UiCheckbox> & BaseEvents>;
 
   /**
+   * A square button that shows only an icon, for compact actions such as close, edit or more.
+   * `label` is required: it is the button's accessible name.
+   *
+   * The icon comes from the icon registry by name (`icon`, the same registry and resolver as
+   * `ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name. Required: an icon alone does not name the button.
+   * - `icon`: Name of a registered icon (`registerIcons()`), or one the icon resolver can load.
+   * - `variant`: Visual weight.
+   * - `size`: Control size.
+   * - `disabled`: Disables the button.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Icon content, used when `icon` is not set. It is decorative; the name comes from `label`.
+   * - `label`: Rich accessible name, visually hidden. Use the `label` attribute for plain text.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-icon-button-size`: Width and height. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-icon-button-radius`: Corner radius. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-icon-button-icon-size`: Icon size. Defaults to the size's `--ui-icon-size-*`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<button>`.
+   * - `icon`: Wrapper around the icon.
+   */
+  'ui-icon-button': Partial<UiIconButtonProps & BaseProps<UiIconButton> & BaseEvents>;
+
+  /**
+   * Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default;
+   * set `label` when the icon carries meaning on its own.
+   *
+   * Register icons once with `registerIcons({ save, mail })` (for example from
+   * `@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and
+   * parsed once, through the `heliumui-icons` Trusted Types policy.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `name`: Name of a registered icon, or one the icon resolver can load.
+   * - `label`: Accessible name. With a label the icon is an image (`role="img"`); without one it is
+   * decorative and hidden from assistive technology.
+   * - `src`: URL of an SVG file to load instead of `name`. The response is sanitised before it
+   * renders. Same-origin or CORS-enabled URLs only.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-icon-size`: Width and height. Defaults to `1em`, so the icon follows `font-size`. (default: `undefined`)
+   */
+  'ui-icon': Partial<UiIconProps & BaseProps<UiIcon> & BaseEvents>;
+
+  /**
    * A single-line text field with a label, hint and inline validation, associated with its form.
    *
    * ## Attributes & Properties
@@ -619,6 +752,75 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * A square button that shows only an icon, for compact actions such as close, edit or more.
+   * `label` is required: it is the button's accessible name.
+   *
+   * The icon comes from the icon registry by name (`icon`, the same registry and resolver as
+   * `ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name. Required: an icon alone does not name the button.
+   * - `icon`: Name of a registered icon (`registerIcons()`), or one the icon resolver can load.
+   * - `variant`: Visual weight.
+   * - `size`: Control size.
+   * - `disabled`: Disables the button.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Icon content, used when `icon` is not set. It is decorative; the name comes from `label`.
+   * - `label`: Rich accessible name, visually hidden. Use the `label` attribute for plain text.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-icon-button-size`: Width and height. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-icon-button-radius`: Corner radius. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-icon-button-icon-size`: Icon size. Defaults to the size's `--ui-icon-size-*`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<button>`.
+   * - `icon`: Wrapper around the icon.
+   */
+  'ui-icon-button': Partial<
+    UiIconButtonProps & UiIconButtonSolidJsProps & BaseProps<UiIconButton> & BaseEvents
+  >;
+
+  /**
+   * Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default;
+   * set `label` when the icon carries meaning on its own.
+   *
+   * Register icons once with `registerIcons({ save, mail })` (for example from
+   * `@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and
+   * parsed once, through the `heliumui-icons` Trusted Types policy.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `name`: Name of a registered icon, or one the icon resolver can load.
+   * - `label`: Accessible name. With a label the icon is an image (`role="img"`); without one it is
+   * decorative and hidden from assistive technology.
+   * - `src`: URL of an SVG file to load instead of `name`. The response is sanitised before it
+   * renders. Same-origin or CORS-enabled URLs only.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-icon-size`: Width and height. Defaults to `1em`, so the icon follows `font-size`. (default: `undefined`)
+   */
+  'ui-icon': Partial<UiIconProps & UiIconSolidJsProps & BaseProps<UiIcon> & BaseEvents>;
+
+  /**
    * A single-line text field with a label, hint and inline validation, associated with its form.
    *
    * ## Attributes & Properties
@@ -723,6 +925,14 @@ export type CustomCssProperties = {
   '--ui-checkbox-radius'?: string | undefined;
   /** Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-checkbox-checked-bg'?: string | undefined;
+  /** Width and height. Defaults to the size's `--ui-control-height-*`. */
+  '--ui-icon-button-size'?: string | undefined;
+  /** Corner radius. Defaults to `--ui-radius-control`. */
+  '--ui-icon-button-radius'?: string | undefined;
+  /** Icon size. Defaults to the size's `--ui-icon-size-*`. */
+  '--ui-icon-button-icon-size'?: string | undefined;
+  /** Width and height. Defaults to `1em`, so the icon follows `font-size`. */
+  '--ui-icon-size'?: string | undefined;
   /** Corner radius of the field. Defaults to `--ui-radius-control`. */
   '--ui-input-radius'?: string | undefined;
   /** Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. */

@@ -248,6 +248,34 @@ export function runtimeImports(packageDir: string, sourceFiles: string[]): Runti
   return found;
 }
 
+/** `../icon/registry.js`: a module of another component directory. */
+const SIBLING_MODULE = /^\.\.\/([\w-]+)\/[\w.-]+\.js$/;
+
+/**
+ * Per component directory, the modules it imports from other component directories
+ * (`src/icon-button/*.ts` importing `'../icon/registry.js'`). Those modules are budgeted in
+ * their owner's entry, so the importer's incremental entry ignores them, the same way it
+ * ignores Lit and core (ADR-013). "All components together" still counts them once.
+ */
+export function siblingImports(
+  packageDir: string,
+  sourceFiles: string[],
+): Map<string, Set<string>> {
+  const found = new Map<string, Set<string>>();
+  for (const file of sourceFiles) {
+    const dir = /^src\/([\w-]+)\//.exec(file)?.[1];
+    // `src/<name>/cdn.ts` is a CDN-only entry, not part of the npm build that is measured.
+    if (!dir || file.endsWith('/cdn.ts')) continue;
+    const text = readFileSync(resolve(packageDir, file), 'utf8');
+    for (const [, typeOnly, , spec] of text.matchAll(IMPORT)) {
+      const owner = SIBLING_MODULE.exec(spec!)?.[1];
+      if (typeOnly || !owner || owner === dir) continue;
+      found.set(dir, (found.get(dir) ?? new Set()).add(spec!));
+    }
+  }
+  return found;
+}
+
 /**
  * Re-exports exactly the bindings the components import, so the bundler keeps what a real page
  * loads and tree-shakes the rest (TDD §25 `p0-runtime.js`).
@@ -345,6 +373,7 @@ export function sizeLimitEntries(
   packagePath: string,
   options: GeneratorOptions['sizeLimit'] = {},
   split?: RuntimeSplit,
+  siblings: Map<string, Set<string>> = new Map(),
 ): SizeLimitEntry[] {
   const tiers = { ...DEFAULT_TIERS, ...options.tiers };
   const ignore = options.ignore ?? DEFAULT_IGNORE;
@@ -375,7 +404,7 @@ export function sizeLimitEntries(
     entries.push({
       name: `${list.map((c) => c.tag).join(' + ')} (incremental, ${tier})`,
       path: posix.join(packagePath, `dist/${dir}/define.js`),
-      ignore,
+      ignore: [...ignore, ...[...(siblings.get(dir) ?? [])].sort()],
       limit: tiers[tier],
     });
   }
@@ -534,7 +563,15 @@ export async function generateAll(ctx: GeneratorContext): Promise<GeneratedFile[
     { path: at('generated/size/all.js'), content: sizeAllModule(components), committed: true },
     {
       path: sizeFile,
-      content: json(sizeLimitEntries(components, packagePath, options.sizeLimit, split)),
+      content: json(
+        sizeLimitEntries(
+          components,
+          packagePath,
+          options.sizeLimit,
+          split,
+          siblingImports(packageDir, ctx.sourceFiles),
+        ),
+      ),
       committed: true,
     },
   ];

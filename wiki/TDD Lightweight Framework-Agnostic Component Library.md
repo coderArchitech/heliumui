@@ -1260,6 +1260,8 @@ registerIcons({ save, mail, 'chevron-down': chevronDown });
 - Size follows `font-size` (`--ui-icon-size`, default `1em`); colour follows `currentColor`.
 - Directional icons carry `data-flip` and mirror in RTL (section 9).
 
+**As built (P1-02, RFC-0001).** The registry, resolver and sanitiser live in `@acme/ui/icon` (`packages/components/src/icon/`), not in core. Every string, registered or fetched, is sanitised once (the TDD §26 allowlist): the string goes through the private `acme-ui-icons` policy into an inert `DOMParser` document, is filtered, and the cleaned `<svg>` is adopted with `importNode`, cached per string and cloned per instance, so no HTML sink is used. `src` loads one SVG by URL and wins over `name`. Semantics live in the shadow root: a wrapper `<span>` carries `role="img"` and `aria-label` when `label` is set, `aria-hidden="true"` otherwise. The CDN entry (`src/icon/cdn.ts`) sets the resolver, and the CDN build copies `@acme/icons`' SVG files to `cdn/icons/`. Measured 1.47 kB (`simple` tier), not "about 1 KB".
+
 **Internal glyphs are not `<ui-icon>`.** The few glyphs components need internally (chevron, close, check, spinner, calendar) are tiny template functions in `@acme/ui-core/icons`, per the no-nested-elements rule in section 13.
 
 ## 17. Internationalisation and RTL implementation
@@ -1895,6 +1897,7 @@ Performance is enforced by three automated measurements: bundle size per entry p
 
 - Per-component limits come from a `size` tier in the component's JSDoc (`@size simple|medium|complex|grid`), so the generator writes the right budget: simple 1.5 KB, medium 4 KB, complex 8 KB (date picker, combobox) and grid 20 KB, which only the data grid core uses (PRD NFR-PERF).
 - The runtime is split \[ADR-013\]: the **base runtime** (Lit plus `UiElement`, `define`, `FormAssociated`, `HasSlotController`, glyphs and style helpers, as the components import them) has the 7 KB budget; **each other core module** (overlay, localise, presence, announcer, roving focus, typeahead, virtualiser) is a shared controller with its own entry and a 1.5 KB budget (overlay 2 KB); the **shared runtime** (Lit plus every core binding the components import) is capped at 12 KB. Codegen writes these entries from the component sources, and fails when a component imports a controller from the core root instead of its module.
+- A component that imports another component's module (`ui-icon-button` uses the icon registry and sanitiser from `@acme/ui/icon`) is measured without it: that module is budgeted once, in its owner's entry (`ui-icon`), and "all components together" counts it once. Codegen adds such `../<dir>/<module>.js` imports to the importer's `ignore` list (P1-03, [codegen.md](../docs/contributing/codegen.md)).
 - The size report also feeds the docs size badge (`size-report.json`).
 
 **Render benchmarks** (Tachometer, `apps/benchmarks`)
@@ -1985,8 +1988,8 @@ A new engineer goes from clone to a running Storybook in under 5 minutes, and fr
 
 **Component lifecycle**
 
-1. **RFC:** a GitHub Discussion from the RFC template: problem, API proposal (props, events, slots, parts, CSS properties), keyboard map, accessibility notes, size tier, alternatives.
-2. **API review:** core team, Design and Accessibility approve the RFC.
+1. **RFC:** a Markdown file in `docs/rfcs/` from `docs/rfcs/template.md` (ADR-0014): problem, API proposal (props, events, slots, parts, CSS properties), keyboard map, accessibility notes, size tier, alternatives.
+2. **API review:** core team, Design and Accessibility approve the RFC by approving and merging its pull request (it may ship with the implementation).
 3. **Build:** generated skeleton, `@status experimental`, hidden from the docs sidebar except under an "Experimental" group.
 4. **Harden:** Definition of Done from the PRD, including the manual screen-reader pass.
 5. **Promote:** `@status beta`, then `stable` after one minor release with no API changes.

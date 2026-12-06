@@ -9,7 +9,13 @@
     "types": []
   },
   "include": ["src"],
-  "exclude": ["src/**/*.test.ts", "src/**/*.stories.ts", "src/autoload.ts", "src/autoloader.ts"],
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.stories.ts",
+    "src/autoload.ts",
+    "src/autoloader.ts",
+    "src/*/cdn.ts"
+  ],
   "references": [
     {
       "path": "../core/tsconfig.build.json"

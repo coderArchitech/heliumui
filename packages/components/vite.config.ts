@@ -2,7 +2,8 @@
 // with lit and @heliumui/core left as external imports. `tsc -p tsconfig.build.json` emits the
 // declarations afterwards. Entries are each component's modules (`src/<name>/*.ts`, styles are
 // reached through imports) plus top-level modules such as `index.ts`. The CDN-only autoloader
-// (`src/autoload*.ts`) is built by `vite.cdn.config.ts` only.
+// (`src/autoload*.ts`) and CDN-only component entries (`src/<name>/cdn.ts`) are built by
+// `vite.cdn.config.ts` only.
 import { globSync } from 'node:fs';
 import { minifyCssPlugin } from 'codegen/minify-css';
 import { defineConfig } from 'vite';
@@ -13,6 +14,8 @@ const entries = Object.fromEntries(
     .map((file) => file.replaceAll('\\', '/'))
     .filter((file) => !/\.(test|stories|styles)\.ts$|\.d\.ts$/.test(file))
     .filter((file) => !/^src\/autoload(er)?\.ts$/.test(file))
+    // `src/<name>/cdn.ts` is a CDN-only entry (for example the icon resolver).
+    .filter((file) => !/^src\/[^/]+\/cdn\.ts$/.test(file))
     .map((posix) => [posix.replace(/^src\//, '').replace(/\.ts$/, ''), posix]),
 );
 

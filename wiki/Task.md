@@ -25,7 +25,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | --- | --- | --- |
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
-| Phase 1 – P0 components | 32 | 0 |
+| Phase 1 – P0 components | 32 | 3 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 14 | 3 |
 
@@ -76,7 +76,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | P0-18 | Set up the Vite 8 library build: unbundled ESM, `tsc` declarations, `publint`, `development` export condition for `env` | §5 | P0-15 | DONE | Core imports `#env` (package `imports`) so the `development` condition works unbundled |
 | P0-19 | Set up the CDN build (`vite.cdn.config.ts`) and the autoloader | §5 | P0-18 | DONE | Autoloader is CDN-only; CDN build writes `sri.json` |
 | P0-20 | Add a plop generator for `pnpm new:component` (class, styles, define, test, story, MDX, exports entry, size tier) | §27 | P0-33 | DONE | `scripts/new-component/` (plop 4); exports and size entries come from `pnpm codegen`, which it runs; story has no Storybook imports until P0-40 (docs/contributing/new-component.md) |
-| P0-21 | Add a PR template (review checklist), an RFC discussion template and `CODEOWNERS` | §27 | – | DONE | Placeholder CODEOWNERS teams; create Discussion category `rfc` |
+| P0-21 | Add a PR template (review checklist), an RFC template and `CODEOWNERS` | §27 | – | DONE | Placeholder CODEOWNERS teams. RFCs moved from Discussions to `docs/rfcs/` files approved by PR merge (ADR-014) |
 
 ### 0.4 Tokens and theming
 
@@ -132,9 +132,9 @@ Each wave starts when its core modules are stable. Every row is a component task
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| P1-01 | Icons package pipeline (SVGO, one module per icon, `icons.json`, unsafe SVG rejected in CI) | §16 | P0-18 | TODO | |
-| P1-02 | `ui-icon` (registry, resolver, `acme-ui-icons` Trusted Types policy, SVG sanitiser) | §16, §26 | P1-01 | TODO | |
-| P1-03 | `ui-icon-button` (required `label`) | §8 | P0-45 | TODO | |
+| P1-01 | Icons package pipeline (SVGO, one module per icon, `icons.json`, unsafe SVG rejected in CI) | §16 | P0-18 | DONE | `packages/icons` (built in P0, finished here): `scripts/validate.ts` element/attribute allowlist on source and optimised output, SVGO (`currentColor`, no width/height, `data-flip` for `flip` icons), `dist/<name>.js` + index + `dist/svg/` + `icons.json`; `scripts/check.ts` is the CI gate (package `lint`, so `verify`), and the build refuses to write on any issue. Added `test/check.test.ts` (CLI exits 1 for each unsafe fixture, writes nothing) and `test/dist.test.ts` (dist matches sources, outputs re-validated); 156 `node --test` cases. 48 icons; the open-source set and design sign-off on the glyphs stay with Design (TDD §29) |
+| P1-02 | `ui-icon` (registry, resolver, `acme-ui-icons` Trusted Types policy, SVG sanitiser) | §16, §26 | P1-01 | DONE | RFC-0001 (accepted pending PR merge; backfill RFC-0002–0004 for button, input, checkbox added to the index). `packages/components/src/icon/`: `registerIcons`, `setIconResolver`, `src`, TDD §26 allowlist sanitiser applied to every string (registered too) through the private `heliumui-icons` policy into an inert `DOMParser` doc, adopted with `importNode` (no HTML sink), cached per string; semantics on a shadow-root wrapper (`role="img"` + `aria-label`, or `aria-hidden`), not `ElementInternals`; no events, no `label` slot (RFC open question). Registry stays out of core (ADR-013 budgets unchanged). CDN: `src/icon/cdn.ts` entry sets a resolver for `cdn/icons/<name>.svg`, which the CDN build copies from `@heliumui/icons`; `html-cdn` CSP now allows `heliumui-icons` and `csp.spec.ts` checks CDN icons with no violation. `@status experimental`, 1.47/1.5 kB (`simple`; TDD said ~1 KB). Chromium: 42 unit tests (100% lines, 96% branches), 8 stories pass axe, html-cdn e2e. TDD §16 "As built" note. Left for people: design and accessibility sign-off, NVDA/VoiceOver pass, Firefox/WebKit runs (not installed here), visual baselines |
+| P1-03 | `ui-icon-button` (required `label`) | §8 | P0-45 | DONE | RFC-0005 (accepted pending PR merge). `packages/components/src/icon-button/`: native `<button>` in the shadow root (`delegatesFocus`), name from visually hidden `label` text (attribute as the `label` slot's fallback), dev warning without either; `icon` resolves through the shared icon module (`registered`/`resolveIcon`/`iconNode`/`iconListeners` from `src/icon/registry.ts`, same sanitiser), no `<ui-icon>` rendered; default slot for a light-DOM icon, hidden from AT. `icon` not `name` (`name` is the shared form-field prop). Variants `ghost` (default)/`secondary`/`primary`/`danger`, sizes square ≥ 24 px. No `type`/`href`/`loading`/tooltip (RFC open questions; tooltip waits for `ui-tooltip`). CDN entry `src/icon-button/cdn.ts` loads the icon CDN resolver. Codegen: a component's size entry now ignores modules it imports from another component directory (`siblingImports`; budgeted in the owner's entry), documented in codegen.md and TDD §25. 1.19/1.5 kB. Chromium: 24 unit tests (100% lines/branches), 10 stories pass axe. Left for people: design and accessibility sign-off, NVDA/VoiceOver pass, Firefox/WebKit runs (not installed here), visual baselines |
 | P1-04 | `ui-link` | §8 | P0-45 | TODO | |
 | P1-05 | `ui-badge` | §8 | P0-45 | TODO | |
 | P1-06 | `ui-tag` | §8 | P0-45 | TODO | |

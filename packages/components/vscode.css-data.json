@@ -58,6 +58,26 @@
       "values": []
     },
     {
+      "name": "--ui-icon-button-size",
+      "description": "Width and height. Defaults to the size's `--ui-control-height-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-icon-button-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-icon-button-icon-size",
+      "description": "Icon size. Defaults to the size's `--ui-icon-size-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-icon-size",
+      "description": "Width and height. Defaults to `1em`, so the icon follows `font-size`.",
+      "values": []
+    },
+    {
       "name": "--ui-input-radius",
       "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
       "values": []
@@ -114,6 +134,14 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<button>`."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the icon."
     },
     {
       "name": "::part(label)",

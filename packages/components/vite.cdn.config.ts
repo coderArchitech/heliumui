@@ -1,15 +1,17 @@
 // CDN build for @heliumui/ui (TDD §5): Lit and @heliumui/core bundled into shared chunks,
 // minified, one entry per component (`cdn/components/<name>.js`) plus `cdn/autoloader.js`.
 // `cdn/` ships inside the npm tarball, so jsDelivr and unpkg serve it with no extra hosting.
-// `cdn/sri.json` holds the Subresource Integrity hash of every script [FR-PKG-6].
+// `cdn/sri.json` holds the Subresource Integrity hash of every script [FR-PKG-6]. `cdn/icons/`
+// holds the @heliumui/icons SVG files for ui-icon's CDN resolver.
 //
 // The tag list comes from the `define('ui-…', …)` calls in `src/<name>/define.ts`, not from
 // custom-elements.json, because `build` runs before `codegen`. Component sources are read from
 // the working directory (the package, when run by `pnpm build`); the codegen tests point it at a
 // fixture.
 import { createHash } from 'node:crypto';
-import { globSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { cpSync, existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { minifyCssPlugin } from 'codegen/minify-css';
 import { defineConfig, type Plugin } from 'vite';
@@ -23,6 +25,10 @@ const components = globSync('src/*/define.ts')
   .map((file) => ({
     dir: file.split('/')[1]!,
     file,
+    // A component may have a CDN-only entry that wraps define.ts (ui-icon sets its resolver).
+    entry: existsSync(file.replace(/define\.ts$/, 'cdn.ts'))
+      ? file.replace(/define\.ts$/, 'cdn.ts')
+      : file,
     tags: [...readFileSync(file, 'utf8').matchAll(DEFINE_CALL)].map((m) => m[1]!),
   }));
 
@@ -33,7 +39,7 @@ const autoloadMap = Object.fromEntries(
 
 const entries: Record<string, string> = {
   autoloader: fileURLToPath(new URL('src/autoloader.ts', import.meta.url)),
-  ...Object.fromEntries(components.map(({ dir, file }) => [`components/${dir}`, file])),
+  ...Object.fromEntries(components.map(({ dir, entry }) => [`components/${dir}`, entry])),
 };
 
 /**
@@ -58,12 +64,44 @@ function sri(): Plugin {
   };
 }
 
+/**
+ * package.json `sideEffects` lists the built `define.js` files, but this build reads the sources, so a
+ * CDN-only entry (`src/<name>/cdn.ts`) that re-exports `define.ts` would lose its `define()`
+ * call. Marks every `define.ts` as having side effects (a transform result overrides the
+ * package.json flag the resolver sets).
+ */
+function defineSideEffects(): Plugin {
+  return {
+    name: 'heliumui-define-side-effects',
+    transform(_code, id) {
+      return /[\\/]define\.ts$/.test(id) ? { moduleSideEffects: true } : undefined;
+    },
+  };
+}
+
+/**
+ * Copies the `@heliumui/icons` SVG files to `cdn/icons/<name>.svg`, where the CDN build of
+ * `ui-icon` resolves icon names (TDD §16). The files were checked by the icons build.
+ */
+function icons(): Plugin {
+  return {
+    name: 'heliumui-cdn-icons',
+    writeBundle(options) {
+      const svg = join(
+        dirname(createRequire(import.meta.url).resolve('@heliumui/icons/package.json')),
+        'dist/svg',
+      );
+      cpSync(svg, join(options.dir!, 'icons'), { recursive: true });
+    },
+  };
+}
+
 export default defineConfig({
   define: {
     __VERSION__: JSON.stringify(pkg.version),
     __HELIUMUI_AUTOLOAD__: JSON.stringify(autoloadMap),
   },
-  plugins: [minifyCssPlugin(), sri()],
+  plugins: [minifyCssPlugin(), defineSideEffects(), sri(), icons()],
   build: {
     outDir: 'cdn',
     emptyOutDir: true,

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Icons · HTML playground</title>
+    <!--
+      ui-icon from the CDN (TDD §16): the CDN build's resolver loads cdn/icons/<name>.svg, so no
+      registration is needed. Parsing goes through the `heliumui-icons` Trusted Types policy,
+      which the strict CSP allows next to `lit-html`.
+    -->
+    <link rel="stylesheet" href="/cdn/tokens/all.css" />
+    <link rel="stylesheet" href="/cdn/ui/dist/styles/global.css" />
+    <link rel="stylesheet" href="/playground.css" />
+    <script type="module" src="/cdn/ui/cdn/autoloader.js"></script>
+  </head>
+  <body>
+    <h1>Icons</h1>
+    <p data-testid="framework">HTML (CDN autoloader)</p>
+    <p>
+      <ui-icon name="save"></ui-icon> Save
+      <ui-icon name="mail" label="Email"></ui-icon>
+      <ui-icon name="warning" label="Warning"></ui-icon>
+      <ui-button><ui-icon slot="prefix" name="download"></ui-icon>Download</ui-button>
+    </p>
+  </body>
+</html>
