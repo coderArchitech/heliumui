@@ -7,6 +7,7 @@ import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
 import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
+import type { UiTag as UiTagElement, TagChangeDetail } from '@heliumui/ui/tag';
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiInput } from './UiInput.js';
 
@@ -85,5 +86,14 @@ declare module 'vue' {
     >;
     /** Navigates to another page or place: inside running text (`inline`, underlined) or on its own (`standalone`). `external` marks a link to another site with an icon and opens it in a new tab, which screen readers announce. */
     'ui-link': UiElementType<UiLinkElement, 'href' | 'target' | 'rel' | 'variant' | 'external', {}>;
+    /** A compact label for a keyword, filter or chosen value. `removable` adds a remove button; `selectable` makes the tag a toggle button (a filter chip). The tag does not remove itself: `ui-remove` tells the app, which removes it from its data and moves focus to a sensible place (the next tag, or the input that adds tags). */
+    'ui-tag': UiElementType<
+      UiTagElement,
+      'size' | 'removable' | 'selectable' | 'selected' | 'disabled',
+      {
+        'ui-change': CustomEvent<TagChangeDetail> & { currentTarget: UiTagElement };
+        'ui-remove': CustomEvent<void> & { currentTarget: UiTagElement };
+      }
+    >;
   }
 }

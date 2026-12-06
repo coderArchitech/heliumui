@@ -2908,6 +2908,292 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tag/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/tag/tag.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tag",
+          "declaration": {
+            "name": "UiTag",
+            "module": "src/tag/tag.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tag/tag.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "tagKeyboard",
+          "default": "[ { keys: ['Enter', ' '], action: 'Toggle selection; on the remove button, remove the tag' }, { keys: ['Delete', 'Backspace'], action: 'Remove the tag (removable tags)' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support. Enter and Space come from the native buttons; Delete and Backspace are\nhandled by the tag. This map drives the implementation and the keyboard test."
+        },
+        {
+          "kind": "class",
+          "description": "A compact label for a keyword, filter or chosen value. `removable` adds a remove button;\n`selectable` makes the tag a toggle button (a filter chip).\n\nThe tag does not remove itself: `ui-remove` tells the app, which removes it from its data\nand moves focus to a sensible place (the next tag, or the input that adds tags).",
+          "name": "UiTag",
+          "cssProperties": [
+            {
+              "description": "Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`.",
+              "name": "--ui-tag-bg"
+            },
+            {
+              "description": "Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`.",
+              "name": "--ui-tag-color"
+            },
+            {
+              "description": "Border colour. Defaults to `--ui-color-border-default`.",
+              "name": "--ui-tag-border-color"
+            },
+            {
+              "description": "Corner radius. Defaults to `--ui-radius-full`.",
+              "name": "--ui-tag-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native toggle `<button>`. Rendered only with `selectable`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the text. Rendered only without `selectable`.",
+              "name": "label"
+            },
+            {
+              "description": "The remove `<button>`. Rendered only with `removable`.",
+              "name": "icon"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The tag text. It also names the remove button (\"Remove Design\" for a tag \"Design\").",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "TagSize"
+              },
+              "default": "'md'",
+              "description": "Tag size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "removable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a remove button; Delete and Backspace remove too.",
+              "attribute": "removable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selectable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the tag a toggle button (`aria-pressed`).",
+              "attribute": "selectable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether a selectable tag is selected.",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables selecting and removing. A tag that is neither selectable nor removable looks the same.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#remove",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code.",
+              "name": "ui-remove"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<TagChangeDetail>"
+              },
+              "description": "The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code.",
+              "name": "ui-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "TagSize"
+              },
+              "default": "'md'",
+              "description": "Tag size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "removable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a remove button; Delete and Backspace remove too.",
+              "fieldName": "removable"
+            },
+            {
+              "name": "selectable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the tag a toggle button (`aria-pressed`).",
+              "fieldName": "selectable"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether a selectable tag is selected.",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables selecting and removing. A tag that is neither selectable nor removable looks the same.",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-tag",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: inline-flex; min-block-size: 24px",
+          "keyboardMap": {
+            "name": "tagKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " "],
+                "action": "Toggle selection; on the remove button, remove the tag"
+              },
+              {
+                "keys": ["Delete", "Backspace"],
+                "action": "Remove the tag (removable tags)"
+              }
+            ],
+            "module": "src/tag/tag.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "tagKeyboard",
+          "declaration": {
+            "name": "tagKeyboard",
+            "module": "src/tag/tag.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiTag",
+          "declaration": {
+            "name": "UiTag",
+            "module": "src/tag/tag.ts"
+          }
+        }
+      ]
     }
   ]
 }

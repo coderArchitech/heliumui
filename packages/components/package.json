@@ -74,6 +74,14 @@
       "types": "./dist/link/link.d.ts",
       "default": "./dist/link/link.js"
     },
+    "./tag": {
+      "types": "./dist/tag/define.d.ts",
+      "default": "./dist/tag/define.js"
+    },
+    "./tag/class": {
+      "types": "./dist/tag/tag.d.ts",
+      "default": "./dist/tag/tag.js"
+    },
     "./styles/global.css": "./dist/styles/global.css",
     "./custom-elements.json": "./custom-elements.json",
     "./jsx": {

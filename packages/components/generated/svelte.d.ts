@@ -8,6 +8,7 @@ import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
 import type { UiLink } from '../dist/link/link.js';
+import type { UiTag } from '../dist/tag/tag.js';
 
 declare module 'svelte/elements' {
   interface SvelteHTMLElements {
@@ -144,6 +145,22 @@ declare module 'svelte/elements' {
       /** The link goes to another site: shows the external-link icon and opens in a new tab unless
       `target` is set. */
       external?: UiLink['external'] | null;
+    };
+    'ui-tag': HTMLAttributes<UiTag> & {
+      /** Tag size. */
+      size?: UiTag['size'] | null;
+      /** Shows a remove button; Delete and Backspace remove too. */
+      removable?: UiTag['removable'] | null;
+      /** Makes the tag a toggle button (`aria-pressed`). */
+      selectable?: UiTag['selectable'] | null;
+      /** Whether a selectable tag is selected. */
+      selected?: UiTag['selected'] | null;
+      /** Disables selecting and removing. A tag that is neither selectable nor removable looks the same. */
+      disabled?: UiTag['disabled'] | null;
+      /** The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code. */
+      'onui-remove'?: (event: CustomEvent<void> & { currentTarget: UiTag }) => void;
+      /** The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code. */
+      'onui-change'?: (event: CustomEvent<TagChangeDetail> & { currentTarget: UiTag }) => void;
     };
   }
 }

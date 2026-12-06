@@ -1,0 +1,86 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/tag/tag.stories';
+
+<Meta of={Stories} />
+
+# Tag <StatusBadge tag="ui-tag" /> <SizeBadge tag="ui-tag" />
+
+A compact label for keywords, applied filters and filter chips.
+
+## Overview
+
+Use `ui-tag` for keywords on a record, filters someone applied, or chips that toggle a filter on and off.
+
+```html
+<ui-tag removable>Design</ui-tag> <ui-tag selectable selected>Open</ui-tag>
+```
+
+- A plain tag is text.
+- `removable` adds a remove button named "Remove" plus the tag text ("Remove Design"); Delete and Backspace remove too. The tag fires `ui-remove` and **does not remove itself**: remove it from your data, then move focus to the next tag (or the previous one, or the input that adds tags), as the Removable example does.
+- `selectable` makes the tag a toggle button. Each user toggle fires `ui-change` with `detail.selected`; call `preventDefault()` to keep the old state.
+- Neither event fires when you set `selected` or other properties from code.
+- For read-only status, use `ui-badge`.
+
+```js
+list.addEventListener('ui-remove', (event) => {
+  const tag = event.target;
+  const next = tag.nextElementSibling ?? tag.previousElementSibling ?? addInput;
+  tag.remove();
+  next.focus();
+});
+```
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.Removable} />
+
+<Canvas of={Stories.Selectable} />
+
+<Canvas of={Stories.SelectableAndRemovable} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.LongText} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-tag" />
+
+## API
+
+<ApiTables tag="ui-tag" />
+
+## Accessibility
+
+- **Roles:** a plain tag has no role. A selectable tag is a toggle `button` with `aria-pressed`. The remove control is a `button`.
+- **Labelling:** the remove button is named "Remove" plus the tag text ("Remove Design"), translated through `registerTranslation()` (key `remove`). The close icon is decorative. Group related filter chips in an element with `role="group"` and an `aria-label`.
+- **Keyboard:** <KeyboardTable tag="ui-tag" />
+- **Focus:** a selectable, removable tag has two tab stops (toggle, then remove). `focus()` goes to the first. When a tag is removed, your code moves focus; otherwise it falls to the page.
+- **Target size:** both buttons are at least 24 × 24 px. Long text is truncated with an ellipsis; keep tag text short so nothing important is cut.
+- **Forced colours:** tags get a `CanvasText` border; selected tags use `Highlight` and `HighlightText`; the focus ring uses `Highlight`.
+- **Screen readers:** "Open, toggle button, pressed"; "Remove Design, button".
+
+## Do and don't
+
+- **Do** keep tag text to a few words.
+- **Do** move focus to a neighbouring tag after a removal.
+- **Don't** use selectable tags for a single choice among options; use a segmented control or radio group.
+- **Don't** put links or buttons inside a tag.
+
+## Related components
+
+- `ui-badge`: read-only status and counts.
+- `ui-checkbox-group`: several options with a visible label (Phase 1, wave 2).
+
+## Changelog
+
+Added in 0.1.0 (experimental): removable and selectable tags, sizes, `ui-remove` and `ui-change`.

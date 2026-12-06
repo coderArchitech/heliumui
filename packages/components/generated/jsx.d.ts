@@ -13,6 +13,7 @@ import type {
 } from '../dist/icon/icon.js';
 import type { inputKeyboard, UiInput } from '../dist/input/input.js';
 import type { linkKeyboard, UiLink } from '../dist/link/link.js';
+import type { tagKeyboard, UiTag, TagChangeDetail } from '../dist/tag/tag.js';
 
 /**
  * This type can be used to create scoped tags for your components.
@@ -418,6 +419,46 @@ tells screen readers that the link opens in a new tab. */
   textContent?: string | number | undefined;
 };
 
+export type UiTagProps = {
+  /** Tag size. */
+  size?: UiTag['size'] | undefined;
+  /** Shows a remove button; Delete and Backspace remove too. */
+  removable?: UiTag['removable'] | undefined;
+  /** Makes the tag a toggle button (`aria-pressed`). */
+  selectable?: UiTag['selectable'] | undefined;
+  /** Whether a selectable tag is selected. */
+  selected?: UiTag['selected'] | undefined;
+  /** Disables selecting and removing. A tag that is neither selectable nor removable looks the same. */
+  disabled?: UiTag['disabled'] | undefined;
+
+  /** The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code. */
+  'onui-remove'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code. */
+  'onui-change'?: ((e: CustomEvent<TagChangeDetail>) => void) | undefined;
+};
+
+export type UiTagSolidJsProps = {
+  /** Tag size. */
+  'prop:size'?: UiTag['size'] | undefined;
+  /** Shows a remove button; Delete and Backspace remove too. */
+  'prop:removable'?: UiTag['removable'] | undefined;
+  /** Makes the tag a toggle button (`aria-pressed`). */
+  'prop:selectable'?: UiTag['selectable'] | undefined;
+  /** Whether a selectable tag is selected. */
+  'prop:selected'?: UiTag['selected'] | undefined;
+  /** Disables selecting and removing. A tag that is neither selectable nor removable looks the same. */
+  'prop:disabled'?: UiTag['disabled'] | undefined;
+  /** The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code. */
+  'on:ui-remove'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code. */
+  'on:ui-change'?: ((e: CustomEvent<TagChangeDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type CustomElements = {
   /**
    * A small status or count marker: short text ("Draft", "Overdue"), a number (`count`, capped
@@ -766,6 +807,55 @@ export type CustomElements = {
    * - `icon`: Wrapper around the external-link icon. Rendered only with `external`.
    */
   'ui-link': Partial<UiLinkProps & BaseProps<UiLink> & BaseEvents>;
+
+  /**
+   * A compact label for a keyword, filter or chosen value. `removable` adds a remove button;
+   * `selectable` makes the tag a toggle button (a filter chip).
+   *
+   * The tag does not remove itself: `ui-remove` tells the app, which removes it from its data
+   * and moves focus to a sensible place (the next tag, or the input that adds tags).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `size`: Tag size.
+   * - `removable`: Shows a remove button; Delete and Backspace remove too.
+   * - `selectable`: Makes the tag a toggle button (`aria-pressed`).
+   * - `selected`: Whether a selectable tag is selected.
+   * - `disabled`: Disables selecting and removing. A tag that is neither selectable nor removable looks the same.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-remove`: The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code.
+   * - `ui-change`: The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The tag text. It also names the remove button ("Remove Design" for a tag "Design").
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-tag-bg`: Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. (default: `undefined`)
+   * - `--ui-tag-color`: Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. (default: `undefined`)
+   * - `--ui-tag-border-color`: Border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-tag-radius`: Corner radius. Defaults to `--ui-radius-full`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native toggle `<button>`. Rendered only with `selectable`.
+   * - `label`: Wrapper around the text. Rendered only without `selectable`.
+   * - `icon`: The remove `<button>`. Rendered only with `removable`.
+   */
+  'ui-tag': Partial<UiTagProps & BaseProps<UiTag> & BaseEvents>;
 };
 
 export type CustomElementsSolidJs = {
@@ -1120,6 +1210,55 @@ export type CustomElementsSolidJs = {
    * - `icon`: Wrapper around the external-link icon. Rendered only with `external`.
    */
   'ui-link': Partial<UiLinkProps & UiLinkSolidJsProps & BaseProps<UiLink> & BaseEvents>;
+
+  /**
+   * A compact label for a keyword, filter or chosen value. `removable` adds a remove button;
+   * `selectable` makes the tag a toggle button (a filter chip).
+   *
+   * The tag does not remove itself: `ui-remove` tells the app, which removes it from its data
+   * and moves focus to a sensible place (the next tag, or the input that adds tags).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `size`: Tag size.
+   * - `removable`: Shows a remove button; Delete and Backspace remove too.
+   * - `selectable`: Makes the tag a toggle button (`aria-pressed`).
+   * - `selected`: Whether a selectable tag is selected.
+   * - `disabled`: Disables selecting and removing. A tag that is neither selectable nor removable looks the same.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-remove`: The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code.
+   * - `ui-change`: The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The tag text. It also names the remove button ("Remove Design" for a tag "Design").
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-tag-bg`: Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. (default: `undefined`)
+   * - `--ui-tag-color`: Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. (default: `undefined`)
+   * - `--ui-tag-border-color`: Border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-tag-radius`: Corner radius. Defaults to `--ui-radius-full`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native toggle `<button>`. Rendered only with `selectable`.
+   * - `label`: Wrapper around the text. Rendered only without `selectable`.
+   * - `icon`: The remove `<button>`. Rendered only with `removable`.
+   */
+  'ui-tag': Partial<UiTagProps & UiTagSolidJsProps & BaseProps<UiTag> & BaseEvents>;
 };
 
 export type CustomCssProperties = {
@@ -1173,6 +1312,14 @@ export type CustomCssProperties = {
   '--ui-link-color'?: string | undefined;
   /** Text colour on hover. Defaults to `--ui-color-text-link-hover`. */
   '--ui-link-color-hover'?: string | undefined;
+  /** Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. */
+  '--ui-tag-bg'?: string | undefined;
+  /** Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. */
+  '--ui-tag-color'?: string | undefined;
+  /** Border colour. Defaults to `--ui-color-border-default`. */
+  '--ui-tag-border-color'?: string | undefined;
+  /** Corner radius. Defaults to `--ui-radius-full`. */
+  '--ui-tag-radius'?: string | undefined;
 };
 
 declare module 'react' {

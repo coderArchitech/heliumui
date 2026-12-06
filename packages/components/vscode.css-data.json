@@ -126,6 +126,26 @@
       "name": "--ui-link-color-hover",
       "description": "Text colour on hover. Defaults to `--ui-color-text-link-hover`.",
       "values": []
+    },
+    {
+      "name": "--ui-tag-bg",
+      "description": "Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tag-color",
+      "description": "Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tag-border-color",
+      "description": "Border colour. Defaults to `--ui-color-border-default`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tag-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-full`.",
+      "values": []
     }
   ],
   "pseudoElements": [
@@ -208,6 +228,18 @@
     {
       "name": "::part(icon)",
       "description": "Wrapper around the external-link icon. Rendered only with `external`."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native toggle `<button>`. Rendered only with `selectable`."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the text. Rendered only without `selectable`."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The remove `<button>`. Rendered only with `removable`."
     }
   ]
 }

@@ -24,6 +24,7 @@ export interface Translation {
   nextMonth: string;
   opensInNewTab: string;
   previousMonth: string;
+  remove: string;
   rowsPerPage: string;
   selectedCount: (count: number) => string;
 }
@@ -48,6 +49,7 @@ export const en: Translation = {
   nextMonth: 'Next month',
   opensInNewTab: 'opens in a new tab',
   previousMonth: 'Previous month',
+  remove: 'Remove',
   rowsPerPage: 'Rows per page',
   selectedCount: (count) => (count === 1 ? '1 item selected' : `${count} items selected`),
 };

@@ -472,6 +472,48 @@
         }
       ],
       "references": []
+    },
+    {
+      "name": "ui-tag",
+      "description": "A compact label for a keyword, filter or chosen value. `removable` adds a remove button;\n`selectable` makes the tag a toggle button (a filter chip).\n\nThe tag does not remove itself: `ui-remove` tells the app, which removes it from its data\nand moves focus to a sensible place (the next tag, or the input that adds tags).\n---\n\n\n### **Events:**\n - **ui-remove** - The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code.\n- **ui-change** - The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code.\n\n### **Slots:**\n - _default_ - The tag text. It also names the remove button (\"Remove Design\" for a tag \"Design\").\n\n### **CSS Properties:**\n - **--ui-tag-bg** - Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-tag-color** - Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. _(default: undefined)_\n- **--ui-tag-border-color** - Border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-tag-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native toggle `<button>`. Rendered only with `selectable`.\n- **label** - Wrapper around the text. Rendered only without `selectable`.\n- **icon** - The remove `<button>`. Rendered only with `removable`.",
+      "attributes": [
+        {
+          "name": "size",
+          "description": "Tag size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "removable",
+          "description": "Shows a remove button; Delete and Backspace remove too.",
+          "values": []
+        },
+        {
+          "name": "selectable",
+          "description": "Makes the tag a toggle button (`aria-pressed`).",
+          "values": []
+        },
+        {
+          "name": "selected",
+          "description": "Whether a selectable tag is selected.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables selecting and removing. A tag that is neither selectable nor removable looks the same.",
+          "values": []
+        }
+      ],
+      "references": []
     }
   ]
 }

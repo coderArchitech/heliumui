@@ -6,6 +6,7 @@ import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
 import { UiLinkComponent } from './link';
+import { UiTagComponent } from './tag';
 import { UiBooleanValueAccessor, UiTextValueAccessor } from './value-accessors';
 
 export { UiBadgeComponent } from './badge';
@@ -15,6 +16,7 @@ export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
 export { UiLinkComponent } from './link';
+export { UiTagComponent } from './tag';
 export { UiBooleanValueAccessor, UiTextValueAccessor } from './value-accessors';
 
 /** Every proxy component, for a standalone component's `imports`. */
@@ -26,6 +28,7 @@ export const UI_COMPONENTS = [
   UiIconButtonComponent,
   UiInputComponent,
   UiLinkComponent,
+  UiTagComponent,
 ] as const;
 
 /** Every value accessor, for a standalone component's `imports`. */

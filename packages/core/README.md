@@ -18,7 +18,7 @@ Installed automatically with `@heliumui/ui`. Dependency: `lit` 3.
 
 ### Translations
 
-Built-in strings of components ("Close", "Rows per page", …) come from a translation registry. `ui-link` uses `opensInNewTab` ("(opens in a new tab)"); later components add their own keys. The nearest `lang` attribute, then `<html lang>`, picks the language; lookup goes `de-CH` → `de` → `en`.
+Built-in strings of components ("Close", "Rows per page", …) come from a translation registry. `ui-link` uses `opensInNewTab` ("(opens in a new tab)") and `ui-tag` uses `remove` ("Remove"); later components add their own keys. The nearest `lang` attribute, then `<html lang>`, picks the language; lookup goes `de-CH` → `de` → `en`.
 
 ```ts
 import { registerTranslation } from '@heliumui/core';
@@ -32,6 +32,7 @@ registerTranslation({
   nextMonth: 'Nächster Monat',
   opensInNewTab: 'öffnet in einem neuen Tab',
   previousMonth: 'Vorheriger Monat',
+  remove: 'Entfernen',
   rowsPerPage: 'Zeilen pro Seite',
   selectedCount: (count) => (count === 1 ? '1 Element ausgewählt' : `${count} Elemente ausgewählt`),
 });
