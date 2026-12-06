@@ -4,9 +4,9 @@
 // reached through imports) plus top-level modules such as `index.ts`. The CDN-only autoloader
 // (`src/autoload*.ts`) and CDN-only component entries (`src/<name>/cdn.ts`) are built by
 // `vite.cdn.config.ts` only.
-import { globSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { minifyCssPlugin } from 'codegen/minify-css';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import pkg from './package.json' with { type: 'json' };
 
 const entries = Object.fromEntries(
@@ -19,8 +19,24 @@ const entries = Object.fromEntries(
     .map((posix) => [posix.replace(/^src\//, '').replace(/\.ts$/, ''), posix]),
 );
 
+/**
+ * Hand-written global stylesheets (`src/styles/*.css`, for example the `ui-stack` layout
+ * classes) are copied to `dist/styles/` as they are; `global.css` next to them is generated
+ * by codegen.
+ */
+const copyStylesheets = (): Plugin => ({
+  name: 'heliumui-copy-stylesheets',
+  generateBundle() {
+    for (const file of globSync('src/styles/*.css')) {
+      const name = file.replaceAll('\\', '/').replace(/^src\//, '');
+      this.emitFile({ type: 'asset', fileName: name, source: readFileSync(file, 'utf8') });
+    }
+  },
+});
+
 export default defineConfig({
-  plugins: [minifyCssPlugin()], // collapses whitespace in css`` templates (size budgets)
+  // minifyCssPlugin collapses whitespace in css`` templates (size budgets).
+  plugins: [minifyCssPlugin(), copyStylesheets()],
   define: { __VERSION__: JSON.stringify(pkg.version) },
   build: {
     target: 'es2022',

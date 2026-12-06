@@ -1,0 +1,75 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/progress/progress.stories';
+
+<Meta of={Stories} />
+
+# Progress <StatusBadge tag="ui-progress" /> <SizeBadge tag="ui-progress" />
+
+A bar that shows how far a task has got.
+
+## Overview
+
+Use `ui-progress` for uploads, imports, exports and multi-step tasks. Set `value` when you know how much is done; leave it unset while the length is unknown.
+
+```html
+<ui-progress label="Uploading report.pdf" value="40"></ui-progress>
+
+<ui-progress label="Step 3 of 5" value="3" max="5"></ui-progress>
+
+<ui-progress label="Preparing export"></ui-progress>
+```
+
+- `value` runs from 0 to `max` (default 100) and is clamped to that range.
+- Without `value` the bar is indeterminate: a segment sweeps along the track.
+- The label sits above the bar. Use the `label` slot for rich content.
+- For a short wait with no label, use `ui-spinner`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Determinate} />
+
+<Canvas of={Stories.Indeterminate} />
+
+<Canvas of={Stories.LabelSlot} />
+
+<Canvas of={Stories.CustomStyle} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-progress" />
+
+## API
+
+<ApiTables tag="ui-progress" />
+
+## Accessibility
+
+- **Role:** `progressbar`, with `aria-valuemin`, `aria-valuemax` and (when determinate) `aria-valuenow`. Screen readers read the value as a percentage.
+- **Labelling:** the visible label names the bar. Without a label a development warning tells you the bar has no name.
+- **Keyboard:** <KeyboardTable tag="ui-progress" /> Not focusable.
+- **Announcements:** value changes are not announced (a progress bar is not a live region). Announce milestones such as "Upload complete" with `announce()`.
+- **Motion:** the indeterminate sweep slows down under `prefers-reduced-motion`; determinate changes do not animate there.
+- **Forced colours:** the track gets a `CanvasText` border and the fill uses `Highlight`.
+
+## Do and don't
+
+- **Do** say what is in progress in the label ("Uploading report.pdf"), not just "Progress".
+- **Do** switch from indeterminate to determinate as soon as you know the total.
+- **Don't** use a progress bar for a value that is not a task, such as storage used; a meter will cover that.
+- **Don't** update the label on every tick; screen readers may re-read it.
+
+## Related components
+
+- `ui-spinner`: a small indicator for short waits without a label.
+- `ui-button`: `loading` for a button's own action.
+
+## Changelog
+
+Added in 0.1.0 (experimental): determinate and indeterminate bars with a label.

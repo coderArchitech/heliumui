@@ -4,6 +4,222 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A small status or count marker: short text (\"Draft\", \"Overdue\"), a number (`count`, capped\nat `max` as \"99+\") or a dot (`dot`). It is static text, not a control.\n\n`label` replaces what screen readers hear (\"3 unread messages\" for a count of 3); the\nvisual content is then hidden from them. A `dot` has no text, so it needs `label`.",
+          "name": "UiBadge",
+          "cssProperties": [
+            {
+              "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`).",
+              "name": "--ui-badge-bg"
+            },
+            {
+              "description": "Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`).",
+              "name": "--ui-badge-color"
+            },
+            {
+              "description": "Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`).",
+              "name": "--ui-badge-border-color"
+            },
+            {
+              "description": "Corner radius. Defaults to `--ui-radius-full`.",
+              "name": "--ui-badge-radius"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The badge text. Ignored with `count` or `dot`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "default": "'neutral'",
+              "description": "Status colour.",
+              "attribute": "variant",
+              "reflects": true,
+              "parsedType": {
+                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "default": "'md'",
+              "description": "Badge size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "A number to show instead of the slotted text. Values above `max` show as `max+`.",
+              "attribute": "count",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "99",
+              "description": "The largest `count` shown as is.",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dot",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows only a coloured dot. Set `label` to say what it means.",
+              "attribute": "dot",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What screen readers hear instead of the visual content, for example \"3 unread messages\".",
+              "attribute": "label",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "BadgeVariant"
+              },
+              "default": "'neutral'",
+              "description": "Status colour.",
+              "fieldName": "variant",
+              "parsedType": {
+                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "BadgeSize"
+              },
+              "default": "'md'",
+              "description": "Badge size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "A number to show instead of the slotted text. Values above `max` show as `max+`.",
+              "fieldName": "count"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "99",
+              "description": "The largest `count` shown as is.",
+              "fieldName": "max"
+            },
+            {
+              "name": "dot",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows only a coloured dot. Set `label` to say what it means.",
+              "fieldName": "dot"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What screen readers hear instead of the visual content, for example \"3 unread messages\".",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-badge",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: inline-flex"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiBadge",
+          "declaration": {
+            "name": "UiBadge",
+            "module": "src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/badge/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/badge/badge.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-badge",
+          "declaration": {
+            "name": "UiBadge",
+            "module": "src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/button/button.ts",
       "declarations": [
         {
@@ -117,7 +333,7 @@
               "attribute": "variant",
               "reflects": true,
               "parsedType": {
-                "text": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'"
+                "text": "'danger' | 'primary' | 'secondary' | 'tertiary' | 'ghost'"
               }
             },
             {
@@ -305,7 +521,7 @@
               "description": "Visual weight. Use one `primary` button per view.",
               "fieldName": "variant",
               "parsedType": {
-                "text": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'"
+                "text": "'danger' | 'primary' | 'secondary' | 'tertiary' | 'ghost'"
               }
             },
             {
@@ -450,6 +666,148 @@
           "declaration": {
             "name": "UiButton",
             "module": "src/button/button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/card/card.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A surface that groups related content: optional media at the top, a header, a body and a\nfooter. Empty sections are not rendered.\n\nWith `href` the whole card is a link (the \"block link\" pattern): the header content\nbecomes a native link that names it, and a click anywhere on the card follows the link.\nPut other controls in the footer, which stays clickable on its own.",
+          "name": "UiCard",
+          "cssProperties": [
+            {
+              "description": "Background. Defaults to `--ui-color-surface-raised`.",
+              "name": "--ui-card-bg"
+            },
+            {
+              "description": "Border colour. Defaults to `--ui-color-border-subtle`.",
+              "name": "--ui-card-border-color"
+            },
+            {
+              "description": "Corner radius. Defaults to `--ui-radius-surface`.",
+              "name": "--ui-card-radius"
+            },
+            {
+              "description": "Space inside each section. Defaults to `--ui-space-inset-md`.",
+              "name": "--ui-card-padding"
+            },
+            {
+              "description": "Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover.",
+              "name": "--ui-card-shadow"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wrapper around the header. Hidden when empty.",
+              "name": "header"
+            },
+            {
+              "description": "Wrapper around the body. Hidden when empty.",
+              "name": "body"
+            },
+            {
+              "description": "Wrapper around the footer. Hidden when empty.",
+              "name": "footer"
+            },
+            {
+              "description": "The native link of a card with `href`, around the header content.",
+              "name": "control"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The body content.",
+              "name": ""
+            },
+            {
+              "description": "An image or video shown edge to edge at the top.",
+              "name": "media"
+            },
+            {
+              "description": "The title, usually a heading. Names the link of a card with `href`.",
+              "name": "header"
+            },
+            {
+              "description": "Actions and meta information at the bottom. Stays clickable in a card with `href`.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Makes the whole card a link to this URL, named by the header content.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['media', 'header', '[default]', 'footer'])"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Makes the whole card a link to this URL, named by the header content.",
+              "fieldName": "href"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-card",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: flex; flex-direction: column"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiCard",
+          "declaration": {
+            "name": "UiCard",
+            "module": "src/card/card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/card/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/card/card.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-card",
+          "declaration": {
+            "name": "UiCard",
+            "module": "src/card/card.ts"
           }
         }
       ]
@@ -1104,6 +1462,143 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/divider/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/divider/divider.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-divider",
+          "declaration": {
+            "name": "UiDivider",
+            "module": "src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A line that separates groups of content, horizontal (between sections) or vertical\n(between items in a row), with an optional label in the middle (\"or\").",
+          "name": "UiDivider",
+          "cssProperties": [
+            {
+              "description": "Line colour. Defaults to `--ui-color-border-subtle`.",
+              "name": "--ui-divider-color"
+            },
+            {
+              "description": "Line thickness. Defaults to `--ui-border-width`.",
+              "name": "--ui-divider-width"
+            },
+            {
+              "description": "Space before and after the divider. Defaults to `--ui-space-gap-md`.",
+              "name": "--ui-divider-spacing"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wrapper around the label. Hidden without a label.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "DividerOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Direction of the line. A vertical divider stretches to the height of its row.",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text in the middle of the line, also the separator's accessible name.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "DividerOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Direction of the line. A vertical divider stretches to the height of its row.",
+              "fieldName": "orientation",
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text in the middle of the line, also the separator's accessible name.",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-divider",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiDivider",
+          "declaration": {
+            "name": "UiDivider",
+            "module": "src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/icon-button/cdn.ts",
       "declarations": [],
       "exports": [
@@ -1232,7 +1727,7 @@
               "attribute": "variant",
               "reflects": true,
               "parsedType": {
-                "text": "'primary' | 'secondary' | 'danger' | 'ghost'"
+                "text": "'danger' | 'primary' | 'secondary' | 'ghost'"
               }
             },
             {
@@ -1320,7 +1815,7 @@
               "description": "Visual weight.",
               "fieldName": "variant",
               "parsedType": {
-                "text": "'primary' | 'secondary' | 'danger' | 'ghost'"
+                "text": "'danger' | 'primary' | 'secondary' | 'ghost'"
               }
             },
             {
@@ -2444,6 +2939,1232 @@
           "declaration": {
             "name": "UiInput",
             "module": "src/input/input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/link/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/link/link.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-link",
+          "declaration": {
+            "name": "UiLink",
+            "module": "src/link/link.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/link/link.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "linkKeyboard",
+          "default": "[ { keys: ['Enter'], action: 'Follow the link' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support. The inner native `<a href>` provides it; this map documents it and drives\nthe keyboard test."
+        },
+        {
+          "kind": "class",
+          "description": "Navigates to another page or place: inside running text (`inline`, underlined) or on its\nown (`standalone`). `external` marks a link to another site with an icon and opens it in a\nnew tab, which screen readers announce.",
+          "name": "UiLink",
+          "cssProperties": [
+            {
+              "description": "Text colour. Defaults to `--ui-color-text-link`.",
+              "name": "--ui-link-color"
+            },
+            {
+              "description": "Text colour on hover. Defaults to `--ui-color-text-link-hover`.",
+              "name": "--ui-link-color-hover"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<a>`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the external-link icon. Rendered only with `external`.",
+              "name": "icon"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The link text.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The URL the link goes to. Without it the link is not focusable and not announced as a link.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "LinkTarget | undefined"
+              },
+              "description": "Where to open `href`. `_blank` adds `rel=\"noopener noreferrer\"` (unless `rel` is set) and\ntells screen readers that the link opens in a new tab.",
+              "attribute": "target",
+              "reflects": true,
+              "parsedType": {
+                "text": "'_blank' | '_self' | '_parent' | '_top' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Relationship of the linked page, for example `nofollow`.",
+              "attribute": "rel",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "LinkVariant"
+              },
+              "default": "'inline'",
+              "description": "`inline` (underlined, inherits the surrounding font) or `standalone` (label font).",
+              "attribute": "variant",
+              "reflects": true,
+              "parsedType": {
+                "text": "'inline' | 'standalone'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "external",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The link goes to another site: shows the external-link icon and opens in a new tab unless\n`target` is set.",
+              "attribute": "external",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#target",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The URL the link goes to. Without it the link is not focusable and not announced as a link.",
+              "fieldName": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "LinkTarget | undefined"
+              },
+              "description": "Where to open `href`. `_blank` adds `rel=\"noopener noreferrer\"` (unless `rel` is set) and\ntells screen readers that the link opens in a new tab.",
+              "fieldName": "target",
+              "parsedType": {
+                "text": "'_blank' | '_self' | '_parent' | '_top' | undefined"
+              }
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Relationship of the linked page, for example `nofollow`.",
+              "fieldName": "rel"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "LinkVariant"
+              },
+              "default": "'inline'",
+              "description": "`inline` (underlined, inherits the surrounding font) or `standalone` (label font).",
+              "fieldName": "variant",
+              "parsedType": {
+                "text": "'inline' | 'standalone'"
+              }
+            },
+            {
+              "name": "external",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The link goes to another site: shows the external-link icon and opens in a new tab unless\n`target` is set.",
+              "fieldName": "external"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-link",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: inline",
+          "keyboardMap": {
+            "name": "linkKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter"],
+                "action": "Follow the link"
+              }
+            ],
+            "module": "src/link/link.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "linkKeyboard",
+          "declaration": {
+            "name": "linkKeyboard",
+            "module": "src/link/link.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiLink",
+          "declaration": {
+            "name": "UiLink",
+            "module": "src/link/link.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/progress/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/progress/progress.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-progress",
+          "declaration": {
+            "name": "UiProgress",
+            "module": "src/progress/progress.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/progress/progress.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A horizontal bar that shows how far a task has got: determinate with `value` (out of\n`max`), or indeterminate without one. The label above the bar names it for screen readers.\n\nUse `ui-spinner` for a short wait with no label.",
+          "name": "UiProgress",
+          "cssProperties": [
+            {
+              "description": "Thickness of the bar. Defaults to `--ui-space-2`.",
+              "name": "--ui-progress-height"
+            },
+            {
+              "description": "Track colour. Defaults to `--ui-color-surface-sunken`.",
+              "name": "--ui-progress-track-color"
+            },
+            {
+              "description": "Colour of the filled part. Defaults to `--ui-color-action-primary-bg`.",
+              "name": "--ui-progress-indicator-color"
+            },
+            {
+              "description": "Corner radius of the track. Defaults to `--ui-radius-full`.",
+              "name": "--ui-progress-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wrapper around the label. Hidden without a label.",
+              "name": "label"
+            },
+            {
+              "description": "The track, which has the `progressbar` role.",
+              "name": "control"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Work done, from 0 to `max`. Leave it unset for an indeterminate bar.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "description": "The value of finished work.",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text above the bar, also its accessible name.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#max",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "description": "`max`, or 100 when it is not a positive number."
+            },
+            {
+              "kind": "field",
+              "name": "#now",
+              "privacy": "private",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "`value` clamped to 0…`max`, or `undefined` when indeterminate."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Work done, from 0 to `max`. Leave it unset for an indeterminate bar.",
+              "fieldName": "value"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "description": "The value of finished work.",
+              "fieldName": "max"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text above the bar, also its accessible name.",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-progress",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: block; min-block-size: var(--ui-space-2)"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiProgress",
+          "declaration": {
+            "name": "UiProgress",
+            "module": "src/progress/progress.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/spinner/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/spinner/spinner.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-spinner",
+          "declaration": {
+            "name": "UiSpinner",
+            "module": "src/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/spinner/spinner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers\nannounce it as a busy progress bar named \"Loading\" (translated), or `label`.\n\nUse `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a\nbutton's own action.",
+          "name": "UiSpinner",
+          "cssProperties": [
+            {
+              "description": "Colour of the arc. Defaults to the text colour (`currentColor`).",
+              "name": "--ui-spinner-color"
+            },
+            {
+              "description": "Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`.",
+              "name": "--ui-spinner-size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "default": "'md'",
+              "description": "Spinner size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What screen readers hear, for example \"Loading invoices\". Defaults to the translated \"Loading\".",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "default": "'md'",
+              "description": "Spinner size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What screen readers hear, for example \"Loading invoices\". Defaults to the translated \"Loading\".",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-spinner",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: inline-flex; inline-size: var(--ui-icon-size-md); block-size: var(--ui-icon-size-md)"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiSpinner",
+          "declaration": {
+            "name": "UiSpinner",
+            "module": "src/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/stack/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/stack/stack.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-stack",
+          "declaration": {
+            "name": "UiStack",
+            "module": "src/stack/stack.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/stack/stack.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays out its children in a column or a row with a token gap, optional wrapping and\nalignment. It is a flex container with no semantics of its own.\n\nThe same layout is available without JavaScript as CSS classes in\n`@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`,\n`ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and\n`ui-stack-justify-{start|center|end|between}`.",
+          "name": "UiStack",
+          "cssProperties": [
+            {
+              "description": "Space between children. Overrides `gap`.",
+              "name": "--ui-stack-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The children to lay out. Each one is a flex item.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "direction",
+              "privacy": "public",
+              "type": {
+                "text": "StackDirection"
+              },
+              "default": "'column'",
+              "description": "Main axis. `row` follows the writing direction, so it mirrors in RTL.",
+              "attribute": "direction",
+              "reflects": true,
+              "parsedType": {
+                "text": "'column' | 'row'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "StackGap"
+              },
+              "default": "'md'",
+              "description": "Space between children.",
+              "attribute": "gap",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg' | 'none'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "wrap",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lets children wrap onto more lines when they do not fit.",
+              "attribute": "wrap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "StackAlign"
+              },
+              "default": "'stretch'",
+              "description": "Cross-axis alignment of the children.",
+              "attribute": "align",
+              "reflects": true,
+              "parsedType": {
+                "text": "'start' | 'end' | 'center' | 'stretch' | 'baseline'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "justify",
+              "privacy": "public",
+              "type": {
+                "text": "StackJustify"
+              },
+              "default": "'start'",
+              "description": "Main-axis distribution of the children. `between` puts the free space between them.",
+              "attribute": "justify",
+              "reflects": true,
+              "parsedType": {
+                "text": "'start' | 'end' | 'center' | 'between'"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "direction",
+              "type": {
+                "text": "StackDirection"
+              },
+              "default": "'column'",
+              "description": "Main axis. `row` follows the writing direction, so it mirrors in RTL.",
+              "fieldName": "direction",
+              "parsedType": {
+                "text": "'column' | 'row'"
+              }
+            },
+            {
+              "name": "gap",
+              "type": {
+                "text": "StackGap"
+              },
+              "default": "'md'",
+              "description": "Space between children.",
+              "fieldName": "gap",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg' | 'none'"
+              }
+            },
+            {
+              "name": "wrap",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lets children wrap onto more lines when they do not fit.",
+              "fieldName": "wrap"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "StackAlign"
+              },
+              "default": "'stretch'",
+              "description": "Cross-axis alignment of the children.",
+              "fieldName": "align",
+              "parsedType": {
+                "text": "'start' | 'end' | 'center' | 'stretch' | 'baseline'"
+              }
+            },
+            {
+              "name": "justify",
+              "type": {
+                "text": "StackJustify"
+              },
+              "default": "'start'",
+              "description": "Main-axis distribution of the children. `between` puts the free space between them.",
+              "fieldName": "justify",
+              "parsedType": {
+                "text": "'start' | 'end' | 'center' | 'between'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-stack",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: flex; flex-direction: column"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiStack",
+          "declaration": {
+            "name": "UiStack",
+            "module": "src/stack/stack.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tag/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/tag/tag.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tag",
+          "declaration": {
+            "name": "UiTag",
+            "module": "src/tag/tag.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tag/tag.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "tagKeyboard",
+          "default": "[ { keys: ['Enter', ' '], action: 'Toggle selection; on the remove button, remove the tag' }, { keys: ['Delete', 'Backspace'], action: 'Remove the tag (removable tags)' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support. Enter and Space come from the native buttons; Delete and Backspace are\nhandled by the tag. This map drives the implementation and the keyboard test."
+        },
+        {
+          "kind": "class",
+          "description": "A compact label for a keyword, filter or chosen value. `removable` adds a remove button;\n`selectable` makes the tag a toggle button (a filter chip).\n\nThe tag does not remove itself: `ui-remove` tells the app, which removes it from its data\nand moves focus to a sensible place (the next tag, or the input that adds tags).",
+          "name": "UiTag",
+          "cssProperties": [
+            {
+              "description": "Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`.",
+              "name": "--ui-tag-bg"
+            },
+            {
+              "description": "Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`.",
+              "name": "--ui-tag-color"
+            },
+            {
+              "description": "Border colour. Defaults to `--ui-color-border-default`.",
+              "name": "--ui-tag-border-color"
+            },
+            {
+              "description": "Corner radius. Defaults to `--ui-radius-full`.",
+              "name": "--ui-tag-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native toggle `<button>`. Rendered only with `selectable`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the text. Rendered only without `selectable`.",
+              "name": "label"
+            },
+            {
+              "description": "The remove `<button>`. Rendered only with `removable`.",
+              "name": "icon"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The tag text. It also names the remove button (\"Remove Design\" for a tag \"Design\").",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "TagSize"
+              },
+              "default": "'md'",
+              "description": "Tag size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "removable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a remove button; Delete and Backspace remove too.",
+              "attribute": "removable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selectable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the tag a toggle button (`aria-pressed`).",
+              "attribute": "selectable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether a selectable tag is selected.",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables selecting and removing. A tag that is neither selectable nor removable looks the same.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#remove",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code.",
+              "name": "ui-remove"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<TagChangeDetail>"
+              },
+              "description": "The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code.",
+              "name": "ui-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "TagSize"
+              },
+              "default": "'md'",
+              "description": "Tag size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "removable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a remove button; Delete and Backspace remove too.",
+              "fieldName": "removable"
+            },
+            {
+              "name": "selectable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the tag a toggle button (`aria-pressed`).",
+              "fieldName": "selectable"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether a selectable tag is selected.",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables selecting and removing. A tag that is neither selectable nor removable looks the same.",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-tag",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: inline-flex; min-block-size: 24px",
+          "keyboardMap": {
+            "name": "tagKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " "],
+                "action": "Toggle selection; on the remove button, remove the tag"
+              },
+              {
+                "keys": ["Delete", "Backspace"],
+                "action": "Remove the tag (removable tags)"
+              }
+            ],
+            "module": "src/tag/tag.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "tagKeyboard",
+          "declaration": {
+            "name": "tagKeyboard",
+            "module": "src/tag/tag.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiTag",
+          "declaration": {
+            "name": "UiTag",
+            "module": "src/tag/tag.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/theme/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/theme/theme.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-theme",
+          "declaration": {
+            "name": "UiTheme",
+            "module": "src/theme/theme.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/theme/theme.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Applies a colour theme, density and brand to everything inside it, for example a dark\nsidebar in a light app or a tenant's brand preview in an admin screen.\n\nEach property reflects to the attribute the token CSS selects on (`data-ui-theme`,\n`data-ui-density`, `data-ui-brand`), and the token custom properties inherit into every\ncomponent below. In HTML, write those attributes: they work before the element is\ndefined, and on the server. A brand id needs its CSS, from `createBrandTheme()` and\n`adoptTheme()` in `@heliumui/tokens/brand`.\n\nThe element has no box of its own (`display: contents`), so it paints no background. Give\nthe content a surface (`background: var(--ui-color-surface-default)`) where the theme differs\nfrom its surroundings.",
+          "name": "UiTheme",
+          "slots": [
+            {
+              "description": "The content to theme.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "theme",
+              "privacy": "public",
+              "type": {
+                "text": "ThemeName | undefined"
+              },
+              "description": "Colour theme for the content. Unset: inherited from the page or an outer scope.",
+              "attribute": "data-ui-theme",
+              "reflects": true,
+              "parsedType": {
+                "text": "'light' | 'dark' | 'high-contrast' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "ThemeDensity | undefined"
+              },
+              "description": "Density for the content. Unset: inherited.",
+              "attribute": "data-ui-density",
+              "reflects": true,
+              "parsedType": {
+                "text": "'compact' | 'comfortable' | 'spacious' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "brand",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited.",
+              "attribute": "data-ui-brand",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "data-ui-theme",
+              "type": {
+                "text": "ThemeName | undefined"
+              },
+              "description": "Colour theme for the content. Unset: inherited from the page or an outer scope.",
+              "fieldName": "theme",
+              "parsedType": {
+                "text": "'light' | 'dark' | 'high-contrast' | undefined"
+              }
+            },
+            {
+              "name": "data-ui-density",
+              "type": {
+                "text": "ThemeDensity | undefined"
+              },
+              "description": "Density for the content. Unset: inherited.",
+              "fieldName": "density",
+              "parsedType": {
+                "text": "'compact' | 'comfortable' | 'spacious' | undefined"
+              }
+            },
+            {
+              "name": "data-ui-brand",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited.",
+              "fieldName": "brand"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-theme",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: contents; visibility: visible"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiTheme",
+          "declaration": {
+            "name": "UiTheme",
+            "module": "src/theme/theme.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/visually-hidden/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/visually-hidden/visually-hidden.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-visually-hidden",
+          "declaration": {
+            "name": "UiVisuallyHidden",
+            "module": "src/visually-hidden/visually-hidden.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/visually-hidden/visually-hidden.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Hides its content visually but keeps it for screen readers: extra context such as\n\"(opens in a new tab)\", the name of an icon-only control, or a table caption that sighted\nusers get from the layout.\n\nContent that receives focus, such as a skip link, becomes visible while it has focus, so\nkeyboard users can see where they are.",
+          "name": "UiVisuallyHidden",
+          "slots": [
+            {
+              "description": "The content for screen readers.",
+              "name": ""
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-visually-hidden",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiVisuallyHidden",
+          "declaration": {
+            "name": "UiVisuallyHidden",
+            "module": "src/visually-hidden/visually-hidden.ts"
           }
         }
       ]

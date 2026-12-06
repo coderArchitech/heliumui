@@ -232,6 +232,7 @@ Declarations come from `tsc -p tsconfig.build.json --emitDeclarationOnly`. The `
     "./button": { "types": "./dist/button/define.d.ts", "default": "./dist/button/define.js" },
     "./button/class": { "types": "./dist/button/button.d.ts", "default": "./dist/button/button.js" },
     "./styles/global.css": "./dist/styles/global.css",
+    "./styles/layout.css": "./dist/styles/layout.css",
     "./custom-elements.json": "./custom-elements.json",
     "./jsx": { "types": "./generated/jsx.d.ts" },
     "./package.json": "./package.json"
@@ -367,6 +368,8 @@ export class UiTheme extends UiElement {
 ```
 
 The element reflects attributes onto itself, so the token selectors match it and its descendants inherit the values. Apps that prefer no extra element can set the same attributes on any container.
+
+**As built (P1-13, RFC-0015).** Declared with `static properties` (no decorators), plus `brand` → `data-ui-brand`. The HTML attributes are the `data-ui-*` selectors, so markup is themed before upgrade and on the server; a `theme`, `density` or `brand` attribute is ignored and warns in development. `@reserve display: contents; visibility: visible` exempts the element from the generated `:not(:defined)` hiding. A scope paints no background; apps give the content a surface from the scope.
 
 **Brand themes at runtime** \[FR-THEME-3, FR-THEME-4\]
 

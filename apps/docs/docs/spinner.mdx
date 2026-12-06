@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/spinner/spinner.stories';
+
+<Meta of={Stories} />
+
+# Spinner <StatusBadge tag="ui-spinner" /> <SizeBadge tag="ui-spinner" />
+
+A spinning indicator for a wait of unknown length.
+
+## Overview
+
+Use `ui-spinner` while a panel, table or section loads and you cannot say how long it will take.
+
+```html
+<ui-spinner></ui-spinner>
+
+<ui-spinner size="lg" label="Loading invoices"></ui-spinner>
+```
+
+- Three sizes, from the icon size tokens: `sm`, `md` (default), `lg`. `--ui-spinner-size` sets any size.
+- It follows the surrounding text colour; `--ui-spinner-color` sets its own.
+- When you know how much work is left, use `ui-progress`. For a button's own action, use `loading` on `ui-button`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.WithLabel} />
+
+<Canvas of={Stories.Colour} />
+
+<Canvas of={Stories.InlineWithText} />
+
+<Canvas of={Stories.LoadingRegion} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-spinner" />
+
+## API
+
+<ApiTables tag="ui-spinner" />
+
+## Accessibility
+
+- **Role:** `progressbar` with no value (indeterminate, "busy").
+- **Labelling:** named "Loading" by default, translated with `registerTranslation` (key `loading`) and following the nearest `lang`. Set `label` to say what is loading ("Loading invoices").
+- **Keyboard:** <KeyboardTable tag="ui-spinner" /> Not focusable.
+- **Announcements:** a spinner appearing is not announced. Mark the loading region `aria-busy="true"` while it loads, and call `announce()` for the result when people need to hear it ("24 orders loaded").
+- **Motion:** under `prefers-reduced-motion` the spinner turns more slowly instead of stopping, so the wait stays visible.
+- **Forced colours:** drawn in `CanvasText`.
+
+## Do and don't
+
+- **Do** give the spinner a specific `label` when several things load at once.
+- **Do** replace the spinner with the content, or an error, as soon as the wait ends.
+- **Don't** show a spinner for waits under about a second; it flashes.
+- **Don't** use a spinner when you can show progress; use `ui-progress`.
+
+## Related components
+
+- `ui-progress`: determinate and indeterminate progress bar with a visible label.
+- `ui-button`: `loading` shows the same spinner inside the button.
+
+## Changelog
+
+Added in 0.1.0 (experimental): three sizes, a translated default label and custom colour.

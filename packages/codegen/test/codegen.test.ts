@@ -246,6 +246,7 @@ describe('generators', () => {
       './fixture-input',
       './fixture-input/class',
       './styles/global.css',
+      './styles/layout.css',
       './custom-elements.json',
       './jsx',
       './svelte',

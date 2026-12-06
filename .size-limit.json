@@ -46,8 +46,20 @@
     "limit": "12 kB"
   },
   {
+    "name": "ui-badge (incremental, simple)",
+    "path": "packages/components/dist/badge/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-button (incremental, simple)",
     "path": "packages/components/dist/button/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-card (incremental, simple)",
+    "path": "packages/components/dist/card/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "1.5 kB"
   },
@@ -56,6 +68,12 @@
     "path": "packages/components/dist/checkbox/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "4 kB"
+  },
+  {
+    "name": "ui-divider (incremental, simple)",
+    "path": "packages/components/dist/divider/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
   },
   {
     "name": "ui-icon (incremental, simple)",
@@ -81,6 +99,48 @@
     "path": "packages/components/dist/input/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "4 kB"
+  },
+  {
+    "name": "ui-link (incremental, simple)",
+    "path": "packages/components/dist/link/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-progress (incremental, simple)",
+    "path": "packages/components/dist/progress/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-spinner (incremental, simple)",
+    "path": "packages/components/dist/spinner/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-stack (incremental, simple)",
+    "path": "packages/components/dist/stack/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-tag (incremental, simple)",
+    "path": "packages/components/dist/tag/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-theme (incremental, simple)",
+    "path": "packages/components/dist/theme/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-visually-hidden (incremental, simple)",
+    "path": "packages/components/dist/visually-hidden/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
   },
   {
     "name": "all components together",

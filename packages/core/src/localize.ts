@@ -22,7 +22,9 @@ export interface Translation {
   clearEntry: string;
   loading: string;
   nextMonth: string;
+  opensInNewTab: string;
   previousMonth: string;
+  remove: string;
   rowsPerPage: string;
   selectedCount: (count: number) => string;
 }
@@ -45,7 +47,9 @@ export const en: Translation = {
   clearEntry: 'Clear entry',
   loading: 'Loading',
   nextMonth: 'Next month',
+  opensInNewTab: 'opens in a new tab',
   previousMonth: 'Previous month',
+  remove: 'Remove',
   rowsPerPage: 'Rows per page',
   selectedCount: (count) => (count === 1 ? '1 item selected' : `${count} items selected`),
 };

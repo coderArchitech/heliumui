@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/divider/divider.stories';
+
+<Meta of={Stories} />
+
+# Divider <StatusBadge tag="ui-divider" /> <SizeBadge tag="ui-divider" />
+
+A line between groups of content.
+
+## Overview
+
+Use `ui-divider` to separate sections of a form or card (horizontal), items in a row such as toolbar actions (vertical), or two alternatives ("or").
+
+```html
+<ui-divider></ui-divider>
+<ui-divider label="or"></ui-divider>
+<ui-divider orientation="vertical"></ui-divider>
+```
+
+- A horizontal divider takes the full width and adds `--ui-divider-spacing` above and below.
+- A vertical divider stretches to the height of its flex row (at least one line), with the spacing on both sides.
+- `label`, or rich content in the `label` slot, sits in the middle of the line.
+- If you only need space between items, use the gap of `ui-stack` instead.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Horizontal} />
+
+<Canvas of={Stories.Vertical} />
+
+<Canvas of={Stories.WithLabel} />
+
+<Canvas of={Stories.LabelSlot} />
+
+<Canvas of={Stories.VerticalWithLabel} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-divider" />
+
+## API
+
+<ApiTables tag="ui-divider" />
+
+## Accessibility
+
+- **Role:** `separator`, like `<hr>`, with `aria-orientation="vertical"` for vertical dividers.
+- **Labelling:** a label names the separator ("or, separator"). Without one, screen readers announce a plain separator.
+- **Keyboard:** <KeyboardTable tag="ui-divider" />
+- **Forced colours:** lines are drawn in `CanvasText`.
+- **Screen readers** in browse mode announce separators between sections; use them where the break is meaningful, not for decoration in every list row.
+
+## Do and don't
+
+- **Do** use dividers sparingly, between groups people should see as separate.
+- **Do** keep labels to one or two words.
+- **Don't** use a divider just to add space; use a gap.
+- **Don't** put interactive content in the label.
+
+## Related components
+
+- `ui-stack`: spacing and alignment between items.
+- `ui-card`: groups content in a surface (Phase 1, wave 1).
+
+## Changelog
+
+Added in 0.1.0 (experimental): horizontal and vertical dividers with an optional label.
