@@ -18,7 +18,7 @@ Installed automatically with `@heliumui/ui`. Dependency: `lit` 3.
 
 ### Translations
 
-Built-in strings of components ("Close", "Rows per page", …) come from a translation registry. The three components shipped so far have no built-in strings; the registry is ready for the ones that do. The nearest `lang` attribute, then `<html lang>`, picks the language; lookup goes `de-CH` → `de` → `en`.
+Built-in strings of components ("Close", "Rows per page", …) come from a translation registry. `ui-link` uses `opensInNewTab` ("(opens in a new tab)"); later components add their own keys. The nearest `lang` attribute, then `<html lang>`, picks the language; lookup goes `de-CH` → `de` → `en`.
 
 ```ts
 import { registerTranslation } from '@heliumui/core';
@@ -30,6 +30,7 @@ registerTranslation({
   clearEntry: 'Eingabe löschen',
   loading: 'Wird geladen',
   nextMonth: 'Nächster Monat',
+  opensInNewTab: 'öffnet in einem neuen Tab',
   previousMonth: 'Vorheriger Monat',
   rowsPerPage: 'Zeilen pro Seite',
   selectedCount: (count) => (count === 1 ? '1 Element ausgewählt' : `${count} Elemente ausgewählt`),
@@ -65,7 +66,7 @@ await announce('3 rows deleted'); // polite by default
 | `@heliumui/core/form-associated` | `FormAssociated` mixin, `focusFirstInvalid`, `FormAssociatedElement` |
 | `@heliumui/core/has-slot` | `HasSlotController`, `DEFAULT_SLOT` |
 | `@heliumui/core/styles` | `focusRing()` |
-| `@heliumui/core/icons` | Internal glyphs (`check`, `minus`, `close`, `chevronDown`, …) and `glyphStyles` |
+| `@heliumui/core/icons` | Internal glyphs (`check`, `minus`, `close`, `chevronDown`, `externalLink`, …) and `glyphStyles` |
 | `@heliumui/core/overlay` | `OverlayController` (Popover API and `<dialog>`, top layer, CSS anchor positioning), `supportsAnchorPositioning` |
 | `@heliumui/core/position-fallback` | `autoPosition`, `computePosition`: loaded lazily by `OverlayController` only in browsers without anchor positioning |
 | `@heliumui/core/presence` | `PresenceController`, `animationsFinished` |
@@ -78,7 +79,7 @@ The package has no side effects, and no module touches `window` or `document` at
 
 ## Size
 
-Lit plus the base modules the components share (element, forms, define, slots, glyphs, styles) is 6.91 kB min + brotli (budget 7 kB). Each other controller is its own budgeted entry: overlay 1.68 kB, localize 1.21 kB, position fallback 683 B, presence 534 B, resize 447 B, announce 420 B.
+Lit plus the base modules the components share (element, forms, define, slots, glyphs, styles) is 6.98 kB min + brotli (budget 7 kB). Each other controller is its own budgeted entry: overlay 1.68 kB, localize 770 B (the bindings components import), position fallback 683 B, presence 534 B, resize 447 B, announce 420 B.
 
 ## Links
 

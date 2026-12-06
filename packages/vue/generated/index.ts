@@ -5,6 +5,7 @@ import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
+import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiInput } from './UiInput.js';
 
@@ -75,5 +76,7 @@ declare module 'vue' {
         input: Event & { currentTarget: UiInputElement };
       }
     >;
+    /** Navigates to another page or place: inside running text (`inline`, underlined) or on its own (`standalone`). `external` marks a link to another site with an icon and opens it in a new tab, which screen readers announce. */
+    'ui-link': UiElementType<UiLinkElement, 'href' | 'target' | 'rel' | 'variant' | 'external', {}>;
   }
 }

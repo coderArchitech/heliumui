@@ -11,6 +11,7 @@ import type {
   UiIcon,
 } from '../dist/icon/icon.js';
 import type { inputKeyboard, UiInput } from '../dist/input/input.js';
+import type { linkKeyboard, UiLink } from '../dist/link/link.js';
 
 /**
  * This type can be used to create scoped tags for your components.
@@ -346,6 +347,41 @@ export type UiInputSolidJsProps = {
   textContent?: string | number | undefined;
 };
 
+export type UiLinkProps = {
+  /** The URL the link goes to. Without it the link is not focusable and not announced as a link. */
+  href?: UiLink['href'] | undefined;
+  /** Where to open `href`. `_blank` adds `rel="noopener noreferrer"` (unless `rel` is set) and
+tells screen readers that the link opens in a new tab. */
+  target?: UiLink['target'] | undefined;
+  /** Relationship of the linked page, for example `nofollow`. */
+  rel?: UiLink['rel'] | undefined;
+  /** `inline` (underlined, inherits the surrounding font) or `standalone` (label font). */
+  variant?: UiLink['variant'] | undefined;
+  /** The link goes to another site: shows the external-link icon and opens in a new tab unless
+`target` is set. */
+  external?: UiLink['external'] | undefined;
+};
+
+export type UiLinkSolidJsProps = {
+  /** The URL the link goes to. Without it the link is not focusable and not announced as a link. */
+  'prop:href'?: UiLink['href'] | undefined;
+  /** Where to open `href`. `_blank` adds `rel="noopener noreferrer"` (unless `rel` is set) and
+tells screen readers that the link opens in a new tab. */
+  'prop:target'?: UiLink['target'] | undefined;
+  /** Relationship of the linked page, for example `nofollow`. */
+  'prop:rel'?: UiLink['rel'] | undefined;
+  /** `inline` (underlined, inherits the surrounding font) or `standalone` (label font). */
+  'prop:variant'?: UiLink['variant'] | undefined;
+  /** The link goes to another site: shows the external-link icon and opens in a new tab unless
+`target` is set. */
+  'prop:external'?: UiLink['external'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type CustomElements = {
   /**
    * Triggers an action, submits or resets a form, or navigates when `href` is set.
@@ -620,6 +656,45 @@ export type CustomElements = {
    * - `user-invalid`: The value is invalid and the user has left the field or tried to submit.
    */
   'ui-input': Partial<UiInputProps & BaseProps<UiInput> & BaseEvents>;
+
+  /**
+   * Navigates to another page or place: inside running text (`inline`, underlined) or on its
+   * own (`standalone`). `external` marks a link to another site with an icon and opens it in a
+   * new tab, which screen readers announce.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `href`: The URL the link goes to. Without it the link is not focusable and not announced as a link.
+   * - `target`: Where to open `href`. `_blank` adds `rel="noopener noreferrer"` (unless `rel` is set) and
+   * tells screen readers that the link opens in a new tab.
+   * - `rel`: Relationship of the linked page, for example `nofollow`.
+   * - `variant`: `inline` (underlined, inherits the surrounding font) or `standalone` (label font).
+   * - `external`: The link goes to another site: shows the external-link icon and opens in a new tab unless
+   * `target` is set.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The link text.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-link-color`: Text colour. Defaults to `--ui-color-text-link`. (default: `undefined`)
+   * - `--ui-link-color-hover`: Text colour on hover. Defaults to `--ui-color-text-link-hover`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<a>`.
+   * - `icon`: Wrapper around the external-link icon. Rendered only with `external`.
+   */
+  'ui-link': Partial<UiLinkProps & BaseProps<UiLink> & BaseEvents>;
 };
 
 export type CustomElementsSolidJs = {
@@ -900,6 +975,45 @@ export type CustomElementsSolidJs = {
    * - `user-invalid`: The value is invalid and the user has left the field or tried to submit.
    */
   'ui-input': Partial<UiInputProps & UiInputSolidJsProps & BaseProps<UiInput> & BaseEvents>;
+
+  /**
+   * Navigates to another page or place: inside running text (`inline`, underlined) or on its
+   * own (`standalone`). `external` marks a link to another site with an icon and opens it in a
+   * new tab, which screen readers announce.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `href`: The URL the link goes to. Without it the link is not focusable and not announced as a link.
+   * - `target`: Where to open `href`. `_blank` adds `rel="noopener noreferrer"` (unless `rel` is set) and
+   * tells screen readers that the link opens in a new tab.
+   * - `rel`: Relationship of the linked page, for example `nofollow`.
+   * - `variant`: `inline` (underlined, inherits the surrounding font) or `standalone` (label font).
+   * - `external`: The link goes to another site: shows the external-link icon and opens in a new tab unless
+   * `target` is set.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The link text.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-link-color`: Text colour. Defaults to `--ui-color-text-link`. (default: `undefined`)
+   * - `--ui-link-color-hover`: Text colour on hover. Defaults to `--ui-color-text-link-hover`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<a>`.
+   * - `icon`: Wrapper around the external-link icon. Rendered only with `external`.
+   */
+  'ui-link': Partial<UiLinkProps & UiLinkSolidJsProps & BaseProps<UiLink> & BaseEvents>;
 };
 
 export type CustomCssProperties = {
@@ -941,6 +1055,10 @@ export type CustomCssProperties = {
   '--ui-input-bg'?: string | undefined;
   /** Field border colour. Defaults to `--ui-color-border-default`. */
   '--ui-input-border-color'?: string | undefined;
+  /** Text colour. Defaults to `--ui-color-text-link`. */
+  '--ui-link-color'?: string | undefined;
+  /** Text colour on hover. Defaults to `--ui-color-text-link-hover`. */
+  '--ui-link-color-hover'?: string | undefined;
 };
 
 declare module 'react' {

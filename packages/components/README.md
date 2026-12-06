@@ -58,10 +58,11 @@ The autoloader loads `cdn/components/<name>.js` the first time a tag appears. `<
 | `<ui-checkbox>` | beta | `label`, `hint`, `size`, `checked`, `indeterminate`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.67 kB |
 | `<ui-icon>` | experimental | `name`, `label`, `src` | – | – | 1.47 kB |
 | `<ui-icon-button>` | experimental | `label` (required), `icon`, `variant` (`ghost` default, `secondary`, `primary`, `danger`), `size`, `disabled` | native `click` | default (icon), `label` | 1.19 kB (+ the icon module, counted in `ui-icon`) |
+| `<ui-link>` | experimental | `href`, `target`, `rel`, `variant` (`inline` default, `standalone`), `external` | native `click` | default | 875 B |
 
 `@heliumui/ui/icon` also exports `registerIcons({ name: svg })` (for example with `@heliumui/icons`), `setIconResolver(name => Promise<string>)` and `ICON_POLICY`. Every SVG is sanitised and parsed through the `heliumui-icons` Trusted Types policy; under `require-trusted-types-for 'script'` allow it next to Lit's: `trusted-types lit-html heliumui-icons`.
 
-The shared runtime (Lit and the base of `@heliumui/core`) adds 6.91 kB once; all components together come to 11.27 kB. CSS parts, CSS custom properties, custom states and keyboard maps for each element are in `custom-elements.json` and on the Storybook docs pages (`pnpm dev` in the repository).
+The shared runtime (Lit and the base of `@heliumui/core`) adds 6.98 kB once; all components together come to 12.32 kB. CSS parts, CSS custom properties, custom states and keyboard maps for each element are in `custom-elements.json` and on the Storybook docs pages (`pnpm dev` in the repository).
 
 ## Entry points
 

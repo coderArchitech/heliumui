@@ -357,6 +357,58 @@
         }
       ],
       "references": []
+    },
+    {
+      "name": "ui-link",
+      "description": "Navigates to another page or place: inside running text (`inline`, underlined) or on its\nown (`standalone`). `external` marks a link to another site with an icon and opens it in a\nnew tab, which screen readers announce.\n---\n\n\n### **Slots:**\n - _default_ - The link text.\n\n### **CSS Properties:**\n - **--ui-link-color** - Text colour. Defaults to `--ui-color-text-link`. _(default: undefined)_\n- **--ui-link-color-hover** - Text colour on hover. Defaults to `--ui-color-text-link-hover`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<a>`.\n- **icon** - Wrapper around the external-link icon. Rendered only with `external`.",
+      "attributes": [
+        {
+          "name": "href",
+          "description": "The URL the link goes to. Without it the link is not focusable and not announced as a link.",
+          "values": []
+        },
+        {
+          "name": "target",
+          "description": "Where to open `href`. `_blank` adds `rel=\"noopener noreferrer\"` (unless `rel` is set) and\ntells screen readers that the link opens in a new tab.",
+          "values": [
+            {
+              "name": "_blank"
+            },
+            {
+              "name": "_self"
+            },
+            {
+              "name": "_parent"
+            },
+            {
+              "name": "_top"
+            }
+          ]
+        },
+        {
+          "name": "rel",
+          "description": "Relationship of the linked page, for example `nofollow`.",
+          "values": []
+        },
+        {
+          "name": "variant",
+          "description": "`inline` (underlined, inherits the surrounding font) or `standalone` (label font).",
+          "values": [
+            {
+              "name": "inline"
+            },
+            {
+              "name": "standalone"
+            }
+          ]
+        },
+        {
+          "name": "external",
+          "description": "The link goes to another site: shows the external-link icon and opens in a new tab unless\n`target` is set.",
+          "values": []
+        }
+      ],
+      "references": []
     }
   ]
 }
