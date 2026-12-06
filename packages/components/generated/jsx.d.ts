@@ -19,6 +19,7 @@ import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { tagKeyboard, UiTag, TagChangeDetail } from '../dist/tag/tag.js';
+import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
 /**
  * This type can be used to create scoped tags for your components.
@@ -565,6 +566,15 @@ export type UiTagSolidJsProps = {
   /** The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code. */
   'on:ui-change'?: ((e: CustomEvent<TagChangeDetail>) => void) | undefined;
 
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiVisuallyHiddenProps = {};
+
+export type UiVisuallyHiddenSolidJsProps = {
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
   /** Set the textContent of the element */
@@ -1139,6 +1149,22 @@ export type CustomElements = {
    * - `icon`: The remove `<button>`. Rendered only with `removable`.
    */
   'ui-tag': Partial<UiTagProps & BaseProps<UiTag> & BaseEvents>;
+
+  /**
+   * Hides its content visually but keeps it for screen readers: extra context such as
+   * "(opens in a new tab)", the name of an icon-only control, or a table caption that sighted
+   * users get from the layout.
+   *
+   * Content that receives focus, such as a skip link, becomes visible while it has focus, so
+   * keyboard users can see where they are.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content for screen readers.
+   */
+  'ui-visually-hidden': Partial<UiVisuallyHiddenProps & BaseProps<UiVisuallyHidden> & BaseEvents>;
 };
 
 export type CustomElementsSolidJs = {
@@ -1715,6 +1741,24 @@ export type CustomElementsSolidJs = {
    * - `icon`: The remove `<button>`. Rendered only with `removable`.
    */
   'ui-tag': Partial<UiTagProps & UiTagSolidJsProps & BaseProps<UiTag> & BaseEvents>;
+
+  /**
+   * Hides its content visually but keeps it for screen readers: extra context such as
+   * "(opens in a new tab)", the name of an icon-only control, or a table caption that sighted
+   * users get from the layout.
+   *
+   * Content that receives focus, such as a skip link, becomes visible while it has focus, so
+   * keyboard users can see where they are.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content for screen readers.
+   */
+  'ui-visually-hidden': Partial<
+    UiVisuallyHiddenProps & UiVisuallyHiddenSolidJsProps & BaseProps<UiVisuallyHidden> & BaseEvents
+  >;
 };
 
 export type CustomCssProperties = {

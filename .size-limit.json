@@ -131,6 +131,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-visually-hidden (incremental, simple)",
+    "path": "packages/components/dist/visually-hidden/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "all components together",
     "path": "packages/components/generated/size/all.js",
     "limit": "45 kB"

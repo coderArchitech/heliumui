@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/visually-hidden/visually-hidden.stories';
+
+<Meta of={Stories} />
+
+# Visually hidden <StatusBadge tag="ui-visually-hidden" /> <SizeBadge tag="ui-visually-hidden" />
+
+Content that only screen readers read.
+
+## Overview
+
+Use `ui-visually-hidden` for text that sighted users get from the layout or an icon, but screen-reader users need spelled out.
+
+```html
+<button>
+  <svg aria-hidden="true">…</svg>
+  <ui-visually-hidden>Close dialog</ui-visually-hidden>
+</button>
+
+<p>Price <ui-visually-hidden>excluding tax</ui-visually-hidden> 10 €</p>
+
+<ui-visually-hidden><a href="#main">Skip to main content</a></ui-visually-hidden>
+```
+
+- The content takes no space on screen but stays in the accessibility tree.
+- Focusable content inside, such as a skip link, is shown while it has focus.
+- Library components already include their own hidden text (for example `ui-link`'s "opens in a new tab"); you need this element for your own markup.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.IconButtonName} />
+
+<Canvas of={Stories.ExtraContext} />
+
+<Canvas of={Stories.SkipLink} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-visually-hidden" />
+
+## API
+
+<ApiTables tag="ui-visually-hidden" />
+
+## Accessibility
+
+- **Role:** none; the content keeps its own semantics.
+- **How it hides:** the element is clipped to 1 × 1 px. It does not use `display: none` or `visibility: hidden`, which would hide the content from screen readers too.
+- **Keyboard:** <KeyboardTable tag="ui-visually-hidden" /> The element is not focusable; focusable content inside is shown while focused, so keyboard users can see it.
+- **Before upgrade:** the content is already clipped (from `global.css`), so the page does not shift when the element is defined.
+
+## Do and don't
+
+- **Do** use it to complete a name or add context ("excluding tax", "sorted by due date").
+- **Do** keep hidden text short and in the page language.
+- **Don't** hide content that sighted users also need.
+- **Don't** put interactive content inside, other than a skip link.
+- **Don't** use it to name library components; use their `label` attribute.
+
+## Related components
+
+- `ui-icon-button`: an icon-only button with a required `label`.
+- `ui-link`: adds "(opens in a new tab)" for new-tab links by itself.
+
+## Changelog
+
+Added in 0.1.0 (experimental): screen-reader-only content, shown while focus is inside.

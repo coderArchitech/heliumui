@@ -122,6 +122,14 @@
       "types": "./dist/tag/tag.d.ts",
       "default": "./dist/tag/tag.js"
     },
+    "./visually-hidden": {
+      "types": "./dist/visually-hidden/define.d.ts",
+      "default": "./dist/visually-hidden/define.js"
+    },
+    "./visually-hidden/class": {
+      "types": "./dist/visually-hidden/visually-hidden.d.ts",
+      "default": "./dist/visually-hidden/visually-hidden.js"
+    },
     "./styles/global.css": "./dist/styles/global.css",
     "./styles/layout.css": "./dist/styles/layout.css",
     "./custom-elements.json": "./custom-elements.json",

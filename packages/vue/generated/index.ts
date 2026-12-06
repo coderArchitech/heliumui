@@ -13,6 +13,7 @@ import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
 import type { UiTag as UiTagElement, TagChangeDetail } from '@heliumui/ui/tag';
+import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/visually-hidden';
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiInput } from './UiInput.js';
 
@@ -114,5 +115,7 @@ declare module 'vue' {
         'ui-remove': CustomEvent<void> & { currentTarget: UiTagElement };
       }
     >;
+    /** Hides its content visually but keeps it for screen readers: extra context such as "(opens in a new tab)", the name of an icon-only control, or a table caption that sighted users get from the layout. Content that receives focus, such as a skip link, becomes visible while it has focus, so keyboard users can see where they are. */
+    'ui-visually-hidden': UiElementType<UiVisuallyHiddenElement, never, {}>;
   }
 }

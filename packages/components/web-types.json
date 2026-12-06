@@ -1355,6 +1355,27 @@
             "symbol": "UiTag",
             "module": "@heliumui/ui/tag"
           }
+        },
+        {
+          "name": "ui-visually-hidden",
+          "description": "Hides its content visually but keeps it for screen readers: extra context such as\n\"(opens in a new tab)\", the name of an icon-only control, or a table caption that sighted\nusers get from the layout.\n\nContent that receives focus, such as a skip link, becomes visible while it has focus, so\nkeyboard users can see where they are.\n\n---\n\n\n### **Slots:**\n - _default_ - The content for screen readers.",
+          "doc-url": "",
+          "attributes": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "The content for screen readers."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiVisuallyHidden",
+            "module": "@heliumui/ui/visually-hidden"
+          }
         }
       ]
     },

@@ -680,6 +680,12 @@
         }
       ],
       "references": []
+    },
+    {
+      "name": "ui-visually-hidden",
+      "description": "Hides its content visually but keeps it for screen readers: extra context such as\n\"(opens in a new tab)\", the name of an icon-only control, or a table caption that sighted\nusers get from the layout.\n\nContent that receives focus, such as a skip link, becomes visible while it has focus, so\nkeyboard users can see where they are.\n---\n\n\n### **Slots:**\n - _default_ - The content for screen readers.",
+      "attributes": [],
+      "references": []
     }
   ]
 }

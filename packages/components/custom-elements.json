@@ -3974,6 +3974,67 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/visually-hidden/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/visually-hidden/visually-hidden.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-visually-hidden",
+          "declaration": {
+            "name": "UiVisuallyHidden",
+            "module": "src/visually-hidden/visually-hidden.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/visually-hidden/visually-hidden.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Hides its content visually but keeps it for screen readers: extra context such as\n\"(opens in a new tab)\", the name of an icon-only control, or a table caption that sighted\nusers get from the layout.\n\nContent that receives focus, such as a skip link, becomes visible while it has focus, so\nkeyboard users can see where they are.",
+          "name": "UiVisuallyHidden",
+          "slots": [
+            {
+              "description": "The content for screen readers.",
+              "name": ""
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-visually-hidden",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiVisuallyHidden",
+          "declaration": {
+            "name": "UiVisuallyHidden",
+            "module": "src/visually-hidden/visually-hidden.ts"
+          }
+        }
+      ]
     }
   ]
 }

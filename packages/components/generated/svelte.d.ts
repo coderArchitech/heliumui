@@ -14,6 +14,7 @@ import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiTag } from '../dist/tag/tag.js';
+import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
 declare module 'svelte/elements' {
   interface SvelteHTMLElements {
@@ -203,6 +204,7 @@ declare module 'svelte/elements' {
       /** The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code. */
       'onui-change'?: (event: CustomEvent<TagChangeDetail> & { currentTarget: UiTag }) => void;
     };
+    'ui-visually-hidden': HTMLAttributes<UiVisuallyHidden> & {};
   }
 }
 

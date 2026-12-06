@@ -12,3 +12,4 @@ export { Progress } from './progress.js';
 export { Spinner } from './spinner.js';
 export { Stack } from './stack.js';
 export { Tag } from './tag.js';
+export { VisuallyHidden } from './visually-hidden.js';
