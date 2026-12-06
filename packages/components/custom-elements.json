@@ -3977,6 +3977,139 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/theme/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/theme/theme.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-theme",
+          "declaration": {
+            "name": "UiTheme",
+            "module": "src/theme/theme.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/theme/theme.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Applies a colour theme, density and brand to everything inside it, for example a dark\nsidebar in a light app or a tenant's brand preview in an admin screen.\n\nEach property reflects to the attribute the token CSS selects on (`data-ui-theme`,\n`data-ui-density`, `data-ui-brand`), and the token custom properties inherit into every\ncomponent below. In HTML, write those attributes: they work before the element is\ndefined, and on the server. A brand id needs its CSS, from `createBrandTheme()` and\n`adoptTheme()` in `@heliumui/tokens/brand`.\n\nThe element has no box of its own (`display: contents`), so it paints no background. Give\nthe content a surface (`background: var(--ui-color-surface-default)`) where the theme differs\nfrom its surroundings.",
+          "name": "UiTheme",
+          "slots": [
+            {
+              "description": "The content to theme.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "theme",
+              "privacy": "public",
+              "type": {
+                "text": "ThemeName | undefined"
+              },
+              "description": "Colour theme for the content. Unset: inherited from the page or an outer scope.",
+              "attribute": "data-ui-theme",
+              "reflects": true,
+              "parsedType": {
+                "text": "'light' | 'dark' | 'high-contrast' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "ThemeDensity | undefined"
+              },
+              "description": "Density for the content. Unset: inherited.",
+              "attribute": "data-ui-density",
+              "reflects": true,
+              "parsedType": {
+                "text": "'compact' | 'comfortable' | 'spacious' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "brand",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited.",
+              "attribute": "data-ui-brand",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "data-ui-theme",
+              "type": {
+                "text": "ThemeName | undefined"
+              },
+              "description": "Colour theme for the content. Unset: inherited from the page or an outer scope.",
+              "fieldName": "theme",
+              "parsedType": {
+                "text": "'light' | 'dark' | 'high-contrast' | undefined"
+              }
+            },
+            {
+              "name": "data-ui-density",
+              "type": {
+                "text": "ThemeDensity | undefined"
+              },
+              "description": "Density for the content. Unset: inherited.",
+              "fieldName": "density",
+              "parsedType": {
+                "text": "'compact' | 'comfortable' | 'spacious' | undefined"
+              }
+            },
+            {
+              "name": "data-ui-brand",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited.",
+              "fieldName": "brand"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-theme",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: contents; visibility: visible"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiTheme",
+          "declaration": {
+            "name": "UiTheme",
+            "module": "src/theme/theme.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/visually-hidden/define.ts",
       "declarations": [],
       "exports": [

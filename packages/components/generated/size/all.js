@@ -14,4 +14,5 @@ import '../../dist/progress/define.js';
 import '../../dist/spinner/define.js';
 import '../../dist/stack/define.js';
 import '../../dist/tag/define.js';
+import '../../dist/theme/define.js';
 import '../../dist/visually-hidden/define.js';

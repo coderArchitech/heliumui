@@ -12,6 +12,7 @@ import { UiProgressComponent } from './progress';
 import { UiSpinnerComponent } from './spinner';
 import { UiStackComponent } from './stack';
 import { UiTagComponent } from './tag';
+import { UiThemeComponent } from './theme';
 import { UiVisuallyHiddenComponent } from './visually-hidden';
 import { UiBooleanValueAccessor, UiTextValueAccessor } from './value-accessors';
 
@@ -28,6 +29,7 @@ export { UiProgressComponent } from './progress';
 export { UiSpinnerComponent } from './spinner';
 export { UiStackComponent } from './stack';
 export { UiTagComponent } from './tag';
+export { UiThemeComponent } from './theme';
 export { UiVisuallyHiddenComponent } from './visually-hidden';
 export { UiBooleanValueAccessor, UiTextValueAccessor } from './value-accessors';
 
@@ -46,6 +48,7 @@ export const UI_COMPONENTS = [
   UiSpinnerComponent,
   UiStackComponent,
   UiTagComponent,
+  UiThemeComponent,
   UiVisuallyHiddenComponent,
 ] as const;
 

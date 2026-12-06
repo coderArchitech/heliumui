@@ -122,6 +122,14 @@
       "types": "./dist/tag/tag.d.ts",
       "default": "./dist/tag/tag.js"
     },
+    "./theme": {
+      "types": "./dist/theme/define.d.ts",
+      "default": "./dist/theme/define.js"
+    },
+    "./theme/class": {
+      "types": "./dist/theme/theme.d.ts",
+      "default": "./dist/theme/theme.js"
+    },
     "./visually-hidden": {
       "types": "./dist/visually-hidden/define.d.ts",
       "default": "./dist/visually-hidden/define.js"
@@ -168,6 +176,7 @@
   },
   "devDependencies": {
     "@heliumui/icons": "workspace:*",
+    "@heliumui/tokens": "workspace:*",
     "@storybook/web-components-vite": "^10.6.9",
     "@wc-toolkit/storybook-helpers": "^10.7.7",
     "codegen": "workspace:*",

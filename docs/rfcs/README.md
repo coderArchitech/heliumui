@@ -34,3 +34,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0012](0012-ui-spinner.md) | `ui-spinner` | accepted |
 | [RFC-0013](0013-ui-progress.md) | `ui-progress` | accepted |
 | [RFC-0014](0014-ui-visually-hidden.md) | `ui-visually-hidden` | accepted |
+| [RFC-0015](0015-ui-theme.md) | `ui-theme` | accepted |

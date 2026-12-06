@@ -1357,6 +1357,65 @@
           }
         },
         {
+          "name": "ui-theme",
+          "description": "Applies a colour theme, density and brand to everything inside it, for example a dark\nsidebar in a light app or a tenant's brand preview in an admin screen.\n\nEach property reflects to the attribute the token CSS selects on (`data-ui-theme`,\n`data-ui-density`, `data-ui-brand`), and the token custom properties inherit into every\ncomponent below. In HTML, write those attributes: they work before the element is\ndefined, and on the server. A brand id needs its CSS, from `createBrandTheme()` and\n`adoptTheme()` in `@heliumui/tokens/brand`.\n\nThe element has no box of its own (`display: contents`), so it paints no background. Give\nthe content a surface (`background: var(--ui-color-surface-default)`) where the theme differs\nfrom its surroundings.\n\n---\n\n\n### **Slots:**\n - _default_ - The content to theme.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "data-ui-theme",
+              "description": "Colour theme for the content. Unset: inherited from the page or an outer scope.",
+              "value": {
+                "type": "'light' | 'dark' | 'high-contrast' | undefined"
+              }
+            },
+            {
+              "name": "data-ui-density",
+              "description": "Density for the content. Unset: inherited.",
+              "value": {
+                "type": "'compact' | 'comfortable' | 'spacious' | undefined"
+              }
+            },
+            {
+              "name": "data-ui-brand",
+              "description": "Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited.",
+              "value": {
+                "type": "string | undefined"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The content to theme."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "theme",
+                "description": "Colour theme for the content. Unset: inherited from the page or an outer scope.",
+                "type": "'light' | 'dark' | 'high-contrast' | undefined"
+              },
+              {
+                "name": "density",
+                "description": "Density for the content. Unset: inherited.",
+                "type": "'compact' | 'comfortable' | 'spacious' | undefined"
+              },
+              {
+                "name": "brand",
+                "description": "Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited.",
+                "type": "string | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiTheme",
+            "module": "@heliumui/ui/theme"
+          }
+        },
+        {
           "name": "ui-visually-hidden",
           "description": "Hides its content visually but keeps it for screen readers: extra context such as\n\"(opens in a new tab)\", the name of an icon-only control, or a table caption that sighted\nusers get from the layout.\n\nContent that receives focus, such as a skip link, becomes visible while it has focus, so\nkeyboard users can see where they are.\n\n---\n\n\n### **Slots:**\n - _default_ - The content for screen readers.",
           "doc-url": "",

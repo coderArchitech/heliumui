@@ -14,6 +14,7 @@ import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiTag } from '../dist/tag/tag.js';
+import type { UiTheme } from '../dist/theme/theme.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
 declare module 'svelte/elements' {
@@ -203,6 +204,14 @@ declare module 'svelte/elements' {
       'onui-remove'?: (event: CustomEvent<void> & { currentTarget: UiTag }) => void;
       /** The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code. */
       'onui-change'?: (event: CustomEvent<TagChangeDetail> & { currentTarget: UiTag }) => void;
+    };
+    'ui-theme': HTMLAttributes<UiTheme> & {
+      /** Colour theme for the content. Unset: inherited from the page or an outer scope. */
+      'data-ui-theme'?: UiTheme['theme'] | null;
+      /** Density for the content. Unset: inherited. */
+      'data-ui-density'?: UiTheme['density'] | null;
+      /** Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited. */
+      'data-ui-brand'?: UiTheme['brand'] | null;
     };
     'ui-visually-hidden': HTMLAttributes<UiVisuallyHidden> & {};
   }

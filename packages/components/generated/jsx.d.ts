@@ -19,6 +19,7 @@ import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { tagKeyboard, UiTag, TagChangeDetail } from '../dist/tag/tag.js';
+import type { UiTheme } from '../dist/theme/theme.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
 /**
@@ -565,6 +566,41 @@ export type UiTagSolidJsProps = {
   'on:ui-remove'?: ((e: CustomEvent<void>) => void) | undefined;
   /** The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code. */
   'on:ui-change'?: ((e: CustomEvent<TagChangeDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiThemeProps = {
+  /** Colour theme for the content. Unset: inherited from the page or an outer scope. */
+  'data-ui-theme'?: UiTheme['theme'] | undefined;
+  /** Colour theme for the content. Unset: inherited from the page or an outer scope. */
+  theme?: UiTheme['theme'] | undefined;
+  /** Density for the content. Unset: inherited. */
+  'data-ui-density'?: UiTheme['density'] | undefined;
+  /** Density for the content. Unset: inherited. */
+  density?: UiTheme['density'] | undefined;
+  /** Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited. */
+  'data-ui-brand'?: UiTheme['brand'] | undefined;
+  /** Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited. */
+  brand?: UiTheme['brand'] | undefined;
+};
+
+export type UiThemeSolidJsProps = {
+  /** Colour theme for the content. Unset: inherited from the page or an outer scope. */
+  'attr:data-ui-theme'?: UiTheme['theme'] | undefined;
+  /** Colour theme for the content. Unset: inherited from the page or an outer scope. */
+  'prop:theme'?: UiTheme['theme'] | undefined;
+  /** Density for the content. Unset: inherited. */
+  'attr:data-ui-density'?: UiTheme['density'] | undefined;
+  /** Density for the content. Unset: inherited. */
+  'prop:density'?: UiTheme['density'] | undefined;
+  /** Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited. */
+  'attr:data-ui-brand'?: UiTheme['brand'] | undefined;
+  /** Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited. */
+  'prop:brand'?: UiTheme['brand'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1149,6 +1185,36 @@ export type CustomElements = {
    * - `icon`: The remove `<button>`. Rendered only with `removable`.
    */
   'ui-tag': Partial<UiTagProps & BaseProps<UiTag> & BaseEvents>;
+
+  /**
+   * Applies a colour theme, density and brand to everything inside it, for example a dark
+   * sidebar in a light app or a tenant's brand preview in an admin screen.
+   *
+   * Each property reflects to the attribute the token CSS selects on (`data-ui-theme`,
+   * `data-ui-density`, `data-ui-brand`), and the token custom properties inherit into every
+   * component below. In HTML, write those attributes: they work before the element is
+   * defined, and on the server. A brand id needs its CSS, from `createBrandTheme()` and
+   * `adoptTheme()` in `@heliumui/tokens/brand`.
+   *
+   * The element has no box of its own (`display: contents`), so it paints no background. Give
+   * the content a surface (`background: var(--ui-color-surface-default)`) where the theme differs
+   * from its surroundings.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `data-ui-theme`/`theme`: Colour theme for the content. Unset: inherited from the page or an outer scope.
+   * - `data-ui-density`/`density`: Density for the content. Unset: inherited.
+   * - `data-ui-brand`/`brand`: Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content to theme.
+   */
+  'ui-theme': Partial<UiThemeProps & BaseProps<UiTheme> & BaseEvents>;
 
   /**
    * Hides its content visually but keeps it for screen readers: extra context such as
@@ -1741,6 +1807,36 @@ export type CustomElementsSolidJs = {
    * - `icon`: The remove `<button>`. Rendered only with `removable`.
    */
   'ui-tag': Partial<UiTagProps & UiTagSolidJsProps & BaseProps<UiTag> & BaseEvents>;
+
+  /**
+   * Applies a colour theme, density and brand to everything inside it, for example a dark
+   * sidebar in a light app or a tenant's brand preview in an admin screen.
+   *
+   * Each property reflects to the attribute the token CSS selects on (`data-ui-theme`,
+   * `data-ui-density`, `data-ui-brand`), and the token custom properties inherit into every
+   * component below. In HTML, write those attributes: they work before the element is
+   * defined, and on the server. A brand id needs its CSS, from `createBrandTheme()` and
+   * `adoptTheme()` in `@heliumui/tokens/brand`.
+   *
+   * The element has no box of its own (`display: contents`), so it paints no background. Give
+   * the content a surface (`background: var(--ui-color-surface-default)`) where the theme differs
+   * from its surroundings.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `data-ui-theme`/`theme`: Colour theme for the content. Unset: inherited from the page or an outer scope.
+   * - `data-ui-density`/`density`: Density for the content. Unset: inherited.
+   * - `data-ui-brand`/`brand`: Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content to theme.
+   */
+  'ui-theme': Partial<UiThemeProps & UiThemeSolidJsProps & BaseProps<UiTheme> & BaseEvents>;
 
   /**
    * Hides its content visually but keeps it for screen readers: extra context such as
