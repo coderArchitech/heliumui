@@ -1,6 +1,6 @@
 /**
  * Shared test fixture: fails a test on any console error or uncaught page error (hydration
- * mismatches, CSP violations, Lit errors), and opens the pilot form scenario.
+ * mismatches, CSP violations, Lit errors), and opens the pilot form and settings form scenarios.
  */
 import { expect, test as base } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
@@ -17,7 +17,24 @@ export interface PilotForm {
   out: (id: 'email-value' | 'terms-value' | 'click-count' | 'event-log' | 'form-result') => Locator;
 }
 
-export const test = base.extend<{ consoleErrors: string[]; pilot: PilotForm }>({
+export interface SettingsForm {
+  page: Page;
+  bio: Locator;
+  topics: Locator;
+  /** A checkbox in the Topics group, by label. */
+  topic: (name: 'News' | 'Events' | 'Offers') => Locator;
+  alerts: Locator;
+  submit: Locator;
+  reset: Locator;
+  fill: Locator;
+  out: (id: 'bio-value' | 'topics-value' | 'alerts-value' | 'event-log' | 'form-result') => Locator;
+}
+
+export const test = base.extend<{
+  consoleErrors: string[];
+  pilot: PilotForm;
+  settings: SettingsForm;
+}>({
   consoleErrors: [
     async ({ page }, use) => {
       const errors: string[] = [];
@@ -45,5 +62,24 @@ export const test = base.extend<{ consoleErrors: string[]; pilot: PilotForm }>({
     await expect(pilot.email).toBeVisible();
     await expect(page.getByTestId('framework')).toBeVisible();
     await use(pilot);
+  },
+  settings: async ({ page }, use) => {
+    await page.goto('/scenarios/settings-form');
+    const settings: SettingsForm = {
+      page,
+      bio: page.getByRole('textbox', { name: 'Bio' }),
+      // The group's host carries `data-user-invalid`; its role="group" is in the shadow root.
+      topics: page.locator('ui-checkbox-group'),
+      topic: (name) => page.getByRole('checkbox', { name }),
+      alerts: page.getByRole('switch', { name: 'Email alerts' }),
+      submit: page.getByRole('button', { name: 'Submit' }),
+      reset: page.getByRole('button', { name: 'Reset' }),
+      fill: page.getByRole('button', { name: 'Fill from code' }),
+      out: (id) => page.getByTestId(id),
+    };
+    await expect(settings.bio).toBeVisible();
+    await expect(settings.alerts).toBeChecked();
+    await expect(page.getByTestId('framework')).toBeVisible();
+    await use(settings);
   },
 });

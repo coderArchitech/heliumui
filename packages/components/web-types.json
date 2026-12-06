@@ -624,6 +624,11 @@
                 "type": "string"
               },
               {
+                "name": "value",
+                "description": "Value submitted when checked. As on a native checkbox it is the `value` attribute\n(`defaultValue`): setting either sets both, and `form.reset()` keeps it.",
+                "type": "string"
+              },
+              {
                 "name": "indeterminate",
                 "description": "Shows the mixed state. The user's next toggle clears it; it does not change `checked`.",
                 "type": "boolean"
@@ -636,11 +641,6 @@
               {
                 "name": "name",
                 "description": "Form field name. The value is submitted under it.",
-                "type": "string"
-              },
-              {
-                "name": "value",
-                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
                 "type": "string"
               },
               {
@@ -1653,6 +1653,11 @@
                 "type": "string"
               },
               {
+                "name": "value",
+                "description": "Value submitted when on. As on a native checkbox it is the `value` attribute\n(`defaultValue`): setting either sets both, and `form.reset()` keeps it.",
+                "type": "string"
+              },
+              {
                 "name": "checked",
                 "description": "Whether the switch is on. Setting it from code fires no events.",
                 "type": "boolean"
@@ -1660,11 +1665,6 @@
               {
                 "name": "name",
                 "description": "Form field name. The value is submitted under it.",
-                "type": "string"
-              },
-              {
-                "name": "value",
-                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
                 "type": "string"
               },
               {

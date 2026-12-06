@@ -1084,8 +1084,9 @@ export type CustomElements = {
    * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
    * - `required`: The control must have a value to submit.
    * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `value`: Value submitted when checked. As on a native checkbox it is the `value` attribute
+   * (`defaultValue`): setting either sets both, and `form.reset()` keeps it. (property only)
    * - `checked`: Whether the box is checked. Setting it from code fires no events. (property only)
-   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
    * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
    * - `validity`: The validity state. (property only) (readonly)
    * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
@@ -1525,8 +1526,9 @@ export type CustomElements = {
    * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
    * - `required`: The control must have a value to submit.
    * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `value`: Value submitted when on. As on a native checkbox it is the `value` attribute
+   * (`defaultValue`): setting either sets both, and `form.reset()` keeps it. (property only)
    * - `checked`: Whether the switch is on. Setting it from code fires no events. (property only)
-   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
    * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
    * - `validity`: The validity state. (property only) (readonly)
    * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
@@ -1978,8 +1980,9 @@ export type CustomElementsSolidJs = {
    * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
    * - `required`: The control must have a value to submit.
    * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `value`: Value submitted when checked. As on a native checkbox it is the `value` attribute
+   * (`defaultValue`): setting either sets both, and `form.reset()` keeps it. (property only)
    * - `checked`: Whether the box is checked. Setting it from code fires no events. (property only)
-   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
    * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
    * - `validity`: The validity state. (property only) (readonly)
    * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
@@ -2425,8 +2428,9 @@ export type CustomElementsSolidJs = {
    * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
    * - `required`: The control must have a value to submit.
    * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `value`: Value submitted when on. As on a native checkbox it is the `value` attribute
+   * (`defaultValue`): setting either sets both, and `form.reset()` keeps it. (property only)
    * - `checked`: Whether the switch is on. Setting it from code fires no events. (property only)
-   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
    * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
    * - `validity`: The validity state. (property only) (readonly)
    * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)

@@ -21,7 +21,7 @@ function publicMembersOfFormAssociatedElement(): string[] {
   )![1]!;
   const names = new Set<string>();
   for (const line of body.split('\n')) {
-    const m = /^ {2}(?:readonly )?(\w+)[?]?[:(]/.exec(line);
+    const m = /^ {2}(?:readonly |get |set )?(\w+)[?]?[:(]/.exec(line);
     if (m) names.add(m[1]!);
   }
   // Lifecycle callbacks are called by the browser, not by apps.

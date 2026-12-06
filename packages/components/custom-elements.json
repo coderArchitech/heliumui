@@ -993,7 +993,7 @@
               "kind": "field",
               "name": "#onChildEvent",
               "privacy": "private",
-              "description": "A checkbox's `input` or `change`: the group fires its own instead (one form control)."
+              "description": "A checkbox's `input` or `change`: the group fires its own instead (one form control).\nCaught at the slot, which the checkboxes' events pass before the host, so listeners on the\ngroup never see them."
             },
             {
               "kind": "field",
@@ -1558,6 +1558,14 @@
             },
             {
               "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value submitted when checked. As on a native checkbox it is the `value` attribute\n(`defaultValue`): setting either sets both, and `form.reset()` keeps it."
+            },
+            {
+              "kind": "field",
               "name": "indeterminate",
               "privacy": "public",
               "type": {
@@ -1708,19 +1716,6 @@
               "default": "''",
               "attribute": "name",
               "reflects": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "package": "@heliumui/core/form-associated"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
-              "default": "''",
               "inheritedFrom": {
                 "name": "FormAssociated",
                 "package": "@heliumui/core/form-associated"
@@ -4823,6 +4818,14 @@
             },
             {
               "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Value submitted when on. As on a native checkbox it is the `value` attribute\n(`defaultValue`): setting either sets both, and `form.reset()` keeps it."
+            },
+            {
+              "kind": "field",
               "name": "validationTarget",
               "type": {
                 "text": "HTMLInputElement | null"
@@ -4955,19 +4958,6 @@
               "default": "''",
               "attribute": "name",
               "reflects": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "package": "@heliumui/core/form-associated"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
-              "default": "''",
               "inheritedFrom": {
                 "name": "FormAssociated",
                 "package": "@heliumui/core/form-associated"

@@ -161,6 +161,24 @@ describe('ui-switch', () => {
       expect(new FormData(form).get('c')).toBe('on');
     });
 
+    test('value set from code is the value attribute and survives form.reset()', async () => {
+      // As on native checkboxes; frameworks set `value` as a property (found by the e2e).
+      const form = await fixture<HTMLFormElement>(html`
+        <form><ui-switch label="A" name="a"></ui-switch></form>
+      `);
+      const el = form.querySelector('ui-switch')!;
+      el.value = 'yes';
+      expect(el.defaultValue).toBe('yes');
+      await userEvent.click(page.getByRole('switch', { name: 'A' }));
+      expect(new FormData(form).get('a')).toBe('yes');
+      form.reset();
+      await el.updateComplete;
+      expect(el.value).toBe('yes');
+      el.checked = true;
+      await el.updateComplete;
+      expect(new FormData(form).get('a')).toBe('yes');
+    });
+
     test('form.reset() restores the checked attribute', async () => {
       const form = await fixture<HTMLFormElement>(html`
         <form><ui-switch label="A" name="a" checked></ui-switch></form>

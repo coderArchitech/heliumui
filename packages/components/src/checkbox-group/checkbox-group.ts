@@ -111,8 +111,6 @@ export class UiCheckboxGroup extends FormAssociated(UiElement) {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.addEventListener('input', this.#onChildEvent);
-    this.addEventListener('change', this.#onChildEvent);
     this.addEventListener('focusout', this.#onFocusOut);
     if (!this.label && !this.#slots.has('label') && !this.hasAttribute('aria-label')) {
       this.warn('needs a label: set the `label` attribute or fill the `label` slot.');
@@ -121,8 +119,6 @@ export class UiCheckboxGroup extends FormAssociated(UiElement) {
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.removeEventListener('input', this.#onChildEvent);
-    this.removeEventListener('change', this.#onChildEvent);
     this.removeEventListener('focusout', this.#onFocusOut);
   }
 
@@ -132,9 +128,13 @@ export class UiCheckboxGroup extends FormAssociated(UiElement) {
     (boxes.find((box) => box.checked) ?? boxes[0])?.focus(options);
   }
 
-  /** A checkbox's `input` or `change`: the group fires its own instead (one form control). */
+  /**
+   * A checkbox's `input` or `change`: the group fires its own instead (one form control).
+   * Caught at the slot, which the checkboxes' events pass before the host, so listeners on the
+   * group never see them.
+   */
   #onChildEvent = (event: Event) => {
-    if (event.target === this || !isCheckbox(event.target as Element)) return;
+    if (!isCheckbox(event.target as Element)) return;
     event.stopPropagation();
     this.#pending = undefined;
     this.#changed();
@@ -224,7 +224,13 @@ export class UiCheckboxGroup extends FormAssociated(UiElement) {
           }
         </div>
         <div part="hint" id="hint" ?hidden=${!hasHint}><slot name="hint">${this.hint}</slot></div>
-        <div part="body"><slot @slotchange=${this.#onSlotChange}></slot></div>
+        <div part="body">
+          <slot
+            @slotchange=${this.#onSlotChange}
+            @input=${this.#onChildEvent}
+            @change=${this.#onChildEvent}
+          ></slot>
+        </div>
         <div part="error" id="error" aria-live="polite">${error}</div>
       </div>
       <select multiple ?required=${this.required} hidden aria-hidden="true" tabindex="-1">

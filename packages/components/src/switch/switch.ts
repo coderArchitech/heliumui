@@ -70,6 +70,17 @@ export class UiSwitch extends FormAssociated(UiElement) {
   /** Value submitted when on, from the `value` attribute. Defaults to `on`, as on checkboxes. */
   override defaultValue = 'on';
 
+  /**
+   * Value submitted when on. As on a native checkbox it is the `value` attribute
+   * (`defaultValue`): setting either sets both, and `form.reset()` keeps it.
+   */
+  override get value(): string {
+    return this.defaultValue;
+  }
+  override set value(value: string) {
+    this.defaultValue = value;
+  }
+
   /** The inner switch, whose validity the element mirrors. Set after the first render. */
   protected override validationTarget: HTMLInputElement | null = null;
 

@@ -65,10 +65,10 @@ declare module 'vue' {
       | 'size'
       | 'defaultChecked'
       | 'defaultValue'
+      | 'value'
       | 'indeterminate'
       | 'checked'
       | 'name'
-      | 'value'
       | 'disabled'
       | 'required'
       | 'readonly',
@@ -151,9 +151,9 @@ declare module 'vue' {
       | 'size'
       | 'defaultChecked'
       | 'defaultValue'
+      | 'value'
       | 'checked'
       | 'name'
-      | 'value'
       | 'disabled'
       | 'required'
       | 'readonly',

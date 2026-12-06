@@ -120,6 +120,17 @@ describe('ui-checkbox-group', () => {
       expect(events).toEqual(['input:ui-checkbox-group', 'change:ui-checkbox-group']);
     });
 
+    test('listeners on the group get one input and one change per toggle', async () => {
+      // Found by the settings-form e2e: listeners on the host also saw the checkbox's events.
+      const el = await group();
+      const events: string[] = [];
+      const record = (e: Event) => events.push(`${e.type}:${(e.target as HTMLElement).localName}`);
+      el.addEventListener('input', record);
+      el.addEventListener('change', record);
+      await userEvent.click(page.getByRole('checkbox', { name: 'Basil' }));
+      expect(events).toEqual(['input:ui-checkbox-group', 'change:ui-checkbox-group']);
+    });
+
     test('the checkbox still fires its own events on itself', async () => {
       const el = await group();
       const own = vi.fn();
@@ -306,11 +317,11 @@ describe('ui-checkbox-group', () => {
   });
 
   describe('lifecycle and RTL', () => {
-    test('removes its listeners on disconnect', async () => {
+    test('removes its host listener on disconnect', async () => {
+      // The checkboxes' input and change are caught in the shadow root, on the slot.
       const el = await group();
       const spy = vi.spyOn(el, 'removeEventListener');
       el.remove();
-      expect(spy).toHaveBeenCalledWith('change', expect.any(Function));
       expect(spy).toHaveBeenCalledWith('focusout', expect.any(Function));
     });
 

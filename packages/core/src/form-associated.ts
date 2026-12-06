@@ -31,7 +31,8 @@ export declare abstract class FormAssociatedElement {
   /** Form field name. Reflected, because forms read the `name` attribute. */
   name: string;
   /** Current value. Setting it from code marks the value dirty, as on native inputs. */
-  value: string;
+  get value(): string;
+  set value(value: string);
   /** Initial value, from the `value` attribute. `form.reset()` restores it. */
   defaultValue: string;
   /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */

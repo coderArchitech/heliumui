@@ -77,6 +77,17 @@ export class UiCheckbox extends FormAssociated(UiElement) {
   /** Value submitted when checked, from the `value` attribute. Defaults to `on`, as on native checkboxes. */
   override defaultValue = 'on';
 
+  /**
+   * Value submitted when checked. As on a native checkbox it is the `value` attribute
+   * (`defaultValue`): setting either sets both, and `form.reset()` keeps it.
+   */
+  override get value(): string {
+    return this.defaultValue;
+  }
+  override set value(value: string) {
+    this.defaultValue = value;
+  }
+
   /** Shows the mixed state. The user's next toggle clears it; it does not change `checked`. */
   indeterminate = false;
 

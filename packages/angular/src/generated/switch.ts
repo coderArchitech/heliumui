@@ -12,9 +12,9 @@ const inputs = [
   'size',
   'defaultChecked',
   'defaultValue',
+  'value',
   'checked',
   'name',
-  'value',
   'disabled',
   'required',
   'readonly',
@@ -37,7 +37,7 @@ export class UiSwitchComponent {
 /** Inputs: each sets the element property of the same name. Boolean and number inputs also take attribute strings. */
 export interface UiSwitchComponent extends ProxyInputs<
   UiSwitchElement,
-  'label' | 'hint' | 'size' | 'defaultValue' | 'name' | 'value',
+  'label' | 'hint' | 'size' | 'defaultValue' | 'value' | 'name',
   'defaultChecked' | 'checked' | 'disabled' | 'required' | 'readonly',
   never
 > {}

@@ -185,6 +185,24 @@ describe('ui-checkbox', () => {
       expect(new FormData(form).get('c')).toBe('on');
     });
 
+    test('value set from code is the value attribute and survives form.reset()', async () => {
+      // As on native checkboxes; frameworks set `value` as a property (found by the e2e).
+      const form = await fixture<HTMLFormElement>(html`
+        <form><ui-checkbox label="A" name="a"></ui-checkbox></form>
+      `);
+      const el = form.querySelector('ui-checkbox')!;
+      el.value = 'yes';
+      expect(el.defaultValue).toBe('yes');
+      await userEvent.click(page.getByRole('checkbox', { name: 'A' }));
+      expect(new FormData(form).get('a')).toBe('yes');
+      form.reset();
+      await el.updateComplete;
+      expect(el.value).toBe('yes');
+      el.checked = true;
+      await el.updateComplete;
+      expect(new FormData(form).get('a')).toBe('yes');
+    });
+
     test('form.reset() restores the checked attribute', async () => {
       const form = await fixture<HTMLFormElement>(html`
         <form><ui-checkbox label="A" name="a" checked></ui-checkbox></form>

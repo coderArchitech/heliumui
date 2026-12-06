@@ -75,7 +75,7 @@ TDD §15 and §21; task P0-43. The scenario contract (routes, test IDs) is in [`
 | `apps/playground-html` | No build: raw tags, the CDN autoloader, served with the TDD §26 CSP (Trusted Types) |
 | `e2e/playgrounds.ts` | Projects, ports and serve commands; `node e2e/playgrounds.ts serve <project>` serves one |
 | `e2e/playwright.config.ts` | One project per playground build; starts only the selected projects' servers |
-| `e2e/fixtures.ts` | Fails a test on any console error or page error; `pilot` fixture opens the scenario |
+| `e2e/fixtures.ts` | Fails a test on any console error or page error; the `pilot` and `settings` fixtures open the scenarios |
 | `e2e/serve.ts` | Static server for Angular and HTML (SPA fallback, headers, mounts, CSP report collection) |
 
 ```sh
