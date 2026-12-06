@@ -1,0 +1,78 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/radio-group/radio-group.stories';
+
+<Meta of={Stories} />
+
+# Radio group <StatusBadge tag="ui-radio-group" /> <SizeBadge tag="ui-radio-group" />
+
+A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one value under `name`.
+
+## Overview
+
+Use `ui-radio-group` when people must pick exactly one option from a short list that should stay visible ("Plan: Free, Pro, Team"). The group is the form-associated element: it holds the value, submits it under its `name` and validates `required`. The `ui-radio` elements are its options; they have no name of their own and fire no events.
+
+- `import '@heliumui/ui/radio-group'` defines both `ui-radio-group` and `ui-radio`.
+- Put `ui-radio` elements in the default slot, directly or inside layout wrappers, each with a `label` and a `value`.
+- `value` is the checked radio's value. The `value` attribute is the initial choice, which `form.reset()` restores. Setting `value` from code checks the matching radio and fires no events; a value no radio has checks none.
+- The group fires `input` and `change` when the user checks a radio (click, arrow keys or Space), not when the same radio is picked again.
+- `disabled` on the group disables every radio; `disabled` on a radio takes that option out (the arrow keys skip it). `readonly` lets people move through the options without changing the choice.
+- Use `ui-checkbox-group` when several options may be picked, a select for long lists, and a single `ui-switch` or `ui-checkbox` for on/off.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Horizontal} />
+
+<Canvas of={Stories.WithHint} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.Readonly} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.InForm} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-radio-group" />
+
+`value` and the `change` event are the binding pair (`@model value change`): Vue `v-model` on `UiRadioGroup`, Angular `[(ngModel)]`, `formControl` and `formControlName` through `UiSelectValueAccessor`, React `value` plus `onChange` on `RadioGroup` with `Radio` children.
+
+## API
+
+<ApiTables tag="ui-radio-group" />
+
+<ApiTables tag="ui-radio" />
+
+## Accessibility
+
+- **Roles:** `radiogroup`, rendered in the group's shadow root around the slotted radios, so they are its children in the accessibility tree. Each `ui-radio` is a `radio` with `aria-checked` and, when disabled, `aria-disabled` on its host.
+- **Labelling:** the group's `label` attribute or `label` slot names the group (`aria-labelledby` inside the shadow root); the hint and the error describe it. Each radio is named by its own `label` (or `label` slot), from its content. A missing label logs a development warning on either element.
+- **Focus:** the group is one tab stop (roving tabindex): Tab lands on the checked radio, or the first enabled one when none is checked, and the next Tab leaves the group. The focus ring is drawn around the circle.
+- **Validation:** with `required`, the error shows after focus leaves the group or a submit attempt, in a polite live region that is part of the group's description, and every circle gets the danger border. The message comes from the browser ("Please select one of these options.") unless `setCustomValidity()` sets one.
+- **Keyboard:** <KeyboardTable tag="ui-radio-group" />
+- **Screen readers:** entering the group reads "Plan, radio group", then "Pro, radio button, checked, 2 of 3". The required marker is hidden from assistive technology; `aria-required` on the group announces it.
+
+## Do and don't
+
+- **Do** keep the list short (two to about seven options) and order it logically.
+- **Do** preselect a sensible default with `value` when there is one; leave it empty and use `required` when people must make an active choice.
+- **Don't** use a radio group for actions or navigation; use buttons or tabs.
+- **Don't** use one for a single on/off setting; use `ui-switch` or `ui-checkbox`.
+
+## Related components
+
+- `ui-checkbox-group`: several options from a list.
+- `ui-switch`: one on/off setting.
+- `ui-field`: label and errors for native controls.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-radio-group` and `ui-radio`; group label and hint, horizontal layout, `value` with the `value` attribute as the initial choice, roving tabindex with arrow keys (mirrored in RTL), Home, End and Space, required validation, form submission and reset, disabled and read-only.

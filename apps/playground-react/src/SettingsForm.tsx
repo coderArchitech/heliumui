@@ -1,14 +1,22 @@
 'use client';
 import { useState, version } from 'react';
 import type { FormEvent } from 'react';
-import { Button, Checkbox, CheckboxGroup, Switch, Textarea } from '@heliumui/react';
+import {
+  Button,
+  Checkbox,
+  CheckboxGroup,
+  Radio,
+  RadioGroup,
+  Switch,
+  Textarea,
+} from '@heliumui/react';
 
 /** The state the form starts from, and returns to on reset. */
-const initial = { bio: '', topics: [] as string[], alerts: true };
+const initial = { bio: '', topics: [] as string[], alerts: true, plan: '' };
 
 /**
- * Scenario `/scenarios/settings-form` (e2e/README.md): a controlled `Textarea`, `CheckboxGroup`
- * and `Switch` (state set on every render), a native submit whose FormData is shown as a query
+ * Scenario `/scenarios/settings-form` (e2e/README.md): a controlled `Textarea`, `CheckboxGroup`,
+ * `Switch` and `RadioGroup` (state set on every render), a native submit whose FormData is shown as a query
  * string, and a native reset that the form's `onReset` mirrors into the state. Shared by the
  * Vite (React 18 and 19) and Next.js builds.
  */
@@ -16,6 +24,7 @@ export function SettingsForm() {
   const [bio, setBio] = useState(initial.bio);
   const [topics, setTopics] = useState(initial.topics);
   const [alerts, setAlerts] = useState(initial.alerts);
+  const [plan, setPlan] = useState(initial.plan);
   const [events, setEvents] = useState<string[]>([]);
   const [result, setResult] = useState('');
   const log = (event: string) => setEvents((list) => [...list, event]);
@@ -31,6 +40,7 @@ export function SettingsForm() {
     setBio(initial.bio);
     setTopics(initial.topics);
     setAlerts(initial.alerts);
+    setPlan(initial.plan);
     setResult('');
   };
 
@@ -77,6 +87,20 @@ export function SettingsForm() {
             log('change:alerts');
           }}
         />
+        <RadioGroup
+          label="Plan"
+          name="plan"
+          required
+          value={plan}
+          onChange={(e) => {
+            setPlan(e.currentTarget.value);
+            log('change:plan');
+          }}
+        >
+          <Radio label="Free" value="free" />
+          <Radio label="Pro" value="pro" />
+          <Radio label="Team" value="team" />
+        </RadioGroup>
         <div className="actions">
           <Button type="submit" variant="primary">
             Submit
@@ -88,6 +112,7 @@ export function SettingsForm() {
               setBio('Hello from code');
               setTopics(['events', 'offers']);
               setAlerts(false);
+              setPlan('pro');
             }}
           >
             Fill from code
@@ -106,6 +131,10 @@ export function SettingsForm() {
         <dt>Email alerts (bound)</dt>
         <dd>
           <output data-testid="alerts-value">{String(alerts)}</output>
+        </dd>
+        <dt>Plan (bound)</dt>
+        <dd>
+          <output data-testid="plan-value">{plan}</output>
         </dd>
         <dt>Events</dt>
         <dd>

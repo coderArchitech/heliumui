@@ -21,6 +21,8 @@ import type {
 import type { inputKeyboard, UiInput } from '../dist/input/input.js';
 import type { linkKeyboard, UiLink } from '../dist/link/link.js';
 import type { UiProgress } from '../dist/progress/progress.js';
+import type { UiRadio, radioGroupKeyboard, UiRadioGroup } from '../dist/radio-group/radio-group.js';
+import type { UiRadio } from '../dist/radio-group/radio.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
@@ -576,6 +578,91 @@ export type UiProgressSolidJsProps = {
   'prop:max'?: UiProgress['max'] | undefined;
   /** Text above the bar, also its accessible name. */
   'prop:label'?: UiProgress['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiRadioGroupProps = {
+  /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
+  label?: UiRadioGroup['label'] | undefined;
+  /** Help text under the label. The `hint` slot takes rich content. */
+  hint?: UiRadioGroup['hint'] | undefined;
+  /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
+  orientation?: UiRadioGroup['orientation'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiRadioGroup['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiRadioGroup['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiRadioGroup['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiRadioGroup['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiRadioGroup['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiRadioGroup['readonly'] | undefined;
+
+  /** Fires when the user checks a radio. Not fired when `value` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires when the user checks a radio. Not fired when `value` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+};
+
+export type UiRadioGroupSolidJsProps = {
+  /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiRadioGroup['label'] | undefined;
+  /** Help text under the label. The `hint` slot takes rich content. */
+  'prop:hint'?: UiRadioGroup['hint'] | undefined;
+  /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
+  'prop:orientation'?: UiRadioGroup['orientation'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiRadioGroup['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiRadioGroup['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiRadioGroup['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiRadioGroup['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiRadioGroup['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiRadioGroup['readonly'] | undefined;
+  /** Fires when the user checks a radio. Not fired when `value` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires when the user checks a radio. Not fired when `value` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiRadioProps = {
+  /** Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot. */
+  label?: UiRadio['label'] | undefined;
+  /** Value the group takes, and submits, when this radio is checked. */
+  value?: UiRadio['value'] | undefined;
+  /** The radio cannot be checked; arrow keys skip it. A disabled group disables every radio. */
+  disabled?: UiRadio['disabled'] | undefined;
+  /** Whether the radio is checked. The group sets it from its `value`; set the group's `value`
+to change it. */
+  checked?: UiRadio['checked'] | undefined;
+};
+
+export type UiRadioSolidJsProps = {
+  /** Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiRadio['label'] | undefined;
+  /** Value the group takes, and submits, when this radio is checked. */
+  'prop:value'?: UiRadio['value'] | undefined;
+  /** The radio cannot be checked; arrow keys skip it. A disabled group disables every radio. */
+  'prop:disabled'?: UiRadio['disabled'] | undefined;
+  /** Whether the radio is checked. The group sets it from its `value`; set the group's `value`
+to change it. */
+  'prop:checked'?: UiRadio['checked'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1453,6 +1540,119 @@ export type CustomElements = {
    * - `control`: The track, which has the `progressbar` role.
    */
   'ui-progress': Partial<UiProgressProps & BaseProps<UiProgress> & BaseEvents>;
+
+  /**
+   * A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one
+   * value under `name`. Arrow keys move between the options and check them.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible group label. Every group needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the label. The `hint` slot takes rich content.
+   * - `orientation`: Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `radios`: The radios in the group, in tree order. (property only) (readonly)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user checks a radio. Not fired when `value` is set from code.
+   * - `change`: Fires when the user checks a radio. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-radio` elements, directly or inside layout wrappers.
+   * - `label`: Rich group label. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the label. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the checked radio if it is enabled, else the first enabled one.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-radio-group-gap`: Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row). (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group label.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `body`: The box around the radios.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: The group is invalid (required and nothing checked) and the user has left it or tried to submit.
+   */
+  'ui-radio-group': Partial<UiRadioGroupProps & BaseProps<UiRadioGroup> & BaseEvents>;
+
+  /**
+   * One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys
+   * and submits its `value`; the radio fires no events and is not a form control of its own.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.
+   * - `value`: Value the group takes, and submits, when this radio is checked.
+   * - `disabled`: The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.
+   * - `checked`: Whether the radio is checked. The group sets it from its `value`; set the group's `value`
+   * to change it. (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-radio-size`: Size of the circle. Defaults to `--ui-icon-size-md`. (default: `undefined`)
+   * - `--ui-radio-checked-bg`: Circle colour when checked. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The circle.
+   * - `icon`: The dot inside the circle, shown when checked.
+   * - `label`: The label text.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `checked`: The radio is checked.
+   */
+  'ui-radio': Partial<UiRadioProps & BaseProps<UiRadio> & BaseEvents>;
 
   /**
    * A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers
@@ -2357,6 +2557,121 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one
+   * value under `name`. Arrow keys move between the options and check them.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible group label. Every group needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the label. The `hint` slot takes rich content.
+   * - `orientation`: Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `radios`: The radios in the group, in tree order. (property only) (readonly)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user checks a radio. Not fired when `value` is set from code.
+   * - `change`: Fires when the user checks a radio. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-radio` elements, directly or inside layout wrappers.
+   * - `label`: Rich group label. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the label. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the checked radio if it is enabled, else the first enabled one.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-radio-group-gap`: Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row). (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group label.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `body`: The box around the radios.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: The group is invalid (required and nothing checked) and the user has left it or tried to submit.
+   */
+  'ui-radio-group': Partial<
+    UiRadioGroupProps & UiRadioGroupSolidJsProps & BaseProps<UiRadioGroup> & BaseEvents
+  >;
+
+  /**
+   * One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys
+   * and submits its `value`; the radio fires no events and is not a form control of its own.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.
+   * - `value`: Value the group takes, and submits, when this radio is checked.
+   * - `disabled`: The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.
+   * - `checked`: Whether the radio is checked. The group sets it from its `value`; set the group's `value`
+   * to change it. (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-radio-size`: Size of the circle. Defaults to `--ui-icon-size-md`. (default: `undefined`)
+   * - `--ui-radio-checked-bg`: Circle colour when checked. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The circle.
+   * - `icon`: The dot inside the circle, shown when checked.
+   * - `label`: The label text.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `checked`: The radio is checked.
+   */
+  'ui-radio': Partial<UiRadioProps & UiRadioSolidJsProps & BaseProps<UiRadio> & BaseEvents>;
+
+  /**
    * A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers
    * announce it as a busy progress bar named "Loading" (translated), or `label`.
    *
@@ -2742,6 +3057,12 @@ export type CustomCssProperties = {
   '--ui-progress-indicator-color'?: string | undefined;
   /** Corner radius of the track. Defaults to `--ui-radius-full`. */
   '--ui-progress-radius'?: string | undefined;
+  /** Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row). */
+  '--ui-radio-group-gap'?: string | undefined;
+  /** Size of the circle. Defaults to `--ui-icon-size-md`. */
+  '--ui-radio-size'?: string | undefined;
+  /** Circle colour when checked. Defaults to `--ui-color-action-primary-bg`. */
+  '--ui-radio-checked-bg'?: string | undefined;
   /** Colour of the arc. Defaults to the text colour (`currentColor`). */
   '--ui-spinner-color'?: string | undefined;
   /** Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. */

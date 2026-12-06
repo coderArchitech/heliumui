@@ -4342,6 +4342,792 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/radio-group/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/radio-group/radio.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/radio-group/radio-group.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-radio-group",
+          "declaration": {
+            "name": "UiRadioGroup",
+            "module": "src/radio-group/radio-group.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-radio",
+          "declaration": {
+            "name": "UiRadio",
+            "module": "src/radio-group/radio.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/radio-group/radio-group.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "radioGroupKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'Move focus into the group (to the checked radio, else the first), then out' }, { keys: ['ArrowDown'], action: 'Check the next radio; wraps from the last to the first' }, { keys: ['ArrowRight'], action: 'Check the next radio (previous in RTL); wraps' }, { keys: ['ArrowUp'], action: 'Check the previous radio; wraps from the first to the last' }, { keys: ['ArrowLeft'], action: 'Check the previous radio (next in RTL); wraps' }, { keys: ['Home'], action: 'Check the first radio' }, { keys: ['End'], action: 'Check the last radio' }, { keys: [' '], action: 'Check the focused radio' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support (APG radio group pattern): one tab stop, arrows move and check. ArrowLeft\nand ArrowRight swap in right-to-left text. Disabled radios are skipped."
+        },
+        {
+          "kind": "class",
+          "description": "A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one\nvalue under `name`. Arrow keys move between the options and check them.",
+          "name": "UiRadioGroup",
+          "cssProperties": [
+            {
+              "description": "Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row).",
+              "name": "--ui-radio-group-gap"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The group label.",
+              "name": "label"
+            },
+            {
+              "description": "The help text. Not rendered when there is none.",
+              "name": "hint"
+            },
+            {
+              "description": "The box around the radios.",
+              "name": "body"
+            },
+            {
+              "description": "The validation message, a polite live region.",
+              "name": "error"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-radio` elements, directly or inside layout wrappers.",
+              "name": ""
+            },
+            {
+              "description": "Rich group label. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Help text under the label. Use the `hint` attribute for plain text.",
+              "name": "hint"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "attribute": "hint",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "RadioGroupOrientation"
+              },
+              "default": "'vertical'",
+              "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationTarget",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "protected",
+              "default": "null",
+              "description": "Hidden required radio, checked while the group has a value: its validity is the group's.\nNamed, because browsers validate `required` only for radios in a named group (here the\nshadow root's, never submitted).",
+              "parsedType": {
+                "text": "null | HTMLInputElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'hint'])"
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RovingTabindexController<UiRadio>(this, { items: () => this.radios, // The property, not the attribute: the group's own `disabled` reflects only on the radio's update. skip: (radio) => radio.disabled, onMove: (radio) => this.#select(radio), })"
+            },
+            {
+              "kind": "field",
+              "name": "#forced",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakSet<UiRadio>()",
+              "description": "Radios this group disabled, so it only re-enables its own changes."
+            },
+            {
+              "kind": "field",
+              "name": "#checked",
+              "privacy": "private",
+              "type": {
+                "text": "UiRadio | undefined"
+              },
+              "description": "The radio checked at the last sync."
+            },
+            {
+              "kind": "field",
+              "name": "radios",
+              "type": {
+                "text": "UiRadio[]"
+              },
+              "description": "The radios in the group, in tree order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the checked radio if it is enabled, else the first enabled one."
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "radio",
+                  "type": {
+                    "text": "UiRadio"
+                  }
+                }
+              ],
+              "description": "The user picked `radio`: check it and fire `input` and `change` if the value changed."
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "description": "Checks the radio whose `value` is the group's and unchecks the others, makes it the tab\nstop, and applies the group's disabled state and error to every radio."
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "FormValue"
+                }
+              },
+              "description": "The checked radio's value; nothing is submitted while no radio is checked."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated `<form>`, or `null`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "The validity state.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's (or the custom) validation message. Empty when valid.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the control takes part in constraint validation.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Returns `true` when valid; fires `invalid` otherwise.",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Like `checkValidity()`, and shows the error inline (no native bubble).",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Sets a custom validation error. An empty string clears it.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the user checks a radio. Not fired when `value` is set from code."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the user checks a radio. Not fired when `value` is set from code."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "fieldName": "hint"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "RadioGroupOrientation"
+              },
+              "default": "'vertical'",
+              "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
+              "fieldName": "orientation",
+              "parsedType": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "fieldName": "name",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "fieldName": "defaultValue",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "fieldName": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "fieldName": "required",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "fieldName": "readonly",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The group is invalid (required and nothing checked) and the user has left it or tried to submit.",
+              "name": "user-invalid"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "FormAssociated",
+              "package": "@heliumui/core/form-associated"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-radio-group",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: block",
+          "model": {
+            "property": "value",
+            "event": "change"
+          },
+          "keyboardMap": {
+            "name": "radioGroupKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "Move focus into the group (to the checked radio, else the first), then out"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Check the next radio; wraps from the last to the first"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "Check the next radio (previous in RTL); wraps"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Check the previous radio; wraps from the first to the last"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "Check the previous radio (next in RTL); wraps"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Check the first radio"
+              },
+              {
+                "keys": ["End"],
+                "action": "Check the last radio"
+              },
+              {
+                "keys": [" "],
+                "action": "Check the focused radio"
+              }
+            ],
+            "module": "src/radio-group/radio-group.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiRadio",
+          "declaration": {
+            "name": "UiRadio",
+            "module": "src/radio-group/radio-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "radioGroupKeyboard",
+          "declaration": {
+            "name": "radioGroupKeyboard",
+            "module": "src/radio-group/radio-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiRadioGroup",
+          "declaration": {
+            "name": "UiRadioGroup",
+            "module": "src/radio-group/radio-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/radio-group/radio.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys\nand submits its `value`; the radio fires no events and is not a form control of its own.",
+          "name": "UiRadio",
+          "cssProperties": [
+            {
+              "description": "Size of the circle. Defaults to `--ui-icon-size-md`.",
+              "name": "--ui-radio-size"
+            },
+            {
+              "description": "Circle colour when checked. Defaults to `--ui-color-action-primary-bg`.",
+              "name": "--ui-radio-checked-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The circle.",
+              "name": "control"
+            },
+            {
+              "description": "The dot inside the circle, shown when checked.",
+              "name": "icon"
+            },
+            {
+              "description": "The label text.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value the group takes, and submits, when this radio is checked.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the radio is checked. The group sets it from its `value`; set the group's `value`\nto change it."
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "description": "For the `checked` custom state."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value the group takes, and submits, when this radio is checked.",
+              "fieldName": "value"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+              "fieldName": "disabled"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The radio is checked.",
+              "name": "checked"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-radio",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: block; min-block-size: 24px"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiRadio",
+          "declaration": {
+            "name": "UiRadio",
+            "module": "src/radio-group/radio.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/spinner/define.ts",
       "declarations": [],
       "exports": [

@@ -17,10 +17,11 @@ export {
 } from '@heliumui/core/icons';
 export { LocalizeController as m5_LocalizeController, en as m5_en } from '@heliumui/core/localize';
 export { ResizeController as m6_ResizeController } from '@heliumui/core/resize';
-export { focusRing as m7_focusRing } from '@heliumui/core/styles';
+export { RovingTabindexController as m7_RovingTabindexController } from '@heliumui/core/roving-tabindex';
+export { focusRing as m8_focusRing } from '@heliumui/core/styles';
 export {
-  css as m8_css,
-  html as m8_html,
-  isServer as m8_isServer,
-  nothing as m8_nothing,
+  css as m9_css,
+  html as m9_html,
+  isServer as m9_isServer,
+  nothing as m9_nothing,
 } from 'lit';

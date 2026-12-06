@@ -12,6 +12,8 @@ import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-butt
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
 import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
 import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
+import type { UiRadio as UiRadioElement } from '@heliumui/ui/radio-group';
+import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-group';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
 import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
@@ -22,12 +24,14 @@ import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/v
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiCheckboxGroup } from './UiCheckboxGroup.js';
 import { UiInput } from './UiInput.js';
+import { UiRadioGroup } from './UiRadioGroup.js';
 import { UiSwitch } from './UiSwitch.js';
 import { UiTextarea } from './UiTextarea.js';
 
 export { UiCheckbox };
 export { UiCheckboxGroup };
 export { UiInput };
+export { UiRadioGroup };
 export { UiSwitch };
 export { UiTextarea };
 
@@ -39,6 +43,8 @@ declare module 'vue' {
     UiCheckboxGroup: typeof UiCheckboxGroup;
     /** `v-model` wrapper for `<ui-input>`. */
     UiInput: typeof UiInput;
+    /** `v-model` wrapper for `<ui-radio-group>`. */
+    UiRadioGroup: typeof UiRadioGroup;
     /** `v-model` wrapper for `<ui-switch>`. */
     UiSwitch: typeof UiSwitch;
     /** `v-model` wrapper for `<ui-textarea>`. */
@@ -135,6 +141,25 @@ declare module 'vue' {
     'ui-link': UiElementType<UiLinkElement, 'href' | 'target' | 'rel' | 'variant' | 'external', {}>;
     /** A horizontal bar that shows how far a task has got: determinate with `value` (out of `max`), or indeterminate without one. The label above the bar names it for screen readers. Use `ui-spinner` for a short wait with no label. */
     'ui-progress': UiElementType<UiProgressElement, 'value' | 'max' | 'label', {}>;
+    /** One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys and submits its `value`; the radio fires no events and is not a form control of its own. */
+    'ui-radio': UiElementType<UiRadioElement, 'label' | 'value' | 'disabled' | 'checked', {}>;
+    /** A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one value under `name`. Arrow keys move between the options and check them. */
+    'ui-radio-group': UiElementType<
+      UiRadioGroupElement,
+      | 'label'
+      | 'hint'
+      | 'orientation'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiRadioGroupElement };
+        input: Event & { currentTarget: UiRadioGroupElement };
+      }
+    >;
     /** A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers announce it as a busy progress bar named "Loading" (translated), or `label`. Use `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a button's own action. */
     'ui-spinner': UiElementType<UiSpinnerElement, 'size' | 'label', {}>;
     /** Lays out its children in a column or a row with a token gap, optional wrapping and alignment. It is a flex container with no semantics of its own. The same layout is available without JavaScript as CSS classes in `@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`, `ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and `ui-stack-justify-{start|center|end|between}`. */

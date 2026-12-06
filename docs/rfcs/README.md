@@ -39,3 +39,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0017](0017-ui-textarea.md) | `ui-textarea` | accepted |
 | [RFC-0018](0018-ui-checkbox-group.md) | `ui-checkbox-group` | accepted |
 | [RFC-0019](0019-ui-switch.md) | `ui-switch` | accepted |
+| [RFC-0020](0020-ui-radio-group.md) | `ui-radio-group`, `ui-radio` | accepted |

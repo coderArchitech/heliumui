@@ -129,7 +129,10 @@ export function packageJsonFields(components: ComponentInfo[]): Record<string, u
     '.': { types: './dist/index.d.ts', default: './dist/index.js' },
   };
   for (const [dir, list] of entryPointsOf(components)) {
-    const classStem = distStem(list[0]!.classModule);
+    // A directory with several elements (ui-radio-group and ui-radio) exports the module named
+    // after it as `/class`.
+    const main = list.find((c) => distStem(c.classModule) === `${dir}/${dir}`) ?? list[0]!;
+    const classStem = distStem(main.classModule);
     exportsMap[`./${dir}`] = {
       types: `./dist/${dir}/define.d.ts`,
       default: `./dist/${dir}/define.js`,

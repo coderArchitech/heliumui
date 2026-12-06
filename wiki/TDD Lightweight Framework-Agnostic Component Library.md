@@ -913,6 +913,7 @@ The hardest accessibility problem in Web Components is that ID references cannot
 - Icon-only controls (`ui-icon-button`) require `label`. In dev builds a missing label logs a warning, and the a11y tests fail.
 - `ui-tooltip` never acts as the only accessible name. It adds a description: where Reference Target is supported, it uses it; otherwise it mirrors its text into the trigger's `aria-description`.
 - `ariaLabelledByElements` and the other element-reflection properties are used only where an inner element must point to a light-DOM element (inner to outer), which the platform allows. Outer-to-inner references wait for Reference Target \[NFR-A11Y-5\].
+- As built (P1-17, P1-18; RFC-0018, RFC-0020): `ui-checkbox-group` and `ui-radio-group` put their `group`/`radiogroup` role on a wrapper in their shadow root around the default slot (labelled by the shadow label), not on the host, because naming the host from its shadow root needs `ariaLabelledByElements` from `ElementInternals`. `ui-radio` writes `role="radio"`, `aria-checked` and `aria-disabled` as host attributes rather than through `ElementInternals`, because Playwright's and Testing Library's role queries read attributes only; it keeps `ElementInternals` for `:state(checked)`.
 - As built (P1-15, RFC-0016): `ui-field` labels a slotted light-DOM control, an outer-to-inner case, by writing its label as `aria-label` and its hint and error as `aria-description` onto the control (only attributes the author did not set). Reference Target will replace this.
 
 **Keyboard maps as data**

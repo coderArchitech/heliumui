@@ -1,19 +1,20 @@
 <script setup lang="ts">
 // Scenario `/scenarios/settings-form` (e2e/README.md): `v-model` on the UiTextarea,
-// UiCheckboxGroup and UiSwitch wrappers, a native submit whose FormData is shown as a query
+// UiCheckboxGroup, UiSwitch and UiRadioGroup wrappers, a native submit whose FormData is shown as a query
 // string, and a native reset mirrored into the refs. Shared by the Vite and Nuxt builds.
 import { ref, version } from 'vue';
-import { UiCheckboxGroup, UiSwitch, UiTextarea } from '@heliumui/vue';
+import { UiCheckboxGroup, UiRadioGroup, UiSwitch, UiTextarea } from '@heliumui/vue';
 // Elements without a wrapper are used natively; import them to define them.
 import '@heliumui/ui/button';
 import '@heliumui/ui/checkbox';
 
 /** The state the form starts from, and returns to on reset. */
-const initial = { bio: '', topics: [] as string[], alerts: true };
+const initial = { bio: '', topics: [] as string[], alerts: true, plan: '' };
 
 const bio = ref(initial.bio);
 const topics = ref(initial.topics);
 const alerts = ref(initial.alerts);
+const plan = ref(initial.plan);
 const events = ref<string[]>([]);
 const result = ref('');
 const log = (event: string) => events.value.push(event);
@@ -22,6 +23,7 @@ function fill() {
   bio.value = 'Hello from code';
   topics.value = ['events', 'offers'];
   alerts.value = false;
+  plan.value = 'pro';
 }
 
 // The controls reset themselves (formResetCallback) without events; reset the refs too.
@@ -29,6 +31,7 @@ function reset() {
   bio.value = initial.bio;
   topics.value = initial.topics;
   alerts.value = initial.alerts;
+  plan.value = initial.plan;
   result.value = '';
 }
 
@@ -72,6 +75,11 @@ function submit(event: Event) {
       :default-checked="true"
       @change="log('change:alerts')"
     />
+    <UiRadioGroup v-model="plan" label="Plan" name="plan" required @change="log('change:plan')">
+      <ui-radio label="Free" value="free"></ui-radio>
+      <ui-radio label="Pro" value="pro"></ui-radio>
+      <ui-radio label="Team" value="team"></ui-radio>
+    </UiRadioGroup>
     <div class="actions">
       <ui-button type="submit" variant="primary">Submit</ui-button>
       <ui-button type="reset">Reset</ui-button>
@@ -90,6 +98,10 @@ function submit(event: Event) {
     <dt>Email alerts (bound)</dt>
     <dd>
       <output data-testid="alerts-value">{{ alerts }}</output>
+    </dd>
+    <dt>Plan (bound)</dt>
+    <dd>
+      <output data-testid="plan-value">{{ plan }}</output>
     </dd>
     <dt>Events</dt>
     <dd>
