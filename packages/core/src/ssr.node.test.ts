@@ -48,7 +48,9 @@ describe('in Node without a DOM', () => {
         './position-fallback.js',
         './presence.js',
         './resize.js',
+        './roving-tabindex.js',
         './styles.js',
+        './typeahead.js',
         './env.prod.js',
       ]),
     );

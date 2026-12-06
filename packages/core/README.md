@@ -1,6 +1,6 @@
 # @heliumui/core
 
-The shared runtime behind [`@heliumui/ui`](../components): the `UiElement` base class, the `FormAssociated` mixin, overlay, presence, localisation, slot, resize and live-region controllers, internal glyphs and safe custom element registration. Its only dependency is `lit`.
+The shared runtime behind [`@heliumui/ui`](../components): the `UiElement` base class, the `FormAssociated` mixin, overlay, presence, localisation, slot, resize, roving-tabindex, typeahead and live-region controllers, internal glyphs and safe custom element registration. Its only dependency is `lit`.
 
 > **Pre-release.** This package is at `0.0.0` and not published to npm yet. Its API follows the components' needs and may change before 1.0.
 
@@ -74,13 +74,15 @@ await announce('3 rows deleted'); // polite by default
 | `@heliumui/core/localize` | `LocalizeController`, `registerTranslation`, `getTranslation`, `en`, `pseudoLocalize`, `createPseudoTranslation` |
 | `@heliumui/core/announce` | `announce()` |
 | `@heliumui/core/resize` | `ResizeController` (one shared `ResizeObserver`) |
+| `@heliumui/core/roving-tabindex` | `RovingTabindexController`, `rovingTabindexKeyboard` (one tabbable item; arrows, Home, End; RTL aware) |
+| `@heliumui/core/typeahead` | `TypeaheadController` (jump to an item by typing its first letters) |
 | `@heliumui/core/env` | `DEV`: `true` under the `development` export condition, `false` otherwise |
 
 The package has no side effects, and no module touches `window` or `document` at import time. Development warnings (a control without a label, a tag claimed twice) only run under the `development` condition, which dev servers and test runners set and production builds do not.
 
 ## Size
 
-Lit plus the base modules the components share (element, forms, define, slots, glyphs, styles) is 6.98 kB min + brotli (budget 7 kB). Each other controller is its own budgeted entry: overlay 1.68 kB, localize 770 B (the bindings components import), position fallback 683 B, presence 534 B, resize 447 B, announce 420 B.
+Lit plus the base modules the components share (element, forms, define, slots, glyphs, styles) is 6.98 kB min + brotli (budget 7 kB). Each other controller is its own budgeted entry: overlay 1.68 kB, localize 770 B (the bindings components import), position fallback 683 B, roving tabindex 896 B, typeahead 606 B, presence 534 B, resize 447 B, announce 420 B.
 
 ## Links
 

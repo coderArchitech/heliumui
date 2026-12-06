@@ -25,7 +25,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | --- | --- | --- |
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
-| Phase 1 – P0 components | 32 | 13 |
+| Phase 1 – P0 components | 32 | 14 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 14 | 3 |
 
@@ -150,7 +150,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| P1-14 | `RovingTabindexController` and `TypeaheadController` (RTL aware) | §7 | P0-26 | TODO | |
+| P1-14 | `RovingTabindexController` and `TypeaheadController` (RTL aware) | §7 | P0-26 | DONE | Shared controllers `@heliumui/core/roving-tabindex` (896 B) and `@heliumui/core/typeahead` (606 B), own 1.5 kB entries (ADR-013); base runtime unchanged at 6.98/7 kB. RTL from the host's computed direction (or a `dir` option), so no `LocalizeController` dependency; typeahead buffer expires by timestamp (no timer). Details in docs/contributing/core.md. Chromium tests only (Firefox/WebKit not installed here) |
 | P1-15 | `ui-field` | §10 | P0-28 | TODO | |
 | P1-16 | `ui-textarea` (auto-resize, character count) | §10 | P0-28 | TODO | |
 | P1-17 | `ui-checkbox-group` (group validation) | §10 | P0-45 | TODO | |

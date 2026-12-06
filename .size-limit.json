@@ -41,6 +41,18 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "@heliumui/core/roving-tabindex (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-roving-tabindex.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "@heliumui/core/typeahead (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-typeahead.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "shared runtime (lit + all core used by components)",
     "path": "packages/components/generated/size/shared.js",
     "limit": "12 kB"
