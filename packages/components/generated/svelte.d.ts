@@ -4,6 +4,7 @@ import type { HTMLAttributes } from 'svelte/elements';
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { UiButton } from '../dist/button/button.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
+import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
@@ -73,6 +74,12 @@ declare module 'svelte/elements' {
       onchange?: (event: Event & { currentTarget: UiCheckbox }) => void;
       /** Fires when the user toggles the box. Not fired when `checked` is set from code. */
       oninput?: (event: Event & { currentTarget: UiCheckbox }) => void;
+    };
+    'ui-divider': HTMLAttributes<UiDivider> & {
+      /** Direction of the line. A vertical divider stretches to the height of its row. */
+      orientation?: UiDivider['orientation'] | null;
+      /** Text in the middle of the line, also the separator's accessible name. */
+      label?: UiDivider['label'] | null;
     };
     'ui-icon': HTMLAttributes<UiIcon> & {
       /** Name of a registered icon, or one the icon resolver can load. */

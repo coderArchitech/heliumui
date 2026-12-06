@@ -3,6 +3,7 @@ import type { UiElementType } from '../src/types.js';
 import type { UiBadge as UiBadgeElement } from '@heliumui/ui/badge';
 import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
 import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
+import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
@@ -52,6 +53,8 @@ declare module 'vue' {
         input: Event & { currentTarget: UiCheckboxElement };
       }
     >;
+    /** A line that separates groups of content, horizontal (between sections) or vertical (between items in a row), with an optional label in the middle ("or"). */
+    'ui-divider': UiElementType<UiDividerElement, 'orientation' | 'label', {}>;
     /** Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default; set `label` when the icon carries meaning on its own. Register icons once with `registerIcons({ save, mail })` (for example from `@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and parsed once, through the `heliumui-icons` Trusted Types policy. */
     'ui-icon': UiElementType<UiIconElement, 'name' | 'label' | 'src', {}>;
     /** A square button that shows only an icon, for compact actions such as close, edit or more. `label` is required: it is the button's accessible name. The icon comes from the icon registry by name (`icon`, the same registry and resolver as `ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`. */

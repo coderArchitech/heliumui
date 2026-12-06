@@ -234,6 +234,30 @@
       "references": []
     },
     {
+      "name": "ui-divider",
+      "description": "A line that separates groups of content, horizontal (between sections) or vertical\n(between items in a row), with an optional label in the middle (\"or\").\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-divider-color** - Line colour. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-divider-width** - Line thickness. Defaults to `--ui-border-width`. _(default: undefined)_\n- **--ui-divider-spacing** - Space before and after the divider. Defaults to `--ui-space-gap-md`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label. Hidden without a label.",
+      "attributes": [
+        {
+          "name": "orientation",
+          "description": "Direction of the line. A vertical divider stretches to the height of its row.",
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": "Text in the middle of the line, also the separator's accessible name.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-icon-button",
       "description": "A square button that shows only an icon, for compact actions such as close, edit or more.\n`label` is required: it is the button's accessible name.\n\nThe icon comes from the icon registry by name (`icon`, the same registry and resolver as\n`ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`.\n---\n\n\n### **Slots:**\n - _default_ - Icon content, used when `icon` is not set. It is decorative; the name comes from `label`.\n- **label** - Rich accessible name, visually hidden. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-icon-button-size** - Width and height. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-icon-button-radius** - Corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-icon-button-icon-size** - Icon size. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<button>`.\n- **icon** - Wrapper around the icon.",
       "attributes": [

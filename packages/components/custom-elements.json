@@ -1320,6 +1320,143 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/divider/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/divider/divider.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-divider",
+          "declaration": {
+            "name": "UiDivider",
+            "module": "src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A line that separates groups of content, horizontal (between sections) or vertical\n(between items in a row), with an optional label in the middle (\"or\").",
+          "name": "UiDivider",
+          "cssProperties": [
+            {
+              "description": "Line colour. Defaults to `--ui-color-border-subtle`.",
+              "name": "--ui-divider-color"
+            },
+            {
+              "description": "Line thickness. Defaults to `--ui-border-width`.",
+              "name": "--ui-divider-width"
+            },
+            {
+              "description": "Space before and after the divider. Defaults to `--ui-space-gap-md`.",
+              "name": "--ui-divider-spacing"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wrapper around the label. Hidden without a label.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "DividerOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Direction of the line. A vertical divider stretches to the height of its row.",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text in the middle of the line, also the separator's accessible name.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "DividerOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Direction of the line. A vertical divider stretches to the height of its row.",
+              "fieldName": "orientation",
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text in the middle of the line, also the separator's accessible name.",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-divider",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiDivider",
+          "declaration": {
+            "name": "UiDivider",
+            "module": "src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/icon-button/cdn.ts",
       "declarations": [],
       "exports": [

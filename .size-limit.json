@@ -64,6 +64,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-divider (incremental, simple)",
+    "path": "packages/components/dist/divider/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-icon (incremental, simple)",
     "path": "packages/components/dist/icon/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

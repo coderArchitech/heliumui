@@ -2,6 +2,7 @@
 export { Badge } from './badge.js';
 export { Button } from './button.js';
 export { Checkbox } from './checkbox.js';
+export { Divider } from './divider.js';
 export { Icon } from './icon.js';
 export { IconButton } from './icon-button.js';
 export { Input } from './input.js';

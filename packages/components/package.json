@@ -42,6 +42,14 @@
       "types": "./dist/checkbox/checkbox.d.ts",
       "default": "./dist/checkbox/checkbox.js"
     },
+    "./divider": {
+      "types": "./dist/divider/define.d.ts",
+      "default": "./dist/divider/define.js"
+    },
+    "./divider/class": {
+      "types": "./dist/divider/divider.d.ts",
+      "default": "./dist/divider/divider.js"
+    },
     "./icon": {
       "types": "./dist/icon/define.d.ts",
       "default": "./dist/icon/define.js"

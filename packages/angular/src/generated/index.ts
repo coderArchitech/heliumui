@@ -2,6 +2,7 @@
 import { UiBadgeComponent } from './badge';
 import { UiButtonComponent } from './button';
 import { UiCheckboxComponent } from './checkbox';
+import { UiDividerComponent } from './divider';
 import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
@@ -12,6 +13,7 @@ import { UiBooleanValueAccessor, UiTextValueAccessor } from './value-accessors';
 export { UiBadgeComponent } from './badge';
 export { UiButtonComponent } from './button';
 export { UiCheckboxComponent } from './checkbox';
+export { UiDividerComponent } from './divider';
 export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
@@ -24,6 +26,7 @@ export const UI_COMPONENTS = [
   UiBadgeComponent,
   UiButtonComponent,
   UiCheckboxComponent,
+  UiDividerComponent,
   UiIconComponent,
   UiIconButtonComponent,
   UiInputComponent,

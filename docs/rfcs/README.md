@@ -28,3 +28,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0006](0006-ui-link.md) | `ui-link` | accepted |
 | [RFC-0007](0007-ui-badge.md) | `ui-badge` | accepted |
 | [RFC-0008](0008-ui-tag.md) | `ui-tag` | accepted |
+| [RFC-0009](0009-ui-divider.md) | `ui-divider` | accepted |

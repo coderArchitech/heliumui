@@ -3,6 +3,7 @@
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
 import type { checkboxKeyboard, UiCheckbox } from '../dist/checkbox/checkbox.js';
+import type { UiDivider } from '../dist/divider/divider.js';
 import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
 import type {
   registerIcons,
@@ -235,6 +236,25 @@ native checkboxes. */
   'on:change'?: ((e: Event) => void) | undefined;
   /** Fires when the user toggles the box. Not fired when `checked` is set from code. */
   'on:input'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiDividerProps = {
+  /** Direction of the line. A vertical divider stretches to the height of its row. */
+  orientation?: UiDivider['orientation'] | undefined;
+  /** Text in the middle of the line, also the separator's accessible name. */
+  label?: UiDivider['label'] | undefined;
+};
+
+export type UiDividerSolidJsProps = {
+  /** Direction of the line. A vertical divider stretches to the height of its row. */
+  'prop:orientation'?: UiDivider['orientation'] | undefined;
+  /** Text in the middle of the line, also the separator's accessible name. */
+  'prop:label'?: UiDivider['label'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -620,6 +640,39 @@ export type CustomElements = {
    * - `user-invalid`: The box is invalid (for example required and unchecked) and the user has left it or tried to submit.
    */
   'ui-checkbox': Partial<UiCheckboxProps & BaseProps<UiCheckbox> & BaseEvents>;
+
+  /**
+   * A line that separates groups of content, horizontal (between sections) or vertical
+   * (between items in a row), with an optional label in the middle ("or").
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `orientation`: Direction of the line. A vertical divider stretches to the height of its row.
+   * - `label`: Text in the middle of the line, also the separator's accessible name.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-divider-color`: Line colour. Defaults to `--ui-color-border-subtle`. (default: `undefined`)
+   * - `--ui-divider-width`: Line thickness. Defaults to `--ui-border-width`. (default: `undefined`)
+   * - `--ui-divider-spacing`: Space before and after the divider. Defaults to `--ui-space-gap-md`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: Wrapper around the label. Hidden without a label.
+   */
+  'ui-divider': Partial<UiDividerProps & BaseProps<UiDivider> & BaseEvents>;
 
   /**
    * A square button that shows only an icon, for compact actions such as close, edit or more.
@@ -1023,6 +1076,39 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * A line that separates groups of content, horizontal (between sections) or vertical
+   * (between items in a row), with an optional label in the middle ("or").
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `orientation`: Direction of the line. A vertical divider stretches to the height of its row.
+   * - `label`: Text in the middle of the line, also the separator's accessible name.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-divider-color`: Line colour. Defaults to `--ui-color-border-subtle`. (default: `undefined`)
+   * - `--ui-divider-width`: Line thickness. Defaults to `--ui-border-width`. (default: `undefined`)
+   * - `--ui-divider-spacing`: Space before and after the divider. Defaults to `--ui-space-gap-md`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: Wrapper around the label. Hidden without a label.
+   */
+  'ui-divider': Partial<UiDividerProps & UiDividerSolidJsProps & BaseProps<UiDivider> & BaseEvents>;
+
+  /**
    * A square button that shows only an icon, for compact actions such as close, edit or more.
    * `label` is required: it is the button's accessible name.
    *
@@ -1292,6 +1378,12 @@ export type CustomCssProperties = {
   '--ui-checkbox-radius'?: string | undefined;
   /** Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-checkbox-checked-bg'?: string | undefined;
+  /** Line colour. Defaults to `--ui-color-border-subtle`. */
+  '--ui-divider-color'?: string | undefined;
+  /** Line thickness. Defaults to `--ui-border-width`. */
+  '--ui-divider-width'?: string | undefined;
+  /** Space before and after the divider. Defaults to `--ui-space-gap-md`. */
+  '--ui-divider-spacing'?: string | undefined;
   /** Width and height. Defaults to the size's `--ui-control-height-*`. */
   '--ui-icon-button-size'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-control`. */

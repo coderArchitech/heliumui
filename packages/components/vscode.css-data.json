@@ -78,6 +78,21 @@
       "values": []
     },
     {
+      "name": "--ui-divider-color",
+      "description": "Line colour. Defaults to `--ui-color-border-subtle`.",
+      "values": []
+    },
+    {
+      "name": "--ui-divider-width",
+      "description": "Line thickness. Defaults to `--ui-border-width`.",
+      "values": []
+    },
+    {
+      "name": "--ui-divider-spacing",
+      "description": "Space before and after the divider. Defaults to `--ui-space-gap-md`.",
+      "values": []
+    },
+    {
       "name": "--ui-icon-button-size",
       "description": "Width and height. Defaults to the size's `--ui-control-height-*`.",
       "values": []
@@ -184,6 +199,10 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the label. Hidden without a label."
     },
     {
       "name": "::part(control)",
