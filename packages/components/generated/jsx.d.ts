@@ -14,6 +14,7 @@ import type {
 } from '../dist/icon/icon.js';
 import type { inputKeyboard, UiInput } from '../dist/input/input.js';
 import type { linkKeyboard, UiLink } from '../dist/link/link.js';
+import type { UiStack } from '../dist/stack/stack.js';
 import type { tagKeyboard, UiTag, TagChangeDetail } from '../dist/tag/tag.js';
 
 /**
@@ -432,6 +433,37 @@ tells screen readers that the link opens in a new tab. */
   /** The link goes to another site: shows the external-link icon and opens in a new tab unless
 `target` is set. */
   'prop:external'?: UiLink['external'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiStackProps = {
+  /** Main axis. `row` follows the writing direction, so it mirrors in RTL. */
+  direction?: UiStack['direction'] | undefined;
+  /** Space between children. */
+  gap?: UiStack['gap'] | undefined;
+  /** Lets children wrap onto more lines when they do not fit. */
+  wrap?: UiStack['wrap'] | undefined;
+  /** Cross-axis alignment of the children. */
+  align?: UiStack['align'] | undefined;
+  /** Main-axis distribution of the children. `between` puts the free space between them. */
+  justify?: UiStack['justify'] | undefined;
+};
+
+export type UiStackSolidJsProps = {
+  /** Main axis. `row` follows the writing direction, so it mirrors in RTL. */
+  'prop:direction'?: UiStack['direction'] | undefined;
+  /** Space between children. */
+  'prop:gap'?: UiStack['gap'] | undefined;
+  /** Lets children wrap onto more lines when they do not fit. */
+  'prop:wrap'?: UiStack['wrap'] | undefined;
+  /** Cross-axis alignment of the children. */
+  'prop:align'?: UiStack['align'] | undefined;
+  /** Main-axis distribution of the children. `between` puts the free space between them. */
+  'prop:justify'?: UiStack['justify'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -860,6 +892,39 @@ export type CustomElements = {
    * - `icon`: Wrapper around the external-link icon. Rendered only with `external`.
    */
   'ui-link': Partial<UiLinkProps & BaseProps<UiLink> & BaseEvents>;
+
+  /**
+   * Lays out its children in a column or a row with a token gap, optional wrapping and
+   * alignment. It is a flex container with no semantics of its own.
+   *
+   * The same layout is available without JavaScript as CSS classes in
+   * `@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`,
+   * `ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and
+   * `ui-stack-justify-{start|center|end|between}`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `direction`: Main axis. `row` follows the writing direction, so it mirrors in RTL.
+   * - `gap`: Space between children.
+   * - `wrap`: Lets children wrap onto more lines when they do not fit.
+   * - `align`: Cross-axis alignment of the children.
+   * - `justify`: Main-axis distribution of the children. `between` puts the free space between them.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The children to lay out. Each one is a flex item.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-stack-gap`: Space between children. Overrides `gap`. (default: `undefined`)
+   */
+  'ui-stack': Partial<UiStackProps & BaseProps<UiStack> & BaseEvents>;
 
   /**
    * A compact label for a keyword, filter or chosen value. `removable` adds a remove button;
@@ -1298,6 +1363,39 @@ export type CustomElementsSolidJs = {
   'ui-link': Partial<UiLinkProps & UiLinkSolidJsProps & BaseProps<UiLink> & BaseEvents>;
 
   /**
+   * Lays out its children in a column or a row with a token gap, optional wrapping and
+   * alignment. It is a flex container with no semantics of its own.
+   *
+   * The same layout is available without JavaScript as CSS classes in
+   * `@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`,
+   * `ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and
+   * `ui-stack-justify-{start|center|end|between}`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `direction`: Main axis. `row` follows the writing direction, so it mirrors in RTL.
+   * - `gap`: Space between children.
+   * - `wrap`: Lets children wrap onto more lines when they do not fit.
+   * - `align`: Cross-axis alignment of the children.
+   * - `justify`: Main-axis distribution of the children. `between` puts the free space between them.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The children to lay out. Each one is a flex item.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-stack-gap`: Space between children. Overrides `gap`. (default: `undefined`)
+   */
+  'ui-stack': Partial<UiStackProps & UiStackSolidJsProps & BaseProps<UiStack> & BaseEvents>;
+
+  /**
    * A compact label for a keyword, filter or chosen value. `removable` adds a remove button;
    * `selectable` makes the tag a toggle button (a filter chip).
    *
@@ -1404,6 +1502,8 @@ export type CustomCssProperties = {
   '--ui-link-color'?: string | undefined;
   /** Text colour on hover. Defaults to `--ui-color-text-link-hover`. */
   '--ui-link-color-hover'?: string | undefined;
+  /** Space between children. Overrides `gap`. */
+  '--ui-stack-gap'?: string | undefined;
   /** Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. */
   '--ui-tag-bg'?: string | undefined;
   /** Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. */

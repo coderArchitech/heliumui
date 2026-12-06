@@ -232,6 +232,7 @@ Declarations come from `tsc -p tsconfig.build.json --emitDeclarationOnly`. The `
     "./button": { "types": "./dist/button/define.d.ts", "default": "./dist/button/define.js" },
     "./button/class": { "types": "./dist/button/button.d.ts", "default": "./dist/button/button.js" },
     "./styles/global.css": "./dist/styles/global.css",
+    "./styles/layout.css": "./dist/styles/layout.css",
     "./custom-elements.json": "./custom-elements.json",
     "./jsx": { "types": "./generated/jsx.d.ts" },
     "./package.json": "./package.json"

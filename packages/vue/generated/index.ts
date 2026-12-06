@@ -8,6 +8,7 @@ import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
 import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
+import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
 import type { UiTag as UiTagElement, TagChangeDetail } from '@heliumui/ui/tag';
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiInput } from './UiInput.js';
@@ -89,6 +90,12 @@ declare module 'vue' {
     >;
     /** Navigates to another page or place: inside running text (`inline`, underlined) or on its own (`standalone`). `external` marks a link to another site with an icon and opens it in a new tab, which screen readers announce. */
     'ui-link': UiElementType<UiLinkElement, 'href' | 'target' | 'rel' | 'variant' | 'external', {}>;
+    /** Lays out its children in a column or a row with a token gap, optional wrapping and alignment. It is a flex container with no semantics of its own. The same layout is available without JavaScript as CSS classes in `@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`, `ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and `ui-stack-justify-{start|center|end|between}`. */
+    'ui-stack': UiElementType<
+      UiStackElement,
+      'direction' | 'gap' | 'wrap' | 'align' | 'justify',
+      {}
+    >;
     /** A compact label for a keyword, filter or chosen value. `removable` adds a remove button; `selectable` makes the tag a toggle button (a filter chip). The tag does not remove itself: `ui-remove` tells the app, which removes it from its data and moves focus to a sensible place (the next tag, or the input that adds tags). */
     'ui-tag': UiElementType<
       UiTagElement,

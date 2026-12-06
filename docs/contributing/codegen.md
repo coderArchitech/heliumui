@@ -80,7 +80,7 @@ Elements must be defined in `src/<name>/define.ts`; codegen stops with an error 
 
 ## Exports map
 
-Per component directory: `./<name>` → `dist/<name>/define.js` and `./<name>/class` → the module that declares the element class (TDD §5). Fixed entries: `.`, `./styles/global.css`, `./custom-elements.json`, `./jsx`, `./svelte`, `./vscode.html-data.json`, `./vscode.css-data.json`, `./web-types.json`, `./package.json`.
+Per component directory: `./<name>` → `dist/<name>/define.js` and `./<name>/class` → the module that declares the element class (TDD §5). Fixed entries: `.`, `./styles/global.css`, `./styles/layout.css` (the hand-written `ui-stack` layout classes, `src/styles/layout.css`, copied to `dist/styles/` by the components build), `./custom-elements.json`, `./jsx`, `./svelte`, `./vscode.html-data.json`, `./vscode.css-data.json`, `./web-types.json`, `./package.json`.
 
 ## Size budgets
 

@@ -3048,6 +3048,205 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/stack/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/stack/stack.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-stack",
+          "declaration": {
+            "name": "UiStack",
+            "module": "src/stack/stack.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/stack/stack.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays out its children in a column or a row with a token gap, optional wrapping and\nalignment. It is a flex container with no semantics of its own.\n\nThe same layout is available without JavaScript as CSS classes in\n`@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`,\n`ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and\n`ui-stack-justify-{start|center|end|between}`.",
+          "name": "UiStack",
+          "cssProperties": [
+            {
+              "description": "Space between children. Overrides `gap`.",
+              "name": "--ui-stack-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The children to lay out. Each one is a flex item.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "direction",
+              "privacy": "public",
+              "type": {
+                "text": "StackDirection"
+              },
+              "default": "'column'",
+              "description": "Main axis. `row` follows the writing direction, so it mirrors in RTL.",
+              "attribute": "direction",
+              "reflects": true,
+              "parsedType": {
+                "text": "'column' | 'row'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "StackGap"
+              },
+              "default": "'md'",
+              "description": "Space between children.",
+              "attribute": "gap",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg' | 'none'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "wrap",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lets children wrap onto more lines when they do not fit.",
+              "attribute": "wrap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "StackAlign"
+              },
+              "default": "'stretch'",
+              "description": "Cross-axis alignment of the children.",
+              "attribute": "align",
+              "reflects": true,
+              "parsedType": {
+                "text": "'start' | 'end' | 'center' | 'stretch' | 'baseline'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "justify",
+              "privacy": "public",
+              "type": {
+                "text": "StackJustify"
+              },
+              "default": "'start'",
+              "description": "Main-axis distribution of the children. `between` puts the free space between them.",
+              "attribute": "justify",
+              "reflects": true,
+              "parsedType": {
+                "text": "'start' | 'end' | 'center' | 'between'"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "direction",
+              "type": {
+                "text": "StackDirection"
+              },
+              "default": "'column'",
+              "description": "Main axis. `row` follows the writing direction, so it mirrors in RTL.",
+              "fieldName": "direction",
+              "parsedType": {
+                "text": "'column' | 'row'"
+              }
+            },
+            {
+              "name": "gap",
+              "type": {
+                "text": "StackGap"
+              },
+              "default": "'md'",
+              "description": "Space between children.",
+              "fieldName": "gap",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg' | 'none'"
+              }
+            },
+            {
+              "name": "wrap",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lets children wrap onto more lines when they do not fit.",
+              "fieldName": "wrap"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "StackAlign"
+              },
+              "default": "'stretch'",
+              "description": "Cross-axis alignment of the children.",
+              "fieldName": "align",
+              "parsedType": {
+                "text": "'start' | 'end' | 'center' | 'stretch' | 'baseline'"
+              }
+            },
+            {
+              "name": "justify",
+              "type": {
+                "text": "StackJustify"
+              },
+              "default": "'start'",
+              "description": "Main-axis distribution of the children. `between` puts the free space between them.",
+              "fieldName": "justify",
+              "parsedType": {
+                "text": "'start' | 'end' | 'center' | 'between'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-stack",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: flex; flex-direction: column"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiStack",
+          "declaration": {
+            "name": "UiStack",
+            "module": "src/stack/stack.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/tag/define.ts",
       "declarations": [],
       "exports": [

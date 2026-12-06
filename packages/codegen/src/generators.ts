@@ -141,6 +141,8 @@ export function packageJsonFields(components: ComponentInfo[]): Record<string, u
   }
   Object.assign(exportsMap, {
     './styles/global.css': './dist/styles/global.css',
+    // Hand-written layout classes (`ui-stack`), copied to dist by the components build.
+    './styles/layout.css': './dist/styles/layout.css',
     './custom-elements.json': './custom-elements.json',
     './jsx': { types: './generated/jsx.d.ts' },
     './svelte': { types: './generated/svelte.d.ts' },

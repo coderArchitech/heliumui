@@ -101,6 +101,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-stack (incremental, simple)",
+    "path": "packages/components/dist/stack/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-tag (incremental, simple)",
     "path": "packages/components/dist/tag/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

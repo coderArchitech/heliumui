@@ -9,4 +9,5 @@ import '../../dist/icon/define.js';
 import '../../dist/icon-button/define.js';
 import '../../dist/input/define.js';
 import '../../dist/link/define.js';
+import '../../dist/stack/define.js';
 import '../../dist/tag/define.js';

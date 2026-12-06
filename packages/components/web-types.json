@@ -1010,6 +1010,94 @@
           }
         },
         {
+          "name": "ui-stack",
+          "description": "Lays out its children in a column or a row with a token gap, optional wrapping and\nalignment. It is a flex container with no semantics of its own.\n\nThe same layout is available without JavaScript as CSS classes in\n`@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`,\n`ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and\n`ui-stack-justify-{start|center|end|between}`.\n\n---\n\n\n### **Slots:**\n - _default_ - The children to lay out. Each one is a flex item.\n\n### **CSS Properties:**\n - **--ui-stack-gap** - Space between children. Overrides `gap`. _(default: undefined)_",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "direction",
+              "description": "Main axis. `row` follows the writing direction, so it mirrors in RTL.",
+              "value": {
+                "type": "'column' | 'row'",
+                "default": "'column'"
+              }
+            },
+            {
+              "name": "gap",
+              "description": "Space between children.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg' | 'none'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "wrap",
+              "description": "Lets children wrap onto more lines when they do not fit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "align",
+              "description": "Cross-axis alignment of the children.",
+              "value": {
+                "type": "'start' | 'end' | 'center' | 'stretch' | 'baseline'",
+                "default": "'stretch'"
+              }
+            },
+            {
+              "name": "justify",
+              "description": "Main-axis distribution of the children. `between` puts the free space between them.",
+              "value": {
+                "type": "'start' | 'end' | 'center' | 'between'",
+                "default": "'start'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The children to lay out. Each one is a flex item."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "direction",
+                "description": "Main axis. `row` follows the writing direction, so it mirrors in RTL.",
+                "type": "'column' | 'row'"
+              },
+              {
+                "name": "gap",
+                "description": "Space between children.",
+                "type": "'sm' | 'md' | 'lg' | 'none'"
+              },
+              {
+                "name": "wrap",
+                "description": "Lets children wrap onto more lines when they do not fit.",
+                "type": "boolean"
+              },
+              {
+                "name": "align",
+                "description": "Cross-axis alignment of the children.",
+                "type": "'start' | 'end' | 'center' | 'stretch' | 'baseline'"
+              },
+              {
+                "name": "justify",
+                "description": "Main-axis distribution of the children. `between` puts the free space between them.",
+                "type": "'start' | 'end' | 'center' | 'between'"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiStack",
+            "module": "@heliumui/ui/stack"
+          }
+        },
+        {
           "name": "ui-tag",
           "description": "A compact label for a keyword, filter or chosen value. `removable` adds a remove button;\n`selectable` makes the tag a toggle button (a filter chip).\n\nThe tag does not remove itself: `ui-remove` tells the app, which removes it from its data\nand moves focus to a sensible place (the next tag, or the input that adds tags).\n\n---\n\n\n### **Events:**\n - **ui-remove** - The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code.\n- **ui-change** - The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code.\n\n### **Slots:**\n - _default_ - The tag text. It also names the remove button (\"Remove Design\" for a tag \"Design\").\n\n### **CSS Properties:**\n - **--ui-tag-bg** - Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-tag-color** - Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. _(default: undefined)_\n- **--ui-tag-border-color** - Border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-tag-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native toggle `<button>`. Rendered only with `selectable`.\n- **label** - Wrapper around the text. Rendered only without `selectable`.\n- **icon** - The remove `<button>`. Rendered only with `removable`.",
           "doc-url": "",
@@ -1234,6 +1322,10 @@
         {
           "name": "--ui-link-color-hover",
           "description": "Text colour on hover. Defaults to `--ui-color-text-link-hover`."
+        },
+        {
+          "name": "--ui-stack-gap",
+          "description": "Space between children. Overrides `gap`."
         },
         {
           "name": "--ui-tag-bg",

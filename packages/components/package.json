@@ -82,6 +82,14 @@
       "types": "./dist/link/link.d.ts",
       "default": "./dist/link/link.js"
     },
+    "./stack": {
+      "types": "./dist/stack/define.d.ts",
+      "default": "./dist/stack/define.js"
+    },
+    "./stack/class": {
+      "types": "./dist/stack/stack.d.ts",
+      "default": "./dist/stack/stack.js"
+    },
     "./tag": {
       "types": "./dist/tag/define.d.ts",
       "default": "./dist/tag/define.js"
@@ -91,6 +99,7 @@
       "default": "./dist/tag/tag.js"
     },
     "./styles/global.css": "./dist/styles/global.css",
+    "./styles/layout.css": "./dist/styles/layout.css",
     "./custom-elements.json": "./custom-elements.json",
     "./jsx": {
       "types": "./generated/jsx.d.ts"
@@ -117,7 +126,7 @@
     "build": "vite build && vite build -c vite.cdn.config.ts && tsc -p tsconfig.build.json",
     "codegen": "heliumui-codegen",
     "codegen:check": "heliumui-codegen --check",
-    "lint": "eslint . && stylelint \"src/**/*.styles.ts\" --allow-empty-input && publint --strict",
+    "lint": "eslint . && stylelint \"src/**/*.styles.ts\" \"src/styles/*.css\" --allow-empty-input && publint --strict",
     "test": "vitest run --root ../.. --passWithNoTests packages/components/",
     "typecheck": "tsc -p tsconfig.json"
   },

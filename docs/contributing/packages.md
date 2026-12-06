@@ -79,7 +79,7 @@ Turborepo's `test` task declares `coverage/**` as outputs. A package that writes
 `@heliumui/core`'s exports map is written by hand. `@heliumui/ui`'s is generated from the component list by `pnpm codegen` (P0-34, [codegen.md](codegen.md)); do not edit its `exports`, `sideEffects`, `files`, `customElements` or `web-types` fields.
 
 - `@heliumui/core`: `.` (`UiElement`, `KeyboardMap` types and the runtime modules), one subpath per module (`./announce`, `./define`, `./form-associated`, `./has-slot`, `./icons`, `./localize`, `./overlay`, `./position-fallback`, `./presence`, `./resize`, `./styles`), `./env`, `./package.json`. `sideEffects: false`. What each module does: [core.md](core.md).
-- `@heliumui/ui`: `.`, `./<name>` and `./<name>/class` per component, `./styles/global.css`, `./custom-elements.json`, `./jsx`, `./svelte`, the IDE data files and `./package.json`; see [codegen.md](codegen.md#exports-map).
+- `@heliumui/ui`: `.`, `./<name>` and `./<name>/class` per component, `./styles/global.css`, `./styles/layout.css`, `./custom-elements.json`, `./jsx`, `./svelte`, the IDE data files and `./package.json`; see [codegen.md](codegen.md#exports-map).
 
 ### Dev and production builds (`env`)
 

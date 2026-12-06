@@ -9,6 +9,7 @@ import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
 import type { UiLink } from '../dist/link/link.js';
+import type { UiStack } from '../dist/stack/stack.js';
 import type { UiTag } from '../dist/tag/tag.js';
 
 declare module 'svelte/elements' {
@@ -152,6 +153,18 @@ declare module 'svelte/elements' {
       /** The link goes to another site: shows the external-link icon and opens in a new tab unless
       `target` is set. */
       external?: UiLink['external'] | null;
+    };
+    'ui-stack': HTMLAttributes<UiStack> & {
+      /** Main axis. `row` follows the writing direction, so it mirrors in RTL. */
+      direction?: UiStack['direction'] | null;
+      /** Space between children. */
+      gap?: UiStack['gap'] | null;
+      /** Lets children wrap onto more lines when they do not fit. */
+      wrap?: UiStack['wrap'] | null;
+      /** Cross-axis alignment of the children. */
+      align?: UiStack['align'] | null;
+      /** Main-axis distribution of the children. `between` puts the free space between them. */
+      justify?: UiStack['justify'] | null;
     };
     'ui-tag': HTMLAttributes<UiTag> & {
       /** Tag size. */

@@ -143,6 +143,11 @@
       "values": []
     },
     {
+      "name": "--ui-stack-gap",
+      "description": "Space between children. Overrides `gap`.",
+      "values": []
+    },
+    {
       "name": "--ui-tag-bg",
       "description": "Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`.",
       "values": []

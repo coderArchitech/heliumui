@@ -7,6 +7,7 @@ import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
 import { UiLinkComponent } from './link';
+import { UiStackComponent } from './stack';
 import { UiTagComponent } from './tag';
 import { UiBooleanValueAccessor, UiTextValueAccessor } from './value-accessors';
 
@@ -18,6 +19,7 @@ export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
 export { UiLinkComponent } from './link';
+export { UiStackComponent } from './stack';
 export { UiTagComponent } from './tag';
 export { UiBooleanValueAccessor, UiTextValueAccessor } from './value-accessors';
 
@@ -31,6 +33,7 @@ export const UI_COMPONENTS = [
   UiIconButtonComponent,
   UiInputComponent,
   UiLinkComponent,
+  UiStackComponent,
   UiTagComponent,
 ] as const;
 
