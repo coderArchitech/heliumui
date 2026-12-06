@@ -111,7 +111,7 @@ Not covered here, left to `ui-dialog` and `ui-toast` (P1-24, P1-25): the referen
 
 - `lang`: nearest `lang` attribute walking up through shadow roots to their hosts, then `<html lang>` (also when the element is disconnected), then `en`. `dir`: `:dir(rtl)`, which already follows `dir` through shadow roots and resolves `dir="auto"`; if `:dir()` throws, it walks `dir` attributes the same way as `lang`.
 - `term(key, ...args)` is typed: function entries such as `selectedCount` require their arguments. Lookup is `de-CH` → `de` → `en`.
-- The `Translation` keys are the TDD's list plus `loading` (the button spinner's label). New built-in strings add a key here.
+- The `Translation` keys are the TDD's list plus `loading` (the button spinner's label), `opensInNewTab` (`ui-link`), `remove` (`ui-tag`) and `characterCount(count, max)` (`ui-textarea`). New built-in strings add a key here.
 - `date()` reads plain ISO dates (`2026-11-26`) as local dates. `new Date('2026-11-26')` would be UTC midnight and show the previous day west of UTC.
 - Formatters are cached per constructor, locale and options (`JSON.stringify`), never evicted. The key count is bounded by the locales and option sets a page uses.
 - One `MutationObserver` on `<html>` (`lang`, `dir`) exists only while at least one localised component is connected. A `lang` change on an element other than `<html>` is not observed; components pick it up on their next update (same limitation as the TDD).

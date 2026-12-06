@@ -709,6 +709,103 @@
       "references": []
     },
     {
+      "name": "ui-textarea",
+      "description": "A multi-line text field with a label, hint, inline validation, optional auto-resize and a\ncharacter count, associated with its form.\n---\n\n\n### **Events:**\n - **change** - Fires when the user commits a value (blur after editing). Not fired when `value` is set from code.\n- **input** - Fires on each user edit. Not fired when `value` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-textarea-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-textarea-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-textarea-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-textarea-max-height** - Largest block size `resize=\"auto\"` grows to before it scrolls. Defaults to `none`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **control** - The native `<textarea>`.\n- **hint** - The help text. Not rendered when there is none.\n- **count** - The character count. Rendered only with `maxlength`.\n- **error** - The validation message, a polite live region.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Visible label. Every textarea needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the field. The `hint` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "Control size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "placeholder",
+          "description": "Example of the expected value. Not a substitute for a label.",
+          "values": []
+        },
+        {
+          "name": "rows",
+          "description": "Visible text lines. With `resize=\"auto\"`, the smallest height.",
+          "values": []
+        },
+        {
+          "name": "resize",
+          "description": "`vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks\nwith the content, from `rows` up to `--ui-textarea-max-height`.",
+          "values": [
+            {
+              "name": "none"
+            },
+            {
+              "name": "vertical"
+            },
+            {
+              "name": "auto"
+            }
+          ]
+        },
+        {
+          "name": "minlength",
+          "description": "Minimum length, checked by constraint validation.",
+          "values": []
+        },
+        {
+          "name": "maxlength",
+          "description": "Maximum length. The user cannot type more, and a character count shows under the field.",
+          "values": []
+        },
+        {
+          "name": "autocomplete",
+          "description": "Autofill hint.",
+          "values": []
+        },
+        {
+          "name": "name",
+          "description": "Form field name. The value is submitted under it.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "The control must have a value to submit.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "The value cannot be edited. Read-only controls are not validated.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-theme",
       "description": "Applies a colour theme, density and brand to everything inside it, for example a dark\nsidebar in a light app or a tenant's brand preview in an admin screen.\n\nEach property reflects to the attribute the token CSS selects on (`data-ui-theme`,\n`data-ui-density`, `data-ui-brand`), and the token custom properties inherit into every\ncomponent below. In HTML, write those attributes: they work before the element is\ndefined, and on the server. A brand id needs its CSS, from `createBrandTheme()` and\n`adoptTheme()` in `@heliumui/tokens/brand`.\n\nThe element has no box of its own (`display: contents`), so it paints no background. Give\nthe content a surface (`background: var(--ui-color-surface-default)`) where the theme differs\nfrom its surroundings.\n---\n\n\n### **Slots:**\n - _default_ - The content to theme.",
       "attributes": [

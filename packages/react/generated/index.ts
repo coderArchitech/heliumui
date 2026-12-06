@@ -13,5 +13,6 @@ export { Progress } from './progress.js';
 export { Spinner } from './spinner.js';
 export { Stack } from './stack.js';
 export { Tag } from './tag.js';
+export { Textarea } from './textarea.js';
 export { Theme } from './theme.js';
 export { VisuallyHidden } from './visually-hidden.js';

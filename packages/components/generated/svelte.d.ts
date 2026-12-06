@@ -15,6 +15,7 @@ import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiTag } from '../dist/tag/tag.js';
+import type { UiTextarea } from '../dist/textarea/textarea.js';
 import type { UiTheme } from '../dist/theme/theme.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
@@ -217,6 +218,41 @@ declare module 'svelte/elements' {
       'onui-remove'?: (event: CustomEvent<void> & { currentTarget: UiTag }) => void;
       /** The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code. */
       'onui-change'?: (event: CustomEvent<TagChangeDetail> & { currentTarget: UiTag }) => void;
+    };
+    'ui-textarea': HTMLAttributes<UiTextarea> & {
+      /** Visible label. Every textarea needs one, from this attribute or the `label` slot. */
+      label?: UiTextarea['label'] | null;
+      /** Help text under the field. The `hint` slot takes rich content. */
+      hint?: UiTextarea['hint'] | null;
+      /** Control size. */
+      size?: UiTextarea['size'] | null;
+      /** Example of the expected value. Not a substitute for a label. */
+      placeholder?: UiTextarea['placeholder'] | null;
+      /** Visible text lines. With `resize="auto"`, the smallest height. */
+      rows?: UiTextarea['rows'] | null;
+      /** `vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks
+      with the content, from `rows` up to `--ui-textarea-max-height`. */
+      resize?: UiTextarea['resize'] | null;
+      /** Minimum length, checked by constraint validation. */
+      minlength?: UiTextarea['minlength'] | null;
+      /** Maximum length. The user cannot type more, and a character count shows under the field. */
+      maxlength?: UiTextarea['maxlength'] | null;
+      /** Autofill hint. */
+      autocomplete?: UiTextarea['autocomplete'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiTextarea['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiTextarea['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiTextarea['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiTextarea['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiTextarea['readonly'] | null;
+      /** Fires when the user commits a value (blur after editing). Not fired when `value` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiTextarea }) => void;
+      /** Fires on each user edit. Not fired when `value` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiTextarea }) => void;
     };
     'ui-theme': HTMLAttributes<UiTheme> & {
       /** Colour theme for the content. Unset: inherited from the page or an outer scope. */

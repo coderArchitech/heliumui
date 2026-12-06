@@ -82,7 +82,7 @@ The package has no side effects, and no module touches `window` or `document` at
 
 ## Size
 
-Lit plus the base modules the components share (element, forms, define, slots, glyphs, styles) is 6.98 kB min + brotli (budget 7 kB). Each other controller is its own budgeted entry: overlay 1.68 kB, localize 770 B (the bindings components import), position fallback 683 B, roving tabindex 896 B, typeahead 606 B, presence 534 B, resize 447 B, announce 420 B.
+Lit plus the base modules the components share (element, forms, define, slots, glyphs, styles) is 6.98 kB min + brotli (budget 7 kB). Each other controller is its own budgeted entry: overlay 1.68 kB, localize 796 B (the bindings components import), position fallback 683 B, roving tabindex 896 B, typeahead 606 B, presence 534 B, resize 447 B, announce 420 B.
 
 ## Links
 

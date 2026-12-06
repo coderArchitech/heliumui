@@ -22,9 +22,10 @@ export class UiBooleanValueAccessor extends UiValueAccessor<boolean> {
   protected readonly empty: boolean = false;
 }
 
-/** Reactive Forms and `ngModel` for `<ui-input>`: writes `value`, reads it on `input`. */
+/** Reactive Forms and `ngModel` for `<ui-input>`, `<ui-textarea>`: writes `value`, reads it on `input`. */
 @Directive({
-  selector: 'ui-input[formControlName],ui-input[formControl],ui-input[ngModel]',
+  selector:
+    'ui-input[formControlName],ui-input[formControl],ui-input[ngModel],ui-textarea[formControlName],ui-textarea[formControl],ui-textarea[ngModel]',
   standalone: true,
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UiTextValueAccessor), multi: true },

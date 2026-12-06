@@ -36,3 +36,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0014](0014-ui-visually-hidden.md) | `ui-visually-hidden` | accepted |
 | [RFC-0015](0015-ui-theme.md) | `ui-theme` | accepted |
 | [RFC-0016](0016-ui-field.md) | `ui-field` | accepted |
+| [RFC-0017](0017-ui-textarea.md) | `ui-textarea` | accepted |

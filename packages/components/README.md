@@ -67,6 +67,7 @@ The autoloader loads `cdn/components/<name>.js` the first time a tag appears. `<
 | `<ui-spinner>` | experimental | `size` (`sm`, `md` default, `lg`), `label` (default: translated "Loading") | – | – | 468 B |
 | `<ui-stack>` | experimental | `direction` (`column` default, `row`), `gap` (`none`, `sm`, `md` default, `lg`), `wrap`, `align`, `justify` | – | default | 457 B |
 | `<ui-tag>` | experimental | `size`, `removable`, `selectable`, `selected`, `disabled` | `ui-remove`, `ui-change` (`{ selected }`, cancelable) | default | 1.19 kB |
+| `<ui-textarea>` | experimental | `label`, `hint`, `size`, `placeholder`, `rows`, `resize` (`vertical`, `none`, `auto`), `minlength`, `maxlength` (adds a count), `autocomplete`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.75 kB |
 | `<ui-theme>` | experimental | `data-ui-theme` (`light`, `dark`, `high-contrast`), `data-ui-density` (`compact`, `comfortable`, `spacious`), `data-ui-brand` (properties `theme`, `density`, `brand`) | – | default | 282 B |
 | `<ui-visually-hidden>` | experimental | – (content shown while focus is inside) | – | default | 232 B |
 

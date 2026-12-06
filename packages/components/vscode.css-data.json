@@ -226,6 +226,26 @@
       "name": "--ui-tag-radius",
       "description": "Corner radius. Defaults to `--ui-radius-full`.",
       "values": []
+    },
+    {
+      "name": "--ui-textarea-radius",
+      "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-textarea-bg",
+      "description": "Field background. Defaults to `--ui-color-control-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-textarea-border-color",
+      "description": "Field border colour. Defaults to `--ui-color-border-default`.",
+      "values": []
+    },
+    {
+      "name": "--ui-textarea-max-height",
+      "description": "Largest block size `resize=\"auto\"` grows to before it scrolls. Defaults to `none`.",
+      "values": []
     }
   ],
   "pseudoElements": [
@@ -360,6 +380,26 @@
     {
       "name": "::part(icon)",
       "description": "The remove `<button>`. Rendered only with `removable`."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The `<label>`."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<textarea>`."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(count)",
+      "description": "The character count. Rendered only with `maxlength`."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
     }
   ]
 }

@@ -18,6 +18,8 @@ export interface Translation {
   $code: string;
   /** Writing direction of the language. */
   $dir: 'ltr' | 'rtl';
+  /** Character counter of a text field with a maximum length (`ui-textarea`). */
+  characterCount: (count: number, max: number) => string;
   close: string;
   clearEntry: string;
   loading: string;
@@ -43,6 +45,7 @@ export type TranslationArgs<K extends TranslationKey> = Translation[K] extends (
 export const en: Translation = {
   $code: 'en',
   $dir: 'ltr',
+  characterCount: (count, max) => `${count} of ${max} characters`,
   close: 'Close',
   clearEntry: 'Clear entry',
   loading: 'Loading',

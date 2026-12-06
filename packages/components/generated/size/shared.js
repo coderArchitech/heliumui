@@ -16,10 +16,11 @@ export {
   spinner as m4_spinner,
 } from '@heliumui/core/icons';
 export { LocalizeController as m5_LocalizeController, en as m5_en } from '@heliumui/core/localize';
-export { focusRing as m6_focusRing } from '@heliumui/core/styles';
+export { ResizeController as m6_ResizeController } from '@heliumui/core/resize';
+export { focusRing as m7_focusRing } from '@heliumui/core/styles';
 export {
-  css as m7_css,
-  html as m7_html,
-  isServer as m7_isServer,
-  nothing as m7_nothing,
+  css as m8_css,
+  html as m8_html,
+  isServer as m8_isServer,
+  nothing as m8_nothing,
 } from 'lit';

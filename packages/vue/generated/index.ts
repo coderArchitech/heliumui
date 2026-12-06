@@ -14,13 +14,16 @@ import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
 import type { UiTag as UiTagElement, TagChangeDetail } from '@heliumui/ui/tag';
+import type { UiTextarea as UiTextareaElement } from '@heliumui/ui/textarea';
 import type { UiTheme as UiThemeElement } from '@heliumui/ui/theme';
 import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/visually-hidden';
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiInput } from './UiInput.js';
+import { UiTextarea } from './UiTextarea.js';
 
 export { UiCheckbox };
 export { UiInput };
+export { UiTextarea };
 
 declare module 'vue' {
   interface GlobalComponents {
@@ -28,6 +31,8 @@ declare module 'vue' {
     UiCheckbox: typeof UiCheckbox;
     /** `v-model` wrapper for `<ui-input>`. */
     UiInput: typeof UiInput;
+    /** `v-model` wrapper for `<ui-textarea>`. */
+    UiTextarea: typeof UiTextarea;
     /** A small status or count marker: short text ("Draft", "Overdue"), a number (`count`, capped at `max` as "99+") or a dot (`dot`). It is static text, not a control. `label` replaces what screen readers hear ("3 unread messages" for a count of 3); the visual content is then hidden from them. A `dot` has no text, so it needs `label`. */
     'ui-badge': UiElementType<
       UiBadgeElement,
@@ -117,6 +122,29 @@ declare module 'vue' {
       {
         'ui-change': CustomEvent<TagChangeDetail> & { currentTarget: UiTagElement };
         'ui-remove': CustomEvent<void> & { currentTarget: UiTagElement };
+      }
+    >;
+    /** A multi-line text field with a label, hint, inline validation, optional auto-resize and a character count, associated with its form. */
+    'ui-textarea': UiElementType<
+      UiTextareaElement,
+      | 'label'
+      | 'hint'
+      | 'size'
+      | 'placeholder'
+      | 'rows'
+      | 'resize'
+      | 'minlength'
+      | 'maxlength'
+      | 'autocomplete'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiTextareaElement };
+        input: Event & { currentTarget: UiTextareaElement };
       }
     >;
     /** Applies a colour theme, density and brand to everything inside it, for example a dark sidebar in a light app or a tenant's brand preview in an admin screen. Each property reflects to the attribute the token CSS selects on (`data-ui-theme`, `data-ui-density`, `data-ui-brand`), and the token custom properties inherit into every component below. In HTML, write those attributes: they work before the element is defined, and on the server. A brand id needs its CSS, from `createBrandTheme()` and `adoptTheme()` in `@heliumui/tokens/brand`. The element has no box of its own (`display: contents`), so it paints no background. Give the content a surface (`background: var(--ui-color-surface-default)`) where the theme differs from its surroundings. */

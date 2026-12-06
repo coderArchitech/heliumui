@@ -130,6 +130,14 @@
       "types": "./dist/tag/tag.d.ts",
       "default": "./dist/tag/tag.js"
     },
+    "./textarea": {
+      "types": "./dist/textarea/define.d.ts",
+      "default": "./dist/textarea/define.js"
+    },
+    "./textarea/class": {
+      "types": "./dist/textarea/textarea.d.ts",
+      "default": "./dist/textarea/textarea.js"
+    },
     "./theme": {
       "types": "./dist/theme/define.d.ts",
       "default": "./dist/theme/define.js"

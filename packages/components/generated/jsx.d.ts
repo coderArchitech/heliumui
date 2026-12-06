@@ -20,6 +20,7 @@ import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { tagKeyboard, UiTag, TagChangeDetail } from '../dist/tag/tag.js';
+import type { UiTextarea } from '../dist/textarea/textarea.js';
 import type { UiTheme } from '../dist/theme/theme.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
@@ -598,6 +599,88 @@ export type UiTagSolidJsProps = {
   'on:ui-remove'?: ((e: CustomEvent<void>) => void) | undefined;
   /** The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code. */
   'on:ui-change'?: ((e: CustomEvent<TagChangeDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiTextareaProps = {
+  /** Visible label. Every textarea needs one, from this attribute or the `label` slot. */
+  label?: UiTextarea['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  hint?: UiTextarea['hint'] | undefined;
+  /** Control size. */
+  size?: UiTextarea['size'] | undefined;
+  /** Example of the expected value. Not a substitute for a label. */
+  placeholder?: UiTextarea['placeholder'] | undefined;
+  /** Visible text lines. With `resize="auto"`, the smallest height. */
+  rows?: UiTextarea['rows'] | undefined;
+  /** `vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks
+with the content, from `rows` up to `--ui-textarea-max-height`. */
+  resize?: UiTextarea['resize'] | undefined;
+  /** Minimum length, checked by constraint validation. */
+  minlength?: UiTextarea['minlength'] | undefined;
+  /** Maximum length. The user cannot type more, and a character count shows under the field. */
+  maxlength?: UiTextarea['maxlength'] | undefined;
+  /** Autofill hint. */
+  autocomplete?: UiTextarea['autocomplete'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiTextarea['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiTextarea['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiTextarea['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiTextarea['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiTextarea['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiTextarea['readonly'] | undefined;
+
+  /** Fires when the user commits a value (blur after editing). Not fired when `value` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+  /** Fires on each user edit. Not fired when `value` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+};
+
+export type UiTextareaSolidJsProps = {
+  /** Visible label. Every textarea needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiTextarea['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  'prop:hint'?: UiTextarea['hint'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiTextarea['size'] | undefined;
+  /** Example of the expected value. Not a substitute for a label. */
+  'prop:placeholder'?: UiTextarea['placeholder'] | undefined;
+  /** Visible text lines. With `resize="auto"`, the smallest height. */
+  'prop:rows'?: UiTextarea['rows'] | undefined;
+  /** `vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks
+with the content, from `rows` up to `--ui-textarea-max-height`. */
+  'prop:resize'?: UiTextarea['resize'] | undefined;
+  /** Minimum length, checked by constraint validation. */
+  'prop:minlength'?: UiTextarea['minlength'] | undefined;
+  /** Maximum length. The user cannot type more, and a character count shows under the field. */
+  'prop:maxlength'?: UiTextarea['maxlength'] | undefined;
+  /** Autofill hint. */
+  'prop:autocomplete'?: UiTextarea['autocomplete'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiTextarea['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiTextarea['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiTextarea['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiTextarea['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiTextarea['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiTextarea['readonly'] | undefined;
+  /** Fires when the user commits a value (blur after editing). Not fired when `value` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
+  /** Fires on each user edit. Not fired when `value` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1271,6 +1354,84 @@ export type CustomElements = {
    * - `icon`: The remove `<button>`. Rendered only with `removable`.
    */
   'ui-tag': Partial<UiTagProps & BaseProps<UiTag> & BaseEvents>;
+
+  /**
+   * A multi-line text field with a label, hint, inline validation, optional auto-resize and a
+   * character count, associated with its form.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every textarea needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `size`: Control size.
+   * - `placeholder`: Example of the expected value. Not a substitute for a label.
+   * - `rows`: Visible text lines. With `resize="auto"`, the smallest height.
+   * - `resize`: `vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks
+   * with the content, from `rows` up to `--ui-textarea-max-height`.
+   * - `minlength`: Minimum length, checked by constraint validation.
+   * - `maxlength`: Maximum length. The user cannot type more, and a character count shows under the field.
+   * - `autocomplete`: Autofill hint.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fires when the user commits a value (blur after editing). Not fired when `value` is set from code.
+   * - `input`: Fires on each user edit. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-textarea-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-textarea-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-textarea-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-textarea-max-height`: Largest block size `resize="auto"` grows to before it scrolls. Defaults to `none`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `control`: The native `<textarea>`.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `count`: The character count. Rendered only with `maxlength`.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: The value is invalid and the user has left the field or tried to submit.
+   */
+  'ui-textarea': Partial<UiTextareaProps & BaseProps<UiTextarea> & BaseEvents>;
 
   /**
    * Applies a colour theme, density and brand to everything inside it, for example a dark
@@ -1949,6 +2110,86 @@ export type CustomElementsSolidJs = {
   'ui-tag': Partial<UiTagProps & UiTagSolidJsProps & BaseProps<UiTag> & BaseEvents>;
 
   /**
+   * A multi-line text field with a label, hint, inline validation, optional auto-resize and a
+   * character count, associated with its form.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every textarea needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `size`: Control size.
+   * - `placeholder`: Example of the expected value. Not a substitute for a label.
+   * - `rows`: Visible text lines. With `resize="auto"`, the smallest height.
+   * - `resize`: `vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks
+   * with the content, from `rows` up to `--ui-textarea-max-height`.
+   * - `minlength`: Minimum length, checked by constraint validation.
+   * - `maxlength`: Maximum length. The user cannot type more, and a character count shows under the field.
+   * - `autocomplete`: Autofill hint.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fires when the user commits a value (blur after editing). Not fired when `value` is set from code.
+   * - `input`: Fires on each user edit. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-textarea-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-textarea-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-textarea-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-textarea-max-height`: Largest block size `resize="auto"` grows to before it scrolls. Defaults to `none`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `control`: The native `<textarea>`.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `count`: The character count. Rendered only with `maxlength`.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: The value is invalid and the user has left the field or tried to submit.
+   */
+  'ui-textarea': Partial<
+    UiTextareaProps & UiTextareaSolidJsProps & BaseProps<UiTextarea> & BaseEvents
+  >;
+
+  /**
    * Applies a colour theme, density and brand to everything inside it, for example a dark
    * sidebar in a light app or a tenant's brand preview in an admin screen.
    *
@@ -2088,6 +2329,14 @@ export type CustomCssProperties = {
   '--ui-tag-border-color'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-full`. */
   '--ui-tag-radius'?: string | undefined;
+  /** Corner radius of the field. Defaults to `--ui-radius-control`. */
+  '--ui-textarea-radius'?: string | undefined;
+  /** Field background. Defaults to `--ui-color-control-bg`. */
+  '--ui-textarea-bg'?: string | undefined;
+  /** Field border colour. Defaults to `--ui-color-border-default`. */
+  '--ui-textarea-border-color'?: string | undefined;
+  /** Largest block size `resize="auto"` grows to before it scrolls. Defaults to `none`. */
+  '--ui-textarea-max-height'?: string | undefined;
 };
 
 declare module 'react' {
