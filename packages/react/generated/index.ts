@@ -8,5 +8,6 @@ export { Icon } from './icon.js';
 export { IconButton } from './icon-button.js';
 export { Input } from './input.js';
 export { Link } from './link.js';
+export { Spinner } from './spinner.js';
 export { Stack } from './stack.js';
 export { Tag } from './tag.js';

@@ -15,6 +15,7 @@ import type {
 } from '../dist/icon/icon.js';
 import type { inputKeyboard, UiInput } from '../dist/input/input.js';
 import type { linkKeyboard, UiLink } from '../dist/link/link.js';
+import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { tagKeyboard, UiTag, TagChangeDetail } from '../dist/tag/tag.js';
 
@@ -449,6 +450,25 @@ tells screen readers that the link opens in a new tab. */
   /** The link goes to another site: shows the external-link icon and opens in a new tab unless
 `target` is set. */
   'prop:external'?: UiLink['external'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSpinnerProps = {
+  /** Spinner size. */
+  size?: UiSpinner['size'] | undefined;
+  /** What screen readers hear, for example "Loading invoices". Defaults to the translated "Loading". */
+  label?: UiSpinner['label'] | undefined;
+};
+
+export type UiSpinnerSolidJsProps = {
+  /** Spinner size. */
+  'prop:size'?: UiSpinner['size'] | undefined;
+  /** What screen readers hear, for example "Loading invoices". Defaults to the translated "Loading". */
+  'prop:label'?: UiSpinner['label'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -952,6 +972,29 @@ export type CustomElements = {
    * - `icon`: Wrapper around the external-link icon. Rendered only with `external`.
    */
   'ui-link': Partial<UiLinkProps & BaseProps<UiLink> & BaseEvents>;
+
+  /**
+   * A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers
+   * announce it as a busy progress bar named "Loading" (translated), or `label`.
+   *
+   * Use `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a
+   * button's own action.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `size`: Spinner size.
+   * - `label`: What screen readers hear, for example "Loading invoices". Defaults to the translated "Loading".
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-spinner-color`: Colour of the arc. Defaults to the text colour (`currentColor`). (default: `undefined`)
+   * - `--ui-spinner-size`: Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. (default: `undefined`)
+   */
+  'ui-spinner': Partial<UiSpinnerProps & BaseProps<UiSpinner> & BaseEvents>;
 
   /**
    * Lays out its children in a column or a row with a token gap, optional wrapping and
@@ -1467,6 +1510,29 @@ export type CustomElementsSolidJs = {
   'ui-link': Partial<UiLinkProps & UiLinkSolidJsProps & BaseProps<UiLink> & BaseEvents>;
 
   /**
+   * A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers
+   * announce it as a busy progress bar named "Loading" (translated), or `label`.
+   *
+   * Use `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a
+   * button's own action.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `size`: Spinner size.
+   * - `label`: What screen readers hear, for example "Loading invoices". Defaults to the translated "Loading".
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-spinner-color`: Colour of the arc. Defaults to the text colour (`currentColor`). (default: `undefined`)
+   * - `--ui-spinner-size`: Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. (default: `undefined`)
+   */
+  'ui-spinner': Partial<UiSpinnerProps & UiSpinnerSolidJsProps & BaseProps<UiSpinner> & BaseEvents>;
+
+  /**
    * Lays out its children in a column or a row with a token gap, optional wrapping and
    * alignment. It is a flex container with no semantics of its own.
    *
@@ -1616,6 +1682,10 @@ export type CustomCssProperties = {
   '--ui-link-color'?: string | undefined;
   /** Text colour on hover. Defaults to `--ui-color-text-link-hover`. */
   '--ui-link-color-hover'?: string | undefined;
+  /** Colour of the arc. Defaults to the text colour (`currentColor`). */
+  '--ui-spinner-color'?: string | undefined;
+  /** Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. */
+  '--ui-spinner-size'?: string | undefined;
   /** Space between children. Overrides `gap`. */
   '--ui-stack-gap'?: string | undefined;
   /** Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. */

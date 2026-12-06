@@ -510,6 +510,33 @@
       "references": []
     },
     {
+      "name": "ui-spinner",
+      "description": "A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers\nannounce it as a busy progress bar named \"Loading\" (translated), or `label`.\n\nUse `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a\nbutton's own action.\n---\n\n\n### **CSS Properties:**\n - **--ui-spinner-color** - Colour of the arc. Defaults to the text colour (`currentColor`). _(default: undefined)_\n- **--ui-spinner-size** - Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. _(default: undefined)_",
+      "attributes": [
+        {
+          "name": "size",
+          "description": "Spinner size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": "What screen readers hear, for example \"Loading invoices\". Defaults to the translated \"Loading\".",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-stack",
       "description": "Lays out its children in a column or a row with a token gap, optional wrapping and\nalignment. It is a flex container with no semantics of its own.\n\nThe same layout is available without JavaScript as CSS classes in\n`@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`,\n`ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and\n`ui-stack-justify-{start|center|end|between}`.\n---\n\n\n### **Slots:**\n - _default_ - The children to lay out. Each one is a flex item.\n\n### **CSS Properties:**\n - **--ui-stack-gap** - Space between children. Overrides `gap`. _(default: undefined)_",
       "attributes": [

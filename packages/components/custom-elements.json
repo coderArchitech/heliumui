@@ -3190,6 +3190,131 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/spinner/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/spinner/spinner.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-spinner",
+          "declaration": {
+            "name": "UiSpinner",
+            "module": "src/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/spinner/spinner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers\nannounce it as a busy progress bar named \"Loading\" (translated), or `label`.\n\nUse `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a\nbutton's own action.",
+          "name": "UiSpinner",
+          "cssProperties": [
+            {
+              "description": "Colour of the arc. Defaults to the text colour (`currentColor`).",
+              "name": "--ui-spinner-color"
+            },
+            {
+              "description": "Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`.",
+              "name": "--ui-spinner-size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "default": "'md'",
+              "description": "Spinner size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What screen readers hear, for example \"Loading invoices\". Defaults to the translated \"Loading\".",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "SpinnerSize"
+              },
+              "default": "'md'",
+              "description": "Spinner size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What screen readers hear, for example \"Loading invoices\". Defaults to the translated \"Loading\".",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-spinner",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: inline-flex; inline-size: var(--ui-icon-size-md); block-size: var(--ui-icon-size-md)"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiSpinner",
+          "declaration": {
+            "name": "UiSpinner",
+            "module": "src/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/stack/define.ts",
       "declarations": [],
       "exports": [

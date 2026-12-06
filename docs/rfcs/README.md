@@ -31,3 +31,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0009](0009-ui-divider.md) | `ui-divider` | accepted |
 | [RFC-0010](0010-ui-stack.md) | `ui-stack` | accepted |
 | [RFC-0011](0011-ui-card.md) | `ui-card` | accepted |
+| [RFC-0012](0012-ui-spinner.md) | `ui-spinner` | accepted |

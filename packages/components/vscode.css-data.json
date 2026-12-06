@@ -168,6 +168,16 @@
       "values": []
     },
     {
+      "name": "--ui-spinner-color",
+      "description": "Colour of the arc. Defaults to the text colour (`currentColor`).",
+      "values": []
+    },
+    {
+      "name": "--ui-spinner-size",
+      "description": "Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`.",
+      "values": []
+    },
+    {
       "name": "--ui-stack-gap",
       "description": "Space between children. Overrides `gap`.",
       "values": []

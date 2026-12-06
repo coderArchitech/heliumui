@@ -90,6 +90,14 @@
       "types": "./dist/link/link.d.ts",
       "default": "./dist/link/link.js"
     },
+    "./spinner": {
+      "types": "./dist/spinner/define.d.ts",
+      "default": "./dist/spinner/define.js"
+    },
+    "./spinner/class": {
+      "types": "./dist/spinner/spinner.d.ts",
+      "default": "./dist/spinner/spinner.js"
+    },
     "./stack": {
       "types": "./dist/stack/define.d.ts",
       "default": "./dist/stack/define.js"
