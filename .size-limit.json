@@ -58,6 +58,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-card (incremental, simple)",
+    "path": "packages/components/dist/card/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-checkbox (incremental, medium)",
     "path": "packages/components/dist/checkbox/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

@@ -255,6 +255,53 @@
           }
         },
         {
+          "name": "ui-card",
+          "description": "A surface that groups related content: optional media at the top, a header, a body and a\nfooter. Empty sections are not rendered.\n\nWith `href` the whole card is a link (the \"block link\" pattern): the header content\nbecomes a native link that names it, and a click anywhere on the card follows the link.\nPut other controls in the footer, which stays clickable on its own.\n\n---\n\n\n### **Slots:**\n - _default_ - The body content.\n- **media** - An image or video shown edge to edge at the top.\n- **header** - The title, usually a heading. Names the link of a card with `href`.\n- **footer** - Actions and meta information at the bottom. Stays clickable in a card with `href`.\n\n### **CSS Properties:**\n - **--ui-card-bg** - Background. Defaults to `--ui-color-surface-raised`. _(default: undefined)_\n- **--ui-card-border-color** - Border colour. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-card-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n- **--ui-card-padding** - Space inside each section. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n- **--ui-card-shadow** - Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover. _(default: undefined)_\n\n### **CSS Parts:**\n - **header** - Wrapper around the header. Hidden when empty.\n- **body** - Wrapper around the body. Hidden when empty.\n- **footer** - Wrapper around the footer. Hidden when empty.\n- **control** - The native link of a card with `href`, around the header content.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "href",
+              "description": "Makes the whole card a link to this URL, named by the header content.",
+              "value": {
+                "type": "string | undefined"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The body content."
+            },
+            {
+              "name": "media",
+              "description": "An image or video shown edge to edge at the top."
+            },
+            {
+              "name": "header",
+              "description": "The title, usually a heading. Names the link of a card with `href`."
+            },
+            {
+              "name": "footer",
+              "description": "Actions and meta information at the bottom. Stays clickable in a card with `href`."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "href",
+                "description": "Makes the whole card a link to this URL, named by the header content.",
+                "type": "string | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiCard",
+            "module": "@heliumui/ui/card"
+          }
+        },
+        {
           "name": "ui-checkbox",
           "description": "A checkbox for a single on/off choice, associated with its form, with an indeterminate state.\n\n---\n\n\n### **Events:**\n - **change** - Fires when the user toggles the box. Not fired when `checked` is set from code.\n- **input** - Fires when the user toggles the box. Not fired when `checked` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-checkbox-size** - Size of the box. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n- **--ui-checkbox-radius** - Corner radius of the box. Defaults to `--ui-radius-sm`. _(default: undefined)_\n- **--ui-checkbox-checked-bg** - Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<input type=\"checkbox\">`, drawn as the box.\n- **label** - The label text.\n- **icon** - The check or dash glyph inside the box.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
           "doc-url": "",
@@ -1260,6 +1307,26 @@
           "description": "Danger text colour. Defaults to `--ui-color-action-danger-fg`."
         },
         {
+          "name": "--ui-card-bg",
+          "description": "Background. Defaults to `--ui-color-surface-raised`."
+        },
+        {
+          "name": "--ui-card-border-color",
+          "description": "Border colour. Defaults to `--ui-color-border-subtle`."
+        },
+        {
+          "name": "--ui-card-radius",
+          "description": "Corner radius. Defaults to `--ui-radius-surface`."
+        },
+        {
+          "name": "--ui-card-padding",
+          "description": "Space inside each section. Defaults to `--ui-space-inset-md`."
+        },
+        {
+          "name": "--ui-card-shadow",
+          "description": "Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover."
+        },
+        {
           "name": "--ui-checkbox-size",
           "description": "Size of the box. Defaults to the size's `--ui-icon-size-*`."
         },
@@ -1360,6 +1427,22 @@
         {
           "name": "part(suffix)",
           "description": "Wrapper around the suffix slot. Not rendered when the slot is empty."
+        },
+        {
+          "name": "part(header)",
+          "description": "Wrapper around the header. Hidden when empty."
+        },
+        {
+          "name": "part(body)",
+          "description": "Wrapper around the body. Hidden when empty."
+        },
+        {
+          "name": "part(footer)",
+          "description": "Wrapper around the footer. Hidden when empty."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native link of a card with `href`, around the header content."
         },
         {
           "name": "part(control)",

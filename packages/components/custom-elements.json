@@ -672,6 +672,148 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/card/card.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A surface that groups related content: optional media at the top, a header, a body and a\nfooter. Empty sections are not rendered.\n\nWith `href` the whole card is a link (the \"block link\" pattern): the header content\nbecomes a native link that names it, and a click anywhere on the card follows the link.\nPut other controls in the footer, which stays clickable on its own.",
+          "name": "UiCard",
+          "cssProperties": [
+            {
+              "description": "Background. Defaults to `--ui-color-surface-raised`.",
+              "name": "--ui-card-bg"
+            },
+            {
+              "description": "Border colour. Defaults to `--ui-color-border-subtle`.",
+              "name": "--ui-card-border-color"
+            },
+            {
+              "description": "Corner radius. Defaults to `--ui-radius-surface`.",
+              "name": "--ui-card-radius"
+            },
+            {
+              "description": "Space inside each section. Defaults to `--ui-space-inset-md`.",
+              "name": "--ui-card-padding"
+            },
+            {
+              "description": "Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover.",
+              "name": "--ui-card-shadow"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wrapper around the header. Hidden when empty.",
+              "name": "header"
+            },
+            {
+              "description": "Wrapper around the body. Hidden when empty.",
+              "name": "body"
+            },
+            {
+              "description": "Wrapper around the footer. Hidden when empty.",
+              "name": "footer"
+            },
+            {
+              "description": "The native link of a card with `href`, around the header content.",
+              "name": "control"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The body content.",
+              "name": ""
+            },
+            {
+              "description": "An image or video shown edge to edge at the top.",
+              "name": "media"
+            },
+            {
+              "description": "The title, usually a heading. Names the link of a card with `href`.",
+              "name": "header"
+            },
+            {
+              "description": "Actions and meta information at the bottom. Stays clickable in a card with `href`.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Makes the whole card a link to this URL, named by the header content.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['media', 'header', '[default]', 'footer'])"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Makes the whole card a link to this URL, named by the header content.",
+              "fieldName": "href"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-card",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: flex; flex-direction: column"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiCard",
+          "declaration": {
+            "name": "UiCard",
+            "module": "src/card/card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/card/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/card/card.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-card",
+          "declaration": {
+            "name": "UiCard",
+            "module": "src/card/card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/checkbox/checkbox.ts",
       "declarations": [
         {

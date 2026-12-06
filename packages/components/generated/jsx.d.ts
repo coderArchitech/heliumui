@@ -2,6 +2,7 @@
 
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
+import type { UiCard } from '../dist/card/card.js';
 import type { checkboxKeyboard, UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiDivider } from '../dist/divider/divider.js';
 import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
@@ -165,6 +166,21 @@ screen-reader users keep their place. */
   'prop:href'?: UiButton['href'] | undefined;
   /** Where to open `href`. `_blank` adds `rel="noopener noreferrer"`. */
   'prop:target'?: UiButton['target'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiCardProps = {
+  /** Makes the whole card a link to this URL, named by the header content. */
+  href?: UiCard['href'] | undefined;
+};
+
+export type UiCardSolidJsProps = {
+  /** Makes the whole card a link to this URL, named by the header content. */
+  'prop:href'?: UiCard['href'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -597,6 +613,50 @@ export type CustomElements = {
    * - `suffix`: Wrapper around the suffix slot. Not rendered when the slot is empty.
    */
   'ui-button': Partial<UiButtonProps & BaseProps<UiButton> & BaseEvents>;
+
+  /**
+   * A surface that groups related content: optional media at the top, a header, a body and a
+   * footer. Empty sections are not rendered.
+   *
+   * With `href` the whole card is a link (the "block link" pattern): the header content
+   * becomes a native link that names it, and a click anywhere on the card follows the link.
+   * Put other controls in the footer, which stays clickable on its own.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `href`: Makes the whole card a link to this URL, named by the header content.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The body content.
+   * - `media`: An image or video shown edge to edge at the top.
+   * - `header`: The title, usually a heading. Names the link of a card with `href`.
+   * - `footer`: Actions and meta information at the bottom. Stays clickable in a card with `href`.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-card-bg`: Background. Defaults to `--ui-color-surface-raised`. (default: `undefined`)
+   * - `--ui-card-border-color`: Border colour. Defaults to `--ui-color-border-subtle`. (default: `undefined`)
+   * - `--ui-card-radius`: Corner radius. Defaults to `--ui-radius-surface`. (default: `undefined`)
+   * - `--ui-card-padding`: Space inside each section. Defaults to `--ui-space-inset-md`. (default: `undefined`)
+   * - `--ui-card-shadow`: Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `header`: Wrapper around the header. Hidden when empty.
+   * - `body`: Wrapper around the body. Hidden when empty.
+   * - `footer`: Wrapper around the footer. Hidden when empty.
+   * - `control`: The native link of a card with `href`, around the header content.
+   */
+  'ui-card': Partial<UiCardProps & BaseProps<UiCard> & BaseEvents>;
 
   /**
    * A checkbox for a single on/off choice, associated with its form, with an indeterminate state.
@@ -1064,6 +1124,50 @@ export type CustomElementsSolidJs = {
   'ui-button': Partial<UiButtonProps & UiButtonSolidJsProps & BaseProps<UiButton> & BaseEvents>;
 
   /**
+   * A surface that groups related content: optional media at the top, a header, a body and a
+   * footer. Empty sections are not rendered.
+   *
+   * With `href` the whole card is a link (the "block link" pattern): the header content
+   * becomes a native link that names it, and a click anywhere on the card follows the link.
+   * Put other controls in the footer, which stays clickable on its own.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `href`: Makes the whole card a link to this URL, named by the header content.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The body content.
+   * - `media`: An image or video shown edge to edge at the top.
+   * - `header`: The title, usually a heading. Names the link of a card with `href`.
+   * - `footer`: Actions and meta information at the bottom. Stays clickable in a card with `href`.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-card-bg`: Background. Defaults to `--ui-color-surface-raised`. (default: `undefined`)
+   * - `--ui-card-border-color`: Border colour. Defaults to `--ui-color-border-subtle`. (default: `undefined`)
+   * - `--ui-card-radius`: Corner radius. Defaults to `--ui-radius-surface`. (default: `undefined`)
+   * - `--ui-card-padding`: Space inside each section. Defaults to `--ui-space-inset-md`. (default: `undefined`)
+   * - `--ui-card-shadow`: Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `header`: Wrapper around the header. Hidden when empty.
+   * - `body`: Wrapper around the body. Hidden when empty.
+   * - `footer`: Wrapper around the footer. Hidden when empty.
+   * - `control`: The native link of a card with `href`, around the header content.
+   */
+  'ui-card': Partial<UiCardProps & UiCardSolidJsProps & BaseProps<UiCard> & BaseEvents>;
+
+  /**
    * A checkbox for a single on/off choice, associated with its form, with an indeterminate state.
    *
    * ## Attributes & Properties
@@ -1470,6 +1574,16 @@ export type CustomCssProperties = {
   '--ui-button-danger-bg'?: string | undefined;
   /** Danger text colour. Defaults to `--ui-color-action-danger-fg`. */
   '--ui-button-danger-fg'?: string | undefined;
+  /** Background. Defaults to `--ui-color-surface-raised`. */
+  '--ui-card-bg'?: string | undefined;
+  /** Border colour. Defaults to `--ui-color-border-subtle`. */
+  '--ui-card-border-color'?: string | undefined;
+  /** Corner radius. Defaults to `--ui-radius-surface`. */
+  '--ui-card-radius'?: string | undefined;
+  /** Space inside each section. Defaults to `--ui-space-inset-md`. */
+  '--ui-card-padding'?: string | undefined;
+  /** Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover. */
+  '--ui-card-shadow'?: string | undefined;
   /** Size of the box. Defaults to the size's `--ui-icon-size-*`. */
   '--ui-checkbox-size'?: string | undefined;
   /** Corner radius of the box. Defaults to `--ui-radius-sm`. */

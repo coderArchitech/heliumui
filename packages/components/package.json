@@ -34,6 +34,14 @@
       "types": "./dist/button/button.d.ts",
       "default": "./dist/button/button.js"
     },
+    "./card": {
+      "types": "./dist/card/define.d.ts",
+      "default": "./dist/card/define.js"
+    },
+    "./card/class": {
+      "types": "./dist/card/card.d.ts",
+      "default": "./dist/card/card.js"
+    },
     "./checkbox": {
       "types": "./dist/checkbox/define.d.ts",
       "default": "./dist/checkbox/define.js"

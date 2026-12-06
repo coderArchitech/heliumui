@@ -63,6 +63,31 @@
       "values": []
     },
     {
+      "name": "--ui-card-bg",
+      "description": "Background. Defaults to `--ui-color-surface-raised`.",
+      "values": []
+    },
+    {
+      "name": "--ui-card-border-color",
+      "description": "Border colour. Defaults to `--ui-color-border-subtle`.",
+      "values": []
+    },
+    {
+      "name": "--ui-card-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-surface`.",
+      "values": []
+    },
+    {
+      "name": "--ui-card-padding",
+      "description": "Space inside each section. Defaults to `--ui-space-inset-md`.",
+      "values": []
+    },
+    {
+      "name": "--ui-card-shadow",
+      "description": "Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover.",
+      "values": []
+    },
+    {
       "name": "--ui-checkbox-size",
       "description": "Size of the box. Defaults to the size's `--ui-icon-size-*`.",
       "values": []
@@ -184,6 +209,22 @@
     {
       "name": "::part(suffix)",
       "description": "Wrapper around the suffix slot. Not rendered when the slot is empty."
+    },
+    {
+      "name": "::part(header)",
+      "description": "Wrapper around the header. Hidden when empty."
+    },
+    {
+      "name": "::part(body)",
+      "description": "Wrapper around the body. Hidden when empty."
+    },
+    {
+      "name": "::part(footer)",
+      "description": "Wrapper around the footer. Hidden when empty."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native link of a card with `href`, around the header content."
     },
     {
       "name": "::part(control)",

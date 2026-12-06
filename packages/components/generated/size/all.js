@@ -3,6 +3,7 @@
 export * from './shared.js';
 import '../../dist/badge/define.js';
 import '../../dist/button/define.js';
+import '../../dist/card/define.js';
 import '../../dist/checkbox/define.js';
 import '../../dist/divider/define.js';
 import '../../dist/icon/define.js';

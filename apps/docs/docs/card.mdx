@@ -1,0 +1,87 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/card/card.stories';
+
+<Meta of={Stories} />
+
+# Card <StatusBadge tag="ui-card" /> <SizeBadge tag="ui-card" />
+
+A surface that groups related content.
+
+## Overview
+
+Use `ui-card` for a title, some content and actions that belong together: a dashboard tile, a plan, a search result. Add `href` when the whole card leads to a detail page.
+
+```html
+<ui-card>
+  <img slot="media" src="workshop.jpg" alt="" />
+  <h3 slot="header">Design system workshop</h3>
+  <p>Two days on tokens, theming and accessible components.</p>
+  <ui-button slot="footer" variant="primary">Register</ui-button>
+</ui-card>
+
+<ui-card href="/plans/enterprise">
+  <h3 slot="header">Enterprise plan</h3>
+  <p>SSO, audit logs and a dedicated success manager.</p>
+</ui-card>
+```
+
+- Sections render in a fixed order: `media`, `header`, body (default slot), `footer`. Empty sections take no space.
+- Media is edge to edge at the top, with the card's corners.
+- In a grid, bodies stretch, so footers line up.
+- With `href`, a click anywhere on the card follows the link, except on footer content. Text in the body cannot be selected with the pointer, so keep it short.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.WithMedia} />
+
+<Canvas of={Stories.Sections} />
+
+<Canvas of={Stories.Clickable} />
+
+<Canvas of={Stories.KeyboardFocus} />
+
+<Canvas of={Stories.Grid} />
+
+<Canvas of={Stories.LongContent} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-card" />
+
+## API
+
+<ApiTables tag="ui-card" />
+
+## Accessibility
+
+- **Role:** none; the card is a visual group. Use a real heading in the `header` slot, and wrap a set of cards in a list (`<ul>`) when they are a list.
+- **Labelling:** with `href`, the header content names the link ("Enterprise plan, link"), so screen-reader users hear the title, not the whole card. Without header content a development warning tells you the link has no name.
+- **Keyboard:** <KeyboardTable tag="ui-card" /> With `href`, the card is one tab stop (its link, Enter follows it); footer controls come after it.
+- **Focus:** the focus ring surrounds the whole card.
+- **Forced colours:** the border uses `CanvasText`, the link `LinkText`, the focus ring `Highlight`.
+- **Screen readers:** the heading stays a heading inside the link, so heading navigation still finds each card.
+
+## Do and don't
+
+- **Do** put a heading in `header`; it names a clickable card.
+- **Do** put buttons and secondary links in `footer` of a clickable card.
+- **Don't** put interactive content in the header or body of a card with `href`; it is covered by the card's link.
+- **Don't** nest clickable cards.
+- **Don't** use a card only for spacing; use `ui-stack`.
+
+## Related components
+
+- `ui-stack`: lays cards out in rows or columns.
+- `ui-divider`: separates sections inside a card body.
+- `ui-link`: a single inline or standalone link.
+
+## Changelog
+
+Added in 0.1.0 (experimental): media, header, body and footer sections, and the clickable card (`href`).

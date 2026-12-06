@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from 'svelte/elements';
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { UiButton } from '../dist/button/button.js';
+import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiIcon } from '../dist/icon/icon.js';
@@ -48,6 +49,10 @@ declare module 'svelte/elements' {
       href?: UiButton['href'] | null;
       /** Where to open `href`. `_blank` adds `rel="noopener noreferrer"`. */
       target?: UiButton['target'] | null;
+    };
+    'ui-card': HTMLAttributes<UiCard> & {
+      /** Makes the whole card a link to this URL, named by the header content. */
+      href?: UiCard['href'] | null;
     };
     'ui-checkbox': HTMLAttributes<UiCheckbox> & {
       /** Visible label. Every checkbox needs one, from this attribute or the `label` slot. */

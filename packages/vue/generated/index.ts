@@ -2,6 +2,7 @@
 import type { UiElementType } from '../src/types.js';
 import type { UiBadge as UiBadgeElement } from '@heliumui/ui/badge';
 import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
+import type { UiCard as UiCardElement } from '@heliumui/ui/card';
 import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
@@ -34,6 +35,8 @@ declare module 'vue' {
       'variant' | 'size' | 'disabled' | 'loading' | 'type' | 'name' | 'value' | 'href' | 'target',
       {}
     >;
+    /** A surface that groups related content: optional media at the top, a header, a body and a footer. Empty sections are not rendered. With `href` the whole card is a link (the "block link" pattern): the header content becomes a native link that names it, and a click anywhere on the card follows the link. Put other controls in the footer, which stays clickable on its own. */
+    'ui-card': UiElementType<UiCardElement, 'href', {}>;
     /** A checkbox for a single on/off choice, associated with its form, with an indeterminate state. */
     'ui-checkbox': UiElementType<
       UiCheckboxElement,
