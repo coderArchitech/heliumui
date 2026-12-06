@@ -5,6 +5,7 @@ import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
 import type { UiCard } from '../dist/card/card.js';
 import type { checkboxKeyboard, UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiDivider } from '../dist/divider/divider.js';
+import type { UiField } from '../dist/field/field.js';
 import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
 import type {
   registerIcons,
@@ -276,6 +277,37 @@ export type UiDividerSolidJsProps = {
   'prop:orientation'?: UiDivider['orientation'] | undefined;
   /** Text in the middle of the line, also the separator's accessible name. */
   'prop:label'?: UiDivider['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiFieldProps = {
+  /** Visible label, given to the control as its accessible name. Or use the `label` slot. */
+  label?: UiField['label'] | undefined;
+  /** Help text under the control, given to it as its description. Or use the `hint` slot. */
+  hint?: UiField['hint'] | undefined;
+  /** An error message to show now, for example from the server. While it is set (or the
+`error` slot has content) it replaces the control's own validation message. */
+  error?: UiField['error'] | undefined;
+  /** Shows the required marker. The marker also shows when the control itself is `required`.
+Validation stays with the control: set `required` on it too. */
+  required?: UiField['required'] | undefined;
+};
+
+export type UiFieldSolidJsProps = {
+  /** Visible label, given to the control as its accessible name. Or use the `label` slot. */
+  'prop:label'?: UiField['label'] | undefined;
+  /** Help text under the control, given to it as its description. Or use the `hint` slot. */
+  'prop:hint'?: UiField['hint'] | undefined;
+  /** An error message to show now, for example from the server. While it is set (or the
+`error` slot has content) it replaces the control's own validation message. */
+  'prop:error'?: UiField['error'] | undefined;
+  /** Shows the required marker. The marker also shows when the control itself is `required`.
+Validation stays with the control: set `required` on it too. */
+  'prop:required'?: UiField['required'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -855,6 +887,60 @@ export type CustomElements = {
    * - `label`: Wrapper around the label. Hidden without a label.
    */
   'ui-divider': Partial<UiDividerProps & BaseProps<UiDivider> & BaseEvents>;
+
+  /**
+   * Label, hint, error and required marker for a control that has none of its own: a native
+   * `<select>`, a third-party widget or a custom control. The `ui-*` form controls have these
+   * built in and do not need it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label, given to the control as its accessible name. Or use the `label` slot.
+   * - `hint`: Help text under the control, given to it as its description. Or use the `hint` slot.
+   * - `error`: An error message to show now, for example from the server. While it is set (or the
+   * `error` slot has content) it replaces the control's own validation message.
+   * - `required`: Shows the required marker. The marker also shows when the control itself is `required`.
+   * Validation stays with the control: set `required` on it too.
+   * - `control`: The control the field labels: the first slotted element, or the native control inside it. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The control: one native or form-associated element, or a wrapper around one.
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the control. Use the `hint` attribute for plain text.
+   * - `error`: Rich error content, shown while the slot has content. Use the `error` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the control.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-field-gap`: Space between label, control, hint and error. Defaults to `--ui-space-1`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The label text above the control.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The error message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: An error shows: the `error` attribute or slot, or the control is invalid after the user left it or tried to submit.
+   */
+  'ui-field': Partial<UiFieldProps & BaseProps<UiField> & BaseEvents>;
 
   /**
    * A square button that shows only an icon, for compact actions such as close, edit or more.
@@ -1475,6 +1561,60 @@ export type CustomElementsSolidJs = {
   'ui-divider': Partial<UiDividerProps & UiDividerSolidJsProps & BaseProps<UiDivider> & BaseEvents>;
 
   /**
+   * Label, hint, error and required marker for a control that has none of its own: a native
+   * `<select>`, a third-party widget or a custom control. The `ui-*` form controls have these
+   * built in and do not need it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label, given to the control as its accessible name. Or use the `label` slot.
+   * - `hint`: Help text under the control, given to it as its description. Or use the `hint` slot.
+   * - `error`: An error message to show now, for example from the server. While it is set (or the
+   * `error` slot has content) it replaces the control's own validation message.
+   * - `required`: Shows the required marker. The marker also shows when the control itself is `required`.
+   * Validation stays with the control: set `required` on it too.
+   * - `control`: The control the field labels: the first slotted element, or the native control inside it. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The control: one native or form-associated element, or a wrapper around one.
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the control. Use the `hint` attribute for plain text.
+   * - `error`: Rich error content, shown while the slot has content. Use the `error` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the control.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-field-gap`: Space between label, control, hint and error. Defaults to `--ui-space-1`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The label text above the control.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The error message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: An error shows: the `error` attribute or slot, or the control is invalid after the user left it or tried to submit.
+   */
+  'ui-field': Partial<UiFieldProps & UiFieldSolidJsProps & BaseProps<UiField> & BaseEvents>;
+
+  /**
    * A square button that shows only an icon, for compact actions such as close, edit or more.
    * `label` is required: it is the button's accessible name.
    *
@@ -1904,6 +2044,8 @@ export type CustomCssProperties = {
   '--ui-divider-width'?: string | undefined;
   /** Space before and after the divider. Defaults to `--ui-space-gap-md`. */
   '--ui-divider-spacing'?: string | undefined;
+  /** Space between label, control, hint and error. Defaults to `--ui-space-1`. */
+  '--ui-field-gap'?: string | undefined;
   /** Width and height. Defaults to the size's `--ui-control-height-*`. */
   '--ui-icon-button-size'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-control`. */

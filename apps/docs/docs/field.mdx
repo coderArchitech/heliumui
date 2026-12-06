@@ -1,0 +1,69 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/field/field.stories';
+
+<Meta of={Stories} />
+
+# Field <StatusBadge tag="ui-field" /> <SizeBadge tag="ui-field" />
+
+Label, hint, error and required marker for a control that has none of its own.
+
+## Overview
+
+Wrap a native `<select>`, a date or range input, or a third-party widget in `ui-field` to give it the same label, help text, inline error and required marker as the `ui-*` form controls. The field draws no box around the control and is not itself a form control: the slotted control keeps its value, its validation and its place in the form.
+
+- The `ui-*` form controls (`ui-input`, `ui-textarea`, `ui-checkbox`, `ui-switch`, …) have label, hint and error built in. Do not wrap them in a field.
+- Put one control in the field, or a wrapper element around one native control. The field labels the first slotted element, or the first `input`, `select` or `textarea` inside it.
+- `error` (or the `error` slot) shows an app message at once, for example from the server. Without it, the field shows the control's own validation message after the user leaves the control or tries to submit, like the `ui-*` controls.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.NativeControls} />
+
+<Canvas of={Stories.WithSlots} />
+
+<Canvas of={Stories.WithError} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.InForm} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-field" />
+
+The field has no value and no events; bind the slotted control as usual in your framework.
+
+## API
+
+<ApiTables tag="ui-field" />
+
+## Accessibility
+
+- **Labelling:** ID references cannot reach from the light-DOM control into the field's shadow root (TDD §12), so the field gives the control its texts as strings: the label as `aria-label`, the hint and error as `aria-description`, and `aria-invalid="true"` while an error shows. It never overwrites an `aria-label`, `aria-description` or `aria-invalid` the author set, and does not set `aria-label` when the control has `aria-labelledby`. Rich `label` and `hint` slot content is used as plain text.
+- **Clicking the label** focuses the control, as a native `<label>` does. `focus()` on the field focuses the control too.
+- **Errors:** the error part is a polite live region. The native validation bubble is suppressed; the message renders inline.
+- **Required marker:** shown for `required` on the field or the control, hidden from assistive technology (the control's own `required` state is announced).
+- **Keyboard:** <KeyboardTable tag="ui-field" />
+- **Screen readers:** a wrapped select reads as "Country, combobox, Where the company is registered." `aria-description` needs a current browser and screen reader; older ones read the name only.
+- **Custom controls** whose focusable element sits in their own shadow root must take the name from their host's `aria-label`; check the control's documentation.
+
+## Do and don't
+
+- **Do** use the field for native and third-party controls inside `ui-*` forms, so labels and errors look the same everywhere.
+- **Do** set `required` on the control itself; the field's `required` only shows the marker.
+- **Don't** wrap `ui-input`, `ui-checkbox` or other `ui-*` form controls: they would get two labels and two errors.
+- **Don't** put several controls in one field. Use `ui-checkbox-group` or a `<fieldset>` for groups.
+
+## Related components
+
+- `ui-input`, `ui-textarea`: text controls with the field built in.
+- `ui-checkbox-group`: a labelled group of checkboxes with group validation.
+
+## Changelog
+
+Added in 0.1.0 (experimental): label, hint, error and required marker for a slotted control, inline validation messages.

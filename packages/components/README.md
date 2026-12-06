@@ -59,6 +59,7 @@ The autoloader loads `cdn/components/<name>.js` the first time a tag appears. `<
 | `<ui-checkbox>` | beta | `label`, `hint`, `size`, `checked`, `indeterminate`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.67 kB |
 | `<ui-card>` | experimental | `href` (makes the whole card a link named by its header) | – | default, `media`, `header`, `footer` | 864 B |
 | `<ui-divider>` | experimental | `orientation` (`horizontal` default, `vertical`), `label` | – | `label` | 680 B |
+| `<ui-field>` | experimental | `label`, `hint`, `error`, `required` (marker) | – | default (the control), `label`, `hint`, `error` | 1.33 kB |
 | `<ui-icon>` | experimental | `name`, `label`, `src` | – | – | 1.47 kB |
 | `<ui-icon-button>` | experimental | `label` (required), `icon`, `variant` (`ghost` default, `secondary`, `primary`, `danger`), `size`, `disabled` | native `click` | default (icon), `label` | 1.19 kB (+ the icon module, counted in `ui-icon`) |
 | `<ui-link>` | experimental | `href`, `target`, `rel`, `variant` (`inline` default, `standalone`), `external` | native `click` | default | 875 B |

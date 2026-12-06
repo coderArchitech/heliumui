@@ -25,7 +25,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | --- | --- | --- |
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
-| Phase 1 – P0 components | 32 | 14 |
+| Phase 1 – P0 components | 32 | 15 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 14 | 3 |
 
@@ -151,7 +151,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | P1-14 | `RovingTabindexController` and `TypeaheadController` (RTL aware) | §7 | P0-26 | DONE | Shared controllers `@heliumui/core/roving-tabindex` (896 B) and `@heliumui/core/typeahead` (606 B), own 1.5 kB entries (ADR-013); base runtime unchanged at 6.98/7 kB. RTL from the host's computed direction (or a `dir` option), so no `LocalizeController` dependency; typeahead buffer expires by timestamp (no timer). Details in docs/contributing/core.md. Chromium tests only (Firefox/WebKit not installed here) |
-| P1-15 | `ui-field` | §10 | P0-28 | TODO | |
+| P1-15 | `ui-field` | §10 | P0-28 | DONE | RFC-0016. Not form-associated: labels a slotted native/third-party control by writing `aria-label`, `aria-description` (hint + error) and `aria-invalid` onto it (no ID reference can cross the shadow boundary; Reference Target would replace this), shows the control's validation message after blur/submit, `error` attribute/slot for app errors. 1.33/4 kB. Chromium unit (100% lines) and story tests pass. Left for people: design and accessibility sign-off, NVDA/VoiceOver pass (`aria-description` support), Firefox/WebKit runs (not installed here) |
 | P1-16 | `ui-textarea` (auto-resize, character count) | §10 | P0-28 | TODO | |
 | P1-17 | `ui-checkbox-group` (group validation) | §10 | P0-45 | TODO | |
 | P1-18 | `ui-radio-group` and `ui-radio` | §10, §12 | P1-14 | TODO | |

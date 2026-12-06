@@ -6,6 +6,7 @@ import type { UiButton } from '../dist/button/button.js';
 import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiDivider } from '../dist/divider/divider.js';
+import type { UiField } from '../dist/field/field.js';
 import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
@@ -90,6 +91,18 @@ declare module 'svelte/elements' {
       orientation?: UiDivider['orientation'] | null;
       /** Text in the middle of the line, also the separator's accessible name. */
       label?: UiDivider['label'] | null;
+    };
+    'ui-field': HTMLAttributes<UiField> & {
+      /** Visible label, given to the control as its accessible name. Or use the `label` slot. */
+      label?: UiField['label'] | null;
+      /** Help text under the control, given to it as its description. Or use the `hint` slot. */
+      hint?: UiField['hint'] | null;
+      /** An error message to show now, for example from the server. While it is set (or the
+      `error` slot has content) it replaces the control's own validation message. */
+      error?: UiField['error'] | null;
+      /** Shows the required marker. The marker also shows when the control itself is `required`.
+      Validation stays with the control: set `required` on it too. */
+      required?: UiField['required'] | null;
     };
     'ui-icon': HTMLAttributes<UiIcon> & {
       /** Name of a registered icon, or one the icon resolver can load. */

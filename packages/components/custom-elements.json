@@ -1599,6 +1599,371 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/field/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/field/field.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-field",
+          "declaration": {
+            "name": "UiField",
+            "module": "src/field/field.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/field/field.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Label, hint, error and required marker for a control that has none of its own: a native\n`<select>`, a third-party widget or a custom control. The `ui-*` form controls have these\nbuilt in and do not need it.",
+          "name": "UiField",
+          "cssProperties": [
+            {
+              "description": "Space between label, control, hint and error. Defaults to `--ui-space-1`.",
+              "name": "--ui-field-gap"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The label text above the control.",
+              "name": "label"
+            },
+            {
+              "description": "The help text. Not rendered when there is none.",
+              "name": "hint"
+            },
+            {
+              "description": "The error message, a polite live region.",
+              "name": "error"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The control: one native or form-associated element, or a wrapper around one.",
+              "name": ""
+            },
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Help text under the control. Use the `hint` attribute for plain text.",
+              "name": "hint"
+            },
+            {
+              "description": "Rich error content, shown while the slot has content. Use the `error` attribute for plain text.",
+              "name": "error"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label, given to the control as its accessible name. Or use the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the control, given to it as its description. Or use the `hint` slot.",
+              "attribute": "hint",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "An error message to show now, for example from the server. While it is set (or the\n`error` slot has content) it replaces the control's own validation message.",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the required marker. The marker also shows when the control itself is `required`.\nValidation stays with the control: set `required` on it too.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'hint', 'error'])"
+            },
+            {
+              "kind": "field",
+              "name": "#control",
+              "privacy": "private",
+              "type": {
+                "text": "Control | undefined"
+              },
+              "parsedType": {
+                "text": "HTMLElement & { validity?: { badInput: boolean, customError: boolean, patternMismatch: boolean, rangeOverflow: boolean, rangeUnderflow: boolean, stepMismatch: boolean, tooLong: boolean, tooShort: boolean, typeMismatch: boolean, valid: boolean, valueMissing: boolean }, validationMessage?: string, required?: false | true, form?: null | HTMLFormElement } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#form",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "default": "null",
+              "parsedType": {
+                "text": "null | HTMLFormElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#touched",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#written",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<string, string>()",
+              "description": "ARIA attributes this field wrote on the control, to update and remove only its own."
+            },
+            {
+              "kind": "field",
+              "name": "control",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "description": "The control the field labels: the first slotted element, or the native control inside it.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the control."
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onEdit",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "description": "Clicking the label focuses the control, as a native `<label>` does (pointer only)."
+            },
+            {
+              "kind": "field",
+              "name": "#onReset",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#touch",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#bindForm",
+              "privacy": "private",
+              "description": "Listens for `reset` on the control's form, to hide the error again."
+            },
+            {
+              "kind": "field",
+              "name": "#error",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "description": "The error to show: the author's, or the control's message once touched.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#slotText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#aria",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets an ARIA attribute on the control unless the author set it; `''` removes it."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label, given to the control as its accessible name. Or use the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the control, given to it as its description. Or use the `hint` slot.",
+              "fieldName": "hint"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "An error message to show now, for example from the server. While it is set (or the\n`error` slot has content) it replaces the control's own validation message.",
+              "fieldName": "error"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the required marker. The marker also shows when the control itself is `required`.\nValidation stays with the control: set `required` on it too.",
+              "fieldName": "required"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "An error shows: the `error` attribute or slot, or the control is invalid after the user left it or tried to submit.",
+              "name": "user-invalid"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-field",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiField",
+          "declaration": {
+            "name": "UiField",
+            "module": "src/field/field.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/icon-button/cdn.ts",
       "declarations": [],
       "exports": [

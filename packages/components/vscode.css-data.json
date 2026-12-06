@@ -118,6 +118,11 @@
       "values": []
     },
     {
+      "name": "--ui-field-gap",
+      "description": "Space between label, control, hint and error. Defaults to `--ui-space-1`.",
+      "values": []
+    },
+    {
       "name": "--ui-icon-button-size",
       "description": "Width and height. Defaults to the size's `--ui-control-height-*`.",
       "values": []
@@ -279,6 +284,18 @@
     {
       "name": "::part(label)",
       "description": "Wrapper around the label. Hidden without a label."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The label text above the control."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The error message, a polite live region."
     },
     {
       "name": "::part(control)",

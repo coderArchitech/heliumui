@@ -557,6 +557,98 @@
           }
         },
         {
+          "name": "ui-field",
+          "description": "Label, hint, error and required marker for a control that has none of its own: a native\n`<select>`, a third-party widget or a custom control. The `ui-*` form controls have these\nbuilt in and do not need it.\n\n---\n\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the control.\n\n### **Slots:**\n - _default_ - The control: one native or form-associated element, or a wrapper around one.\n- **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the control. Use the `hint` attribute for plain text.\n- **error** - Rich error content, shown while the slot has content. Use the `error` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-field-gap** - Space between label, control, hint and error. Defaults to `--ui-space-1`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The label text above the control.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The error message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label, given to the control as its accessible name. Or use the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the control, given to it as its description. Or use the `hint` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "error",
+              "description": "An error message to show now, for example from the server. While it is set (or the\n`error` slot has content) it replaces the control's own validation message.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "required",
+              "description": "Shows the required marker. The marker also shows when the control itself is `required`.\nValidation stays with the control: set `required` on it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The control: one native or form-associated element, or a wrapper around one."
+            },
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the control. Use the `hint` attribute for plain text."
+            },
+            {
+              "name": "error",
+              "description": "Rich error content, shown while the slot has content. Use the `error` attribute for plain text."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible label, given to the control as its accessible name. Or use the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the control, given to it as its description. Or use the `hint` slot.",
+                "type": "string"
+              },
+              {
+                "name": "error",
+                "description": "An error message to show now, for example from the server. While it is set (or the\n`error` slot has content) it replaces the control's own validation message.",
+                "type": "string"
+              },
+              {
+                "name": "required",
+                "description": "Shows the required marker. The marker also shows when the control itself is `required`.\nValidation stays with the control: set `required` on it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "control",
+                "description": "The control the field labels: the first slotted element, or the native control inside it.",
+                "type": "HTMLElement | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiField",
+            "module": "@heliumui/ui/field"
+          }
+        },
+        {
           "name": "ui-icon-button",
           "description": "A square button that shows only an icon, for compact actions such as close, edit or more.\n`label` is required: it is the button's accessible name.\n\nThe icon comes from the icon registry by name (`icon`, the same registry and resolver as\n`ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`.\n\n---\n\n\n### **Slots:**\n - _default_ - Icon content, used when `icon` is not set. It is decorative; the name comes from `label`.\n- **label** - Rich accessible name, visually hidden. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-icon-button-size** - Width and height. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-icon-button-radius** - Corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-icon-button-icon-size** - Icon size. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<button>`.\n- **icon** - Wrapper around the icon.",
           "doc-url": "",
@@ -1533,6 +1625,10 @@
           "description": "Space before and after the divider. Defaults to `--ui-space-gap-md`."
         },
         {
+          "name": "--ui-field-gap",
+          "description": "Space between label, control, hint and error. Defaults to `--ui-space-1`."
+        },
+        {
           "name": "--ui-icon-button-size",
           "description": "Width and height. Defaults to the size's `--ui-control-height-*`."
         },
@@ -1673,6 +1769,18 @@
         {
           "name": "part(label)",
           "description": "Wrapper around the label. Hidden without a label."
+        },
+        {
+          "name": "part(label)",
+          "description": "The label text above the control."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(error)",
+          "description": "The error message, a polite live region."
         },
         {
           "name": "part(control)",

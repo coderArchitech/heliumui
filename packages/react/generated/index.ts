@@ -4,6 +4,7 @@ export { Button } from './button.js';
 export { Card } from './card.js';
 export { Checkbox } from './checkbox.js';
 export { Divider } from './divider.js';
+export { Field } from './field.js';
 export { Icon } from './icon.js';
 export { IconButton } from './icon-button.js';
 export { Input } from './input.js';

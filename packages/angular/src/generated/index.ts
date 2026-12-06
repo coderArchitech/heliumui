@@ -4,6 +4,7 @@ import { UiButtonComponent } from './button';
 import { UiCardComponent } from './card';
 import { UiCheckboxComponent } from './checkbox';
 import { UiDividerComponent } from './divider';
+import { UiFieldComponent } from './field';
 import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
@@ -21,6 +22,7 @@ export { UiButtonComponent } from './button';
 export { UiCardComponent } from './card';
 export { UiCheckboxComponent } from './checkbox';
 export { UiDividerComponent } from './divider';
+export { UiFieldComponent } from './field';
 export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
@@ -40,6 +42,7 @@ export const UI_COMPONENTS = [
   UiCardComponent,
   UiCheckboxComponent,
   UiDividerComponent,
+  UiFieldComponent,
   UiIconComponent,
   UiIconButtonComponent,
   UiInputComponent,

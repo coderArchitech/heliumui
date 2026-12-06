@@ -58,6 +58,14 @@
       "types": "./dist/divider/divider.d.ts",
       "default": "./dist/divider/divider.js"
     },
+    "./field": {
+      "types": "./dist/field/define.d.ts",
+      "default": "./dist/field/define.js"
+    },
+    "./field/class": {
+      "types": "./dist/field/field.d.ts",
+      "default": "./dist/field/field.js"
+    },
     "./icon": {
       "types": "./dist/icon/define.d.ts",
       "default": "./dist/icon/define.js"
