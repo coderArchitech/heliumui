@@ -262,6 +262,21 @@ describe('ui-input', () => {
   });
 
   describe('forms and validation', () => {
+    test('a value set from code after typing replaces the typed text', async () => {
+      const el = await fixture<UiInput>(html`<ui-input label="Code" value="a"></ui-input>`);
+      const control = page.getByRole('textbox', { name: 'Code' });
+      await userEvent.type(control, 'bc');
+      el.value = 'a';
+      await el.updateComplete;
+      await expect.element(control).toHaveValue('a');
+    });
+
+    test('minlength is checked by constraint validation after typing', async () => {
+      const el = await fixture<UiInput>(html`<ui-input label="Code" minlength="5"></ui-input>`);
+      await userEvent.type(page.getByRole('textbox', { name: 'Code' }), 'abc');
+      expect(el.validity.tooShort).toBe(true);
+    });
+
     test('submits its value under name', async () => {
       const form = await fixture<HTMLFormElement>(
         html`<form><ui-input label="Name" name="name" value="Ada"></ui-input></form>`,

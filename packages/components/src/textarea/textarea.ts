@@ -113,6 +113,12 @@ export class UiTextarea extends FormAssociated(UiElement) {
   }
 
   protected override updated(changed: PropertyValues): void {
+    // The control's value is written here, not bound in the template, and only when it differs:
+    // rewriting the same value after each keystroke makes Firefox drop the "last changed by
+    // user edit" flag, which turns off minlength/maxlength validation (tooShort/tooLong).
+    // It runs before `super.updated()`, which reads the control's validity.
+    const control = this.validationTarget;
+    if (control && control.value !== this.value) control.value = this.value;
     super.updated(changed);
     if (this.resize === 'auto') {
       // Width changes re-wrap the text, so watch the width while auto-sizing (lazily created).
@@ -168,7 +174,6 @@ export class UiTextarea extends FormAssociated(UiElement) {
       <textarea
         part="control"
         id="control"
-        .value=${this.value}
         name=${this.name || nothing}
         rows=${this.rows}
         ?required=${this.required}
