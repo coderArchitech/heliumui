@@ -43,6 +43,15 @@ import type { UiOption, UiOptionGroup, selectKeyboard, UiSelect } from '../dist/
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
+import type { UiTabPanel } from '../dist/tabs/tab-panel.js';
+import type { UiTab } from '../dist/tabs/tab.js';
+import type {
+  UiTab,
+  UiTabPanel,
+  tabsKeyboard,
+  UiTabs,
+  TabsChangeDetail,
+} from '../dist/tabs/tabs.js';
 import type { tagKeyboard, UiTag, TagChangeDetail } from '../dist/tag/tag.js';
 import type { UiTextarea } from '../dist/textarea/textarea.js';
 import type { UiTheme } from '../dist/theme/theme.js';
@@ -1115,6 +1124,84 @@ export type UiSwitchSolidJsProps = {
   'on:change'?: ((e: Event) => void) | undefined;
   /** Fires when the user turns the switch on or off. Not fired when `checked` is set from code. */
   'on:input'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiTabPanelProps = {
+  /** Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position. */
+  value?: UiTabPanel['value'] | undefined;
+};
+
+export type UiTabPanelSolidJsProps = {
+  /** Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position. */
+  'prop:value'?: UiTabPanel['value'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiTabProps = {
+  /** Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the
+`ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its
+position and is identified by its index (`'0'`, `'1'`, …). */
+  value?: UiTab['value'] | undefined;
+  /** The tab cannot be selected; the arrow keys skip it. */
+  disabled?: UiTab['disabled'] | undefined;
+  /** Whether the tab is selected. The tabs element sets it from its `value`; set that to change it. */
+  selected?: UiTab['selected'] | undefined;
+};
+
+export type UiTabSolidJsProps = {
+  /** Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the
+`ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its
+position and is identified by its index (`'0'`, `'1'`, …). */
+  'prop:value'?: UiTab['value'] | undefined;
+  /** The tab cannot be selected; the arrow keys skip it. */
+  'prop:disabled'?: UiTab['disabled'] | undefined;
+  /** Whether the tab is selected. The tabs element sets it from its `value`; set that to change it. */
+  'prop:selected'?: UiTab['selected'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiTabsProps = {
+  /** The selected tab's `value` (its index as a string when it has none). Empty or unknown
+values select the first enabled tab and are replaced with its value. Setting it from code
+fires no event. */
+  value?: UiTabs['value'] | undefined;
+  /** Accessible name of the tab list, not shown. The `label` slot shows a visible one instead. */
+  label?: UiTabs['label'] | undefined;
+  /** `automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space. */
+  activation?: UiTabs['activation'] | undefined;
+  /** A strip above the panels (`horizontal`) or beside them (`vertical`). */
+  orientation?: UiTabs['orientation'] | undefined;
+
+  /** The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code. */
+  'onui-change'?: ((e: CustomEvent<TabsChangeDetail>) => void) | undefined;
+};
+
+export type UiTabsSolidJsProps = {
+  /** The selected tab's `value` (its index as a string when it has none). Empty or unknown
+values select the first enabled tab and are replaced with its value. Setting it from code
+fires no event. */
+  'prop:value'?: UiTabs['value'] | undefined;
+  /** Accessible name of the tab list, not shown. The `label` slot shows a visible one instead. */
+  'prop:label'?: UiTabs['label'] | undefined;
+  /** `automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space. */
+  'prop:activation'?: UiTabs['activation'] | undefined;
+  /** A strip above the panels (`horizontal`) or beside them (`vertical`). */
+  'prop:orientation'?: UiTabs['orientation'] | undefined;
+  /** The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code. */
+  'on:ui-change'?: ((e: CustomEvent<TabsChangeDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2685,6 +2772,133 @@ export type CustomElements = {
    * - `user-invalid`: The switch is invalid (required and off) and the user has left it or tried to submit.
    */
   'ui-switch': Partial<UiSwitchProps & BaseProps<UiSwitch> & BaseEvents>;
+
+  /**
+   * The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is
+   * selected and hides it otherwise. A `<template>` child is a lazy panel: its content is added
+   * to the panel the first time the panel is shown.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The panel content, or a `<template>` with it for a lazy panel.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-tab-panel-padding`: Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis. (default: `undefined`)
+   */
+  'ui-tab-panel': Partial<UiTabPanelProps & BaseProps<UiTabPanel> & BaseEvents>;
+
+  /**
+   * One tab of a `ui-tabs`. The tabs element selects it, moves focus to it with the arrow keys
+   * and shows its panel; the tab fires no events itself.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the
+   * `ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its
+   * position and is identified by its index (`'0'`, `'1'`, …).
+   * - `disabled`: The tab cannot be selected; the arrow keys skip it.
+   * - `selected`: Whether the tab is selected. The tabs element sets it from its `value`; set that to change it. (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The tab's label.
+   * - `prefix`: An icon before the label.
+   * - `suffix`: Content after the label, such as a count badge.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-tab-indicator-color`: Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: Wrapper around the label.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `selected`: The tab is the selected one.
+   */
+  'ui-tab': Partial<UiTabProps & BaseProps<UiTab> & BaseEvents>;
+
+  /**
+   * Layers of related content in one place, one layer at a time: a strip of `ui-tab` elements
+   * and the `ui-tab-panel` of the selected tab. Arrow keys move between the tabs; a strip that
+   * does not fit scrolls, with scroll buttons for pointer users.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The selected tab's `value` (its index as a string when it has none). Empty or unknown
+   * values select the first enabled tab and are replaced with its value. Setting it from code
+   * fires no event.
+   * - `label`: Accessible name of the tab list, not shown. The `label` slot shows a visible one instead.
+   * - `activation`: `automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space.
+   * - `orientation`: A strip above the panels (`horizontal`) or beside them (`vertical`).
+   * - `tabs`: The `ui-tab` children, in order. (property only) (readonly)
+   * - `panels`: The `ui-tab-panel` children, in order. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-change`: The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-tab-panel` elements, in the order of their tabs.
+   * - `tab`: The `ui-tab` elements. A `ui-tab` puts itself in this slot when it has no `slot` attribute.
+   * - `label`: A visible label for the tab list. Use the `label` attribute for one that is not shown.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the selected tab.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-tabs-border-color`: Colour of the line under the tab strip. Defaults to `--ui-color-border-subtle`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The visible label. Not rendered without the `label` slot.
+   * - `header`: The tab strip: the tab list and its scroll buttons.
+   * - `body`: The box around the panels.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `overflow`: The tabs do not fit in the strip, which scrolls and shows its scroll buttons.
+   */
+  'ui-tabs': Partial<UiTabsProps & BaseProps<UiTabs> & BaseEvents>;
 
   /**
    * A compact label for a keyword, filter or chosen value. `removable` adds a remove button;
@@ -4346,6 +4560,135 @@ export type CustomElementsSolidJs = {
   'ui-switch': Partial<UiSwitchProps & UiSwitchSolidJsProps & BaseProps<UiSwitch> & BaseEvents>;
 
   /**
+   * The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is
+   * selected and hides it otherwise. A `<template>` child is a lazy panel: its content is added
+   * to the panel the first time the panel is shown.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The panel content, or a `<template>` with it for a lazy panel.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-tab-panel-padding`: Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis. (default: `undefined`)
+   */
+  'ui-tab-panel': Partial<
+    UiTabPanelProps & UiTabPanelSolidJsProps & BaseProps<UiTabPanel> & BaseEvents
+  >;
+
+  /**
+   * One tab of a `ui-tabs`. The tabs element selects it, moves focus to it with the arrow keys
+   * and shows its panel; the tab fires no events itself.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the
+   * `ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its
+   * position and is identified by its index (`'0'`, `'1'`, …).
+   * - `disabled`: The tab cannot be selected; the arrow keys skip it.
+   * - `selected`: Whether the tab is selected. The tabs element sets it from its `value`; set that to change it. (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The tab's label.
+   * - `prefix`: An icon before the label.
+   * - `suffix`: Content after the label, such as a count badge.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-tab-indicator-color`: Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: Wrapper around the label.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `selected`: The tab is the selected one.
+   */
+  'ui-tab': Partial<UiTabProps & UiTabSolidJsProps & BaseProps<UiTab> & BaseEvents>;
+
+  /**
+   * Layers of related content in one place, one layer at a time: a strip of `ui-tab` elements
+   * and the `ui-tab-panel` of the selected tab. Arrow keys move between the tabs; a strip that
+   * does not fit scrolls, with scroll buttons for pointer users.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The selected tab's `value` (its index as a string when it has none). Empty or unknown
+   * values select the first enabled tab and are replaced with its value. Setting it from code
+   * fires no event.
+   * - `label`: Accessible name of the tab list, not shown. The `label` slot shows a visible one instead.
+   * - `activation`: `automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space.
+   * - `orientation`: A strip above the panels (`horizontal`) or beside them (`vertical`).
+   * - `tabs`: The `ui-tab` children, in order. (property only) (readonly)
+   * - `panels`: The `ui-tab-panel` children, in order. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-change`: The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-tab-panel` elements, in the order of their tabs.
+   * - `tab`: The `ui-tab` elements. A `ui-tab` puts itself in this slot when it has no `slot` attribute.
+   * - `label`: A visible label for the tab list. Use the `label` attribute for one that is not shown.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the selected tab.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-tabs-border-color`: Colour of the line under the tab strip. Defaults to `--ui-color-border-subtle`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The visible label. Not rendered without the `label` slot.
+   * - `header`: The tab strip: the tab list and its scroll buttons.
+   * - `body`: The box around the panels.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `overflow`: The tabs do not fit in the strip, which scrolls and shows its scroll buttons.
+   */
+  'ui-tabs': Partial<UiTabsProps & UiTabsSolidJsProps & BaseProps<UiTabs> & BaseEvents>;
+
+  /**
    * A compact label for a keyword, filter or chosen value. `removable` adds a remove button;
    * `selectable` makes the tag a toggle button (a filter chip).
    *
@@ -4828,6 +5171,12 @@ export type CustomCssProperties = {
   '--ui-switch-height'?: string | undefined;
   /** Track colour when on. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-switch-checked-bg'?: string | undefined;
+  /** Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis. */
+  '--ui-tab-panel-padding'?: string | undefined;
+  /** Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`. */
+  '--ui-tab-indicator-color'?: string | undefined;
+  /** Colour of the line under the tab strip. Defaults to `--ui-color-border-subtle`. */
+  '--ui-tabs-border-color'?: string | undefined;
   /** Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. */
   '--ui-tag-bg'?: string | undefined;
   /** Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. */

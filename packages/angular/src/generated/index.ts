@@ -25,6 +25,9 @@ import { UiSelectComponent } from './select';
 import { UiSpinnerComponent } from './spinner';
 import { UiStackComponent } from './stack';
 import { UiSwitchComponent } from './switch';
+import { UiTabComponent } from './tab';
+import { UiTabPanelComponent } from './tab-panel';
+import { UiTabsComponent } from './tabs';
 import { UiTagComponent } from './tag';
 import { UiTextareaComponent } from './textarea';
 import { UiThemeComponent } from './theme';
@@ -65,6 +68,9 @@ export { UiSelectComponent } from './select';
 export { UiSpinnerComponent } from './spinner';
 export { UiStackComponent } from './stack';
 export { UiSwitchComponent } from './switch';
+export { UiTabComponent } from './tab';
+export { UiTabPanelComponent } from './tab-panel';
+export { UiTabsComponent } from './tabs';
 export { UiTagComponent } from './tag';
 export { UiTextareaComponent } from './textarea';
 export { UiThemeComponent } from './theme';
@@ -107,6 +113,9 @@ export const UI_COMPONENTS = [
   UiSpinnerComponent,
   UiStackComponent,
   UiSwitchComponent,
+  UiTabComponent,
+  UiTabPanelComponent,
+  UiTabsComponent,
   UiTagComponent,
   UiTextareaComponent,
   UiThemeComponent,

@@ -343,6 +343,21 @@
       "values": []
     },
     {
+      "name": "--ui-tab-panel-padding",
+      "description": "Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis.",
+      "values": []
+    },
+    {
+      "name": "--ui-tab-indicator-color",
+      "description": "Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tabs-border-color",
+      "description": "Colour of the line under the tab strip. Defaults to `--ui-color-border-subtle`.",
+      "values": []
+    },
+    {
       "name": "--ui-tag-bg",
       "description": "Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`.",
       "values": []
@@ -710,6 +725,22 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the label."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The visible label. Not rendered without the `label` slot."
+    },
+    {
+      "name": "::part(header)",
+      "description": "The tab strip: the tab list and its scroll buttons."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The box around the panels."
     },
     {
       "name": "::part(control)",

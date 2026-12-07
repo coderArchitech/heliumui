@@ -1,0 +1,81 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/tabs/tabs.stories';
+
+<Meta of={Stories} />
+
+# Tabs <StatusBadge tag="ui-tabs" /> <SizeBadge tag="ui-tabs" />
+
+Layers of related content in one place, one layer at a time: a strip of `ui-tab` elements and the `ui-tab-panel` of the selected tab.
+
+## Overview
+
+Use `ui-tabs` to split one page's content into peer sections that people switch between without leaving the page ("General, Billing, Team"). Each section is a `ui-tab` in the strip and a `ui-tab-panel` with its content.
+
+- `import '@heliumui/ui/tabs'` defines `ui-tabs`, `ui-tab` and `ui-tab-panel`.
+- Put the `ui-tab` and `ui-tab-panel` elements directly inside `ui-tabs`. Tabs move to the strip by themselves (they take `slot="tab"` when they have no `slot`); write `slot="tab"` yourself when the page is server-rendered, so the server output is already in place.
+- A tab and a panel pair by `value`; without values they pair by position. `value` on `ui-tabs` is the selected tab's `value` (its index, `'0'`, `'1'`, …, when tabs have none). It defaults to the first enabled tab.
+- `ui-change` fires when the user selects another tab (click, arrow keys, Enter or Space); `preventDefault()` keeps the current tab. Setting `value` from code fires nothing.
+- `activation="manual"`: the arrow keys only move focus, and Enter or Space selects. Use it when showing a panel is slow (data loads on selection).
+- A strip with more tabs than fit scrolls on the inline axis, with scroll buttons for pointer users; focusing a tab with the keyboard scrolls it into view.
+- Lazy panels: put a panel's content in a `<template>` and it is added the first time the panel is shown. In frameworks, render a panel's content only while `value` selects it.
+- Use navigation links (`ui-link`, a side navigation) for sections that are separate pages with their own URL, and `ui-accordion` when several sections may be open at once.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.ManualActivation} />
+
+<Canvas of={Stories.Vertical} />
+
+<Canvas of={Stories.WithSlots} />
+
+<Canvas of={Stories.VisibleLabel} />
+
+<Canvas of={Stories.Overflow} />
+
+<Canvas of={Stories.LazyPanels} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-tabs" />
+
+Bind `value` and listen to `ui-change`: React `value` plus `onUiChange` on `Tabs` with `Tab` and `TabPanel` children, Angular `[value]` with `(uiChange)`, Vue `:value` with `@ui-change`. Read the new tab from `event.detail.value`.
+
+## API
+
+<ApiTables tag="ui-tabs" />
+
+<ApiTables tag="ui-tab" />
+
+<ApiTables tag="ui-tab-panel" />
+
+## Accessibility
+
+- **Roles:** the strip is a `tablist` (in the shadow root of `ui-tabs`, around the slotted tabs), each `ui-tab` a `tab` with `aria-selected`, `aria-controls` and, when disabled, `aria-disabled`, and each `ui-tab-panel` a `tabpanel` labelled by its tab. Roles are host attributes; the ID references between tabs and panels stay among the light-DOM children of `ui-tabs`, in one tree. IDs are generated when missing.
+- **Labelling:** the `label` attribute names the tab list without showing a label; the `label` slot shows one and names the list. A missing label logs a development warning. Each tab is named by its text.
+- **Focus:** the tab list is one tab stop (roving tabindex), on the selected tab; the next Tab moves to the selected panel, which is focusable (`tabindex="0"`) so the content can be scrolled and read. The scroll buttons are hidden from assistive technology and out of the tab order: the arrow keys reach every tab.
+- **Keyboard:** <KeyboardTable tag="ui-tabs" />
+- **Screen readers:** focusing a tab reads "Billing, tab, 2 of 3, selected". With `orientation="vertical"` the list has `aria-orientation="vertical"` and ArrowUp and ArrowDown move.
+
+## Do and don't
+
+- **Do** keep tab labels short (one or two words) and the number of tabs small.
+- **Do** use `activation="manual"` when selecting a tab starts slow work.
+- **Don't** nest tabs inside tabs.
+- **Don't** use tabs for steps of a process (use a stepper) or for navigation between pages (use links).
+
+## Related components
+
+- `ui-accordion`: sections that open in place, several at a time.
+- `ui-radio-group`: a choice that is a form value.
+- `ui-menu`: commands, not views.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-tabs`, `ui-tab` and `ui-tab-panel`; automatic and manual activation, horizontal and vertical strips, roving tabindex mirrored in RTL, overflow scrolling with scroll buttons, lazy panels from a `<template>`, a cancelable `ui-change`.
