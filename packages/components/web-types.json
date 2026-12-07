@@ -1337,6 +1337,98 @@
           }
         },
         {
+          "name": "ui-popover",
+          "description": "A non-modal panel of rich content (filters, details, a short form) that opens from a\ntrigger in the top layer, placed next to it with CSS anchor positioning. A click outside or\nEscape closes it.\n\nPut the trigger, usually a button, in the `trigger` slot; the popover opens and closes when\nit is clicked and keeps its `aria-expanded` up to date.\n\n---\n\n\n### **Events:**\n - **ui-open** - The user opened the panel from the trigger. Not fired when `open` is set from code.\n- **ui-close** - The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the panel. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the panel. Fires no event.\n- **toggle(): _void_** - Opens or closes the panel. Fires no event.\n\n### **Slots:**\n - _default_ - The panel content.\n- **trigger** - The element that opens and closes the panel, usually a button.\n- **label** - A visible heading at the top of the panel, which also names it. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-popover-max-width** - Maximum inline size of the panel. Defaults to `24rem`. _(default: undefined)_\n- **--ui-popover-padding** - Padding inside the panel. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n- **--ui-popover-bg** - Panel background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n- **--ui-popover-radius** - Panel corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The panel (role `dialog`), a popover in the top layer.\n- **label** - The heading. Not rendered when the `label` slot is empty.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "open",
+              "description": "Whether the panel is open. Setting it from code opens or closes the panel without moving\nfocus or firing `ui-open`/`ui-close`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "placement",
+              "description": "Preferred side of the trigger: `block-end` (below), `block-start` (above), `inline-end`\n(after) or `inline-start` (before). The panel flips to the other side when there is no\nroom.",
+              "value": {
+                "type": "'block-end' | 'block-start' | 'inline-end' | 'inline-start'",
+                "default": "'block-end'"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Accessible name of the panel, not shown. The `label` slot shows a heading instead.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The panel content."
+            },
+            {
+              "name": "trigger",
+              "description": "The element that opens and closes the panel, usually a button."
+            },
+            {
+              "name": "label",
+              "description": "A visible heading at the top of the panel, which also names it. Use the `label` attribute for a name that is not shown."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-open",
+              "type": "CustomEvent<void>",
+              "description": "The user opened the panel from the trigger. Not fired when `open` is set from code."
+            },
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<OverlayCloseDetail>",
+              "description": "The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "open",
+                "description": "Whether the panel is open. Setting it from code opens or closes the panel without moving\nfocus or firing `ui-open`/`ui-close`.",
+                "type": "boolean"
+              },
+              {
+                "name": "placement",
+                "description": "Preferred side of the trigger: `block-end` (below), `block-start` (above), `inline-end`\n(after) or `inline-start` (before). The panel flips to the other side when there is no\nroom.",
+                "type": "'block-end' | 'block-start' | 'inline-end' | 'inline-start'"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the panel, not shown. The `label` slot shows a heading instead.",
+                "type": "string"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-open",
+                "type": "CustomEvent<void>",
+                "description": "The user opened the panel from the trigger. Not fired when `open` is set from code."
+              },
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<OverlayCloseDetail>",
+                "description": "The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiPopover",
+            "module": "@heliumui/ui/popover"
+          }
+        },
+        {
           "name": "ui-progress",
           "description": "A horizontal bar that shows how far a task has got: determinate with `value` (out of\n`max`), or indeterminate without one. The label above the bar names it for screen readers.\n\nUse `ui-spinner` for a short wait with no label.\n\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-progress-height** - Thickness of the bar. Defaults to `--ui-space-2`. _(default: undefined)_\n- **--ui-progress-track-color** - Track colour. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-progress-indicator-color** - Colour of the filled part. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n- **--ui-progress-radius** - Corner radius of the track. Defaults to `--ui-radius-full`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label. Hidden without a label.\n- **control** - The track, which has the `progressbar` role.",
           "doc-url": "",
@@ -2895,6 +2987,22 @@
           "description": "Text colour on hover. Defaults to `--ui-color-text-link-hover`."
         },
         {
+          "name": "--ui-popover-max-width",
+          "description": "Maximum inline size of the panel. Defaults to `24rem`."
+        },
+        {
+          "name": "--ui-popover-padding",
+          "description": "Padding inside the panel. Defaults to `--ui-space-inset-md`."
+        },
+        {
+          "name": "--ui-popover-bg",
+          "description": "Panel background. Defaults to `--ui-color-surface-overlay`."
+        },
+        {
+          "name": "--ui-popover-radius",
+          "description": "Panel corner radius. Defaults to `--ui-radius-surface`."
+        },
+        {
           "name": "--ui-progress-height",
           "description": "Thickness of the bar. Defaults to `--ui-space-2`."
         },
@@ -3127,6 +3235,14 @@
         {
           "name": "part(icon)",
           "description": "Wrapper around the external-link icon. Rendered only with `external`."
+        },
+        {
+          "name": "part(panel)",
+          "description": "The panel (role `dialog`), a popover in the top layer."
+        },
+        {
+          "name": "part(label)",
+          "description": "The heading. Not rendered when the `label` slot is empty."
         },
         {
           "name": "part(label)",

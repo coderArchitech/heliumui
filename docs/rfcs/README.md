@@ -41,3 +41,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0019](0019-ui-switch.md) | `ui-switch` | accepted |
 | [RFC-0020](0020-ui-radio-group.md) | `ui-radio-group`, `ui-radio` | accepted |
 | [RFC-0021](0021-ui-select.md) | `ui-select`, `ui-option`, `ui-option-group` | accepted |
+| [RFC-0022](0022-ui-popover.md) | `ui-popover` | accepted |

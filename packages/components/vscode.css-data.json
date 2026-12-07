@@ -178,6 +178,26 @@
       "values": []
     },
     {
+      "name": "--ui-popover-max-width",
+      "description": "Maximum inline size of the panel. Defaults to `24rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-popover-padding",
+      "description": "Padding inside the panel. Defaults to `--ui-space-inset-md`.",
+      "values": []
+    },
+    {
+      "name": "--ui-popover-bg",
+      "description": "Panel background. Defaults to `--ui-color-surface-overlay`.",
+      "values": []
+    },
+    {
+      "name": "--ui-popover-radius",
+      "description": "Panel corner radius. Defaults to `--ui-radius-surface`.",
+      "values": []
+    },
+    {
       "name": "--ui-progress-height",
       "description": "Thickness of the bar. Defaults to `--ui-space-2`.",
       "values": []
@@ -436,6 +456,14 @@
     {
       "name": "::part(icon)",
       "description": "Wrapper around the external-link icon. Rendered only with `external`."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The panel (role `dialog`), a popover in the top layer."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The heading. Not rendered when the `label` slot is empty."
     },
     {
       "name": "::part(label)",

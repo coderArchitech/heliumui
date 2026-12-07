@@ -106,6 +106,14 @@
       "types": "./dist/link/link.d.ts",
       "default": "./dist/link/link.js"
     },
+    "./popover": {
+      "types": "./dist/popover/define.d.ts",
+      "default": "./dist/popover/define.js"
+    },
+    "./popover/class": {
+      "types": "./dist/popover/popover.d.ts",
+      "default": "./dist/popover/popover.js"
+    },
     "./progress": {
       "types": "./dist/progress/define.d.ts",
       "default": "./dist/progress/define.js"

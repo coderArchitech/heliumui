@@ -12,6 +12,7 @@ export { Input } from './input.js';
 export { Link } from './link.js';
 export { Option } from './option.js';
 export { OptionGroup } from './option-group.js';
+export { Popover } from './popover.js';
 export { Progress } from './progress.js';
 export { Radio } from './radio.js';
 export { RadioGroup } from './radio-group.js';

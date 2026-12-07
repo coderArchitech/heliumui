@@ -20,6 +20,7 @@ import type {
 } from '../dist/icon/icon.js';
 import type { inputKeyboard, UiInput } from '../dist/input/input.js';
 import type { linkKeyboard, UiLink } from '../dist/link/link.js';
+import type { OverlayCloseDetail, popoverKeyboard, UiPopover } from '../dist/popover/popover.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio, radioGroupKeyboard, UiRadioGroup } from '../dist/radio-group/radio-group.js';
 import type { UiRadio } from '../dist/radio-group/radio.js';
@@ -558,6 +559,44 @@ tells screen readers that the link opens in a new tab. */
   /** The link goes to another site: shows the external-link icon and opens in a new tab unless
 `target` is set. */
   'prop:external'?: UiLink['external'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiPopoverProps = {
+  /** Whether the panel is open. Setting it from code opens or closes the panel without moving
+focus or firing `ui-open`/`ui-close`. */
+  open?: UiPopover['open'] | undefined;
+  /** Preferred side of the trigger: `block-end` (below), `block-start` (above), `inline-end`
+(after) or `inline-start` (before). The panel flips to the other side when there is no
+room. */
+  placement?: UiPopover['placement'] | undefined;
+  /** Accessible name of the panel, not shown. The `label` slot shows a heading instead. */
+  label?: UiPopover['label'] | undefined;
+
+  /** The user opened the panel from the trigger. Not fired when `open` is set from code. */
+  'onui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+  'onui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+};
+
+export type UiPopoverSolidJsProps = {
+  /** Whether the panel is open. Setting it from code opens or closes the panel without moving
+focus or firing `ui-open`/`ui-close`. */
+  'prop:open'?: UiPopover['open'] | undefined;
+  /** Preferred side of the trigger: `block-end` (below), `block-start` (above), `inline-end`
+(after) or `inline-start` (before). The panel flips to the other side when there is no
+room. */
+  'prop:placement'?: UiPopover['placement'] | undefined;
+  /** Accessible name of the panel, not shown. The `label` slot shows a heading instead. */
+  'prop:label'?: UiPopover['label'] | undefined;
+  /** The user opened the panel from the trigger. Not fired when `open` is set from code. */
+  'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1624,6 +1663,72 @@ export type CustomElements = {
    * - `icon`: Wrapper around the external-link icon. Rendered only with `external`.
    */
   'ui-link': Partial<UiLinkProps & BaseProps<UiLink> & BaseEvents>;
+
+  /**
+   * A non-modal panel of rich content (filters, details, a short form) that opens from a
+   * trigger in the top layer, placed next to it with CSS anchor positioning. A click outside or
+   * Escape closes it.
+   *
+   * Put the trigger, usually a button, in the `trigger` slot; the popover opens and closes when
+   * it is clicked and keeps its `aria-expanded` up to date.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `open`: Whether the panel is open. Setting it from code opens or closes the panel without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `placement`: Preferred side of the trigger: `block-end` (below), `block-start` (above), `inline-end`
+   * (after) or `inline-start` (before). The panel flips to the other side when there is no
+   * room.
+   * - `label`: Accessible name of the panel, not shown. The `label` slot shows a heading instead.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The user opened the panel from the trigger. Not fired when `open` is set from code.
+   * - `ui-close`: The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The panel content.
+   * - `trigger`: The element that opens and closes the panel, usually a button.
+   * - `label`: A visible heading at the top of the panel, which also names it. Use the `label` attribute for a name that is not shown.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the panel. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the panel. Fires no event.
+   * - `toggle() => void`: Opens or closes the panel. Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-popover-max-width`: Maximum inline size of the panel. Defaults to `24rem`. (default: `undefined`)
+   * - `--ui-popover-padding`: Padding inside the panel. Defaults to `--ui-space-inset-md`. (default: `undefined`)
+   * - `--ui-popover-bg`: Panel background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   * - `--ui-popover-radius`: Panel corner radius. Defaults to `--ui-radius-surface`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The panel (role `dialog`), a popover in the top layer.
+   * - `label`: The heading. Not rendered when the `label` slot is empty.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The panel is open.
+   */
+  'ui-popover': Partial<UiPopoverProps & BaseProps<UiPopover> & BaseEvents>;
 
   /**
    * A horizontal bar that shows how far a task has got: determinate with `value` (out of
@@ -2785,6 +2890,72 @@ export type CustomElementsSolidJs = {
   'ui-link': Partial<UiLinkProps & UiLinkSolidJsProps & BaseProps<UiLink> & BaseEvents>;
 
   /**
+   * A non-modal panel of rich content (filters, details, a short form) that opens from a
+   * trigger in the top layer, placed next to it with CSS anchor positioning. A click outside or
+   * Escape closes it.
+   *
+   * Put the trigger, usually a button, in the `trigger` slot; the popover opens and closes when
+   * it is clicked and keeps its `aria-expanded` up to date.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `open`: Whether the panel is open. Setting it from code opens or closes the panel without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `placement`: Preferred side of the trigger: `block-end` (below), `block-start` (above), `inline-end`
+   * (after) or `inline-start` (before). The panel flips to the other side when there is no
+   * room.
+   * - `label`: Accessible name of the panel, not shown. The `label` slot shows a heading instead.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The user opened the panel from the trigger. Not fired when `open` is set from code.
+   * - `ui-close`: The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The panel content.
+   * - `trigger`: The element that opens and closes the panel, usually a button.
+   * - `label`: A visible heading at the top of the panel, which also names it. Use the `label` attribute for a name that is not shown.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the panel. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the panel. Fires no event.
+   * - `toggle() => void`: Opens or closes the panel. Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-popover-max-width`: Maximum inline size of the panel. Defaults to `24rem`. (default: `undefined`)
+   * - `--ui-popover-padding`: Padding inside the panel. Defaults to `--ui-space-inset-md`. (default: `undefined`)
+   * - `--ui-popover-bg`: Panel background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   * - `--ui-popover-radius`: Panel corner radius. Defaults to `--ui-radius-surface`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The panel (role `dialog`), a popover in the top layer.
+   * - `label`: The heading. Not rendered when the `label` slot is empty.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The panel is open.
+   */
+  'ui-popover': Partial<UiPopoverProps & UiPopoverSolidJsProps & BaseProps<UiPopover> & BaseEvents>;
+
+  /**
    * A horizontal bar that shows how far a task has got: determinate with `value` (out of
    * `max`), or indeterminate without one. The label above the bar names it for screen readers.
    *
@@ -3464,6 +3635,14 @@ export type CustomCssProperties = {
   '--ui-link-color'?: string | undefined;
   /** Text colour on hover. Defaults to `--ui-color-text-link-hover`. */
   '--ui-link-color-hover'?: string | undefined;
+  /** Maximum inline size of the panel. Defaults to `24rem`. */
+  '--ui-popover-max-width'?: string | undefined;
+  /** Padding inside the panel. Defaults to `--ui-space-inset-md`. */
+  '--ui-popover-padding'?: string | undefined;
+  /** Panel background. Defaults to `--ui-color-surface-overlay`. */
+  '--ui-popover-bg'?: string | undefined;
+  /** Panel corner radius. Defaults to `--ui-radius-surface`. */
+  '--ui-popover-radius'?: string | undefined;
   /** Thickness of the bar. Defaults to `--ui-space-2`. */
   '--ui-progress-height'?: string | undefined;
   /** Track colour. Defaults to `--ui-color-surface-sunken`. */

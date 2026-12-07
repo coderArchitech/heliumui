@@ -14,6 +14,7 @@ import type { UiInput } from '../dist/input/input.js';
 import type { UiLink } from '../dist/link/link.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOptionGroup } from '../dist/select/option-group.js';
+import type { UiPopover } from '../dist/popover/popover.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio } from '../dist/radio-group/radio.js';
 import type { UiRadioGroup } from '../dist/radio-group/radio-group.js';
@@ -218,6 +219,23 @@ declare module 'svelte/elements' {
     'ui-option-group': HTMLAttributes<UiOptionGroup> & {
       /** Group heading and accessible name. Every group needs one. */
       label?: UiOptionGroup['label'] | null;
+    };
+    'ui-popover': HTMLAttributes<UiPopover> & {
+      /** Whether the panel is open. Setting it from code opens or closes the panel without moving
+      focus or firing `ui-open`/`ui-close`. */
+      open?: UiPopover['open'] | null;
+      /** Preferred side of the trigger: `block-end` (below), `block-start` (above), `inline-end`
+      (after) or `inline-start` (before). The panel flips to the other side when there is no
+      room. */
+      placement?: UiPopover['placement'] | null;
+      /** Accessible name of the panel, not shown. The `label` slot shows a heading instead. */
+      label?: UiPopover['label'] | null;
+      /** The user opened the panel from the trigger. Not fired when `open` is set from code. */
+      'onui-open'?: (event: CustomEvent<void> & { currentTarget: UiPopover }) => void;
+      /** The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+      'onui-close'?: (
+        event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiPopover },
+      ) => void;
     };
     'ui-progress': HTMLAttributes<UiProgress> & {
       /** Work done, from 0 to `max`. Leave it unset for an indeterminate bar. */

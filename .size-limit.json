@@ -131,6 +131,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-popover (incremental, medium)",
+    "path": "packages/components/dist/popover/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-progress (incremental, simple)",
     "path": "packages/components/dist/progress/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

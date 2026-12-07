@@ -25,7 +25,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | --- | --- | --- |
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
-| Phase 1 – P0 components | 32 | 20 |
+| Phase 1 – P0 components | 32 | 21 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 14 | 3 |
 
@@ -162,7 +162,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| P1-21 | `ui-popover` | §11 | P0-30 | TODO | |
+| P1-21 | `ui-popover` | §11 | P0-30 | DONE | RFC-0022. `packages/components/src/popover/`: light-DOM trigger in the new `trigger` slot (added to the PRD slot vocabulary) wrapped in the shadow `.anchor` (`anchor-name: --ui-anchor`), `popover="auto"` `role="dialog"` panel in the same shadow root (TDD §11), named by `label` (not shown, `aria-label`) or the `label` slot (visible heading, `aria-labelledby`); `OverlayController` (open state, `:state(open)`, `ui-open`, cancelable `ui-close`, focus return, lazy fallback positioner with the current `placement`). Writes `aria-expanded`/`aria-haspopup="dialog"` on the trigger. `placement` `block-end`/`block-start`/`inline-end`/`inline-start` via `self-*` `position-area` keywords (plain logical areas do not mirror in the top layer; TDD §11 note), flip fallbacks. Escape with focus inside is a cancelable `ui-close` `escape` (cancels the keydown, which stops native light dismiss); outside clicks/Escape elsewhere stay `light-dismiss`. User open focuses `[autofocus]` content, else the panel; the trigger is focused first (Safari). `ui-open` not cancelable and no arrow (RFC open questions; PRD lists an arrow). 1.43/4 kB (`medium`); base runtime unchanged at 6.98/7 kB, overlay controller unchanged. Chromium: 26 unit tests (96.9% lines, 89.7% branches), 7 stories pass axe; new `/scenarios/overlays` e2e (`overlays.spec.ts`, SSR check in `ssr.spec.ts`) passes in all 8 playground builds. Left for people: design and accessibility sign-off, NVDA/VoiceOver pass (dialog announcement; `aria-expanded` on a `ui-button` trigger sits on its host), Firefox/WebKit runs (not installed here), visual baselines |
 | P1-22 | `ui-tooltip` (adds a description, never the only name) | §11, §12 | P0-30 | TODO | |
 | P1-23 | `ui-menu` and `ui-menu-item` (checkable items, groups, submenus, typeahead) | §11 | P0-30, P1-14 | TODO | |
 | P1-24 | `ui-dialog` (`confirm()` and `alert()` helpers, scroll lock, cancelable close) | §11 | P0-30 | TODO || Needs the toast-region slot and modal-open signal from spike S4 (TDD §11) |

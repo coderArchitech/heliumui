@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
+import { OverlaysComponent } from './overlays';
 import { PilotFormComponent } from './pilot-form';
 import { SettingsFormComponent } from './settings-form';
 
 /** Renders the scenario for the current path (no router: one page per scenario). */
 @Component({
   selector: 'app-root',
-  imports: [PilotFormComponent, SettingsFormComponent],
+  imports: [OverlaysComponent, PilotFormComponent, SettingsFormComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @switch (path) {
@@ -16,11 +17,15 @@ import { SettingsFormComponent } from './settings-form';
       @case ('/scenarios/settings-form') {
         <app-settings-form />
       }
+      @case ('/scenarios/overlays') {
+        <app-overlays />
+      }
       @default {
         <h1>Angular playground</h1>
         <ul>
           <li><a href="/scenarios/pilot-form">Pilot form</a></li>
           <li><a href="/scenarios/settings-form">Settings form</a></li>
+          <li><a href="/scenarios/overlays">Overlays</a></li>
         </ul>
       }
     }

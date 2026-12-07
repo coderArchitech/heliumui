@@ -13,6 +13,7 @@ import type { UiInput as UiInputElement } from '@heliumui/ui/input';
 import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
 import type { UiOption as UiOptionElement } from '@heliumui/ui/select';
 import type { UiOptionGroup as UiOptionGroupElement } from '@heliumui/ui/select';
+import type { UiPopover as UiPopoverElement, OverlayCloseDetail } from '@heliumui/ui/popover';
 import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiRadio as UiRadioElement } from '@heliumui/ui/radio-group';
 import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-group';
@@ -150,6 +151,15 @@ declare module 'vue' {
     'ui-option': UiElementType<UiOptionElement, 'value' | 'label' | 'disabled' | 'selected', {}>;
     /** A labelled group of `ui-option` elements inside a `ui-select`, such as the countries of one region. The heading is not an option: arrow keys and typeahead pass over it. */
     'ui-option-group': UiElementType<UiOptionGroupElement, 'label', {}>;
+    /** A non-modal panel of rich content (filters, details, a short form) that opens from a trigger in the top layer, placed next to it with CSS anchor positioning. A click outside or Escape closes it. Put the trigger, usually a button, in the `trigger` slot; the popover opens and closes when it is clicked and keeps its `aria-expanded` up to date. */
+    'ui-popover': UiElementType<
+      UiPopoverElement,
+      'open' | 'placement' | 'label',
+      {
+        'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiPopoverElement };
+        'ui-open': CustomEvent<void> & { currentTarget: UiPopoverElement };
+      }
+    >;
     /** A horizontal bar that shows how far a task has got: determinate with `value` (out of `max`), or indeterminate without one. The label above the bar names it for screen readers. Use `ui-spinner` for a short wait with no label. */
     'ui-progress': UiElementType<UiProgressElement, 'value' | 'max' | 'label', {}>;
     /** One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys and submits its `value`; the radio fires no events and is not a form control of its own. */

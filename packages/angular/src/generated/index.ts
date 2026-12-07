@@ -12,6 +12,7 @@ import { UiInputComponent } from './input';
 import { UiLinkComponent } from './link';
 import { UiOptionComponent } from './option';
 import { UiOptionGroupComponent } from './option-group';
+import { UiPopoverComponent } from './popover';
 import { UiProgressComponent } from './progress';
 import { UiRadioComponent } from './radio';
 import { UiRadioGroupComponent } from './radio-group';
@@ -43,6 +44,7 @@ export { UiInputComponent } from './input';
 export { UiLinkComponent } from './link';
 export { UiOptionComponent } from './option';
 export { UiOptionGroupComponent } from './option-group';
+export { UiPopoverComponent } from './popover';
 export { UiProgressComponent } from './progress';
 export { UiRadioComponent } from './radio';
 export { UiRadioGroupComponent } from './radio-group';
@@ -76,6 +78,7 @@ export const UI_COMPONENTS = [
   UiLinkComponent,
   UiOptionComponent,
   UiOptionGroupComponent,
+  UiPopoverComponent,
   UiProgressComponent,
   UiRadioComponent,
   UiRadioGroupComponent,

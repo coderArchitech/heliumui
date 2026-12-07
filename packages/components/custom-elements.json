@@ -4183,6 +4183,369 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/popover/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/popover/popover.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-popover",
+          "declaration": {
+            "name": "UiPopover",
+            "module": "src/popover/popover.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/popover/popover.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "popoverKeyboard",
+          "default": "[ { keys: ['Enter', ' '], action: 'On the trigger: open the panel and move focus into it, or close it', }, { keys: ['Escape'], action: 'Close the panel and return focus to the trigger', }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support. Opening and closing from the trigger come from the trigger itself (a\nnative or `ui-button`); Escape is handled by the popover. Tab moves through the panel's\ncontent and on to the page; the popover does not trap focus (it is not modal)."
+        },
+        {
+          "kind": "class",
+          "description": "A non-modal panel of rich content (filters, details, a short form) that opens from a\ntrigger in the top layer, placed next to it with CSS anchor positioning. A click outside or\nEscape closes it.\n\nPut the trigger, usually a button, in the `trigger` slot; the popover opens and closes when\nit is clicked and keeps its `aria-expanded` up to date.",
+          "name": "UiPopover",
+          "cssProperties": [
+            {
+              "description": "Maximum inline size of the panel. Defaults to `24rem`.",
+              "name": "--ui-popover-max-width"
+            },
+            {
+              "description": "Padding inside the panel. Defaults to `--ui-space-inset-md`.",
+              "name": "--ui-popover-padding"
+            },
+            {
+              "description": "Panel background. Defaults to `--ui-color-surface-overlay`.",
+              "name": "--ui-popover-bg"
+            },
+            {
+              "description": "Panel corner radius. Defaults to `--ui-radius-surface`.",
+              "name": "--ui-popover-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The panel (role `dialog`), a popover in the top layer.",
+              "name": "panel"
+            },
+            {
+              "description": "The heading. Not rendered when the `label` slot is empty.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The panel content.",
+              "name": ""
+            },
+            {
+              "description": "The element that opens and closes the panel, usually a button.",
+              "name": "trigger"
+            },
+            {
+              "description": "A visible heading at the top of the panel, which also names it. Use the `label` attribute for a name that is not shown.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it from code opens or closes the panel without moving\nfocus or firing `ui-open`/`ui-close`.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "PopoverPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below), `block-start` (above), `inline-end`\n(after) or `inline-start` (before). The panel flips to the other side when there is no\nroom.",
+              "attribute": "placement",
+              "reflects": true,
+              "parsedType": {
+                "text": "'block-end' | 'block-start' | 'inline-end' | 'inline-start'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the panel, not shown. The `label` slot shows a heading instead.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "OverlayOptions"
+              },
+              "readonly": true,
+              "default": "{ panel: () => this.#panel, anchor: () => this.renderRoot.querySelector('.anchor'), internals: this.#internals, }",
+              "description": "Kept by reference in the controller; `placement` is updated in `willUpdate`."
+            },
+            {
+              "kind": "field",
+              "name": "#overlay",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new OverlayController(this, this.#options)"
+            },
+            {
+              "kind": "field",
+              "name": "#wasOpen",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The panel was open when the pointer went down on the trigger (light dismiss closes it first)."
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "description": "The slotted trigger element whose ARIA state the popover keeps up to date."
+            },
+            {
+              "kind": "field",
+              "name": "#panel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the panel. Fires no event and does not move focus."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the panel. Fires no event."
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens or closes the panel. Fires no event."
+            },
+            {
+              "kind": "method",
+              "name": "#fromTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onTriggerSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncTrigger",
+              "privacy": "private",
+              "description": "`aria-expanded` and `aria-haspopup` on the trigger (light DOM, so no ID reference)."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user opened the panel from the trigger. Not fired when `open` is set from code.",
+              "name": "ui-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<OverlayCloseDetail>"
+              },
+              "description": "The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it from code opens or closes the panel without moving\nfocus or firing `ui-open`/`ui-close`.",
+              "fieldName": "open"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "PopoverPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below), `block-start` (above), `inline-end`\n(after) or `inline-start` (before). The panel flips to the other side when there is no\nroom.",
+              "fieldName": "placement",
+              "parsedType": {
+                "text": "'block-end' | 'block-start' | 'inline-end' | 'inline-start'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the panel, not shown. The `label` slot shows a heading instead.",
+              "fieldName": "label"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The panel is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-popover",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: inline-block",
+          "keyboardMap": {
+            "name": "popoverKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " "],
+                "action": "On the trigger: open the panel and move focus into it, or close it"
+              },
+              {
+                "keys": ["Escape"],
+                "action": "Close the panel and return focus to the trigger"
+              }
+            ],
+            "module": "src/popover/popover.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "OverlayCloseDetail",
+          "declaration": {
+            "name": "OverlayCloseDetail",
+            "package": "@heliumui/core/overlay"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "popoverKeyboard",
+          "declaration": {
+            "name": "popoverKeyboard",
+            "module": "src/popover/popover.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiPopover",
+          "declaration": {
+            "name": "UiPopover",
+            "module": "src/popover/popover.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/progress/define.ts",
       "declarations": [],
       "exports": [

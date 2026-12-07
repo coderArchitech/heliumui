@@ -9,6 +9,9 @@ export default function Index() {
         <li>
           <a href="/scenarios/settings-form">Settings form</a>
         </li>
+        <li>
+          <a href="/scenarios/overlays">Overlays</a>
+        </li>
       </ul>
     </>
   );

@@ -1,0 +1,47 @@
+<script setup lang="ts">
+// Scenario `/scenarios/overlays` (e2e/README.md): `ui-popover` used natively (no wrapper: it has
+// no v-model), `:open` bound to a ref that its `@ui-open`/`@ui-close` events and two buttons
+// set, with every user event logged. Shared by the Vite and Nuxt builds.
+import { ref, version } from 'vue';
+import type { OverlayCloseDetail } from '@heliumui/ui/popover';
+// Elements without a wrapper are used natively; import them to define them.
+import '@heliumui/ui/button';
+import '@heliumui/ui/popover';
+
+const open = ref(false);
+const events = ref<string[]>([]);
+const log = (event: string) => events.value.push(event);
+
+function onOpen() {
+  open.value = true;
+  log('ui-open');
+}
+
+function onClose(event: Event) {
+  open.value = false;
+  log(`ui-close:${(event as CustomEvent<OverlayCloseDetail>).detail.source}`);
+}
+</script>
+
+<template>
+  <h1>Overlays</h1>
+  <p data-testid="framework">Vue {{ version }}</p>
+  <section class="actions">
+    <ui-popover label="Filters" :open="open" @ui-open="onOpen" @ui-close="onClose">
+      <ui-button slot="trigger">Filters</ui-button>
+      <p>Show only open orders.</p>
+      <ui-button type="button" @click="open = false">Apply</ui-button>
+    </ui-popover>
+    <ui-button type="button" @click="open = true">Open from code</ui-button>
+  </section>
+  <dl>
+    <dt>Popover open (bound)</dt>
+    <dd>
+      <output data-testid="popover-open">{{ open }}</output>
+    </dd>
+    <dt>Events</dt>
+    <dd>
+      <output data-testid="event-log">{{ events.join(' ') }}</output>
+    </dd>
+  </dl>
+</template>

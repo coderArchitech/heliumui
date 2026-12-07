@@ -32,3 +32,14 @@ test('server-renders the settings form and hydrates it', async ({ page, request 
   await page.getByRole('option', { name: 'Japan' }).click();
   await expect(page.getByTestId('country-value')).toHaveText('jp');
 });
+
+test('server-renders the overlays scenario and hydrates it', async ({ page, request }, testInfo) => {
+  test.skip(!['next', 'nuxt'].includes(testInfo.project.name), 'client-rendered playground');
+  const html = await (await request.get('/scenarios/overlays')).text();
+  expect(html).toContain('<ui-popover');
+  expect(html).toContain('slot="trigger"');
+  await page.goto('/scenarios/overlays');
+  await page.getByRole('button', { name: 'Filters' }).click();
+  await expect(page.getByRole('dialog', { name: 'Filters' })).toBeVisible();
+  await expect(page.getByTestId('popover-open')).toHaveText('true');
+});

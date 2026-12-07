@@ -1,0 +1,54 @@
+'use client';
+import { useState, version } from 'react';
+import { Button, Popover } from '@heliumui/react';
+
+/**
+ * Scenario `/scenarios/overlays` (e2e/README.md): a `Popover` whose `open` property is bound to
+ * state (set from its `onUiOpen`/`onUiClose` events, and from code by two buttons), with every
+ * user event logged. Shared by the Vite (React 18 and 19) and Next.js builds.
+ */
+export function Overlays() {
+  const [open, setOpen] = useState(false);
+  const [events, setEvents] = useState<string[]>([]);
+  const log = (event: string) => setEvents((list) => [...list, event]);
+
+  return (
+    <>
+      <h1>Overlays</h1>
+      <p data-testid="framework">React {version}</p>
+      <section className="actions">
+        <Popover
+          label="Filters"
+          open={open}
+          onUiOpen={() => {
+            setOpen(true);
+            log('ui-open');
+          }}
+          onUiClose={(e) => {
+            setOpen(false);
+            log(`ui-close:${e.detail.source}`);
+          }}
+        >
+          <Button slot="trigger">Filters</Button>
+          <p>Show only open orders.</p>
+          <Button type="button" onClick={() => setOpen(false)}>
+            Apply
+          </Button>
+        </Popover>
+        <Button type="button" onClick={() => setOpen(true)}>
+          Open from code
+        </Button>
+      </section>
+      <dl>
+        <dt>Popover open (bound)</dt>
+        <dd>
+          <output data-testid="popover-open">{String(open)}</output>
+        </dd>
+        <dt>Events</dt>
+        <dd>
+          <output data-testid="event-log">{events.join(' ')}</output>
+        </dd>
+      </dl>
+    </>
+  );
+}

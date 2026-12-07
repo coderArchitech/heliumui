@@ -48,6 +48,18 @@ Angular puts `ngNoForm` on the `<form>`, so the browser's own reset runs (no `Ng
 
 Outputs: `framework`; `bio-value`, `topics-value` (comma-separated), `alerts-value`, `plan-value`, `country-value` (the bound state); `event-log` (`input:bio`, `change:bio`, `change:topics`, `change:alerts`, `change:plan`, `change:country`, from user interaction only); `form-result` (`new URLSearchParams(new FormData(form))` on submit, so repeated names show, for example `bio=Hello+there&topics=news&topics=offers&alerts=on&plan=team&country=jp`).
 
+### `/scenarios/overlays`
+
+Overlay components bound to framework state, without a form.
+
+| Element | Name | Binding |
+| --- | --- | --- |
+| `ui-popover` (`label="Filters"`) with a `ui-button` "Filters" in the `trigger` slot, a paragraph and a `ui-button` "Apply" | dialog "Filters" | React `Popover` (`open` from state, `onUiOpen`/`onUiClose` set it), Angular `[open]` with `(uiOpen)`/`(uiClose)`, Vue `:open` with `@ui-open`/`@ui-close` on the raw tag, HTML listeners |
+| `ui-button` "Apply" (in the popover) | button "Apply" | sets the state to closed from code (no event expected) |
+| `ui-button` "Open from code" | button "Open from code" | sets the state to open from code (no event expected) |
+
+Outputs: `framework`; `popover-open` (the bound state, `true`/`false`); `event-log` (`ui-open`, `ui-close:<detail.source>`, from user actions only).
+
 ### `/scenarios/icons` (`html-cdn` only)
 
 `ui-icon` from the CDN under the strict CSP: `save` (decorative), `mail` (img "Email"), `warning` (img "Warning"), and `download` in a `ui-button` prefix. The CDN resolver loads `cdn/icons/<name>.svg`; parsing goes through the `heliumui-icons` Trusted Types policy.
@@ -60,7 +72,8 @@ Outputs: `framework`; `bio-value`, `topics-value` (comma-separated), `alerts-val
 | `input-form.spec.ts` | Value binding both ways, no events for values set from code, error after a submit attempt, Escape to clear |
 | `checkbox-form.spec.ts` | Checked binding both ways, no events from code, required blocks submit, error clears while focused (no blur) |
 | `settings-form.spec.ts` | `ui-textarea`, `ui-checkbox-group`, `ui-switch`, `ui-radio-group` (arrow keys, one tab stop) and `ui-select` (option groups, opening and picking by pointer and keyboard, typeahead on the closed select, focus return): value binding both ways, no events from code, required and `minlength`, one `change` per toggle from the group, FormData with repeated names, form reset of controls and framework state |
-| `ssr.spec.ts` | `next` and `nuxt`: server HTML contains the tags (both form scenarios), hydration without console errors, a select pick after hydration |
+| `overlays.spec.ts` | `ui-popover`: opening from the trigger (focus into the dialog, `aria-expanded`), Escape (focus returns) and outside click update the bound state, opening and closing from state fires no events |
+| `ssr.spec.ts` | `next` and `nuxt`: server HTML contains the tags (both form scenarios and the overlays scenario), hydration without console errors, a select pick and a popover open after hydration |
 | `csp.spec.ts` | `html-cdn`: autoloader requests each used component once; the CSP header is sent and no violation is reported; CDN icons render through the `heliumui-icons` policy, one request per name |
 
 The shared fixture (`fixtures.ts`) fails any test that logs a console error or throws, which catches hydration mismatches and CSP violations in every project.
