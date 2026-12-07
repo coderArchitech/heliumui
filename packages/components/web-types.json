@@ -1688,7 +1688,7 @@
         },
         {
           "name": "ui-option",
-          "description": "One choice in a `ui-select`. The select marks it selected, moves focus to it while its list\nis open and takes its `value`; the option fires no events and is not a form control.\n\n---\n\n\n### **Slots:**\n - _default_ - The option's content. Plain text is best: the select shows the option's text (or `label`) once it is chosen.\n\n### **CSS Parts:**\n - **icon** - The check mark, shown when the option is selected.\n- **label** - The option's content.",
+          "description": "One choice in a `ui-select`. The select marks it selected, moves focus to it while its list\nis open and takes its `value`; the option fires no events and is not a form control.\n\n---\n\n\n### **Slots:**\n - _default_ - The option's content. Plain text is best: the select shows the option's text (or `label`) once it is chosen.\n\n### **CSS Parts:**\n - **icon** - The space for the check mark, drawn when the option is selected.\n- **label** - The option's content.",
           "doc-url": "",
           "attributes": [
             {
@@ -3170,7 +3170,7 @@
         },
         {
           "name": "part(icon)",
-          "description": "The check mark, shown when the option is selected."
+          "description": "The space for the check mark, drawn when the option is selected."
         },
         {
           "name": "part(label)",

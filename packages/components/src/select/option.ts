@@ -1,4 +1,4 @@
-import { html, type PropertyDeclarations, type PropertyValues } from 'lit';
+import { html, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
 import { UiElement } from '@heliumui/core';
 import { check } from '@heliumui/core/icons';
 
@@ -14,7 +14,7 @@ import styles from './option.styles.js';
  * @size simple
  * @reserve display: none
  * @slot - The option's content. Plain text is best: the select shows the option's text (or `label`) once it is chosen.
- * @csspart icon - The check mark, shown when the option is selected.
+ * @csspart icon - The space for the check mark, drawn when the option is selected.
  * @csspart label - The option's content.
  * @cssstate selected - The option is the select's value.
  */
@@ -73,7 +73,7 @@ export class UiOption extends UiElement {
 
   override render() {
     return html`
-      <span part="icon">${check()}</span>
+      <span part="icon">${this.selected ? check() : nothing}</span>
       <span part="label"><slot>${this.label}</slot></span>
     `;
   }

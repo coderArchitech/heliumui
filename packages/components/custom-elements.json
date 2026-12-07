@@ -5295,7 +5295,7 @@
           "name": "UiOption",
           "cssParts": [
             {
-              "description": "The check mark, shown when the option is selected.",
+              "description": "The space for the check mark, drawn when the option is selected.",
               "name": "icon"
             },
             {

@@ -1826,7 +1826,7 @@ export type CustomElements = {
    *
    * Custom selectors for styling elements within the component.
    *
-   * - `icon`: The check mark, shown when the option is selected.
+   * - `icon`: The space for the check mark, drawn when the option is selected.
    * - `label`: The option's content.
    *
    * ## CSS States
@@ -2991,7 +2991,7 @@ export type CustomElementsSolidJs = {
    *
    * Custom selectors for styling elements within the component.
    *
-   * - `icon`: The check mark, shown when the option is selected.
+   * - `icon`: The space for the check mark, drawn when the option is selected.
    * - `label`: The option's content.
    *
    * ## CSS States

@@ -1,8 +1,9 @@
 import { css } from 'lit';
 
 // The host is the focusable option (roving tabindex from the select while its list is open),
-// so focus and hover are drawn on the host. Rows are at least 24px high (WCAG 2.5.8); the
-// check mark keeps its space when hidden, so the labels line up.
+// so focus and hover are drawn on the host. Rows are at least 24px high (WCAG 2.5.8). Only the
+// selected option draws the check mark (long lists lay out one SVG, not one per row); the
+// others keep its space, so the labels line up.
 export default css`
   :host {
     display: flex;
@@ -29,12 +30,8 @@ export default css`
   [part='icon'] {
     display: inline-flex;
     flex: none;
+    inline-size: 1em;
     font-size: var(--ui-icon-size-sm);
-    visibility: hidden;
-  }
-
-  :host(:state(selected)) [part='icon'] {
-    visibility: visible;
   }
 
   [part='label'] {

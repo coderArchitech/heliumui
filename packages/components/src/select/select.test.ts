@@ -87,6 +87,14 @@ describe('ui-select', () => {
       expect(option(el, 'banana').getAttribute('aria-selected')).toBe('true');
       expect(option(el, 'apple').getAttribute('aria-selected')).toBe('false');
       expect(option(el, 'banana').matches(':state(selected)')).toBe(true);
+      // Only the selected option draws the check mark (one SVG for a long list).
+      expect(el.options.map((o) => !!part(o, 'icon').querySelector('svg'))).toEqual([
+        false,
+        true,
+        false,
+        false,
+        false,
+      ]);
       await expect.element(combobox()).toHaveTextContent('Banana');
     });
 
@@ -158,6 +166,18 @@ describe('ui-select', () => {
       await select(html`<ui-select><ui-option-group></ui-option-group></ui-select>`);
       expect(warn).toHaveBeenCalledWith(expect.stringContaining('<ui-select> needs a label'));
       expect(warn).toHaveBeenCalledWith(expect.stringContaining('<ui-option-group> needs a label'));
+    });
+
+    test('keeps a role the author set on an option or a group', async () => {
+      const el = await select(html`
+        <ui-select label="Fruit">
+          <ui-option-group label="All" role="presentation">
+            <ui-option value="a" role="listitem">Apple</ui-option>
+          </ui-option-group>
+        </ui-select>
+      `);
+      expect(el.querySelector('ui-option-group')!.getAttribute('role')).toBe('presentation');
+      expect(option(el, 'a').getAttribute('role')).toBe('listitem');
     });
 
     test('an option without content shows its label in the list', async () => {

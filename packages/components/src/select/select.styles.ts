@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { focusRing } from '@heliumui/core/styles';
 
 // The button is drawn like ui-input's field. The list is a popover in the top layer, placed
 // against the button with CSS anchor positioning (TDD §11): below it and at least as wide,
@@ -57,10 +58,7 @@ export default css`
     --_border: var(--ui-color-border-strong);
   }
 
-  [part='control']:focus-visible {
-    outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring);
-    outline-offset: var(--ui-focus-ring-offset);
-  }
+  ${focusRing('[part="control"]')}
 
   .value {
     flex: 1;
@@ -147,10 +145,6 @@ export default css`
   @media (forced-colors: active) {
     [part='control'] {
       border-color: ButtonText;
-    }
-
-    [part='control']:focus-visible {
-      outline-color: Highlight;
     }
 
     [part='panel'] {

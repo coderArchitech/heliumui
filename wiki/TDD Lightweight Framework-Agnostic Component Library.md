@@ -914,6 +914,7 @@ The hardest accessibility problem in Web Components is that ID references cannot
 - `ui-tooltip` never acts as the only accessible name. It adds a description: where Reference Target is supported, it uses it; otherwise it mirrors its text into the trigger's `aria-description`.
 - `ariaLabelledByElements` and the other element-reflection properties are used only where an inner element must point to a light-DOM element (inner to outer), which the platform allows. Outer-to-inner references wait for Reference Target \[NFR-A11Y-5\].
 - As built (P1-17, P1-18; RFC-0018, RFC-0020): `ui-checkbox-group` and `ui-radio-group` put their `group`/`radiogroup` role on a wrapper in their shadow root around the default slot (labelled by the shadow label), not on the host, because naming the host from its shadow root needs `ariaLabelledByElements` from `ElementInternals`. `ui-radio` writes `role="radio"`, `aria-checked` and `aria-disabled` as host attributes rather than through `ElementInternals`, because Playwright's and Testing Library's role queries read attributes only; it keeps `ElementInternals` for `:state(checked)`.
+- As built (P1-20, RFC-0021): `ui-select` renders a native `<button role="combobox">` and the `role="listbox"` popover panel in its shadow root, with the light-DOM `ui-option` elements slotted into the panel; every ID reference (`aria-labelledby`, `aria-controls`, `aria-describedby`) stays inside that shadow root. `ui-option` writes `role="option"`, `aria-selected` and `aria-disabled`, and `ui-option-group` writes `role="group"` and `aria-label` (from its `label`), as host attributes, like `ui-radio`.
 - As built (P1-15, RFC-0016): `ui-field` labels a slotted light-DOM control, an outer-to-inner case, by writing its label as `aria-label` and its hint and error as `aria-description` onto the control (only attributes the author did not set). Reference Target will replace this.
 
 **Keyboard maps as data**
@@ -1479,6 +1480,8 @@ The remaining complex components reuse the same building blocks: overlay, roving
 | File upload | Hidden native `input type=file` plus drop zone | Drop zone is a button; Enter or Space opens the picker | `accept` and `max-size` validated before upload; upload is the app's job through an `upload(file, onProgress, signal)` callback |
 | Tree (`ui-tree`) | Light-DOM `ui-tree-item` with nested items | APG tree: roving focus, typeahead, `*` expands siblings | `ui-load-children` event with a promise for lazy branches |
 | Tooltip | Manual popover anchored to the slotted trigger | Shows on hover after 500 ms and on keyboard focus; never on touch | Description only, never the name (section 12) |
+
+As built (P1-20, RFC-0021): `ui-select` also accepts `ui-option-group` (a labelled `group` of options), and Home, End and the arrow keys on the closed button open the list. It does not virtualise: its options are light-DOM elements the app renders, which `VirtualizerController` cannot window, so very long lists belong in `ui-combobox`, and the `select-open-10k` benchmark (section 25) applies to the combobox instead. The required check is a hidden `<select required>` in the shadow root, so the message is the browser's.
 
 **Shared rules across these components**
 
