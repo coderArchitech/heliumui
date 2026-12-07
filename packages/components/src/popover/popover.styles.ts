@@ -6,8 +6,9 @@ import { focusRing } from '@heliumui/core/styles';
 // to the other side (then the other alignment) when there is no room. Areas are physical and
 // mirrored with `:host(:dir(rtl))`: logical areas would follow the top layer's containing
 // block (always LTR), and Firefox resolves `self-*` areas against it too. `justify-self` keeps
-// the panel against the trigger inside its area (Firefox would otherwise start it at the far
-// edge in RTL). Assumes a horizontal writing mode.
+// the panel against the trigger inside its area, in the panel's own direction (`self-start`,
+// `self-end`): Firefox's default alignment puts RTL panels at the far edge, and it ignores the
+// physical `left`/`right` values here. Assumes a horizontal writing mode.
 export default css`
   :host {
     display: inline-block;
@@ -21,7 +22,7 @@ export default css`
   [part='panel'] {
     position-anchor: --ui-anchor;
     position-area: bottom span-right;
-    justify-self: left;
+    justify-self: self-start;
     position-try-fallbacks: flip-block, flip-inline;
     inset: auto;
     box-sizing: border-box;
@@ -39,17 +40,17 @@ export default css`
 
   :host(:dir(rtl)) [part='panel'] {
     position-area: bottom span-left;
-    justify-self: right;
+    justify-self: self-start;
   }
 
   :host([placement='block-start']) [part='panel'] {
     position-area: top span-right;
-    justify-self: left;
+    justify-self: self-start;
   }
 
   :host(:dir(rtl)[placement='block-start']) [part='panel'] {
     position-area: top span-left;
-    justify-self: right;
+    justify-self: self-start;
   }
 
   :host([placement^='inline']) [part='panel'] {
@@ -58,16 +59,24 @@ export default css`
     margin-inline: var(--ui-space-1);
   }
 
-  :host([placement='inline-end']) [part='panel'],
-  :host(:dir(rtl)[placement='inline-start']) [part='panel'] {
+  :host([placement='inline-end']) [part='panel'] {
     position-area: right span-bottom;
-    justify-self: left;
+    justify-self: self-start;
   }
 
-  :host([placement='inline-start']) [part='panel'],
+  :host([placement='inline-start']) [part='panel'] {
+    position-area: left span-bottom;
+    justify-self: self-end;
+  }
+
   :host(:dir(rtl)[placement='inline-end']) [part='panel'] {
     position-area: left span-bottom;
-    justify-self: right;
+    justify-self: self-start;
+  }
+
+  :host(:dir(rtl)[placement='inline-start']) [part='panel'] {
+    position-area: right span-bottom;
+    justify-self: self-end;
   }
 
   ${focusRing('[part="panel"]')}
