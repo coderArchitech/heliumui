@@ -303,6 +303,8 @@ describe('ui-menu', () => {
       const panel = part(el, 'panel').getBoundingClientRect();
       const anchor = triggerButton(el).getBoundingClientRect();
       expect(panel.bottom).toBeLessThanOrEqual(anchor.top);
+      expect(Math.round(anchor.top) - Math.round(panel.bottom)).toBeLessThanOrEqual(8);
+      expect(Math.abs(Math.round(panel.left) - Math.round(anchor.left))).toBeLessThanOrEqual(1);
     });
 
     test('mirrors the alignment in RTL: the menu lines up with the trigger inline-start edge', async () => {
@@ -317,7 +319,9 @@ describe('ui-menu', () => {
       const panel = part(el, 'panel').getBoundingClientRect();
       const anchor = el.shadowRoot!.querySelector('.anchor')!.getBoundingClientRect();
       expect(panel.width).toBeGreaterThan(anchor.width);
-      expect(Math.abs(panel.right - anchor.right)).toBeLessThan(1);
+      // Adjacent to the trigger, not just on the right side of the page.
+      expect(Math.abs(Math.round(panel.right) - Math.round(anchor.right))).toBeLessThanOrEqual(1);
+      expect(Math.abs(Math.round(panel.top) - Math.round(anchor.bottom))).toBeLessThanOrEqual(8);
     });
   });
 
@@ -540,7 +544,8 @@ describe('ui-menu', () => {
       await settle(el);
       let panel = part(share, 'panel').getBoundingClientRect();
       let row = share.getBoundingClientRect();
-      expect(panel.left).toBeGreaterThanOrEqual(row.right - 1);
+      expect(Math.abs(Math.round(panel.left) - Math.round(row.right))).toBeLessThanOrEqual(4);
+      expect(Math.abs(Math.round(panel.top) - Math.round(row.top))).toBeLessThanOrEqual(8);
       await userEvent.keyboard('{Escape}');
       await userEvent.keyboard('{Escape}');
       el.hide();
@@ -558,7 +563,9 @@ describe('ui-menu', () => {
       expect(rtlShare.open).toBe(true);
       panel = part(rtlShare, 'panel').getBoundingClientRect();
       row = rtlShare.getBoundingClientRect();
-      expect(panel.right).toBeLessThanOrEqual(row.left + 1);
+      // Adjacent to the item's left edge, not just somewhere to its left.
+      expect(Math.abs(Math.round(panel.right) - Math.round(row.left))).toBeLessThanOrEqual(4);
+      expect(Math.abs(Math.round(panel.top) - Math.round(row.top))).toBeLessThanOrEqual(8);
       await userEvent.keyboard('{ArrowRight}'); // back in RTL
       await settle(rtl);
       expect(rtlShare.open).toBe(false);

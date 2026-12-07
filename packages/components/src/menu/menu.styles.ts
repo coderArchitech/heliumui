@@ -2,13 +2,11 @@ import { css } from 'lit';
 
 // The menu is a popover in the top layer, placed against the trigger wrapper with CSS anchor
 // positioning (TDD §11): below the trigger (or above it), aligned with its inline-start edge,
-// flipped when there is no room. Areas are physical and mirrored with `:host(:dir(rtl))`, as
-// ui-popover: logical areas follow the top layer's containing block (always LTR), and Firefox
-// resolves `self-*` areas against it too. Assumes a horizontal writing mode.
-// Each rule pins the panel with physical insets (0 on the sides that touch the trigger, auto
-// on the others) instead of `justify-self`/`align-self`: Firefox keeps `inset: auto` panels at
-// their static position, and ignores self alignment in spanning areas under RTL. The fallbacks
-// flip the insets with the area.
+// flipped when there is no room. Each placement pins two physical insets to the trigger's
+// edges with `anchor()` (the other two stay auto), mirrored with `:host(:dir(rtl))`, as
+// ui-popover. Not `position-area`: Firefox puts RTL panels at the viewport's left edge
+// whatever the alignment, and logical areas follow the top layer's always-LTR containing
+// block. The flip fallbacks mirror the `anchor()` insets. Assumes a horizontal writing mode.
 export default css`
   :host {
     display: inline-block;
@@ -21,8 +19,7 @@ export default css`
 
   [part='panel'] {
     position-anchor: --ui-anchor;
-    position-area: bottom span-right;
-    inset: 0 auto auto 0;
+    inset: anchor(bottom) auto auto anchor(left);
     position-try-fallbacks: flip-block, flip-inline;
     box-sizing: border-box;
     min-inline-size: max(anchor-size(inline), var(--ui-menu-min-width, 10rem));
@@ -40,18 +37,15 @@ export default css`
   }
 
   :host(:dir(rtl)) [part='panel'] {
-    position-area: bottom span-left;
-    inset: 0 0 auto auto;
+    inset: anchor(bottom) anchor(right) auto auto;
   }
 
   :host([placement='block-start']) [part='panel'] {
-    position-area: top span-right;
-    inset: auto auto 0 0;
+    inset: auto auto anchor(top) anchor(left);
   }
 
   :host(:dir(rtl)[placement='block-start']) [part='panel'] {
-    position-area: top span-left;
-    inset: auto 0 0 auto;
+    inset: auto anchor(right) anchor(top) auto;
   }
 
   ::slotted(ui-divider) {

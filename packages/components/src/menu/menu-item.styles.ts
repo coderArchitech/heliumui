@@ -4,10 +4,9 @@ import { css } from 'lit';
 // on the host. Rows are at least 24px high (WCAG 2.5.8). The host is also the anchor of its
 // submenu (anchor names are scoped to this shadow root, TDD §11): the submenu opens at the
 // item's inline end, aligned with its top, and flips to the other side when there is no room.
-// Areas are physical and mirrored with `:host(:dir(rtl))` (logical and `self-*` areas resolve
-// against the top layer's LTR containing block in some engines; see ui-popover).
-// Each rule pins the panel with physical insets (0 on the item's side and top) instead of
-// `justify-self`/`align-self`, which Firefox ignores in spanning areas under RTL.
+// The panel pins its top to the item's top and its inline-start side to the item's
+// inline-end edge with physical `anchor()` insets, mirrored with `:host(:dir(rtl))` (not
+// `position-area`, which Firefox misplaces under RTL; see ui-popover).
 export default css`
   :host {
     anchor-name: --ui-anchor;
@@ -62,8 +61,7 @@ export default css`
 
   [part='panel'] {
     position-anchor: --ui-anchor;
-    position-area: right span-bottom;
-    inset: 0 auto auto 0;
+    inset: anchor(top) auto auto anchor(right);
     position-try-fallbacks: flip-inline, flip-block;
     box-sizing: border-box;
     min-inline-size: 10rem;
@@ -82,8 +80,7 @@ export default css`
   }
 
   :host(:dir(rtl)) [part='panel'] {
-    position-area: left span-bottom;
-    inset: 0 0 auto auto;
+    inset: anchor(top) anchor(left) auto auto;
   }
 
   :host([disabled]) {
