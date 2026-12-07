@@ -25,7 +25,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | --- | --- | --- |
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
-| Phase 1 – P0 components | 32 | 22 |
+| Phase 1 – P0 components | 32 | 23 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 14 | 3 |
 
@@ -167,7 +167,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | P1-23 | `ui-menu` and `ui-menu-item` (checkable items, groups, submenus, typeahead) | §11 | P0-30, P1-14 | TODO | |
 | P1-24 | `ui-dialog` (`confirm()` and `alert()` helpers, scroll lock, cancelable close) | §11 | P0-30 | TODO || Needs the toast-region slot and modal-open signal from spike S4 (TDD §11) |
 | P1-25 | `ui-toast` and the `toast()` API (queue, pause on hover/focus, sits above modals) | §11 | P0-30, P0-32 | TODO || Spike S4: while a modal is open the region must live inside it (TDD §11), or its toasts are inert |
-| P1-26 | `ui-alert` | §8 | P0-45 | TODO | |
+| P1-26 | `ui-alert` | §8 | P0-45 | DONE | RFC-0024. `variant` info/success/warning/danger, `label` (attribute and slot), `icon` and `actions` slots, `dismissible`: a cancelable `ui-close` on user action only, default action sets `hidden`. Live region per §12: `role="alert"` (warning, danger) or `role="status"` (info, success) on a shadow wrapper around title and message, not `announce()` (TDD §12 as-built note). Status icons drawn inline as path strings: base runtime unchanged (6.98/7 kB); alert 1.35/1.5 kB `simple`. 22 browser tests (100% lines), 7 stories pass axe in light/dark/high-contrast, alert added to the `/scenarios/overlays` e2e scenario in all playgrounds. Left for people: NVDA/VoiceOver pass (shadow-root live region, alerts present at load), design sign-off, Firefox/WebKit runs |
 
 ### Wave 4 – Navigation and data (weeks 10–12)
 

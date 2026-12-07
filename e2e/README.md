@@ -50,7 +50,7 @@ Outputs: `framework`; `bio-value`, `topics-value` (comma-separated), `alerts-val
 
 ### `/scenarios/overlays`
 
-Overlay components bound to framework state, without a form.
+Overlay and feedback components bound to framework state, without a form.
 
 | Element | Name | Binding |
 | --- | --- | --- |
@@ -58,8 +58,10 @@ Overlay components bound to framework state, without a form.
 | `ui-button` "Apply" (in the popover) | button "Apply" | sets the state to closed from code (no event expected) |
 | `ui-button` "Open from code" | button "Open from code" | sets the state to open from code (no event expected) |
 | `ui-tooltip` (`content="Download the table as CSV"`) with a `ui-button` "Export" in the `trigger` slot | tooltip; button "Export" described by it | React `Tooltip` (`onUiOpen`/`onUiClose`), Angular `(uiOpen)`/`(uiClose)`, Vue `@ui-open`/`@ui-close` on the raw tag, HTML listeners |
+| `ui-alert` (`variant="danger"`, `label="Export failed"`, `dismissible`) | alert "Export failed"; button "Close" | React `Alert` (`hidden` from state, `onUiClose` sets it), Angular `[hidden]` with `(uiClose)`, Vue `:hidden` with `@ui-close` on the raw tag, HTML listener (the alert hides itself) |
+| `ui-button` "Show alert" | button "Show alert" | sets the alert state to shown from code (no event expected) |
 
-Outputs: `framework`; `popover-open` (the bound state, `true`/`false`); `event-log` (`ui-open`, `ui-close:<detail.source>` from the popover, `tooltip-open`, `tooltip-close:<detail.source>` from the tooltip, from user actions only).
+Outputs: `framework`; `popover-open` (the bound state, `true`/`false`); `alert-shown` (the alert's bound state); `event-log` (`ui-open`, `ui-close:<detail.source>` from the popover, `tooltip-open`, `tooltip-close:<detail.source>` from the tooltip, `alert-close` from the alert, from user actions only).
 
 ### `/scenarios/icons` (`html-cdn` only)
 
@@ -73,7 +75,7 @@ Outputs: `framework`; `popover-open` (the bound state, `true`/`false`); `event-l
 | `input-form.spec.ts` | Value binding both ways, no events for values set from code, error after a submit attempt, Escape to clear |
 | `checkbox-form.spec.ts` | Checked binding both ways, no events from code, required blocks submit, error clears while focused (no blur) |
 | `settings-form.spec.ts` | `ui-textarea`, `ui-checkbox-group`, `ui-switch`, `ui-radio-group` (arrow keys, one tab stop) and `ui-select` (option groups, opening and picking by pointer and keyboard, typeahead on the closed select, focus return): value binding both ways, no events from code, required and `minlength`, one `change` per toggle from the group, FormData with repeated names, form reset of controls and framework state |
-| `overlays.spec.ts` | `ui-popover`: opening from the trigger (focus into the dialog, `aria-expanded`), Escape (focus returns) and outside click update the bound state, opening and closing from state fires no events. `ui-tooltip`: the trigger's accessible description (name unchanged), hover and pointer leave, keyboard focus and Escape (focus stays) |
+| `overlays.spec.ts` | `ui-popover`: opening from the trigger (focus into the dialog, `aria-expanded`), Escape (focus returns) and outside click update the bound state, opening and closing from state fires no events. `ui-tooltip`: the trigger's accessible description (name unchanged), hover and pointer leave, keyboard focus and Escape (focus stays). `ui-alert`: role `alert`, dismissing hides it and updates the bound state, showing it from state fires nothing |
 | `ssr.spec.ts` | `next` and `nuxt`: server HTML contains the tags (both form scenarios and the overlays scenario), hydration without console errors, a select pick and a popover open after hydration |
 | `csp.spec.ts` | `html-cdn`: autoloader requests each used component once; the CSP header is sent and no violation is reported; CDN icons render through the `heliumui-icons` policy, one request per name |
 

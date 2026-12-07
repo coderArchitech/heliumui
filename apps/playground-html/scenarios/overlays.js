@@ -35,3 +35,13 @@ $('[data-action="open"]').addEventListener('click', () => {
   popover.open = true;
   sync();
 });
+const alert = $('ui-alert');
+// The alert hides itself on dismiss (its default action), so `hidden` is already set after it.
+alert.addEventListener('ui-close', () => {
+  out('alert-shown').textContent = 'false';
+  log('alert-close');
+});
+$('[data-action="show-alert"]').addEventListener('click', () => {
+  alert.hidden = false;
+  out('alert-shown').textContent = 'true';
+});

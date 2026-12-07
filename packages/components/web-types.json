@@ -7,6 +7,91 @@
     "html": {
       "elements": [
         {
+          "name": "ui-alert",
+          "description": "A message about the page or a task: information, a success, a warning or an error, with an\noptional title, actions and dismiss button. Errors and warnings are announced at once\n(`role=\"alert\"`); information and success politely (`role=\"status\"`).\n\nA dismissed alert hides itself (the `hidden` attribute); the app can cancel that, or remove\nthe alert, from `ui-close`.\n\n---\n\n\n### **Events:**\n - **ui-close** - The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code.\n\n### **Slots:**\n - _default_ - The message.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **icon** - Replaces the status icon.\n- **actions** - Buttons or links that act on the message, shown below it.\n\n### **CSS Properties:**\n - **--ui-alert-bg** - Background. Defaults to `--ui-color-feedback-<variant>-bg`. _(default: undefined)_\n- **--ui-alert-color** - Text and icon colour. Defaults to `--ui-color-feedback-<variant>-fg`. _(default: undefined)_\n- **--ui-alert-border-color** - Border colour. Defaults to `--ui-color-feedback-<variant>-border`. _(default: undefined)_\n- **--ui-alert-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n- **--ui-alert-padding** - Space inside the alert. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the status icon.\n- **label** - Wrapper around the title. Hidden when there is none.\n- **message** - Wrapper around the message.\n- **actions** - Wrapper around the actions. Hidden when empty.\n- **control** - The dismiss `<button>`. Rendered only with `dismissible`.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "variant",
+              "description": "The kind of message: `info` (the default), `success`, `warning` or `danger`. `warning`\nand `danger` are announced at once (`role=\"alert\"`), the others politely (`role=\"status\"`).",
+              "value": {
+                "type": "'danger' | 'info' | 'success' | 'warning'",
+                "default": "'info'"
+              }
+            },
+            {
+              "name": "label",
+              "description": "The title, shown above the message in bold.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "dismissible",
+              "description": "Shows a dismiss button.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The message."
+            },
+            {
+              "name": "label",
+              "description": "The title, when it needs markup. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "icon",
+              "description": "Replaces the status icon."
+            },
+            {
+              "name": "actions",
+              "description": "Buttons or links that act on the message, shown below it."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<void>",
+              "description": "The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "variant",
+                "description": "The kind of message: `info` (the default), `success`, `warning` or `danger`. `warning`\nand `danger` are announced at once (`role=\"alert\"`), the others politely (`role=\"status\"`).",
+                "type": "'danger' | 'info' | 'success' | 'warning'"
+              },
+              {
+                "name": "label",
+                "description": "The title, shown above the message in bold.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "dismissible",
+                "description": "Shows a dismiss button.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<void>",
+                "description": "The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiAlert",
+            "module": "@heliumui/ui/alert"
+          }
+        },
+        {
           "name": "ui-badge",
           "description": "A small status or count marker: short text (\"Draft\", \"Overdue\"), a number (`count`, capped\nat `max` as \"99+\") or a dot (`dot`). It is static text, not a control.\n\n`label` replaces what screen readers hear (\"3 unread messages\" for a count of 3); the\nvisual content is then hidden from them. A `dot` has no text, so it needs `label`.\n\n---\n\n\n### **Slots:**\n - _default_ - The badge text. Ignored with `count` or `dot`.\n\n### **CSS Properties:**\n - **--ui-badge-bg** - Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`). _(default: undefined)_\n- **--ui-badge-color** - Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`). _(default: undefined)_\n- **--ui-badge-border-color** - Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`). _(default: undefined)_\n- **--ui-badge-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_",
           "doc-url": "",
@@ -15,7 +100,7 @@
               "name": "variant",
               "description": "Status colour.",
               "value": {
-                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+                "type": "'danger' | 'info' | 'success' | 'warning' | 'neutral'",
                 "default": "'neutral'"
               }
             },
@@ -70,7 +155,7 @@
               {
                 "name": "variant",
                 "description": "Status colour.",
-                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "type": "'danger' | 'info' | 'success' | 'warning' | 'neutral'"
               },
               {
                 "name": "size",
@@ -114,7 +199,7 @@
               "name": "variant",
               "description": "Visual weight. Use one `primary` button per view.",
               "value": {
-                "type": "'danger' | 'primary' | 'secondary' | 'tertiary' | 'ghost'",
+                "type": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'",
                 "default": "'secondary'"
               }
             },
@@ -199,7 +284,7 @@
               {
                 "name": "variant",
                 "description": "Visual weight. Use one `primary` button per view.",
-                "type": "'danger' | 'primary' | 'secondary' | 'tertiary' | 'ghost'"
+                "type": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'"
               },
               {
                 "name": "size",
@@ -859,7 +944,7 @@
               "name": "variant",
               "description": "Visual weight.",
               "value": {
-                "type": "'danger' | 'primary' | 'secondary' | 'ghost'",
+                "type": "'primary' | 'secondary' | 'danger' | 'ghost'",
                 "default": "'ghost'"
               }
             },
@@ -906,7 +991,7 @@
               {
                 "name": "variant",
                 "description": "Visual weight.",
-                "type": "'danger' | 'primary' | 'secondary' | 'ghost'"
+                "type": "'primary' | 'secondary' | 'danger' | 'ghost'"
               },
               {
                 "name": "size",
@@ -2961,6 +3046,26 @@
     "css": {
       "properties": [
         {
+          "name": "--ui-alert-bg",
+          "description": "Background. Defaults to `--ui-color-feedback-<variant>-bg`."
+        },
+        {
+          "name": "--ui-alert-color",
+          "description": "Text and icon colour. Defaults to `--ui-color-feedback-<variant>-fg`."
+        },
+        {
+          "name": "--ui-alert-border-color",
+          "description": "Border colour. Defaults to `--ui-color-feedback-<variant>-border`."
+        },
+        {
+          "name": "--ui-alert-radius",
+          "description": "Corner radius. Defaults to `--ui-radius-surface`."
+        },
+        {
+          "name": "--ui-alert-padding",
+          "description": "Space inside the alert. Defaults to `--ui-space-inset-md`."
+        },
+        {
           "name": "--ui-badge-bg",
           "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`)."
         },
@@ -3238,6 +3343,26 @@
         }
       ],
       "pseudo-elements": [
+        {
+          "name": "part(icon)",
+          "description": "Wrapper around the status icon."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the title. Hidden when there is none."
+        },
+        {
+          "name": "part(message)",
+          "description": "Wrapper around the message."
+        },
+        {
+          "name": "part(actions)",
+          "description": "Wrapper around the actions. Hidden when empty."
+        },
+        {
+          "name": "part(control)",
+          "description": "The dismiss `<button>`. Rendered only with `dismissible`."
+        },
         {
           "name": "part(control)",
           "description": "The native `<button>`, or `<a>` when `href` is set."

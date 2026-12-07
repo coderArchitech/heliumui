@@ -2,6 +2,7 @@
 // (React `open` + `onUiOpen`/`onUiClose`, Angular `[open]` + `(uiOpen)`/`(uiClose)`, Vue
 // `:open` + `@ui-open`/`@ui-close`, plain listeners in HTML). Events only on user actions, the
 // state follows every close, opening from code fires nothing, focus returns to the trigger.
+// ui-alert with `hidden` bound to framework state: dismissing fires `ui-close` and hides it.
 import { expect, test } from './fixtures.ts';
 import type { Page } from '@playwright/test';
 
@@ -13,7 +14,7 @@ async function open(page: Page) {
   return {
     trigger,
     dialog: page.getByRole('dialog', { name: 'Filters' }),
-    out: (id: 'popover-open' | 'event-log') => page.getByTestId(id),
+    out: (id: 'popover-open' | 'alert-shown' | 'event-log') => page.getByTestId(id),
   };
 }
 
@@ -93,5 +94,26 @@ test.describe('ui-tooltip', () => {
     await expect(page.getByRole('tooltip')).toBeHidden();
     await expect(exportButton).toBeFocused();
     await expect(page.getByTestId('event-log')).toHaveText('tooltip-open tooltip-close:escape');
+  });
+});
+
+test.describe('ui-alert', () => {
+  test('dismissing hides it and updates framework state; showing again fires nothing', async ({
+    page,
+  }) => {
+    const { out } = await open(page);
+    const alert = page.getByRole('alert').filter({ hasText: 'Export failed' });
+    await expect(alert).toBeVisible();
+    await expect(page.getByText('The server did not answer.')).toBeVisible(); // slotted into the live region
+    await expect(out('alert-shown')).toHaveText('true');
+    await page.getByRole('button', { name: 'Close' }).click();
+    await expect(alert).toBeHidden();
+    await expect(page.getByText('The server did not answer.')).toBeHidden();
+    await expect(out('alert-shown')).toHaveText('false');
+    await expect(out('event-log')).toHaveText('alert-close');
+    await page.getByRole('button', { name: 'Show alert' }).click();
+    await expect(alert).toBeVisible();
+    await expect(out('alert-shown')).toHaveText('true');
+    await expect(out('event-log')).toHaveText('alert-close');
   });
 });

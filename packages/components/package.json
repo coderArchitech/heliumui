@@ -18,6 +18,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./alert": {
+      "types": "./dist/alert/define.d.ts",
+      "default": "./dist/alert/define.js"
+    },
+    "./alert/class": {
+      "types": "./dist/alert/alert.d.ts",
+      "default": "./dist/alert/alert.js"
+    },
     "./badge": {
       "types": "./dist/badge/define.d.ts",
       "default": "./dist/badge/define.js"

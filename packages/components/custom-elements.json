@@ -4,6 +4,249 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/alert/alert.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "alertKeyboard",
+          "default": "[ { keys: ['Enter', ' '], action: 'On the dismiss button, dismiss the alert' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support. The alert never takes focus itself; its only control is the native dismiss\nbutton (actions are the app's own buttons and links)."
+        },
+        {
+          "kind": "class",
+          "description": "A message about the page or a task: information, a success, a warning or an error, with an\noptional title, actions and dismiss button. Errors and warnings are announced at once\n(`role=\"alert\"`); information and success politely (`role=\"status\"`).\n\nA dismissed alert hides itself (the `hidden` attribute); the app can cancel that, or remove\nthe alert, from `ui-close`.",
+          "name": "UiAlert",
+          "cssProperties": [
+            {
+              "description": "Background. Defaults to `--ui-color-feedback-<variant>-bg`.",
+              "name": "--ui-alert-bg"
+            },
+            {
+              "description": "Text and icon colour. Defaults to `--ui-color-feedback-<variant>-fg`.",
+              "name": "--ui-alert-color"
+            },
+            {
+              "description": "Border colour. Defaults to `--ui-color-feedback-<variant>-border`.",
+              "name": "--ui-alert-border-color"
+            },
+            {
+              "description": "Corner radius. Defaults to `--ui-radius-surface`.",
+              "name": "--ui-alert-radius"
+            },
+            {
+              "description": "Space inside the alert. Defaults to `--ui-space-inset-md`.",
+              "name": "--ui-alert-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wrapper around the status icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Wrapper around the title. Hidden when there is none.",
+              "name": "label"
+            },
+            {
+              "description": "Wrapper around the message.",
+              "name": "message"
+            },
+            {
+              "description": "Wrapper around the actions. Hidden when empty.",
+              "name": "actions"
+            },
+            {
+              "description": "The dismiss `<button>`. Rendered only with `dismissible`.",
+              "name": "control"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The message.",
+              "name": ""
+            },
+            {
+              "description": "The title, when it needs markup. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Replaces the status icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Buttons or links that act on the message, shown below it.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "AlertVariant"
+              },
+              "default": "'info'",
+              "description": "The kind of message: `info` (the default), `success`, `warning` or `danger`. `warning`\nand `danger` are announced at once (`role=\"alert\"`), the others politely (`role=\"status\"`).",
+              "attribute": "variant",
+              "reflects": true,
+              "parsedType": {
+                "text": "'danger' | 'info' | 'success' | 'warning'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The title, shown above the message in bold.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a dismiss button.",
+              "attribute": "dismissible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'actions'])"
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#dismiss",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "AlertVariant"
+              },
+              "default": "'info'",
+              "description": "The kind of message: `info` (the default), `success`, `warning` or `danger`. `warning`\nand `danger` are announced at once (`role=\"alert\"`), the others politely (`role=\"status\"`).",
+              "fieldName": "variant",
+              "parsedType": {
+                "text": "'danger' | 'info' | 'success' | 'warning'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The title, shown above the message in bold.",
+              "fieldName": "label"
+            },
+            {
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a dismiss button.",
+              "fieldName": "dismissible"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-alert",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: flex",
+          "keyboardMap": {
+            "name": "alertKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " "],
+                "action": "On the dismiss button, dismiss the alert"
+              }
+            ],
+            "module": "src/alert/alert.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "alertKeyboard",
+          "declaration": {
+            "name": "alertKeyboard",
+            "module": "src/alert/alert.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiAlert",
+          "declaration": {
+            "name": "UiAlert",
+            "module": "src/alert/alert.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/alert/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/alert/alert.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-alert",
+          "declaration": {
+            "name": "UiAlert",
+            "module": "src/alert/alert.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/badge/badge.ts",
       "declarations": [
         {
@@ -47,7 +290,7 @@
               "attribute": "variant",
               "reflects": true,
               "parsedType": {
-                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'danger' | 'info' | 'success' | 'warning' | 'neutral'"
               }
             },
             {
@@ -122,7 +365,7 @@
               "description": "Status colour.",
               "fieldName": "variant",
               "parsedType": {
-                "text": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "text": "'danger' | 'info' | 'success' | 'warning' | 'neutral'"
               }
             },
             {
@@ -333,7 +576,7 @@
               "attribute": "variant",
               "reflects": true,
               "parsedType": {
-                "text": "'danger' | 'primary' | 'secondary' | 'tertiary' | 'ghost'"
+                "text": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'"
               }
             },
             {
@@ -521,7 +764,7 @@
               "description": "Visual weight. Use one `primary` button per view.",
               "fieldName": "variant",
               "parsedType": {
-                "text": "'danger' | 'primary' | 'secondary' | 'tertiary' | 'ghost'"
+                "text": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'"
               }
             },
             {
@@ -2720,7 +2963,7 @@
               "attribute": "variant",
               "reflects": true,
               "parsedType": {
-                "text": "'danger' | 'primary' | 'secondary' | 'ghost'"
+                "text": "'primary' | 'secondary' | 'danger' | 'ghost'"
               }
             },
             {
@@ -2808,7 +3051,7 @@
               "description": "Visual weight.",
               "fieldName": "variant",
               "parsedType": {
-                "text": "'danger' | 'primary' | 'secondary' | 'ghost'"
+                "text": "'primary' | 'secondary' | 'danger' | 'ghost'"
               }
             },
             {

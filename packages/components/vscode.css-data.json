@@ -3,6 +3,31 @@
   "version": 1.1,
   "properties": [
     {
+      "name": "--ui-alert-bg",
+      "description": "Background. Defaults to `--ui-color-feedback-<variant>-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-alert-color",
+      "description": "Text and icon colour. Defaults to `--ui-color-feedback-<variant>-fg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-alert-border-color",
+      "description": "Border colour. Defaults to `--ui-color-feedback-<variant>-border`.",
+      "values": []
+    },
+    {
+      "name": "--ui-alert-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-surface`.",
+      "values": []
+    },
+    {
+      "name": "--ui-alert-padding",
+      "description": "Space inside the alert. Defaults to `--ui-space-inset-md`.",
+      "values": []
+    },
+    {
       "name": "--ui-badge-bg",
       "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`).",
       "values": []
@@ -349,6 +374,26 @@
     }
   ],
   "pseudoElements": [
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the status icon."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the title. Hidden when there is none."
+    },
+    {
+      "name": "::part(message)",
+      "description": "Wrapper around the message."
+    },
+    {
+      "name": "::part(actions)",
+      "description": "Wrapper around the actions. Hidden when empty."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The dismiss `<button>`. Rendered only with `dismissible`."
+    },
     {
       "name": "::part(control)",
       "description": "The native `<button>`, or `<a>` when `href` is set."

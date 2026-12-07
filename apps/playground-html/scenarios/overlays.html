@@ -26,9 +26,15 @@
         <ui-button slot="trigger">Export</ui-button>
       </ui-tooltip>
     </section>
+    <ui-alert variant="danger" label="Export failed" dismissible>
+      The server did not answer.
+    </ui-alert>
+    <ui-button type="button" data-action="show-alert">Show alert</ui-button>
     <dl>
       <dt>Popover open (bound)</dt>
       <dd><output data-testid="popover-open">false</output></dd>
+      <dt>Alert shown (bound)</dt>
+      <dd><output data-testid="alert-shown">true</output></dd>
       <dt>Events</dt>
       <dd><output data-testid="event-log"></output></dd>
     </dl>

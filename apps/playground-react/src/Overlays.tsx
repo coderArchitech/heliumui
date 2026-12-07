@@ -1,14 +1,16 @@
 'use client';
 import { useState, version } from 'react';
-import { Button, Popover, Tooltip } from '@heliumui/react';
+import { Alert, Button, Popover, Tooltip } from '@heliumui/react';
 
 /**
  * Scenario `/scenarios/overlays` (e2e/README.md): a `Popover` whose `open` property is bound to
  * state (set from its `onUiOpen`/`onUiClose` events, and from code by two buttons), and a
- * `Tooltip` on a button, with every user event logged. Shared by the Vite (React 18 and 19) and Next.js builds.
+ * `Tooltip` on a button, and a dismissible `Alert` whose `hidden` is bound to state, with every
+ * user event logged. Shared by the Vite (React 18 and 19) and Next.js builds.
  */
 export function Overlays() {
   const [open, setOpen] = useState(false);
+  const [alertShown, setAlertShown] = useState(true);
   const [events, setEvents] = useState<string[]>([]);
   const log = (event: string) => setEvents((list) => [...list, event]);
 
@@ -46,10 +48,29 @@ export function Overlays() {
           <Button slot="trigger">Export</Button>
         </Tooltip>
       </section>
+      <Alert
+        variant="danger"
+        label="Export failed"
+        dismissible
+        hidden={!alertShown}
+        onUiClose={() => {
+          setAlertShown(false);
+          log('alert-close');
+        }}
+      >
+        The server did not answer.
+      </Alert>
+      <Button type="button" onClick={() => setAlertShown(true)}>
+        Show alert
+      </Button>
       <dl>
         <dt>Popover open (bound)</dt>
         <dd>
           <output data-testid="popover-open">{String(open)}</output>
+        </dd>
+        <dt>Alert shown (bound)</dt>
+        <dd>
+          <output data-testid="alert-shown">{String(alertShown)}</output>
         </dd>
         <dt>Events</dt>
         <dd>

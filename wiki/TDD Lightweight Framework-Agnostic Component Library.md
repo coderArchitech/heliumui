@@ -938,6 +938,8 @@ export const tabsKeyboard = [
 
 `announce(message, { politeness })` writes to two visually hidden live regions (`polite` and `assertive`) appended once to `document.body`. They live in the document rather than in shadow roots for the most reliable screen-reader support. The text is cleared and re-set after a frame, so repeated identical messages are still read.
 
+As built (P1-26, RFC-0024): `ui-alert` does not use `announce()`. A wrapper in its shadow root around the title and the slotted message has `role="alert"` (`warning`, `danger`) or `role="status"` (`info`, `success`), so inserting the alert or removing its `hidden` attribute announces it once, and the actions and dismiss button stay outside the region. `announce()` remains for messages with no visible region of their own (toast, data grid, file upload). Live regions in shadow roots still need the NVDA/VoiceOver pass.
+
 **Automated checks**
 
 - `eslint-plugin-lit-a11y` checks templates at lint time.
