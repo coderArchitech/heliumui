@@ -107,10 +107,10 @@ import-safe, renders on the server; roles are written on the client.
 
 ## Built-in strings and formatting
 
-None. Physical `position-area` keywords mirrored with `:host(:dir(rtl))` for the menu (below or above, aligned with the
-trigger's inline start) and the submenus (inline end of the item), as `ui-popover` after the Firefox fix on
-feat/phase1-wave3: logical and `self-*` areas resolve against the top layer's left-to-right containing block in some
-engines. The submenu chevron is mirrored with `:dir(rtl)`. Horizontal writing modes only.
+None. Panels are placed with two physical `anchor()` insets each, mirrored with `:host(:dir(rtl))`, for the menu
+(below or above, aligned with the trigger's inline start) and the submenus (inline end of the item, top aligned), as
+`ui-popover` after the Firefox fixes on feat/phase1-wave3: Firefox puts `position-area` panels at the viewport's left
+edge under RTL, and logical areas follow the top layer's left-to-right containing block. The submenu chevron is mirrored with `:dir(rtl)`. Horizontal writing modes only.
 
 ## Alternatives considered
 
