@@ -122,6 +122,14 @@
       "types": "./dist/radio-group/radio-group.d.ts",
       "default": "./dist/radio-group/radio-group.js"
     },
+    "./select": {
+      "types": "./dist/select/define.d.ts",
+      "default": "./dist/select/define.js"
+    },
+    "./select/class": {
+      "types": "./dist/select/select.d.ts",
+      "default": "./dist/select/select.js"
+    },
     "./spinner": {
       "types": "./dist/spinner/define.d.ts",
       "default": "./dist/spinner/define.js"

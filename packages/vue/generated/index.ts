@@ -11,9 +11,12 @@ import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
 import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
+import type { UiOption as UiOptionElement } from '@heliumui/ui/select';
+import type { UiOptionGroup as UiOptionGroupElement } from '@heliumui/ui/select';
 import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiRadio as UiRadioElement } from '@heliumui/ui/radio-group';
 import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-group';
+import type { UiSelect as UiSelectElement } from '@heliumui/ui/select';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
 import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
@@ -25,6 +28,7 @@ import { UiCheckbox } from './UiCheckbox.js';
 import { UiCheckboxGroup } from './UiCheckboxGroup.js';
 import { UiInput } from './UiInput.js';
 import { UiRadioGroup } from './UiRadioGroup.js';
+import { UiSelect } from './UiSelect.js';
 import { UiSwitch } from './UiSwitch.js';
 import { UiTextarea } from './UiTextarea.js';
 
@@ -32,6 +36,7 @@ export { UiCheckbox };
 export { UiCheckboxGroup };
 export { UiInput };
 export { UiRadioGroup };
+export { UiSelect };
 export { UiSwitch };
 export { UiTextarea };
 
@@ -45,6 +50,8 @@ declare module 'vue' {
     UiInput: typeof UiInput;
     /** `v-model` wrapper for `<ui-radio-group>`. */
     UiRadioGroup: typeof UiRadioGroup;
+    /** `v-model` wrapper for `<ui-select>`. */
+    UiSelect: typeof UiSelect;
     /** `v-model` wrapper for `<ui-switch>`. */
     UiSwitch: typeof UiSwitch;
     /** `v-model` wrapper for `<ui-textarea>`. */
@@ -139,6 +146,10 @@ declare module 'vue' {
     >;
     /** Navigates to another page or place: inside running text (`inline`, underlined) or on its own (`standalone`). `external` marks a link to another site with an icon and opens it in a new tab, which screen readers announce. */
     'ui-link': UiElementType<UiLinkElement, 'href' | 'target' | 'rel' | 'variant' | 'external', {}>;
+    /** One choice in a `ui-select`. The select marks it selected, moves focus to it while its list is open and takes its `value`; the option fires no events and is not a form control. */
+    'ui-option': UiElementType<UiOptionElement, 'value' | 'label' | 'disabled' | 'selected', {}>;
+    /** A labelled group of `ui-option` elements inside a `ui-select`, such as the countries of one region. The heading is not an option: arrow keys and typeahead pass over it. */
+    'ui-option-group': UiElementType<UiOptionGroupElement, 'label', {}>;
     /** A horizontal bar that shows how far a task has got: determinate with `value` (out of `max`), or indeterminate without one. The label above the bar names it for screen readers. Use `ui-spinner` for a short wait with no label. */
     'ui-progress': UiElementType<UiProgressElement, 'value' | 'max' | 'label', {}>;
     /** One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys and submits its `value`; the radio fires no events and is not a form control of its own. */
@@ -158,6 +169,27 @@ declare module 'vue' {
       {
         change: Event & { currentTarget: UiRadioGroupElement };
         input: Event & { currentTarget: UiRadioGroupElement };
+      }
+    >;
+    /** A button that opens a list of `ui-option` choices, of which the user picks one, submitted as one value under `name`. Options can be grouped with `ui-option-group`; typing selects the option that starts with the typed text. */
+    'ui-select': UiElementType<
+      UiSelectElement,
+      | 'label'
+      | 'hint'
+      | 'placeholder'
+      | 'size'
+      | 'open'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiSelectElement };
+        input: Event & { currentTarget: UiSelectElement };
+        'ui-close': Event & { currentTarget: UiSelectElement };
+        'ui-open': Event & { currentTarget: UiSelectElement };
       }
     >;
     /** A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers announce it as a busy progress bar named "Loading" (translated), or `label`. Use `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a button's own action. */

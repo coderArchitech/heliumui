@@ -12,9 +12,12 @@ import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
 import type { UiLink } from '../dist/link/link.js';
+import type { UiOption } from '../dist/select/option.js';
+import type { UiOptionGroup } from '../dist/select/option-group.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio } from '../dist/radio-group/radio.js';
 import type { UiRadioGroup } from '../dist/radio-group/radio-group.js';
+import type { UiSelect } from '../dist/select/select.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiSwitch } from '../dist/switch/switch.js';
@@ -203,6 +206,19 @@ declare module 'svelte/elements' {
       `target` is set. */
       external?: UiLink['external'] | null;
     };
+    'ui-option': HTMLAttributes<UiOption> & {
+      /** The select's value, and what it submits, when this option is chosen. */
+      value?: UiOption['value'] | null;
+      /** Text the select shows once this option is chosen, and that typeahead matches. Defaults to
+      the option's text content; with no content, it is also shown in the list. */
+      label?: UiOption['label'] | null;
+      /** The option cannot be chosen; arrow keys and typeahead skip it. */
+      disabled?: UiOption['disabled'] | null;
+    };
+    'ui-option-group': HTMLAttributes<UiOptionGroup> & {
+      /** Group heading and accessible name. Every group needs one. */
+      label?: UiOptionGroup['label'] | null;
+    };
     'ui-progress': HTMLAttributes<UiProgress> & {
       /** Work done, from 0 to `max`. Leave it unset for an indeterminate bar. */
       value?: UiProgress['value'] | null;
@@ -240,6 +256,37 @@ declare module 'svelte/elements' {
       oninput?: (event: Event & { currentTarget: UiRadioGroup }) => void;
       /** Fires when the user checks a radio. Not fired when `value` is set from code. */
       onchange?: (event: Event & { currentTarget: UiRadioGroup }) => void;
+    };
+    'ui-select': HTMLAttributes<UiSelect> & {
+      /** Visible label. Every select needs one, from this attribute or the `label` slot. */
+      label?: UiSelect['label'] | null;
+      /** Help text under the field. The `hint` slot takes rich content. */
+      hint?: UiSelect['hint'] | null;
+      /** Text shown while no option is selected, for example "Choose a country". Not a substitute for a label. */
+      placeholder?: UiSelect['placeholder'] | null;
+      /** Control size. */
+      size?: UiSelect['size'] | null;
+      /** Whether the list is open. Setting it from code opens or closes the list without moving
+      focus or firing `ui-open`/`ui-close`. */
+      open?: UiSelect['open'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiSelect['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiSelect['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiSelect['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiSelect['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiSelect['readonly'] | null;
+      /** Fires when the user picks a different option. Not fired when `value` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiSelect }) => void;
+      /** Fires when the user picks a different option. Not fired when `value` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiSelect }) => void;
+      /** The user opened the list. */
+      'onui-open'?: (event: Event & { currentTarget: UiSelect }) => void;
+      /** The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
+      'onui-close'?: (event: Event & { currentTarget: UiSelect }) => void;
     };
     'ui-spinner': HTMLAttributes<UiSpinner> & {
       /** Spinner size. */

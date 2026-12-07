@@ -213,6 +213,31 @@
       "values": []
     },
     {
+      "name": "--ui-select-radius",
+      "description": "Corner radius of the button. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-select-height",
+      "description": "Minimum block size of the button. Defaults to the size's `--ui-control-height-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-select-bg",
+      "description": "Button background. Defaults to `--ui-color-control-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-select-border-color",
+      "description": "Button border colour. Defaults to `--ui-color-border-default`.",
+      "values": []
+    },
+    {
+      "name": "--ui-select-panel-max-height",
+      "description": "Maximum block size of the list before it scrolls. Defaults to `20rem`.",
+      "values": []
+    },
+    {
       "name": "--ui-spinner-color",
       "description": "Colour of the arc. Defaults to the text colour (`currentColor`).",
       "values": []
@@ -447,6 +472,42 @@
     {
       "name": "::part(label)",
       "description": "The label text."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The group heading."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The check mark, shown when the option is selected."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The option's content."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The label."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The button that shows the value and opens the list (role `combobox`)."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The chevron in the button."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The list of options (role `listbox`), a popover in the top layer."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
     },
     {
       "name": "::part(control)",

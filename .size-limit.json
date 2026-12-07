@@ -143,6 +143,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-option + ui-option-group + ui-select (incremental, medium)",
+    "path": "packages/components/dist/select/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-spinner (incremental, simple)",
     "path": "packages/components/dist/spinner/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

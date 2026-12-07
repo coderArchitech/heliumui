@@ -42,9 +42,10 @@ export class UiMultiValueAccessor extends UiValueAccessor<string[]> {
   protected readonly empty: string[] = [];
 }
 
-/** Reactive Forms and `ngModel` for `<ui-radio-group>`: writes `value`, reads it on `change`. */
+/** Reactive Forms and `ngModel` for `<ui-radio-group>`, `<ui-select>`: writes `value`, reads it on `change`. */
 @Directive({
-  selector: 'ui-radio-group[formControlName],ui-radio-group[formControl],ui-radio-group[ngModel]',
+  selector:
+    'ui-radio-group[formControlName],ui-radio-group[formControl],ui-radio-group[ngModel],ui-select[formControlName],ui-select[formControl],ui-select[ngModel]',
   standalone: true,
   providers: [
     {

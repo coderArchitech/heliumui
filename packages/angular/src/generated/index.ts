@@ -10,9 +10,12 @@ import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
 import { UiLinkComponent } from './link';
+import { UiOptionComponent } from './option';
+import { UiOptionGroupComponent } from './option-group';
 import { UiProgressComponent } from './progress';
 import { UiRadioComponent } from './radio';
 import { UiRadioGroupComponent } from './radio-group';
+import { UiSelectComponent } from './select';
 import { UiSpinnerComponent } from './spinner';
 import { UiStackComponent } from './stack';
 import { UiSwitchComponent } from './switch';
@@ -38,9 +41,12 @@ export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
 export { UiLinkComponent } from './link';
+export { UiOptionComponent } from './option';
+export { UiOptionGroupComponent } from './option-group';
 export { UiProgressComponent } from './progress';
 export { UiRadioComponent } from './radio';
 export { UiRadioGroupComponent } from './radio-group';
+export { UiSelectComponent } from './select';
 export { UiSpinnerComponent } from './spinner';
 export { UiStackComponent } from './stack';
 export { UiSwitchComponent } from './switch';
@@ -68,9 +74,12 @@ export const UI_COMPONENTS = [
   UiIconButtonComponent,
   UiInputComponent,
   UiLinkComponent,
+  UiOptionComponent,
+  UiOptionGroupComponent,
   UiProgressComponent,
   UiRadioComponent,
   UiRadioGroupComponent,
+  UiSelectComponent,
   UiSpinnerComponent,
   UiStackComponent,
   UiSwitchComponent,

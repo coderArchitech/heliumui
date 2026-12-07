@@ -23,6 +23,9 @@ import type { linkKeyboard, UiLink } from '../dist/link/link.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio, radioGroupKeyboard, UiRadioGroup } from '../dist/radio-group/radio-group.js';
 import type { UiRadio } from '../dist/radio-group/radio.js';
+import type { UiOptionGroup } from '../dist/select/option-group.js';
+import type { UiOption } from '../dist/select/option.js';
+import type { UiOption, UiOptionGroup, selectKeyboard, UiSelect } from '../dist/select/select.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
@@ -663,6 +666,124 @@ export type UiRadioSolidJsProps = {
   /** Whether the radio is checked. The group sets it from its `value`; set the group's `value`
 to change it. */
   'prop:checked'?: UiRadio['checked'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiOptionGroupProps = {
+  /** Group heading and accessible name. Every group needs one. */
+  label?: UiOptionGroup['label'] | undefined;
+};
+
+export type UiOptionGroupSolidJsProps = {
+  /** Group heading and accessible name. Every group needs one. */
+  'prop:label'?: UiOptionGroup['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiOptionProps = {
+  /** The select's value, and what it submits, when this option is chosen. */
+  value?: UiOption['value'] | undefined;
+  /** Text the select shows once this option is chosen, and that typeahead matches. Defaults to
+the option's text content; with no content, it is also shown in the list. */
+  label?: UiOption['label'] | undefined;
+  /** The option cannot be chosen; arrow keys and typeahead skip it. */
+  disabled?: UiOption['disabled'] | undefined;
+  /** Whether the option is the select's value. The select sets it; set the select's `value` to change it. */
+  selected?: UiOption['selected'] | undefined;
+};
+
+export type UiOptionSolidJsProps = {
+  /** The select's value, and what it submits, when this option is chosen. */
+  'prop:value'?: UiOption['value'] | undefined;
+  /** Text the select shows once this option is chosen, and that typeahead matches. Defaults to
+the option's text content; with no content, it is also shown in the list. */
+  'prop:label'?: UiOption['label'] | undefined;
+  /** The option cannot be chosen; arrow keys and typeahead skip it. */
+  'prop:disabled'?: UiOption['disabled'] | undefined;
+  /** Whether the option is the select's value. The select sets it; set the select's `value` to change it. */
+  'prop:selected'?: UiOption['selected'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSelectProps = {
+  /** Visible label. Every select needs one, from this attribute or the `label` slot. */
+  label?: UiSelect['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  hint?: UiSelect['hint'] | undefined;
+  /** Text shown while no option is selected, for example "Choose a country". Not a substitute for a label. */
+  placeholder?: UiSelect['placeholder'] | undefined;
+  /** Control size. */
+  size?: UiSelect['size'] | undefined;
+  /** Whether the list is open. Setting it from code opens or closes the list without moving
+focus or firing `ui-open`/`ui-close`. */
+  open?: UiSelect['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiSelect['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiSelect['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiSelect['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiSelect['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiSelect['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiSelect['readonly'] | undefined;
+
+  /** Fires when the user picks a different option. Not fired when `value` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires when the user picks a different option. Not fired when `value` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+  /** The user opened the list. */
+  'onui-open'?: ((e: Event) => void) | undefined;
+  /** The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
+  'onui-close'?: ((e: Event) => void) | undefined;
+};
+
+export type UiSelectSolidJsProps = {
+  /** Visible label. Every select needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiSelect['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  'prop:hint'?: UiSelect['hint'] | undefined;
+  /** Text shown while no option is selected, for example "Choose a country". Not a substitute for a label. */
+  'prop:placeholder'?: UiSelect['placeholder'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiSelect['size'] | undefined;
+  /** Whether the list is open. Setting it from code opens or closes the list without moving
+focus or firing `ui-open`/`ui-close`. */
+  'prop:open'?: UiSelect['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiSelect['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiSelect['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiSelect['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiSelect['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiSelect['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiSelect['readonly'] | undefined;
+  /** Fires when the user picks a different option. Not fired when `value` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires when the user picks a different option. Not fired when `value` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
+  /** The user opened the list. */
+  'on:ui-open'?: ((e: Event) => void) | undefined;
+  /** The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
+  'on:ui-close'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1655,6 +1776,150 @@ export type CustomElements = {
    * - `checked`: The radio is checked.
    */
   'ui-radio': Partial<UiRadioProps & BaseProps<UiRadio> & BaseEvents>;
+
+  /**
+   * A labelled group of `ui-option` elements inside a `ui-select`, such as the countries of one
+   * region. The heading is not an option: arrow keys and typeahead pass over it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Group heading and accessible name. Every group needs one.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The group's `ui-option` elements.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group heading.
+   */
+  'ui-option-group': Partial<UiOptionGroupProps & BaseProps<UiOptionGroup> & BaseEvents>;
+
+  /**
+   * One choice in a `ui-select`. The select marks it selected, moves focus to it while its list
+   * is open and takes its `value`; the option fires no events and is not a form control.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The select's value, and what it submits, when this option is chosen.
+   * - `label`: Text the select shows once this option is chosen, and that typeahead matches. Defaults to
+   * the option's text content; with no content, it is also shown in the list.
+   * - `disabled`: The option cannot be chosen; arrow keys and typeahead skip it.
+   * - `selected`: Whether the option is the select's value. The select sets it; set the select's `value` to change it. (property only)
+   * - `text`: The text the select shows for this option: `label`, else the trimmed text content. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The option's content. Plain text is best: the select shows the option's text (or `label`) once it is chosen.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: The check mark, shown when the option is selected.
+   * - `label`: The option's content.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `selected`: The option is the select's value.
+   */
+  'ui-option': Partial<UiOptionProps & BaseProps<UiOption> & BaseEvents>;
+
+  /**
+   * A button that opens a list of `ui-option` choices, of which the user picks one, submitted
+   * as one value under `name`. Options can be grouped with `ui-option-group`; typing selects
+   * the option that starts with the typed text.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every select needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while no option is selected, for example "Choose a country". Not a substitute for a label.
+   * - `size`: Control size.
+   * - `open`: Whether the list is open. Setting it from code opens or closes the list without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `options`: The options, in tree order, grouped ones included. (property only) (readonly)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user picks a different option. Not fired when `value` is set from code.
+   * - `change`: Fires when the user picks a different option. Not fired when `value` is set from code.
+   * - `ui-open`: The user opened the list.
+   * - `ui-close`: The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-option` and `ui-option-group` elements.
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the list. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the list. Fires no event.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-select-radius`: Corner radius of the button. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-select-height`: Minimum block size of the button. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-select-bg`: Button background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-select-border-color`: Button border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-select-panel-max-height`: Maximum block size of the list before it scrolls. Defaults to `20rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The label.
+   * - `control`: The button that shows the value and opens the list (role `combobox`).
+   * - `icon`: The chevron in the button.
+   * - `panel`: The list of options (role `listbox`), a popover in the top layer.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The list is open.
+   * - `user-invalid`: The value is invalid (for example required and empty) and the user has left the select or tried to submit.
+   */
+  'ui-select': Partial<UiSelectProps & BaseProps<UiSelect> & BaseEvents>;
 
   /**
    * A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers
@@ -2676,6 +2941,152 @@ export type CustomElementsSolidJs = {
   'ui-radio': Partial<UiRadioProps & UiRadioSolidJsProps & BaseProps<UiRadio> & BaseEvents>;
 
   /**
+   * A labelled group of `ui-option` elements inside a `ui-select`, such as the countries of one
+   * region. The heading is not an option: arrow keys and typeahead pass over it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Group heading and accessible name. Every group needs one.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The group's `ui-option` elements.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group heading.
+   */
+  'ui-option-group': Partial<
+    UiOptionGroupProps & UiOptionGroupSolidJsProps & BaseProps<UiOptionGroup> & BaseEvents
+  >;
+
+  /**
+   * One choice in a `ui-select`. The select marks it selected, moves focus to it while its list
+   * is open and takes its `value`; the option fires no events and is not a form control.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The select's value, and what it submits, when this option is chosen.
+   * - `label`: Text the select shows once this option is chosen, and that typeahead matches. Defaults to
+   * the option's text content; with no content, it is also shown in the list.
+   * - `disabled`: The option cannot be chosen; arrow keys and typeahead skip it.
+   * - `selected`: Whether the option is the select's value. The select sets it; set the select's `value` to change it. (property only)
+   * - `text`: The text the select shows for this option: `label`, else the trimmed text content. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The option's content. Plain text is best: the select shows the option's text (or `label`) once it is chosen.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: The check mark, shown when the option is selected.
+   * - `label`: The option's content.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `selected`: The option is the select's value.
+   */
+  'ui-option': Partial<UiOptionProps & UiOptionSolidJsProps & BaseProps<UiOption> & BaseEvents>;
+
+  /**
+   * A button that opens a list of `ui-option` choices, of which the user picks one, submitted
+   * as one value under `name`. Options can be grouped with `ui-option-group`; typing selects
+   * the option that starts with the typed text.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every select needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while no option is selected, for example "Choose a country". Not a substitute for a label.
+   * - `size`: Control size.
+   * - `open`: Whether the list is open. Setting it from code opens or closes the list without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `options`: The options, in tree order, grouped ones included. (property only) (readonly)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user picks a different option. Not fired when `value` is set from code.
+   * - `change`: Fires when the user picks a different option. Not fired when `value` is set from code.
+   * - `ui-open`: The user opened the list.
+   * - `ui-close`: The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-option` and `ui-option-group` elements.
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the list. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the list. Fires no event.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-select-radius`: Corner radius of the button. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-select-height`: Minimum block size of the button. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-select-bg`: Button background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-select-border-color`: Button border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-select-panel-max-height`: Maximum block size of the list before it scrolls. Defaults to `20rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The label.
+   * - `control`: The button that shows the value and opens the list (role `combobox`).
+   * - `icon`: The chevron in the button.
+   * - `panel`: The list of options (role `listbox`), a popover in the top layer.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The list is open.
+   * - `user-invalid`: The value is invalid (for example required and empty) and the user has left the select or tried to submit.
+   */
+  'ui-select': Partial<UiSelectProps & UiSelectSolidJsProps & BaseProps<UiSelect> & BaseEvents>;
+
+  /**
    * A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers
    * announce it as a busy progress bar named "Loading" (translated), or `label`.
    *
@@ -3067,6 +3478,16 @@ export type CustomCssProperties = {
   '--ui-radio-size'?: string | undefined;
   /** Circle colour when checked. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-radio-checked-bg'?: string | undefined;
+  /** Corner radius of the button. Defaults to `--ui-radius-control`. */
+  '--ui-select-radius'?: string | undefined;
+  /** Minimum block size of the button. Defaults to the size's `--ui-control-height-*`. */
+  '--ui-select-height'?: string | undefined;
+  /** Button background. Defaults to `--ui-color-control-bg`. */
+  '--ui-select-bg'?: string | undefined;
+  /** Button border colour. Defaults to `--ui-color-border-default`. */
+  '--ui-select-border-color'?: string | undefined;
+  /** Maximum block size of the list before it scrolls. Defaults to `20rem`. */
+  '--ui-select-panel-max-height'?: string | undefined;
   /** Colour of the arc. Defaults to the text colour (`currentColor`). */
   '--ui-spinner-color'?: string | undefined;
   /** Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. */
