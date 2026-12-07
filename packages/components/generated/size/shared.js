@@ -16,11 +16,14 @@ export {
   spinner as m4_spinner,
 } from '@heliumui/core/icons';
 export { LocalizeController as m5_LocalizeController, en as m5_en } from '@heliumui/core/localize';
-export { ResizeController as m6_ResizeController } from '@heliumui/core/resize';
-export { focusRing as m7_focusRing } from '@heliumui/core/styles';
+export { OverlayController as m6_OverlayController } from '@heliumui/core/overlay';
+export { ResizeController as m7_ResizeController } from '@heliumui/core/resize';
+export { RovingTabindexController as m8_RovingTabindexController } from '@heliumui/core/roving-tabindex';
+export { focusRing as m9_focusRing } from '@heliumui/core/styles';
+export { TypeaheadController as m10_TypeaheadController } from '@heliumui/core/typeahead';
 export {
-  css as m8_css,
-  html as m8_html,
-  isServer as m8_isServer,
-  nothing as m8_nothing,
+  css as m11_css,
+  html as m11_html,
+  isServer as m11_isServer,
+  nothing as m11_nothing,
 } from 'lit';

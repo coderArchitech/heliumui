@@ -1,0 +1,71 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/alert/alert.stories';
+
+<Meta of={Stories} />
+
+# Alert <StatusBadge tag="ui-alert" /> <SizeBadge tag="ui-alert" />
+
+A message about the page or a task: information, a success, a warning or an error.
+
+## Overview
+
+Use `ui-alert` for a message that belongs to a page or a section: a failed save above a form, a maintenance notice, a warning about a quota. For a short-lived message after an action, use a toast; for a message that needs an answer before going on, use a dialog.
+
+- `variant` sets the colours, the icon and how urgently screen readers announce it: `info` (the default) and `success` politely, `warning` and `danger` at once.
+- `label` (or the `label` slot, for markup) is the bold title. Say what happened in it ("Payment failed"), so the meaning never depends on the colour or the icon.
+- The message goes in the default slot; buttons or links that act on it go in the `actions` slot. The `icon` slot replaces the status icon.
+- `dismissible` adds a "Close" button. A click fires `ui-close` and the alert hides itself (it sets `hidden`); `preventDefault()` keeps it shown, for example to remove it from your own state instead. Setting properties from code fires nothing.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Variants} />
+
+<Canvas of={Stories.MessageOnly} />
+
+<Canvas of={Stories.WithActions} />
+
+<Canvas of={Stories.Dismissible} />
+
+<Canvas of={Stories.CustomIconAndTitle} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-alert" />
+
+To follow a dismissible alert from state, bind `hidden` and listen to `ui-close`: React `hidden` and `onUiClose` on `Alert`, Angular `[hidden]` and `(uiClose)`, Vue `:hidden` and `@ui-close`.
+
+## API
+
+<ApiTables tag="ui-alert" />
+
+## Accessibility
+
+- **Live region:** the title and the message are inside a `role="alert"` region (`warning`, `danger`) or a `role="status"` region (`info`, `success`) in the shadow root. Inserting an alert, or showing a hidden one, makes screen readers read it: at once for `alert`, after the current speech for `status`. The actions and the dismiss button are outside the region, so they are not read as part of the message.
+- **On page load:** an alert already in the page when it loads is usually not announced; it is read with the page. Insert it, or remove `hidden`, when the event it reports happens.
+- **Colour and icon:** the icon is decorative (`aria-hidden`). The title or the message must say what kind of message it is.
+- **Dismiss button:** a native button named "Close" (translated with the page language), at least 24 × 24 px. When the alert hides, focus would fall back to the page: if the button had focus, move it to a sensible place in `ui-close`.
+- **Keyboard:** <KeyboardTable tag="ui-alert" />
+- **Forced colours:** the border stays visible as `CanvasText`.
+
+## Do and don't
+
+- **Do** keep it short: a title that says what happened and, if needed, what to do next.
+- **Do** use `danger` only for errors that stop the user, and `warning` for problems they should know about now.
+- **Don't** use many alerts on one page; group related messages in one alert.
+- **Don't** put a form or long content in an alert.
+
+## Related components
+
+- `ui-badge`: a short status label next to other content.
+- `ui-dialog`: a message the user must answer before going on.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-alert` with `info`, `success`, `warning` and `danger` variants and their live-region roles, a title (`label`), actions, a custom icon, and an optional dismiss button with a cancelable `ui-close`.

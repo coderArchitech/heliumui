@@ -18,6 +18,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./alert": {
+      "types": "./dist/alert/define.d.ts",
+      "default": "./dist/alert/define.js"
+    },
+    "./alert/class": {
+      "types": "./dist/alert/alert.d.ts",
+      "default": "./dist/alert/alert.js"
+    },
     "./badge": {
       "types": "./dist/badge/define.d.ts",
       "default": "./dist/badge/define.js"
@@ -106,6 +114,14 @@
       "types": "./dist/link/link.d.ts",
       "default": "./dist/link/link.js"
     },
+    "./popover": {
+      "types": "./dist/popover/define.d.ts",
+      "default": "./dist/popover/define.js"
+    },
+    "./popover/class": {
+      "types": "./dist/popover/popover.d.ts",
+      "default": "./dist/popover/popover.js"
+    },
     "./progress": {
       "types": "./dist/progress/define.d.ts",
       "default": "./dist/progress/define.js"
@@ -113,6 +129,22 @@
     "./progress/class": {
       "types": "./dist/progress/progress.d.ts",
       "default": "./dist/progress/progress.js"
+    },
+    "./radio-group": {
+      "types": "./dist/radio-group/define.d.ts",
+      "default": "./dist/radio-group/define.js"
+    },
+    "./radio-group/class": {
+      "types": "./dist/radio-group/radio-group.d.ts",
+      "default": "./dist/radio-group/radio-group.js"
+    },
+    "./select": {
+      "types": "./dist/select/define.d.ts",
+      "default": "./dist/select/define.js"
+    },
+    "./select/class": {
+      "types": "./dist/select/select.d.ts",
+      "default": "./dist/select/select.js"
     },
     "./spinner": {
       "types": "./dist/spinner/define.d.ts",
@@ -161,6 +193,14 @@
     "./theme/class": {
       "types": "./dist/theme/theme.d.ts",
       "default": "./dist/theme/theme.js"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip/define.d.ts",
+      "default": "./dist/tooltip/define.js"
+    },
+    "./tooltip/class": {
+      "types": "./dist/tooltip/tooltip.d.ts",
+      "default": "./dist/tooltip/tooltip.js"
     },
     "./visually-hidden": {
       "types": "./dist/visually-hidden/define.d.ts",

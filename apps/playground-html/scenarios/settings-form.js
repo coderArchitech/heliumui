@@ -7,6 +7,8 @@ const form = $('form');
 const bio = $('ui-textarea');
 const topics = $('ui-checkbox-group');
 const alerts = $('ui-switch');
+const plan = $('ui-radio-group');
+const country = $('ui-select');
 const events = [];
 
 const log = (event) => {
@@ -17,6 +19,8 @@ const sync = () => {
   out('bio-value').textContent = bio.value;
   out('topics-value').textContent = topics.values.join(',');
   out('alerts-value').textContent = String(alerts.checked);
+  out('plan-value').textContent = plan.value;
+  out('country-value').textContent = country.value;
 };
 
 bio.addEventListener('input', () => {
@@ -32,11 +36,21 @@ alerts.addEventListener('change', () => {
   sync();
   log('change:alerts');
 });
+plan.addEventListener('change', () => {
+  sync();
+  log('change:plan');
+});
+country.addEventListener('change', () => {
+  sync();
+  log('change:country');
+});
 $('[data-action="fill"]').addEventListener('click', () => {
   // Setting properties from code fires no events, so update the outputs here.
   bio.value = 'Hello from code';
   topics.values = ['events', 'offers'];
   alerts.checked = false;
+  plan.value = 'pro';
+  country.value = 'fr';
   sync();
 });
 form.addEventListener('submit', (event) => {

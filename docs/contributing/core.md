@@ -81,7 +81,7 @@ How each overlay type closes:
 Decisions:
 
 - **Light dismiss of `popover="auto"` cannot be cancelled.** `beforetoggle` is not cancelable when closing, so by the time the controller knows, the browser is already hiding the panel. Components that need a cancelable Escape use `popover="manual"` or a dialog.
-- **Focus return** happens when focus was inside the panel (flat tree, so slotted content counts) or lost to `<body>`. After an outside click focus stays where the user clicked. `<body>` is never recorded as the return target.
+- **Focus return** happens when focus was inside the panel (flat tree, so slotted content counts) or lost to `<body>`. After an outside click focus stays where the user clicked. `<body>` is never recorded as the return target. `returnFocus: false` turns it off for overlays that never take focus (`ui-tooltip`, P1-22): otherwise a tooltip closing on `focusout`, while focus is briefly on `<body>`, would pull focus back to its trigger.
 - **Nesting:** a module-level stack of open controllers makes Escape close only the innermost overlay. Nested `popover="auto"` panels rely on the browser's popover ancestry: closing a parent closes children, and each child's controller fires its own `ui-close`.
 - **`closedby="any"` is not set** on dialogs. It would make backdrop clicks close natively, without a cancelable `ui-close`.
 - **Positioning:** if `CSS.supports('anchor-name: --a')` is false and an `anchor` is given, the first open runs `import('./position-fallback.js')`. The result is ignored if the panel closed meanwhile.
@@ -111,7 +111,7 @@ Not covered here, left to `ui-dialog` and `ui-toast` (P1-24, P1-25): the referen
 
 - `lang`: nearest `lang` attribute walking up through shadow roots to their hosts, then `<html lang>` (also when the element is disconnected), then `en`. `dir`: `:dir(rtl)`, which already follows `dir` through shadow roots and resolves `dir="auto"`; if `:dir()` throws, it walks `dir` attributes the same way as `lang`.
 - `term(key, ...args)` is typed: function entries such as `selectedCount` require their arguments. Lookup is `de-CH` → `de` → `en`.
-- The `Translation` keys are the TDD's list plus `loading` (the button spinner's label), `opensInNewTab` (`ui-link`), `remove` (`ui-tag`) and `characterCount(count, max)` (`ui-textarea`). New built-in strings add a key here.
+- The `Translation` keys are the TDD's list plus `loading` (the button spinner's label), `opensInNewTab` (`ui-link`), `remove` (`ui-tag`), `characterCount(count, max)` (`ui-textarea`), and `selectAtLeastOne` and `selectOne`, the `required` errors of `ui-checkbox-group` and `ui-radio-group` (the browser's messages for their hidden controls, "Please select an item in the list." and "Please select one of these options.", do not fit). New built-in strings add a key here.
 - `date()` reads plain ISO dates (`2026-11-26`) as local dates. `new Date('2026-11-26')` would be UTC midnight and show the previous day west of UTC.
 - Formatters are cached per constructor, locale and options (`JSON.stringify`), never evicted. The key count is bounded by the locales and option sets a page uses.
 - One `MutationObserver` on `<html>` (`lang`, `dir`) exists only while at least one localised component is connected. A `lang` change on an element other than `<html>` is not observed; components pick it up on their next update (same limitation as the TDD).

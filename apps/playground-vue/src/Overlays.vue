@@ -1,0 +1,78 @@
+<script setup lang="ts">
+// Scenario `/scenarios/overlays` (e2e/README.md): `ui-popover` used natively (no wrapper: it has
+// no v-model), `:open` bound to a ref that its `@ui-open`/`@ui-close` events and two buttons
+// set, `ui-tooltip` on a button, and a dismissible `ui-alert` with `:hidden` bound to a ref, with
+// every user event logged. Shared by the Vite and Nuxt builds.
+import { ref, version } from 'vue';
+import type { OverlayCloseDetail } from '@heliumui/ui/popover';
+// Elements without a wrapper are used natively; import them to define them.
+import '@heliumui/ui/alert';
+import '@heliumui/ui/button';
+import '@heliumui/ui/popover';
+import '@heliumui/ui/tooltip';
+
+const open = ref(false);
+const alertShown = ref(true);
+const events = ref<string[]>([]);
+const log = (event: string) => events.value.push(event);
+
+function onOpen() {
+  open.value = true;
+  log('ui-open');
+}
+
+function onClose(event: Event) {
+  open.value = false;
+  log(`ui-close:${(event as CustomEvent<OverlayCloseDetail>).detail.source}`);
+}
+
+const onTooltipClose = (event: Event) =>
+  log(`tooltip-close:${(event as CustomEvent<OverlayCloseDetail>).detail.source}`);
+</script>
+
+<template>
+  <h1>Overlays</h1>
+  <p data-testid="framework">Vue {{ version }}</p>
+  <section class="actions">
+    <ui-popover label="Filters" :open="open" @ui-open="onOpen" @ui-close="onClose">
+      <ui-button slot="trigger">Filters</ui-button>
+      <p>Show only open orders.</p>
+      <ui-button type="button" @click="open = false">Apply</ui-button>
+    </ui-popover>
+    <ui-button type="button" @click="open = true">Open from code</ui-button>
+    <ui-tooltip
+      content="Download the table as CSV"
+      @ui-open="log('tooltip-open')"
+      @ui-close="onTooltipClose"
+    >
+      <ui-button slot="trigger">Export</ui-button>
+    </ui-tooltip>
+  </section>
+  <ui-alert
+    variant="danger"
+    label="Export failed"
+    dismissible
+    :hidden="!alertShown"
+    @ui-close="
+      alertShown = false;
+      log('alert-close');
+    "
+  >
+    The server did not answer.
+  </ui-alert>
+  <ui-button type="button" @click="alertShown = true">Show alert</ui-button>
+  <dl>
+    <dt>Popover open (bound)</dt>
+    <dd>
+      <output data-testid="popover-open">{{ open }}</output>
+    </dd>
+    <dt>Alert shown (bound)</dt>
+    <dd>
+      <output data-testid="alert-shown">{{ alertShown }}</output>
+    </dd>
+    <dt>Events</dt>
+    <dd>
+      <output data-testid="event-log">{{ events.join(' ') }}</output>
+    </dd>
+  </dl>
+</template>

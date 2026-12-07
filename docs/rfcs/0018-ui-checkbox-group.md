@@ -75,8 +75,9 @@ tree, so all references stay inside one shadow root (TDD §12). Error in a polit
 a `name`); `formState()` is the JSON array of values. Reset: the checkboxes reset themselves, and the group also sets
 each to its `defaultChecked` in its own `formResetCallback`, because the reset callbacks of the children may run after
 the group's. Validity: a hidden `<select multiple required>` with one selected option while anything is checked is the
-`validationTarget`, so `valueMissing` and the browser's localised message ("Please select an item in the list.") come
-from the platform, with no core change.
+`validationTarget`, so `valueMissing` comes from the platform with no core change. The message for a missing value is
+the translated `selectAtLeastOne` ("Select at least one option."), not the browser's message for the hidden select
+("Please select an item in the list."), which names a list the user does not see (changed 2026-12-07, P1-18).
 
 ## Size, core modules and SSR
 
@@ -86,13 +87,15 @@ importing `ui-checkbox`.
 
 ## Built-in strings and formatting
 
-None; the validation message comes from the browser.
+`selectAtLeastOne` ("Select at least one option.") for a missing value; other validation messages come from the
+browser or `setCustomValidity()`.
 
 ## Alternatives considered
 
 - Role on the host through `ElementInternals` named by the shadow label: needs `ariaLabelledByElements` from internals
   into the shadow root, which engines do not support uniformly yet.
-- A new translation key for "Select at least one option": the browser message fits and is already localised.
+- The browser's message for the hidden select (first choice; dropped because "Please select an item in the list."
+  names a list the user does not see).
 - `min`/`max` selection counts: not in the PRD; `setCustomValidity()` covers them.
 
 ## Open questions

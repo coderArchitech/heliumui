@@ -29,6 +29,10 @@ export interface Translation {
   remove: string;
   rowsPerPage: string;
   selectedCount: (count: number) => string;
+  /** Error of a required group with nothing checked (`ui-checkbox-group`). */
+  selectAtLeastOne: string;
+  /** Error of a required single choice with nothing chosen (`ui-radio-group`). */
+  selectOne: string;
 }
 
 /** A translation key (not `$code` or `$dir`). */
@@ -55,6 +59,8 @@ export const en: Translation = {
   remove: 'Remove',
   rowsPerPage: 'Rows per page',
   selectedCount: (count) => (count === 1 ? '1 item selected' : `${count} items selected`),
+  selectAtLeastOne: 'Select at least one option.',
+  selectOne: 'Select an option.',
 };
 
 const translations = new Map<string, Translation>([['en', en]]);

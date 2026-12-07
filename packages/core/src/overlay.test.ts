@@ -217,6 +217,28 @@ describe('OverlayController with popover="auto"', () => {
     expect(document.activeElement).toBe(outside);
   });
 
+  test('returnFocus: false never moves focus back, even when focus was lost to <body>', async () => {
+    const host = Object.assign(document.createElement('div'), {
+      open: false,
+      addController: () => {},
+      removeController: () => {},
+      requestUpdate: () => {},
+      updateComplete: Promise.resolve(true),
+    });
+    const panel = Object.assign(document.createElement('div'), { popover: 'manual' });
+    const trigger = Object.assign(document.createElement('button'), { textContent: 'Trigger' });
+    host.append(trigger, panel);
+    document.body.append(host);
+    const overlay = new OverlayController(host, { panel: () => panel, returnFocus: false });
+    trigger.focus();
+    overlay.show();
+    expect(panel.matches(':popover-open')).toBe(true);
+    trigger.blur(); // focus lost to <body>
+    overlay.hide();
+    expect(document.activeElement).toBe(document.body);
+    host.remove();
+  });
+
   test('leaves focus alone when it moved outside the panel before closing', async () => {
     const { el, outside } = await popover();
     trigger(el).focus();

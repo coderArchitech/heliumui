@@ -7,6 +7,91 @@
     "html": {
       "elements": [
         {
+          "name": "ui-alert",
+          "description": "A message about the page or a task: information, a success, a warning or an error, with an\noptional title, actions and dismiss button. Errors and warnings are announced at once\n(`role=\"alert\"`); information and success politely (`role=\"status\"`).\n\nA dismissed alert hides itself (the `hidden` attribute); the app can cancel that, or remove\nthe alert, from `ui-close`.\n\n---\n\n\n### **Events:**\n - **ui-close** - The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code.\n\n### **Slots:**\n - _default_ - The message.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **icon** - Replaces the status icon.\n- **actions** - Buttons or links that act on the message, shown below it.\n\n### **CSS Properties:**\n - **--ui-alert-bg** - Background. Defaults to `--ui-color-feedback-<variant>-bg`. _(default: undefined)_\n- **--ui-alert-color** - Text and icon colour. Defaults to `--ui-color-feedback-<variant>-fg`. _(default: undefined)_\n- **--ui-alert-border-color** - Border colour. Defaults to `--ui-color-feedback-<variant>-border`. _(default: undefined)_\n- **--ui-alert-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n- **--ui-alert-padding** - Space inside the alert. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the status icon.\n- **label** - Wrapper around the title. Hidden when there is none.\n- **message** - Wrapper around the message.\n- **actions** - Wrapper around the actions. Hidden when empty.\n- **control** - The dismiss `<button>`. Rendered only with `dismissible`.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "variant",
+              "description": "The kind of message: `info` (the default), `success`, `warning` or `danger`. `warning`\nand `danger` are announced at once (`role=\"alert\"`), the others politely (`role=\"status\"`).",
+              "value": {
+                "type": "'danger' | 'info' | 'success' | 'warning'",
+                "default": "'info'"
+              }
+            },
+            {
+              "name": "label",
+              "description": "The title, shown above the message in bold.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "dismissible",
+              "description": "Shows a dismiss button.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The message."
+            },
+            {
+              "name": "label",
+              "description": "The title, when it needs markup. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "icon",
+              "description": "Replaces the status icon."
+            },
+            {
+              "name": "actions",
+              "description": "Buttons or links that act on the message, shown below it."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<void>",
+              "description": "The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "variant",
+                "description": "The kind of message: `info` (the default), `success`, `warning` or `danger`. `warning`\nand `danger` are announced at once (`role=\"alert\"`), the others politely (`role=\"status\"`).",
+                "type": "'danger' | 'info' | 'success' | 'warning'"
+              },
+              {
+                "name": "label",
+                "description": "The title, shown above the message in bold.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "dismissible",
+                "description": "Shows a dismiss button.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<void>",
+                "description": "The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiAlert",
+            "module": "@heliumui/ui/alert"
+          }
+        },
+        {
           "name": "ui-badge",
           "description": "A small status or count marker: short text (\"Draft\", \"Overdue\"), a number (`count`, capped\nat `max` as \"99+\") or a dot (`dot`). It is static text, not a control.\n\n`label` replaces what screen readers hear (\"3 unread messages\" for a count of 3); the\nvisual content is then hidden from them. A `dot` has no text, so it needs `label`.\n\n---\n\n\n### **Slots:**\n - _default_ - The badge text. Ignored with `count` or `dot`.\n\n### **CSS Properties:**\n - **--ui-badge-bg** - Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`). _(default: undefined)_\n- **--ui-badge-color** - Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`). _(default: undefined)_\n- **--ui-badge-border-color** - Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`). _(default: undefined)_\n- **--ui-badge-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_",
           "doc-url": "",
@@ -15,7 +100,7 @@
               "name": "variant",
               "description": "Status colour.",
               "value": {
-                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+                "type": "'danger' | 'info' | 'success' | 'warning' | 'neutral'",
                 "default": "'neutral'"
               }
             },
@@ -70,7 +155,7 @@
               {
                 "name": "variant",
                 "description": "Status colour.",
-                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+                "type": "'danger' | 'info' | 'success' | 'warning' | 'neutral'"
               },
               {
                 "name": "size",
@@ -114,7 +199,7 @@
               "name": "variant",
               "description": "Visual weight. Use one `primary` button per view.",
               "value": {
-                "type": "'danger' | 'primary' | 'secondary' | 'tertiary' | 'ghost'",
+                "type": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'",
                 "default": "'secondary'"
               }
             },
@@ -199,7 +284,7 @@
               {
                 "name": "variant",
                 "description": "Visual weight. Use one `primary` button per view.",
-                "type": "'danger' | 'primary' | 'secondary' | 'tertiary' | 'ghost'"
+                "type": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'"
               },
               {
                 "name": "size",
@@ -423,6 +508,11 @@
                 "type": "string[]"
               },
               {
+                "name": "validationMessage",
+                "description": "The browser's message for the hidden control would name a list (\"Please select an item in\nthe list.\"), so a missing value reads `selectAtLeastOne` from the translations instead (\"Select at least one option.\").",
+                "type": "string"
+              },
+              {
                 "name": "name",
                 "description": "Form field name. The value is submitted under it.",
                 "type": "string"
@@ -461,11 +551,6 @@
                 "name": "validity",
                 "description": "The validity state.",
                 "type": "ValidityState"
-              },
-              {
-                "name": "validationMessage",
-                "description": "The browser's (or the custom) validation message. Empty when valid.",
-                "type": "string"
               },
               {
                 "name": "willValidate",
@@ -859,7 +944,7 @@
               "name": "variant",
               "description": "Visual weight.",
               "value": {
-                "type": "'danger' | 'primary' | 'secondary' | 'ghost'",
+                "type": "'primary' | 'secondary' | 'danger' | 'ghost'",
                 "default": "'ghost'"
               }
             },
@@ -906,7 +991,7 @@
               {
                 "name": "variant",
                 "description": "Visual weight.",
-                "type": "'danger' | 'primary' | 'secondary' | 'ghost'"
+                "type": "'primary' | 'secondary' | 'danger' | 'ghost'"
               },
               {
                 "name": "size",
@@ -1337,6 +1422,98 @@
           }
         },
         {
+          "name": "ui-popover",
+          "description": "A non-modal panel of rich content (filters, details, a short form) that opens from a\ntrigger in the top layer, placed next to it with CSS anchor positioning. A click outside or\nEscape closes it.\n\nPut the trigger, usually a button, in the `trigger` slot; the popover opens and closes when\nit is clicked and keeps its `aria-expanded` up to date.\n\n---\n\n\n### **Events:**\n - **ui-open** - The user opened the panel from the trigger. Not fired when `open` is set from code.\n- **ui-close** - The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the panel. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the panel. Fires no event.\n- **toggle(): _void_** - Opens or closes the panel. Fires no event.\n\n### **Slots:**\n - _default_ - The panel content.\n- **trigger** - The element that opens and closes the panel, usually a button.\n- **label** - A visible heading at the top of the panel, which also names it. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-popover-max-width** - Maximum inline size of the panel. Defaults to `24rem`. _(default: undefined)_\n- **--ui-popover-padding** - Padding inside the panel. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n- **--ui-popover-bg** - Panel background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n- **--ui-popover-radius** - Panel corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The panel (role `dialog`), a popover in the top layer.\n- **label** - The heading. Not rendered when the `label` slot is empty.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "open",
+              "description": "Whether the panel is open. Setting it from code opens or closes the panel without moving\nfocus or firing `ui-open`/`ui-close`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "placement",
+              "description": "Preferred side of the trigger: `block-end` (below), `block-start` (above), `inline-end`\n(after) or `inline-start` (before). The panel flips to the other side when there is no\nroom.",
+              "value": {
+                "type": "'block-end' | 'block-start' | 'inline-end' | 'inline-start'",
+                "default": "'block-end'"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Accessible name of the panel, not shown. The `label` slot shows a heading instead.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The panel content."
+            },
+            {
+              "name": "trigger",
+              "description": "The element that opens and closes the panel, usually a button."
+            },
+            {
+              "name": "label",
+              "description": "A visible heading at the top of the panel, which also names it. Use the `label` attribute for a name that is not shown."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-open",
+              "type": "CustomEvent<void>",
+              "description": "The user opened the panel from the trigger. Not fired when `open` is set from code."
+            },
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<OverlayCloseDetail>",
+              "description": "The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "open",
+                "description": "Whether the panel is open. Setting it from code opens or closes the panel without moving\nfocus or firing `ui-open`/`ui-close`.",
+                "type": "boolean"
+              },
+              {
+                "name": "placement",
+                "description": "Preferred side of the trigger: `block-end` (below), `block-start` (above), `inline-end`\n(after) or `inline-start` (before). The panel flips to the other side when there is no\nroom.",
+                "type": "'block-end' | 'block-start' | 'inline-end' | 'inline-start'"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the panel, not shown. The `label` slot shows a heading instead.",
+                "type": "string"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-open",
+                "type": "CustomEvent<void>",
+                "description": "The user opened the panel from the trigger. Not fired when `open` is set from code."
+              },
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<OverlayCloseDetail>",
+                "description": "The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiPopover",
+            "module": "@heliumui/ui/popover"
+          }
+        },
+        {
           "name": "ui-progress",
           "description": "A horizontal bar that shows how far a task has got: determinate with `value` (out of\n`max`), or indeterminate without one. The label above the bar names it for screen readers.\n\nUse `ui-spinner` for a short wait with no label.\n\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-progress-height** - Thickness of the bar. Defaults to `--ui-space-2`. _(default: undefined)_\n- **--ui-progress-track-color** - Track colour. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-progress-indicator-color** - Colour of the filled part. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n- **--ui-progress-radius** - Corner radius of the track. Defaults to `--ui-radius-full`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label. Hidden without a label.\n- **control** - The track, which has the `progressbar` role.",
           "doc-url": "",
@@ -1394,6 +1571,596 @@
           "source": {
             "symbol": "UiProgress",
             "module": "@heliumui/ui/progress"
+          }
+        },
+        {
+          "name": "ui-radio-group",
+          "description": "A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one\nvalue under `name`. Arrow keys move between the options and check them.\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user checks a radio. Not fired when `value` is set from code.\n- **change** - Fires when the user checks a radio. Not fired when `value` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the checked radio if it is enabled, else the first enabled one.\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - _default_ - The `ui-radio` elements, directly or inside layout wrappers.\n- **label** - Rich group label. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-radio-group-gap** - Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row). _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The group label.\n- **hint** - The help text. Not rendered when there is none.\n- **body** - The box around the radios.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "orientation",
+              "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
+              "value": {
+                "type": "'vertical' | 'horizontal'",
+                "default": "'vertical'"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-radio` elements, directly or inside layout wrappers."
+            },
+            {
+              "name": "label",
+              "description": "Rich group label. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": "Event",
+              "description": "Fires when the user checks a radio. Not fired when `value` is set from code."
+            },
+            {
+              "name": "change",
+              "type": "Event",
+              "description": "Fires when the user checks a radio. Not fired when `value` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the label. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "orientation",
+                "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
+                "type": "'vertical' | 'horizontal'"
+              },
+              {
+                "name": "radios",
+                "description": "The radios in the group, in tree order.",
+                "type": "UiRadio[]"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's message for the hidden radio (\"Please select one of these options.\") does not\nfit a labelled group, so a missing value reads `selectOne` from the translations instead (\"Select an option.\").",
+                "type": "string"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "input",
+                "type": "Event",
+                "description": "Fires when the user checks a radio. Not fired when `value` is set from code."
+              },
+              {
+                "name": "change",
+                "type": "Event",
+                "description": "Fires when the user checks a radio. Not fired when `value` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiRadioGroup",
+            "module": "@heliumui/ui/radio-group"
+          }
+        },
+        {
+          "name": "ui-radio",
+          "description": "One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys\nand submits its `value`; the radio fires no events and is not a form control of its own.\n\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-radio-size** - Size of the circle. Defaults to `--ui-icon-size-md`. _(default: undefined)_\n- **--ui-radio-checked-bg** - Circle colour when checked. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The circle.\n- **icon** - The dot inside the circle, shown when checked.\n- **label** - The label text.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Value the group takes, and submits, when this radio is checked.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Value the group takes, and submits, when this radio is checked.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+                "type": "boolean"
+              },
+              {
+                "name": "checked",
+                "description": "Whether the radio is checked. The group sets it from its `value`; set the group's `value`\nto change it.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiRadio",
+            "module": "@heliumui/ui/radio-group"
+          }
+        },
+        {
+          "name": "ui-option-group",
+          "description": "A labelled group of `ui-option` elements inside a `ui-select`, such as the countries of one\nregion. The heading is not an option: arrow keys and typeahead pass over it.\n\n---\n\n\n### **Slots:**\n - _default_ - The group's `ui-option` elements.\n\n### **CSS Parts:**\n - **label** - The group heading.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Group heading and accessible name. Every group needs one.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The group's `ui-option` elements."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Group heading and accessible name. Every group needs one.",
+                "type": "string"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiOptionGroup",
+            "module": "@heliumui/ui/select"
+          }
+        },
+        {
+          "name": "ui-option",
+          "description": "One choice in a `ui-select`. The select marks it selected, moves focus to it while its list\nis open and takes its `value`; the option fires no events and is not a form control.\n\n---\n\n\n### **Slots:**\n - _default_ - The option's content. Plain text is best: the select shows the option's text (or `label`) once it is chosen.\n\n### **CSS Parts:**\n - **icon** - The space for the check mark, drawn when the option is selected.\n- **label** - The option's content.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "The select's value, and what it submits, when this option is chosen.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Text the select shows once this option is chosen, and that typeahead matches. Defaults to\nthe option's text content; with no content, it is also shown in the list.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "The option cannot be chosen; arrow keys and typeahead skip it.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The option's content. Plain text is best: the select shows the option's text (or `label`) once it is chosen."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "The select's value, and what it submits, when this option is chosen.",
+                "type": "string"
+              },
+              {
+                "name": "label",
+                "description": "Text the select shows once this option is chosen, and that typeahead matches. Defaults to\nthe option's text content; with no content, it is also shown in the list.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "The option cannot be chosen; arrow keys and typeahead skip it.",
+                "type": "boolean"
+              },
+              {
+                "name": "selected",
+                "description": "Whether the option is the select's value. The select sets it; set the select's `value` to change it.",
+                "type": "boolean"
+              },
+              {
+                "name": "text",
+                "description": "The text the select shows for this option: `label`, else the trimmed text content.",
+                "type": "string"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiOption",
+            "module": "@heliumui/ui/select"
+          }
+        },
+        {
+          "name": "ui-select",
+          "description": "A button that opens a list of `ui-option` choices, of which the user picks one, submitted\nas one value under `name`. Options can be grouped with `ui-option-group`; typing selects\nthe option that starts with the typed text.\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user picks a different option. Not fired when `value` is set from code.\n- **change** - Fires when the user picks a different option. Not fired when `value` is set from code.\n- **ui-open** - The user opened the list.\n- **ui-close** - The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.\n\n### **Methods:**\n - **show(): _void_** - Opens the list. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the list. Fires no event.\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - _default_ - The `ui-option` and `ui-option-group` elements.\n- **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-select-radius** - Corner radius of the button. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-select-height** - Minimum block size of the button. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-select-bg** - Button background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-select-border-color** - Button border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-select-panel-max-height** - Maximum block size of the list before it scrolls. Defaults to `20rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The label.\n- **control** - The button that shows the value and opens the list (role `combobox`).\n- **icon** - The chevron in the button.\n- **panel** - The list of options (role `listbox`), a popover in the top layer.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label. Every select needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the field. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "placeholder",
+              "description": "Text shown while no option is selected, for example \"Choose a country\". Not a substitute for a label.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Control size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Whether the list is open. Setting it from code opens or closes the list without moving\nfocus or firing `ui-open`/`ui-close`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-option` and `ui-option-group` elements."
+            },
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the field. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": "Event",
+              "description": "Fires when the user picks a different option. Not fired when `value` is set from code."
+            },
+            {
+              "name": "change",
+              "type": "Event",
+              "description": "Fires when the user picks a different option. Not fired when `value` is set from code."
+            },
+            {
+              "name": "ui-open",
+              "description": "The user opened the list."
+            },
+            {
+              "name": "ui-close",
+              "description": "The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible label. Every select needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the field. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "placeholder",
+                "description": "Text shown while no option is selected, for example \"Choose a country\". Not a substitute for a label.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "size",
+                "description": "Control size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "open",
+                "description": "Whether the list is open. Setting it from code opens or closes the list without moving\nfocus or firing `ui-open`/`ui-close`.",
+                "type": "boolean"
+              },
+              {
+                "name": "options",
+                "description": "The options, in tree order, grouped ones included.",
+                "type": "UiOption[]"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's (or the custom) validation message. Empty when valid.",
+                "type": "string"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "input",
+                "type": "Event",
+                "description": "Fires when the user picks a different option. Not fired when `value` is set from code."
+              },
+              {
+                "name": "change",
+                "type": "Event",
+                "description": "Fires when the user picks a different option. Not fired when `value` is set from code."
+              },
+              {
+                "name": "ui-open",
+                "description": "The user opened the list."
+              },
+              {
+                "name": "ui-close",
+                "description": "The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiSelect",
+            "module": "@heliumui/ui/select"
           }
         },
         {
@@ -2140,6 +2907,120 @@
           }
         },
         {
+          "name": "ui-tooltip",
+          "description": "A short text that describes a control, shown next to it on hover and on keyboard focus. It\nadds a description to the trigger, never its name: an icon-only button still needs its own\n`label`.\n\nPut the control in the `trigger` slot and the text in `content` (or the default slot).\n\n---\n\n\n### **Events:**\n - **ui-open** - The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code.\n- **ui-close** - The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Shows the tooltip. Fires no event.\n- **hide(): _void_** - Hides the tooltip. Fires no event.\n\n### **Slots:**\n - _default_ - The tooltip text, when it needs markup. Use the `content` attribute for plain text. No interactive content.\n- **trigger** - The control the tooltip describes, usually a button.\n\n### **CSS Properties:**\n - **--ui-tooltip-max-width** - Maximum inline size. Defaults to `20rem`. _(default: undefined)_\n- **--ui-tooltip-bg** - Background. Defaults to `--ui-color-surface-inverse`. _(default: undefined)_\n- **--ui-tooltip-color** - Text colour. Defaults to `--ui-color-text-inverse`. _(default: undefined)_\n- **--ui-tooltip-radius** - Corner radius. Defaults to `--ui-radius-sm`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The tooltip (role `tooltip`), a popover in the top layer.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "content",
+              "description": "The tooltip text. The default slot takes text with markup instead.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "placement",
+              "description": "Preferred side of the trigger: `block-start` (above, the default), `block-end`,\n`inline-start` or `inline-end`. It flips when there is no room.",
+              "value": {
+                "type": "'block-end' | 'block-start' | 'inline-end' | 'inline-start'",
+                "default": "'block-start'"
+              }
+            },
+            {
+              "name": "delay",
+              "description": "Milliseconds the pointer rests on the trigger before the tooltip shows. Keyboard focus shows it at once.",
+              "value": {
+                "type": "number",
+                "default": "500"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Never shows the tooltip, and removes its description from the trigger.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Whether the tooltip is shown. Setting it from code shows or hides it without firing\n`ui-open`/`ui-close`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The tooltip text, when it needs markup. Use the `content` attribute for plain text. No interactive content."
+            },
+            {
+              "name": "trigger",
+              "description": "The control the tooltip describes, usually a button."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-open",
+              "type": "CustomEvent<void>",
+              "description": "The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code."
+            },
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<OverlayCloseDetail>",
+              "description": "The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "content",
+                "description": "The tooltip text. The default slot takes text with markup instead.",
+                "type": "string"
+              },
+              {
+                "name": "placement",
+                "description": "Preferred side of the trigger: `block-start` (above, the default), `block-end`,\n`inline-start` or `inline-end`. It flips when there is no room.",
+                "type": "'block-end' | 'block-start' | 'inline-end' | 'inline-start'"
+              },
+              {
+                "name": "delay",
+                "description": "Milliseconds the pointer rests on the trigger before the tooltip shows. Keyboard focus shows it at once.",
+                "type": "number"
+              },
+              {
+                "name": "disabled",
+                "description": "Never shows the tooltip, and removes its description from the trigger.",
+                "type": "boolean"
+              },
+              {
+                "name": "open",
+                "description": "Whether the tooltip is shown. Setting it from code shows or hides it without firing\n`ui-open`/`ui-close`.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-open",
+                "type": "CustomEvent<void>",
+                "description": "The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code."
+              },
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<OverlayCloseDetail>",
+                "description": "The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiTooltip",
+            "module": "@heliumui/ui/tooltip"
+          }
+        },
+        {
           "name": "ui-visually-hidden",
           "description": "Hides its content visually but keeps it for screen readers: extra context such as\n\"(opens in a new tab)\", the name of an icon-only control, or a table caption that sighted\nusers get from the layout.\n\nContent that receives focus, such as a skip link, becomes visible while it has focus, so\nkeyboard users can see where they are.\n\n---\n\n\n### **Slots:**\n - _default_ - The content for screen readers.",
           "doc-url": "",
@@ -2164,6 +3045,26 @@
     },
     "css": {
       "properties": [
+        {
+          "name": "--ui-alert-bg",
+          "description": "Background. Defaults to `--ui-color-feedback-<variant>-bg`."
+        },
+        {
+          "name": "--ui-alert-color",
+          "description": "Text and icon colour. Defaults to `--ui-color-feedback-<variant>-fg`."
+        },
+        {
+          "name": "--ui-alert-border-color",
+          "description": "Border colour. Defaults to `--ui-color-feedback-<variant>-border`."
+        },
+        {
+          "name": "--ui-alert-radius",
+          "description": "Corner radius. Defaults to `--ui-radius-surface`."
+        },
+        {
+          "name": "--ui-alert-padding",
+          "description": "Space inside the alert. Defaults to `--ui-space-inset-md`."
+        },
         {
           "name": "--ui-badge-bg",
           "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`)."
@@ -2305,6 +3206,22 @@
           "description": "Text colour on hover. Defaults to `--ui-color-text-link-hover`."
         },
         {
+          "name": "--ui-popover-max-width",
+          "description": "Maximum inline size of the panel. Defaults to `24rem`."
+        },
+        {
+          "name": "--ui-popover-padding",
+          "description": "Padding inside the panel. Defaults to `--ui-space-inset-md`."
+        },
+        {
+          "name": "--ui-popover-bg",
+          "description": "Panel background. Defaults to `--ui-color-surface-overlay`."
+        },
+        {
+          "name": "--ui-popover-radius",
+          "description": "Panel corner radius. Defaults to `--ui-radius-surface`."
+        },
+        {
           "name": "--ui-progress-height",
           "description": "Thickness of the bar. Defaults to `--ui-space-2`."
         },
@@ -2319,6 +3236,38 @@
         {
           "name": "--ui-progress-radius",
           "description": "Corner radius of the track. Defaults to `--ui-radius-full`."
+        },
+        {
+          "name": "--ui-radio-group-gap",
+          "description": "Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row)."
+        },
+        {
+          "name": "--ui-radio-size",
+          "description": "Size of the circle. Defaults to `--ui-icon-size-md`."
+        },
+        {
+          "name": "--ui-radio-checked-bg",
+          "description": "Circle colour when checked. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
+          "name": "--ui-select-radius",
+          "description": "Corner radius of the button. Defaults to `--ui-radius-control`."
+        },
+        {
+          "name": "--ui-select-height",
+          "description": "Minimum block size of the button. Defaults to the size's `--ui-control-height-*`."
+        },
+        {
+          "name": "--ui-select-bg",
+          "description": "Button background. Defaults to `--ui-color-control-bg`."
+        },
+        {
+          "name": "--ui-select-border-color",
+          "description": "Button border colour. Defaults to `--ui-color-border-default`."
+        },
+        {
+          "name": "--ui-select-panel-max-height",
+          "description": "Maximum block size of the list before it scrolls. Defaults to `20rem`."
         },
         {
           "name": "--ui-spinner-color",
@@ -2375,9 +3324,45 @@
         {
           "name": "--ui-textarea-max-height",
           "description": "Largest block size `resize=\"auto\"` grows to before it scrolls. Defaults to `none`."
+        },
+        {
+          "name": "--ui-tooltip-max-width",
+          "description": "Maximum inline size. Defaults to `20rem`."
+        },
+        {
+          "name": "--ui-tooltip-bg",
+          "description": "Background. Defaults to `--ui-color-surface-inverse`."
+        },
+        {
+          "name": "--ui-tooltip-color",
+          "description": "Text colour. Defaults to `--ui-color-text-inverse`."
+        },
+        {
+          "name": "--ui-tooltip-radius",
+          "description": "Corner radius. Defaults to `--ui-radius-sm`."
         }
       ],
       "pseudo-elements": [
+        {
+          "name": "part(icon)",
+          "description": "Wrapper around the status icon."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the title. Hidden when there is none."
+        },
+        {
+          "name": "part(message)",
+          "description": "Wrapper around the message."
+        },
+        {
+          "name": "part(actions)",
+          "description": "Wrapper around the actions. Hidden when empty."
+        },
+        {
+          "name": "part(control)",
+          "description": "The dismiss `<button>`. Rendered only with `dismissible`."
+        },
         {
           "name": "part(control)",
           "description": "The native `<button>`, or `<a>` when `href` is set."
@@ -2507,12 +3492,84 @@
           "description": "Wrapper around the external-link icon. Rendered only with `external`."
         },
         {
+          "name": "part(panel)",
+          "description": "The panel (role `dialog`), a popover in the top layer."
+        },
+        {
+          "name": "part(label)",
+          "description": "The heading. Not rendered when the `label` slot is empty."
+        },
+        {
           "name": "part(label)",
           "description": "Wrapper around the label. Hidden without a label."
         },
         {
           "name": "part(control)",
           "description": "The track, which has the `progressbar` role."
+        },
+        {
+          "name": "part(label)",
+          "description": "The group label."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(body)",
+          "description": "The box around the radios."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(control)",
+          "description": "The circle."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The dot inside the circle, shown when checked."
+        },
+        {
+          "name": "part(label)",
+          "description": "The label text."
+        },
+        {
+          "name": "part(label)",
+          "description": "The group heading."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The space for the check mark, drawn when the option is selected."
+        },
+        {
+          "name": "part(label)",
+          "description": "The option's content."
+        },
+        {
+          "name": "part(label)",
+          "description": "The label."
+        },
+        {
+          "name": "part(control)",
+          "description": "The button that shows the value and opens the list (role `combobox`)."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The chevron in the button."
+        },
+        {
+          "name": "part(panel)",
+          "description": "The list of options (role `listbox`), a popover in the top layer."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
         },
         {
           "name": "part(control)",
@@ -2565,6 +3622,10 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(panel)",
+          "description": "The tooltip (role `tooltip`), a popover in the top layer."
         }
       ]
     }

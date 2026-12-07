@@ -30,6 +30,21 @@
         <ui-checkbox label="Offers" value="offers"></ui-checkbox>
       </ui-checkbox-group>
       <ui-switch label="Email alerts" name="alerts" checked></ui-switch>
+      <ui-radio-group label="Plan" name="plan" required>
+        <ui-radio label="Free" value="free"></ui-radio>
+        <ui-radio label="Pro" value="pro"></ui-radio>
+        <ui-radio label="Team" value="team"></ui-radio>
+      </ui-radio-group>
+      <ui-select label="Country" name="country" placeholder="Choose a country" required>
+        <ui-option-group label="Europe">
+          <ui-option value="de">Germany</ui-option>
+          <ui-option value="fr">France</ui-option>
+        </ui-option-group>
+        <ui-option-group label="Asia">
+          <ui-option value="jp">Japan</ui-option>
+          <ui-option value="kp" disabled>North Korea</ui-option>
+        </ui-option-group>
+      </ui-select>
       <div class="actions">
         <ui-button type="submit" variant="primary">Submit</ui-button>
         <ui-button type="reset">Reset</ui-button>
@@ -43,6 +58,10 @@
       <dd><output data-testid="topics-value"></output></dd>
       <dt>Email alerts (bound)</dt>
       <dd><output data-testid="alerts-value">true</output></dd>
+      <dt>Plan (bound)</dt>
+      <dd><output data-testid="plan-value"></output></dd>
+      <dt>Country (bound)</dt>
+      <dd><output data-testid="country-value"></output></dd>
       <dt>Events</dt>
       <dd><output data-testid="event-log"></output></dd>
       <dt>Submitted FormData</dt>

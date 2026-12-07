@@ -1,6 +1,6 @@
 # playground-angular
 
-Angular 21 playground for [`@heliumui/angular`](../../packages/angular) (TDD §15, §21). Private workspace package, not published. It renders the shared e2e scenarios [`/scenarios/pilot-form`](../../e2e/README.md#the-scenario-contract) (`src/app/pilot-form.ts`: `ui-input` with Reactive Forms, `ui-checkbox` with `ngModel`, OnPush, `ngNativeValidate`) and [`/scenarios/settings-form`](../../e2e/README.md#scenariossettings-form) (`src/app/settings-form.ts`: `ui-textarea` and `ui-checkbox-group` with Reactive Forms, `ui-switch` with `ngModel`, `ngNoForm`, native reset) in two builds:
+Angular 21 playground for [`@heliumui/angular`](../../packages/angular) (TDD §15, §21). Private workspace package, not published. It renders the shared e2e scenarios [`/scenarios/pilot-form`](../../e2e/README.md#the-scenario-contract) (`src/app/pilot-form.ts`: `ui-input` with Reactive Forms, `ui-checkbox` with `ngModel`, OnPush, `ngNativeValidate`) and [`/scenarios/settings-form`](../../e2e/README.md#scenariossettings-form) (`src/app/settings-form.ts`: `ui-textarea`, `ui-checkbox-group` and `ui-radio-group` with Reactive Forms, `ui-switch` with `ngModel`, `ngNoForm`, native reset) in two builds:
 
 | Build | Output | e2e project | Port |
 | --- | --- | --- | --- |

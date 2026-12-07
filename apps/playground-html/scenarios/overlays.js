@@ -1,0 +1,47 @@
+// Scenario `/scenarios/overlays` (e2e/README.md) without a framework: listeners stand in for
+// bindings, the outputs read the elements' properties. No inline script and no markup sinks
+// (textContent only), so it runs under the strict CSP with Trusted Types.
+const $ = (selector) => document.querySelector(selector);
+const out = (id) => $(`[data-testid="${id}"]`);
+const popover = $('ui-popover');
+const events = [];
+
+const log = (event) => {
+  events.push(event);
+  out('event-log').textContent = events.join(' ');
+};
+const sync = () => {
+  out('popover-open').textContent = String(popover.open);
+};
+
+popover.addEventListener('ui-open', () => {
+  sync();
+  log('ui-open');
+});
+// A cancelable ui-close fires before the panel closes, so `open` is still true here; like the
+// framework playgrounds, the state follows the event.
+popover.addEventListener('ui-close', (event) => {
+  out('popover-open').textContent = 'false';
+  log(`ui-close:${event.detail.source}`);
+});
+const tooltip = $('ui-tooltip');
+tooltip.addEventListener('ui-open', () => log('tooltip-open'));
+tooltip.addEventListener('ui-close', (event) => log(`tooltip-close:${event.detail.source}`));
+$('[data-action="apply"]').addEventListener('click', () => {
+  popover.open = false;
+  sync();
+});
+$('[data-action="open"]').addEventListener('click', () => {
+  popover.open = true;
+  sync();
+});
+const alert = $('ui-alert');
+// The alert hides itself on dismiss (its default action), so `hidden` is already set after it.
+alert.addEventListener('ui-close', () => {
+  out('alert-shown').textContent = 'false';
+  log('alert-close');
+});
+$('[data-action="show-alert"]').addEventListener('click', () => {
+  alert.hidden = false;
+  out('alert-shown').textContent = 'true';
+});

@@ -58,6 +58,12 @@
     "limit": "12 kB"
   },
   {
+    "name": "ui-alert (incremental, simple)",
+    "path": "packages/components/dist/alert/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-badge (incremental, simple)",
     "path": "packages/components/dist/badge/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
@@ -131,10 +137,28 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-popover (incremental, medium)",
+    "path": "packages/components/dist/popover/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-progress (incremental, simple)",
     "path": "packages/components/dist/progress/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-radio + ui-radio-group (incremental, medium)",
+    "path": "packages/components/dist/radio-group/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
+    "name": "ui-option + ui-option-group + ui-select (incremental, medium)",
+    "path": "packages/components/dist/select/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
   },
   {
     "name": "ui-spinner (incremental, simple)",
@@ -171,6 +195,19 @@
     "path": "packages/components/dist/theme/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-tooltip (incremental, medium)",
+    "path": "packages/components/dist/tooltip/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../popover/aria-target.js"
+    ],
+    "limit": "4 kB"
   },
   {
     "name": "ui-visually-hidden (incremental, simple)",

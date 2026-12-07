@@ -1,0 +1,88 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/select/select.stories';
+
+<Meta of={Stories} />
+
+# Select <StatusBadge tag="ui-select" /> <SizeBadge tag="ui-select" />
+
+A button that opens a list of `ui-option` choices, of which the user picks one, submitted as one value under `name`.
+
+## Overview
+
+Use `ui-select` when people pick one value from a list that is too long to keep on screen ("Country", "Time zone", "Assignee"). The select is the form-associated element: it holds the value, submits it under its `name` and validates `required`. The `ui-option` elements are its choices; `ui-option-group` puts a heading over a set of them.
+
+- `import '@heliumui/ui/select'` defines `ui-select`, `ui-option` and `ui-option-group`.
+- Put `ui-option` elements in the default slot, directly or inside `ui-option-group` elements, each with a `value`. The option's text is what the button shows once it is chosen; set `label` to show something shorter.
+- `value` is the selected option's value. The `value` attribute is the initial value, which `form.reset()` restores. Nothing is selected by default: the `placeholder` shows until the user chooses. Setting `value` from code fires no events; a value no option has selects none and is kept.
+- The select fires `input` and `change` when the user picks a different option, and `ui-open` and `ui-close` when the user opens and closes the list.
+- Typing on the closed select picks the next option that starts with the typed text, without opening the list, as a native select does.
+- `disabled` on an option takes it out (the arrow keys and typing skip it). A `readonly` select shows its value and does not open.
+- The list opens in the top layer, below the button (above it when there is no room), at least as wide as the button, and scrolls past `--ui-select-panel-max-height`.
+- The options are elements the page renders, so a select does not virtualise them: for thousands of options, or to search, use a combobox.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.WithHint} />
+
+<Canvas of={Stories.OptionGroups} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.Readonly} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.Open} />
+
+<Canvas of={Stories.LongList} />
+
+<Canvas of={Stories.InForm} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-select" />
+
+`value` and the `change` event are the binding pair (`@model value change`): Vue `v-model` on `UiSelect`, Angular `[(ngModel)]`, `formControl` and `formControlName` through `UiSelectValueAccessor`, React `value` plus `onChange` on `Select` with `Option` and `OptionGroup` children.
+
+## API
+
+<ApiTables tag="ui-select" />
+
+<ApiTables tag="ui-option" />
+
+<ApiTables tag="ui-option-group" />
+
+## Accessibility
+
+- **Roles:** the button is a `combobox` (select-only) with `aria-haspopup="listbox"` and `aria-expanded`; the open list is a `listbox` in the same shadow root, with the slotted `ui-option` elements as its `option` children (`aria-selected`, and `aria-disabled` when disabled) and each `ui-option-group` as a `group` named by its `label`.
+- **Labelling:** the `label` attribute or `label` slot names both the combobox and the listbox; the hint and the error describe the combobox. A missing label logs a development warning (on the select and on a group).
+- **Focus:** the select is one tab stop. Opening the list moves focus to the selected option (else the first enabled one); picking an option or pressing Escape returns focus to the button, and Tab picks the focused option and moves on. The options are not focusable while the list is closed. The focus ring is drawn on the button and on the focused option row; option rows are at least 24 px high.
+- **Validation:** with `required`, the error shows after focus leaves the select or a submit attempt, in a polite live region that is part of the combobox's description. The message is the browser's ("Please select an item in the list."); `setCustomValidity()` sets another.
+- **Keyboard:** <KeyboardTable tag="ui-select" />
+- **Screen readers:** the button reads "Fruit, combobox, Banana, collapsed"; in the list, "Banana, selected, 2 of 5". The chevron and the check marks are hidden from assistive technology. The select uses no `aria-activedescendant`, because it cannot point from the button in the shadow root to options in the light DOM.
+
+## Do and don't
+
+- **Do** order options logically (alphabetically, or by frequency) and group long lists with `ui-option-group`.
+- **Do** keep option text short; it is what the closed select shows.
+- **Don't** use a select for two to about five options that fit on screen; use `ui-radio-group`.
+- **Don't** put interactive content (links, buttons) inside options, or use a select for actions; use a menu.
+
+## Related components
+
+- `ui-radio-group`: one choice from a short, visible list.
+- `ui-checkbox-group`: several choices.
+- `ui-input`: free text.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-select`, `ui-option` and `ui-option-group`; label, hint and placeholder, three sizes, option groups, disabled options, typeahead on the closed select and in the list, the list in the top layer with anchor positioning, required validation, form submission and reset, disabled and read-only.

@@ -867,6 +867,8 @@ render() {
 
 Every instance can reuse the name `--ui-anchor`, because each shadow root is its own tree scope.
 
+As built (P1-21, RFC-0022): `ui-popover` follows this sketch without `part="anchor"` (not in the parts vocabulary; the wrapper is a plain `.anchor`), and uses the `self-*` `position-area` keywords (`self-block-end span-self-inline-end`, and so on per `placement`). Plain logical areas resolve against the top layer's containing block, which is always left to right, so they would not mirror under `dir="rtl"`; the `self-*` forms follow the panel's own direction, inherited from the host. Escape with focus inside the popover is turned into a cancelable `ui-close` (`source: 'escape'`) by cancelling the `keydown`, which also stops the browser's light dismiss; Escape elsewhere and outside clicks stay native, non-cancelable light dismiss. No arrow yet (PRD delta, RFC-0022). The trigger's `aria-expanded` and `aria-haspopup` go on the trigger, or, for a trigger that renders its native control in its own shadow root (`part="control"`: `ui-button`, `ui-icon-button`), on that control, the element screen readers focus; `ui-tooltip` places its description the same way (section 12). Update: `position-area` is not used. Firefox resolves `self-*` areas against the containing block too, and with physical areas it still places the panel at the viewport's left edge under RTL, whatever the insets or `justify-self` (measured in CI). So `ui-popover`, `ui-select` and `ui-tooltip` pin two physical insets to the trigger's edges with `anchor()` (for example `top: anchor(bottom); left: anchor(left)` below and aligned to the start, `right: anchor(right)` instead under RTL), chosen per direction with `:host(:dir(rtl))` rules; the tooltip centres with `anchor(center)` and a -50% `translate`. The flip fallbacks mirror the `anchor()` insets. The `placement` values stay logical; this assumes a horizontal writing mode.
+
 **`OverlayController`**
 
 - `show()`, `hide()`, `toggle()` call `showPopover()` and `hidePopover()` and reflect `open`, plus the `:state(open)` custom state.
@@ -912,7 +914,10 @@ The hardest accessibility problem in Web Components is that ID references cannot
 - Every labelled component accepts a `label` attribute and a `label` slot, rendered inside its own shadow root.
 - Icon-only controls (`ui-icon-button`) require `label`. In dev builds a missing label logs a warning, and the a11y tests fail.
 - `ui-tooltip` never acts as the only accessible name. It adds a description: where Reference Target is supported, it uses it; otherwise it mirrors its text into the trigger's `aria-description`.
+- As built (P1-22, RFC-0023): no engine ships Reference Target yet, so `ui-tooltip` always mirrors its text (`content`, else the default slot's text) into `aria-description`, keeping one the author set. For a trigger that renders its native control in its own shadow root (`part="control"`: `ui-button`, `ui-icon-button`), the attribute goes on that control, the element screen readers focus; `ui-popover` places the trigger's `aria-expanded` the same way. The tooltip shows on keyboard focus only when the focused element matches `:focus-visible`, which also keeps it from showing on a tap, and its `OverlayController` has `returnFocus: false`, so closing on `focusout` never pulls focus back.
 - `ariaLabelledByElements` and the other element-reflection properties are used only where an inner element must point to a light-DOM element (inner to outer), which the platform allows. Outer-to-inner references wait for Reference Target \[NFR-A11Y-5\].
+- As built (P1-17, P1-18; RFC-0018, RFC-0020): `ui-checkbox-group` and `ui-radio-group` put their `group`/`radiogroup` role on a wrapper in their shadow root around the default slot (labelled by the shadow label), not on the host, because naming the host from its shadow root needs `ariaLabelledByElements` from `ElementInternals`. `ui-radio` writes `role="radio"`, `aria-checked` and `aria-disabled` as host attributes rather than through `ElementInternals`, because Playwright's and Testing Library's role queries read attributes only; it keeps `ElementInternals` for `:state(checked)`.
+- As built (P1-20, RFC-0021): `ui-select` renders a native `<button role="combobox">` and the `role="listbox"` popover panel in its shadow root, with the light-DOM `ui-option` elements slotted into the panel; every ID reference (`aria-labelledby`, `aria-controls`, `aria-describedby`) stays inside that shadow root. `ui-option` writes `role="option"`, `aria-selected` and `aria-disabled`, and `ui-option-group` writes `role="group"` and `aria-label` (from its `label`), as host attributes, like `ui-radio`.
 - As built (P1-15, RFC-0016): `ui-field` labels a slotted light-DOM control, an outer-to-inner case, by writing its label as `aria-label` and its hint and error as `aria-description` onto the control (only attributes the author did not set). Reference Target will replace this.
 
 **Keyboard maps as data**
@@ -932,6 +937,8 @@ export const tabsKeyboard = [
 **Live announcements**
 
 `announce(message, { politeness })` writes to two visually hidden live regions (`polite` and `assertive`) appended once to `document.body`. They live in the document rather than in shadow roots for the most reliable screen-reader support. The text is cleared and re-set after a frame, so repeated identical messages are still read.
+
+As built (P1-26, RFC-0024): `ui-alert` does not use `announce()`. A wrapper in its shadow root around the title and the slotted message has `role="alert"` (`warning`, `danger`) or `role="status"` (`info`, `success`), so inserting the alert or removing its `hidden` attribute announces it once, and the actions and dismiss button stay outside the region. `announce()` remains for messages with no visible region of their own (toast, data grid, file upload). Live regions in shadow roots still need the NVDA/VoiceOver pass.
 
 **Automated checks**
 
@@ -1478,6 +1485,8 @@ The remaining complex components reuse the same building blocks: overlay, roving
 | File upload | Hidden native `input type=file` plus drop zone | Drop zone is a button; Enter or Space opens the picker | `accept` and `max-size` validated before upload; upload is the app's job through an `upload(file, onProgress, signal)` callback |
 | Tree (`ui-tree`) | Light-DOM `ui-tree-item` with nested items | APG tree: roving focus, typeahead, `*` expands siblings | `ui-load-children` event with a promise for lazy branches |
 | Tooltip | Manual popover anchored to the slotted trigger | Shows on hover after 500 ms and on keyboard focus; never on touch | Description only, never the name (section 12) |
+
+As built (P1-20, RFC-0021): `ui-select` also accepts `ui-option-group` (a labelled `group` of options), and Home, End and the arrow keys on the closed button open the list. It does not virtualise: its options are light-DOM elements the app renders, which `VirtualizerController` cannot window, so very long lists belong in `ui-combobox`, and the `select-open-10k` benchmark (section 25) applies to the combobox instead. The required check is a hidden `<select required>` in the shadow root, so the message is the browser's.
 
 **Shared rules across these components**
 

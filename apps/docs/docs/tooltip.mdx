@@ -1,0 +1,75 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/tooltip/tooltip.stories';
+
+<Meta of={Stories} />
+
+# Tooltip <StatusBadge tag="ui-tooltip" /> <SizeBadge tag="ui-tooltip" />
+
+A short text that describes a control, shown next to it on hover and on keyboard focus.
+
+## Overview
+
+Use `ui-tooltip` for a brief hint about what a control does: the shortcut of a button, what an icon button deletes, why an action is unavailable. It adds a description to the control; it is never the control's name.
+
+- Put the control in the `trigger` slot and the text in `content`. Text with markup (`<kbd>`) goes in the default slot instead.
+- It shows when the pointer rests on the trigger for `delay` milliseconds (500 by default), and at once when the trigger gets keyboard focus. A click or a tap shows nothing, so touch users are not left with a tooltip they cannot dismiss.
+- It stays shown while the pointer moves from the trigger onto the tooltip, and while the trigger has keyboard focus (WCAG 1.4.13: hoverable and persistent). It hides when the pointer leaves both, when focus leaves the trigger, or on Escape (dismissible), which leaves focus on the trigger.
+- The text is also the trigger's description for screen readers (`aria-description`). For a `ui-button` or `ui-icon-button` trigger it goes on the button inside it. A description the author set on the trigger is kept.
+- `ui-open` and `ui-close` (`detail.source`: `pointer`, `blur`, `escape`) fire on user actions; `preventDefault()` on `ui-close` keeps it shown. `open`, `show()` and `hide()` fire nothing. `disabled` turns it off, description included.
+- `placement` picks the side: `block-start` (above, the default, centred), `block-end`, `inline-start` or `inline-end`. It flips when there is no room and mirrors in right-to-left pages.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Open} />
+
+<Canvas of={Stories.IconButton} />
+
+<Canvas of={Stories.Placements} />
+
+<Canvas of={Stories.RichAndLongText} />
+
+<Canvas of={Stories.HoverInteraction} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-tooltip" />
+
+Most apps only set `content`. To follow it from state, bind `open` and listen to `ui-open` and `ui-close`: React `onUiOpen`/`onUiClose` on `Tooltip`, Angular `(uiOpen)`/`(uiClose)`, Vue `@ui-open`/`@ui-close`.
+
+## API
+
+<ApiTables tag="ui-tooltip" />
+
+## Accessibility
+
+- **Roles:** the tooltip is a `tooltip` popover in the top layer. It never takes focus.
+- **Description, never name:** the text is written to the trigger's `aria-description` (the trigger's inner button for `ui-*` buttons), because an ID reference such as `aria-describedby` cannot cross into the tooltip's shadow root. The trigger keeps its own name: an icon-only `ui-icon-button` still needs `label`. Reference Target will replace the mirrored text.
+- **WCAG 1.4.13:** dismissible (Escape), hoverable (the pointer can move onto the tooltip) and persistent (stays until hover and keyboard focus are gone, or Escape).
+- **Touch:** never shown on touch. Put information touch users need in visible text.
+- **Keyboard:** <KeyboardTable tag="ui-tooltip" />
+- **Screen readers:** focusing the trigger reads its name, role and then the description ("Delete, button, Moves the file to the trash for 30 days"). Support for `aria-description` varies; check critical hints with NVDA and VoiceOver.
+
+## Do and don't
+
+- **Do** keep it to a short phrase, without links or buttons.
+- **Do** give icon-only buttons a `label`; the tooltip does not name them.
+- **Don't** put information users need to finish a task only in a tooltip; use visible text or a hint.
+- **Don't** add a tooltip that repeats the button's visible text.
+
+## Related components
+
+- `ui-popover`: rich or interactive content opened by a click.
+- `ui-icon-button`: icon-only buttons, often paired with a tooltip.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-tooltip` with a slotted trigger, `content` or slotted text, hover delay, keyboard focus, Escape, hoverable and persistent per WCAG 1.4.13, the text mirrored into the trigger's description, four logical placements with flipping, and `disabled`.

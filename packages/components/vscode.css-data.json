@@ -3,6 +3,31 @@
   "version": 1.1,
   "properties": [
     {
+      "name": "--ui-alert-bg",
+      "description": "Background. Defaults to `--ui-color-feedback-<variant>-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-alert-color",
+      "description": "Text and icon colour. Defaults to `--ui-color-feedback-<variant>-fg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-alert-border-color",
+      "description": "Border colour. Defaults to `--ui-color-feedback-<variant>-border`.",
+      "values": []
+    },
+    {
+      "name": "--ui-alert-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-surface`.",
+      "values": []
+    },
+    {
+      "name": "--ui-alert-padding",
+      "description": "Space inside the alert. Defaults to `--ui-space-inset-md`.",
+      "values": []
+    },
+    {
       "name": "--ui-badge-bg",
       "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`).",
       "values": []
@@ -178,6 +203,26 @@
       "values": []
     },
     {
+      "name": "--ui-popover-max-width",
+      "description": "Maximum inline size of the panel. Defaults to `24rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-popover-padding",
+      "description": "Padding inside the panel. Defaults to `--ui-space-inset-md`.",
+      "values": []
+    },
+    {
+      "name": "--ui-popover-bg",
+      "description": "Panel background. Defaults to `--ui-color-surface-overlay`.",
+      "values": []
+    },
+    {
+      "name": "--ui-popover-radius",
+      "description": "Panel corner radius. Defaults to `--ui-radius-surface`.",
+      "values": []
+    },
+    {
       "name": "--ui-progress-height",
       "description": "Thickness of the bar. Defaults to `--ui-space-2`.",
       "values": []
@@ -195,6 +240,46 @@
     {
       "name": "--ui-progress-radius",
       "description": "Corner radius of the track. Defaults to `--ui-radius-full`.",
+      "values": []
+    },
+    {
+      "name": "--ui-radio-group-gap",
+      "description": "Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row).",
+      "values": []
+    },
+    {
+      "name": "--ui-radio-size",
+      "description": "Size of the circle. Defaults to `--ui-icon-size-md`.",
+      "values": []
+    },
+    {
+      "name": "--ui-radio-checked-bg",
+      "description": "Circle colour when checked. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-select-radius",
+      "description": "Corner radius of the button. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-select-height",
+      "description": "Minimum block size of the button. Defaults to the size's `--ui-control-height-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-select-bg",
+      "description": "Button background. Defaults to `--ui-color-control-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-select-border-color",
+      "description": "Button border colour. Defaults to `--ui-color-border-default`.",
+      "values": []
+    },
+    {
+      "name": "--ui-select-panel-max-height",
+      "description": "Maximum block size of the list before it scrolls. Defaults to `20rem`.",
       "values": []
     },
     {
@@ -266,9 +351,49 @@
       "name": "--ui-textarea-max-height",
       "description": "Largest block size `resize=\"auto\"` grows to before it scrolls. Defaults to `none`.",
       "values": []
+    },
+    {
+      "name": "--ui-tooltip-max-width",
+      "description": "Maximum inline size. Defaults to `20rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tooltip-bg",
+      "description": "Background. Defaults to `--ui-color-surface-inverse`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tooltip-color",
+      "description": "Text colour. Defaults to `--ui-color-text-inverse`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tooltip-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-sm`.",
+      "values": []
     }
   ],
   "pseudoElements": [
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the status icon."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the title. Hidden when there is none."
+    },
+    {
+      "name": "::part(message)",
+      "description": "Wrapper around the message."
+    },
+    {
+      "name": "::part(actions)",
+      "description": "Wrapper around the actions. Hidden when empty."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The dismiss `<button>`. Rendered only with `dismissible`."
+    },
     {
       "name": "::part(control)",
       "description": "The native `<button>`, or `<a>` when `href` is set."
@@ -398,12 +523,84 @@
       "description": "Wrapper around the external-link icon. Rendered only with `external`."
     },
     {
+      "name": "::part(panel)",
+      "description": "The panel (role `dialog`), a popover in the top layer."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The heading. Not rendered when the `label` slot is empty."
+    },
+    {
       "name": "::part(label)",
       "description": "Wrapper around the label. Hidden without a label."
     },
     {
       "name": "::part(control)",
       "description": "The track, which has the `progressbar` role."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The group label."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The box around the radios."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The circle."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The dot inside the circle, shown when checked."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The label text."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The group heading."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The space for the check mark, drawn when the option is selected."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The option's content."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The label."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The button that shows the value and opens the list (role `combobox`)."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The chevron in the button."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The list of options (role `listbox`), a popover in the top layer."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
     },
     {
       "name": "::part(control)",
@@ -456,6 +653,10 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The tooltip (role `tooltip`), a popover in the top layer."
     }
   ]
 }
