@@ -66,6 +66,14 @@
       "types": "./dist/checkbox-group/checkbox-group.d.ts",
       "default": "./dist/checkbox-group/checkbox-group.js"
     },
+    "./dialog": {
+      "types": "./dist/dialog/define.d.ts",
+      "default": "./dist/dialog/define.js"
+    },
+    "./dialog/class": {
+      "types": "./dist/dialog/dialog.d.ts",
+      "default": "./dist/dialog/dialog.js"
+    },
     "./divider": {
       "types": "./dist/divider/define.d.ts",
       "default": "./dist/divider/define.js"
@@ -113,6 +121,14 @@
     "./link/class": {
       "types": "./dist/link/link.d.ts",
       "default": "./dist/link/link.js"
+    },
+    "./menu": {
+      "types": "./dist/menu/define.d.ts",
+      "default": "./dist/menu/define.js"
+    },
+    "./menu/class": {
+      "types": "./dist/menu/menu.d.ts",
+      "default": "./dist/menu/menu.js"
     },
     "./popover": {
       "types": "./dist/popover/define.d.ts",
@@ -193,6 +209,14 @@
     "./theme/class": {
       "types": "./dist/theme/theme.d.ts",
       "default": "./dist/theme/theme.js"
+    },
+    "./toast": {
+      "types": "./dist/toast/define.d.ts",
+      "default": "./dist/toast/define.js"
+    },
+    "./toast/class": {
+      "types": "./dist/toast/toast.d.ts",
+      "default": "./dist/toast/toast.js"
     },
     "./tooltip": {
       "types": "./dist/tooltip/define.d.ts",

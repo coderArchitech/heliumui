@@ -2333,6 +2333,443 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/dialog/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/dialog/dialog.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/dialog/helpers.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-dialog",
+          "declaration": {
+            "name": "UiDialog",
+            "module": "src/dialog/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/dialog/dialog.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "dialogKeyboard",
+          "default": "[ { keys: ['Escape'], action: 'Close the dialog (cancelable) and return focus to where it was' }, { keys: ['Tab'], action: 'Move focus to the next control in the dialog' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support ([APG dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)).\nTab and Shift+Tab stay inside the dialog (the browser's modal `<dialog>` makes the rest of\nthe page inert)."
+        },
+        {
+          "kind": "class",
+          "description": "A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which\nmakes the rest of the page inert and locks page scrolling while it is open. Escape, the close\nbutton and (with `light-dismiss`) a click on the backdrop close it with a cancelable\n`ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the dialog, and returns where it was\nwhen the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made\ndialogs and return a promise.",
+          "name": "UiDialog",
+          "cssProperties": [
+            {
+              "description": "Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport.",
+              "name": "--ui-dialog-width"
+            },
+            {
+              "description": "Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`.",
+              "name": "--ui-dialog-padding"
+            },
+            {
+              "description": "Background. Defaults to `--ui-color-surface-overlay`.",
+              "name": "--ui-dialog-bg"
+            },
+            {
+              "description": "Corner radius. Defaults to `--ui-radius-surface`.",
+              "name": "--ui-dialog-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<dialog>`.",
+              "name": "panel"
+            },
+            {
+              "description": "Wrapper around the title and the close button.",
+              "name": "header"
+            },
+            {
+              "description": "The title (a heading that names the dialog).",
+              "name": "label"
+            },
+            {
+              "description": "The close `<button>`. Not rendered with `alert`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the content; it scrolls when the content is tall.",
+              "name": "body"
+            },
+            {
+              "description": "Wrapper around the footer. Not rendered when the footer slot is empty.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The content.",
+              "name": ""
+            },
+            {
+              "description": "The title, when it needs markup. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Actions, such as Cancel and Save buttons, at the bottom.",
+              "name": "footer"
+            },
+            {
+              "description": "Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here.",
+              "name": "live"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "DialogSize"
+              },
+              "default": "'md'",
+              "description": "Maximum width: `sm`, `md` (the default) or `lg`.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "lightDismiss",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
+              "attribute": "light-dismiss",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "alert",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
+              "attribute": "alert",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'footer'])"
+            },
+            {
+              "kind": "field",
+              "name": "#overlay",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new OverlayController(this, { panel: () => this.#dialog, lightDismiss: () => this.lightDismiss, internals: this.#internals, })"
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#modal",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether this dialog is on the modal stack."
+            },
+            {
+              "kind": "field",
+              "name": "#dialog",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLDialogElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLDialogElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the dialog. Fires no event."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the dialog. Fires no event."
+            },
+            {
+              "kind": "method",
+              "name": "#syncModal",
+              "privacy": "private",
+              "description": "Puts this dialog on the modal stack (scroll lock, toast region) while it is open."
+            },
+            {
+              "kind": "method",
+              "name": "#focusFirst",
+              "privacy": "private",
+              "description": "Focus goes to `[autofocus]`, else the first focusable element in the content, else the dialog."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<OverlayCloseDetail>"
+              },
+              "description": "The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
+              "fieldName": "open"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "DialogSize"
+              },
+              "default": "'md'",
+              "description": "Maximum width: `sm`, `md` (the default) or `lg`.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "light-dismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
+              "fieldName": "lightDismiss"
+            },
+            {
+              "name": "alert",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
+              "fieldName": "alert"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The dialog is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-dialog",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: none",
+          "keyboardMap": {
+            "name": "dialogKeyboard",
+            "entries": [
+              {
+                "keys": ["Escape"],
+                "action": "Close the dialog (cancelable) and return focus to where it was"
+              },
+              {
+                "keys": ["Tab"],
+                "action": "Move focus to the next control in the dialog"
+              }
+            ],
+            "module": "src/dialog/dialog.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "OverlayCloseDetail",
+          "declaration": {
+            "name": "OverlayCloseDetail",
+            "package": "@heliumui/core/overlay"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "dialogKeyboard",
+          "declaration": {
+            "name": "dialogKeyboard",
+            "module": "src/dialog/dialog.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiDialog",
+          "declaration": {
+            "name": "UiDialog",
+            "module": "src/dialog/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/dialog/helpers.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "confirm",
+          "return": {
+            "type": {
+              "text": ""
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "text": "ConfirmDialogOptions"
+              },
+              "description": "Title, message and button texts."
+            }
+          ],
+          "description": "Asks the user to confirm an action in an alert dialog with a Cancel and a confirm button.\nFocus starts on Cancel; Escape cancels.\n\n```ts\nif (await confirm({ label: 'Delete 3 files?', message: 'You cannot undo this.', confirmLabel: 'Delete', danger: true })) remove();\n```"
+        },
+        {
+          "kind": "function",
+          "name": "alert",
+          "return": {
+            "type": {
+              "text": ""
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "text": "AlertDialogOptions"
+              },
+              "description": "Title, message and button text."
+            }
+          ],
+          "description": "Tells the user something that needs acknowledging, in an alert dialog with one button.\n\n```ts\nawait alert({ label: 'Upload failed', message: 'The file is larger than 10 MB.' });\n```"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "confirm",
+          "declaration": {
+            "name": "confirm",
+            "module": "src/dialog/helpers.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "alert",
+          "declaration": {
+            "name": "alert",
+            "module": "src/dialog/helpers.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/divider/define.ts",
       "declarations": [],
       "exports": [
@@ -4420,6 +4857,897 @@
           "declaration": {
             "name": "UiLink",
             "module": "src/link/link.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/menu/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/menu/menu-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/menu/menu-item.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu",
+          "declaration": {
+            "name": "UiMenu",
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-group",
+          "declaration": {
+            "name": "UiMenuGroup",
+            "module": "src/menu/menu-group.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-item",
+          "declaration": {
+            "name": "UiMenuItem",
+            "module": "src/menu/menu-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/menu/menu-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A labelled group of `ui-menu-item` elements in a `ui-menu` or a submenu, such as a set of\nradio items (\"Sort by\"). Radio items in a group are one set: checking one unchecks the\nothers. The heading is not an item: arrow keys and typeahead pass over it.",
+          "name": "UiMenuGroup",
+          "cssParts": [
+            {
+              "description": "The group heading. Not rendered without a `label`.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The group's `ui-menu-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Group heading and accessible name.",
+              "attribute": "label",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Group heading and accessible name.",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-menu-group",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: none"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiMenuGroup",
+          "declaration": {
+            "name": "UiMenuGroup",
+            "module": "src/menu/menu-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/menu/menu-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One command in a `ui-menu`: a plain item, a checkbox item that toggles, a radio item that is\none choice of a set, or an item that opens a submenu of the items in its `submenu` slot. The\nmenu moves focus to it, activates it and fires `ui-select`; the item fires no events itself.",
+          "name": "UiMenuItem",
+          "cssParts": [
+            {
+              "description": "The space for the check mark of a checkbox or radio item, drawn when checked.",
+              "name": "icon"
+            },
+            {
+              "description": "The item's text.",
+              "name": "label"
+            },
+            {
+              "description": "The submenu (role `menu`), a popover in the top layer. Rendered only with a submenu.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The item's text.",
+              "name": ""
+            },
+            {
+              "description": "An icon before the text.",
+              "name": "prefix"
+            },
+            {
+              "description": "Text after the label, such as a keyboard shortcut.",
+              "name": "suffix"
+            },
+            {
+              "description": "`ui-menu-item` (and `ui-menu-group`) elements of a submenu that this item opens.",
+              "name": "submenu"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "MenuItemType"
+              },
+              "default": "'normal'",
+              "description": "`normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it\nchecks it and unchecks the other radio items of its group or menu level).",
+              "attribute": "type",
+              "reflects": true,
+              "parsedType": {
+                "text": "'normal' | 'checkbox' | 'radio'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Passed in the menu's `ui-select` event, to tell items apart without reading their text.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether a checkbox or radio item is checked. The menu changes it when the user activates the item.",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The item cannot be activated; arrow keys and typeahead skip it.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);\nsetting it from code fires no events.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "description": "For the `open` custom state."
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['submenu'])"
+            },
+            {
+              "kind": "field",
+              "name": "#overlay",
+              "privacy": "private",
+              "type": {
+                "text": "OverlayController | undefined"
+              },
+              "description": "Created when the item first gets a submenu.",
+              "parsedType": {
+                "text": "{ #private: any, isOpen: boolean, show: {  }, hide: {  }, toggle: {  }, requestShow: {  }, requestClose: {  }, hostConnected: {  }, hostUpdated: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasSubmenu",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item opens a submenu.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "The item's own text (prefix, suffix and submenu excluded), which typeahead matches.",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "MenuItemType"
+              },
+              "default": "'normal'",
+              "description": "`normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it\nchecks it and unchecks the other radio items of its group or menu level).",
+              "fieldName": "type",
+              "parsedType": {
+                "text": "'normal' | 'checkbox' | 'radio'"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Passed in the menu's `ui-select` event, to tell items apart without reading their text.",
+              "fieldName": "value"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether a checkbox or radio item is checked. The menu changes it when the user activates the item.",
+              "fieldName": "checked"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The item cannot be activated; arrow keys and typeahead skip it.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);\nsetting it from code fires no events.",
+              "fieldName": "open"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The submenu is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-menu-item",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: none"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiMenuItem",
+          "declaration": {
+            "name": "UiMenuItem",
+            "module": "src/menu/menu-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/menu/menu.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "menuKeyboard",
+          "default": "[ { keys: ['Enter', ' ', 'ArrowDown'], action: 'On the trigger: open the menu and focus the first item', }, { keys: ['ArrowUp'], action: 'On the trigger: open the menu and focus the last item' }, { keys: ['ArrowDown'], action: 'Focus the next item (wraps to the first)' }, { keys: ['ArrowUp'], action: 'Focus the previous item (wraps to the last)' }, { keys: ['Home'], action: 'Focus the first item' }, { keys: ['End'], action: 'Focus the last item' }, { keys: ['a'], action: 'Type characters to focus the next item whose text starts with them', }, { keys: ['Enter'], action: 'Activate the focused item, close the menu and return focus to the trigger; on an item with a submenu, open it', }, { keys: [' '], action: 'Activate the focused item; a checkbox or radio item toggles and the menu stays open', }, { keys: ['ArrowRight'], action: 'On an item with a submenu: open it and focus its first item (ArrowLeft in RTL)', }, { keys: ['ArrowLeft'], action: 'In a submenu: close it and return focus to its item (ArrowRight in RTL)', }, { keys: ['Escape'], action: 'Close the submenu and return focus to its item; in the menu, close it and return focus to the trigger', }, { keys: ['Tab'], action: 'Close the menu and move focus on from the trigger' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support ([APG menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)\nwith a vertical menu). ArrowRight and ArrowLeft swap in right-to-left text. Disabled items\nare skipped."
+        },
+        {
+          "kind": "class",
+          "description": "A list of commands that opens from a trigger button: plain items, checkbox and radio items,\ngroups and submenus, in the top layer next to the trigger. Activating an item fires\n`ui-select` and closes the menu.\n\nPut the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the\ndefault slot, directly or inside `ui-menu-group` elements. An item with items in its\n`submenu` slot opens a submenu.",
+          "name": "UiMenu",
+          "cssProperties": [
+            {
+              "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.",
+              "name": "--ui-menu-panel-max-height"
+            },
+            {
+              "description": "Minimum inline size of the menu. Defaults to `10rem`.",
+              "name": "--ui-menu-min-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The menu (role `menu`), a popover in the top layer.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).",
+              "name": ""
+            },
+            {
+              "description": "The button that opens and closes the menu.",
+              "name": "trigger"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "attribute": "placement",
+              "reflects": true,
+              "parsedType": {
+                "text": "'block-end' | 'block-start'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the menu. Defaults to the trigger's text.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "OverlayOptions"
+              },
+              "readonly": true,
+              "default": "{ panel: () => this.#panel, anchor: () => this.renderRoot.querySelector('.anchor'), internals: this.#internals, }"
+            },
+            {
+              "kind": "field",
+              "name": "#overlay",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new OverlayController(this, this.#options)"
+            },
+            {
+              "kind": "field",
+              "name": "#levels",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakMap<HTMLElement, Level>()",
+              "description": "Roving focus and typeahead per level, created when a level is first used."
+            },
+            {
+              "kind": "field",
+              "name": "#wasOpen",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The menu was open when the pointer went down on the trigger (light dismiss closes it first)."
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#target",
+              "privacy": "private",
+              "type": {
+                "text": "Element | undefined"
+              },
+              "description": "Where the trigger's ARIA state goes (see `ariaTarget`)."
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "UiMenuItem[]"
+              },
+              "description": "The items of the menu's first level, in order, grouped ones included.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#panel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the menu. Fires no event and does not move focus."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the menu (and its submenus). Fires no event."
+            },
+            {
+              "kind": "method",
+              "name": "#itemsOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UiMenuItem[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "The items of one level: the menu's default slot, or an item's `submenu` slot."
+            },
+            {
+              "kind": "method",
+              "name": "#ownerOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                }
+              ],
+              "description": "The level an item belongs to: the item whose submenu it is in, or the menu."
+            },
+            {
+              "kind": "method",
+              "name": "#level",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Level"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#focus",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Focuses the first or last enabled item of a level."
+            },
+            {
+              "kind": "method",
+              "name": "#openMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Opens the menu (a user action) and focuses its first or last item."
+            },
+            {
+              "kind": "method",
+              "name": "#openSubmenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                },
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Opens an item's submenu, closing the other submenus of its level, and optionally focuses into it."
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                },
+                {
+                  "name": "keepOpen",
+                  "default": "false"
+                }
+              ],
+              "description": "The user activated `item`. Opens its submenu, or toggles a checkable item and fires a\ncancelable `ui-select`; unless cancelled (or `keepOpen`), the menu closes."
+            },
+            {
+              "kind": "method",
+              "name": "#fromTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerOver",
+              "privacy": "private",
+              "description": "Hovering an item with a mouse focuses it and opens its submenu (closing its siblings')."
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onTriggerSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncTrigger",
+              "privacy": "private",
+              "description": "`aria-expanded` and `aria-haspopup` on the trigger (light DOM, so no ID reference)."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<MenuSelectDetail>"
+              },
+              "description": "The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.",
+              "name": "ui-select"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user opened the menu from the trigger. Not fired when `open` is set from code.",
+              "name": "ui-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<OverlayCloseDetail>"
+              },
+              "description": "The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "fieldName": "open"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "fieldName": "placement",
+              "parsedType": {
+                "text": "'block-end' | 'block-start'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the menu. Defaults to the trigger's text.",
+              "fieldName": "label"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The menu is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-menu",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: inline-block",
+          "keyboardMap": {
+            "name": "menuKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " ", "ArrowDown"],
+                "action": "On the trigger: open the menu and focus the first item"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "On the trigger: open the menu and focus the last item"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the next item (wraps to the first)"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the previous item (wraps to the last)"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first item"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last item"
+              },
+              {
+                "keys": ["a"],
+                "action": "Type characters to focus the next item whose text starts with them"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "Activate the focused item, close the menu and return focus to the trigger; on an item with a submenu, open it"
+              },
+              {
+                "keys": [" "],
+                "action": "Activate the focused item; a checkbox or radio item toggles and the menu stays open"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "On an item with a submenu: open it and focus its first item (ArrowLeft in RTL)"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "In a submenu: close it and return focus to its item (ArrowRight in RTL)"
+              },
+              {
+                "keys": ["Escape"],
+                "action": "Close the submenu and return focus to its item; in the menu, close it and return focus to the trigger"
+              },
+              {
+                "keys": ["Tab"],
+                "action": "Close the menu and move focus on from the trigger"
+              }
+            ],
+            "module": "src/menu/menu.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiMenuGroup",
+          "declaration": {
+            "name": "UiMenuGroup",
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiMenuItem",
+          "declaration": {
+            "name": "UiMenuItem",
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MenuItemType",
+          "declaration": {
+            "name": "MenuItemType",
+            "module": "menu-item.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "OverlayCloseDetail",
+          "declaration": {
+            "name": "OverlayCloseDetail",
+            "package": "@heliumui/core/overlay"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "menuKeyboard",
+          "declaration": {
+            "name": "menuKeyboard",
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiMenu",
+          "declaration": {
+            "name": "UiMenu",
+            "module": "src/menu/menu.ts"
           }
         }
       ]
@@ -8857,6 +10185,624 @@
           "declaration": {
             "name": "UiTheme",
             "module": "src/theme/theme.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/toast/api.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "toast",
+          "return": {
+            "type": {
+              "text": ""
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "text": "ToastOptions | string"
+              },
+              "description": "The message as a string, or the full options."
+            }
+          ],
+          "description": "Shows a short notification in the bottom inline-end corner, announced to screen readers\nwithout moving focus. At most three show at once; later ones wait their turn.\n\n```ts\ntoast('Message sent');\nconst { closed } = toast({ message: 'File deleted', action: { label: 'Undo', onClick: restore } });\n```"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "toast",
+          "declaration": {
+            "name": "toast",
+            "module": "src/toast/api.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/toast/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/toast/toast.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/toast/toast-region.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/toast/api.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-toast",
+          "declaration": {
+            "name": "UiToast",
+            "module": "src/toast/toast.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-toast-region",
+          "declaration": {
+            "name": "UiToastRegion",
+            "module": "src/toast/toast-region.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/toast/toast-region.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "toastRegionKeyboard",
+          "default": "[ { keys: ['Alt+t'], action: 'Anywhere on the page: move focus to the notifications (Tab then reaches their buttons)', }, ] as const satisfies KeyboardMap",
+          "description": "The region's keyboard shortcut. Toasts never take focus, so keyboard users need a way to\nreach their buttons; Alt+T works from anywhere while there are toasts."
+        },
+        {
+          "kind": "class",
+          "description": "The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a\n`popover=\"manual\"` panel in the top layer, shown while it has toasts. It shows at most `max`\ntoasts and queues the rest, pauses their timers while the pointer is over it or focus is in\nit, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above\nthe dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds\ntoasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not\nbubble past it; listen on the toast (`toast().element`).",
+          "name": "UiToastRegion",
+          "cssParts": [
+            {
+              "description": "The region (role `region`), a popover in the top layer.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-toast` elements, newest last.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Notifications'",
+              "description": "Accessible name of the region, which screen-reader users can jump to.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "How many toasts are shown at once; later ones wait until earlier ones close.",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#queue",
+              "privacy": "private",
+              "type": {
+                "text": "UiToast[]"
+              },
+              "readonly": true,
+              "default": "[]",
+              "description": "Toasts waiting for room, oldest first. Kept across moves into and out of modals."
+            },
+            {
+              "kind": "field",
+              "name": "#unsubscribe",
+              "privacy": "private",
+              "type": {
+                "text": "() => void | undefined"
+              },
+              "parsedType": {
+                "text": "{  } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#panel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "toasts",
+              "type": {
+                "text": "UiToast[]"
+              },
+              "description": "The toasts shown now, oldest first.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "add",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "toast",
+                  "type": {
+                    "text": "UiToast"
+                  }
+                }
+              ],
+              "description": "Adds a toast: shown at once if there is room, else queued."
+            },
+            {
+              "kind": "field",
+              "name": "#sync",
+              "privacy": "private",
+              "description": "Shows the panel while it has toasts, and fills free places from the queue."
+            },
+            {
+              "kind": "field",
+              "name": "#pause",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#resume",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#contain",
+              "privacy": "private",
+              "description": "Toasts' `ui-close` stops at the region: inside an open dialog it would otherwise bubble\nto the dialog's own `ui-close` listeners, which would read it as the dialog closing."
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onShortcut",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Notifications'",
+              "description": "Accessible name of the region, which screen-reader users can jump to.",
+              "fieldName": "label"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "How many toasts are shown at once; later ones wait until earlier ones close.",
+              "fieldName": "max"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-toast-region",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: contents",
+          "keyboardMap": {
+            "name": "toastRegionKeyboard",
+            "entries": [
+              {
+                "keys": ["Alt+t"],
+                "action": "Anywhere on the page: move focus to the notifications (Tab then reaches their buttons)"
+              }
+            ],
+            "module": "src/toast/toast-region.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "toastRegionKeyboard",
+          "declaration": {
+            "name": "toastRegionKeyboard",
+            "module": "src/toast/toast-region.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiToastRegion",
+          "declaration": {
+            "name": "UiToastRegion",
+            "module": "src/toast/toast-region.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/toast/toast.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "toastKeyboard",
+          "default": "[ { keys: ['Enter', ' '], action: 'On the close button: dismiss the toast' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support. Toasts never take focus; the region's shortcut (`toastRegionKeyboard`)\nmoves focus to them."
+        },
+        {
+          "kind": "class",
+          "description": "A short, temporary notification (\"Message sent\"), shown in the toast region in a corner of\nthe viewport, above everything else, and read by screen readers without moving focus. It\ncloses itself after `duration` unless it has actions, the pointer is over the region or\nfocus is in it. Create toasts with `toast()` from `@heliumui/ui/toast`.",
+          "name": "UiToast",
+          "cssProperties": [
+            {
+              "description": "Inline size of a toast. Defaults to `22rem`, never wider than the viewport.",
+              "name": "--ui-toast-width"
+            },
+            {
+              "description": "Background. Defaults to `--ui-color-surface-overlay`.",
+              "name": "--ui-toast-bg"
+            },
+            {
+              "description": "Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`.",
+              "name": "--ui-toast-accent"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The title. Hidden when there is none.",
+              "name": "label"
+            },
+            {
+              "description": "Wrapper around the message.",
+              "name": "message"
+            },
+            {
+              "description": "Wrapper around the actions. Hidden when empty.",
+              "name": "actions"
+            },
+            {
+              "description": "The close `<button>`.",
+              "name": "control"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The message.",
+              "name": ""
+            },
+            {
+              "description": "A title, when it needs markup. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Buttons that act on the message (\"Undo\"). A toast with actions does not close by itself.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "ToastVariant"
+              },
+              "default": "'info'",
+              "description": "`info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively.",
+              "attribute": "variant",
+              "reflects": true,
+              "parsedType": {
+                "text": "'danger' | 'info' | 'success' | 'warning'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "A title above the message.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "5000",
+              "description": "Milliseconds the toast stays before it closes itself, counted only while it is shown and\nnot paused. `0` keeps it until the user closes it. Toasts with actions never close by\nthemselves (WCAG 2.2.1).",
+              "attribute": "duration",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "closed",
+              "type": {
+                "text": "Promise<void>"
+              },
+              "readonly": true,
+              "description": "Resolves once the toast is closed (by the user, its timer or `dismiss()`).",
+              "default": "new Promise((resolve) => (this.#resolve = resolve))"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'actions'])"
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#resolve",
+              "privacy": "private",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#announced",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#paused",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "parsedType": {
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@363: {  }, __@dispose@1320: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#remaining",
+              "privacy": "private",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Milliseconds left, kept across pauses and moves (a moved toast is disconnected briefly)."
+            },
+            {
+              "kind": "field",
+              "name": "#started",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "pause",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Stops the timer, keeping the time left. The region calls it while hovered or focused."
+            },
+            {
+              "kind": "method",
+              "name": "resume",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restarts the timer with the time left."
+            },
+            {
+              "kind": "method",
+              "name": "dismiss",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Removes the toast without an event."
+            },
+            {
+              "kind": "method",
+              "name": "requestClose",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "ToastCloseSource"
+                  }
+                }
+              ],
+              "description": "Closes the toast after a user action or its timer: fires a cancelable `ui-close` and,\nunless it is cancelled, removes the toast. Used by `toast()` for its action."
+            },
+            {
+              "kind": "method",
+              "name": "#run",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#stop",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<ToastCloseDetail>"
+              },
+              "description": "The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "ToastVariant"
+              },
+              "default": "'info'",
+              "description": "`info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively.",
+              "fieldName": "variant",
+              "parsedType": {
+                "text": "'danger' | 'info' | 'success' | 'warning'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "A title above the message.",
+              "fieldName": "label"
+            },
+            {
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "default": "5000",
+              "description": "Milliseconds the toast stays before it closes itself, counted only while it is shown and\nnot paused. `0` keeps it until the user closes it. Toasts with actions never close by\nthemselves (WCAG 2.2.1).",
+              "fieldName": "duration"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "Its timer is paused (pointer over or focus in the region).",
+              "name": "paused"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-toast",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: none",
+          "keyboardMap": {
+            "name": "toastKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " "],
+                "action": "On the close button: dismiss the toast"
+              }
+            ],
+            "module": "src/toast/toast.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "toastKeyboard",
+          "declaration": {
+            "name": "toastKeyboard",
+            "module": "src/toast/toast.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiToast",
+          "declaration": {
+            "name": "UiToast",
+            "module": "src/toast/toast.ts"
           }
         }
       ]

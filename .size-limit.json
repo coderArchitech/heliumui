@@ -17,6 +17,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "@heliumui/core/modal (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-modal.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "@heliumui/core/overlay (shared controller, incremental)",
     "path": "packages/components/generated/size/core-overlay.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
@@ -94,6 +100,19 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-dialog (incremental, medium)",
+    "path": "packages/components/dist/dialog/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../button/define.js"
+    ],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-divider (incremental, simple)",
     "path": "packages/components/dist/divider/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
@@ -135,6 +154,19 @@
     "path": "packages/components/dist/link/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-menu + ui-menu-group + ui-menu-item (incremental, medium)",
+    "path": "packages/components/dist/menu/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../popover/aria-target.js"
+    ],
+    "limit": "4 kB"
   },
   {
     "name": "ui-popover (incremental, medium)",
@@ -195,6 +227,19 @@
     "path": "packages/components/dist/theme/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-toast + ui-toast-region (incremental, medium)",
+    "path": "packages/components/dist/toast/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../button/define.js"
+    ],
+    "limit": "4 kB"
   },
   {
     "name": "ui-tooltip (incremental, medium)",

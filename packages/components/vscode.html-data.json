@@ -335,6 +335,48 @@
       "references": []
     },
     {
+      "name": "ui-dialog",
+      "description": "A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which\nmakes the rest of the page inert and locks page scrolling while it is open. Escape, the close\nbutton and (with `light-dismiss`) a click on the backdrop close it with a cancelable\n`ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the dialog, and returns where it was\nwhen the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made\ndialogs and return a promise.\n---\n\n\n### **Events:**\n - **ui-close** - The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the dialog. Fires no event.\n- **hide(): _void_** - Closes the dialog. Fires no event.\n\n### **Slots:**\n - _default_ - The content.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **footer** - Actions, such as Cancel and Save buttons, at the bottom.\n- **live** - Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here.\n\n### **CSS Properties:**\n - **--ui-dialog-width** - Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. _(default: undefined)_\n- **--ui-dialog-padding** - Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. _(default: undefined)_\n- **--ui-dialog-bg** - Background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n- **--ui-dialog-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The native `<dialog>`.\n- **header** - Wrapper around the title and the close button.\n- **label** - The title (a heading that names the dialog).\n- **control** - The close `<button>`. Not rendered with `alert`.\n- **body** - Wrapper around the content; it scrolls when the content is tall.\n- **footer** - Wrapper around the footer. Not rendered when the footer slot is empty.",
+      "attributes": [
+        {
+          "name": "open",
+          "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "Maximum width: `sm`, `md` (the default) or `lg`.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "light-dismiss",
+          "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
+          "values": []
+        },
+        {
+          "name": "alert",
+          "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-divider",
       "description": "A line that separates groups of content, horizontal (between sections) or vertical\n(between items in a row), with an optional label in the middle (\"or\").\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-divider-color** - Line colour. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-divider-width** - Line thickness. Defaults to `--ui-border-width`. _(default: undefined)_\n- **--ui-divider-spacing** - Space before and after the divider. Defaults to `--ui-space-gap-md`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label. Hidden without a label.",
       "attributes": [
@@ -620,6 +662,89 @@
         {
           "name": "external",
           "description": "The link goes to another site: shows the external-link icon and opens in a new tab unless\n`target` is set.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-menu-group",
+      "description": "A labelled group of `ui-menu-item` elements in a `ui-menu` or a submenu, such as a set of\nradio items (\"Sort by\"). Radio items in a group are one set: checking one unchecks the\nothers. The heading is not an item: arrow keys and typeahead pass over it.\n---\n\n\n### **Slots:**\n - _default_ - The group's `ui-menu-item` elements.\n\n### **CSS Parts:**\n - **label** - The group heading. Not rendered without a `label`.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Group heading and accessible name.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-menu-item",
+      "description": "One command in a `ui-menu`: a plain item, a checkbox item that toggles, a radio item that is\none choice of a set, or an item that opens a submenu of the items in its `submenu` slot. The\nmenu moves focus to it, activates it and fires `ui-select`; the item fires no events itself.\n---\n\n\n### **Slots:**\n - _default_ - The item's text.\n- **prefix** - An icon before the text.\n- **suffix** - Text after the label, such as a keyboard shortcut.\n- **submenu** - `ui-menu-item` (and `ui-menu-group`) elements of a submenu that this item opens.\n\n### **CSS Parts:**\n - **icon** - The space for the check mark of a checkbox or radio item, drawn when checked.\n- **label** - The item's text.\n- **panel** - The submenu (role `menu`), a popover in the top layer. Rendered only with a submenu.",
+      "attributes": [
+        {
+          "name": "type",
+          "description": "`normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it\nchecks it and unchecks the other radio items of its group or menu level).",
+          "values": [
+            {
+              "name": "normal"
+            },
+            {
+              "name": "checkbox"
+            },
+            {
+              "name": "radio"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "description": "Passed in the menu's `ui-select` event, to tell items apart without reading their text.",
+          "values": []
+        },
+        {
+          "name": "checked",
+          "description": "Whether a checkbox or radio item is checked. The menu changes it when the user activates the item.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "The item cannot be activated; arrow keys and typeahead skip it.",
+          "values": []
+        },
+        {
+          "name": "open",
+          "description": "Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);\nsetting it from code fires no events.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-menu",
+      "description": "A list of commands that opens from a trigger button: plain items, checkbox and radio items,\ngroups and submenus, in the top layer next to the trigger. Activating an item fires\n`ui-select` and closes the menu.\n\nPut the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the\ndefault slot, directly or inside `ui-menu-group` elements. An item with items in its\n`submenu` slot opens a submenu.\n---\n\n\n### **Events:**\n - **ui-select** - The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.\n- **ui-open** - The user opened the menu from the trigger. Not fired when `open` is set from code.\n- **ui-close** - The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the menu. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the menu (and its submenus). Fires no event.\n\n### **Slots:**\n - _default_ - The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).\n- **trigger** - The button that opens and closes the menu.\n\n### **CSS Properties:**\n - **--ui-menu-panel-max-height** - Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. _(default: undefined)_\n- **--ui-menu-min-width** - Minimum inline size of the menu. Defaults to `10rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The menu (role `menu`), a popover in the top layer.",
+      "attributes": [
+        {
+          "name": "open",
+          "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+          "values": []
+        },
+        {
+          "name": "placement",
+          "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+          "values": [
+            {
+              "name": "block-end"
+            },
+            {
+              "name": "block-start"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": "Accessible name of the menu. Defaults to the trigger's text.",
           "values": []
         }
       ],
@@ -1205,6 +1330,58 @@
         {
           "name": "data-ui-brand",
           "description": "Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-toast-region",
+      "description": "The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a\n`popover=\"manual\"` panel in the top layer, shown while it has toasts. It shows at most `max`\ntoasts and queues the rest, pauses their timers while the pointer is over it or focus is in\nit, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above\nthe dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds\ntoasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not\nbubble past it; listen on the toast (`toast().element`).\n---\n\n\n### **Methods:**\n - **add(toast: _UiToast_): _void_** - Adds a toast: shown at once if there is room, else queued.\n\n### **Slots:**\n - _default_ - The `ui-toast` elements, newest last.\n\n### **CSS Parts:**\n - **panel** - The region (role `region`), a popover in the top layer.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Accessible name of the region, which screen-reader users can jump to.",
+          "values": []
+        },
+        {
+          "name": "max",
+          "description": "How many toasts are shown at once; later ones wait until earlier ones close.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-toast",
+      "description": "A short, temporary notification (\"Message sent\"), shown in the toast region in a corner of\nthe viewport, above everything else, and read by screen readers without moving focus. It\ncloses itself after `duration` unless it has actions, the pointer is over the region or\nfocus is in it. Create toasts with `toast()` from `@heliumui/ui/toast`.\n---\n\n\n### **Events:**\n - **ui-close** - The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast.\n\n### **Methods:**\n - **pause(): _void_** - Stops the timer, keeping the time left. The region calls it while hovered or focused.\n- **resume(): _void_** - Restarts the timer with the time left.\n- **dismiss(): _void_** - Removes the toast without an event.\n- **requestClose(source: _ToastCloseSource_): _void_** - Closes the toast after a user action or its timer: fires a cancelable `ui-close` and,\nunless it is cancelled, removes the toast. Used by `toast()` for its action.\n\n### **Slots:**\n - _default_ - The message.\n- **label** - A title, when it needs markup. Use the `label` attribute for plain text.\n- **actions** - Buttons that act on the message (\"Undo\"). A toast with actions does not close by itself.\n\n### **CSS Properties:**\n - **--ui-toast-width** - Inline size of a toast. Defaults to `22rem`, never wider than the viewport. _(default: undefined)_\n- **--ui-toast-bg** - Background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n- **--ui-toast-accent** - Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The title. Hidden when there is none.\n- **message** - Wrapper around the message.\n- **actions** - Wrapper around the actions. Hidden when empty.\n- **control** - The close `<button>`.",
+      "attributes": [
+        {
+          "name": "variant",
+          "description": "`info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively.",
+          "values": [
+            {
+              "name": "danger"
+            },
+            {
+              "name": "info"
+            },
+            {
+              "name": "success"
+            },
+            {
+              "name": "warning"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": "A title above the message.",
+          "values": []
+        },
+        {
+          "name": "duration",
+          "description": "Milliseconds the toast stays before it closes itself, counted only while it is shown and\nnot paused. `0` keeps it until the user closes it. Toasts with actions never close by\nthemselves (WCAG 2.2.1).",
           "values": []
         }
       ],

@@ -5,12 +5,16 @@ import { UiButtonComponent } from './button';
 import { UiCardComponent } from './card';
 import { UiCheckboxComponent } from './checkbox';
 import { UiCheckboxGroupComponent } from './checkbox-group';
+import { UiDialogComponent } from './dialog';
 import { UiDividerComponent } from './divider';
 import { UiFieldComponent } from './field';
 import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
 import { UiLinkComponent } from './link';
+import { UiMenuComponent } from './menu';
+import { UiMenuGroupComponent } from './menu-group';
+import { UiMenuItemComponent } from './menu-item';
 import { UiOptionComponent } from './option';
 import { UiOptionGroupComponent } from './option-group';
 import { UiPopoverComponent } from './popover';
@@ -24,6 +28,8 @@ import { UiSwitchComponent } from './switch';
 import { UiTagComponent } from './tag';
 import { UiTextareaComponent } from './textarea';
 import { UiThemeComponent } from './theme';
+import { UiToastComponent } from './toast';
+import { UiToastRegionComponent } from './toast-region';
 import { UiTooltipComponent } from './tooltip';
 import { UiVisuallyHiddenComponent } from './visually-hidden';
 import {
@@ -39,12 +45,16 @@ export { UiButtonComponent } from './button';
 export { UiCardComponent } from './card';
 export { UiCheckboxComponent } from './checkbox';
 export { UiCheckboxGroupComponent } from './checkbox-group';
+export { UiDialogComponent } from './dialog';
 export { UiDividerComponent } from './divider';
 export { UiFieldComponent } from './field';
 export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
 export { UiLinkComponent } from './link';
+export { UiMenuComponent } from './menu';
+export { UiMenuGroupComponent } from './menu-group';
+export { UiMenuItemComponent } from './menu-item';
 export { UiOptionComponent } from './option';
 export { UiOptionGroupComponent } from './option-group';
 export { UiPopoverComponent } from './popover';
@@ -58,6 +68,8 @@ export { UiSwitchComponent } from './switch';
 export { UiTagComponent } from './tag';
 export { UiTextareaComponent } from './textarea';
 export { UiThemeComponent } from './theme';
+export { UiToastComponent } from './toast';
+export { UiToastRegionComponent } from './toast-region';
 export { UiTooltipComponent } from './tooltip';
 export { UiVisuallyHiddenComponent } from './visually-hidden';
 export {
@@ -75,12 +87,16 @@ export const UI_COMPONENTS = [
   UiCardComponent,
   UiCheckboxComponent,
   UiCheckboxGroupComponent,
+  UiDialogComponent,
   UiDividerComponent,
   UiFieldComponent,
   UiIconComponent,
   UiIconButtonComponent,
   UiInputComponent,
   UiLinkComponent,
+  UiMenuComponent,
+  UiMenuGroupComponent,
+  UiMenuItemComponent,
   UiOptionComponent,
   UiOptionGroupComponent,
   UiPopoverComponent,
@@ -94,6 +110,8 @@ export const UI_COMPONENTS = [
   UiTagComponent,
   UiTextareaComponent,
   UiThemeComponent,
+  UiToastComponent,
+  UiToastRegionComponent,
   UiTooltipComponent,
   UiVisuallyHiddenComponent,
 ] as const;

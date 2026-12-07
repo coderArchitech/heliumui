@@ -1,0 +1,77 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/dialog/dialog.stories';
+
+<Meta of={Stories} />
+
+# Dialog <StatusBadge tag="ui-dialog" /> <SizeBadge tag="ui-dialog" />
+
+A modal dialog: a title, content and actions in a native `<dialog>` in the top layer.
+
+## Overview
+
+Use `ui-dialog` for a task or decision that must be finished before the user goes back to the page: editing a record, confirming a destructive action. While it is open the rest of the page is inert and does not scroll.
+
+- `import '@heliumui/ui/dialog'` defines `ui-dialog` and exports `confirm()` and `alert()`.
+- Open it by setting `open` (or calling `show()`); close it by setting `open` to `false` (or `hide()`). Neither fires an event.
+- Escape, the close button and, with `light-dismiss`, a click on the backdrop fire a cancelable `ui-close` with `detail.source` (`escape`, `close-button`, `backdrop`). `preventDefault()` keeps the dialog open, for example to ask about unsaved changes.
+- Focus moves to the element with `autofocus`, else the first focusable element in the content, else the dialog; it returns where it was when the dialog closes.
+- Page scrolling is locked while any dialog is open (counted, so stacked dialogs unlock correctly).
+- `alert` makes it an alert dialog (`role="alertdialog"`) with no close button.
+- `confirm({ label, message, confirmLabel, cancelLabel, danger })` resolves `true` or `false`; `alert({ label, message, okLabel })` resolves when acknowledged. Both create the dialog for you and remove it afterwards; their messages are plain text.
+- The `live` slot is reserved: toasts and `announce()` messages move into the open dialog, because the page outside a modal dialog is inert.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Open} />
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.LongContent} />
+
+<Canvas of={Stories.AlertDialog} />
+
+<Canvas of={Stories.KeyboardInteraction} />
+
+<Canvas of={Stories.Helpers} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-dialog" />
+
+Bind `open` to state and set it back to `false` in the `ui-close` handler: React `Dialog` with `open` and `onUiClose`, Angular `[open]` and `(uiClose)`, Vue `:open` and `@ui-close`. `confirm()` and `alert()` are plain functions from `@heliumui/ui/dialog`.
+
+## API
+
+<ApiTables tag="ui-dialog" />
+
+## Accessibility
+
+- **Roles:** a native modal `<dialog>` (`dialog`, or `alertdialog` with `alert`), named by its title heading (`aria-labelledby` inside the shadow root) or the host's `aria-label`. A missing title logs a development warning.
+- **Focus:** moved in on open and returned on close; Tab stays inside the dialog because the browser makes the rest of the page inert. The close button is a native button named "Close" (localised), at least 24 × 24 px.
+- **Keyboard:** <KeyboardTable tag="ui-dialog" />
+- **Screen readers:** "Edit profile, dialog". Toasts and `announce()` messages are moved into the open dialog so they are read; the NVDA/VoiceOver pass is pending.
+- **Motion:** the dialog fades and rises in; durations come from motion tokens, which are zero under reduced motion.
+
+## Do and don't
+
+- **Do** give every dialog a short title and a clear primary action.
+- **Do** use `confirm()` for destructive actions, with a verb as the confirm label ("Delete").
+- **Don't** open a dialog without a user action, or stack more than two.
+- **Don't** put content in the `live` slot.
+
+## Related components
+
+- `ui-popover`: non-modal content next to a trigger.
+- `ui-alert`: a message in the page that does not interrupt.
+- `ui-toast`: a short, temporary notification.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-dialog` with `label`, `size`, `light-dismiss` and `alert`, cancelable `ui-close`, focus management, scroll lock, the modal stack and `live` slot, and the `confirm()` and `alert()` helpers.

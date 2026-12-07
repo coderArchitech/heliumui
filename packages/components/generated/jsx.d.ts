@@ -9,6 +9,7 @@ import type {
   UiCheckboxGroup,
 } from '../dist/checkbox-group/checkbox-group.js';
 import type { checkboxKeyboard, UiCheckbox } from '../dist/checkbox/checkbox.js';
+import type { OverlayCloseDetail, dialogKeyboard, UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiField } from '../dist/field/field.js';
 import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
@@ -21,6 +22,17 @@ import type {
 } from '../dist/icon/icon.js';
 import type { inputKeyboard, UiInput } from '../dist/input/input.js';
 import type { linkKeyboard, UiLink } from '../dist/link/link.js';
+import type { UiMenuGroup } from '../dist/menu/menu-group.js';
+import type { UiMenuItem } from '../dist/menu/menu-item.js';
+import type {
+  UiMenuGroup,
+  UiMenuItem,
+  MenuItemType,
+  OverlayCloseDetail,
+  menuKeyboard,
+  UiMenu,
+  MenuSelectDetail,
+} from '../dist/menu/menu.js';
 import type { OverlayCloseDetail, popoverKeyboard, UiPopover } from '../dist/popover/popover.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio, radioGroupKeyboard, UiRadioGroup } from '../dist/radio-group/radio-group.js';
@@ -34,6 +46,8 @@ import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
 import type { tagKeyboard, UiTag, TagChangeDetail } from '../dist/tag/tag.js';
 import type { UiTextarea } from '../dist/textarea/textarea.js';
 import type { UiTheme } from '../dist/theme/theme.js';
+import type { toastRegionKeyboard, UiToastRegion } from '../dist/toast/toast-region.js';
+import type { toastKeyboard, UiToast, ToastCloseDetail } from '../dist/toast/toast.js';
 import type { OverlayCloseDetail, tooltipKeyboard, UiTooltip } from '../dist/tooltip/tooltip.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
@@ -371,6 +385,50 @@ native checkboxes. */
   textContent?: string | number | undefined;
 };
 
+export type UiDialogProps = {
+  /** Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
+firing events; focus still moves in and back. */
+  open?: UiDialog['open'] | undefined;
+  /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
+  label?: UiDialog['label'] | undefined;
+  /** Maximum width: `sm`, `md` (the default) or `lg`. */
+  size?: UiDialog['size'] | undefined;
+  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
+  'light-dismiss'?: UiDialog['lightDismiss'] | undefined;
+  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
+  lightDismiss?: UiDialog['lightDismiss'] | undefined;
+  /** An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
+confirmation. It has no close button; Escape still closes it. */
+  alert?: UiDialog['alert'] | undefined;
+
+  /** The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+  'onui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+};
+
+export type UiDialogSolidJsProps = {
+  /** Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
+firing events; focus still moves in and back. */
+  'prop:open'?: UiDialog['open'] | undefined;
+  /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
+  'prop:label'?: UiDialog['label'] | undefined;
+  /** Maximum width: `sm`, `md` (the default) or `lg`. */
+  'prop:size'?: UiDialog['size'] | undefined;
+  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
+  'bool:light-dismiss'?: UiDialog['lightDismiss'] | undefined;
+  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
+  'prop:lightDismiss'?: UiDialog['lightDismiss'] | undefined;
+  /** An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
+confirmation. It has no close button; Escape still closes it. */
+  'prop:alert'?: UiDialog['alert'] | undefined;
+  /** The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type UiDividerProps = {
   /** Direction of the line. A vertical divider stretches to the height of its row. */
   orientation?: UiDivider['orientation'] | undefined;
@@ -591,6 +649,94 @@ tells screen readers that the link opens in a new tab. */
   /** The link goes to another site: shows the external-link icon and opens in a new tab unless
 `target` is set. */
   'prop:external'?: UiLink['external'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiMenuGroupProps = {
+  /** Group heading and accessible name. */
+  label?: UiMenuGroup['label'] | undefined;
+};
+
+export type UiMenuGroupSolidJsProps = {
+  /** Group heading and accessible name. */
+  'prop:label'?: UiMenuGroup['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiMenuItemProps = {
+  /** `normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it
+checks it and unchecks the other radio items of its group or menu level). */
+  type?: UiMenuItem['type'] | undefined;
+  /** Passed in the menu's `ui-select` event, to tell items apart without reading their text. */
+  value?: UiMenuItem['value'] | undefined;
+  /** Whether a checkbox or radio item is checked. The menu changes it when the user activates the item. */
+  checked?: UiMenuItem['checked'] | undefined;
+  /** The item cannot be activated; arrow keys and typeahead skip it. */
+  disabled?: UiMenuItem['disabled'] | undefined;
+  /** Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
+setting it from code fires no events. */
+  open?: UiMenuItem['open'] | undefined;
+};
+
+export type UiMenuItemSolidJsProps = {
+  /** `normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it
+checks it and unchecks the other radio items of its group or menu level). */
+  'prop:type'?: UiMenuItem['type'] | undefined;
+  /** Passed in the menu's `ui-select` event, to tell items apart without reading their text. */
+  'prop:value'?: UiMenuItem['value'] | undefined;
+  /** Whether a checkbox or radio item is checked. The menu changes it when the user activates the item. */
+  'prop:checked'?: UiMenuItem['checked'] | undefined;
+  /** The item cannot be activated; arrow keys and typeahead skip it. */
+  'prop:disabled'?: UiMenuItem['disabled'] | undefined;
+  /** Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
+setting it from code fires no events. */
+  'prop:open'?: UiMenuItem['open'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiMenuProps = {
+  /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
+firing `ui-open`/`ui-close`. */
+  open?: UiMenu['open'] | undefined;
+  /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
+  placement?: UiMenu['placement'] | undefined;
+  /** Accessible name of the menu. Defaults to the trigger's text. */
+  label?: UiMenu['label'] | undefined;
+
+  /** The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
+  'onui-select'?: ((e: CustomEvent<MenuSelectDetail>) => void) | undefined;
+  /** The user opened the menu from the trigger. Not fired when `open` is set from code. */
+  'onui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
+  'onui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+};
+
+export type UiMenuSolidJsProps = {
+  /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
+firing `ui-open`/`ui-close`. */
+  'prop:open'?: UiMenu['open'] | undefined;
+  /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
+  'prop:placement'?: UiMenu['placement'] | undefined;
+  /** Accessible name of the menu. Defaults to the trigger's text. */
+  'prop:label'?: UiMenu['label'] | undefined;
+  /** The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
+  'on:ui-select'?: ((e: CustomEvent<MenuSelectDetail>) => void) | undefined;
+  /** The user opened the menu from the trigger. Not fired when `open` is set from code. */
+  'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1133,6 +1279,57 @@ export type UiThemeSolidJsProps = {
   textContent?: string | number | undefined;
 };
 
+export type UiToastRegionProps = {
+  /** Accessible name of the region, which screen-reader users can jump to. */
+  label?: UiToastRegion['label'] | undefined;
+  /** How many toasts are shown at once; later ones wait until earlier ones close. */
+  max?: UiToastRegion['max'] | undefined;
+};
+
+export type UiToastRegionSolidJsProps = {
+  /** Accessible name of the region, which screen-reader users can jump to. */
+  'prop:label'?: UiToastRegion['label'] | undefined;
+  /** How many toasts are shown at once; later ones wait until earlier ones close. */
+  'prop:max'?: UiToastRegion['max'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiToastProps = {
+  /** `info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively. */
+  variant?: UiToast['variant'] | undefined;
+  /** A title above the message. */
+  label?: UiToast['label'] | undefined;
+  /** Milliseconds the toast stays before it closes itself, counted only while it is shown and
+not paused. `0` keeps it until the user closes it. Toasts with actions never close by
+themselves (WCAG 2.2.1). */
+  duration?: UiToast['duration'] | undefined;
+
+  /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast. */
+  'onui-close'?: ((e: CustomEvent<ToastCloseDetail>) => void) | undefined;
+};
+
+export type UiToastSolidJsProps = {
+  /** `info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively. */
+  'prop:variant'?: UiToast['variant'] | undefined;
+  /** A title above the message. */
+  'prop:label'?: UiToast['label'] | undefined;
+  /** Milliseconds the toast stays before it closes itself, counted only while it is shown and
+not paused. `0` keeps it until the user closes it. Toasts with actions never close by
+themselves (WCAG 2.2.1). */
+  'prop:duration'?: UiToast['duration'] | undefined;
+  /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast. */
+  'on:ui-close'?: ((e: CustomEvent<ToastCloseDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type UiTooltipProps = {
   /** The tooltip text. The default slot takes text with markup instead. */
   content?: UiTooltip['content'] | undefined;
@@ -1521,6 +1718,79 @@ export type CustomElements = {
   'ui-checkbox': Partial<UiCheckboxProps & BaseProps<UiCheckbox> & BaseEvents>;
 
   /**
+   * A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which
+   * makes the rest of the page inert and locks page scrolling while it is open. Escape, the close
+   * button and (with `light-dismiss`) a click on the backdrop close it with a cancelable
+   * `ui-close`.
+   *
+   * Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,
+   * else the first focusable element in the content, else the dialog, and returns where it was
+   * when the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made
+   * dialogs and return a promise.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `open`: Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
+   * firing events; focus still moves in and back.
+   * - `label`: The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).
+   * - `size`: Maximum width: `sm`, `md` (the default) or `lg`.
+   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).
+   * - `alert`: An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
+   * confirmation. It has no close button; Escape still closes it.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-close`: The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content.
+   * - `label`: The title, when it needs markup. Use the `label` attribute for plain text.
+   * - `footer`: Actions, such as Cancel and Save buttons, at the bottom.
+   * - `live`: Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the dialog. Fires no event.
+   * - `hide() => void`: Closes the dialog. Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-dialog-width`: Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. (default: `undefined`)
+   * - `--ui-dialog-padding`: Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. (default: `undefined`)
+   * - `--ui-dialog-bg`: Background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   * - `--ui-dialog-radius`: Corner radius. Defaults to `--ui-radius-surface`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The native `<dialog>`.
+   * - `header`: Wrapper around the title and the close button.
+   * - `label`: The title (a heading that names the dialog).
+   * - `control`: The close `<button>`. Not rendered with `alert`.
+   * - `body`: Wrapper around the content; it scrolls when the content is tall.
+   * - `footer`: Wrapper around the footer. Not rendered when the footer slot is empty.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The dialog is open.
+   */
+  'ui-dialog': Partial<UiDialogProps & BaseProps<UiDialog> & BaseEvents>;
+
+  /**
    * A line that separates groups of content, horizontal (between sections) or vertical
    * (between items in a row), with an optional label in the middle ("or").
    *
@@ -1793,6 +2063,137 @@ export type CustomElements = {
    * - `icon`: Wrapper around the external-link icon. Rendered only with `external`.
    */
   'ui-link': Partial<UiLinkProps & BaseProps<UiLink> & BaseEvents>;
+
+  /**
+   * A labelled group of `ui-menu-item` elements in a `ui-menu` or a submenu, such as a set of
+   * radio items ("Sort by"). Radio items in a group are one set: checking one unchecks the
+   * others. The heading is not an item: arrow keys and typeahead pass over it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Group heading and accessible name.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The group's `ui-menu-item` elements.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group heading. Not rendered without a `label`.
+   */
+  'ui-menu-group': Partial<UiMenuGroupProps & BaseProps<UiMenuGroup> & BaseEvents>;
+
+  /**
+   * One command in a `ui-menu`: a plain item, a checkbox item that toggles, a radio item that is
+   * one choice of a set, or an item that opens a submenu of the items in its `submenu` slot. The
+   * menu moves focus to it, activates it and fires `ui-select`; the item fires no events itself.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `type`: `normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it
+   * checks it and unchecks the other radio items of its group or menu level).
+   * - `value`: Passed in the menu's `ui-select` event, to tell items apart without reading their text.
+   * - `checked`: Whether a checkbox or radio item is checked. The menu changes it when the user activates the item.
+   * - `disabled`: The item cannot be activated; arrow keys and typeahead skip it.
+   * - `open`: Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
+   * setting it from code fires no events.
+   * - `hasSubmenu`: Whether the item opens a submenu. (property only) (readonly)
+   * - `text`: The item's own text (prefix, suffix and submenu excluded), which typeahead matches. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The item's text.
+   * - `prefix`: An icon before the text.
+   * - `suffix`: Text after the label, such as a keyboard shortcut.
+   * - `submenu`: `ui-menu-item` (and `ui-menu-group`) elements of a submenu that this item opens.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: The space for the check mark of a checkbox or radio item, drawn when checked.
+   * - `label`: The item's text.
+   * - `panel`: The submenu (role `menu`), a popover in the top layer. Rendered only with a submenu.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The submenu is open.
+   */
+  'ui-menu-item': Partial<UiMenuItemProps & BaseProps<UiMenuItem> & BaseEvents>;
+
+  /**
+   * A list of commands that opens from a trigger button: plain items, checkbox and radio items,
+   * groups and submenus, in the top layer next to the trigger. Activating an item fires
+   * `ui-select` and closes the menu.
+   *
+   * Put the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the
+   * default slot, directly or inside `ui-menu-group` elements. An item with items in its
+   * `submenu` slot opens a submenu.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `open`: Whether the menu is open. Setting it from code opens or closes it without moving focus or
+   * firing `ui-open`/`ui-close`.
+   * - `placement`: Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.
+   * - `label`: Accessible name of the menu. Defaults to the trigger's text.
+   * - `items`: The items of the menu's first level, in order, grouped ones included. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-select`: The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.
+   * - `ui-open`: The user opened the menu from the trigger. Not fired when `open` is set from code.
+   * - `ui-close`: The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).
+   * - `trigger`: The button that opens and closes the menu.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the menu. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the menu (and its submenus). Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-menu-panel-max-height`: Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-menu-min-width`: Minimum inline size of the menu. Defaults to `10rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The menu (role `menu`), a popover in the top layer.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The menu is open.
+   */
+  'ui-menu': Partial<UiMenuProps & BaseProps<UiMenu> & BaseEvents>;
 
   /**
    * A non-modal panel of rich content (filters, details, a short form) that opens from a
@@ -2443,6 +2844,109 @@ export type CustomElements = {
   'ui-theme': Partial<UiThemeProps & BaseProps<UiTheme> & BaseEvents>;
 
   /**
+   * The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a
+   * `popover="manual"` panel in the top layer, shown while it has toasts. It shows at most `max`
+   * toasts and queues the rest, pauses their timers while the pointer is over it or focus is in
+   * it, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above
+   * the dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds
+   * toasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not
+   * bubble past it; listen on the toast (`toast().element`).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the region, which screen-reader users can jump to.
+   * - `max`: How many toasts are shown at once; later ones wait until earlier ones close.
+   * - `toasts`: The toasts shown now, oldest first. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-toast` elements, newest last.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `add(toast: UiToast) => void`: Adds a toast: shown at once if there is room, else queued.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The region (role `region`), a popover in the top layer.
+   */
+  'ui-toast-region': Partial<UiToastRegionProps & BaseProps<UiToastRegion> & BaseEvents>;
+
+  /**
+   * A short, temporary notification ("Message sent"), shown in the toast region in a corner of
+   * the viewport, above everything else, and read by screen readers without moving focus. It
+   * closes itself after `duration` unless it has actions, the pointer is over the region or
+   * focus is in it. Create toasts with `toast()` from `@heliumui/ui/toast`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `variant`: `info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively.
+   * - `label`: A title above the message.
+   * - `duration`: Milliseconds the toast stays before it closes itself, counted only while it is shown and
+   * not paused. `0` keeps it until the user closes it. Toasts with actions never close by
+   * themselves (WCAG 2.2.1).
+   * - `closed`: Resolves once the toast is closed (by the user, its timer or `dismiss()`). (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-close`: The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The message.
+   * - `label`: A title, when it needs markup. Use the `label` attribute for plain text.
+   * - `actions`: Buttons that act on the message ("Undo"). A toast with actions does not close by itself.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `pause() => void`: Stops the timer, keeping the time left. The region calls it while hovered or focused.
+   * - `resume() => void`: Restarts the timer with the time left.
+   * - `dismiss() => void`: Removes the toast without an event.
+   * - `requestClose(source: ToastCloseSource) => void`: Closes the toast after a user action or its timer: fires a cancelable `ui-close` and,
+   * unless it is cancelled, removes the toast. Used by `toast()` for its action.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-toast-width`: Inline size of a toast. Defaults to `22rem`, never wider than the viewport. (default: `undefined`)
+   * - `--ui-toast-bg`: Background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   * - `--ui-toast-accent`: Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The title. Hidden when there is none.
+   * - `message`: Wrapper around the message.
+   * - `actions`: Wrapper around the actions. Hidden when empty.
+   * - `control`: The close `<button>`.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `paused`: Its timer is paused (pointer over or focus in the region).
+   */
+  'ui-toast': Partial<UiToastProps & BaseProps<UiToast> & BaseEvents>;
+
+  /**
    * A short text that describes a control, shown next to it on hover and on keyboard focus. It
    * adds a description to the trigger, never its name: an icon-only button still needs its own
    * `label`.
@@ -2861,6 +3365,79 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which
+   * makes the rest of the page inert and locks page scrolling while it is open. Escape, the close
+   * button and (with `light-dismiss`) a click on the backdrop close it with a cancelable
+   * `ui-close`.
+   *
+   * Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,
+   * else the first focusable element in the content, else the dialog, and returns where it was
+   * when the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made
+   * dialogs and return a promise.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `open`: Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
+   * firing events; focus still moves in and back.
+   * - `label`: The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).
+   * - `size`: Maximum width: `sm`, `md` (the default) or `lg`.
+   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).
+   * - `alert`: An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
+   * confirmation. It has no close button; Escape still closes it.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-close`: The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content.
+   * - `label`: The title, when it needs markup. Use the `label` attribute for plain text.
+   * - `footer`: Actions, such as Cancel and Save buttons, at the bottom.
+   * - `live`: Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the dialog. Fires no event.
+   * - `hide() => void`: Closes the dialog. Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-dialog-width`: Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. (default: `undefined`)
+   * - `--ui-dialog-padding`: Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. (default: `undefined`)
+   * - `--ui-dialog-bg`: Background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   * - `--ui-dialog-radius`: Corner radius. Defaults to `--ui-radius-surface`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The native `<dialog>`.
+   * - `header`: Wrapper around the title and the close button.
+   * - `label`: The title (a heading that names the dialog).
+   * - `control`: The close `<button>`. Not rendered with `alert`.
+   * - `body`: Wrapper around the content; it scrolls when the content is tall.
+   * - `footer`: Wrapper around the footer. Not rendered when the footer slot is empty.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The dialog is open.
+   */
+  'ui-dialog': Partial<UiDialogProps & UiDialogSolidJsProps & BaseProps<UiDialog> & BaseEvents>;
+
+  /**
    * A line that separates groups of content, horizontal (between sections) or vertical
    * (between items in a row), with an optional label in the middle ("or").
    *
@@ -3135,6 +3712,141 @@ export type CustomElementsSolidJs = {
    * - `icon`: Wrapper around the external-link icon. Rendered only with `external`.
    */
   'ui-link': Partial<UiLinkProps & UiLinkSolidJsProps & BaseProps<UiLink> & BaseEvents>;
+
+  /**
+   * A labelled group of `ui-menu-item` elements in a `ui-menu` or a submenu, such as a set of
+   * radio items ("Sort by"). Radio items in a group are one set: checking one unchecks the
+   * others. The heading is not an item: arrow keys and typeahead pass over it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Group heading and accessible name.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The group's `ui-menu-item` elements.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group heading. Not rendered without a `label`.
+   */
+  'ui-menu-group': Partial<
+    UiMenuGroupProps & UiMenuGroupSolidJsProps & BaseProps<UiMenuGroup> & BaseEvents
+  >;
+
+  /**
+   * One command in a `ui-menu`: a plain item, a checkbox item that toggles, a radio item that is
+   * one choice of a set, or an item that opens a submenu of the items in its `submenu` slot. The
+   * menu moves focus to it, activates it and fires `ui-select`; the item fires no events itself.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `type`: `normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it
+   * checks it and unchecks the other radio items of its group or menu level).
+   * - `value`: Passed in the menu's `ui-select` event, to tell items apart without reading their text.
+   * - `checked`: Whether a checkbox or radio item is checked. The menu changes it when the user activates the item.
+   * - `disabled`: The item cannot be activated; arrow keys and typeahead skip it.
+   * - `open`: Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
+   * setting it from code fires no events.
+   * - `hasSubmenu`: Whether the item opens a submenu. (property only) (readonly)
+   * - `text`: The item's own text (prefix, suffix and submenu excluded), which typeahead matches. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The item's text.
+   * - `prefix`: An icon before the text.
+   * - `suffix`: Text after the label, such as a keyboard shortcut.
+   * - `submenu`: `ui-menu-item` (and `ui-menu-group`) elements of a submenu that this item opens.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: The space for the check mark of a checkbox or radio item, drawn when checked.
+   * - `label`: The item's text.
+   * - `panel`: The submenu (role `menu`), a popover in the top layer. Rendered only with a submenu.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The submenu is open.
+   */
+  'ui-menu-item': Partial<
+    UiMenuItemProps & UiMenuItemSolidJsProps & BaseProps<UiMenuItem> & BaseEvents
+  >;
+
+  /**
+   * A list of commands that opens from a trigger button: plain items, checkbox and radio items,
+   * groups and submenus, in the top layer next to the trigger. Activating an item fires
+   * `ui-select` and closes the menu.
+   *
+   * Put the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the
+   * default slot, directly or inside `ui-menu-group` elements. An item with items in its
+   * `submenu` slot opens a submenu.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `open`: Whether the menu is open. Setting it from code opens or closes it without moving focus or
+   * firing `ui-open`/`ui-close`.
+   * - `placement`: Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.
+   * - `label`: Accessible name of the menu. Defaults to the trigger's text.
+   * - `items`: The items of the menu's first level, in order, grouped ones included. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-select`: The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.
+   * - `ui-open`: The user opened the menu from the trigger. Not fired when `open` is set from code.
+   * - `ui-close`: The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).
+   * - `trigger`: The button that opens and closes the menu.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the menu. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the menu (and its submenus). Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-menu-panel-max-height`: Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-menu-min-width`: Minimum inline size of the menu. Defaults to `10rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The menu (role `menu`), a popover in the top layer.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The menu is open.
+   */
+  'ui-menu': Partial<UiMenuProps & UiMenuSolidJsProps & BaseProps<UiMenu> & BaseEvents>;
 
   /**
    * A non-modal panel of rich content (filters, details, a short form) that opens from a
@@ -3793,6 +4505,111 @@ export type CustomElementsSolidJs = {
   'ui-theme': Partial<UiThemeProps & UiThemeSolidJsProps & BaseProps<UiTheme> & BaseEvents>;
 
   /**
+   * The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a
+   * `popover="manual"` panel in the top layer, shown while it has toasts. It shows at most `max`
+   * toasts and queues the rest, pauses their timers while the pointer is over it or focus is in
+   * it, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above
+   * the dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds
+   * toasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not
+   * bubble past it; listen on the toast (`toast().element`).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the region, which screen-reader users can jump to.
+   * - `max`: How many toasts are shown at once; later ones wait until earlier ones close.
+   * - `toasts`: The toasts shown now, oldest first. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-toast` elements, newest last.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `add(toast: UiToast) => void`: Adds a toast: shown at once if there is room, else queued.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The region (role `region`), a popover in the top layer.
+   */
+  'ui-toast-region': Partial<
+    UiToastRegionProps & UiToastRegionSolidJsProps & BaseProps<UiToastRegion> & BaseEvents
+  >;
+
+  /**
+   * A short, temporary notification ("Message sent"), shown in the toast region in a corner of
+   * the viewport, above everything else, and read by screen readers without moving focus. It
+   * closes itself after `duration` unless it has actions, the pointer is over the region or
+   * focus is in it. Create toasts with `toast()` from `@heliumui/ui/toast`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `variant`: `info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively.
+   * - `label`: A title above the message.
+   * - `duration`: Milliseconds the toast stays before it closes itself, counted only while it is shown and
+   * not paused. `0` keeps it until the user closes it. Toasts with actions never close by
+   * themselves (WCAG 2.2.1).
+   * - `closed`: Resolves once the toast is closed (by the user, its timer or `dismiss()`). (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-close`: The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The message.
+   * - `label`: A title, when it needs markup. Use the `label` attribute for plain text.
+   * - `actions`: Buttons that act on the message ("Undo"). A toast with actions does not close by itself.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `pause() => void`: Stops the timer, keeping the time left. The region calls it while hovered or focused.
+   * - `resume() => void`: Restarts the timer with the time left.
+   * - `dismiss() => void`: Removes the toast without an event.
+   * - `requestClose(source: ToastCloseSource) => void`: Closes the toast after a user action or its timer: fires a cancelable `ui-close` and,
+   * unless it is cancelled, removes the toast. Used by `toast()` for its action.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-toast-width`: Inline size of a toast. Defaults to `22rem`, never wider than the viewport. (default: `undefined`)
+   * - `--ui-toast-bg`: Background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   * - `--ui-toast-accent`: Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The title. Hidden when there is none.
+   * - `message`: Wrapper around the message.
+   * - `actions`: Wrapper around the actions. Hidden when empty.
+   * - `control`: The close `<button>`.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `paused`: Its timer is paused (pointer over or focus in the region).
+   */
+  'ui-toast': Partial<UiToastProps & UiToastSolidJsProps & BaseProps<UiToast> & BaseEvents>;
+
+  /**
    * A short text that describes a control, shown next to it on hover and on keyboard focus. It
    * adds a description to the trigger, never its name: an icon-only button still needs its own
    * `label`.
@@ -3927,6 +4744,14 @@ export type CustomCssProperties = {
   '--ui-checkbox-radius'?: string | undefined;
   /** Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-checkbox-checked-bg'?: string | undefined;
+  /** Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. */
+  '--ui-dialog-width'?: string | undefined;
+  /** Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. */
+  '--ui-dialog-padding'?: string | undefined;
+  /** Background. Defaults to `--ui-color-surface-overlay`. */
+  '--ui-dialog-bg'?: string | undefined;
+  /** Corner radius. Defaults to `--ui-radius-surface`. */
+  '--ui-dialog-radius'?: string | undefined;
   /** Line colour. Defaults to `--ui-color-border-subtle`. */
   '--ui-divider-color'?: string | undefined;
   /** Line thickness. Defaults to `--ui-border-width`. */
@@ -3955,6 +4780,10 @@ export type CustomCssProperties = {
   '--ui-link-color'?: string | undefined;
   /** Text colour on hover. Defaults to `--ui-color-text-link-hover`. */
   '--ui-link-color-hover'?: string | undefined;
+  /** Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. */
+  '--ui-menu-panel-max-height'?: string | undefined;
+  /** Minimum inline size of the menu. Defaults to `10rem`. */
+  '--ui-menu-min-width'?: string | undefined;
   /** Maximum inline size of the panel. Defaults to `24rem`. */
   '--ui-popover-max-width'?: string | undefined;
   /** Padding inside the panel. Defaults to `--ui-space-inset-md`. */
@@ -4015,6 +4844,12 @@ export type CustomCssProperties = {
   '--ui-textarea-border-color'?: string | undefined;
   /** Largest block size `resize="auto"` grows to before it scrolls. Defaults to `none`. */
   '--ui-textarea-max-height'?: string | undefined;
+  /** Inline size of a toast. Defaults to `22rem`, never wider than the viewport. */
+  '--ui-toast-width'?: string | undefined;
+  /** Background. Defaults to `--ui-color-surface-overlay`. */
+  '--ui-toast-bg'?: string | undefined;
+  /** Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`. */
+  '--ui-toast-accent'?: string | undefined;
   /** Maximum inline size. Defaults to `20rem`. */
   '--ui-tooltip-max-width'?: string | undefined;
   /** Background. Defaults to `--ui-color-surface-inverse`. */

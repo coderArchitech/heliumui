@@ -7,12 +7,16 @@ import type { UiButton } from '../dist/button/button.js';
 import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiCheckboxGroup } from '../dist/checkbox-group/checkbox-group.js';
+import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiField } from '../dist/field/field.js';
 import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
 import type { UiLink } from '../dist/link/link.js';
+import type { UiMenu } from '../dist/menu/menu.js';
+import type { UiMenuGroup } from '../dist/menu/menu-group.js';
+import type { UiMenuItem } from '../dist/menu/menu-item.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOptionGroup } from '../dist/select/option-group.js';
 import type { UiPopover } from '../dist/popover/popover.js';
@@ -26,6 +30,8 @@ import type { UiSwitch } from '../dist/switch/switch.js';
 import type { UiTag } from '../dist/tag/tag.js';
 import type { UiTextarea } from '../dist/textarea/textarea.js';
 import type { UiTheme } from '../dist/theme/theme.js';
+import type { UiToast } from '../dist/toast/toast.js';
+import type { UiToastRegion } from '../dist/toast/toast-region.js';
 import type { UiTooltip } from '../dist/tooltip/tooltip.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
@@ -130,6 +136,22 @@ declare module 'svelte/elements' {
       /** Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code. */
       onchange?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
     };
+    'ui-dialog': HTMLAttributes<UiDialog> & {
+      /** Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
+      firing events; focus still moves in and back. */
+      open?: UiDialog['open'] | null;
+      /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
+      label?: UiDialog['label'] | null;
+      /** Maximum width: `sm`, `md` (the default) or `lg`. */
+      size?: UiDialog['size'] | null;
+      /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
+      'light-dismiss'?: UiDialog['lightDismiss'] | null;
+      /** An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
+      confirmation. It has no close button; Escape still closes it. */
+      alert?: UiDialog['alert'] | null;
+      /** The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+      'onui-close'?: (event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiDialog }) => void;
+    };
     'ui-divider': HTMLAttributes<UiDivider> & {
       /** Direction of the line. A vertical divider stretches to the height of its row. */
       orientation?: UiDivider['orientation'] | null;
@@ -219,6 +241,39 @@ declare module 'svelte/elements' {
       /** The link goes to another site: shows the external-link icon and opens in a new tab unless
       `target` is set. */
       external?: UiLink['external'] | null;
+    };
+    'ui-menu': HTMLAttributes<UiMenu> & {
+      /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
+      firing `ui-open`/`ui-close`. */
+      open?: UiMenu['open'] | null;
+      /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
+      placement?: UiMenu['placement'] | null;
+      /** Accessible name of the menu. Defaults to the trigger's text. */
+      label?: UiMenu['label'] | null;
+      /** The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
+      'onui-select'?: (event: CustomEvent<MenuSelectDetail> & { currentTarget: UiMenu }) => void;
+      /** The user opened the menu from the trigger. Not fired when `open` is set from code. */
+      'onui-open'?: (event: CustomEvent<void> & { currentTarget: UiMenu }) => void;
+      /** The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
+      'onui-close'?: (event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiMenu }) => void;
+    };
+    'ui-menu-group': HTMLAttributes<UiMenuGroup> & {
+      /** Group heading and accessible name. */
+      label?: UiMenuGroup['label'] | null;
+    };
+    'ui-menu-item': HTMLAttributes<UiMenuItem> & {
+      /** `normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it
+      checks it and unchecks the other radio items of its group or menu level). */
+      type?: UiMenuItem['type'] | null;
+      /** Passed in the menu's `ui-select` event, to tell items apart without reading their text. */
+      value?: UiMenuItem['value'] | null;
+      /** Whether a checkbox or radio item is checked. The menu changes it when the user activates the item. */
+      checked?: UiMenuItem['checked'] | null;
+      /** The item cannot be activated; arrow keys and typeahead skip it. */
+      disabled?: UiMenuItem['disabled'] | null;
+      /** Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
+      setting it from code fires no events. */
+      open?: UiMenuItem['open'] | null;
     };
     'ui-option': HTMLAttributes<UiOption> & {
       /** The select's value, and what it submits, when this option is chosen. */
@@ -419,6 +474,24 @@ declare module 'svelte/elements' {
       'data-ui-density'?: UiTheme['density'] | null;
       /** Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited. */
       'data-ui-brand'?: UiTheme['brand'] | null;
+    };
+    'ui-toast': HTMLAttributes<UiToast> & {
+      /** `info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively. */
+      variant?: UiToast['variant'] | null;
+      /** A title above the message. */
+      label?: UiToast['label'] | null;
+      /** Milliseconds the toast stays before it closes itself, counted only while it is shown and
+      not paused. `0` keeps it until the user closes it. Toasts with actions never close by
+      themselves (WCAG 2.2.1). */
+      duration?: UiToast['duration'] | null;
+      /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast. */
+      'onui-close'?: (event: CustomEvent<ToastCloseDetail> & { currentTarget: UiToast }) => void;
+    };
+    'ui-toast-region': HTMLAttributes<UiToastRegion> & {
+      /** Accessible name of the region, which screen-reader users can jump to. */
+      label?: UiToastRegion['label'] | null;
+      /** How many toasts are shown at once; later ones wait until earlier ones close. */
+      max?: UiToastRegion['max'] | null;
     };
     'ui-tooltip': HTMLAttributes<UiTooltip> & {
       /** The tooltip text. The default slot takes text with markup instead. */

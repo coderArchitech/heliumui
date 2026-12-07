@@ -1,0 +1,80 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/menu/menu.stories';
+
+<Meta of={Stories} />
+
+# Menu <StatusBadge tag="ui-menu" /> <SizeBadge tag="ui-menu" />
+
+A list of commands that opens from a trigger button: plain items, checkbox and radio items, groups and submenus.
+
+## Overview
+
+Use `ui-menu` for actions on something ("Rename", "Duplicate", "Delete") and for view options that toggle ("Show grid", "Sort by name"). It is the APG menu button: a button that opens a menu in the top layer, which closes again once the user picks a command.
+
+- `import '@heliumui/ui/menu'` defines `ui-menu`, `ui-menu-item` and `ui-menu-group`.
+- Put the trigger, usually a `ui-button`, in the `trigger` slot, and `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group` elements. A `ui-divider` separates sets of items.
+- Activating an item fires `ui-select` from the menu with the item, its `value` and, for checkable items, its new `checked` state; then the menu closes and focus returns to the trigger. `preventDefault()` keeps the menu open.
+- `type="checkbox"` items toggle `checked`; `type="radio"` items are one set with the other radio items of their group (or menu level). Space toggles them and keeps the menu open; Enter and a click close it.
+- An item with `ui-menu-item` elements in its `submenu` slot opens a submenu at its inline end (to the left in RTL), by ArrowRight, Enter, a click or hovering it. Submenus nest inside their parent menu, so the parent stays open.
+- `ui-open` and `ui-close` fire when the user opens and closes the menu. Setting `open`, `checked` or an item's `open` from code fires nothing.
+- Icons go in an item's `prefix` slot, shortcut hints in `suffix`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Open} />
+
+<Canvas of={Stories.WithIconsAndShortcuts} />
+
+<Canvas of={Stories.CheckableItemsAndGroups} />
+
+<Canvas of={Stories.Submenus} />
+
+<Canvas of={Stories.PlacementBlockStart} />
+
+<Canvas of={Stories.KeyboardInteraction} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-menu" />
+
+React: `Menu` with `MenuItem` and `MenuGroup` children, `onUiSelect`. Angular: `(uiSelect)` on `ui-menu`. Vue: `@ui-select`. A menu is not a form control: it has no `value` and no `v-model`.
+
+## API
+
+<ApiTables tag="ui-menu" />
+
+<ApiTables tag="ui-menu-item" />
+
+<ApiTables tag="ui-menu-group" />
+
+## Accessibility
+
+- **Roles:** the open panel is a `menu` in the menu's shadow root, with the slotted items as its `menuitem`, `menuitemcheckbox` (with `aria-checked`) or `menuitemradio` children, and each `ui-menu-group` as a `group` named by its `label`. An item with a submenu has `aria-haspopup="menu"` and `aria-expanded`; its submenu is a `menu` named after the item. The trigger gets `aria-haspopup="menu"` and `aria-expanded` (on the inner button of a `ui-button`).
+- **Labelling:** the menu is named after the trigger's text, or by `label`.
+- **Focus:** opening the menu moves focus to its first item (ArrowUp on the trigger: the last). One item per level is focusable (roving tabindex); hovering an item with a mouse focuses it. Activating an item or Escape returns focus to the trigger; Escape or ArrowLeft in a submenu returns focus to its item. Tab closes the menu and moves on from the trigger. Rows are at least 24 px high.
+- **Keyboard:** <KeyboardTable tag="ui-menu" />
+- **Screen readers:** "Actions, menu button, collapsed"; in the menu, "Ruler, checkbox menu item, checked, 5 of 8". The check marks and the submenu chevron are hidden from assistive technology. No `aria-controls` points from the trigger to the menu, because the trigger is in the light DOM and the menu in a shadow root.
+
+## Do and don't
+
+- **Do** use short verbs for commands ("Rename", "Download").
+- **Do** group related checkable items with a labelled `ui-menu-group`.
+- **Don't** use a menu to pick a form value; use `ui-select`.
+- **Don't** nest submenus more than one level deep where you can avoid it, or put links, inputs or other interactive content inside items.
+
+## Related components
+
+- `ui-select`: one value from a list, submitted with a form.
+- `ui-popover`: rich, non-modal content from a trigger.
+- `ui-button`: the trigger.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-menu`, `ui-menu-item` and `ui-menu-group`; the menu in the top layer with anchor positioning (`block-end` or `block-start`, mirrored in RTL), checkbox and radio items, labelled groups, nested submenus, roving focus and typeahead per level, hover, `ui-select`, `ui-open` and `ui-close`.

@@ -6,15 +6,19 @@ import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
 import type { UiCard as UiCardElement } from '@heliumui/ui/card';
 import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiCheckboxGroup as UiCheckboxGroupElement } from '@heliumui/ui/checkbox-group';
+import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
 import type { UiField as UiFieldElement } from '@heliumui/ui/field';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
 import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
+import type { UiMenu as UiMenuElement, MenuSelectDetail } from '@heliumui/ui/menu';
+import type { UiMenuGroup as UiMenuGroupElement } from '@heliumui/ui/menu';
+import type { UiMenuItem as UiMenuItemElement } from '@heliumui/ui/menu';
 import type { UiOption as UiOptionElement } from '@heliumui/ui/select';
 import type { UiOptionGroup as UiOptionGroupElement } from '@heliumui/ui/select';
-import type { UiPopover as UiPopoverElement, OverlayCloseDetail } from '@heliumui/ui/popover';
+import type { UiPopover as UiPopoverElement } from '@heliumui/ui/popover';
 import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiRadio as UiRadioElement } from '@heliumui/ui/radio-group';
 import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-group';
@@ -25,6 +29,8 @@ import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
 import type { UiTag as UiTagElement, TagChangeDetail } from '@heliumui/ui/tag';
 import type { UiTextarea as UiTextareaElement } from '@heliumui/ui/textarea';
 import type { UiTheme as UiThemeElement } from '@heliumui/ui/theme';
+import type { UiToast as UiToastElement, ToastCloseDetail } from '@heliumui/ui/toast';
+import type { UiToastRegion as UiToastRegionElement } from '@heliumui/ui/toast';
 import type { UiTooltip as UiTooltipElement } from '@heliumui/ui/tooltip';
 import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/visually-hidden';
 import { UiCheckbox } from './UiCheckbox.js';
@@ -117,6 +123,12 @@ declare module 'vue' {
         input: Event & { currentTarget: UiCheckboxGroupElement };
       }
     >;
+    /** A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which makes the rest of the page inert and locks page scrolling while it is open. Escape, the close button and (with `light-dismiss`) a click on the backdrop close it with a cancelable `ui-close`. Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`, else the first focusable element in the content, else the dialog, and returns where it was when the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made dialogs and return a promise. */
+    'ui-dialog': UiElementType<
+      UiDialogElement,
+      'open' | 'label' | 'size' | 'lightDismiss' | 'alert',
+      { 'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiDialogElement } }
+    >;
     /** A line that separates groups of content, horizontal (between sections) or vertical (between items in a row), with an optional label in the middle ("or"). */
     'ui-divider': UiElementType<UiDividerElement, 'orientation' | 'label', {}>;
     /** Label, hint, error and required marker for a control that has none of its own: a native `<select>`, a third-party widget or a custom control. The `ui-*` form controls have these built in and do not need it. */
@@ -155,6 +167,24 @@ declare module 'vue' {
     >;
     /** Navigates to another page or place: inside running text (`inline`, underlined) or on its own (`standalone`). `external` marks a link to another site with an icon and opens it in a new tab, which screen readers announce. */
     'ui-link': UiElementType<UiLinkElement, 'href' | 'target' | 'rel' | 'variant' | 'external', {}>;
+    /** A list of commands that opens from a trigger button: plain items, checkbox and radio items, groups and submenus, in the top layer next to the trigger. Activating an item fires `ui-select` and closes the menu. Put the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group` elements. An item with items in its `submenu` slot opens a submenu. */
+    'ui-menu': UiElementType<
+      UiMenuElement,
+      'open' | 'placement' | 'label',
+      {
+        'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiMenuElement };
+        'ui-open': CustomEvent<void> & { currentTarget: UiMenuElement };
+        'ui-select': CustomEvent<MenuSelectDetail> & { currentTarget: UiMenuElement };
+      }
+    >;
+    /** A labelled group of `ui-menu-item` elements in a `ui-menu` or a submenu, such as a set of radio items ("Sort by"). Radio items in a group are one set: checking one unchecks the others. The heading is not an item: arrow keys and typeahead pass over it. */
+    'ui-menu-group': UiElementType<UiMenuGroupElement, 'label', {}>;
+    /** One command in a `ui-menu`: a plain item, a checkbox item that toggles, a radio item that is one choice of a set, or an item that opens a submenu of the items in its `submenu` slot. The menu moves focus to it, activates it and fires `ui-select`; the item fires no events itself. */
+    'ui-menu-item': UiElementType<
+      UiMenuItemElement,
+      'type' | 'value' | 'checked' | 'disabled' | 'open',
+      {}
+    >;
     /** One choice in a `ui-select`. The select marks it selected, moves focus to it while its list is open and takes its `value`; the option fires no events and is not a form control. */
     'ui-option': UiElementType<UiOptionElement, 'value' | 'label' | 'disabled' | 'selected', {}>;
     /** A labelled group of `ui-option` elements inside a `ui-select`, such as the countries of one region. The heading is not an option: arrow keys and typeahead pass over it. */
@@ -271,6 +301,14 @@ declare module 'vue' {
     >;
     /** Applies a colour theme, density and brand to everything inside it, for example a dark sidebar in a light app or a tenant's brand preview in an admin screen. Each property reflects to the attribute the token CSS selects on (`data-ui-theme`, `data-ui-density`, `data-ui-brand`), and the token custom properties inherit into every component below. In HTML, write those attributes: they work before the element is defined, and on the server. A brand id needs its CSS, from `createBrandTheme()` and `adoptTheme()` in `@heliumui/tokens/brand`. The element has no box of its own (`display: contents`), so it paints no background. Give the content a surface (`background: var(--ui-color-surface-default)`) where the theme differs from its surroundings. */
     'ui-theme': UiElementType<UiThemeElement, 'theme' | 'density' | 'brand', {}>;
+    /** A short, temporary notification ("Message sent"), shown in the toast region in a corner of the viewport, above everything else, and read by screen readers without moving focus. It closes itself after `duration` unless it has actions, the pointer is over the region or focus is in it. Create toasts with `toast()` from `@heliumui/ui/toast`. */
+    'ui-toast': UiElementType<
+      UiToastElement,
+      'variant' | 'label' | 'duration',
+      { 'ui-close': CustomEvent<ToastCloseDetail> & { currentTarget: UiToastElement } }
+    >;
+    /** The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a `popover="manual"` panel in the top layer, shown while it has toasts. It shows at most `max` toasts and queues the rest, pauses their timers while the pointer is over it or focus is in it, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above the dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds toasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not bubble past it; listen on the toast (`toast().element`). */
+    'ui-toast-region': UiElementType<UiToastRegionElement, 'label' | 'max', {}>;
     /** A short text that describes a control, shown next to it on hover and on keyboard focus. It adds a description to the trigger, never its name: an icon-only button still needs its own `label`. Put the control in the `trigger` slot and the text in `content` (or the default slot). */
     'ui-tooltip': UiElementType<
       UiTooltipElement,

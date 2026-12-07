@@ -133,6 +133,26 @@
       "values": []
     },
     {
+      "name": "--ui-dialog-width",
+      "description": "Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport.",
+      "values": []
+    },
+    {
+      "name": "--ui-dialog-padding",
+      "description": "Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-dialog-bg",
+      "description": "Background. Defaults to `--ui-color-surface-overlay`.",
+      "values": []
+    },
+    {
+      "name": "--ui-dialog-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-surface`.",
+      "values": []
+    },
+    {
       "name": "--ui-divider-color",
       "description": "Line colour. Defaults to `--ui-color-border-subtle`.",
       "values": []
@@ -200,6 +220,16 @@
     {
       "name": "--ui-link-color-hover",
       "description": "Text colour on hover. Defaults to `--ui-color-text-link-hover`.",
+      "values": []
+    },
+    {
+      "name": "--ui-menu-panel-max-height",
+      "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-menu-min-width",
+      "description": "Minimum inline size of the menu. Defaults to `10rem`.",
       "values": []
     },
     {
@@ -353,6 +383,21 @@
       "values": []
     },
     {
+      "name": "--ui-toast-width",
+      "description": "Inline size of a toast. Defaults to `22rem`, never wider than the viewport.",
+      "values": []
+    },
+    {
+      "name": "--ui-toast-bg",
+      "description": "Background. Defaults to `--ui-color-surface-overlay`.",
+      "values": []
+    },
+    {
+      "name": "--ui-toast-accent",
+      "description": "Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`.",
+      "values": []
+    },
+    {
       "name": "--ui-tooltip-max-width",
       "description": "Maximum inline size. Defaults to `20rem`.",
       "values": []
@@ -463,6 +508,30 @@
       "description": "The validation message, a polite live region."
     },
     {
+      "name": "::part(panel)",
+      "description": "The native `<dialog>`."
+    },
+    {
+      "name": "::part(header)",
+      "description": "Wrapper around the title and the close button."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The title (a heading that names the dialog)."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The close `<button>`. Not rendered with `alert`."
+    },
+    {
+      "name": "::part(body)",
+      "description": "Wrapper around the content; it scrolls when the content is tall."
+    },
+    {
+      "name": "::part(footer)",
+      "description": "Wrapper around the footer. Not rendered when the footer slot is empty."
+    },
+    {
       "name": "::part(label)",
       "description": "Wrapper around the label. Hidden without a label."
     },
@@ -521,6 +590,26 @@
     {
       "name": "::part(icon)",
       "description": "Wrapper around the external-link icon. Rendered only with `external`."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The group heading. Not rendered without a `label`."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The space for the check mark of a checkbox or radio item, drawn when checked."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The item's text."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The submenu (role `menu`), a popover in the top layer. Rendered only with a submenu."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The menu (role `menu`), a popover in the top layer."
     },
     {
       "name": "::part(panel)",
@@ -653,6 +742,26 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The region (role `region`), a popover in the top layer."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The title. Hidden when there is none."
+    },
+    {
+      "name": "::part(message)",
+      "description": "Wrapper around the message."
+    },
+    {
+      "name": "::part(actions)",
+      "description": "Wrapper around the actions. Hidden when empty."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The close `<button>`."
     },
     {
       "name": "::part(panel)",
