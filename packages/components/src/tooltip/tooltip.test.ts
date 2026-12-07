@@ -320,9 +320,11 @@ describe('ui-tooltip', () => {
       rtl.el.placement = 'inline-end';
       rtl.el.show();
       await rtl.el.updateComplete;
-      expect(part(rtl.el, 'panel').getBoundingClientRect().right).toBeLessThanOrEqual(
-        rtl.trigger.getBoundingClientRect().left,
-      );
+      const panel = part(rtl.el, 'panel').getBoundingClientRect();
+      const anchor = rtl.trigger.getBoundingClientRect();
+      expect(Math.round(panel.right)).toBeLessThanOrEqual(Math.round(anchor.left));
+      // Next to the trigger, not just somewhere before it.
+      expect(panel.right).toBeGreaterThan(anchor.left - 20);
     });
   });
 

@@ -18,8 +18,11 @@ export default css`
   [part='panel'] {
     position-anchor: --ui-anchor;
     position-area: top;
+    justify-self: anchor-center;
+    align-self: self-end;
     position-try-fallbacks: flip-block, flip-inline;
-    inset: auto;
+    /* 0, not auto: Firefox keeps auto insets at the static position instead of the area. */
+    inset: 0;
     box-sizing: border-box;
     max-inline-size: min(var(--ui-tooltip-max-width, 20rem), calc(100vw - 2 * var(--ui-space-2)));
     margin: 0;
@@ -36,22 +39,34 @@ export default css`
 
   :host([placement='block-end']) [part='panel'] {
     position-area: bottom;
+    align-self: self-start;
   }
 
   :host([placement^='inline']) [part='panel'] {
+    align-self: anchor-center;
     position-try-fallbacks: flip-inline, flip-block;
     margin-block: 0;
     margin-inline: var(--ui-space-1);
   }
 
-  :host([placement='inline-end']) [part='panel'],
-  :host(:dir(rtl)[placement='inline-start']) [part='panel'] {
+  :host([placement='inline-end']) [part='panel'] {
     position-area: right;
+    justify-self: self-start;
   }
 
-  :host([placement='inline-start']) [part='panel'],
+  :host([placement='inline-start']) [part='panel'] {
+    position-area: left;
+    justify-self: self-end;
+  }
+
   :host(:dir(rtl)[placement='inline-end']) [part='panel'] {
     position-area: left;
+    justify-self: self-start;
+  }
+
+  :host(:dir(rtl)[placement='inline-start']) [part='panel'] {
+    position-area: right;
+    justify-self: self-end;
   }
 
   @media (forced-colors: active) {

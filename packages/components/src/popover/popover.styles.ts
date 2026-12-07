@@ -23,8 +23,10 @@ export default css`
     position-anchor: --ui-anchor;
     position-area: bottom span-right;
     justify-self: self-start;
+    align-self: self-start;
     position-try-fallbacks: flip-block, flip-inline;
-    inset: auto;
+    /* 0, not auto: Firefox keeps auto insets at the static position instead of the area. */
+    inset: 0;
     box-sizing: border-box;
     max-inline-size: min(var(--ui-popover-max-width, 24rem), calc(100vw - 2 * var(--ui-space-2)));
     margin: 0;
@@ -41,16 +43,19 @@ export default css`
   :host(:dir(rtl)) [part='panel'] {
     position-area: bottom span-left;
     justify-self: self-start;
+    align-self: self-start;
   }
 
   :host([placement='block-start']) [part='panel'] {
     position-area: top span-right;
     justify-self: self-start;
+    align-self: self-end;
   }
 
   :host(:dir(rtl)[placement='block-start']) [part='panel'] {
     position-area: top span-left;
     justify-self: self-start;
+    align-self: self-end;
   }
 
   :host([placement^='inline']) [part='panel'] {
@@ -62,21 +67,25 @@ export default css`
   :host([placement='inline-end']) [part='panel'] {
     position-area: right span-bottom;
     justify-self: self-start;
+    align-self: self-start;
   }
 
   :host([placement='inline-start']) [part='panel'] {
     position-area: left span-bottom;
     justify-self: self-end;
+    align-self: self-start;
   }
 
   :host(:dir(rtl)[placement='inline-end']) [part='panel'] {
     position-area: left span-bottom;
     justify-self: self-start;
+    align-self: self-start;
   }
 
   :host(:dir(rtl)[placement='inline-start']) [part='panel'] {
     position-area: right span-bottom;
     justify-self: self-end;
+    align-self: self-start;
   }
 
   ${focusRing('[part="panel"]')}

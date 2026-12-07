@@ -91,8 +91,10 @@ export default css`
        by default and ignores left/right here). */
     position-area: bottom span-right;
     justify-self: self-start;
+    align-self: self-start;
     position-try-fallbacks: flip-block;
-    inset: auto;
+    /* 0, not auto: Firefox keeps auto insets at the static position instead of the area. */
+    inset: 0;
     box-sizing: border-box;
     min-inline-size: anchor-size(inline);
     max-block-size: var(--ui-select-panel-max-height, 20rem);
@@ -111,6 +113,7 @@ export default css`
   :host(:dir(rtl)) [part='panel'] {
     position-area: bottom span-left;
     justify-self: self-start;
+    align-self: self-start;
   }
 
   [part='hint'],
