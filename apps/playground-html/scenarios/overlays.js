@@ -3,6 +3,7 @@
 // (textContent only), so it runs under the strict CSP with Trusted Types.
 // The dialog module from the CDN (the same URL the autoloader loads) also exports confirm().
 import { confirm } from '/cdn/ui/cdn/components/dialog.js';
+import { toast } from '/cdn/ui/cdn/components/toast.js';
 
 const $ = (selector) => document.querySelector(selector);
 const out = (id) => $(`[data-testid="${id}"]`);
@@ -63,6 +64,20 @@ $('[data-action="delete-project"]').addEventListener('click', async () => {
   });
   out('confirm-result').textContent = String(ok);
 });
+$('[data-action="archive-project"]').addEventListener('click', () =>
+  toast({
+    message: 'Project archived',
+    action: {
+      label: 'Undo',
+      onClick: () => {
+        out('toast-result').textContent = 'undo';
+      },
+    },
+  }),
+);
+$('[data-action="save-draft"]').addEventListener('click', () =>
+  toast({ message: 'Draft saved', duration: 0 }),
+);
 const alert = $('ui-alert');
 // The alert hides itself on dismiss (its default action), so `hidden` is already set after it.
 alert.addEventListener('ui-close', () => {

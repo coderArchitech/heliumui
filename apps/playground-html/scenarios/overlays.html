@@ -41,9 +41,11 @@
       <ui-dialog label="Edit profile">
         <p>Changes apply to every project.</p>
         <ui-input label="Display name"></ui-input>
+        <ui-button slot="footer" data-action="save-draft">Save draft</ui-button>
         <ui-button slot="footer" variant="primary" data-action="save">Save</ui-button>
       </ui-dialog>
       <ui-button type="button" data-action="delete-project">Delete project</ui-button>
+      <ui-button type="button" data-action="archive-project">Archive project</ui-button>
     </section>
     <ui-alert variant="danger" label="Export failed" dismissible>
       The server did not answer.
@@ -56,6 +58,8 @@
       <dd><output data-testid="dialog-open">false</output></dd>
       <dt>Confirm result</dt>
       <dd><output data-testid="confirm-result"></output></dd>
+      <dt>Toast action</dt>
+      <dd><output data-testid="toast-result"></output></dd>
       <dt>Grid shown (bound)</dt>
       <dd><output data-testid="grid-shown">false</output></dd>
       <dt>Alert shown (bound)</dt>

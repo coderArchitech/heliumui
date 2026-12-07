@@ -229,6 +229,19 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-toast + ui-toast-region (incremental, medium)",
+    "path": "packages/components/dist/toast/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../button/define.js"
+    ],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-tooltip (incremental, medium)",
     "path": "packages/components/dist/tooltip/define.js",
     "ignore": [

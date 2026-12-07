@@ -5,6 +5,8 @@
 // ui-menu: opening, picking, a checkbox item bound to framework state, a submenu, focus return.
 // ui-dialog: `open` bound to framework state, focus in and back, Escape and the close button
 // update the state, closing from state fires nothing; confirm() resolves from its buttons.
+// ui-toast: toast() with an action that updates framework state, announced politely; a toast
+// shown from an open modal dialog sits above it and takes real clicks (spike S4).
 // ui-alert with `hidden` bound to framework state: dismissing fires `ui-close` and hides it.
 import { expect, test } from './fixtures.ts';
 import type { Page } from '@playwright/test';
@@ -201,6 +203,38 @@ test.describe('ui-dialog', () => {
     await page.getByRole('button', { name: 'Cancel' }).click();
     await expect(page.getByTestId('confirm-result')).toHaveText('false');
     await expect(trigger).toBeFocused();
+  });
+});
+
+test.describe('ui-toast', () => {
+  test('toast() shows an action toast that updates framework state', async ({ page }) => {
+    await page.goto('/scenarios/overlays');
+    await expect(page.getByTestId('framework')).toBeVisible();
+    await page.getByRole('button', { name: 'Archive project' }).click();
+    const item = page.locator('ui-toast').filter({ hasText: 'Project archived' });
+    await expect(item).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Notifications' })).toBeVisible();
+    // The toast was announced through the polite live region.
+    await expect(page.locator('[data-ui-announcer="polite"]')).toHaveText('Project archived');
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect(item).toHaveCount(0);
+    await expect(page.getByTestId('toast-result')).toHaveText('undo');
+  });
+
+  test('a toast shown from an open dialog is above it and usable', async ({ page }) => {
+    await page.goto('/scenarios/overlays');
+    await page.getByRole('button', { name: 'Edit profile' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Edit profile' });
+    await expect(dialog).toBeVisible();
+    await page.getByRole('button', { name: 'Save draft' }).click();
+    const item = page.locator('ui-toast').filter({ hasText: 'Draft saved' });
+    await expect(item).toBeVisible();
+    // A real click at the toast's position: it would hit the dialog's backdrop if the toast
+    // were below the modal, or do nothing if it were inert.
+    await item.getByRole('button', { name: 'Close' }).click();
+    await expect(item).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await expect(page.getByTestId('dialog-open')).toHaveText('true');
   });
 });
 

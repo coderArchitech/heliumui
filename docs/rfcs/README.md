@@ -46,3 +46,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0024](0024-ui-alert.md) | `ui-alert` | accepted |
 | [RFC-0025](0025-ui-menu.md) | `ui-menu`, `ui-menu-item`, `ui-menu-group` | accepted |
 | [RFC-0026](0026-ui-dialog.md) | `ui-dialog` | accepted |
+| [RFC-0027](0027-ui-toast.md) | `ui-toast`, `ui-toast-region`, `toast()` | accepted |

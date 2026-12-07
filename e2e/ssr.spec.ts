@@ -45,6 +45,8 @@ test('server-renders the overlays scenario and hydrates it', async ({
   expect(html).toContain('<ui-menu');
   expect(html).toContain('<ui-menu-item');
   expect(html).toContain('<ui-dialog');
+  // toast() creates its region and toasts on the client; the server renders the trigger.
+  expect(html).toContain('Archive project');
   expect(html).toContain('slot="trigger"');
   await page.goto('/scenarios/overlays');
   await page.getByRole('button', { name: 'Filters' }).click();

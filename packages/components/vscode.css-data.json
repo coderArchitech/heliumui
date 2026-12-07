@@ -383,6 +383,21 @@
       "values": []
     },
     {
+      "name": "--ui-toast-width",
+      "description": "Inline size of a toast. Defaults to `22rem`, never wider than the viewport.",
+      "values": []
+    },
+    {
+      "name": "--ui-toast-bg",
+      "description": "Background. Defaults to `--ui-color-surface-overlay`.",
+      "values": []
+    },
+    {
+      "name": "--ui-toast-accent",
+      "description": "Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`.",
+      "values": []
+    },
+    {
       "name": "--ui-tooltip-max-width",
       "description": "Maximum inline size. Defaults to `20rem`.",
       "values": []
@@ -727,6 +742,26 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The region (role `region`), a popover in the top layer."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The title. Hidden when there is none."
+    },
+    {
+      "name": "::part(message)",
+      "description": "Wrapper around the message."
+    },
+    {
+      "name": "::part(actions)",
+      "description": "Wrapper around the actions. Hidden when empty."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The close `<button>`."
     },
     {
       "name": "::part(panel)",

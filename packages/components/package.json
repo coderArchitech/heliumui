@@ -210,6 +210,14 @@
       "types": "./dist/theme/theme.d.ts",
       "default": "./dist/theme/theme.js"
     },
+    "./toast": {
+      "types": "./dist/toast/define.d.ts",
+      "default": "./dist/toast/define.js"
+    },
+    "./toast/class": {
+      "types": "./dist/toast/toast.d.ts",
+      "default": "./dist/toast/toast.js"
+    },
     "./tooltip": {
       "types": "./dist/tooltip/define.d.ts",
       "default": "./dist/tooltip/define.js"

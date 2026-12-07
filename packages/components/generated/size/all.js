@@ -25,5 +25,6 @@ import '../../dist/switch/define.js';
 import '../../dist/tag/define.js';
 import '../../dist/textarea/define.js';
 import '../../dist/theme/define.js';
+import '../../dist/toast/define.js';
 import '../../dist/tooltip/define.js';
 import '../../dist/visually-hidden/define.js';

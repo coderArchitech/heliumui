@@ -1,0 +1,75 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/toast/toast.stories';
+
+<Meta of={Stories} />
+
+# Toast <StatusBadge tag="ui-toast" /> <SizeBadge tag="ui-toast" />
+
+A short, temporary notification in the bottom inline-end corner of the viewport, read by screen readers without moving focus.
+
+## Overview
+
+Use a toast to confirm something the user just did ("Message sent") or to report something that happened in the background, when the message can be missed without harm.
+
+- `import { toast } from '@heliumui/ui/toast'` defines `ui-toast` and `ui-toast-region` and exports `toast()`.
+- `toast('Message sent')` or `toast({ message, label, variant, duration, action })` returns `{ element, dismiss(), closed }`. Messages are plain text.
+- A toast closes itself after `duration` (5000 ms; `0` keeps it). A toast with an action never closes by itself.
+- Hovering the stack or moving focus into it pauses every timer. At most three toasts show at once; the rest wait their turn.
+- Alt+T moves focus to the notifications from anywhere, so keyboard users can reach their buttons.
+- While a `ui-dialog` is open, the stack moves into it and shows above it, so its toasts stay usable (the page outside a modal dialog is inert).
+- The close button, the timer and the action fire a cancelable `ui-close` with `detail.source` (`close-button`, `timeout`, `action`).
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Variants} />
+
+<Canvas of={Stories.WithAction} />
+
+<Canvas of={Stories.ToastFunction} />
+
+<Canvas of={Stories.Queue} />
+
+<Canvas of={Stories.AboveDialog} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-toast" />
+
+Call `toast()` from event handlers in any framework; it needs no component in your templates. React, Angular and Vue import it from `@heliumui/ui/toast` like any other module.
+
+## API
+
+<ApiTables tag="ui-toast" />
+
+<ApiTables tag="ui-toast-region" />
+
+## Accessibility
+
+- **Roles:** the stack is a `region` named "Notifications" (`label` on `ui-toast-region`). Each toast is announced once through the shared live regions: politely, or assertively for `warning` and `danger`. The action text is not read with the message.
+- **Focus:** toasts never take focus. Alt+T moves focus to the region; Tab then reaches the action and close buttons. The close button is named "Close" (localised) and is at least 24 × 24 px.
+- **Keyboard:** <KeyboardTable tag="ui-toast" /> <KeyboardTable tag="ui-toast-region" />
+- **Timing:** auto-close pauses on hover and focus; toasts with actions stay (WCAG 2.2.1).
+- **Screen readers:** the NVDA/VoiceOver pass is pending.
+
+## Do and don't
+
+- **Do** keep messages short, and use an action only for an immediate follow-up such as Undo.
+- **Do** use `danger` only for failures the user should notice now.
+- **Don't** put information the user needs later in a toast; use `ui-alert`.
+- **Don't** ask a question in a toast; use `confirm()`.
+
+## Related components
+
+- `ui-alert`: a message that stays in the page.
+- `ui-dialog`: a decision that blocks the page.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-toast`, `ui-toast-region` and `toast()`, with a queue, pause on hover and focus, Alt+T, and toasts above modal dialogs.

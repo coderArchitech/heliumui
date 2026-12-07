@@ -3268,6 +3268,147 @@
           }
         },
         {
+          "name": "ui-toast-region",
+          "description": "The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a\n`popover=\"manual\"` panel in the top layer, shown while it has toasts. It shows at most `max`\ntoasts and queues the rest, pauses their timers while the pointer is over it or focus is in\nit, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above\nthe dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds\ntoasts to it; you rarely use this element yourself.\n\n---\n\n\n### **Methods:**\n - **add(toast: _UiToast_): _void_** - Adds a toast: shown at once if there is room, else queued.\n\n### **Slots:**\n - _default_ - The `ui-toast` elements, newest last.\n\n### **CSS Parts:**\n - **panel** - The region (role `region`), a popover in the top layer.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Accessible name of the region, which screen-reader users can jump to.",
+              "value": {
+                "type": "string",
+                "default": "'Notifications'"
+              }
+            },
+            {
+              "name": "max",
+              "description": "How many toasts are shown at once; later ones wait until earlier ones close.",
+              "value": {
+                "type": "number",
+                "default": "3"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-toast` elements, newest last."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Accessible name of the region, which screen-reader users can jump to.",
+                "type": "string"
+              },
+              {
+                "name": "max",
+                "description": "How many toasts are shown at once; later ones wait until earlier ones close.",
+                "type": "number"
+              },
+              {
+                "name": "toasts",
+                "description": "The toasts shown now, oldest first.",
+                "type": "UiToast[]"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiToastRegion",
+            "module": "@heliumui/ui/toast"
+          }
+        },
+        {
+          "name": "ui-toast",
+          "description": "A short, temporary notification (\"Message sent\"), shown in the toast region in a corner of\nthe viewport, above everything else, and read by screen readers without moving focus. It\ncloses itself after `duration` unless it has actions, the pointer is over the region or\nfocus is in it. Create toasts with `toast()` from `@heliumui/ui/toast`.\n\n---\n\n\n### **Events:**\n - **ui-close** - The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`.\n\n### **Methods:**\n - **pause(): _void_** - Stops the timer, keeping the time left. The region calls it while hovered or focused.\n- **resume(): _void_** - Restarts the timer with the time left.\n- **dismiss(): _void_** - Removes the toast without an event.\n- **requestClose(source: _ToastCloseSource_): _void_** - Closes the toast after a user action or its timer: fires a cancelable `ui-close` and,\nunless it is cancelled, removes the toast. Used by `toast()` for its action.\n\n### **Slots:**\n - _default_ - The message.\n- **label** - A title, when it needs markup. Use the `label` attribute for plain text.\n- **actions** - Buttons that act on the message (\"Undo\"). A toast with actions does not close by itself.\n\n### **CSS Properties:**\n - **--ui-toast-width** - Inline size of a toast. Defaults to `22rem`, never wider than the viewport. _(default: undefined)_\n- **--ui-toast-bg** - Background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n- **--ui-toast-accent** - Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The title. Hidden when there is none.\n- **message** - Wrapper around the message.\n- **actions** - Wrapper around the actions. Hidden when empty.\n- **control** - The close `<button>`.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "variant",
+              "description": "`info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively.",
+              "value": {
+                "type": "'danger' | 'info' | 'success' | 'warning'",
+                "default": "'info'"
+              }
+            },
+            {
+              "name": "label",
+              "description": "A title above the message.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "duration",
+              "description": "Milliseconds the toast stays before it closes itself, counted only while it is shown and\nnot paused. `0` keeps it until the user closes it. Toasts with actions never close by\nthemselves (WCAG 2.2.1).",
+              "value": {
+                "type": "number",
+                "default": "5000"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The message."
+            },
+            {
+              "name": "label",
+              "description": "A title, when it needs markup. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "actions",
+              "description": "Buttons that act on the message (\"Undo\"). A toast with actions does not close by itself."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<ToastCloseDetail>",
+              "description": "The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "variant",
+                "description": "`info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively.",
+                "type": "'danger' | 'info' | 'success' | 'warning'"
+              },
+              {
+                "name": "label",
+                "description": "A title above the message.",
+                "type": "string"
+              },
+              {
+                "name": "duration",
+                "description": "Milliseconds the toast stays before it closes itself, counted only while it is shown and\nnot paused. `0` keeps it until the user closes it. Toasts with actions never close by\nthemselves (WCAG 2.2.1).",
+                "type": "number"
+              },
+              {
+                "name": "closed",
+                "description": "Resolves once the toast is closed (by the user, its timer or `dismiss()`).",
+                "type": "Promise<void>"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<ToastCloseDetail>",
+                "description": "The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiToast",
+            "module": "@heliumui/ui/toast"
+          }
+        },
+        {
           "name": "ui-tooltip",
           "description": "A short text that describes a control, shown next to it on hover and on keyboard focus. It\nadds a description to the trigger, never its name: an icon-only button still needs its own\n`label`.\n\nPut the control in the `trigger` slot and the text in `content` (or the default slot).\n\n---\n\n\n### **Events:**\n - **ui-open** - The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code.\n- **ui-close** - The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Shows the tooltip. Fires no event.\n- **hide(): _void_** - Hides the tooltip. Fires no event.\n\n### **Slots:**\n - _default_ - The tooltip text, when it needs markup. Use the `content` attribute for plain text. No interactive content.\n- **trigger** - The control the tooltip describes, usually a button.\n\n### **CSS Properties:**\n - **--ui-tooltip-max-width** - Maximum inline size. Defaults to `20rem`. _(default: undefined)_\n- **--ui-tooltip-bg** - Background. Defaults to `--ui-color-surface-inverse`. _(default: undefined)_\n- **--ui-tooltip-color** - Text colour. Defaults to `--ui-color-text-inverse`. _(default: undefined)_\n- **--ui-tooltip-radius** - Corner radius. Defaults to `--ui-radius-sm`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The tooltip (role `tooltip`), a popover in the top layer.",
           "doc-url": "",
@@ -3711,6 +3852,18 @@
           "description": "Largest block size `resize=\"auto\"` grows to before it scrolls. Defaults to `none`."
         },
         {
+          "name": "--ui-toast-width",
+          "description": "Inline size of a toast. Defaults to `22rem`, never wider than the viewport."
+        },
+        {
+          "name": "--ui-toast-bg",
+          "description": "Background. Defaults to `--ui-color-surface-overlay`."
+        },
+        {
+          "name": "--ui-toast-accent",
+          "description": "Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`."
+        },
+        {
           "name": "--ui-tooltip-max-width",
           "description": "Maximum inline size. Defaults to `20rem`."
         },
@@ -4051,6 +4204,26 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(panel)",
+          "description": "The region (role `region`), a popover in the top layer."
+        },
+        {
+          "name": "part(label)",
+          "description": "The title. Hidden when there is none."
+        },
+        {
+          "name": "part(message)",
+          "description": "Wrapper around the message."
+        },
+        {
+          "name": "part(actions)",
+          "description": "Wrapper around the actions. Hidden when empty."
+        },
+        {
+          "name": "part(control)",
+          "description": "The close `<button>`."
         },
         {
           "name": "part(panel)",

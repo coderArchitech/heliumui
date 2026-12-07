@@ -28,5 +28,7 @@ export { Switch } from './switch.js';
 export { Tag } from './tag.js';
 export { Textarea } from './textarea.js';
 export { Theme } from './theme.js';
+export { Toast } from './toast.js';
+export { ToastRegion } from './toast-region.js';
 export { Tooltip } from './tooltip.js';
 export { VisuallyHidden } from './visually-hidden.js';

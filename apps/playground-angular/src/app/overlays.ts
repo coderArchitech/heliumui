@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, VERSION, signal } from '@angular/core';
 import { UiModule } from '@heliumui/angular';
 import { confirm } from '@heliumui/ui/dialog';
+import { toast } from '@heliumui/ui/toast';
 import type { MenuSelectDetail } from '@heliumui/ui/menu';
 import type { OverlayCloseDetail } from '@heliumui/ui/popover';
 
@@ -8,7 +9,8 @@ import type { OverlayCloseDetail } from '@heliumui/ui/popover';
  * Scenario `/scenarios/overlays` (e2e/README.md): `ui-popover` with `[open]` bound to a signal
  * that its `(uiOpen)`/`(uiClose)` outputs and two buttons set, `ui-tooltip` on a button,
  * `ui-menu` with a checkbox item whose `[checked]` is bound to a signal (set from `(uiSelect)`),
- * `ui-dialog` with `[open]` bound to a signal, `confirm()`, and a dismissible `ui-alert` with `[hidden]` bound to a signal, with every user event logged.
+ * `ui-dialog` with `[open]` bound to a signal, `confirm()`, `toast()` (with an action, and from
+ * inside the open dialog), and a dismissible `ui-alert` with `[hidden]` bound to a signal, with every user event logged.
  * OnPush, zoneless and with Zone.js.
  */
 @Component({
@@ -57,9 +59,11 @@ import type { OverlayCloseDetail } from '@heliumui/ui/popover';
       >
         <p>Changes apply to every project.</p>
         <ui-input label="Display name"></ui-input>
+        <ui-button slot="footer" (click)="saveDraft()">Save draft</ui-button>
         <ui-button slot="footer" variant="primary" (click)="dialogOpen.set(false)">Save</ui-button>
       </ui-dialog>
       <ui-button type="button" (click)="deleteProject()">Delete project</ui-button>
+      <ui-button type="button" (click)="archiveProject()">Archive project</ui-button>
     </section>
     <ui-alert
       variant="danger"
@@ -84,6 +88,10 @@ import type { OverlayCloseDetail } from '@heliumui/ui/popover';
       <dd>
         <output data-testid="confirm-result">{{ confirmed() }}</output>
       </dd>
+      <dt>Toast action</dt>
+      <dd>
+        <output data-testid="toast-result">{{ toastResult() }}</output>
+      </dd>
       <dt>Grid shown (bound)</dt>
       <dd>
         <output data-testid="grid-shown">{{ grid() }}</output>
@@ -107,6 +115,18 @@ export class OverlaysComponent {
   readonly grid = signal(false);
   readonly dialogOpen = signal(false);
   readonly confirmed = signal('');
+  readonly toastResult = signal('');
+
+  archiveProject(): void {
+    toast({
+      message: 'Project archived',
+      action: { label: 'Undo', onClick: () => this.toastResult.set('undo') },
+    });
+  }
+
+  saveDraft(): void {
+    toast({ message: 'Draft saved', duration: 0 });
+  }
 
   async deleteProject(): Promise<void> {
     const ok = await confirm({

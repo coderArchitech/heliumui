@@ -46,6 +46,8 @@ import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
 import type { tagKeyboard, UiTag, TagChangeDetail } from '../dist/tag/tag.js';
 import type { UiTextarea } from '../dist/textarea/textarea.js';
 import type { UiTheme } from '../dist/theme/theme.js';
+import type { toastRegionKeyboard, UiToastRegion } from '../dist/toast/toast-region.js';
+import type { toastKeyboard, UiToast, ToastCloseDetail } from '../dist/toast/toast.js';
 import type { OverlayCloseDetail, tooltipKeyboard, UiTooltip } from '../dist/tooltip/tooltip.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
@@ -1270,6 +1272,57 @@ export type UiThemeSolidJsProps = {
   'attr:data-ui-brand'?: UiTheme['brand'] | undefined;
   /** Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited. */
   'prop:brand'?: UiTheme['brand'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiToastRegionProps = {
+  /** Accessible name of the region, which screen-reader users can jump to. */
+  label?: UiToastRegion['label'] | undefined;
+  /** How many toasts are shown at once; later ones wait until earlier ones close. */
+  max?: UiToastRegion['max'] | undefined;
+};
+
+export type UiToastRegionSolidJsProps = {
+  /** Accessible name of the region, which screen-reader users can jump to. */
+  'prop:label'?: UiToastRegion['label'] | undefined;
+  /** How many toasts are shown at once; later ones wait until earlier ones close. */
+  'prop:max'?: UiToastRegion['max'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiToastProps = {
+  /** `info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively. */
+  variant?: UiToast['variant'] | undefined;
+  /** A title above the message. */
+  label?: UiToast['label'] | undefined;
+  /** Milliseconds the toast stays before it closes itself, counted only while it is shown and
+not paused. `0` keeps it until the user closes it. Toasts with actions never close by
+themselves (WCAG 2.2.1). */
+  duration?: UiToast['duration'] | undefined;
+
+  /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. */
+  'onui-close'?: ((e: CustomEvent<ToastCloseDetail>) => void) | undefined;
+};
+
+export type UiToastSolidJsProps = {
+  /** `info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively. */
+  'prop:variant'?: UiToast['variant'] | undefined;
+  /** A title above the message. */
+  'prop:label'?: UiToast['label'] | undefined;
+  /** Milliseconds the toast stays before it closes itself, counted only while it is shown and
+not paused. `0` keeps it until the user closes it. Toasts with actions never close by
+themselves (WCAG 2.2.1). */
+  'prop:duration'?: UiToast['duration'] | undefined;
+  /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. */
+  'on:ui-close'?: ((e: CustomEvent<ToastCloseDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2789,6 +2842,108 @@ export type CustomElements = {
    * - `(default)`: The content to theme.
    */
   'ui-theme': Partial<UiThemeProps & BaseProps<UiTheme> & BaseEvents>;
+
+  /**
+   * The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a
+   * `popover="manual"` panel in the top layer, shown while it has toasts. It shows at most `max`
+   * toasts and queues the rest, pauses their timers while the pointer is over it or focus is in
+   * it, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above
+   * the dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds
+   * toasts to it; you rarely use this element yourself.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the region, which screen-reader users can jump to.
+   * - `max`: How many toasts are shown at once; later ones wait until earlier ones close.
+   * - `toasts`: The toasts shown now, oldest first. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-toast` elements, newest last.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `add(toast: UiToast) => void`: Adds a toast: shown at once if there is room, else queued.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The region (role `region`), a popover in the top layer.
+   */
+  'ui-toast-region': Partial<UiToastRegionProps & BaseProps<UiToastRegion> & BaseEvents>;
+
+  /**
+   * A short, temporary notification ("Message sent"), shown in the toast region in a corner of
+   * the viewport, above everything else, and read by screen readers without moving focus. It
+   * closes itself after `duration` unless it has actions, the pointer is over the region or
+   * focus is in it. Create toasts with `toast()` from `@heliumui/ui/toast`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `variant`: `info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively.
+   * - `label`: A title above the message.
+   * - `duration`: Milliseconds the toast stays before it closes itself, counted only while it is shown and
+   * not paused. `0` keeps it until the user closes it. Toasts with actions never close by
+   * themselves (WCAG 2.2.1).
+   * - `closed`: Resolves once the toast is closed (by the user, its timer or `dismiss()`). (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-close`: The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The message.
+   * - `label`: A title, when it needs markup. Use the `label` attribute for plain text.
+   * - `actions`: Buttons that act on the message ("Undo"). A toast with actions does not close by itself.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `pause() => void`: Stops the timer, keeping the time left. The region calls it while hovered or focused.
+   * - `resume() => void`: Restarts the timer with the time left.
+   * - `dismiss() => void`: Removes the toast without an event.
+   * - `requestClose(source: ToastCloseSource) => void`: Closes the toast after a user action or its timer: fires a cancelable `ui-close` and,
+   * unless it is cancelled, removes the toast. Used by `toast()` for its action.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-toast-width`: Inline size of a toast. Defaults to `22rem`, never wider than the viewport. (default: `undefined`)
+   * - `--ui-toast-bg`: Background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   * - `--ui-toast-accent`: Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The title. Hidden when there is none.
+   * - `message`: Wrapper around the message.
+   * - `actions`: Wrapper around the actions. Hidden when empty.
+   * - `control`: The close `<button>`.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `paused`: Its timer is paused (pointer over or focus in the region).
+   */
+  'ui-toast': Partial<UiToastProps & BaseProps<UiToast> & BaseEvents>;
 
   /**
    * A short text that describes a control, shown next to it on hover and on keyboard focus. It
@@ -4349,6 +4504,110 @@ export type CustomElementsSolidJs = {
   'ui-theme': Partial<UiThemeProps & UiThemeSolidJsProps & BaseProps<UiTheme> & BaseEvents>;
 
   /**
+   * The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a
+   * `popover="manual"` panel in the top layer, shown while it has toasts. It shows at most `max`
+   * toasts and queues the rest, pauses their timers while the pointer is over it or focus is in
+   * it, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above
+   * the dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds
+   * toasts to it; you rarely use this element yourself.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the region, which screen-reader users can jump to.
+   * - `max`: How many toasts are shown at once; later ones wait until earlier ones close.
+   * - `toasts`: The toasts shown now, oldest first. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-toast` elements, newest last.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `add(toast: UiToast) => void`: Adds a toast: shown at once if there is room, else queued.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The region (role `region`), a popover in the top layer.
+   */
+  'ui-toast-region': Partial<
+    UiToastRegionProps & UiToastRegionSolidJsProps & BaseProps<UiToastRegion> & BaseEvents
+  >;
+
+  /**
+   * A short, temporary notification ("Message sent"), shown in the toast region in a corner of
+   * the viewport, above everything else, and read by screen readers without moving focus. It
+   * closes itself after `duration` unless it has actions, the pointer is over the region or
+   * focus is in it. Create toasts with `toast()` from `@heliumui/ui/toast`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `variant`: `info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively.
+   * - `label`: A title above the message.
+   * - `duration`: Milliseconds the toast stays before it closes itself, counted only while it is shown and
+   * not paused. `0` keeps it until the user closes it. Toasts with actions never close by
+   * themselves (WCAG 2.2.1).
+   * - `closed`: Resolves once the toast is closed (by the user, its timer or `dismiss()`). (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-close`: The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The message.
+   * - `label`: A title, when it needs markup. Use the `label` attribute for plain text.
+   * - `actions`: Buttons that act on the message ("Undo"). A toast with actions does not close by itself.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `pause() => void`: Stops the timer, keeping the time left. The region calls it while hovered or focused.
+   * - `resume() => void`: Restarts the timer with the time left.
+   * - `dismiss() => void`: Removes the toast without an event.
+   * - `requestClose(source: ToastCloseSource) => void`: Closes the toast after a user action or its timer: fires a cancelable `ui-close` and,
+   * unless it is cancelled, removes the toast. Used by `toast()` for its action.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-toast-width`: Inline size of a toast. Defaults to `22rem`, never wider than the viewport. (default: `undefined`)
+   * - `--ui-toast-bg`: Background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   * - `--ui-toast-accent`: Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The title. Hidden when there is none.
+   * - `message`: Wrapper around the message.
+   * - `actions`: Wrapper around the actions. Hidden when empty.
+   * - `control`: The close `<button>`.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `paused`: Its timer is paused (pointer over or focus in the region).
+   */
+  'ui-toast': Partial<UiToastProps & UiToastSolidJsProps & BaseProps<UiToast> & BaseEvents>;
+
+  /**
    * A short text that describes a control, shown next to it on hover and on keyboard focus. It
    * adds a description to the trigger, never its name: an icon-only button still needs its own
    * `label`.
@@ -4583,6 +4842,12 @@ export type CustomCssProperties = {
   '--ui-textarea-border-color'?: string | undefined;
   /** Largest block size `resize="auto"` grows to before it scrolls. Defaults to `none`. */
   '--ui-textarea-max-height'?: string | undefined;
+  /** Inline size of a toast. Defaults to `22rem`, never wider than the viewport. */
+  '--ui-toast-width'?: string | undefined;
+  /** Background. Defaults to `--ui-color-surface-overlay`. */
+  '--ui-toast-bg'?: string | undefined;
+  /** Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`. */
+  '--ui-toast-accent'?: string | undefined;
   /** Maximum inline size. Defaults to `20rem`. */
   '--ui-tooltip-max-width'?: string | undefined;
   /** Background. Defaults to `--ui-color-surface-inverse`. */

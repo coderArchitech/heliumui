@@ -30,6 +30,8 @@ import type { UiSwitch } from '../dist/switch/switch.js';
 import type { UiTag } from '../dist/tag/tag.js';
 import type { UiTextarea } from '../dist/textarea/textarea.js';
 import type { UiTheme } from '../dist/theme/theme.js';
+import type { UiToast } from '../dist/toast/toast.js';
+import type { UiToastRegion } from '../dist/toast/toast-region.js';
 import type { UiTooltip } from '../dist/tooltip/tooltip.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
@@ -472,6 +474,24 @@ declare module 'svelte/elements' {
       'data-ui-density'?: UiTheme['density'] | null;
       /** Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited. */
       'data-ui-brand'?: UiTheme['brand'] | null;
+    };
+    'ui-toast': HTMLAttributes<UiToast> & {
+      /** `info` (the default), `success`, `warning` or `danger`; `warning` and `danger` are announced assertively. */
+      variant?: UiToast['variant'] | null;
+      /** A title above the message. */
+      label?: UiToast['label'] | null;
+      /** Milliseconds the toast stays before it closes itself, counted only while it is shown and
+      not paused. `0` keeps it until the user closes it. Toasts with actions never close by
+      themselves (WCAG 2.2.1). */
+      duration?: UiToast['duration'] | null;
+      /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. */
+      'onui-close'?: (event: CustomEvent<ToastCloseDetail> & { currentTarget: UiToast }) => void;
+    };
+    'ui-toast-region': HTMLAttributes<UiToastRegion> & {
+      /** Accessible name of the region, which screen-reader users can jump to. */
+      label?: UiToastRegion['label'] | null;
+      /** How many toasts are shown at once; later ones wait until earlier ones close. */
+      max?: UiToastRegion['max'] | null;
     };
     'ui-tooltip': HTMLAttributes<UiTooltip> & {
       /** The tooltip text. The default slot takes text with markup instead. */

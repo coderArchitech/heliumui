@@ -2,12 +2,14 @@
 // Scenario `/scenarios/overlays` (e2e/README.md): `ui-popover` used natively (no wrapper: it has
 // no v-model), `:open` bound to a ref that its `@ui-open`/`@ui-close` events and two buttons
 // set, `ui-tooltip` on a button, `ui-menu` with a checkbox item whose `:checked` is bound to a ref
-// (set from `@ui-select`), `ui-dialog` with `:open` bound to a ref, `confirm()`, and a dismissible `ui-alert` with `:hidden` bound to a ref, with every
+// (set from `@ui-select`), `ui-dialog` with `:open` bound to a ref, `confirm()`, `toast()` (with an action, and from
+// inside the open dialog), and a dismissible `ui-alert` with `:hidden` bound to a ref, with every
 // user event logged. Shared by the Vite and Nuxt builds.
 import { ref, version } from 'vue';
 import type { OverlayCloseDetail } from '@heliumui/ui/popover';
 import type { MenuSelectDetail } from '@heliumui/ui/menu';
 import { confirm } from '@heliumui/ui/dialog';
+import { toast } from '@heliumui/ui/toast';
 import { UiInput } from '@heliumui/vue';
 // Elements without a wrapper are used natively; import them to define them.
 import '@heliumui/ui/alert';
@@ -21,6 +23,14 @@ const alertShown = ref(true);
 const grid = ref(false);
 const dialogOpen = ref(false);
 const confirmed = ref('');
+const toastResult = ref('');
+
+const archiveProject = () =>
+  toast({
+    message: 'Project archived',
+    action: { label: 'Undo', onClick: () => (toastResult.value = 'undo') },
+  });
+const saveDraft = () => toast({ message: 'Draft saved', duration: 0 });
 
 function onDialogClose(event: Event) {
   dialogOpen.value = false;
@@ -93,9 +103,11 @@ const onTooltipClose = (event: Event) =>
     <ui-dialog label="Edit profile" :open="dialogOpen" @ui-close="onDialogClose">
       <p>Changes apply to every project.</p>
       <UiInput label="Display name" />
+      <ui-button slot="footer" @click="saveDraft">Save draft</ui-button>
       <ui-button slot="footer" variant="primary" @click="dialogOpen = false">Save</ui-button>
     </ui-dialog>
     <ui-button type="button" @click="deleteProject">Delete project</ui-button>
+    <ui-button type="button" @click="archiveProject">Archive project</ui-button>
   </section>
   <ui-alert
     variant="danger"
@@ -122,6 +134,10 @@ const onTooltipClose = (event: Event) =>
     <dt>Confirm result</dt>
     <dd>
       <output data-testid="confirm-result">{{ confirmed }}</output>
+    </dd>
+    <dt>Toast action</dt>
+    <dd>
+      <output data-testid="toast-result">{{ toastResult }}</output>
     </dd>
     <dt>Grid shown (bound)</dt>
     <dd>
