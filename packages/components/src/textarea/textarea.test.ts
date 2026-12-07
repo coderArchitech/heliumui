@@ -228,6 +228,17 @@ describe('ui-textarea', () => {
   });
 
   describe('forms and validation', () => {
+    test('a value set from code after typing replaces the typed text', async () => {
+      const el = await fixture<UiTextarea>(
+        html`<ui-textarea label="Code" value="a"></ui-textarea>`,
+      );
+      const control = page.getByRole('textbox', { name: 'Code' });
+      await userEvent.type(control, 'bc');
+      el.value = 'a';
+      await el.updateComplete;
+      await expect.element(control).toHaveValue('a');
+    });
+
     test('submits its value and restores the value attribute on reset', async () => {
       const form = await fixture<HTMLFormElement>(html`
         <form><ui-textarea label="A" name="notes" value="Start"></ui-textarea></form>
