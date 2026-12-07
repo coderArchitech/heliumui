@@ -6,6 +6,8 @@ import { css } from 'lit';
 // item's inline end, aligned with its top, and flips to the other side when there is no room.
 // Areas are physical and mirrored with `:host(:dir(rtl))` (logical and `self-*` areas resolve
 // against the top layer's LTR containing block in some engines; see ui-popover).
+// `justify-self: self-start` keeps the panel against its anchor in the panel's own direction
+// (Firefox puts RTL panels at the far edge of a spanning area otherwise).
 export default css`
   :host {
     anchor-name: --ui-anchor;
@@ -61,7 +63,7 @@ export default css`
   [part='panel'] {
     position-anchor: --ui-anchor;
     position-area: right span-bottom;
-    justify-self: left;
+    justify-self: self-start;
     position-try-fallbacks: flip-inline, flip-block;
     inset: auto;
     box-sizing: border-box;
@@ -82,7 +84,7 @@ export default css`
 
   :host(:dir(rtl)) [part='panel'] {
     position-area: left span-bottom;
-    justify-self: right;
+    justify-self: self-start;
   }
 
   :host([disabled]) {
