@@ -1,11 +1,11 @@
 'use client';
 import { useState, version } from 'react';
-import { Button, Popover } from '@heliumui/react';
+import { Button, Popover, Tooltip } from '@heliumui/react';
 
 /**
  * Scenario `/scenarios/overlays` (e2e/README.md): a `Popover` whose `open` property is bound to
- * state (set from its `onUiOpen`/`onUiClose` events, and from code by two buttons), with every
- * user event logged. Shared by the Vite (React 18 and 19) and Next.js builds.
+ * state (set from its `onUiOpen`/`onUiClose` events, and from code by two buttons), and a
+ * `Tooltip` on a button, with every user event logged. Shared by the Vite (React 18 and 19) and Next.js builds.
  */
 export function Overlays() {
   const [open, setOpen] = useState(false);
@@ -38,6 +38,13 @@ export function Overlays() {
         <Button type="button" onClick={() => setOpen(true)}>
           Open from code
         </Button>
+        <Tooltip
+          content="Download the table as CSV"
+          onUiOpen={() => log('tooltip-open')}
+          onUiClose={(e) => log(`tooltip-close:${e.detail.source}`)}
+        >
+          <Button slot="trigger">Export</Button>
+        </Tooltip>
       </section>
       <dl>
         <dt>Popover open (bound)</dt>

@@ -48,6 +48,11 @@ export interface OverlayOptions {
   lightDismiss?: () => boolean;
   /** The host's `ElementInternals`, to mirror the open state as `:state(open)`. */
   internals?: ElementInternals;
+  /**
+   * `false` turns off focus return, for overlays that never take focus (a tooltip): its
+   * trigger keeps focus, and focus leaving the trigger must not be pulled back. Default `true`.
+   */
+  returnFocus?: boolean;
 }
 
 /** Open overlays, innermost last. Only the top one reacts to Escape. */
@@ -85,7 +90,7 @@ const isDialog = (el: HTMLElement): el is HTMLDialogElement => el.localName === 
  * - Escape and outside clicks: `popover="auto"` uses native light dismiss; dialogs and
  *   `popover="manual"` panels get a cancelable `ui-close` with `source: 'escape'`.
  * - On open it records the deeply focused element; on close it returns focus there if focus
- *   was inside the panel (or lost to `<body>`).
+ *   was inside the panel (or lost to `<body>`), unless `returnFocus` is `false`.
  * - Where CSS anchor positioning is missing, it loads `position-fallback` on first open.
  * - Document listeners exist only while the overlay is open, and are removed on disconnect.
  *
@@ -182,7 +187,11 @@ export class OverlayController implements ReactiveController {
   #open(panel: HTMLElement) {
     const active = deepActiveElement();
     this.#returnFocus =
-      active instanceof HTMLElement && active !== document.body ? active : undefined;
+      this.#options.returnFocus !== false &&
+      active instanceof HTMLElement &&
+      active !== document.body
+        ? active
+        : undefined;
     if (isDialog(panel)) {
       if (this.#options.modal?.() === false) panel.show();
       else panel.showModal();

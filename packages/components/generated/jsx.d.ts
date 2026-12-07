@@ -33,6 +33,7 @@ import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
 import type { tagKeyboard, UiTag, TagChangeDetail } from '../dist/tag/tag.js';
 import type { UiTextarea } from '../dist/textarea/textarea.js';
 import type { UiTheme } from '../dist/theme/theme.js';
+import type { OverlayCloseDetail, tooltipKeyboard, UiTooltip } from '../dist/tooltip/tooltip.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
 /**
@@ -1094,6 +1095,50 @@ export type UiThemeSolidJsProps = {
   'attr:data-ui-brand'?: UiTheme['brand'] | undefined;
   /** Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited. */
   'prop:brand'?: UiTheme['brand'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiTooltipProps = {
+  /** The tooltip text. The default slot takes text with markup instead. */
+  content?: UiTooltip['content'] | undefined;
+  /** Preferred side of the trigger: `block-start` (above, the default), `block-end`,
+`inline-start` or `inline-end`. It flips when there is no room. */
+  placement?: UiTooltip['placement'] | undefined;
+  /** Milliseconds the pointer rests on the trigger before the tooltip shows. Keyboard focus shows it at once. */
+  delay?: UiTooltip['delay'] | undefined;
+  /** Never shows the tooltip, and removes its description from the trigger. */
+  disabled?: UiTooltip['disabled'] | undefined;
+  /** Whether the tooltip is shown. Setting it from code shows or hides it without firing
+`ui-open`/`ui-close`. */
+  open?: UiTooltip['open'] | undefined;
+
+  /** The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code. */
+  'onui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code. */
+  'onui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+};
+
+export type UiTooltipSolidJsProps = {
+  /** The tooltip text. The default slot takes text with markup instead. */
+  'prop:content'?: UiTooltip['content'] | undefined;
+  /** Preferred side of the trigger: `block-start` (above, the default), `block-end`,
+`inline-start` or `inline-end`. It flips when there is no room. */
+  'prop:placement'?: UiTooltip['placement'] | undefined;
+  /** Milliseconds the pointer rests on the trigger before the tooltip shows. Keyboard focus shows it at once. */
+  'prop:delay'?: UiTooltip['delay'] | undefined;
+  /** Never shows the tooltip, and removes its description from the trigger. */
+  'prop:disabled'?: UiTooltip['disabled'] | undefined;
+  /** Whether the tooltip is shown. Setting it from code shows or hides it without firing
+`ui-open`/`ui-close`. */
+  'prop:open'?: UiTooltip['open'] | undefined;
+  /** The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code. */
+  'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2311,6 +2356,69 @@ export type CustomElements = {
    * - `(default)`: The content to theme.
    */
   'ui-theme': Partial<UiThemeProps & BaseProps<UiTheme> & BaseEvents>;
+
+  /**
+   * A short text that describes a control, shown next to it on hover and on keyboard focus. It
+   * adds a description to the trigger, never its name: an icon-only button still needs its own
+   * `label`.
+   *
+   * Put the control in the `trigger` slot and the text in `content` (or the default slot).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `content`: The tooltip text. The default slot takes text with markup instead.
+   * - `placement`: Preferred side of the trigger: `block-start` (above, the default), `block-end`,
+   * `inline-start` or `inline-end`. It flips when there is no room.
+   * - `delay`: Milliseconds the pointer rests on the trigger before the tooltip shows. Keyboard focus shows it at once.
+   * - `disabled`: Never shows the tooltip, and removes its description from the trigger.
+   * - `open`: Whether the tooltip is shown. Setting it from code shows or hides it without firing
+   * `ui-open`/`ui-close`.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code.
+   * - `ui-close`: The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The tooltip text, when it needs markup. Use the `content` attribute for plain text. No interactive content.
+   * - `trigger`: The control the tooltip describes, usually a button.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Shows the tooltip. Fires no event.
+   * - `hide() => void`: Hides the tooltip. Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-tooltip-max-width`: Maximum inline size. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-tooltip-bg`: Background. Defaults to `--ui-color-surface-inverse`. (default: `undefined`)
+   * - `--ui-tooltip-color`: Text colour. Defaults to `--ui-color-text-inverse`. (default: `undefined`)
+   * - `--ui-tooltip-radius`: Corner radius. Defaults to `--ui-radius-sm`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The tooltip (role `tooltip`), a popover in the top layer.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The tooltip is shown.
+   */
+  'ui-tooltip': Partial<UiTooltipProps & BaseProps<UiTooltip> & BaseEvents>;
 
   /**
    * Hides its content visually but keeps it for screen readers: extra context such as
@@ -3546,6 +3654,69 @@ export type CustomElementsSolidJs = {
   'ui-theme': Partial<UiThemeProps & UiThemeSolidJsProps & BaseProps<UiTheme> & BaseEvents>;
 
   /**
+   * A short text that describes a control, shown next to it on hover and on keyboard focus. It
+   * adds a description to the trigger, never its name: an icon-only button still needs its own
+   * `label`.
+   *
+   * Put the control in the `trigger` slot and the text in `content` (or the default slot).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `content`: The tooltip text. The default slot takes text with markup instead.
+   * - `placement`: Preferred side of the trigger: `block-start` (above, the default), `block-end`,
+   * `inline-start` or `inline-end`. It flips when there is no room.
+   * - `delay`: Milliseconds the pointer rests on the trigger before the tooltip shows. Keyboard focus shows it at once.
+   * - `disabled`: Never shows the tooltip, and removes its description from the trigger.
+   * - `open`: Whether the tooltip is shown. Setting it from code shows or hides it without firing
+   * `ui-open`/`ui-close`.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code.
+   * - `ui-close`: The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The tooltip text, when it needs markup. Use the `content` attribute for plain text. No interactive content.
+   * - `trigger`: The control the tooltip describes, usually a button.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Shows the tooltip. Fires no event.
+   * - `hide() => void`: Hides the tooltip. Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-tooltip-max-width`: Maximum inline size. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-tooltip-bg`: Background. Defaults to `--ui-color-surface-inverse`. (default: `undefined`)
+   * - `--ui-tooltip-color`: Text colour. Defaults to `--ui-color-text-inverse`. (default: `undefined`)
+   * - `--ui-tooltip-radius`: Corner radius. Defaults to `--ui-radius-sm`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The tooltip (role `tooltip`), a popover in the top layer.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The tooltip is shown.
+   */
+  'ui-tooltip': Partial<UiTooltipProps & UiTooltipSolidJsProps & BaseProps<UiTooltip> & BaseEvents>;
+
+  /**
    * Hides its content visually but keeps it for screen readers: extra context such as
    * "(opens in a new tab)", the name of an icon-only control, or a table caption that sighted
    * users get from the layout.
@@ -3695,6 +3866,14 @@ export type CustomCssProperties = {
   '--ui-textarea-border-color'?: string | undefined;
   /** Largest block size `resize="auto"` grows to before it scrolls. Defaults to `none`. */
   '--ui-textarea-max-height'?: string | undefined;
+  /** Maximum inline size. Defaults to `20rem`. */
+  '--ui-tooltip-max-width'?: string | undefined;
+  /** Background. Defaults to `--ui-color-surface-inverse`. */
+  '--ui-tooltip-bg'?: string | undefined;
+  /** Text colour. Defaults to `--ui-color-text-inverse`. */
+  '--ui-tooltip-color'?: string | undefined;
+  /** Corner radius. Defaults to `--ui-radius-sm`. */
+  '--ui-tooltip-radius'?: string | undefined;
 };
 
 declare module 'react' {

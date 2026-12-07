@@ -24,6 +24,7 @@ import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
 import type { UiTag as UiTagElement, TagChangeDetail } from '@heliumui/ui/tag';
 import type { UiTextarea as UiTextareaElement } from '@heliumui/ui/textarea';
 import type { UiTheme as UiThemeElement } from '@heliumui/ui/theme';
+import type { UiTooltip as UiTooltipElement } from '@heliumui/ui/tooltip';
 import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/visually-hidden';
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiCheckboxGroup } from './UiCheckboxGroup.js';
@@ -263,6 +264,15 @@ declare module 'vue' {
     >;
     /** Applies a colour theme, density and brand to everything inside it, for example a dark sidebar in a light app or a tenant's brand preview in an admin screen. Each property reflects to the attribute the token CSS selects on (`data-ui-theme`, `data-ui-density`, `data-ui-brand`), and the token custom properties inherit into every component below. In HTML, write those attributes: they work before the element is defined, and on the server. A brand id needs its CSS, from `createBrandTheme()` and `adoptTheme()` in `@heliumui/tokens/brand`. The element has no box of its own (`display: contents`), so it paints no background. Give the content a surface (`background: var(--ui-color-surface-default)`) where the theme differs from its surroundings. */
     'ui-theme': UiElementType<UiThemeElement, 'theme' | 'density' | 'brand', {}>;
+    /** A short text that describes a control, shown next to it on hover and on keyboard focus. It adds a description to the trigger, never its name: an icon-only button still needs its own `label`. Put the control in the `trigger` slot and the text in `content` (or the default slot). */
+    'ui-tooltip': UiElementType<
+      UiTooltipElement,
+      'content' | 'placement' | 'delay' | 'disabled' | 'open',
+      {
+        'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiTooltipElement };
+        'ui-open': CustomEvent<void> & { currentTarget: UiTooltipElement };
+      }
+    >;
     /** Hides its content visually but keeps it for screen readers: extra context such as "(opens in a new tab)", the name of an icon-only control, or a table caption that sighted users get from the layout. Content that receives focus, such as a skip link, becomes visible while it has focus, so keyboard users can see where they are. */
     'ui-visually-hidden': UiElementType<UiVisuallyHiddenElement, never, {}>;
   }

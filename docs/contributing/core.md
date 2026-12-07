@@ -81,7 +81,7 @@ How each overlay type closes:
 Decisions:
 
 - **Light dismiss of `popover="auto"` cannot be cancelled.** `beforetoggle` is not cancelable when closing, so by the time the controller knows, the browser is already hiding the panel. Components that need a cancelable Escape use `popover="manual"` or a dialog.
-- **Focus return** happens when focus was inside the panel (flat tree, so slotted content counts) or lost to `<body>`. After an outside click focus stays where the user clicked. `<body>` is never recorded as the return target.
+- **Focus return** happens when focus was inside the panel (flat tree, so slotted content counts) or lost to `<body>`. After an outside click focus stays where the user clicked. `<body>` is never recorded as the return target. `returnFocus: false` turns it off for overlays that never take focus (`ui-tooltip`, P1-22): otherwise a tooltip closing on `focusout`, while focus is briefly on `<body>`, would pull focus back to its trigger.
 - **Nesting:** a module-level stack of open controllers makes Escape close only the innermost overlay. Nested `popover="auto"` panels rely on the browser's popover ancestry: closing a parent closes children, and each child's controller fires its own `ui-close`.
 - **`closedby="any"` is not set** on dialogs. It would make backdrop clicks close natively, without a cancelable `ui-close`.
 - **Positioning:** if `CSS.supports('anchor-name: --a')` is false and an `anchor` is given, the first open runs `import('./position-fallback.js')`. The result is ignored if the panel closed meanwhile.

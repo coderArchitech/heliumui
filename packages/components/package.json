@@ -186,6 +186,14 @@
       "types": "./dist/theme/theme.d.ts",
       "default": "./dist/theme/theme.js"
     },
+    "./tooltip": {
+      "types": "./dist/tooltip/define.d.ts",
+      "default": "./dist/tooltip/define.js"
+    },
+    "./tooltip/class": {
+      "types": "./dist/tooltip/tooltip.d.ts",
+      "default": "./dist/tooltip/tooltip.js"
+    },
     "./visually-hidden": {
       "types": "./dist/visually-hidden/define.d.ts",
       "default": "./dist/visually-hidden/define.js"

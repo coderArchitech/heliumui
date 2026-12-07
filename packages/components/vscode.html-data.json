@@ -1176,6 +1176,51 @@
       "references": []
     },
     {
+      "name": "ui-tooltip",
+      "description": "A short text that describes a control, shown next to it on hover and on keyboard focus. It\nadds a description to the trigger, never its name: an icon-only button still needs its own\n`label`.\n\nPut the control in the `trigger` slot and the text in `content` (or the default slot).\n---\n\n\n### **Events:**\n - **ui-open** - The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code.\n- **ui-close** - The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Shows the tooltip. Fires no event.\n- **hide(): _void_** - Hides the tooltip. Fires no event.\n\n### **Slots:**\n - _default_ - The tooltip text, when it needs markup. Use the `content` attribute for plain text. No interactive content.\n- **trigger** - The control the tooltip describes, usually a button.\n\n### **CSS Properties:**\n - **--ui-tooltip-max-width** - Maximum inline size. Defaults to `20rem`. _(default: undefined)_\n- **--ui-tooltip-bg** - Background. Defaults to `--ui-color-surface-inverse`. _(default: undefined)_\n- **--ui-tooltip-color** - Text colour. Defaults to `--ui-color-text-inverse`. _(default: undefined)_\n- **--ui-tooltip-radius** - Corner radius. Defaults to `--ui-radius-sm`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The tooltip (role `tooltip`), a popover in the top layer.",
+      "attributes": [
+        {
+          "name": "content",
+          "description": "The tooltip text. The default slot takes text with markup instead.",
+          "values": []
+        },
+        {
+          "name": "placement",
+          "description": "Preferred side of the trigger: `block-start` (above, the default), `block-end`,\n`inline-start` or `inline-end`. It flips when there is no room.",
+          "values": [
+            {
+              "name": "block-end"
+            },
+            {
+              "name": "block-start"
+            },
+            {
+              "name": "inline-end"
+            },
+            {
+              "name": "inline-start"
+            }
+          ]
+        },
+        {
+          "name": "delay",
+          "description": "Milliseconds the pointer rests on the trigger before the tooltip shows. Keyboard focus shows it at once.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Never shows the tooltip, and removes its description from the trigger.",
+          "values": []
+        },
+        {
+          "name": "open",
+          "description": "Whether the tooltip is shown. Setting it from code shows or hides it without firing\n`ui-open`/`ui-close`.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-visually-hidden",
       "description": "Hides its content visually but keeps it for screen readers: extra context such as\n\"(opens in a new tab)\", the name of an icon-only control, or a table caption that sighted\nusers get from the layout.\n\nContent that receives focus, such as a skip link, becomes visible while it has focus, so\nkeyboard users can see where they are.\n---\n\n\n### **Slots:**\n - _default_ - The content for screen readers.",
       "attributes": [],

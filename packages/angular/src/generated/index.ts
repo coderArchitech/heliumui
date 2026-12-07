@@ -23,6 +23,7 @@ import { UiSwitchComponent } from './switch';
 import { UiTagComponent } from './tag';
 import { UiTextareaComponent } from './textarea';
 import { UiThemeComponent } from './theme';
+import { UiTooltipComponent } from './tooltip';
 import { UiVisuallyHiddenComponent } from './visually-hidden';
 import {
   UiBooleanValueAccessor,
@@ -55,6 +56,7 @@ export { UiSwitchComponent } from './switch';
 export { UiTagComponent } from './tag';
 export { UiTextareaComponent } from './textarea';
 export { UiThemeComponent } from './theme';
+export { UiTooltipComponent } from './tooltip';
 export { UiVisuallyHiddenComponent } from './visually-hidden';
 export {
   UiBooleanValueAccessor,
@@ -89,6 +91,7 @@ export const UI_COMPONENTS = [
   UiTagComponent,
   UiTextareaComponent,
   UiThemeComponent,
+  UiTooltipComponent,
   UiVisuallyHiddenComponent,
 ] as const;
 

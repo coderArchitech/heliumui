@@ -4,26 +4,13 @@ import type { KeyboardMap } from '@heliumui/core';
 import { HasSlotController } from '@heliumui/core/has-slot';
 import { OverlayController, type OverlayOptions, type Placement } from '@heliumui/core/overlay';
 
+import { ariaTarget } from './aria-target.js';
 import styles from './popover.styles.js';
 
 export type { OverlayCloseDetail } from '@heliumui/core/overlay';
 
 /** Where the panel opens relative to the trigger, in logical terms (TDD §11). */
 export type PopoverPlacement = Placement;
-
-/**
- * The element that carries the trigger's ARIA state: the trigger itself, or the native control
- * a `ui-*` trigger renders in its own shadow root (`part="control"`, for example the
- * `<button>` of `ui-button`), which is the element that takes focus and that screen readers
- * read. Waits for a custom element trigger to be defined and rendered.
- */
-async function ariaTarget(trigger: HTMLElement): Promise<Element> {
-  if (trigger.localName.includes('-')) {
-    await customElements.whenDefined(trigger.localName);
-    await (trigger as { updateComplete?: Promise<unknown> }).updateComplete;
-  }
-  return trigger.shadowRoot?.querySelector('[part~="control"]') ?? trigger;
-}
 
 /**
  * Keyboard support. Opening and closing from the trigger come from the trigger itself (a

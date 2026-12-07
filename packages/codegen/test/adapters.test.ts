@@ -262,6 +262,21 @@ describe('Vue (v-model wrappers and template types)', () => {
     expect(input).toContain('onChange: (event: Event) => {');
   });
 
+  test('imports a type that several components export only once', async () => {
+    const m = structuredClone(manifest);
+    for (const d of m.modules.flatMap((mod) => mod.declarations ?? []) as ElementDoc[]) {
+      d.events = [...(d.events ?? []), { name: 'ui-close', type: { text: 'CustomEvent<Shared>' } }];
+    }
+    const index = (await adapter('vue', m))['generated/index.ts']!;
+    expect(index.match(/\bShared\b(?=[^\n]*from)/g)).toHaveLength(1);
+    expect(index).toContain(
+      "'ui-close': CustomEvent<Shared> & { currentTarget: UiFixtureBadgeElement }",
+    );
+    expect(index).toContain(
+      "'ui-close': CustomEvent<Shared> & { currentTarget: UiFixtureInputElement }",
+    );
+  });
+
   test('with no components the barrel is still a module', async () => {
     expect((await adapter('vue', empty))['generated/index.ts']).toContain('export {};');
   });

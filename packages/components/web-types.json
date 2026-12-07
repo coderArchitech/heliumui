@@ -2822,6 +2822,120 @@
           }
         },
         {
+          "name": "ui-tooltip",
+          "description": "A short text that describes a control, shown next to it on hover and on keyboard focus. It\nadds a description to the trigger, never its name: an icon-only button still needs its own\n`label`.\n\nPut the control in the `trigger` slot and the text in `content` (or the default slot).\n\n---\n\n\n### **Events:**\n - **ui-open** - The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code.\n- **ui-close** - The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Shows the tooltip. Fires no event.\n- **hide(): _void_** - Hides the tooltip. Fires no event.\n\n### **Slots:**\n - _default_ - The tooltip text, when it needs markup. Use the `content` attribute for plain text. No interactive content.\n- **trigger** - The control the tooltip describes, usually a button.\n\n### **CSS Properties:**\n - **--ui-tooltip-max-width** - Maximum inline size. Defaults to `20rem`. _(default: undefined)_\n- **--ui-tooltip-bg** - Background. Defaults to `--ui-color-surface-inverse`. _(default: undefined)_\n- **--ui-tooltip-color** - Text colour. Defaults to `--ui-color-text-inverse`. _(default: undefined)_\n- **--ui-tooltip-radius** - Corner radius. Defaults to `--ui-radius-sm`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The tooltip (role `tooltip`), a popover in the top layer.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "content",
+              "description": "The tooltip text. The default slot takes text with markup instead.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "placement",
+              "description": "Preferred side of the trigger: `block-start` (above, the default), `block-end`,\n`inline-start` or `inline-end`. It flips when there is no room.",
+              "value": {
+                "type": "'block-end' | 'block-start' | 'inline-end' | 'inline-start'",
+                "default": "'block-start'"
+              }
+            },
+            {
+              "name": "delay",
+              "description": "Milliseconds the pointer rests on the trigger before the tooltip shows. Keyboard focus shows it at once.",
+              "value": {
+                "type": "number",
+                "default": "500"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Never shows the tooltip, and removes its description from the trigger.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Whether the tooltip is shown. Setting it from code shows or hides it without firing\n`ui-open`/`ui-close`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The tooltip text, when it needs markup. Use the `content` attribute for plain text. No interactive content."
+            },
+            {
+              "name": "trigger",
+              "description": "The control the tooltip describes, usually a button."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-open",
+              "type": "CustomEvent<void>",
+              "description": "The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code."
+            },
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<OverlayCloseDetail>",
+              "description": "The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "content",
+                "description": "The tooltip text. The default slot takes text with markup instead.",
+                "type": "string"
+              },
+              {
+                "name": "placement",
+                "description": "Preferred side of the trigger: `block-start` (above, the default), `block-end`,\n`inline-start` or `inline-end`. It flips when there is no room.",
+                "type": "'block-end' | 'block-start' | 'inline-end' | 'inline-start'"
+              },
+              {
+                "name": "delay",
+                "description": "Milliseconds the pointer rests on the trigger before the tooltip shows. Keyboard focus shows it at once.",
+                "type": "number"
+              },
+              {
+                "name": "disabled",
+                "description": "Never shows the tooltip, and removes its description from the trigger.",
+                "type": "boolean"
+              },
+              {
+                "name": "open",
+                "description": "Whether the tooltip is shown. Setting it from code shows or hides it without firing\n`ui-open`/`ui-close`.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-open",
+                "type": "CustomEvent<void>",
+                "description": "The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code."
+              },
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<OverlayCloseDetail>",
+                "description": "The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiTooltip",
+            "module": "@heliumui/ui/tooltip"
+          }
+        },
+        {
           "name": "ui-visually-hidden",
           "description": "Hides its content visually but keeps it for screen readers: extra context such as\n\"(opens in a new tab)\", the name of an icon-only control, or a table caption that sighted\nusers get from the layout.\n\nContent that receives focus, such as a skip link, becomes visible while it has focus, so\nkeyboard users can see where they are.\n\n---\n\n\n### **Slots:**\n - _default_ - The content for screen readers.",
           "doc-url": "",
@@ -3105,6 +3219,22 @@
         {
           "name": "--ui-textarea-max-height",
           "description": "Largest block size `resize=\"auto\"` grows to before it scrolls. Defaults to `none`."
+        },
+        {
+          "name": "--ui-tooltip-max-width",
+          "description": "Maximum inline size. Defaults to `20rem`."
+        },
+        {
+          "name": "--ui-tooltip-bg",
+          "description": "Background. Defaults to `--ui-color-surface-inverse`."
+        },
+        {
+          "name": "--ui-tooltip-color",
+          "description": "Text colour. Defaults to `--ui-color-text-inverse`."
+        },
+        {
+          "name": "--ui-tooltip-radius",
+          "description": "Corner radius. Defaults to `--ui-radius-sm`."
         }
       ],
       "pseudo-elements": [
@@ -3367,6 +3497,10 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(panel)",
+          "description": "The tooltip (role `tooltip`), a popover in the top layer."
         }
       ]
     }

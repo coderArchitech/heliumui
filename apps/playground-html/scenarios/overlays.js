@@ -24,6 +24,9 @@ popover.addEventListener('ui-close', (event) => {
   out('popover-open').textContent = 'false';
   log(`ui-close:${event.detail.source}`);
 });
+const tooltip = $('ui-tooltip');
+tooltip.addEventListener('ui-open', () => log('tooltip-open'));
+tooltip.addEventListener('ui-close', (event) => log(`tooltip-close:${event.detail.source}`));
 $('[data-action="apply"]').addEventListener('click', () => {
   popover.open = false;
   sync();

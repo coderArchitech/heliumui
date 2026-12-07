@@ -25,6 +25,7 @@ import type { UiSwitch } from '../dist/switch/switch.js';
 import type { UiTag } from '../dist/tag/tag.js';
 import type { UiTextarea } from '../dist/textarea/textarea.js';
 import type { UiTheme } from '../dist/theme/theme.js';
+import type { UiTooltip } from '../dist/tooltip/tooltip.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
 declare module 'svelte/elements' {
@@ -406,6 +407,26 @@ declare module 'svelte/elements' {
       'data-ui-density'?: UiTheme['density'] | null;
       /** Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited. */
       'data-ui-brand'?: UiTheme['brand'] | null;
+    };
+    'ui-tooltip': HTMLAttributes<UiTooltip> & {
+      /** The tooltip text. The default slot takes text with markup instead. */
+      content?: UiTooltip['content'] | null;
+      /** Preferred side of the trigger: `block-start` (above, the default), `block-end`,
+      `inline-start` or `inline-end`. It flips when there is no room. */
+      placement?: UiTooltip['placement'] | null;
+      /** Milliseconds the pointer rests on the trigger before the tooltip shows. Keyboard focus shows it at once. */
+      delay?: UiTooltip['delay'] | null;
+      /** Never shows the tooltip, and removes its description from the trigger. */
+      disabled?: UiTooltip['disabled'] | null;
+      /** Whether the tooltip is shown. Setting it from code shows or hides it without firing
+      `ui-open`/`ui-close`. */
+      open?: UiTooltip['open'] | null;
+      /** The tooltip showed because the user hovered or focused the trigger. Not fired when `open` is set from code. */
+      'onui-open'?: (event: CustomEvent<void> & { currentTarget: UiTooltip }) => void;
+      /** The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code. */
+      'onui-close'?: (
+        event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiTooltip },
+      ) => void;
     };
     'ui-visually-hidden': HTMLAttributes<UiVisuallyHidden> & {};
   }

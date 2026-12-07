@@ -326,6 +326,26 @@
       "name": "--ui-textarea-max-height",
       "description": "Largest block size `resize=\"auto\"` grows to before it scrolls. Defaults to `none`.",
       "values": []
+    },
+    {
+      "name": "--ui-tooltip-max-width",
+      "description": "Maximum inline size. Defaults to `20rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tooltip-bg",
+      "description": "Background. Defaults to `--ui-color-surface-inverse`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tooltip-color",
+      "description": "Text colour. Defaults to `--ui-color-text-inverse`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tooltip-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-sm`.",
+      "values": []
     }
   ],
   "pseudoElements": [
@@ -588,6 +608,10 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The tooltip (role `tooltip`), a popover in the top layer."
     }
   ]
 }

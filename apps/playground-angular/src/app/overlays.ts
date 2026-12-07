@@ -4,7 +4,8 @@ import type { OverlayCloseDetail } from '@heliumui/ui/popover';
 
 /**
  * Scenario `/scenarios/overlays` (e2e/README.md): `ui-popover` with `[open]` bound to a signal
- * that its `(uiOpen)`/`(uiClose)` outputs and two buttons set, with every user event logged.
+ * that its `(uiOpen)`/`(uiClose)` outputs and two buttons set, and `ui-tooltip` on a button,
+ * with every user event logged.
  * OnPush, zoneless and with Zone.js.
  */
 @Component({
@@ -26,6 +27,13 @@ import type { OverlayCloseDetail } from '@heliumui/ui/popover';
         <ui-button type="button" (click)="open.set(false)">Apply</ui-button>
       </ui-popover>
       <ui-button type="button" (click)="open.set(true)">Open from code</ui-button>
+      <ui-tooltip
+        content="Download the table as CSV"
+        (uiOpen)="log('tooltip-open')"
+        (uiClose)="log('tooltip-close:' + $event.detail.source)"
+      >
+        <ui-button slot="trigger">Export</ui-button>
+      </ui-tooltip>
     </section>
     <dl>
       <dt>Popover open (bound)</dt>

@@ -1,12 +1,13 @@
 <script setup lang="ts">
 // Scenario `/scenarios/overlays` (e2e/README.md): `ui-popover` used natively (no wrapper: it has
 // no v-model), `:open` bound to a ref that its `@ui-open`/`@ui-close` events and two buttons
-// set, with every user event logged. Shared by the Vite and Nuxt builds.
+// set, and `ui-tooltip` on a button, with every user event logged. Shared by the Vite and Nuxt builds.
 import { ref, version } from 'vue';
 import type { OverlayCloseDetail } from '@heliumui/ui/popover';
 // Elements without a wrapper are used natively; import them to define them.
 import '@heliumui/ui/button';
 import '@heliumui/ui/popover';
+import '@heliumui/ui/tooltip';
 
 const open = ref(false);
 const events = ref<string[]>([]);
@@ -21,6 +22,9 @@ function onClose(event: Event) {
   open.value = false;
   log(`ui-close:${(event as CustomEvent<OverlayCloseDetail>).detail.source}`);
 }
+
+const onTooltipClose = (event: Event) =>
+  log(`tooltip-close:${(event as CustomEvent<OverlayCloseDetail>).detail.source}`);
 </script>
 
 <template>
@@ -33,6 +37,13 @@ function onClose(event: Event) {
       <ui-button type="button" @click="open = false">Apply</ui-button>
     </ui-popover>
     <ui-button type="button" @click="open = true">Open from code</ui-button>
+    <ui-tooltip
+      content="Download the table as CSV"
+      @ui-open="log('tooltip-open')"
+      @ui-close="onTooltipClose"
+    >
+      <ui-button slot="trigger">Export</ui-button>
+    </ui-tooltip>
   </section>
   <dl>
     <dt>Popover open (bound)</dt>

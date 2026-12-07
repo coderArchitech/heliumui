@@ -87,11 +87,14 @@ export function vueAdapter(ctx: AdapterContext): AdapterFile[] {
 
   let index = `// ${HEADER}\n`;
   if (ctx.components.length) index += "import type { UiElementType } from '../src/types.js';\n";
+  // Components may re-export one shared type (`OverlayCloseDetail` from both `ui-popover` and
+  // `ui-tooltip`); import each name once, from the first component that exports it.
+  const imported = new Set<string>();
   for (const c of ctx.components) {
     const types = referencedTypes(
       c,
       eventsOf(c).map((e) => e.type),
-    );
+    ).filter((type) => !imported.has(type) && !!imported.add(type));
     index += `import type { ${[`${c.className} as ${c.className}Element`, ...types].join(', ')} } from '${entryOf(ctx, c)}';\n`;
   }
   for (const c of models) {
