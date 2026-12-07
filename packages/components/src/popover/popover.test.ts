@@ -359,61 +359,12 @@ describe('ui-popover', () => {
       return { a, p, debug };
     }
 
-    // TEMPORARY: what Firefox does with RTL panels over time and under variations.
-    async function probe(): Promise<string> {
-      const el = await fixture<UiPopover>(html`
-        <ui-popover label="Info" dir="rtl" style="margin: 200px 300px">
-          <button slot="trigger">Info</button>
-          <p style="margin: 0">Details</p>
-        </ui-popover>
-      `);
-      const panel = part(el, 'panel');
-      const x = () => Math.round(panel.getBoundingClientRect().left);
-      const frames = () =>
-        new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const out: Record<string, unknown> = {
-        anchorX: Math.round(el.querySelector('button')!.getBoundingClientRect().left),
-        supports: CSS.supports('position-area: span-left bottom'),
-      };
-      el.show();
-      out.sync = x();
-      await el.updateComplete;
-      await frames();
-      out.afterFrames = x();
-      el.hide();
-      await frames();
-      el.show();
-      await frames();
-      out.reopen = x();
-      panel.style.inset = '0 0 auto auto';
-      await frames();
-      out.inlineInset = x();
-      panel.style.justifySelf = 'end';
-      panel.style.inset = '0';
-      await frames();
-      out.justifyEnd = x();
-      panel.style.setProperty('position-area', 'left');
-      panel.style.justifySelf = 'right';
-      await frames();
-      out.singleLeftRight = x();
-      panel.style.cssText =
-        'position-area: none; inset: auto; right: anchor(right); top: anchor(bottom); left: auto';
-      await frames();
-      out.anchorFn = x();
-      panel.style.cssText = 'direction: ltr';
-      await frames();
-      out.ltrPanel = x();
-      return JSON.stringify(out);
-    }
-
     test('block-end opens below the trigger, aligned to its start (right in RTL)', async () => {
       const { a, p } = await placed('block-end');
       expect(p.top).toBeGreaterThanOrEqual(a.bottom);
       expect(Math.round(p.left)).toBe(Math.round(a.left));
       const rtl = await placed('block-end', 'rtl');
-      expect(Math.round(rtl.p.right), rtl.debug + ' PROBE ' + (await probe())).toBe(
-        Math.round(rtl.a.right),
-      );
+      expect(Math.round(rtl.p.right), rtl.debug).toBe(Math.round(rtl.a.right));
     });
 
     test('block-start opens above the trigger', async () => {

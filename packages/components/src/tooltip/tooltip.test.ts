@@ -323,8 +323,19 @@ describe('ui-tooltip', () => {
       const panel = part(rtl.el, 'panel').getBoundingClientRect();
       const anchor = rtl.trigger.getBoundingClientRect();
       expect(Math.round(panel.right)).toBeLessThanOrEqual(Math.round(anchor.left));
-      // Next to the trigger, not just somewhere before it.
-      expect(panel.right).toBeGreaterThan(anchor.left - 20);
+      // Next to the trigger (a 4px gap), not just somewhere before it.
+      expect(panel.right).toBeGreaterThan(anchor.left - 8);
+    });
+
+    test('stays centred on the trigger under dir="rtl"', async () => {
+      const { el, trigger } = await tooltip();
+      el.dir = 'rtl';
+      el.show();
+      await el.updateComplete;
+      const a = trigger.getBoundingClientRect();
+      const p = part(el, 'panel').getBoundingClientRect();
+      expect(p.bottom).toBeLessThanOrEqual(a.top);
+      expect(Math.abs((p.left + p.right) / 2 - (a.left + a.right) / 2)).toBeLessThan(1);
     });
   });
 
