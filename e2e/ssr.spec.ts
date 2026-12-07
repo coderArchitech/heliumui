@@ -22,6 +22,7 @@ test('server-renders the settings form and hydrates it', async ({ page, request 
   expect(html).toContain('<ui-textarea');
   expect(html).toContain('<ui-checkbox-group');
   expect(html).toContain('<ui-switch');
+  expect(html).toContain('<ui-radio-group');
   await page.goto('/scenarios/settings-form');
   await page.getByRole('checkbox', { name: 'Events' }).check();
   await expect(page.getByTestId('topics-value')).toHaveText('events');

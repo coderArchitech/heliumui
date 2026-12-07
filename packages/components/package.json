@@ -114,6 +114,14 @@
       "types": "./dist/progress/progress.d.ts",
       "default": "./dist/progress/progress.js"
     },
+    "./radio-group": {
+      "types": "./dist/radio-group/define.d.ts",
+      "default": "./dist/radio-group/define.js"
+    },
+    "./radio-group/class": {
+      "types": "./dist/radio-group/radio-group.d.ts",
+      "default": "./dist/radio-group/radio-group.js"
+    },
     "./spinner": {
       "types": "./dist/spinner/define.d.ts",
       "default": "./dist/spinner/define.js"

@@ -65,6 +65,7 @@ The autoloader loads `cdn/components/<name>.js` the first time a tag appears. `<
 | `<ui-icon-button>` | experimental | `label` (required), `icon`, `variant` (`ghost` default, `secondary`, `primary`, `danger`), `size`, `disabled` | native `click` | default (icon), `label` | 1.19 kB (+ the icon module, counted in `ui-icon`) |
 | `<ui-link>` | experimental | `href`, `target`, `rel`, `variant` (`inline` default, `standalone`), `external` | native `click` | default | 875 B |
 | `<ui-progress>` | experimental | `value` (unset: indeterminate), `max` (100), `label` | – | `label` | 968 B |
+| `<ui-radio-group>`, `<ui-radio>` | experimental | group: `label`, `hint`, `orientation` (`vertical`, `horizontal`), `value` (initial choice), `name`, `disabled`, `required`, `readonly`; radio: `label`, `value`, `disabled` | `input`, `change` (group) | group: default (the radios), `label`, `hint`; radio: `label` | 2.24 kB (both) |
 | `<ui-spinner>` | experimental | `size` (`sm`, `md` default, `lg`), `label` (default: translated "Loading") | – | – | 468 B |
 | `<ui-stack>` | experimental | `direction` (`column` default, `row`), `gap` (`none`, `sm`, `md` default, `lg`), `wrap`, `align`, `justify` | – | default | 457 B |
 | `<ui-switch>` | experimental | `label`, `hint`, `size`, `checked`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.79 kB |

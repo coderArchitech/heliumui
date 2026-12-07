@@ -198,6 +198,21 @@
       "values": []
     },
     {
+      "name": "--ui-radio-group-gap",
+      "description": "Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row).",
+      "values": []
+    },
+    {
+      "name": "--ui-radio-size",
+      "description": "Size of the circle. Defaults to `--ui-icon-size-md`.",
+      "values": []
+    },
+    {
+      "name": "--ui-radio-checked-bg",
+      "description": "Circle colour when checked. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
       "name": "--ui-spinner-color",
       "description": "Colour of the arc. Defaults to the text colour (`currentColor`).",
       "values": []
@@ -404,6 +419,34 @@
     {
       "name": "::part(control)",
       "description": "The track, which has the `progressbar` role."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The group label."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The box around the radios."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The circle."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The dot inside the circle, shown when checked."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The label text."
     },
     {
       "name": "::part(control)",

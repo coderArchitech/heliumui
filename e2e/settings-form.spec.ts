@@ -1,6 +1,7 @@
 // The settings form scenario through each adapter: ui-textarea (React controlled, Angular
 // Reactive Forms through UiTextValueAccessor, Vue v-model), ui-checkbox-group (Angular
-// UiMultiValueAccessor), ui-switch (Angular ngModel), plain listeners in HTML. Value binding
+// UiMultiValueAccessor), ui-switch (Angular ngModel), ui-radio-group (Angular
+// UiSelectValueAccessor, Vue v-model, React controlled), plain listeners in HTML. Value binding
 // both ways, events only on user input, validation, FormData on submit and form reset.
 import { expect, test } from './fixtures.ts';
 
@@ -80,19 +81,65 @@ test.describe('ui-switch in a form', () => {
   });
 });
 
+test.describe('ui-radio-group in a form', () => {
+  test('updates framework state when the user picks an option', async ({ settings }) => {
+    await settings.planOption('Pro').click();
+    await expect(settings.planOption('Pro')).toBeChecked();
+    await expect(settings.out('plan-value')).toHaveText('pro');
+    await expect(settings.out('event-log')).toHaveText('change:plan');
+    await settings.planOption('Pro').click(); // already checked: no event
+    await expect(settings.out('event-log')).toHaveText('change:plan');
+  });
+
+  test('moves and checks with the arrow keys, one tab stop', async ({ settings }) => {
+    await settings.planOption('Free').focus();
+    await settings.page.keyboard.press('Space');
+    await expect(settings.out('plan-value')).toHaveText('free');
+    await settings.page.keyboard.press('ArrowDown');
+    await expect(settings.planOption('Pro')).toBeFocused();
+    await expect(settings.out('plan-value')).toHaveText('pro');
+    await settings.page.keyboard.press('ArrowUp');
+    await settings.page.keyboard.press('ArrowUp');
+    await expect(settings.planOption('Team')).toBeChecked(); // wraps
+    await expect(settings.out('plan-value')).toHaveText('team');
+    await settings.page.keyboard.press('Tab');
+    await expect(settings.submit).toBeFocused(); // left the group in one step
+    await expect(settings.out('event-log')).toHaveText(
+      'change:plan change:plan change:plan change:plan',
+    );
+  });
+
+  test('takes a value set from code without firing events', async ({ settings }) => {
+    await settings.fill.click();
+    await expect(settings.planOption('Pro')).toBeChecked();
+    await expect(settings.planOption('Free')).not.toBeChecked();
+    await expect(settings.out('plan-value')).toHaveText('pro');
+    await expect(settings.out('event-log')).toBeEmpty();
+  });
+
+  test('is required: invalid until an option is picked', async ({ settings }) => {
+    await expect(settings.plan).not.toHaveAttribute('aria-invalid');
+    await settings.submit.click();
+    await expect(settings.plan).toHaveAttribute('aria-invalid', 'true');
+    await settings.planOption('Team').click();
+    await expect(settings.plan).not.toHaveAttribute('aria-invalid');
+  });
+});
+
 test.describe('settings form', () => {
   test('submits every control in FormData', async ({ settings }) => {
     await settings.bio.fill('Hello there');
     await settings.topic('News').check();
     await settings.topic('Offers').check();
+    await settings.planOption('Team').click();
     await settings.submit.click();
     await expect(settings.out('form-result')).toHaveText(
-      'bio=Hello+there&topics=news&topics=offers&alerts=on',
+      'bio=Hello+there&topics=news&topics=offers&alerts=on&plan=team',
     );
     await settings.alerts.uncheck();
     await settings.submit.click();
     await expect(settings.out('form-result')).toHaveText(
-      'bio=Hello+there&topics=news&topics=offers',
+      'bio=Hello+there&topics=news&topics=offers&plan=team',
     );
   });
 
@@ -100,7 +147,7 @@ test.describe('settings form', () => {
     await settings.fill.click();
     await settings.submit.click();
     await expect(settings.out('form-result')).toHaveText(
-      'bio=Hello+from+code&topics=events&topics=offers',
+      'bio=Hello+from+code&topics=events&topics=offers&plan=pro',
     );
   });
 
@@ -109,20 +156,28 @@ test.describe('settings form', () => {
     await settings.bio.fill('Hello there');
     await settings.topic('Events').check();
     await settings.alerts.uncheck();
+    await settings.planOption('Pro').click();
     await expect(settings.out('alerts-value')).toHaveText('false');
+    await expect(settings.out('plan-value')).toHaveText('pro');
     await settings.reset.click();
     await expect(settings.bio).toHaveValue('');
     await expect(settings.topic('Events')).not.toBeChecked();
     await expect(settings.alerts).toBeChecked();
+    await expect(settings.planOption('Pro')).not.toBeChecked();
     await expect(settings.out('bio-value')).toBeEmpty();
     await expect(settings.out('topics-value')).toBeEmpty();
     await expect(settings.out('alerts-value')).toHaveText('true');
+    await expect(settings.out('plan-value')).toBeEmpty();
     await expect(settings.bio).toHaveAttribute('aria-invalid', 'false');
     await expect(settings.topics).not.toHaveAttribute('data-user-invalid');
+    await expect(settings.plan).not.toHaveAttribute('aria-invalid');
     // The reset state is what the form submits.
     await settings.bio.fill('Hello again');
     await settings.topic('News').check();
+    await settings.planOption('Free').click();
     await settings.submit.click();
-    await expect(settings.out('form-result')).toHaveText('bio=Hello+again&topics=news&alerts=on');
+    await expect(settings.out('form-result')).toHaveText(
+      'bio=Hello+again&topics=news&alerts=on&plan=free',
+    );
   });
 });

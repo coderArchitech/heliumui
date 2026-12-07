@@ -48,7 +48,7 @@ Use `ui-checkbox-group` when people may pick several options from a short list (
 
 - **Role:** `group`, rendered in the shadow root around the slotted checkboxes, so they are its children in the accessibility tree. Each checkbox keeps its own `checkbox` role and name.
 - **Labelling:** the `label` attribute or `label` slot names the group (`aria-labelledby` inside the shadow root); the hint and the error describe it. A missing label logs a development warning.
-- **Validation:** the error shows after focus leaves the group or a submit attempt, in a polite live region that is part of the group's description. The message comes from the browser ("Please select an item in the list.") unless `setCustomValidity()` sets one.
+- **Validation:** the error shows after focus leaves the group or a submit attempt, in a polite live region that is part of the group's description. The message for a missing choice is "Select at least one option." (translation key `selectAtLeastOne`); `setCustomValidity()` sets another.
 - **Keyboard:** <KeyboardTable tag="ui-checkbox-group" />
 - **Screen readers:** entering the group reads "Notify me by, group", then each checkbox. The required marker is hidden from assistive technology; say "at least one" in the label or hint when it matters.
 

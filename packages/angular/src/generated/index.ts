@@ -11,6 +11,8 @@ import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
 import { UiLinkComponent } from './link';
 import { UiProgressComponent } from './progress';
+import { UiRadioComponent } from './radio';
+import { UiRadioGroupComponent } from './radio-group';
 import { UiSpinnerComponent } from './spinner';
 import { UiStackComponent } from './stack';
 import { UiSwitchComponent } from './switch';
@@ -21,6 +23,7 @@ import { UiVisuallyHiddenComponent } from './visually-hidden';
 import {
   UiBooleanValueAccessor,
   UiMultiValueAccessor,
+  UiSelectValueAccessor,
   UiTextValueAccessor,
 } from './value-accessors';
 
@@ -36,6 +39,8 @@ export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
 export { UiLinkComponent } from './link';
 export { UiProgressComponent } from './progress';
+export { UiRadioComponent } from './radio';
+export { UiRadioGroupComponent } from './radio-group';
 export { UiSpinnerComponent } from './spinner';
 export { UiStackComponent } from './stack';
 export { UiSwitchComponent } from './switch';
@@ -46,6 +51,7 @@ export { UiVisuallyHiddenComponent } from './visually-hidden';
 export {
   UiBooleanValueAccessor,
   UiMultiValueAccessor,
+  UiSelectValueAccessor,
   UiTextValueAccessor,
 } from './value-accessors';
 
@@ -63,6 +69,8 @@ export const UI_COMPONENTS = [
   UiInputComponent,
   UiLinkComponent,
   UiProgressComponent,
+  UiRadioComponent,
+  UiRadioGroupComponent,
   UiSpinnerComponent,
   UiStackComponent,
   UiSwitchComponent,
@@ -76,5 +84,6 @@ export const UI_COMPONENTS = [
 export const UI_VALUE_ACCESSORS = [
   UiBooleanValueAccessor,
   UiMultiValueAccessor,
+  UiSelectValueAccessor,
   UiTextValueAccessor,
 ] as const;

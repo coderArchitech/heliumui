@@ -46,7 +46,7 @@ export declare abstract class FormAssociatedElement {
   /** The control's validity state. */
   readonly validity: ValidityState;
   /** The browser's (or the custom) validation message. Empty when valid. */
-  readonly validationMessage: string;
+  get validationMessage(): string;
   /** Whether the control takes part in constraint validation. */
   readonly willValidate: boolean;
   /** Returns `true` when valid; fires `invalid` otherwise. */

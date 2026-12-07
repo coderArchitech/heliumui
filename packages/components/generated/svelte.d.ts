@@ -13,6 +13,8 @@ import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
 import type { UiLink } from '../dist/link/link.js';
 import type { UiProgress } from '../dist/progress/progress.js';
+import type { UiRadio } from '../dist/radio-group/radio.js';
+import type { UiRadioGroup } from '../dist/radio-group/radio-group.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiSwitch } from '../dist/switch/switch.js';
@@ -208,6 +210,36 @@ declare module 'svelte/elements' {
       max?: UiProgress['max'] | null;
       /** Text above the bar, also its accessible name. */
       label?: UiProgress['label'] | null;
+    };
+    'ui-radio': HTMLAttributes<UiRadio> & {
+      /** Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot. */
+      label?: UiRadio['label'] | null;
+      /** Value the group takes, and submits, when this radio is checked. */
+      value?: UiRadio['value'] | null;
+      /** The radio cannot be checked; arrow keys skip it. A disabled group disables every radio. */
+      disabled?: UiRadio['disabled'] | null;
+    };
+    'ui-radio-group': HTMLAttributes<UiRadioGroup> & {
+      /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
+      label?: UiRadioGroup['label'] | null;
+      /** Help text under the label. The `hint` slot takes rich content. */
+      hint?: UiRadioGroup['hint'] | null;
+      /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
+      orientation?: UiRadioGroup['orientation'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiRadioGroup['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiRadioGroup['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiRadioGroup['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiRadioGroup['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiRadioGroup['readonly'] | null;
+      /** Fires when the user checks a radio. Not fired when `value` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiRadioGroup }) => void;
+      /** Fires when the user checks a radio. Not fired when `value` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiRadioGroup }) => void;
     };
     'ui-spinner': HTMLAttributes<UiSpinner> & {
       /** Spinner size. */

@@ -613,6 +613,82 @@
       "references": []
     },
     {
+      "name": "ui-radio-group",
+      "description": "A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one\nvalue under `name`. Arrow keys move between the options and check them.\n---\n\n\n### **Events:**\n - **input** - Fires when the user checks a radio. Not fired when `value` is set from code.\n- **change** - Fires when the user checks a radio. Not fired when `value` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the checked radio if it is enabled, else the first enabled one.\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - _default_ - The `ui-radio` elements, directly or inside layout wrappers.\n- **label** - Rich group label. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-radio-group-gap** - Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row). _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The group label.\n- **hint** - The help text. Not rendered when there is none.\n- **body** - The box around the radios.\n- **error** - The validation message, a polite live region.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the label. The `hint` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "orientation",
+          "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
+          "values": [
+            {
+              "name": "vertical"
+            },
+            {
+              "name": "horizontal"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "description": "Form field name. The value is submitted under it.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "The control must have a value to submit.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "The value cannot be edited. Read-only controls are not validated.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-radio",
+      "description": "One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys\nand submits its `value`; the radio fires no events and is not a form control of its own.\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-radio-size** - Size of the circle. Defaults to `--ui-icon-size-md`. _(default: undefined)_\n- **--ui-radio-checked-bg** - Circle colour when checked. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The circle.\n- **icon** - The dot inside the circle, shown when checked.\n- **label** - The label text.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Value the group takes, and submits, when this radio is checked.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-spinner",
       "description": "A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers\nannounce it as a busy progress bar named \"Loading\" (translated), or `label`.\n\nUse `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a\nbutton's own action.\n---\n\n\n### **CSS Properties:**\n - **--ui-spinner-color** - Colour of the arc. Defaults to the text colour (`currentColor`). _(default: undefined)_\n- **--ui-spinner-size** - Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. _(default: undefined)_",
       "attributes": [

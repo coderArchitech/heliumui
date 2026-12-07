@@ -9,6 +9,7 @@ import {
   checkCompleteness,
   componentsOf,
   heliumuiTagsPlugin,
+  packageJsonFields,
   run,
   siblingImports,
   sizeLimitEntries,
@@ -548,5 +549,26 @@ describe('write and --check (staleness)', () => {
     await run({ packageDir, config: config(), mode: 'write' });
     rmSync(join(packageDir, 'dist'), { recursive: true });
     expect((await run({ packageDir, config: config(), mode: 'check' })).stale).toEqual([]);
+  });
+});
+
+describe('package.json exports for a directory with several elements', () => {
+  test('`/class` points at the module named after the directory', () => {
+    const info = (tag: string, className: string, module: string) => ({
+      tag,
+      className,
+      dir: 'radio-group',
+      classModule: module,
+      defineModule: 'src/radio-group/define.ts',
+      declaration: {} as ElementDoc,
+    });
+    const fields = packageJsonFields([
+      info('ui-radio', 'UiRadio', 'src/radio-group/radio.ts'),
+      info('ui-radio-group', 'UiRadioGroup', 'src/radio-group/radio-group.ts'),
+    ]);
+    expect((fields.exports as Record<string, unknown>)['./radio-group/class']).toEqual({
+      types: './dist/radio-group/radio-group.d.ts',
+      default: './dist/radio-group/radio-group.js',
+    });
   });
 });

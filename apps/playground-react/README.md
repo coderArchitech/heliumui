@@ -1,6 +1,6 @@
 # playground-react
 
-React playground for [`@heliumui/react`](../../packages/react) (TDD §15, §21). Private workspace package, not published. It renders the shared e2e scenarios [`/scenarios/pilot-form`](../../e2e/README.md#the-scenario-contract) (`src/PilotForm.tsx`: controlled `Input` and `Checkbox`, `Button` events, native form submit) and [`/scenarios/settings-form`](../../e2e/README.md#scenariossettings-form) (`src/SettingsForm.tsx`: controlled `Textarea`, `CheckboxGroup` and `Switch`, native submit and reset) in three builds:
+React playground for [`@heliumui/react`](../../packages/react) (TDD §15, §21). Private workspace package, not published. It renders the shared e2e scenarios [`/scenarios/pilot-form`](../../e2e/README.md#the-scenario-contract) (`src/PilotForm.tsx`: controlled `Input` and `Checkbox`, `Button` events, native form submit) and [`/scenarios/settings-form`](../../e2e/README.md#scenariossettings-form) (`src/SettingsForm.tsx`: controlled `Textarea`, `CheckboxGroup`, `Switch` and `RadioGroup`, native submit and reset) in three builds:
 
 | Build | Output | e2e project | Port |
 | --- | --- | --- | --- |

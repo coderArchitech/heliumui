@@ -423,6 +423,11 @@
                 "type": "string[]"
               },
               {
+                "name": "validationMessage",
+                "description": "The browser's message for the hidden control would name a list (\"Please select an item in\nthe list.\"), so a missing value reads `selectAtLeastOne` from the translations instead (\"Select at least one option.\").",
+                "type": "string"
+              },
+              {
                 "name": "name",
                 "description": "Form field name. The value is submitted under it.",
                 "type": "string"
@@ -461,11 +466,6 @@
                 "name": "validity",
                 "description": "The validity state.",
                 "type": "ValidityState"
-              },
-              {
-                "name": "validationMessage",
-                "description": "The browser's (or the custom) validation message. Empty when valid.",
-                "type": "string"
               },
               {
                 "name": "willValidate",
@@ -1397,6 +1397,260 @@
           }
         },
         {
+          "name": "ui-radio-group",
+          "description": "A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one\nvalue under `name`. Arrow keys move between the options and check them.\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user checks a radio. Not fired when `value` is set from code.\n- **change** - Fires when the user checks a radio. Not fired when `value` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the checked radio if it is enabled, else the first enabled one.\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - _default_ - The `ui-radio` elements, directly or inside layout wrappers.\n- **label** - Rich group label. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-radio-group-gap** - Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row). _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The group label.\n- **hint** - The help text. Not rendered when there is none.\n- **body** - The box around the radios.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "orientation",
+              "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
+              "value": {
+                "type": "'vertical' | 'horizontal'",
+                "default": "'vertical'"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-radio` elements, directly or inside layout wrappers."
+            },
+            {
+              "name": "label",
+              "description": "Rich group label. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": "Event",
+              "description": "Fires when the user checks a radio. Not fired when `value` is set from code."
+            },
+            {
+              "name": "change",
+              "type": "Event",
+              "description": "Fires when the user checks a radio. Not fired when `value` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the label. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "orientation",
+                "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
+                "type": "'vertical' | 'horizontal'"
+              },
+              {
+                "name": "radios",
+                "description": "The radios in the group, in tree order.",
+                "type": "UiRadio[]"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's message for the hidden radio (\"Please select one of these options.\") does not\nfit a labelled group, so a missing value reads `selectOne` from the translations instead (\"Select an option.\").",
+                "type": "string"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "input",
+                "type": "Event",
+                "description": "Fires when the user checks a radio. Not fired when `value` is set from code."
+              },
+              {
+                "name": "change",
+                "type": "Event",
+                "description": "Fires when the user checks a radio. Not fired when `value` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiRadioGroup",
+            "module": "@heliumui/ui/radio-group"
+          }
+        },
+        {
+          "name": "ui-radio",
+          "description": "One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys\nand submits its `value`; the radio fires no events and is not a form control of its own.\n\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-radio-size** - Size of the circle. Defaults to `--ui-icon-size-md`. _(default: undefined)_\n- **--ui-radio-checked-bg** - Circle colour when checked. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The circle.\n- **icon** - The dot inside the circle, shown when checked.\n- **label** - The label text.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Value the group takes, and submits, when this radio is checked.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Value the group takes, and submits, when this radio is checked.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+                "type": "boolean"
+              },
+              {
+                "name": "checked",
+                "description": "Whether the radio is checked. The group sets it from its `value`; set the group's `value`\nto change it.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiRadio",
+            "module": "@heliumui/ui/radio-group"
+          }
+        },
+        {
           "name": "ui-spinner",
           "description": "A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers\nannounce it as a busy progress bar named \"Loading\" (translated), or `label`.\n\nUse `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a\nbutton's own action.\n\n---\n\n\n### **CSS Properties:**\n - **--ui-spinner-color** - Colour of the arc. Defaults to the text colour (`currentColor`). _(default: undefined)_\n- **--ui-spinner-size** - Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. _(default: undefined)_",
           "doc-url": "",
@@ -2321,6 +2575,18 @@
           "description": "Corner radius of the track. Defaults to `--ui-radius-full`."
         },
         {
+          "name": "--ui-radio-group-gap",
+          "description": "Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row)."
+        },
+        {
+          "name": "--ui-radio-size",
+          "description": "Size of the circle. Defaults to `--ui-icon-size-md`."
+        },
+        {
+          "name": "--ui-radio-checked-bg",
+          "description": "Circle colour when checked. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
           "name": "--ui-spinner-color",
           "description": "Colour of the arc. Defaults to the text colour (`currentColor`)."
         },
@@ -2513,6 +2779,34 @@
         {
           "name": "part(control)",
           "description": "The track, which has the `progressbar` role."
+        },
+        {
+          "name": "part(label)",
+          "description": "The group label."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(body)",
+          "description": "The box around the radios."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(control)",
+          "description": "The circle."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The dot inside the circle, shown when checked."
+        },
+        {
+          "name": "part(label)",
+          "description": "The label text."
         },
         {
           "name": "part(control)",

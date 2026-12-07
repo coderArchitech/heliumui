@@ -24,10 +24,15 @@ export interface SettingsForm {
   /** A checkbox in the Topics group, by label. */
   topic: (name: 'News' | 'Events' | 'Offers') => Locator;
   alerts: Locator;
+  plan: Locator;
+  /** A radio in the Plan group, by label. */
+  planOption: (name: 'Free' | 'Pro' | 'Team') => Locator;
   submit: Locator;
   reset: Locator;
   fill: Locator;
-  out: (id: 'bio-value' | 'topics-value' | 'alerts-value' | 'event-log' | 'form-result') => Locator;
+  out: (
+    id: 'bio-value' | 'topics-value' | 'alerts-value' | 'plan-value' | 'event-log' | 'form-result',
+  ) => Locator;
 }
 
 export const test = base.extend<{
@@ -72,6 +77,8 @@ export const test = base.extend<{
       topics: page.locator('ui-checkbox-group'),
       topic: (name) => page.getByRole('checkbox', { name }),
       alerts: page.getByRole('switch', { name: 'Email alerts' }),
+      plan: page.getByRole('radiogroup', { name: 'Plan' }),
+      planOption: (name) => page.getByRole('radio', { name }),
       submit: page.getByRole('button', { name: 'Submit' }),
       reset: page.getByRole('button', { name: 'Reset' }),
       fill: page.getByRole('button', { name: 'Fill from code' }),

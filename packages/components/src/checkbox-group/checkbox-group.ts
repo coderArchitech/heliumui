@@ -1,8 +1,9 @@
-import { html, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
+import { html, isServer, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
 import { UiElement } from '@heliumui/core';
 import type { FormValue, KeyboardMap } from '@heliumui/core';
 import { FormAssociated } from '@heliumui/core/form-associated';
 import { HasSlotController } from '@heliumui/core/has-slot';
+import { LocalizeController, en } from '@heliumui/core/localize';
 
 import styles from './checkbox-group.styles.js';
 
@@ -79,6 +80,8 @@ export class UiCheckboxGroup extends FormAssociated(UiElement) {
   protected override validationTarget: HTMLSelectElement | null = null;
 
   readonly #slots = new HasSlotController(this, ['label', 'hint']);
+  /** Created once the group is required, for its translated error. */
+  #localize?: LocalizeController;
   /** Values set from code before the checkboxes were there; applied when they arrive. */
   #pending: readonly string[] | undefined;
   /** Checkboxes this group disabled or made read-only, so it only undoes its own changes. */
@@ -187,6 +190,35 @@ export class UiCheckboxGroup extends FormAssociated(UiElement) {
     if (typeof state === 'string' && state.startsWith('[')) {
       this.values = JSON.parse(state) as string[];
     }
+  }
+
+  /**
+   * The browser's message for the hidden control would name a list ("Please select an item in
+   * the list."), so a missing value reads `selectAtLeastOne` from the translations instead ("Select at least one option.").
+   */
+  override get validationMessage(): string {
+    const validity = this.internals.validity;
+    return validity.valueMissing && !validity.customError
+      ? (this.#localize?.term('selectAtLeastOne') ?? en.selectAtLeastOne)
+      : super.validationMessage;
+  }
+
+  protected override updateValidity(): void {
+    super.updateValidity();
+    const validity = this.internals.validity;
+    if (validity.valueMissing && !validity.customError) {
+      // Same flags, translated message (native reportValidity and anything reading internals).
+      this.internals.setValidity(
+        validity,
+        this.validationMessage,
+        this.validationTarget ?? undefined,
+      );
+    }
+  }
+
+  protected override willUpdate(changed: PropertyValues): void {
+    super.willUpdate(changed);
+    if (!isServer && this.required) this.#localize ??= new LocalizeController(this);
   }
 
   protected override firstUpdated(): void {

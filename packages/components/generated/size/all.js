@@ -13,6 +13,7 @@ import '../../dist/icon-button/define.js';
 import '../../dist/input/define.js';
 import '../../dist/link/define.js';
 import '../../dist/progress/define.js';
+import '../../dist/radio-group/define.js';
 import '../../dist/spinner/define.js';
 import '../../dist/stack/define.js';
 import '../../dist/switch/define.js';

@@ -137,6 +137,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-radio + ui-radio-group (incremental, medium)",
+    "path": "packages/components/dist/radio-group/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-spinner (incremental, simple)",
     "path": "packages/components/dist/spinner/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

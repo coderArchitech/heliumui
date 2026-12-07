@@ -3,8 +3,9 @@
 import { html } from 'lit';
 import { fixture } from 'test-utils/fixture';
 import { testKeyboardMap } from 'test-utils/keyboard';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, describe, expect, onTestFinished, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import { en, registerTranslation } from '@heliumui/core/localize';
 
 import '../checkbox/define.js';
 import './define.js';
@@ -280,6 +281,28 @@ describe('ui-checkbox-group', () => {
       await userEvent.click(page.getByRole('checkbox', { name: 'SMS' }));
       await expect.poll(() => el.matches(':state(user-invalid)')).toBe(false);
       expect(form.checkValidity()).toBe(true);
+    });
+
+    test('a missing choice has a translated message, in the page language', async () => {
+      const { form, el } = await inForm(html`
+        <ui-checkbox-group label="L" name="x" required>
+          <ui-checkbox label="A" value="a"></ui-checkbox>
+        </ui-checkbox-group>
+      `);
+      expect(el.validationMessage).toBe('Select at least one option.');
+      form.requestSubmit();
+      await el.updateComplete;
+      expect(part(el, 'error').textContent).toBe('Select at least one option.');
+      registerTranslation({ ...en, $code: 'xx-test', selectAtLeastOne: 'Wähle mindestens eine.' });
+      const lang = document.documentElement.lang;
+      document.documentElement.lang = 'xx-test'; // the controller watches <html lang>
+      onTestFinished(() => {
+        document.documentElement.lang = lang;
+      });
+      await expect.poll(() => part(el, 'error').textContent).toBe('Wähle mindestens eine.');
+      expect(el.validationMessage).toBe('Wähle mindestens eine.');
+      el.setCustomValidity('Custom.');
+      expect(el.validationMessage).toBe('Custom.');
     });
 
     test('a submit attempt shows the group error', async () => {
