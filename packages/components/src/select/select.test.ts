@@ -734,5 +734,29 @@ describe('ui-select', () => {
       const panel = part(el, 'panel').getBoundingClientRect();
       expect(panel.right).toBeCloseTo(button.right, 0);
     });
+
+    test('a panel wider than the trigger is aligned to its start edge, mirrored under dir="rtl"', async () => {
+      for (const dir of ['ltr', 'rtl']) {
+        const wrapper = await fixture<HTMLDivElement>(html`
+          <div dir=${dir} style="padding-inline: 20px">
+            <ui-select label="Plan" style="inline-size: 120px">
+              <ui-option value="a"
+                >A plan with a long name that is wider than the trigger</ui-option
+              >
+            </ui-select>
+          </div>
+        `);
+        const el = wrapper.querySelector('ui-select')!;
+        await settle(el);
+        part(el, 'panel').style.inlineSize = '200px';
+        await userEvent.click(part(el, 'control'));
+        const button = part(el, 'control').getBoundingClientRect();
+        const panel = part(el, 'panel').getBoundingClientRect();
+        expect(panel.width).toBeGreaterThan(button.width + 20);
+        if (dir === 'ltr') expect(panel.left).toBeCloseTo(button.left, 0);
+        else expect(panel.right).toBeCloseTo(button.right, 0);
+        await userEvent.keyboard('{Escape}');
+      }
+    });
   });
 });

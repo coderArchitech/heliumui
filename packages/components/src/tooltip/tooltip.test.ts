@@ -313,11 +313,15 @@ describe('ui-tooltip', () => {
       expect(part(el, 'panel').getBoundingClientRect().left).toBeGreaterThanOrEqual(
         trigger.getBoundingClientRect().right,
       );
-      el.dir = 'rtl';
-      el.placement = 'inline-start';
-      await el.updateComplete;
-      expect(part(el, 'panel').getBoundingClientRect().left).toBeGreaterThanOrEqual(
-        trigger.getBoundingClientRect().right,
+      // A new tooltip whose direction is set before it opens, as in ui-popover's test: Firefox
+      // does not re-place an already open top-layer panel when only its direction changes.
+      const rtl = await tooltip();
+      rtl.el.dir = 'rtl';
+      rtl.el.placement = 'inline-end';
+      rtl.el.show();
+      await rtl.el.updateComplete;
+      expect(part(rtl.el, 'panel').getBoundingClientRect().right).toBeLessThanOrEqual(
+        rtl.trigger.getBoundingClientRect().left,
       );
     });
   });

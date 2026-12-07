@@ -52,15 +52,22 @@ describe('ui-visually-hidden', () => {
   });
 
   test('focusable content becomes visible while it has focus', async () => {
-    const el = await fixture<UiVisuallyHidden>(
-      html`<ui-visually-hidden><a href="#main">Skip to main content</a></ui-visually-hidden>`,
+    // A button after it gives the second Tab somewhere to go: tabbing out of the page leaves
+    // focus where it was in Firefox.
+    const wrapper = await fixture<HTMLDivElement>(
+      html`<div>
+        <ui-visually-hidden><a href="#main">Skip to main content</a></ui-visually-hidden>
+        <button>Next</button>
+      </div>`,
     );
+    const el = wrapper.querySelector<UiVisuallyHidden>('ui-visually-hidden')!;
     expect(el.getBoundingClientRect().width).toBeLessThanOrEqual(1);
     await userEvent.tab();
     expect(document.activeElement).toBe(el.querySelector('a'));
     expect(getComputedStyle(el).position).toBe('static');
     expect(el.getBoundingClientRect().width).toBeGreaterThan(1);
     await userEvent.tab();
+    expect(document.activeElement).toBe(wrapper.querySelector('button'));
     expect(el.getBoundingClientRect().width).toBeLessThanOrEqual(1);
   });
 

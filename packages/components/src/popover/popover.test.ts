@@ -361,9 +361,10 @@ describe('ui-popover', () => {
 
     test('inline-end opens after the trigger, mirrored under dir="rtl"', async () => {
       const ltr = await placed('inline-end');
-      expect(ltr.p.left).toBeGreaterThanOrEqual(ltr.a.right);
+      // Rounded: Firefox lays the edges out a fraction of a pixel apart.
+      expect(Math.round(ltr.p.left)).toBeGreaterThanOrEqual(Math.round(ltr.a.right));
       const rtl = await placed('inline-end', 'rtl');
-      expect(rtl.p.right).toBeLessThanOrEqual(rtl.a.left);
+      expect(Math.round(rtl.p.right)).toBeLessThanOrEqual(Math.round(rtl.a.left));
     });
 
     test('inline-start opens before the trigger', async () => {
