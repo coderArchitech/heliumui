@@ -7,7 +7,8 @@ import { css } from 'lit';
 // Areas are physical and mirrored with `:host(:dir(rtl))` (logical and `self-*` areas resolve
 // against the top layer's LTR containing block in some engines; see ui-popover).
 // `justify-self: self-start` keeps the panel against its anchor in the panel's own direction
-// (Firefox puts RTL panels at the far edge of a spanning area otherwise).
+// (Firefox puts RTL panels at the far edge of a spanning area otherwise); `align-self:
+// self-start` keeps it from stretching down the area now that the insets are 0.
 export default css`
   :host {
     anchor-name: --ui-anchor;
@@ -64,8 +65,10 @@ export default css`
     position-anchor: --ui-anchor;
     position-area: right span-bottom;
     justify-self: self-start;
+    align-self: self-start;
     position-try-fallbacks: flip-inline, flip-block;
-    inset: auto;
+    /* 0, not auto: Firefox keeps auto insets at the static position instead of the area. */
+    inset: 0;
     box-sizing: border-box;
     min-inline-size: 10rem;
     max-block-size: var(--ui-menu-panel-max-height, 20rem);
@@ -85,6 +88,7 @@ export default css`
   :host(:dir(rtl)) [part='panel'] {
     position-area: left span-bottom;
     justify-self: self-start;
+    align-self: self-start;
   }
 
   :host([disabled]) {

@@ -6,7 +6,9 @@ import { css } from 'lit';
 // ui-popover: logical areas follow the top layer's containing block (always LTR), and Firefox
 // resolves `self-*` areas against it too. Assumes a horizontal writing mode.
 // `justify-self: self-start` keeps the panel against its anchor in the panel's own direction
-// (Firefox puts RTL panels at the far edge of a spanning area otherwise).
+// (Firefox puts RTL panels at the far edge of a spanning area otherwise), and `align-self`
+// (`self-start` below, `self-end` above) keeps it from stretching across the area now that
+// the insets are 0.
 export default css`
   :host {
     display: inline-block;
@@ -21,8 +23,10 @@ export default css`
     position-anchor: --ui-anchor;
     position-area: bottom span-right;
     justify-self: self-start;
+    align-self: self-start;
     position-try-fallbacks: flip-block, flip-inline;
-    inset: auto;
+    /* 0, not auto: Firefox keeps auto insets at the static position instead of the area. */
+    inset: 0;
     box-sizing: border-box;
     min-inline-size: max(anchor-size(inline), var(--ui-menu-min-width, 10rem));
     max-block-size: var(--ui-menu-panel-max-height, 20rem);
@@ -41,16 +45,19 @@ export default css`
   :host(:dir(rtl)) [part='panel'] {
     position-area: bottom span-left;
     justify-self: self-start;
+    align-self: self-start;
   }
 
   :host([placement='block-start']) [part='panel'] {
     position-area: top span-right;
     justify-self: self-start;
+    align-self: self-end;
   }
 
   :host(:dir(rtl)[placement='block-start']) [part='panel'] {
     position-area: top span-left;
     justify-self: self-start;
+    align-self: self-end;
   }
 
   ::slotted(ui-divider) {
