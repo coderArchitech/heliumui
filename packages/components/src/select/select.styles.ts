@@ -86,8 +86,10 @@ export default css`
   [part='panel'] {
     position-anchor: --ui-anchor;
     /* Physical and mirrored below: logical areas follow the top layer's containing block
-       (always LTR), and Firefox resolves self-* areas against it too. */
+       (always LTR), and Firefox resolves self-* areas against it too. justify-self keeps the
+       panel against the trigger (Firefox would otherwise start it at the far edge in RTL). */
     position-area: bottom span-right;
+    justify-self: left;
     position-try-fallbacks: flip-block;
     inset: auto;
     box-sizing: border-box;
@@ -107,6 +109,7 @@ export default css`
 
   :host(:dir(rtl)) [part='panel'] {
     position-area: bottom span-left;
+    justify-self: right;
   }
 
   [part='hint'],
