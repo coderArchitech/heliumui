@@ -61,6 +61,7 @@ export default css`
   [part='panel'] {
     position-anchor: --ui-anchor;
     position-area: right span-bottom;
+    justify-self: left;
     position-try-fallbacks: flip-inline, flip-block;
     inset: auto;
     box-sizing: border-box;
@@ -81,6 +82,7 @@ export default css`
 
   :host(:dir(rtl)) [part='panel'] {
     position-area: left span-bottom;
+    justify-self: right;
   }
 
   :host([disabled]) {

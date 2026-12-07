@@ -18,6 +18,7 @@ export default css`
   [part='panel'] {
     position-anchor: --ui-anchor;
     position-area: bottom span-right;
+    justify-self: left;
     position-try-fallbacks: flip-block, flip-inline;
     inset: auto;
     box-sizing: border-box;
@@ -37,14 +38,17 @@ export default css`
 
   :host(:dir(rtl)) [part='panel'] {
     position-area: bottom span-left;
+    justify-self: right;
   }
 
   :host([placement='block-start']) [part='panel'] {
     position-area: top span-right;
+    justify-self: left;
   }
 
   :host(:dir(rtl)[placement='block-start']) [part='panel'] {
     position-area: top span-left;
+    justify-self: right;
   }
 
   ::slotted(ui-divider) {
