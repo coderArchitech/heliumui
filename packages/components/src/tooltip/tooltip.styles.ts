@@ -2,8 +2,9 @@ import { css } from 'lit';
 
 // The tooltip is a manual popover in the top layer, placed against the trigger wrapper with
 // CSS anchor positioning (TDD §11), above the trigger by default and flipped when there is no
-// room. `self-*` areas follow the tooltip's own direction, as in ui-popover. It stays
-// hoverable (WCAG 1.4.13), so it takes pointer events.
+// room. Areas are physical and mirrored with `:host(:dir(rtl))`, as in ui-popover (logical and
+// `self-*` areas don't follow the tooltip's direction in every browser). It stays hoverable
+// (WCAG 1.4.13), so it takes pointer events.
 export default css`
   :host {
     display: inline-block;
@@ -16,7 +17,7 @@ export default css`
 
   [part='panel'] {
     position-anchor: --ui-anchor;
-    position-area: self-block-start;
+    position-area: top;
     position-try-fallbacks: flip-block, flip-inline;
     inset: auto;
     box-sizing: border-box;
@@ -34,7 +35,7 @@ export default css`
   }
 
   :host([placement='block-end']) [part='panel'] {
-    position-area: self-block-end;
+    position-area: bottom;
   }
 
   :host([placement^='inline']) [part='panel'] {
@@ -43,12 +44,14 @@ export default css`
     margin-inline: var(--ui-space-1);
   }
 
-  :host([placement='inline-end']) [part='panel'] {
-    position-area: self-inline-end;
+  :host([placement='inline-end']) [part='panel'],
+  :host(:dir(rtl)[placement='inline-start']) [part='panel'] {
+    position-area: right;
   }
 
-  :host([placement='inline-start']) [part='panel'] {
-    position-area: self-inline-start;
+  :host([placement='inline-start']) [part='panel'],
+  :host(:dir(rtl)[placement='inline-end']) [part='panel'] {
+    position-area: left;
   }
 
   @media (forced-colors: active) {

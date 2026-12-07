@@ -85,7 +85,9 @@ export default css`
 
   [part='panel'] {
     position-anchor: --ui-anchor;
-    position-area: block-end span-inline-end;
+    /* Physical and mirrored below: logical areas follow the top layer's containing block
+       (always LTR), and Firefox resolves self-* areas against it too. */
+    position-area: bottom span-right;
     position-try-fallbacks: flip-block;
     inset: auto;
     box-sizing: border-box;
@@ -101,6 +103,10 @@ export default css`
     box-shadow: var(--ui-elevation-overlay);
     color: var(--ui-color-text-default);
     font: var(--_font);
+  }
+
+  :host(:dir(rtl)) [part='panel'] {
+    position-area: bottom span-left;
   }
 
   [part='hint'],

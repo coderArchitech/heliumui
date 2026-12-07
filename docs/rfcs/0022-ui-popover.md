@@ -91,9 +91,9 @@ trigger and closed panel render on the server, and the panel opens on the client
 
 ## Built-in strings and formatting
 
-None. Placements are logical; the panel uses `self-*` `position-area` keywords, which follow the panel's own
-direction (inherited from the host), so `dir="rtl"` mirrors it. Plain logical areas follow the top layer's containing
-block, which is always left to right.
+None. `placement` values are logical. The panel uses physical `position-area` keywords chosen per direction with
+`:host(:dir(rtl))` rules, so `dir="rtl"` mirrors it: plain logical areas follow the top layer's containing block (always
+left to right), and Firefox resolves `self-*` areas against it too. Assumes a horizontal writing mode.
 
 ## Alternatives considered
 
