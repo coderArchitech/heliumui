@@ -90,9 +90,10 @@ base-runtime change. SSR level: import-safe and server-renderable; the descripti
 
 ## Built-in strings and formatting
 
-None. `placement` values are logical. The panel uses physical `position-area` keywords chosen per direction with
-`:host(:dir(rtl))` rules, so `dir="rtl"` mirrors it: plain logical areas follow the top layer's containing block (always
-left to right), and Firefox resolves `self-*` areas against it too. Assumes a horizontal writing mode.
+None. `placement` values are logical. The panel is placed with physical `anchor()` insets chosen per direction with
+`:host(:dir(rtl))` rules, so `dir="rtl"` mirrors it. `position-area` is not used: logical areas follow the top layer's
+containing block (always left to right), and under RTL Firefox places panels at the viewport's left edge even with
+physical areas. Assumes a horizontal writing mode.
 
 ## Alternatives considered
 

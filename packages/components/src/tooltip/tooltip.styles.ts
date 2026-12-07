@@ -2,9 +2,10 @@ import { css } from 'lit';
 
 // The tooltip is a manual popover in the top layer, placed against the trigger wrapper with
 // CSS anchor positioning (TDD §11), above the trigger by default and flipped when there is no
-// room. Areas are physical and mirrored with `:host(:dir(rtl))`, as in ui-popover (logical and
-// `self-*` areas and alignment don't follow the tooltip's direction in every browser). It stays hoverable
-// (WCAG 1.4.13), so it takes pointer events.
+// room. Physical `anchor()` insets, mirrored with `:host(:dir(rtl))`, as in ui-popover (Firefox
+// gets `position-area` wrong under RTL); the block placements centre on the trigger with
+// `anchor(center)` and a -50% translate. It stays hoverable (WCAG 1.4.13), so it takes
+// pointer events.
 export default css`
   :host {
     display: inline-block;
@@ -17,13 +18,11 @@ export default css`
 
   [part='panel'] {
     position-anchor: --ui-anchor;
-    position-area: top;
-    justify-self: anchor-center;
-    align-self: self-end;
-    position-try-fallbacks: flip-block, flip-inline;
-    /* 0, not auto: Firefox keeps auto insets at the static position instead of the area. */
-    inset: 0;
+    inset: auto auto anchor(top) anchor(center);
+    translate: -50% 0;
+    position-try-fallbacks: flip-block;
     box-sizing: border-box;
+    inline-size: max-content;
     max-inline-size: min(var(--ui-tooltip-max-width, 20rem), calc(100vw - 2 * var(--ui-space-2)));
     margin: 0;
     margin-block: var(--ui-space-1);
@@ -38,35 +37,24 @@ export default css`
   }
 
   :host([placement='block-end']) [part='panel'] {
-    position-area: bottom;
-    align-self: self-start;
+    inset: anchor(bottom) auto auto anchor(center);
   }
 
   :host([placement^='inline']) [part='panel'] {
-    align-self: anchor-center;
-    position-try-fallbacks: flip-inline, flip-block;
+    translate: 0 -50%;
+    position-try-fallbacks: flip-inline;
     margin-block: 0;
     margin-inline: var(--ui-space-1);
   }
 
-  :host([placement='inline-end']) [part='panel'] {
-    position-area: right;
-    justify-self: left;
-  }
-
-  :host([placement='inline-start']) [part='panel'] {
-    position-area: left;
-    justify-self: right;
-  }
-
-  :host(:dir(rtl)[placement='inline-end']) [part='panel'] {
-    position-area: left;
-    justify-self: right;
-  }
-
+  :host([placement='inline-end']) [part='panel'],
   :host(:dir(rtl)[placement='inline-start']) [part='panel'] {
-    position-area: right;
-    justify-self: left;
+    inset: anchor(center) auto auto anchor(right);
+  }
+
+  :host([placement='inline-start']) [part='panel'],
+  :host(:dir(rtl)[placement='inline-end']) [part='panel'] {
+    inset: anchor(center) anchor(left) auto auto;
   }
 
   @media (forced-colors: active) {
