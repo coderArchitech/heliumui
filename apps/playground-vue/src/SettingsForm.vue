@@ -1,20 +1,21 @@
 <script setup lang="ts">
 // Scenario `/scenarios/settings-form` (e2e/README.md): `v-model` on the UiTextarea,
-// UiCheckboxGroup, UiSwitch and UiRadioGroup wrappers, a native submit whose FormData is shown as a query
+// UiCheckboxGroup, UiSwitch, UiRadioGroup and UiSelect wrappers, a native submit whose FormData is shown as a query
 // string, and a native reset mirrored into the refs. Shared by the Vite and Nuxt builds.
 import { ref, version } from 'vue';
-import { UiCheckboxGroup, UiRadioGroup, UiSwitch, UiTextarea } from '@heliumui/vue';
+import { UiCheckboxGroup, UiRadioGroup, UiSelect, UiSwitch, UiTextarea } from '@heliumui/vue';
 // Elements without a wrapper are used natively; import them to define them.
 import '@heliumui/ui/button';
 import '@heliumui/ui/checkbox';
 
 /** The state the form starts from, and returns to on reset. */
-const initial = { bio: '', topics: [] as string[], alerts: true, plan: '' };
+const initial = { bio: '', topics: [] as string[], alerts: true, plan: '', country: '' };
 
 const bio = ref(initial.bio);
 const topics = ref(initial.topics);
 const alerts = ref(initial.alerts);
 const plan = ref(initial.plan);
+const country = ref(initial.country);
 const events = ref<string[]>([]);
 const result = ref('');
 const log = (event: string) => events.value.push(event);
@@ -24,6 +25,7 @@ function fill() {
   topics.value = ['events', 'offers'];
   alerts.value = false;
   plan.value = 'pro';
+  country.value = 'fr';
 }
 
 // The controls reset themselves (formResetCallback) without events; reset the refs too.
@@ -32,6 +34,7 @@ function reset() {
   topics.value = initial.topics;
   alerts.value = initial.alerts;
   plan.value = initial.plan;
+  country.value = initial.country;
   result.value = '';
 }
 
@@ -80,6 +83,23 @@ function submit(event: Event) {
       <ui-radio label="Pro" value="pro"></ui-radio>
       <ui-radio label="Team" value="team"></ui-radio>
     </UiRadioGroup>
+    <UiSelect
+      v-model="country"
+      label="Country"
+      name="country"
+      placeholder="Choose a country"
+      required
+      @change="log('change:country')"
+    >
+      <ui-option-group label="Europe">
+        <ui-option value="de">Germany</ui-option>
+        <ui-option value="fr">France</ui-option>
+      </ui-option-group>
+      <ui-option-group label="Asia">
+        <ui-option value="jp">Japan</ui-option>
+        <ui-option value="kp" disabled>North Korea</ui-option>
+      </ui-option-group>
+    </UiSelect>
     <div class="actions">
       <ui-button type="submit" variant="primary">Submit</ui-button>
       <ui-button type="reset">Reset</ui-button>
@@ -102,6 +122,10 @@ function submit(event: Event) {
     <dt>Plan (bound)</dt>
     <dd>
       <output data-testid="plan-value">{{ plan }}</output>
+    </dd>
+    <dt>Country (bound)</dt>
+    <dd>
+      <output data-testid="country-value">{{ country }}</output>
     </dd>
     <dt>Events</dt>
     <dd>

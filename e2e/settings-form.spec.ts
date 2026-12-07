@@ -1,6 +1,7 @@
 // The settings form scenario through each adapter: ui-textarea (React controlled, Angular
 // Reactive Forms through UiTextValueAccessor, Vue v-model), ui-checkbox-group (Angular
 // UiMultiValueAccessor), ui-switch (Angular ngModel), ui-radio-group (Angular
+// UiSelectValueAccessor, Vue v-model, React controlled), ui-select with option groups (Angular
 // UiSelectValueAccessor, Vue v-model, React controlled), plain listeners in HTML. Value binding
 // both ways, events only on user input, validation, FormData on submit and form reset.
 import { expect, test } from './fixtures.ts';
@@ -103,7 +104,7 @@ test.describe('ui-radio-group in a form', () => {
     await expect(settings.planOption('Team')).toBeChecked(); // wraps
     await expect(settings.out('plan-value')).toHaveText('team');
     await settings.page.keyboard.press('Tab');
-    await expect(settings.submit).toBeFocused(); // left the group in one step
+    await expect(settings.country).toBeFocused(); // left the group in one step
     await expect(settings.out('event-log')).toHaveText(
       'change:plan change:plan change:plan change:plan',
     );
@@ -126,20 +127,81 @@ test.describe('ui-radio-group in a form', () => {
   });
 });
 
+test.describe('ui-select in a form', () => {
+  test('updates framework state when the user picks an option', async ({ settings }) => {
+    await expect(settings.country).toHaveText('Choose a country');
+    await settings.country.click();
+    await expect(settings.country).toHaveAttribute('aria-expanded', 'true');
+    await expect(settings.page.getByRole('group', { name: 'Asia' })).toBeVisible();
+    await settings.countryOption('France').click();
+    await expect(settings.country).toHaveAttribute('aria-expanded', 'false');
+    await expect(settings.country).toBeFocused();
+    await expect(settings.country).toHaveText('France');
+    await expect(settings.out('country-value')).toHaveText('fr');
+    await expect(settings.out('event-log')).toHaveText('change:country');
+    await settings.country.click();
+    await settings.countryOption('France').click(); // already selected: no event
+    await expect(settings.out('event-log')).toHaveText('change:country');
+  });
+
+  test('opens, moves and picks with the keyboard; typing picks while closed', async ({
+    settings,
+  }) => {
+    await settings.country.focus();
+    await settings.page.keyboard.press('j');
+    await expect(settings.out('country-value')).toHaveText('jp');
+    await expect(settings.country).toHaveAttribute('aria-expanded', 'false');
+    await settings.page.keyboard.press('ArrowDown');
+    await expect(settings.countryOption('Japan')).toBeFocused();
+    await settings.page.keyboard.press('ArrowDown'); // North Korea is disabled
+    await expect(settings.countryOption('Japan')).toBeFocused();
+    await settings.page.keyboard.press('Home');
+    await expect(settings.countryOption('Germany')).toBeFocused();
+    await settings.page.keyboard.press('Escape');
+    await expect(settings.country).toBeFocused();
+    await expect(settings.out('country-value')).toHaveText('jp');
+    await settings.page.keyboard.press('Enter');
+    await settings.page.keyboard.press('ArrowUp');
+    await expect(settings.countryOption('France')).toBeFocused();
+    await settings.page.keyboard.press('Enter');
+    await expect(settings.country).toBeFocused();
+    await expect(settings.out('country-value')).toHaveText('fr');
+    await expect(settings.out('event-log')).toHaveText('change:country change:country');
+  });
+
+  test('takes a value set from code without firing events', async ({ settings }) => {
+    await settings.fill.click();
+    await expect(settings.country).toHaveText('France');
+    await expect(settings.out('country-value')).toHaveText('fr');
+    await expect(settings.out('event-log')).toBeEmpty();
+  });
+
+  test('is required: invalid until an option is picked', async ({ settings }) => {
+    await expect(settings.country).toHaveAttribute('aria-invalid', 'false');
+    await settings.submit.click();
+    await expect(settings.country).toHaveAttribute('aria-invalid', 'true');
+    await settings.country.click();
+    await settings.countryOption('Germany').click();
+    await expect(settings.country).toHaveAttribute('aria-invalid', 'false');
+  });
+});
+
 test.describe('settings form', () => {
   test('submits every control in FormData', async ({ settings }) => {
     await settings.bio.fill('Hello there');
     await settings.topic('News').check();
     await settings.topic('Offers').check();
     await settings.planOption('Team').click();
+    await settings.country.click();
+    await settings.countryOption('Japan').click();
     await settings.submit.click();
     await expect(settings.out('form-result')).toHaveText(
-      'bio=Hello+there&topics=news&topics=offers&alerts=on&plan=team',
+      'bio=Hello+there&topics=news&topics=offers&alerts=on&plan=team&country=jp',
     );
     await settings.alerts.uncheck();
     await settings.submit.click();
     await expect(settings.out('form-result')).toHaveText(
-      'bio=Hello+there&topics=news&topics=offers&plan=team',
+      'bio=Hello+there&topics=news&topics=offers&plan=team&country=jp',
     );
   });
 
@@ -147,7 +209,7 @@ test.describe('settings form', () => {
     await settings.fill.click();
     await settings.submit.click();
     await expect(settings.out('form-result')).toHaveText(
-      'bio=Hello+from+code&topics=events&topics=offers&plan=pro',
+      'bio=Hello+from+code&topics=events&topics=offers&plan=pro&country=fr',
     );
   });
 
@@ -157,27 +219,35 @@ test.describe('settings form', () => {
     await settings.topic('Events').check();
     await settings.alerts.uncheck();
     await settings.planOption('Pro').click();
+    await settings.country.click();
+    await settings.countryOption('Germany').click();
     await expect(settings.out('alerts-value')).toHaveText('false');
     await expect(settings.out('plan-value')).toHaveText('pro');
+    await expect(settings.out('country-value')).toHaveText('de');
     await settings.reset.click();
     await expect(settings.bio).toHaveValue('');
     await expect(settings.topic('Events')).not.toBeChecked();
     await expect(settings.alerts).toBeChecked();
     await expect(settings.planOption('Pro')).not.toBeChecked();
+    await expect(settings.country).toHaveText('Choose a country');
     await expect(settings.out('bio-value')).toBeEmpty();
     await expect(settings.out('topics-value')).toBeEmpty();
     await expect(settings.out('alerts-value')).toHaveText('true');
     await expect(settings.out('plan-value')).toBeEmpty();
+    await expect(settings.out('country-value')).toBeEmpty();
     await expect(settings.bio).toHaveAttribute('aria-invalid', 'false');
     await expect(settings.topics).not.toHaveAttribute('data-user-invalid');
     await expect(settings.plan).not.toHaveAttribute('aria-invalid');
+    await expect(settings.country).toHaveAttribute('aria-invalid', 'false');
     // The reset state is what the form submits.
     await settings.bio.fill('Hello again');
     await settings.topic('News').check();
     await settings.planOption('Free').click();
+    await settings.country.click();
+    await settings.countryOption('France').click();
     await settings.submit.click();
     await expect(settings.out('form-result')).toHaveText(
-      'bio=Hello+again&topics=news&alerts=on&plan=free',
+      'bio=Hello+again&topics=news&alerts=on&plan=free&country=fr',
     );
   });
 });

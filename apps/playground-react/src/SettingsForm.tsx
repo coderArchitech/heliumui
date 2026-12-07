@@ -5,18 +5,21 @@ import {
   Button,
   Checkbox,
   CheckboxGroup,
+  Option,
+  OptionGroup,
   Radio,
   RadioGroup,
+  Select,
   Switch,
   Textarea,
 } from '@heliumui/react';
 
 /** The state the form starts from, and returns to on reset. */
-const initial = { bio: '', topics: [] as string[], alerts: true, plan: '' };
+const initial = { bio: '', topics: [] as string[], alerts: true, plan: '', country: '' };
 
 /**
  * Scenario `/scenarios/settings-form` (e2e/README.md): a controlled `Textarea`, `CheckboxGroup`,
- * `Switch` and `RadioGroup` (state set on every render), a native submit whose FormData is shown as a query
+ * `Switch`, `RadioGroup` and `Select` (state set on every render), a native submit whose FormData is shown as a query
  * string, and a native reset that the form's `onReset` mirrors into the state. Shared by the
  * Vite (React 18 and 19) and Next.js builds.
  */
@@ -25,6 +28,7 @@ export function SettingsForm() {
   const [topics, setTopics] = useState(initial.topics);
   const [alerts, setAlerts] = useState(initial.alerts);
   const [plan, setPlan] = useState(initial.plan);
+  const [country, setCountry] = useState(initial.country);
   const [events, setEvents] = useState<string[]>([]);
   const [result, setResult] = useState('');
   const log = (event: string) => setEvents((list) => [...list, event]);
@@ -41,6 +45,7 @@ export function SettingsForm() {
     setTopics(initial.topics);
     setAlerts(initial.alerts);
     setPlan(initial.plan);
+    setCountry(initial.country);
     setResult('');
   };
 
@@ -101,6 +106,28 @@ export function SettingsForm() {
           <Radio label="Pro" value="pro" />
           <Radio label="Team" value="team" />
         </RadioGroup>
+        <Select
+          label="Country"
+          name="country"
+          placeholder="Choose a country"
+          required
+          value={country}
+          onChange={(e) => {
+            setCountry(e.currentTarget.value);
+            log('change:country');
+          }}
+        >
+          <OptionGroup label="Europe">
+            <Option value="de">Germany</Option>
+            <Option value="fr">France</Option>
+          </OptionGroup>
+          <OptionGroup label="Asia">
+            <Option value="jp">Japan</Option>
+            <Option value="kp" disabled>
+              North Korea
+            </Option>
+          </OptionGroup>
+        </Select>
         <div className="actions">
           <Button type="submit" variant="primary">
             Submit
@@ -113,6 +140,7 @@ export function SettingsForm() {
               setTopics(['events', 'offers']);
               setAlerts(false);
               setPlan('pro');
+              setCountry('fr');
             }}
           >
             Fill from code
@@ -135,6 +163,10 @@ export function SettingsForm() {
         <dt>Plan (bound)</dt>
         <dd>
           <output data-testid="plan-value">{plan}</output>
+        </dd>
+        <dt>Country (bound)</dt>
+        <dd>
+          <output data-testid="country-value">{country}</output>
         </dd>
         <dt>Events</dt>
         <dd>

@@ -40,12 +40,13 @@ The second wave of form controls in a native `<form data-testid="settings-form">
 | `ui-checkbox-group` (`name="topics"`, `required`) with `ui-checkbox` "News" `news`, "Events" `events`, "Offers" `offers` | group "Topics" | React controlled `CheckboxGroup` (`values` + `onChange`), Angular `[formControl]` (`UiMultiValueAccessor`), Vue `v-model` on `UiCheckboxGroup`, HTML listeners |
 | `ui-switch` (`name="alerts"`, on by default: the `checked` attribute, `defaultChecked` in React and Vue) | switch "Email alerts" | React controlled `Switch` (`checked` + `onChange`), Angular `[(ngModel)]` (`UiBooleanValueAccessor`), Vue `v-model` on `UiSwitch`, HTML listeners |
 | `ui-radio-group` (`name="plan"`, `required`) with `ui-radio` "Free" `free`, "Pro" `pro`, "Team" `team` | radiogroup "Plan" | React controlled `RadioGroup` (`value` + `onChange`), Angular `[formControl]` (`UiSelectValueAccessor`), Vue `v-model` on `UiRadioGroup`, HTML listeners |
+| `ui-select` (`name="country"`, `required`, placeholder "Choose a country") with `ui-option-group` "Europe" (`ui-option` "Germany" `de`, "France" `fr`) and "Asia" ("Japan" `jp`, "North Korea" `kp`, disabled) | combobox "Country" | React controlled `Select` (`value` + `onChange`) with `OptionGroup` and `Option`, Angular `[formControl]` (`UiSelectValueAccessor`), Vue `v-model` on `UiSelect`, HTML listeners |
 | `ui-button type="submit"`, `ui-button type="reset"` | buttons "Submit", "Reset" | native submit and reset |
-| `ui-button type="button"` | button "Fill from code" | sets bio to `Hello from code`, topics to `events,offers`, alerts off and plan to `pro` from code (no events expected) |
+| `ui-button type="button"` | button "Fill from code" | sets bio to `Hello from code`, topics to `events,offers`, alerts off, plan to `pro` and country to `fr` from code (no events expected) |
 
 Angular puts `ngNoForm` on the `<form>`, so the browser's own reset runs (no `NgForm`) and the controls keep native validation.
 
-Outputs: `framework`; `bio-value`, `topics-value` (comma-separated), `alerts-value`, `plan-value` (the bound state); `event-log` (`input:bio`, `change:bio`, `change:topics`, `change:alerts`, `change:plan`, from user interaction only); `form-result` (`new URLSearchParams(new FormData(form))` on submit, so repeated names show, for example `bio=Hello+there&topics=news&topics=offers&alerts=on&plan=team`).
+Outputs: `framework`; `bio-value`, `topics-value` (comma-separated), `alerts-value`, `plan-value`, `country-value` (the bound state); `event-log` (`input:bio`, `change:bio`, `change:topics`, `change:alerts`, `change:plan`, `change:country`, from user interaction only); `form-result` (`new URLSearchParams(new FormData(form))` on submit, so repeated names show, for example `bio=Hello+there&topics=news&topics=offers&alerts=on&plan=team&country=jp`).
 
 ### `/scenarios/icons` (`html-cdn` only)
 
@@ -58,8 +59,8 @@ Outputs: `framework`; `bio-value`, `topics-value` (comma-separated), `alerts-val
 | `button.spec.ts` | Properties from the framework, click events, validate-then-submit, FormData |
 | `input-form.spec.ts` | Value binding both ways, no events for values set from code, error after a submit attempt, Escape to clear |
 | `checkbox-form.spec.ts` | Checked binding both ways, no events from code, required blocks submit, error clears while focused (no blur) |
-| `settings-form.spec.ts` | `ui-textarea`, `ui-checkbox-group`, `ui-switch` and `ui-radio-group` (arrow keys, one tab stop): value binding both ways, no events from code, required and `minlength`, one `change` per toggle from the group, FormData with repeated names, form reset of controls and framework state |
-| `ssr.spec.ts` | `next` and `nuxt`: server HTML contains the tags (both form scenarios), hydration without console errors |
+| `settings-form.spec.ts` | `ui-textarea`, `ui-checkbox-group`, `ui-switch`, `ui-radio-group` (arrow keys, one tab stop) and `ui-select` (option groups, opening and picking by pointer and keyboard, typeahead on the closed select, focus return): value binding both ways, no events from code, required and `minlength`, one `change` per toggle from the group, FormData with repeated names, form reset of controls and framework state |
+| `ssr.spec.ts` | `next` and `nuxt`: server HTML contains the tags (both form scenarios), hydration without console errors, a select pick after hydration |
 | `csp.spec.ts` | `html-cdn`: autoloader requests each used component once; the CSP header is sent and no violation is reported; CDN icons render through the `heliumui-icons` policy, one request per name |
 
 The shared fixture (`fixtures.ts`) fails any test that logs a console error or throws, which catches hydration mismatches and CSP violations in every project.

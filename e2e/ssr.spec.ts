@@ -23,7 +23,12 @@ test('server-renders the settings form and hydrates it', async ({ page, request 
   expect(html).toContain('<ui-checkbox-group');
   expect(html).toContain('<ui-switch');
   expect(html).toContain('<ui-radio-group');
+  expect(html).toContain('<ui-select');
+  expect(html).toContain('<ui-option');
   await page.goto('/scenarios/settings-form');
   await page.getByRole('checkbox', { name: 'Events' }).check();
   await expect(page.getByTestId('topics-value')).toHaveText('events');
+  await page.getByRole('combobox', { name: 'Country' }).click();
+  await page.getByRole('option', { name: 'Japan' }).click();
+  await expect(page.getByTestId('country-value')).toHaveText('jp');
 });
