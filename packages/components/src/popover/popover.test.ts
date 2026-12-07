@@ -341,9 +341,22 @@ describe('ui-popover', () => {
         </ui-popover>
       `);
       el.show();
+      const panel = part(el, 'panel');
       const a = el.querySelector('button')!.getBoundingClientRect();
-      const p = part(el, 'panel').getBoundingClientRect();
-      return { a, p };
+      const p = panel.getBoundingClientRect();
+      const style = getComputedStyle(panel) as CSSStyleDeclaration & Record<string, string>;
+      // Shown when a placement assertion fails, to tell engines' anchor-positioning apart.
+      const debug = JSON.stringify({
+        rtlMatches: el.matches(':dir(rtl)'),
+        direction: style.direction,
+        positionArea: style.getPropertyValue('position-area'),
+        justifySelf: style.justifySelf,
+        position: style.position,
+        insets: [style.top, style.right, style.bottom, style.left],
+        anchor: [a.left, a.right, a.top, a.bottom].map(Math.round),
+        panel: [p.left, p.right, p.top, p.bottom].map(Math.round),
+      });
+      return { a, p, debug };
     }
 
     test('block-end opens below the trigger, aligned to its start (right in RTL)', async () => {
@@ -351,7 +364,7 @@ describe('ui-popover', () => {
       expect(p.top).toBeGreaterThanOrEqual(a.bottom);
       expect(Math.round(p.left)).toBe(Math.round(a.left));
       const rtl = await placed('block-end', 'rtl');
-      expect(Math.round(rtl.p.right)).toBe(Math.round(rtl.a.right));
+      expect(Math.round(rtl.p.right), rtl.debug).toBe(Math.round(rtl.a.right));
     });
 
     test('block-start opens above the trigger', async () => {
@@ -364,7 +377,9 @@ describe('ui-popover', () => {
       // Rounded: Firefox lays the edges out a fraction of a pixel apart.
       expect(Math.round(ltr.p.left)).toBeGreaterThanOrEqual(Math.round(ltr.a.right));
       const rtl = await placed('inline-end', 'rtl');
-      expect(Math.round(rtl.p.right)).toBeLessThanOrEqual(Math.round(rtl.a.left));
+      expect(Math.round(rtl.p.right), rtl.debug).toBeLessThanOrEqual(Math.round(rtl.a.left));
+      // Next to the trigger, not just somewhere before it.
+      expect(rtl.p.right, rtl.debug).toBeGreaterThan(rtl.a.left - 20);
     });
 
     test('inline-start opens before the trigger', async () => {

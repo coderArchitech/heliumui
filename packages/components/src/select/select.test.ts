@@ -23,6 +23,24 @@ const fruits = (value = '') => html`
   </ui-select>
 `;
 
+/** Placement details for a failure message, to tell engines' anchor positioning apart. */
+function placement(el: UiSelect): string {
+  const panel = part(el, 'panel');
+  const style = getComputedStyle(panel);
+  const r = (e: Element) => {
+    const b = e.getBoundingClientRect();
+    return [b.left, b.right].map(Math.round);
+  };
+  return JSON.stringify({
+    rtlMatches: el.matches(':dir(rtl)'),
+    direction: style.direction,
+    positionArea: style.getPropertyValue('position-area'),
+    justifySelf: style.justifySelf,
+    control: r(part(el, 'control')),
+    panel: r(panel),
+  });
+}
+
 async function settle(el: UiSelect) {
   await el.updateComplete;
   await Promise.all(el.options.map((option) => option.updateComplete));
@@ -732,7 +750,7 @@ describe('ui-select', () => {
       expect(icon.left).toBeLessThan(button.left + button.width / 2);
       await userEvent.click(combobox());
       const panel = part(el, 'panel').getBoundingClientRect();
-      expect(panel.right).toBeCloseTo(button.right, 0);
+      expect(panel.right, placement(el)).toBeCloseTo(button.right, 0);
     });
 
     test('a panel wider than the trigger is aligned to its start edge, mirrored under dir="rtl"', async () => {
@@ -753,8 +771,8 @@ describe('ui-select', () => {
         const button = part(el, 'control').getBoundingClientRect();
         const panel = part(el, 'panel').getBoundingClientRect();
         expect(panel.width).toBeGreaterThan(button.width + 20);
-        if (dir === 'ltr') expect(panel.left).toBeCloseTo(button.left, 0);
-        else expect(panel.right).toBeCloseTo(button.right, 0);
+        if (dir === 'ltr') expect(panel.left, placement(el)).toBeCloseTo(button.left, 0);
+        else expect(panel.right, placement(el)).toBeCloseTo(button.right, 0);
         await userEvent.keyboard('{Escape}');
       }
     });
