@@ -276,7 +276,8 @@ export class UiSelect extends FormAssociated(UiElement) {
         if (key !== 'Tab') event.preventDefault(); // Tab moves on from the button
         this.#pick(option);
       }
-    } else if (event.composedPath()[0] === this.#trigger) {
+    } else if ([this.#trigger, this].includes(event.composedPath()[0] as never)) {
+      // From the button (or the host itself, where synthetic test events are dispatched).
       // Enter and Space click the button, which opens the list.
       const to =
         key === 'Home'

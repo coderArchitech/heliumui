@@ -29,7 +29,7 @@ export function KeyboardTable({ tag, map }: KeyboardTableProps) {
       </thead>
       <tbody>
         {entries.map((entry) => (
-          <tr key={entry.keys.join('|')}>
+          <tr key={`${entry.keys.join('|')}:${entry.action}`}>
             <td>
               {entry.keys.map((key, i) => (
                 <span key={key}>

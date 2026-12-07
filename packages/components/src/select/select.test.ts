@@ -479,6 +479,26 @@ describe('ui-select', () => {
       expect(active()).toBe(option(el, 'date'));
     });
 
+    test('a synthetic key event on the host works like one on the button', async () => {
+      const el = await select(fruits('banana'));
+      const event = new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true });
+      el.dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(true);
+      expect(active()).toBe(option(el, 'date'));
+    });
+
+    test('keys from slotted label content do not open the list', async () => {
+      const el = await select(html`
+        <ui-select label="Fruit" hint="x">
+          <a slot="hint" href="#help">Help</a>
+          <ui-option value="a">Apple</ui-option>
+        </ui-select>
+      `);
+      el.querySelector('a')!.focus();
+      await userEvent.keyboard('{ArrowDown}');
+      expect(el.open).toBe(false);
+    });
+
     test('options are not focusable while the list is closed', async () => {
       const wrapper = await fixture<HTMLDivElement>(html`
         <div>${fruits('apple')}<button>After</button></div>
