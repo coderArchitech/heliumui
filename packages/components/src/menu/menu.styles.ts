@@ -5,8 +5,9 @@ import { css } from 'lit';
 // flipped when there is no room. Areas are physical and mirrored with `:host(:dir(rtl))`, as
 // ui-popover: logical areas follow the top layer's containing block (always LTR), and Firefox
 // resolves `self-*` areas against it too. Assumes a horizontal writing mode.
-// `justify-self: self-start` keeps the panel against its anchor in the panel's own direction
-// (Firefox puts RTL panels at the far edge of a spanning area otherwise), and `align-self`
+// `justify-self` is physical too, per direction (`left` in LTR, `right` in RTL), keeping the
+// panel against the trigger's inline-start edge: Firefox resolves `self-start` against the
+// top layer's LTR containing block, which put RTL panels at x = 0. `align-self`
 // (`self-start` below, `self-end` above) keeps it from stretching across the area now that
 // the insets are 0.
 export default css`
@@ -22,7 +23,7 @@ export default css`
   [part='panel'] {
     position-anchor: --ui-anchor;
     position-area: bottom span-right;
-    justify-self: self-start;
+    justify-self: left;
     align-self: self-start;
     position-try-fallbacks: flip-block, flip-inline;
     /* 0, not auto: Firefox keeps auto insets at the static position instead of the area. */
@@ -44,19 +45,19 @@ export default css`
 
   :host(:dir(rtl)) [part='panel'] {
     position-area: bottom span-left;
-    justify-self: self-start;
+    justify-self: right;
     align-self: self-start;
   }
 
   :host([placement='block-start']) [part='panel'] {
     position-area: top span-right;
-    justify-self: self-start;
+    justify-self: left;
     align-self: self-end;
   }
 
   :host(:dir(rtl)[placement='block-start']) [part='panel'] {
     position-area: top span-left;
-    justify-self: self-start;
+    justify-self: right;
     align-self: self-end;
   }
 
