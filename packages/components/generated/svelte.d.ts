@@ -484,7 +484,7 @@ declare module 'svelte/elements' {
       not paused. `0` keeps it until the user closes it. Toasts with actions never close by
       themselves (WCAG 2.2.1). */
       duration?: UiToast['duration'] | null;
-      /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. */
+      /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast. */
       'onui-close'?: (event: CustomEvent<ToastCloseDetail> & { currentTarget: UiToast }) => void;
     };
     'ui-toast-region': HTMLAttributes<UiToastRegion> & {

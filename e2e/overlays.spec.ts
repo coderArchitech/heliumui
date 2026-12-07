@@ -176,7 +176,7 @@ test.describe('ui-dialog', () => {
     const opener = page.getByRole('button', { name: 'Edit profile' });
     const dialog = page.getByRole('dialog', { name: 'Edit profile' });
     await opener.click();
-    await page.getByRole('button', { name: 'Save' }).click();
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
     await expect(dialog).toBeHidden();
     await expect(page.getByTestId('dialog-open')).toHaveText('false');
     await expect(page.getByTestId('event-log')).toBeEmpty();

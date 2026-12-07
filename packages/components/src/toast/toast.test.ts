@@ -229,9 +229,9 @@ describe('toast()', () => {
     const { element } = toast({ message: 'Hi', duration: 60_000 });
     await settle(region());
     await userEvent.hover(part(element, 'control'));
-    expect(element.matches(':state(paused)')).toBe(true);
+    await expect.poll(() => element.matches(':state(paused)')).toBe(true);
     await userEvent.hover(outside); // tokens are not loaded here, so the region is at the top
-    expect(element.matches(':state(paused)')).toBe(false);
+    await expect.poll(() => element.matches(':state(paused)')).toBe(false);
   });
 
   test('focus in the region pauses its toasts', async () => {
@@ -288,6 +288,23 @@ describe('toast()', () => {
       expect(region().parentElement).toBe(document.body);
       expect(region().hasAttribute('slot')).toBe(false);
       expect(regionPanel().matches(':popover-open')).toBe(true);
+    });
+
+    test("a toast's ui-close does not reach the dialog's listeners", async () => {
+      vi.useRealTimers();
+      const dialog = await fixture<UiDialog>(html`<ui-dialog label="Edit"><p>Body</p></ui-dialog>`);
+      const onDialogClose = vi.fn();
+      dialog.addEventListener('ui-close', onDialogClose);
+      dialog.show();
+      await dialog.updateComplete;
+      const { element } = toast({ message: 'Inside', duration: 0 });
+      const onToastClose = vi.fn();
+      element.addEventListener('ui-close', onToastClose);
+      await settle(region());
+      part(element, 'control').click();
+      expect(onToastClose).toHaveBeenCalledOnce();
+      expect(onDialogClose).not.toHaveBeenCalled();
+      expect(dialog.open).toBe(true);
     });
 
     test('a toast shown above the modal receives the click at its position', async () => {

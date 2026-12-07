@@ -11,7 +11,7 @@ export const Toast = createComponent({
   react: React,
   displayName: 'Toast',
   events: {
-    /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. */
+    /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast. */
     onUiClose: 'ui-close' as EventName<CustomEvent<ToastCloseDetail> & { currentTarget: UiToast }>,
   },
 });

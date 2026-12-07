@@ -10283,7 +10283,7 @@
         },
         {
           "kind": "class",
-          "description": "The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a\n`popover=\"manual\"` panel in the top layer, shown while it has toasts. It shows at most `max`\ntoasts and queues the rest, pauses their timers while the pointer is over it or focus is in\nit, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above\nthe dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds\ntoasts to it; you rarely use this element yourself.",
+          "description": "The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a\n`popover=\"manual\"` panel in the top layer, shown while it has toasts. It shows at most `max`\ntoasts and queues the rest, pauses their timers while the pointer is over it or focus is in\nit, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above\nthe dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds\ntoasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not\nbubble past it; listen on the toast (`toast().element`).",
           "name": "UiToastRegion",
           "cssParts": [
             {
@@ -10398,6 +10398,12 @@
               "kind": "field",
               "name": "#resume",
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#contain",
+              "privacy": "private",
+              "description": "Toasts' `ui-close` stops at the region: inside an open dialog it would otherwise bubble\nto the dialog's own `ui-close` listeners, which would read it as the dialog closing."
             },
             {
               "kind": "field",
@@ -10718,7 +10724,7 @@
               "type": {
                 "text": "CustomEvent<ToastCloseDetail>"
               },
-              "description": "The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`.",
+              "description": "The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast.",
               "name": "ui-close"
             }
           ],

@@ -24,7 +24,8 @@ export const toastRegionKeyboard = [
  * toasts and queues the rest, pauses their timers while the pointer is over it or focus is in
  * it, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above
  * the dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds
- * toasts to it; you rarely use this element yourself.
+ * toasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not
+ * bubble past it; listen on the toast (`toast().element`).
  *
  * @tag ui-toast-region
  * @status experimental
@@ -68,6 +69,7 @@ export class UiToastRegion extends UiElement {
     this.addEventListener('pointerleave', this.#resume);
     this.addEventListener('focusin', this.#pause);
     this.addEventListener('focusout', this.#onFocusOut);
+    this.addEventListener('ui-close', this.#contain);
     // A region moved into or out of a modal is shown again, so it is on top of the top layer.
     void this.updateComplete.then(() => this.#sync());
   }
@@ -80,6 +82,7 @@ export class UiToastRegion extends UiElement {
     this.removeEventListener('pointerleave', this.#resume);
     this.removeEventListener('focusin', this.#pause);
     this.removeEventListener('focusout', this.#onFocusOut);
+    this.removeEventListener('ui-close', this.#contain);
   }
 
   /** Adds a toast: shown at once if there is room, else queued. */
@@ -117,6 +120,14 @@ export class UiToastRegion extends UiElement {
   #resume = () => {
     if (this.matches(':focus-within')) return;
     for (const toast of this.toasts) toast.resume();
+  };
+
+  /**
+   * Toasts' `ui-close` stops at the region: inside an open dialog it would otherwise bubble
+   * to the dialog's own `ui-close` listeners, which would read it as the dialog closing.
+   */
+  #contain = (event: Event) => {
+    if (event.target !== this) event.stopPropagation();
   };
 
   #onFocusOut = (event: FocusEvent) => {

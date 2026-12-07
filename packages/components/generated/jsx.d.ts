@@ -1308,7 +1308,7 @@ not paused. `0` keeps it until the user closes it. Toasts with actions never clo
 themselves (WCAG 2.2.1). */
   duration?: UiToast['duration'] | undefined;
 
-  /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. */
+  /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast. */
   'onui-close'?: ((e: CustomEvent<ToastCloseDetail>) => void) | undefined;
 };
 
@@ -1321,7 +1321,7 @@ export type UiToastSolidJsProps = {
 not paused. `0` keeps it until the user closes it. Toasts with actions never close by
 themselves (WCAG 2.2.1). */
   'prop:duration'?: UiToast['duration'] | undefined;
-  /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. */
+  /** The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast. */
   'on:ui-close'?: ((e: CustomEvent<ToastCloseDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
@@ -2849,7 +2849,8 @@ export type CustomElements = {
    * toasts and queues the rest, pauses their timers while the pointer is over it or focus is in
    * it, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above
    * the dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds
-   * toasts to it; you rarely use this element yourself.
+   * toasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not
+   * bubble past it; listen on the toast (`toast().element`).
    *
    * ## Attributes & Properties
    *
@@ -2900,7 +2901,7 @@ export type CustomElements = {
    *
    * Events that will be emitted by the component.
    *
-   * - `ui-close`: The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`.
+   * - `ui-close`: The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast.
    *
    * ## Slots
    *
@@ -4509,7 +4510,8 @@ export type CustomElementsSolidJs = {
    * toasts and queues the rest, pauses their timers while the pointer is over it or focus is in
    * it, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above
    * the dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds
-   * toasts to it; you rarely use this element yourself.
+   * toasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not
+   * bubble past it; listen on the toast (`toast().element`).
    *
    * ## Attributes & Properties
    *
@@ -4562,7 +4564,7 @@ export type CustomElementsSolidJs = {
    *
    * Events that will be emitted by the component.
    *
-   * - `ui-close`: The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`.
+   * - `ui-close`: The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast.
    *
    * ## Slots
    *

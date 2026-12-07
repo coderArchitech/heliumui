@@ -37,7 +37,9 @@ Not for: messages that must stay in the page (`ui-alert`), decisions that block 
 | --- | --- | --- | --- |
 | `ui-close` (toast) | Close button (`close-button`), its time ran out (`timeout`), an action from `toast()` (`action`) | `ToastCloseDetail` | yes |
 
-`dismiss()` and `toast()`'s `dismiss()` fire nothing. The timeout is not a direct user action; it is reported because
+`dismiss()` and `toast()`'s `dismiss()` fire nothing. The event stops at `ui-toast-region` (listen on the toast):
+inside an open dialog it would otherwise bubble to the dialog's `ui-close` listeners, which would take it for the
+dialog closing (found by the e2e scenario). The timeout is not a direct user action; it is reported because
 apps need to know a toast went away and may keep it (cancel).
 
 ## Slots

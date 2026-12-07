@@ -8,7 +8,7 @@ import type { ProxyInputs } from '../proxy';
 
 const inputs = ['label', 'max'];
 
-/** The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a `popover="manual"` panel in the top layer, shown while it has toasts. It shows at most `max` toasts and queues the rest, pauses their timers while the pointer is over it or focus is in it, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above the dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds toasts to it; you rarely use this element yourself. Proxy for `<ui-toast-region>`: inputs set the element's properties. */
+/** The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a `popover="manual"` panel in the top layer, shown while it has toasts. It shows at most `max` toasts and queues the rest, pauses their timers while the pointer is over it or focus is in it, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above the dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds toasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not bubble past it; listen on the toast (`toast().element`). Proxy for `<ui-toast-region>`: inputs set the element's properties. */
 @Directive({
   selector: 'ui-toast-region',
   standalone: true,

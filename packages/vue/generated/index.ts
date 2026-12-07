@@ -307,7 +307,7 @@ declare module 'vue' {
       'variant' | 'label' | 'duration',
       { 'ui-close': CustomEvent<ToastCloseDetail> & { currentTarget: UiToastElement } }
     >;
-    /** The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a `popover="manual"` panel in the top layer, shown while it has toasts. It shows at most `max` toasts and queues the rest, pauses their timers while the pointer is over it or focus is in it, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above the dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds toasts to it; you rarely use this element yourself. */
+    /** The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a `popover="manual"` panel in the top layer, shown while it has toasts. It shows at most `max` toasts and queues the rest, pauses their timers while the pointer is over it or focus is in it, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above the dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds toasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not bubble past it; listen on the toast (`toast().element`). */
     'ui-toast-region': UiElementType<UiToastRegionElement, 'label' | 'max', {}>;
     /** A short text that describes a control, shown next to it on hover and on keyboard focus. It adds a description to the trigger, never its name: an icon-only button still needs its own `label`. Put the control in the `trigger` slot and the text in `content` (or the default slot). */
     'ui-tooltip': UiElementType<

@@ -50,7 +50,7 @@ export const toastKeyboard = [
  * @cssprop --ui-toast-bg - Background. Defaults to `--ui-color-surface-overlay`.
  * @cssprop --ui-toast-accent - Colour of the inline-start stripe. Defaults to `--ui-color-feedback-<variant>-border`.
  * @cssstate paused - Its timer is paused (pointer over or focus in the region).
- * @fires {CustomEvent<ToastCloseDetail>} ui-close - The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`.
+ * @fires {CustomEvent<ToastCloseDetail>} ui-close - The toast is closing: `detail.source` is `close-button`, `timeout` or `action` (an action from `toast()` was used). Cancelable: `preventDefault()` keeps it; otherwise it is removed. Not fired by `dismiss()`. Stops at `ui-toast-region`, so listen on the toast.
  */
 export class UiToast extends UiElement {
   static override styles = [UiElement.baseStyles, styles];
