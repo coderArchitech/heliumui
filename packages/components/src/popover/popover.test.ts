@@ -282,15 +282,20 @@ describe('ui-popover', () => {
       expect([isOpen(outer), isOpen(inner)]).toEqual([false, false]);
     });
 
-    test('works with a ui-button trigger', async () => {
+    test('puts the ARIA state on the inner button of a ui-button trigger', async () => {
       const el = await fixture<UiPopover>(html`
         <ui-popover label="Share">
           <ui-button slot="trigger">Share</ui-button>
           <p>Link copied.</p>
         </ui-popover>
       `);
-      await userEvent.click(page.getByRole('button', { name: 'Share' }));
+      const share = page.getByRole('button', { name: 'Share' });
+      await expect.element(share).toHaveAttribute('aria-expanded', 'false');
+      await expect.element(share).toHaveAttribute('aria-haspopup', 'dialog');
+      await userEvent.click(share);
       expect(isOpen(el)).toBe(true);
+      await expect.element(share).toHaveAttribute('aria-expanded', 'true');
+      expect(el.querySelector('ui-button')!.hasAttribute('aria-expanded')).toBe(false);
       await userEvent.keyboard('{Escape}');
       expect(isOpen(el)).toBe(false);
       expect(active()).toBe(el.querySelector('ui-button')!.shadowRoot!.querySelector('button'));

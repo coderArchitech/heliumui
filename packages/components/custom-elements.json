@@ -4348,7 +4348,16 @@
               "type": {
                 "text": "HTMLElement | undefined"
               },
-              "description": "The slotted trigger element whose ARIA state the popover keeps up to date."
+              "description": "The slotted trigger element."
+            },
+            {
+              "kind": "field",
+              "name": "#target",
+              "privacy": "private",
+              "type": {
+                "text": "Element | undefined"
+              },
+              "description": "Where the trigger's ARIA state goes (see `ariaTarget`)."
             },
             {
               "kind": "field",

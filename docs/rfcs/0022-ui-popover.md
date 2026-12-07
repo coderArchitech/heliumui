@@ -73,8 +73,8 @@ in RTL.
 Placement (TDD §12): overlay. The panel is `<div part="panel" popover="auto" role="dialog" tabindex="-1">` in the
 shadow root, named by `aria-label` (the `label` attribute) or `aria-labelledby="label"` (the `label` slot heading in the
 same shadow root). Content is slotted into it. The trigger is in the light DOM, so the popover writes `aria-expanded`
-and, unless the author set one, `aria-haspopup="dialog"` on it as attributes: no ID reference crosses a shadow boundary
-(there is no `aria-controls`). On a user open, focus moves to the first `[autofocus]` element in the content, else to the
+and, unless the author set one, `aria-haspopup="dialog"` on it as attributes (on its `part="control"` element when the
+trigger is a `ui-*` button): no ID reference crosses a shadow boundary (there is no `aria-controls`). On a user open, focus moves to the first `[autofocus]` element in the content, else to the
 panel; Escape and the trigger return focus to the trigger (`OverlayController`); after a click outside, focus stays
 where the user clicked. The trigger is focused before opening, because Safari does not focus clicked buttons. Focus
 ring on the panel (`:focus-visible`). A popover without `label` or `label` slot warns in development.
@@ -85,7 +85,7 @@ Not a form control. Form controls in the content take part in their own form as 
 
 ## Size, core modules and SSR
 
-`@size medium` (1.43 of 4 kB). Core: `HasSlotController` (base runtime, unchanged at 6.98 kB) and `OverlayController`
+`@size medium` (1.55 of 4 kB). Core: `HasSlotController` (base runtime, unchanged at 6.98 kB) and `OverlayController`
 (own entry, unchanged). No new core module, glyph or translation. SSR level: import-safe and server-renderable; the
 trigger and closed panel render on the server, and the panel opens on the client (TDD §18 "full shell, client content").
 
@@ -117,8 +117,10 @@ block, which is always left to right.
   events"; only closing is cancelable, as `OverlayController` defines.
 - Open (PRD delta): no arrow. Pointing an arrow at the trigger needs to know which fallback the browser used
   (`@container anchored(fallback: …)`), which is not Baseline. Revisit with anchored container queries.
-- Open: `aria-expanded` on a `ui-button` or `ui-icon-button` trigger lands on the host, not on its inner native button,
-  so screen readers may not announce it. Needs Reference Target, or the buttons forwarding `aria-expanded` and
-  `aria-haspopup` to their inner `<button>`.
+- Decided: the trigger's ARIA state goes on the element screen readers focus. For a trigger that renders its native
+  control in its own open shadow root (`part="control"`, the library convention: `ui-button`, `ui-icon-button`,
+  `ui-link`), that is the control, written after the trigger is defined and rendered; otherwise the trigger itself.
+  Writing into another component's shadow root is a stopgap until Reference Target; a trigger that swaps its control
+  element (a `ui-button` gaining `href`) loses the attributes until the popover next opens or closes.
 - Open: a `close()`-style close button slot (`actions`/`footer`) and `ui-after-open`/`ui-after-close` with enter and
   exit animations (`PresenceController`).

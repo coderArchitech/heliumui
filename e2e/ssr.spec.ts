@@ -33,7 +33,10 @@ test('server-renders the settings form and hydrates it', async ({ page, request 
   await expect(page.getByTestId('country-value')).toHaveText('jp');
 });
 
-test('server-renders the overlays scenario and hydrates it', async ({ page, request }, testInfo) => {
+test('server-renders the overlays scenario and hydrates it', async ({
+  page,
+  request,
+}, testInfo) => {
   test.skip(!['next', 'nuxt'].includes(testInfo.project.name), 'client-rendered playground');
   const html = await (await request.get('/scenarios/overlays')).text();
   expect(html).toContain('<ui-popover');

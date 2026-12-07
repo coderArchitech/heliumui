@@ -48,7 +48,7 @@ export const Open: Story = {
     const el = host(canvasElement);
     await userEvent.click(trigger(el));
     await expect(panel(el).matches(':popover-open')).toBe(true);
-    await expect(el.querySelector('[slot="trigger"]')).toHaveAttribute('aria-expanded', 'true');
+    await expect(trigger(el)).toHaveAttribute('aria-expanded', 'true');
     await expect(el.shadowRoot!.activeElement).toBe(panel(el));
   },
 };

@@ -12,7 +12,7 @@ A non-modal panel of rich content that opens from a trigger, in the top layer, p
 
 Use `ui-popover` for extra content or a few controls that belong to one button: filters, details about an item, a short form, a share link. A click outside or Escape closes it, and focus is not trapped.
 
-- Put the trigger, usually a `ui-button`, in the `trigger` slot, and the content in the default slot. Clicking the trigger opens and closes the panel; the popover keeps the trigger's `aria-expanded` up to date and sets `aria-haspopup="dialog"`.
+- Put the trigger, usually a `ui-button`, in the `trigger` slot, and the content in the default slot. Clicking the trigger opens and closes the panel; the popover keeps the trigger's `aria-expanded` up to date and sets `aria-haspopup="dialog"` (on the inner button of a `ui-button` trigger).
 - Name the panel: the `label` attribute gives it a name that is not shown; the `label` slot shows a heading at the top of the panel and names it.
 - When the user opens it, focus moves to an element with `autofocus` in the content, else to the panel itself. When it closes by Escape or from the trigger, focus returns to the trigger; after a click outside, focus stays where the user clicked.
 - `ui-open` fires when the user opens it. `ui-close` fires when a user action closes it, with `detail.source`: `trigger`, `escape` (Escape while focus is in the popover) or `light-dismiss` (a click outside, or Escape with focus elsewhere). `preventDefault()` on `ui-close` keeps it open, except for `light-dismiss`, which the browser has already done.
@@ -54,7 +54,7 @@ Bind `open` as a property to open it from state, and listen to `ui-open` and `ui
 - **Labelling:** a popover without a `label` attribute or `label` slot logs a development warning.
 - **Focus:** opening moves focus into the panel; Tab continues through the content and on to the rest of the page (focus is not trapped, as for any non-modal dialog). Escape and the trigger return focus to the trigger. The panel shows the focus ring when it has focus itself.
 - **Keyboard:** <KeyboardTable tag="ui-popover" />
-- **Screen readers:** the trigger reads "Filters, button, collapsed" (or "expanded"); entering the panel reads the dialog's name. A trigger that keeps its button in its own shadow root (`ui-button`) gets `aria-expanded` on its host element, which screen readers may not announce; use a native `<button>` trigger where the expanded state matters, until Reference Target lands.
+- **Screen readers:** the trigger reads "Filters, button, collapsed" (or "expanded"); entering the panel reads the dialog's name. For a `ui-button` or `ui-icon-button` trigger, the popover puts `aria-expanded` and `aria-haspopup` on the button inside it (its `control` part), the element that takes focus.
 
 ## Do and don't
 

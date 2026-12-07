@@ -12,6 +12,20 @@ export type { OverlayCloseDetail } from '@heliumui/core/overlay';
 export type PopoverPlacement = Placement;
 
 /**
+ * The element that carries the trigger's ARIA state: the trigger itself, or the native control
+ * a `ui-*` trigger renders in its own shadow root (`part="control"`, for example the
+ * `<button>` of `ui-button`), which is the element that takes focus and that screen readers
+ * read. Waits for a custom element trigger to be defined and rendered.
+ */
+async function ariaTarget(trigger: HTMLElement): Promise<Element> {
+  if (trigger.localName.includes('-')) {
+    await customElements.whenDefined(trigger.localName);
+    await (trigger as { updateComplete?: Promise<unknown> }).updateComplete;
+  }
+  return trigger.shadowRoot?.querySelector('[part~="control"]') ?? trigger;
+}
+
+/**
  * Keyboard support. Opening and closing from the trigger come from the trigger itself (a
  * native or `ui-button`); Escape is handled by the popover. Tab moves through the panel's
  * content and on to the page; the popover does not trap focus (it is not modal).
@@ -89,8 +103,10 @@ export class UiPopover extends UiElement {
   readonly #overlay = new OverlayController(this, this.#options);
   /** The panel was open when the pointer went down on the trigger (light dismiss closes it first). */
   #wasOpen = false;
-  /** The slotted trigger element whose ARIA state the popover keeps up to date. */
+  /** The slotted trigger element. */
   #trigger: HTMLElement | undefined;
+  /** Where the trigger's ARIA state goes (see `ariaTarget`). */
+  #target: Element | undefined;
 
   get #panel(): HTMLElement | null {
     return this.renderRoot.querySelector('[part="panel"]');
@@ -166,21 +182,27 @@ export class UiPopover extends UiElement {
     this.#overlay.requestClose('escape');
   };
 
-  #onTriggerSlotChange = (event: Event) => {
+  #onTriggerSlotChange = async (event: Event) => {
     const trigger = (event.target as HTMLSlotElement).assignedElements()[0] as
       HTMLElement | undefined;
     if (trigger === this.#trigger) return;
-    this.#trigger?.removeAttribute('aria-expanded');
+    this.#target?.removeAttribute('aria-expanded');
+    this.#target = undefined;
     this.#trigger = trigger;
+    const target = trigger && (await ariaTarget(trigger));
+    if (trigger !== this.#trigger) return; // replaced while waiting
+    this.#target = target;
     this.#syncTrigger();
   };
 
   /** `aria-expanded` and `aria-haspopup` on the trigger (light DOM, so no ID reference). */
   #syncTrigger() {
-    const trigger = this.#trigger;
-    if (!trigger) return;
-    trigger.setAttribute('aria-expanded', String(this.open));
-    if (!trigger.hasAttribute('aria-haspopup')) trigger.setAttribute('aria-haspopup', 'dialog');
+    const target = this.#target;
+    if (!target) return;
+    target.setAttribute('aria-expanded', String(this.open));
+    if (!target.hasAttribute('aria-haspopup') && !this.#trigger!.hasAttribute('aria-haspopup')) {
+      target.setAttribute('aria-haspopup', 'dialog');
+    }
   }
 
   protected override willUpdate(): void {

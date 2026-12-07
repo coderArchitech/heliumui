@@ -8,12 +8,10 @@ import type { Page } from '@playwright/test';
 async function open(page: Page) {
   await page.goto('/scenarios/overlays');
   await expect(page.getByTestId('framework')).toBeVisible();
-  // aria-expanded is on the ui-button host (the popover cannot reach its inner button).
-  const triggerHost = page.locator('ui-popover > [slot="trigger"]');
-  await expect(triggerHost).toHaveAttribute('aria-expanded', 'false');
+  const trigger = page.getByRole('button', { name: 'Filters' });
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   return {
-    trigger: page.getByRole('button', { name: 'Filters' }),
-    triggerHost,
+    trigger,
     dialog: page.getByRole('dialog', { name: 'Filters' }),
     out: (id: 'popover-open' | 'event-log') => page.getByTestId(id),
   };
@@ -21,12 +19,12 @@ async function open(page: Page) {
 
 test.describe('ui-popover', () => {
   test('opens from the trigger and updates framework state', async ({ page }) => {
-    const { trigger, triggerHost, dialog, out } = await open(page);
+    const { trigger, dialog, out } = await open(page);
     await expect(dialog).toBeHidden();
     await trigger.click();
     await expect(dialog).toBeVisible();
     await expect(dialog).toBeFocused();
-    await expect(triggerHost).toHaveAttribute('aria-expanded', 'true');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(out('popover-open')).toHaveText('true');
     await expect(out('event-log')).toHaveText('ui-open');
   });
@@ -53,14 +51,14 @@ test.describe('ui-popover', () => {
   });
 
   test('opens and closes from framework state without events', async ({ page }) => {
-    const { triggerHost, dialog, out } = await open(page);
+    const { trigger, dialog, out } = await open(page);
     await page.getByRole('button', { name: 'Open from code' }).click();
     await expect(dialog).toBeVisible();
     await expect(out('popover-open')).toHaveText('true');
     await page.getByRole('button', { name: 'Apply' }).click();
     await expect(dialog).toBeHidden();
     await expect(out('popover-open')).toHaveText('false');
-    await expect(triggerHost).toHaveAttribute('aria-expanded', 'false');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await expect(out('event-log')).toBeEmpty();
   });
 });
