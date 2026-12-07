@@ -9119,6 +9119,688 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/tabs/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/tabs/tab.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/tabs/tab-panel.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/tabs/tabs.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tab",
+          "declaration": {
+            "name": "UiTab",
+            "module": "src/tabs/tab.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tab-panel",
+          "declaration": {
+            "name": "UiTabPanel",
+            "module": "src/tabs/tab-panel.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tabs",
+          "declaration": {
+            "name": "UiTabs",
+            "module": "src/tabs/tabs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tabs/tab-panel.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is\nselected and hides it otherwise. A `<template>` child is a lazy panel: its content is added\nto the panel the first time the panel is shown.",
+          "name": "UiTabPanel",
+          "cssProperties": [
+            {
+              "description": "Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis.",
+              "name": "--ui-tab-panel-padding"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The panel content, or a `<template>` with it for a lazy panel.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position.",
+              "attribute": "value",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position.",
+              "fieldName": "value"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-tab-panel",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiTabPanel",
+          "declaration": {
+            "name": "UiTabPanel",
+            "module": "src/tabs/tab-panel.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tabs/tab.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One tab of a `ui-tabs`. The tabs element selects it, moves focus to it with the arrow keys\nand shows its panel; the tab fires no events itself.",
+          "name": "UiTab",
+          "cssProperties": [
+            {
+              "description": "Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`.",
+              "name": "--ui-tab-indicator-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wrapper around the label.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The tab's label.",
+              "name": ""
+            },
+            {
+              "description": "An icon before the label.",
+              "name": "prefix"
+            },
+            {
+              "description": "Content after the label, such as a count badge.",
+              "name": "suffix"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the\n`ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its\nposition and is identified by its index (`'0'`, `'1'`, …).",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The tab cannot be selected; the arrow keys skip it.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the tab is selected. The tabs element sets it from its `value`; set that to change it."
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "description": "For the `selected` custom state."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the\n`ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its\nposition and is identified by its index (`'0'`, `'1'`, …).",
+              "fieldName": "value"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The tab cannot be selected; the arrow keys skip it.",
+              "fieldName": "disabled"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The tab is the selected one.",
+              "name": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-tab",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: none"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiTab",
+          "declaration": {
+            "name": "UiTab",
+            "module": "src/tabs/tab.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tabs/tabs.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "tabsKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'Move focus to the selected tab, then to its panel' }, { keys: ['ArrowRight'], action: 'Focus the next tab (previous in RTL), wrapping; horizontal. Selects it with automatic activation', }, { keys: ['ArrowLeft'], action: 'Focus the previous tab (next in RTL), wrapping; horizontal. Selects it with automatic activation', }, { keys: ['ArrowDown'], action: 'Focus the next tab, wrapping; vertical. Selects it with automatic activation', }, { keys: ['ArrowUp'], action: 'Focus the previous tab, wrapping; vertical. Selects it with automatic activation', }, { keys: ['Home'], action: 'Focus the first tab. Selects it with automatic activation' }, { keys: ['End'], action: 'Focus the last tab. Selects it with automatic activation' }, { keys: ['Enter', ' '], action: 'Select the focused tab (manual activation)' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support (APG tabs pattern): the tab list is one tab stop. ArrowLeft and ArrowRight\nswap in right-to-left text. Disabled tabs are skipped."
+        },
+        {
+          "kind": "class",
+          "description": "Layers of related content in one place, one layer at a time: a strip of `ui-tab` elements\nand the `ui-tab-panel` of the selected tab. Arrow keys move between the tabs; a strip that\ndoes not fit scrolls, with scroll buttons for pointer users.",
+          "name": "UiTabs",
+          "cssProperties": [
+            {
+              "description": "Colour of the line under the tab strip. Defaults to `--ui-color-border-subtle`.",
+              "name": "--ui-tabs-border-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The visible label. Not rendered without the `label` slot.",
+              "name": "label"
+            },
+            {
+              "description": "The tab strip: the tab list and its scroll buttons.",
+              "name": "header"
+            },
+            {
+              "description": "The box around the panels.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-tab-panel` elements, in the order of their tabs.",
+              "name": ""
+            },
+            {
+              "description": "The `ui-tab` elements. A `ui-tab` puts itself in this slot when it has no `slot` attribute.",
+              "name": "tab"
+            },
+            {
+              "description": "A visible label for the tab list. Use the `label` attribute for one that is not shown.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The selected tab's `value` (its index as a string when it has none). Empty or unknown\nvalues select the first enabled tab and are replaced with its value. Setting it from code\nfires no event.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the tab list, not shown. The `label` slot shows a visible one instead.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "activation",
+              "privacy": "public",
+              "type": {
+                "text": "TabsActivation"
+              },
+              "default": "'automatic'",
+              "description": "`automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space.",
+              "attribute": "activation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'automatic' | 'manual'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "TabsOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#rovingOptions",
+              "privacy": "private",
+              "type": {
+                "text": "RovingTabindexOptions<UiTab>"
+              },
+              "readonly": true,
+              "default": "{ items: () => this.tabs, skip: (tab) => tab.disabled, onMove: (tab) => this.activation === 'automatic' && this.#select(tab), }",
+              "description": "The roving controller reads `orientation` on every key press; `willUpdate` keeps it current."
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RovingTabindexController<UiTab>(this, this.#rovingOptions)"
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeController | undefined"
+              },
+              "description": "Watches the tab list for overflow, from the first update (client only).",
+              "parsedType": {
+                "text": "{ #private: any, hostConnected: {  }, hostUpdated: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#selected",
+              "privacy": "private",
+              "type": {
+                "text": "UiTab | undefined"
+              },
+              "description": "The selected tab, derived from `value` in `willUpdate`."
+            },
+            {
+              "kind": "field",
+              "name": "#synced",
+              "privacy": "private",
+              "type": {
+                "text": "UiTab | undefined"
+              },
+              "description": "The tab that was selected at the last sync, to move the tab stop only when it changes."
+            },
+            {
+              "kind": "field",
+              "name": "tabs",
+              "type": {
+                "text": "UiTab[]"
+              },
+              "description": "The `ui-tab` children, in order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panels",
+              "type": {
+                "text": "UiTabPanel[]"
+              },
+              "description": "The `ui-tab-panel` children, in order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the selected tab."
+            },
+            {
+              "kind": "method",
+              "name": "#panelOf",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "tab",
+                  "type": {
+                    "text": "UiTab"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "panels",
+                  "default": "this.panels"
+                }
+              ],
+              "description": "The panel shown for `tab`: the panel with its `value`, else the one at its position."
+            },
+            {
+              "kind": "method",
+              "name": "#tabOf",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "The tab an event came from, if it is one of this element's tabs."
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "tab",
+                  "type": {
+                    "text": "UiTab"
+                  }
+                }
+              ],
+              "description": "The user picked `tab`: fire `ui-change` and select it unless the event is cancelled."
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#measure",
+              "privacy": "private",
+              "description": "Shows the scroll buttons while the tab list overflows (a `ResizeObserver` callback or a frame after an update)."
+            },
+            {
+              "kind": "method",
+              "name": "#scroll",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "-1 | 1"
+                  }
+                }
+              ],
+              "description": "Scrolls the tab list by most of its width, towards the inline start (`-1`) or end (`1`)."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<TabsChangeDetail>"
+              },
+              "description": "The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code.",
+              "name": "ui-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The selected tab's `value` (its index as a string when it has none). Empty or unknown\nvalues select the first enabled tab and are replaced with its value. Setting it from code\nfires no event.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the tab list, not shown. The `label` slot shows a visible one instead.",
+              "fieldName": "label"
+            },
+            {
+              "name": "activation",
+              "type": {
+                "text": "TabsActivation"
+              },
+              "default": "'automatic'",
+              "description": "`automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space.",
+              "fieldName": "activation",
+              "parsedType": {
+                "text": "'automatic' | 'manual'"
+              }
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "TabsOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
+              "fieldName": "orientation",
+              "parsedType": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The tabs do not fit in the strip, which scrolls and shows its scroll buttons.",
+              "name": "overflow"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-tabs",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: block",
+          "keyboardMap": {
+            "name": "tabsKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "Move focus to the selected tab, then to its panel"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "Focus the next tab (previous in RTL), wrapping; horizontal. Selects it with automatic activation"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "Focus the previous tab (next in RTL), wrapping; horizontal. Selects it with automatic activation"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the next tab, wrapping; vertical. Selects it with automatic activation"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the previous tab, wrapping; vertical. Selects it with automatic activation"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first tab. Selects it with automatic activation"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last tab. Selects it with automatic activation"
+              },
+              {
+                "keys": ["Enter", " "],
+                "action": "Select the focused tab (manual activation)"
+              }
+            ],
+            "module": "src/tabs/tabs.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiTab",
+          "declaration": {
+            "name": "UiTab",
+            "module": "src/tabs/tabs.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiTabPanel",
+          "declaration": {
+            "name": "UiTabPanel",
+            "module": "src/tabs/tabs.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "tabsKeyboard",
+          "declaration": {
+            "name": "tabsKeyboard",
+            "module": "src/tabs/tabs.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiTabs",
+          "declaration": {
+            "name": "UiTabs",
+            "module": "src/tabs/tabs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/tag/define.ts",
       "declarations": [],
       "exports": [
@@ -10639,7 +11321,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@363: {  }, __@dispose@1320: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@365: {  }, __@dispose@1373: {  } } | undefined"
               }
             },
             {

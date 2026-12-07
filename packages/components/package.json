@@ -186,6 +186,14 @@
       "types": "./dist/switch/switch.d.ts",
       "default": "./dist/switch/switch.js"
     },
+    "./tabs": {
+      "types": "./dist/tabs/define.d.ts",
+      "default": "./dist/tabs/define.js"
+    },
+    "./tabs/class": {
+      "types": "./dist/tabs/tabs.d.ts",
+      "default": "./dist/tabs/tabs.js"
+    },
     "./tag": {
       "types": "./dist/tag/define.d.ts",
       "default": "./dist/tag/define.js"

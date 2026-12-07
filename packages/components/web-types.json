@@ -2849,6 +2849,209 @@
           }
         },
         {
+          "name": "ui-tab-panel",
+          "description": "The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is\nselected and hides it otherwise. A `<template>` child is a lazy panel: its content is added\nto the panel the first time the panel is shown.\n\n---\n\n\n### **Slots:**\n - _default_ - The panel content, or a `<template>` with it for a lazy panel.\n\n### **CSS Properties:**\n - **--ui-tab-panel-padding** - Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis. _(default: undefined)_",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The panel content, or a `<template>` with it for a lazy panel."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position.",
+                "type": "string"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiTabPanel",
+            "module": "@heliumui/ui/tabs"
+          }
+        },
+        {
+          "name": "ui-tab",
+          "description": "One tab of a `ui-tabs`. The tabs element selects it, moves focus to it with the arrow keys\nand shows its panel; the tab fires no events itself.\n\n---\n\n\n### **Slots:**\n - _default_ - The tab's label.\n- **prefix** - An icon before the label.\n- **suffix** - Content after the label, such as a count badge.\n\n### **CSS Properties:**\n - **--ui-tab-indicator-color** - Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the\n`ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its\nposition and is identified by its index (`'0'`, `'1'`, …).",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "The tab cannot be selected; the arrow keys skip it.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The tab's label."
+            },
+            {
+              "name": "prefix",
+              "description": "An icon before the label."
+            },
+            {
+              "name": "suffix",
+              "description": "Content after the label, such as a count badge."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the\n`ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its\nposition and is identified by its index (`'0'`, `'1'`, …).",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "The tab cannot be selected; the arrow keys skip it.",
+                "type": "boolean"
+              },
+              {
+                "name": "selected",
+                "description": "Whether the tab is selected. The tabs element sets it from its `value`; set that to change it.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiTab",
+            "module": "@heliumui/ui/tabs"
+          }
+        },
+        {
+          "name": "ui-tabs",
+          "description": "Layers of related content in one place, one layer at a time: a strip of `ui-tab` elements\nand the `ui-tab-panel` of the selected tab. Arrow keys move between the tabs; a strip that\ndoes not fit scrolls, with scroll buttons for pointer users.\n\n---\n\n\n### **Events:**\n - **ui-change** - The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the selected tab.\n\n### **Slots:**\n - _default_ - The `ui-tab-panel` elements, in the order of their tabs.\n- **tab** - The `ui-tab` elements. A `ui-tab` puts itself in this slot when it has no `slot` attribute.\n- **label** - A visible label for the tab list. Use the `label` attribute for one that is not shown.\n\n### **CSS Properties:**\n - **--ui-tabs-border-color** - Colour of the line under the tab strip. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **header** - The tab strip: the tab list and its scroll buttons.\n- **body** - The box around the panels.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "The selected tab's `value` (its index as a string when it has none). Empty or unknown\nvalues select the first enabled tab and are replaced with its value. Setting it from code\nfires no event.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Accessible name of the tab list, not shown. The `label` slot shows a visible one instead.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "activation",
+              "description": "`automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space.",
+              "value": {
+                "type": "'automatic' | 'manual'",
+                "default": "'automatic'"
+              }
+            },
+            {
+              "name": "orientation",
+              "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
+              "value": {
+                "type": "'vertical' | 'horizontal'",
+                "default": "'horizontal'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-tab-panel` elements, in the order of their tabs."
+            },
+            {
+              "name": "tab",
+              "description": "The `ui-tab` elements. A `ui-tab` puts itself in this slot when it has no `slot` attribute."
+            },
+            {
+              "name": "label",
+              "description": "A visible label for the tab list. Use the `label` attribute for one that is not shown."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-change",
+              "type": "CustomEvent<TabsChangeDetail>",
+              "description": "The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "The selected tab's `value` (its index as a string when it has none). Empty or unknown\nvalues select the first enabled tab and are replaced with its value. Setting it from code\nfires no event.",
+                "type": "string"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the tab list, not shown. The `label` slot shows a visible one instead.",
+                "type": "string"
+              },
+              {
+                "name": "activation",
+                "description": "`automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space.",
+                "type": "'automatic' | 'manual'"
+              },
+              {
+                "name": "orientation",
+                "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
+                "type": "'vertical' | 'horizontal'"
+              },
+              {
+                "name": "tabs",
+                "description": "The `ui-tab` children, in order.",
+                "type": "UiTab[]"
+              },
+              {
+                "name": "panels",
+                "description": "The `ui-tab-panel` children, in order.",
+                "type": "UiTabPanel[]"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-change",
+                "type": "CustomEvent<TabsChangeDetail>",
+                "description": "The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiTabs",
+            "module": "@heliumui/ui/tabs"
+          }
+        },
+        {
           "name": "ui-tag",
           "description": "A compact label for a keyword, filter or chosen value. `removable` adds a remove button;\n`selectable` makes the tag a toggle button (a filter chip).\n\nThe tag does not remove itself: `ui-remove` tells the app, which removes it from its data\nand moves focus to a sensible place (the next tag, or the input that adds tags).\n\n---\n\n\n### **Events:**\n - **ui-remove** - The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code.\n- **ui-change** - The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code.\n\n### **Slots:**\n - _default_ - The tag text. It also names the remove button (\"Remove Design\" for a tag \"Design\").\n\n### **CSS Properties:**\n - **--ui-tag-bg** - Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-tag-color** - Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. _(default: undefined)_\n- **--ui-tag-border-color** - Border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-tag-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native toggle `<button>`. Rendered only with `selectable`.\n- **label** - Wrapper around the text. Rendered only without `selectable`.\n- **icon** - The remove `<button>`. Rendered only with `removable`.",
           "doc-url": "",
@@ -3820,6 +4023,18 @@
           "description": "Track colour when on. Defaults to `--ui-color-action-primary-bg`."
         },
         {
+          "name": "--ui-tab-panel-padding",
+          "description": "Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis."
+        },
+        {
+          "name": "--ui-tab-indicator-color",
+          "description": "Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
+          "name": "--ui-tabs-border-color",
+          "description": "Colour of the line under the tab strip. Defaults to `--ui-color-border-subtle`."
+        },
+        {
           "name": "--ui-tag-bg",
           "description": "Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`."
         },
@@ -4172,6 +4387,22 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the label."
+        },
+        {
+          "name": "part(label)",
+          "description": "The visible label. Not rendered without the `label` slot."
+        },
+        {
+          "name": "part(header)",
+          "description": "The tab strip: the tab list and its scroll buttons."
+        },
+        {
+          "name": "part(body)",
+          "description": "The box around the panels."
         },
         {
           "name": "part(control)",

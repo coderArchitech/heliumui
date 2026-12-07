@@ -26,6 +26,9 @@ import type { UiSelect as UiSelectElement } from '@heliumui/ui/select';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
 import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
+import type { UiTab as UiTabElement } from '@heliumui/ui/tabs';
+import type { UiTabPanel as UiTabPanelElement } from '@heliumui/ui/tabs';
+import type { UiTabs as UiTabsElement, TabsChangeDetail } from '@heliumui/ui/tabs';
 import type { UiTag as UiTagElement, TagChangeDetail } from '@heliumui/ui/tag';
 import type { UiTextarea as UiTextareaElement } from '@heliumui/ui/textarea';
 import type { UiTheme as UiThemeElement } from '@heliumui/ui/theme';
@@ -266,6 +269,16 @@ declare module 'vue' {
         change: Event & { currentTarget: UiSwitchElement };
         input: Event & { currentTarget: UiSwitchElement };
       }
+    >;
+    /** One tab of a `ui-tabs`. The tabs element selects it, moves focus to it with the arrow keys and shows its panel; the tab fires no events itself. */
+    'ui-tab': UiElementType<UiTabElement, 'value' | 'disabled' | 'selected', {}>;
+    /** The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is selected and hides it otherwise. A `<template>` child is a lazy panel: its content is added to the panel the first time the panel is shown. */
+    'ui-tab-panel': UiElementType<UiTabPanelElement, 'value', {}>;
+    /** Layers of related content in one place, one layer at a time: a strip of `ui-tab` elements and the `ui-tab-panel` of the selected tab. Arrow keys move between the tabs; a strip that does not fit scrolls, with scroll buttons for pointer users. */
+    'ui-tabs': UiElementType<
+      UiTabsElement,
+      'value' | 'label' | 'activation' | 'orientation',
+      { 'ui-change': CustomEvent<TabsChangeDetail> & { currentTarget: UiTabsElement } }
     >;
     /** A compact label for a keyword, filter or chosen value. `removable` adds a remove button; `selectable` makes the tag a toggle button (a filter chip). The tag does not remove itself: `ui-remove` tells the app, which removes it from its data and moves focus to a sensible place (the next tag, or the input that adds tags). */
     'ui-tag': UiElementType<

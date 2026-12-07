@@ -27,6 +27,9 @@ import type { UiSelect } from '../dist/select/select.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiSwitch } from '../dist/switch/switch.js';
+import type { UiTab } from '../dist/tabs/tab.js';
+import type { UiTabPanel } from '../dist/tabs/tab-panel.js';
+import type { UiTabs } from '../dist/tabs/tabs.js';
 import type { UiTag } from '../dist/tag/tag.js';
 import type { UiTextarea } from '../dist/textarea/textarea.js';
 import type { UiTheme } from '../dist/theme/theme.js';
@@ -415,6 +418,32 @@ declare module 'svelte/elements' {
       onchange?: (event: Event & { currentTarget: UiSwitch }) => void;
       /** Fires when the user turns the switch on or off. Not fired when `checked` is set from code. */
       oninput?: (event: Event & { currentTarget: UiSwitch }) => void;
+    };
+    'ui-tab': HTMLAttributes<UiTab> & {
+      /** Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the
+      `ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its
+      position and is identified by its index (`'0'`, `'1'`, …). */
+      value?: UiTab['value'] | null;
+      /** The tab cannot be selected; the arrow keys skip it. */
+      disabled?: UiTab['disabled'] | null;
+    };
+    'ui-tab-panel': HTMLAttributes<UiTabPanel> & {
+      /** Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position. */
+      value?: UiTabPanel['value'] | null;
+    };
+    'ui-tabs': HTMLAttributes<UiTabs> & {
+      /** The selected tab's `value` (its index as a string when it has none). Empty or unknown
+      values select the first enabled tab and are replaced with its value. Setting it from code
+      fires no event. */
+      value?: UiTabs['value'] | null;
+      /** Accessible name of the tab list, not shown. The `label` slot shows a visible one instead. */
+      label?: UiTabs['label'] | null;
+      /** `automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space. */
+      activation?: UiTabs['activation'] | null;
+      /** A strip above the panels (`horizontal`) or beside them (`vertical`). */
+      orientation?: UiTabs['orientation'] | null;
+      /** The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code. */
+      'onui-change'?: (event: CustomEvent<TabsChangeDetail> & { currentTarget: UiTabs }) => void;
     };
     'ui-tag': HTMLAttributes<UiTag> & {
       /** Tag size. */

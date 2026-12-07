@@ -22,6 +22,7 @@ import '../../dist/select/define.js';
 import '../../dist/spinner/define.js';
 import '../../dist/stack/define.js';
 import '../../dist/switch/define.js';
+import '../../dist/tabs/define.js';
 import '../../dist/tag/define.js';
 import '../../dist/textarea/define.js';
 import '../../dist/theme/define.js';
