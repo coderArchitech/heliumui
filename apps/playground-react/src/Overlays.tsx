@@ -1,18 +1,21 @@
 'use client';
 import { useState, version } from 'react';
-import { Alert, Button, Menu, MenuItem, Popover, Tooltip } from '@heliumui/react';
+import { Alert, Button, Dialog, Input, Menu, MenuItem, Popover, Tooltip } from '@heliumui/react';
+import { confirm } from '@heliumui/ui/dialog';
 
 /**
  * Scenario `/scenarios/overlays` (e2e/README.md): a `Popover` whose `open` property is bound to
  * state (set from its `onUiOpen`/`onUiClose` events, and from code by two buttons), and a
  * `Tooltip` on a button, a `Menu` whose checkbox item's `checked` is bound to state (set from
- * `onUiSelect`), and a dismissible `Alert` whose `hidden` is bound to state, with every user
+ * `onUiSelect`), a `Dialog` whose `open` is bound to state, `confirm()`, and a dismissible `Alert` whose `hidden` is bound to state, with every user
  * event logged. Shared by the Vite (React 18 and 19) and Next.js builds.
  */
 export function Overlays() {
   const [open, setOpen] = useState(false);
   const [alertShown, setAlertShown] = useState(true);
   const [grid, setGrid] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [confirmed, setConfirmed] = useState('');
   const [events, setEvents] = useState<string[]>([]);
   const log = (event: string) => setEvents((list) => [...list, event]);
 
@@ -71,6 +74,42 @@ export function Overlays() {
           </MenuItem>
         </Menu>
       </section>
+      <section className="actions">
+        <Button type="button" onClick={() => setDialogOpen(true)}>
+          Edit profile
+        </Button>
+        <Dialog
+          label="Edit profile"
+          open={dialogOpen}
+          onUiClose={(e) => {
+            setDialogOpen(false);
+            log(`dialog-close:${e.detail.source}`);
+          }}
+        >
+          <p>Changes apply to every project.</p>
+          <Input label="Display name"></Input>
+          <Button slot="footer" variant="primary" onClick={() => setDialogOpen(false)}>
+            Save
+          </Button>
+        </Dialog>
+        <Button
+          type="button"
+          onClick={async () =>
+            setConfirmed(
+              String(
+                await confirm({
+                  label: 'Delete project?',
+                  message: 'You cannot undo this.',
+                  confirmLabel: 'Delete',
+                  danger: true,
+                }),
+              ),
+            )
+          }
+        >
+          Delete project
+        </Button>
+      </section>
       <Alert
         variant="danger"
         label="Export failed"
@@ -90,6 +129,14 @@ export function Overlays() {
         <dt>Popover open (bound)</dt>
         <dd>
           <output data-testid="popover-open">{String(open)}</output>
+        </dd>
+        <dt>Dialog open (bound)</dt>
+        <dd>
+          <output data-testid="dialog-open">{String(dialogOpen)}</output>
+        </dd>
+        <dt>Confirm result</dt>
+        <dd>
+          <output data-testid="confirm-result">{confirmed}</output>
         </dd>
         <dt>Grid shown (bound)</dt>
         <dd>

@@ -133,6 +133,26 @@
       "values": []
     },
     {
+      "name": "--ui-dialog-width",
+      "description": "Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport.",
+      "values": []
+    },
+    {
+      "name": "--ui-dialog-padding",
+      "description": "Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-dialog-bg",
+      "description": "Background. Defaults to `--ui-color-surface-overlay`.",
+      "values": []
+    },
+    {
+      "name": "--ui-dialog-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-surface`.",
+      "values": []
+    },
+    {
       "name": "--ui-divider-color",
       "description": "Line colour. Defaults to `--ui-color-border-subtle`.",
       "values": []
@@ -471,6 +491,30 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The native `<dialog>`."
+    },
+    {
+      "name": "::part(header)",
+      "description": "Wrapper around the title and the close button."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The title (a heading that names the dialog)."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The close `<button>`. Not rendered with `alert`."
+    },
+    {
+      "name": "::part(body)",
+      "description": "Wrapper around the content; it scrolls when the content is tall."
+    },
+    {
+      "name": "::part(footer)",
+      "description": "Wrapper around the footer. Not rendered when the footer slot is empty."
     },
     {
       "name": "::part(label)",

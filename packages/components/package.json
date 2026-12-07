@@ -66,6 +66,14 @@
       "types": "./dist/checkbox-group/checkbox-group.d.ts",
       "default": "./dist/checkbox-group/checkbox-group.js"
     },
+    "./dialog": {
+      "types": "./dist/dialog/define.d.ts",
+      "default": "./dist/dialog/define.js"
+    },
+    "./dialog/class": {
+      "types": "./dist/dialog/dialog.d.ts",
+      "default": "./dist/dialog/dialog.js"
+    },
     "./divider": {
       "types": "./dist/divider/define.d.ts",
       "default": "./dist/divider/define.js"

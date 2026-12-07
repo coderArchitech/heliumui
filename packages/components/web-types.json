@@ -782,6 +782,118 @@
           }
         },
         {
+          "name": "ui-dialog",
+          "description": "A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which\nmakes the rest of the page inert and locks page scrolling while it is open. Escape, the close\nbutton and (with `light-dismiss`) a click on the backdrop close it with a cancelable\n`ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the dialog, and returns where it was\nwhen the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made\ndialogs and return a promise.\n\n---\n\n\n### **Events:**\n - **ui-close** - The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the dialog. Fires no event.\n- **hide(): _void_** - Closes the dialog. Fires no event.\n\n### **Slots:**\n - _default_ - The content.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **footer** - Actions, such as Cancel and Save buttons, at the bottom.\n- **live** - Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here.\n\n### **CSS Properties:**\n - **--ui-dialog-width** - Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. _(default: undefined)_\n- **--ui-dialog-padding** - Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. _(default: undefined)_\n- **--ui-dialog-bg** - Background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n- **--ui-dialog-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The native `<dialog>`.\n- **header** - Wrapper around the title and the close button.\n- **label** - The title (a heading that names the dialog).\n- **control** - The close `<button>`. Not rendered with `alert`.\n- **body** - Wrapper around the content; it scrolls when the content is tall.\n- **footer** - Wrapper around the footer. Not rendered when the footer slot is empty.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "open",
+              "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "label",
+              "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Maximum width: `sm`, `md` (the default) or `lg`.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "light-dismiss",
+              "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "alert",
+              "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The content."
+            },
+            {
+              "name": "label",
+              "description": "The title, when it needs markup. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "footer",
+              "description": "Actions, such as Cancel and Save buttons, at the bottom."
+            },
+            {
+              "name": "live",
+              "description": "Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<OverlayCloseDetail>",
+              "description": "The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "open",
+                "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
+                "type": "boolean"
+              },
+              {
+                "name": "label",
+                "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
+                "type": "string"
+              },
+              {
+                "name": "size",
+                "description": "Maximum width: `sm`, `md` (the default) or `lg`.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "lightDismiss",
+                "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
+                "type": "boolean"
+              },
+              {
+                "name": "alert",
+                "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<OverlayCloseDetail>",
+                "description": "The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiDialog",
+            "module": "@heliumui/ui/dialog"
+          }
+        },
+        {
           "name": "ui-divider",
           "description": "A line that separates groups of content, horizontal (between sections) or vertical\n(between items in a row), with an optional label in the middle (\"or\").\n\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-divider-color** - Line colour. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-divider-width** - Line thickness. Defaults to `--ui-border-width`. _(default: undefined)_\n- **--ui-divider-spacing** - Space before and after the divider. Defaults to `--ui-space-gap-md`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label. Hidden without a label.",
           "doc-url": "",
@@ -3399,6 +3511,22 @@
           "description": "Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`."
         },
         {
+          "name": "--ui-dialog-width",
+          "description": "Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport."
+        },
+        {
+          "name": "--ui-dialog-padding",
+          "description": "Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`."
+        },
+        {
+          "name": "--ui-dialog-bg",
+          "description": "Background. Defaults to `--ui-color-surface-overlay`."
+        },
+        {
+          "name": "--ui-dialog-radius",
+          "description": "Corner radius. Defaults to `--ui-radius-surface`."
+        },
+        {
           "name": "--ui-divider-color",
           "description": "Line colour. Defaults to `--ui-color-border-subtle`."
         },
@@ -3687,6 +3815,30 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(panel)",
+          "description": "The native `<dialog>`."
+        },
+        {
+          "name": "part(header)",
+          "description": "Wrapper around the title and the close button."
+        },
+        {
+          "name": "part(label)",
+          "description": "The title (a heading that names the dialog)."
+        },
+        {
+          "name": "part(control)",
+          "description": "The close `<button>`. Not rendered with `alert`."
+        },
+        {
+          "name": "part(body)",
+          "description": "Wrapper around the content; it scrolls when the content is tall."
+        },
+        {
+          "name": "part(footer)",
+          "description": "Wrapper around the footer. Not rendered when the footer slot is empty."
         },
         {
           "name": "part(label)",

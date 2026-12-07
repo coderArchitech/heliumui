@@ -19,6 +19,7 @@ Every module is its own subpath, and the root entry re-exports all of them excep
 | `./presence` | `PresenceController`, `animationsFinished` | Yes |
 | `./localize` | `LocalizeController`, `registerTranslation`, `getTranslation`, `en`, `pseudoLocalize`, `createPseudoTranslation` | Yes |
 | `./announce` | `announce` | Yes |
+| `./modal` | `modalOpened`, `modalClosed`, `onModalChange`, `placeInModal`, `topModal` | Yes |
 | `./resize` | `ResizeController` | Yes |
 | `./roving-tabindex` | `RovingTabindexController`, `rovingTabindexKeyboard` | Yes |
 | `./typeahead` | `TypeaheadController` | Yes |
@@ -122,7 +123,11 @@ Not covered here, left to `ui-dialog` and `ui-toast` (P1-24, P1-25): the referen
 - Two regions (`aria-live="polite"` / `"assertive"`, `aria-atomic="true"`, `data-ui-announcer`) are created on the first call and appended to `document.body`, and re-appended if something removed them.
 - Visually hidden through CSSOM (`el.style`), which a strict `style-src` CSP allows; a `style` attribute would not.
 - Returns a promise that resolves once the text is set (one frame after clearing), so callers and tests can wait without sleeping. With no `document` or `<body>` it resolves at once.
-- **Open issue:** while a modal `<dialog>` is open, everything outside it, including these regions, is inert, and screen readers may not read them. `ui-toast` and `ui-dialog` (P1-24, P1-25) must decide whether to announce from inside the dialog. Needs the manual screen-reader pass.
+- **Inside modals (P1-24):** while a modal dialog is open, everything outside it is inert, so `announce()` places its regions with `placeInModal()` from `@heliumui/core/modal`: into the topmost open modal's `live` slot, and back to `document.body` on the next call after it closes. Needs the manual screen-reader pass.
+
+## Modal stack (`@heliumui/core/modal`, P1-24)
+
+`ui-dialog` calls `modalOpened(host)` after `showModal()` and `modalClosed(host)` after closing (or on disconnect). The module keeps the stack (`topModal()`), a counted scroll lock on `<html>` (`overflow: hidden`, `scrollbar-gutter: stable`, previous inline values restored when the last modal closes) and notifies `onModalChange()` listeners. `placeInModal(el)` moves an element into the topmost modal's `live` slot (or back to `document.body`); the toast region (P1-25) and `announce()` use it, because a modal makes everything outside its flat-tree subtree inert (spike S4).
 
 ## `ResizeController` (TDD §7, §25)
 

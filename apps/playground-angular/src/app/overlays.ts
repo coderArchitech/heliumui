@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, VERSION, signal } from '@angular/core';
 import { UiModule } from '@heliumui/angular';
+import { confirm } from '@heliumui/ui/dialog';
 import type { MenuSelectDetail } from '@heliumui/ui/menu';
 import type { OverlayCloseDetail } from '@heliumui/ui/popover';
 
@@ -7,7 +8,7 @@ import type { OverlayCloseDetail } from '@heliumui/ui/popover';
  * Scenario `/scenarios/overlays` (e2e/README.md): `ui-popover` with `[open]` bound to a signal
  * that its `(uiOpen)`/`(uiClose)` outputs and two buttons set, `ui-tooltip` on a button,
  * `ui-menu` with a checkbox item whose `[checked]` is bound to a signal (set from `(uiSelect)`),
- * and a dismissible `ui-alert` with `[hidden]` bound to a signal, with every user event logged.
+ * `ui-dialog` with `[open]` bound to a signal, `confirm()`, and a dismissible `ui-alert` with `[hidden]` bound to a signal, with every user event logged.
  * OnPush, zoneless and with Zone.js.
  */
 @Component({
@@ -47,6 +48,19 @@ import type { OverlayCloseDetail } from '@heliumui/ui/popover';
         </ui-menu-item>
       </ui-menu>
     </section>
+    <section class="actions">
+      <ui-button type="button" (click)="dialogOpen.set(true)">Edit profile</ui-button>
+      <ui-dialog
+        label="Edit profile"
+        [open]="dialogOpen()"
+        (uiClose)="dialogOpen.set(false); log('dialog-close:' + $event.detail.source)"
+      >
+        <p>Changes apply to every project.</p>
+        <ui-input label="Display name"></ui-input>
+        <ui-button slot="footer" variant="primary" (click)="dialogOpen.set(false)">Save</ui-button>
+      </ui-dialog>
+      <ui-button type="button" (click)="deleteProject()">Delete project</ui-button>
+    </section>
     <ui-alert
       variant="danger"
       label="Export failed"
@@ -61,6 +75,14 @@ import type { OverlayCloseDetail } from '@heliumui/ui/popover';
       <dt>Popover open (bound)</dt>
       <dd>
         <output data-testid="popover-open">{{ open() }}</output>
+      </dd>
+      <dt>Dialog open (bound)</dt>
+      <dd>
+        <output data-testid="dialog-open">{{ dialogOpen() }}</output>
+      </dd>
+      <dt>Confirm result</dt>
+      <dd>
+        <output data-testid="confirm-result">{{ confirmed() }}</output>
       </dd>
       <dt>Grid shown (bound)</dt>
       <dd>
@@ -83,6 +105,18 @@ export class OverlaysComponent {
   readonly open = signal(false);
   readonly alertShown = signal(true);
   readonly grid = signal(false);
+  readonly dialogOpen = signal(false);
+  readonly confirmed = signal('');
+
+  async deleteProject(): Promise<void> {
+    const ok = await confirm({
+      label: 'Delete project?',
+      message: 'You cannot undo this.',
+      confirmLabel: 'Delete',
+      danger: true,
+    });
+    this.confirmed.set(String(ok));
+  }
   readonly events = signal<string[]>([]);
 
   log(event: string): void {

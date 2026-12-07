@@ -7,6 +7,7 @@ import '../../dist/button/define.js';
 import '../../dist/card/define.js';
 import '../../dist/checkbox/define.js';
 import '../../dist/checkbox-group/define.js';
+import '../../dist/dialog/define.js';
 import '../../dist/divider/define.js';
 import '../../dist/field/define.js';
 import '../../dist/icon/define.js';

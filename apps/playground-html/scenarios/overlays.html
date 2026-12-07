@@ -36,6 +36,15 @@
         </ui-menu-item>
       </ui-menu>
     </section>
+    <section class="actions">
+      <ui-button type="button" data-action="edit-profile">Edit profile</ui-button>
+      <ui-dialog label="Edit profile">
+        <p>Changes apply to every project.</p>
+        <ui-input label="Display name"></ui-input>
+        <ui-button slot="footer" variant="primary" data-action="save">Save</ui-button>
+      </ui-dialog>
+      <ui-button type="button" data-action="delete-project">Delete project</ui-button>
+    </section>
     <ui-alert variant="danger" label="Export failed" dismissible>
       The server did not answer.
     </ui-alert>
@@ -43,6 +52,10 @@
     <dl>
       <dt>Popover open (bound)</dt>
       <dd><output data-testid="popover-open">false</output></dd>
+      <dt>Dialog open (bound)</dt>
+      <dd><output data-testid="dialog-open">false</output></dd>
+      <dt>Confirm result</dt>
+      <dd><output data-testid="confirm-result"></output></dd>
       <dt>Grid shown (bound)</dt>
       <dd><output data-testid="grid-shown">false</output></dd>
       <dt>Alert shown (bound)</dt>

@@ -17,6 +17,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "@heliumui/core/modal (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-modal.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "@heliumui/core/overlay (shared controller, incremental)",
     "path": "packages/components/generated/size/core-overlay.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
@@ -91,6 +97,19 @@
     "name": "ui-checkbox-group (incremental, medium)",
     "path": "packages/components/dist/checkbox-group/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
+    "name": "ui-dialog (incremental, medium)",
+    "path": "packages/components/dist/dialog/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../button/define.js"
+    ],
     "limit": "4 kB"
   },
   {

@@ -6,17 +6,14 @@ import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
 import type { UiCard as UiCardElement } from '@heliumui/ui/card';
 import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiCheckboxGroup as UiCheckboxGroupElement } from '@heliumui/ui/checkbox-group';
+import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
 import type { UiField as UiFieldElement } from '@heliumui/ui/field';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
 import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
-import type {
-  UiMenu as UiMenuElement,
-  MenuSelectDetail,
-  OverlayCloseDetail,
-} from '@heliumui/ui/menu';
+import type { UiMenu as UiMenuElement, MenuSelectDetail } from '@heliumui/ui/menu';
 import type { UiMenuGroup as UiMenuGroupElement } from '@heliumui/ui/menu';
 import type { UiMenuItem as UiMenuItemElement } from '@heliumui/ui/menu';
 import type { UiOption as UiOptionElement } from '@heliumui/ui/select';
@@ -123,6 +120,12 @@ declare module 'vue' {
         change: Event & { currentTarget: UiCheckboxGroupElement };
         input: Event & { currentTarget: UiCheckboxGroupElement };
       }
+    >;
+    /** A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which makes the rest of the page inert and locks page scrolling while it is open. Escape, the close button and (with `light-dismiss`) a click on the backdrop close it with a cancelable `ui-close`. Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`, else the first focusable element in the content, else the dialog, and returns where it was when the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made dialogs and return a promise. */
+    'ui-dialog': UiElementType<
+      UiDialogElement,
+      'open' | 'label' | 'size' | 'lightDismiss' | 'alert',
+      { 'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiDialogElement } }
     >;
     /** A line that separates groups of content, horizontal (between sections) or vertical (between items in a row), with an optional label in the middle ("or"). */
     'ui-divider': UiElementType<UiDividerElement, 'orientation' | 'label', {}>;

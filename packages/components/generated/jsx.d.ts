@@ -9,6 +9,7 @@ import type {
   UiCheckboxGroup,
 } from '../dist/checkbox-group/checkbox-group.js';
 import type { checkboxKeyboard, UiCheckbox } from '../dist/checkbox/checkbox.js';
+import type { OverlayCloseDetail, dialogKeyboard, UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiField } from '../dist/field/field.js';
 import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
@@ -375,6 +376,50 @@ native checkboxes. */
   'on:change'?: ((e: Event) => void) | undefined;
   /** Fires when the user toggles the box. Not fired when `checked` is set from code. */
   'on:input'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiDialogProps = {
+  /** Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
+firing events; focus still moves in and back. */
+  open?: UiDialog['open'] | undefined;
+  /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
+  label?: UiDialog['label'] | undefined;
+  /** Maximum width: `sm`, `md` (the default) or `lg`. */
+  size?: UiDialog['size'] | undefined;
+  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
+  'light-dismiss'?: UiDialog['lightDismiss'] | undefined;
+  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
+  lightDismiss?: UiDialog['lightDismiss'] | undefined;
+  /** An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
+confirmation. It has no close button; Escape still closes it. */
+  alert?: UiDialog['alert'] | undefined;
+
+  /** The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+  'onui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+};
+
+export type UiDialogSolidJsProps = {
+  /** Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
+firing events; focus still moves in and back. */
+  'prop:open'?: UiDialog['open'] | undefined;
+  /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
+  'prop:label'?: UiDialog['label'] | undefined;
+  /** Maximum width: `sm`, `md` (the default) or `lg`. */
+  'prop:size'?: UiDialog['size'] | undefined;
+  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
+  'bool:light-dismiss'?: UiDialog['lightDismiss'] | undefined;
+  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
+  'prop:lightDismiss'?: UiDialog['lightDismiss'] | undefined;
+  /** An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
+confirmation. It has no close button; Escape still closes it. */
+  'prop:alert'?: UiDialog['alert'] | undefined;
+  /** The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1618,6 +1663,79 @@ export type CustomElements = {
    * - `user-invalid`: The box is invalid (for example required and unchecked) and the user has left it or tried to submit.
    */
   'ui-checkbox': Partial<UiCheckboxProps & BaseProps<UiCheckbox> & BaseEvents>;
+
+  /**
+   * A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which
+   * makes the rest of the page inert and locks page scrolling while it is open. Escape, the close
+   * button and (with `light-dismiss`) a click on the backdrop close it with a cancelable
+   * `ui-close`.
+   *
+   * Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,
+   * else the first focusable element in the content, else the dialog, and returns where it was
+   * when the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made
+   * dialogs and return a promise.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `open`: Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
+   * firing events; focus still moves in and back.
+   * - `label`: The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).
+   * - `size`: Maximum width: `sm`, `md` (the default) or `lg`.
+   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).
+   * - `alert`: An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
+   * confirmation. It has no close button; Escape still closes it.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-close`: The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content.
+   * - `label`: The title, when it needs markup. Use the `label` attribute for plain text.
+   * - `footer`: Actions, such as Cancel and Save buttons, at the bottom.
+   * - `live`: Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the dialog. Fires no event.
+   * - `hide() => void`: Closes the dialog. Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-dialog-width`: Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. (default: `undefined`)
+   * - `--ui-dialog-padding`: Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. (default: `undefined`)
+   * - `--ui-dialog-bg`: Background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   * - `--ui-dialog-radius`: Corner radius. Defaults to `--ui-radius-surface`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The native `<dialog>`.
+   * - `header`: Wrapper around the title and the close button.
+   * - `label`: The title (a heading that names the dialog).
+   * - `control`: The close `<button>`. Not rendered with `alert`.
+   * - `body`: Wrapper around the content; it scrolls when the content is tall.
+   * - `footer`: Wrapper around the footer. Not rendered when the footer slot is empty.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The dialog is open.
+   */
+  'ui-dialog': Partial<UiDialogProps & BaseProps<UiDialog> & BaseEvents>;
 
   /**
    * A line that separates groups of content, horizontal (between sections) or vertical
@@ -3091,6 +3209,79 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which
+   * makes the rest of the page inert and locks page scrolling while it is open. Escape, the close
+   * button and (with `light-dismiss`) a click on the backdrop close it with a cancelable
+   * `ui-close`.
+   *
+   * Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,
+   * else the first focusable element in the content, else the dialog, and returns where it was
+   * when the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made
+   * dialogs and return a promise.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `open`: Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
+   * firing events; focus still moves in and back.
+   * - `label`: The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).
+   * - `size`: Maximum width: `sm`, `md` (the default) or `lg`.
+   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).
+   * - `alert`: An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
+   * confirmation. It has no close button; Escape still closes it.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-close`: The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content.
+   * - `label`: The title, when it needs markup. Use the `label` attribute for plain text.
+   * - `footer`: Actions, such as Cancel and Save buttons, at the bottom.
+   * - `live`: Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the dialog. Fires no event.
+   * - `hide() => void`: Closes the dialog. Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-dialog-width`: Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. (default: `undefined`)
+   * - `--ui-dialog-padding`: Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. (default: `undefined`)
+   * - `--ui-dialog-bg`: Background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   * - `--ui-dialog-radius`: Corner radius. Defaults to `--ui-radius-surface`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The native `<dialog>`.
+   * - `header`: Wrapper around the title and the close button.
+   * - `label`: The title (a heading that names the dialog).
+   * - `control`: The close `<button>`. Not rendered with `alert`.
+   * - `body`: Wrapper around the content; it scrolls when the content is tall.
+   * - `footer`: Wrapper around the footer. Not rendered when the footer slot is empty.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The dialog is open.
+   */
+  'ui-dialog': Partial<UiDialogProps & UiDialogSolidJsProps & BaseProps<UiDialog> & BaseEvents>;
+
+  /**
    * A line that separates groups of content, horizontal (between sections) or vertical
    * (between items in a row), with an optional label in the middle ("or").
    *
@@ -4292,6 +4483,14 @@ export type CustomCssProperties = {
   '--ui-checkbox-radius'?: string | undefined;
   /** Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-checkbox-checked-bg'?: string | undefined;
+  /** Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. */
+  '--ui-dialog-width'?: string | undefined;
+  /** Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. */
+  '--ui-dialog-padding'?: string | undefined;
+  /** Background. Defaults to `--ui-color-surface-overlay`. */
+  '--ui-dialog-bg'?: string | undefined;
+  /** Corner radius. Defaults to `--ui-radius-surface`. */
+  '--ui-dialog-radius'?: string | undefined;
   /** Line colour. Defaults to `--ui-color-border-subtle`. */
   '--ui-divider-color'?: string | undefined;
   /** Line thickness. Defaults to `--ui-border-width`. */

@@ -3,6 +3,8 @@
 // `:open` + `@ui-open`/`@ui-close`, plain listeners in HTML). Events only on user actions, the
 // state follows every close, opening from code fires nothing, focus returns to the trigger.
 // ui-menu: opening, picking, a checkbox item bound to framework state, a submenu, focus return.
+// ui-dialog: `open` bound to framework state, focus in and back, Escape and the close button
+// update the state, closing from state fires nothing; confirm() resolves from its buttons.
 // ui-alert with `hidden` bound to framework state: dismissing fires `ui-close` and hides it.
 import { expect, test } from './fixtures.ts';
 import type { Page } from '@playwright/test';
@@ -148,6 +150,57 @@ test.describe('ui-menu', () => {
     await expect(page.getByRole('menu', { name: 'Actions' })).toBeHidden();
     await expect(trigger).toBeFocused();
     await expect(page.getByTestId('event-log')).toHaveText('menu-select:link');
+  });
+});
+
+test.describe('ui-dialog', () => {
+  test('opens from framework state, focuses the field and Escape closes it', async ({ page }) => {
+    await page.goto('/scenarios/overlays');
+    const opener = page.getByRole('button', { name: 'Edit profile' });
+    const dialog = page.getByRole('dialog', { name: 'Edit profile' });
+    await opener.click();
+    await expect(dialog).toBeVisible();
+    await expect(page.getByTestId('dialog-open')).toHaveText('true');
+    await expect(page.getByRole('textbox', { name: 'Display name' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
+    await expect(page.getByTestId('dialog-open')).toHaveText('false');
+    await expect(page.getByTestId('event-log')).toHaveText('dialog-close:escape');
+  });
+
+  test('the close button fires ui-close; closing from state fires nothing', async ({ page }) => {
+    await page.goto('/scenarios/overlays');
+    const opener = page.getByRole('button', { name: 'Edit profile' });
+    const dialog = page.getByRole('dialog', { name: 'Edit profile' });
+    await opener.click();
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByTestId('dialog-open')).toHaveText('false');
+    await expect(page.getByTestId('event-log')).toBeEmpty();
+    await opener.click();
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByTestId('dialog-open')).toHaveText('false');
+    await expect(page.getByTestId('event-log')).toHaveText('dialog-close:close-button');
+  });
+
+  test('confirm() resolves true from its confirm button and false from Cancel', async ({
+    page,
+  }) => {
+    await page.goto('/scenarios/overlays');
+    const trigger = page.getByRole('button', { name: 'Delete project' });
+    const dialog = page.getByRole('alertdialog', { name: 'Delete project?' });
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(page.getByText('You cannot undo this.')).toBeVisible();
+    await page.getByRole('button', { name: 'Delete', exact: true }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByTestId('confirm-result')).toHaveText('true');
+    await trigger.click();
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    await expect(page.getByTestId('confirm-result')).toHaveText('false');
+    await expect(trigger).toBeFocused();
   });
 });
 

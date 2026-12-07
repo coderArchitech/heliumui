@@ -1,6 +1,9 @@
 // Scenario `/scenarios/overlays` (e2e/README.md) without a framework: listeners stand in for
 // bindings, the outputs read the elements' properties. No inline script and no markup sinks
 // (textContent only), so it runs under the strict CSP with Trusted Types.
+// The dialog module from the CDN (the same URL the autoloader loads) also exports confirm().
+import { confirm } from '/cdn/ui/cdn/components/dialog.js';
+
 const $ = (selector) => document.querySelector(selector);
 const out = (id) => $(`[data-testid="${id}"]`);
 const popover = $('ui-popover');
@@ -39,6 +42,26 @@ $('ui-menu').addEventListener('ui-select', (event) => {
   const { value, checked } = event.detail;
   if (value === 'grid') out('grid-shown').textContent = String(checked);
   log(`menu-select:${value}`);
+});
+const dialog = $('ui-dialog');
+const setDialog = (open) => {
+  dialog.open = open;
+  out('dialog-open').textContent = String(open);
+};
+dialog.addEventListener('ui-close', (event) => {
+  out('dialog-open').textContent = 'false';
+  log(`dialog-close:${event.detail.source}`);
+});
+$('[data-action="edit-profile"]').addEventListener('click', () => setDialog(true));
+$('[data-action="save"]').addEventListener('click', () => setDialog(false));
+$('[data-action="delete-project"]').addEventListener('click', async () => {
+  const ok = await confirm({
+    label: 'Delete project?',
+    message: 'You cannot undo this.',
+    confirmLabel: 'Delete',
+    danger: true,
+  });
+  out('confirm-result').textContent = String(ok);
 });
 const alert = $('ui-alert');
 // The alert hides itself on dismiss (its default action), so `hidden` is already set after it.

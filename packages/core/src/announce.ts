@@ -13,9 +13,14 @@ export interface AnnounceOptions {
   politeness?: Politeness;
 }
 
+import { placeInModal } from './modal.js';
+
 const regions: Partial<Record<Politeness, HTMLElement>> = {};
 
-/** Returns the live region for `politeness`, creating it (or re-adding it) on demand. */
+/**
+ * Returns the live region for `politeness`, creating it on demand, in `document.body` or, while
+ * a modal is open, in the topmost modal (outside it, the region would be inert).
+ */
 function region(politeness: Politeness): HTMLElement {
   let el = regions[politeness];
   if (!el) {
@@ -37,7 +42,7 @@ function region(politeness: Politeness): HTMLElement {
     });
     regions[politeness] = el;
   }
-  if (!el.isConnected) document.body.append(el);
+  placeInModal(el);
   return el;
 }
 
@@ -45,6 +50,8 @@ function region(politeness: Politeness): HTMLElement {
  * Reads `message` to screen-reader users through one of two visually hidden live regions
  * (`polite` and `assertive`) in `document.body`. The regions are created on the first call,
  * in the document rather than a shadow root, for the most reliable screen-reader support.
+ * While a modal dialog is open they move into it (its `live` slot), because everything
+ * outside a modal is inert.
  *
  * The region is cleared and the text set on the next frame, so the same message announced
  * twice is read twice. Does nothing where there is no `document` (SSR).

@@ -7,6 +7,7 @@ import type { UiButton } from '../dist/button/button.js';
 import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiCheckboxGroup } from '../dist/checkbox-group/checkbox-group.js';
+import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiField } from '../dist/field/field.js';
 import type { UiIcon } from '../dist/icon/icon.js';
@@ -132,6 +133,22 @@ declare module 'svelte/elements' {
       oninput?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
       /** Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code. */
       onchange?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
+    };
+    'ui-dialog': HTMLAttributes<UiDialog> & {
+      /** Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
+      firing events; focus still moves in and back. */
+      open?: UiDialog['open'] | null;
+      /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
+      label?: UiDialog['label'] | null;
+      /** Maximum width: `sm`, `md` (the default) or `lg`. */
+      size?: UiDialog['size'] | null;
+      /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
+      'light-dismiss'?: UiDialog['lightDismiss'] | null;
+      /** An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
+      confirmation. It has no close button; Escape still closes it. */
+      alert?: UiDialog['alert'] | null;
+      /** The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+      'onui-close'?: (event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiDialog }) => void;
     };
     'ui-divider': HTMLAttributes<UiDivider> & {
       /** Direction of the line. A vertical divider stretches to the height of its row. */

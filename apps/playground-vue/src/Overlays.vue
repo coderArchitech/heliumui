@@ -2,11 +2,13 @@
 // Scenario `/scenarios/overlays` (e2e/README.md): `ui-popover` used natively (no wrapper: it has
 // no v-model), `:open` bound to a ref that its `@ui-open`/`@ui-close` events and two buttons
 // set, `ui-tooltip` on a button, `ui-menu` with a checkbox item whose `:checked` is bound to a ref
-// (set from `@ui-select`), and a dismissible `ui-alert` with `:hidden` bound to a ref, with every
+// (set from `@ui-select`), `ui-dialog` with `:open` bound to a ref, `confirm()`, and a dismissible `ui-alert` with `:hidden` bound to a ref, with every
 // user event logged. Shared by the Vite and Nuxt builds.
 import { ref, version } from 'vue';
 import type { OverlayCloseDetail } from '@heliumui/ui/popover';
 import type { MenuSelectDetail } from '@heliumui/ui/menu';
+import { confirm } from '@heliumui/ui/dialog';
+import { UiInput } from '@heliumui/vue';
 // Elements without a wrapper are used natively; import them to define them.
 import '@heliumui/ui/alert';
 import '@heliumui/ui/button';
@@ -17,6 +19,24 @@ import '@heliumui/ui/tooltip';
 const open = ref(false);
 const alertShown = ref(true);
 const grid = ref(false);
+const dialogOpen = ref(false);
+const confirmed = ref('');
+
+function onDialogClose(event: Event) {
+  dialogOpen.value = false;
+  log(`dialog-close:${(event as CustomEvent<OverlayCloseDetail>).detail.source}`);
+}
+
+async function deleteProject() {
+  confirmed.value = String(
+    await confirm({
+      label: 'Delete project?',
+      message: 'You cannot undo this.',
+      confirmLabel: 'Delete',
+      danger: true,
+    }),
+  );
+}
 const events = ref<string[]>([]);
 const log = (event: string) => events.value.push(event);
 
@@ -68,6 +88,15 @@ const onTooltipClose = (event: Event) =>
       </ui-menu-item>
     </ui-menu>
   </section>
+  <section class="actions">
+    <ui-button type="button" @click="dialogOpen = true">Edit profile</ui-button>
+    <ui-dialog label="Edit profile" :open="dialogOpen" @ui-close="onDialogClose">
+      <p>Changes apply to every project.</p>
+      <UiInput label="Display name" />
+      <ui-button slot="footer" variant="primary" @click="dialogOpen = false">Save</ui-button>
+    </ui-dialog>
+    <ui-button type="button" @click="deleteProject">Delete project</ui-button>
+  </section>
   <ui-alert
     variant="danger"
     label="Export failed"
@@ -85,6 +114,14 @@ const onTooltipClose = (event: Event) =>
     <dt>Popover open (bound)</dt>
     <dd>
       <output data-testid="popover-open">{{ open }}</output>
+    </dd>
+    <dt>Dialog open (bound)</dt>
+    <dd>
+      <output data-testid="dialog-open">{{ dialogOpen }}</output>
+    </dd>
+    <dt>Confirm result</dt>
+    <dd>
+      <output data-testid="confirm-result">{{ confirmed }}</output>
     </dd>
     <dt>Grid shown (bound)</dt>
     <dd>

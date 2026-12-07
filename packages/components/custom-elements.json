@@ -2333,6 +2333,443 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/dialog/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/dialog/dialog.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/dialog/helpers.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-dialog",
+          "declaration": {
+            "name": "UiDialog",
+            "module": "src/dialog/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/dialog/dialog.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "dialogKeyboard",
+          "default": "[ { keys: ['Escape'], action: 'Close the dialog (cancelable) and return focus to where it was' }, { keys: ['Tab'], action: 'Move focus to the next control in the dialog' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support ([APG dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)).\nTab and Shift+Tab stay inside the dialog (the browser's modal `<dialog>` makes the rest of\nthe page inert)."
+        },
+        {
+          "kind": "class",
+          "description": "A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which\nmakes the rest of the page inert and locks page scrolling while it is open. Escape, the close\nbutton and (with `light-dismiss`) a click on the backdrop close it with a cancelable\n`ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the dialog, and returns where it was\nwhen the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made\ndialogs and return a promise.",
+          "name": "UiDialog",
+          "cssProperties": [
+            {
+              "description": "Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport.",
+              "name": "--ui-dialog-width"
+            },
+            {
+              "description": "Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`.",
+              "name": "--ui-dialog-padding"
+            },
+            {
+              "description": "Background. Defaults to `--ui-color-surface-overlay`.",
+              "name": "--ui-dialog-bg"
+            },
+            {
+              "description": "Corner radius. Defaults to `--ui-radius-surface`.",
+              "name": "--ui-dialog-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<dialog>`.",
+              "name": "panel"
+            },
+            {
+              "description": "Wrapper around the title and the close button.",
+              "name": "header"
+            },
+            {
+              "description": "The title (a heading that names the dialog).",
+              "name": "label"
+            },
+            {
+              "description": "The close `<button>`. Not rendered with `alert`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the content; it scrolls when the content is tall.",
+              "name": "body"
+            },
+            {
+              "description": "Wrapper around the footer. Not rendered when the footer slot is empty.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The content.",
+              "name": ""
+            },
+            {
+              "description": "The title, when it needs markup. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Actions, such as Cancel and Save buttons, at the bottom.",
+              "name": "footer"
+            },
+            {
+              "description": "Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here.",
+              "name": "live"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "DialogSize"
+              },
+              "default": "'md'",
+              "description": "Maximum width: `sm`, `md` (the default) or `lg`.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "lightDismiss",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
+              "attribute": "light-dismiss",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "alert",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
+              "attribute": "alert",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'footer'])"
+            },
+            {
+              "kind": "field",
+              "name": "#overlay",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new OverlayController(this, { panel: () => this.#dialog, lightDismiss: () => this.lightDismiss, internals: this.#internals, })"
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#modal",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether this dialog is on the modal stack."
+            },
+            {
+              "kind": "field",
+              "name": "#dialog",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLDialogElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLDialogElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the dialog. Fires no event."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the dialog. Fires no event."
+            },
+            {
+              "kind": "method",
+              "name": "#syncModal",
+              "privacy": "private",
+              "description": "Puts this dialog on the modal stack (scroll lock, toast region) while it is open."
+            },
+            {
+              "kind": "method",
+              "name": "#focusFirst",
+              "privacy": "private",
+              "description": "Focus goes to `[autofocus]`, else the first focusable element in the content, else the dialog."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<OverlayCloseDetail>"
+              },
+              "description": "The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
+              "fieldName": "open"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "DialogSize"
+              },
+              "default": "'md'",
+              "description": "Maximum width: `sm`, `md` (the default) or `lg`.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "light-dismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
+              "fieldName": "lightDismiss"
+            },
+            {
+              "name": "alert",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
+              "fieldName": "alert"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The dialog is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-dialog",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: none",
+          "keyboardMap": {
+            "name": "dialogKeyboard",
+            "entries": [
+              {
+                "keys": ["Escape"],
+                "action": "Close the dialog (cancelable) and return focus to where it was"
+              },
+              {
+                "keys": ["Tab"],
+                "action": "Move focus to the next control in the dialog"
+              }
+            ],
+            "module": "src/dialog/dialog.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "OverlayCloseDetail",
+          "declaration": {
+            "name": "OverlayCloseDetail",
+            "package": "@heliumui/core/overlay"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "dialogKeyboard",
+          "declaration": {
+            "name": "dialogKeyboard",
+            "module": "src/dialog/dialog.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiDialog",
+          "declaration": {
+            "name": "UiDialog",
+            "module": "src/dialog/dialog.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/dialog/helpers.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "confirm",
+          "return": {
+            "type": {
+              "text": ""
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "text": "ConfirmDialogOptions"
+              },
+              "description": "Title, message and button texts."
+            }
+          ],
+          "description": "Asks the user to confirm an action in an alert dialog with a Cancel and a confirm button.\nFocus starts on Cancel; Escape cancels.\n\n```ts\nif (await confirm({ label: 'Delete 3 files?', message: 'You cannot undo this.', confirmLabel: 'Delete', danger: true })) remove();\n```"
+        },
+        {
+          "kind": "function",
+          "name": "alert",
+          "return": {
+            "type": {
+              "text": ""
+            }
+          },
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "text": "AlertDialogOptions"
+              },
+              "description": "Title, message and button text."
+            }
+          ],
+          "description": "Tells the user something that needs acknowledging, in an alert dialog with one button.\n\n```ts\nawait alert({ label: 'Upload failed', message: 'The file is larger than 10 MB.' });\n```"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "confirm",
+          "declaration": {
+            "name": "confirm",
+            "module": "src/dialog/helpers.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "alert",
+          "declaration": {
+            "name": "alert",
+            "module": "src/dialog/helpers.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/divider/define.ts",
       "declarations": [],
       "exports": [
