@@ -86,11 +86,10 @@ export default css`
   [part='panel'] {
     position-anchor: --ui-anchor;
     /* Physical and mirrored below: logical areas follow the top layer's containing block
-       (always LTR), and Firefox resolves self-* areas against it too. justify-self: self-start keeps
-       the panel against the trigger in its own direction (Firefox puts RTL panels at the far edge
-       by default and ignores left/right here). */
+       (always LTR), and Firefox resolves self-* areas and alignment against it too. A physical
+       justify-self keeps the panel against the trigger's start edge. */
     position-area: bottom span-right;
-    justify-self: self-start;
+    justify-self: left;
     align-self: self-start;
     position-try-fallbacks: flip-block;
     /* 0, not auto: Firefox keeps auto insets at the static position instead of the area. */
@@ -112,7 +111,7 @@ export default css`
 
   :host(:dir(rtl)) [part='panel'] {
     position-area: bottom span-left;
-    justify-self: self-start;
+    justify-self: right;
     align-self: self-start;
   }
 

@@ -3,7 +3,7 @@ import { css } from 'lit';
 // The tooltip is a manual popover in the top layer, placed against the trigger wrapper with
 // CSS anchor positioning (TDD §11), above the trigger by default and flipped when there is no
 // room. Areas are physical and mirrored with `:host(:dir(rtl))`, as in ui-popover (logical and
-// `self-*` areas don't follow the tooltip's direction in every browser). It stays hoverable
+// `self-*` areas and alignment don't follow the tooltip's direction in every browser). It stays hoverable
 // (WCAG 1.4.13), so it takes pointer events.
 export default css`
   :host {
@@ -51,22 +51,22 @@ export default css`
 
   :host([placement='inline-end']) [part='panel'] {
     position-area: right;
-    justify-self: self-start;
+    justify-self: left;
   }
 
   :host([placement='inline-start']) [part='panel'] {
     position-area: left;
-    justify-self: self-end;
+    justify-self: right;
   }
 
   :host(:dir(rtl)[placement='inline-end']) [part='panel'] {
     position-area: left;
-    justify-self: self-start;
+    justify-self: right;
   }
 
   :host(:dir(rtl)[placement='inline-start']) [part='panel'] {
     position-area: right;
-    justify-self: self-end;
+    justify-self: left;
   }
 
   @media (forced-colors: active) {
