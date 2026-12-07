@@ -86,14 +86,12 @@ export default css`
   [part='panel'] {
     position-anchor: --ui-anchor;
     /* Physical and mirrored below: logical areas follow the top layer's containing block
-       (always LTR), and Firefox resolves self-* areas and alignment against it too. A physical
-       justify-self keeps the panel against the trigger's start edge. */
+       (always LTR), and Firefox resolves self-* areas and alignment against it too. Physical
+       insets (0 on the trigger's side, auto on the other) pin the panel to the trigger's start
+       edge, as in ui-popover: Firefox ignores alignment here under RTL. */
     position-area: bottom span-right;
-    justify-self: left;
-    align-self: self-start;
+    inset: 0 auto auto 0;
     position-try-fallbacks: flip-block;
-    /* 0, not auto: Firefox keeps auto insets at the static position instead of the area. */
-    inset: 0;
     box-sizing: border-box;
     min-inline-size: anchor-size(inline);
     max-block-size: var(--ui-select-panel-max-height, 20rem);
@@ -111,8 +109,7 @@ export default css`
 
   :host(:dir(rtl)) [part='panel'] {
     position-area: bottom span-left;
-    justify-self: right;
-    align-self: self-start;
+    inset: 0 0 auto auto;
   }
 
   [part='hint'],

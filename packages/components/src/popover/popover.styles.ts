@@ -5,10 +5,11 @@ import { focusRing } from '@heliumui/core/styles';
 // positioning (TDD §11): on the preferred side, aligned with the trigger's start edge, flipped
 // to the other side (then the other alignment) when there is no room. Areas are physical and
 // mirrored with `:host(:dir(rtl))`: logical areas would follow the top layer's containing
-// block (always LTR), and Firefox resolves `self-*` areas and alignment against it too. Insets
-// are 0 (Firefox leaves auto insets at the static position) and a physical `justify-self`
-// (`left`/`right`) keeps the panel against the trigger inside its area, so it neither stretches
-// nor drifts to the far edge. Assumes a horizontal writing mode.
+// block (always LTR), and Firefox resolves `self-*` areas and alignment against it too. Each
+// rule pins the panel to the trigger's edges of its area with physical insets (0 on that side,
+// auto on the other) instead of `justify-self`/`align-self`: Firefox leaves a panel with all
+// auto insets at its static position, and ignores alignment in spanning areas under RTL. The
+// flip fallbacks swap the insets with the area. Assumes a horizontal writing mode.
 export default css`
   :host {
     display: inline-block;
@@ -22,11 +23,8 @@ export default css`
   [part='panel'] {
     position-anchor: --ui-anchor;
     position-area: bottom span-right;
-    justify-self: left;
-    align-self: self-start;
+    inset: 0 auto auto 0;
     position-try-fallbacks: flip-block, flip-inline;
-    /* 0, not auto: Firefox keeps auto insets at the static position instead of the area. */
-    inset: 0;
     box-sizing: border-box;
     max-inline-size: min(var(--ui-popover-max-width, 24rem), calc(100vw - 2 * var(--ui-space-2)));
     margin: 0;
@@ -42,20 +40,17 @@ export default css`
 
   :host(:dir(rtl)) [part='panel'] {
     position-area: bottom span-left;
-    justify-self: right;
-    align-self: self-start;
+    inset: 0 0 auto auto;
   }
 
   :host([placement='block-start']) [part='panel'] {
     position-area: top span-right;
-    justify-self: left;
-    align-self: self-end;
+    inset: auto auto 0 0;
   }
 
   :host(:dir(rtl)[placement='block-start']) [part='panel'] {
     position-area: top span-left;
-    justify-self: right;
-    align-self: self-end;
+    inset: auto 0 0 auto;
   }
 
   :host([placement^='inline']) [part='panel'] {
@@ -66,26 +61,22 @@ export default css`
 
   :host([placement='inline-end']) [part='panel'] {
     position-area: right span-bottom;
-    justify-self: left;
-    align-self: self-start;
+    inset: 0 auto auto 0;
   }
 
   :host([placement='inline-start']) [part='panel'] {
     position-area: left span-bottom;
-    justify-self: right;
-    align-self: self-start;
+    inset: 0 0 auto auto;
   }
 
   :host(:dir(rtl)[placement='inline-end']) [part='panel'] {
     position-area: left span-bottom;
-    justify-self: right;
-    align-self: self-start;
+    inset: 0 0 auto auto;
   }
 
   :host(:dir(rtl)[placement='inline-start']) [part='panel'] {
     position-area: right span-bottom;
-    justify-self: left;
-    align-self: self-start;
+    inset: 0 auto auto 0;
   }
 
   ${focusRing('[part="panel"]')}
