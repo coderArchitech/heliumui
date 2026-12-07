@@ -137,6 +137,19 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-menu + ui-menu-group + ui-menu-item (incremental, medium)",
+    "path": "packages/components/dist/menu/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../popover/aria-target.js"
+    ],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-popover (incremental, medium)",
     "path": "packages/components/dist/popover/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

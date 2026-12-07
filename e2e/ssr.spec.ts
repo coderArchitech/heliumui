@@ -42,6 +42,8 @@ test('server-renders the overlays scenario and hydrates it', async ({
   expect(html).toContain('<ui-popover');
   expect(html).toContain('<ui-tooltip');
   expect(html).toContain('<ui-alert');
+  expect(html).toContain('<ui-menu');
+  expect(html).toContain('<ui-menu-item');
   expect(html).toContain('slot="trigger"');
   await page.goto('/scenarios/overlays');
   await page.getByRole('button', { name: 'Filters' }).click();

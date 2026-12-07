@@ -2,6 +2,7 @@
 // (React `open` + `onUiOpen`/`onUiClose`, Angular `[open]` + `(uiOpen)`/`(uiClose)`, Vue
 // `:open` + `@ui-open`/`@ui-close`, plain listeners in HTML). Events only on user actions, the
 // state follows every close, opening from code fires nothing, focus returns to the trigger.
+// ui-menu: opening, picking, a checkbox item bound to framework state, a submenu, focus return.
 // ui-alert with `hidden` bound to framework state: dismissing fires `ui-close` and hides it.
 import { expect, test } from './fixtures.ts';
 import type { Page } from '@playwright/test';
@@ -94,6 +95,59 @@ test.describe('ui-tooltip', () => {
     await expect(page.getByRole('tooltip')).toBeHidden();
     await expect(exportButton).toBeFocused();
     await expect(page.getByTestId('event-log')).toHaveText('tooltip-open tooltip-close:escape');
+  });
+});
+
+test.describe('ui-menu', () => {
+  test('picks an item, closes and returns focus to the trigger', async ({ page }) => {
+    await page.goto('/scenarios/overlays');
+    const trigger = page.getByRole('button', { name: 'Actions' });
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
+    await trigger.click();
+    const menu = page.getByRole('menu', { name: 'Actions' });
+    await expect(menu).toBeVisible();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
+    await page.getByRole('menuitem', { name: 'Rename' }).click();
+    await expect(menu).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect(page.getByTestId('event-log')).toHaveText('menu-select:rename');
+  });
+
+  test('a checkbox item updates framework state, which checks it again', async ({ page }) => {
+    await page.goto('/scenarios/overlays');
+    const trigger = page.getByRole('button', { name: 'Actions' });
+    await trigger.click();
+    const grid = page.getByRole('menuitemcheckbox', { name: 'Show grid' });
+    await expect(grid).toHaveAttribute('aria-checked', 'false');
+    await grid.click();
+    await expect(page.getByTestId('grid-shown')).toHaveText('true');
+    await trigger.click();
+    await expect(grid).toHaveAttribute('aria-checked', 'true');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press(' ');
+    await expect(grid).toHaveAttribute('aria-checked', 'false');
+    await expect(page.getByTestId('grid-shown')).toHaveText('false');
+    await expect(page.getByRole('menu', { name: 'Actions' })).toBeVisible(); // Space keeps it open
+    await expect(page.getByTestId('event-log')).toHaveText('menu-select:grid menu-select:grid');
+  });
+
+  test('opens a submenu with the keyboard and picks from it', async ({ page }) => {
+    await page.goto('/scenarios/overlays');
+    const trigger = page.getByRole('button', { name: 'Actions' });
+    await trigger.focus();
+    await page.keyboard.press('ArrowUp');
+    const share = page.getByRole('menuitem', { name: 'Share' });
+    await expect(share).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(share).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('menuitem', { name: 'Email' })).toBeFocused();
+    await page.keyboard.press('c');
+    await expect(page.getByRole('menuitem', { name: 'Copy link' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('menu', { name: 'Actions' })).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect(page.getByTestId('event-log')).toHaveText('menu-select:link');
   });
 });
 

@@ -13,6 +13,9 @@ import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
 import type { UiLink } from '../dist/link/link.js';
+import type { UiMenu } from '../dist/menu/menu.js';
+import type { UiMenuGroup } from '../dist/menu/menu-group.js';
+import type { UiMenuItem } from '../dist/menu/menu-item.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOptionGroup } from '../dist/select/option-group.js';
 import type { UiPopover } from '../dist/popover/popover.js';
@@ -219,6 +222,39 @@ declare module 'svelte/elements' {
       /** The link goes to another site: shows the external-link icon and opens in a new tab unless
       `target` is set. */
       external?: UiLink['external'] | null;
+    };
+    'ui-menu': HTMLAttributes<UiMenu> & {
+      /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
+      firing `ui-open`/`ui-close`. */
+      open?: UiMenu['open'] | null;
+      /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
+      placement?: UiMenu['placement'] | null;
+      /** Accessible name of the menu. Defaults to the trigger's text. */
+      label?: UiMenu['label'] | null;
+      /** The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
+      'onui-select'?: (event: CustomEvent<MenuSelectDetail> & { currentTarget: UiMenu }) => void;
+      /** The user opened the menu from the trigger. Not fired when `open` is set from code. */
+      'onui-open'?: (event: CustomEvent<void> & { currentTarget: UiMenu }) => void;
+      /** The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
+      'onui-close'?: (event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiMenu }) => void;
+    };
+    'ui-menu-group': HTMLAttributes<UiMenuGroup> & {
+      /** Group heading and accessible name. */
+      label?: UiMenuGroup['label'] | null;
+    };
+    'ui-menu-item': HTMLAttributes<UiMenuItem> & {
+      /** `normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it
+      checks it and unchecks the other radio items of its group or menu level). */
+      type?: UiMenuItem['type'] | null;
+      /** Passed in the menu's `ui-select` event, to tell items apart without reading their text. */
+      value?: UiMenuItem['value'] | null;
+      /** Whether a checkbox or radio item is checked. The menu changes it when the user activates the item. */
+      checked?: UiMenuItem['checked'] | null;
+      /** The item cannot be activated; arrow keys and typeahead skip it. */
+      disabled?: UiMenuItem['disabled'] | null;
+      /** Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
+      setting it from code fires no events. */
+      open?: UiMenuItem['open'] | null;
     };
     'ui-option': HTMLAttributes<UiOption> & {
       /** The select's value, and what it submits, when this option is chosen. */

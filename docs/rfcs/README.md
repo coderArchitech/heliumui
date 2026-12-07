@@ -44,3 +44,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0022](0022-ui-popover.md) | `ui-popover` | accepted |
 | [RFC-0023](0023-ui-tooltip.md) | `ui-tooltip` | accepted |
 | [RFC-0024](0024-ui-alert.md) | `ui-alert` | accepted |
+| [RFC-0025](0025-ui-menu.md) | `ui-menu`, `ui-menu-item`, `ui-menu-group` | accepted |

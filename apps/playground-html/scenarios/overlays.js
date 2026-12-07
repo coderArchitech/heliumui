@@ -35,6 +35,11 @@ $('[data-action="open"]').addEventListener('click', () => {
   popover.open = true;
   sync();
 });
+$('ui-menu').addEventListener('ui-select', (event) => {
+  const { value, checked } = event.detail;
+  if (value === 'grid') out('grid-shown').textContent = String(checked);
+  log(`menu-select:${value}`);
+});
 const alert = $('ui-alert');
 // The alert hides itself on dismiss (its default action), so `hidden` is already set after it.
 alert.addEventListener('ui-close', () => {

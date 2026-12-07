@@ -1,18 +1,22 @@
 <script setup lang="ts">
 // Scenario `/scenarios/overlays` (e2e/README.md): `ui-popover` used natively (no wrapper: it has
 // no v-model), `:open` bound to a ref that its `@ui-open`/`@ui-close` events and two buttons
-// set, `ui-tooltip` on a button, and a dismissible `ui-alert` with `:hidden` bound to a ref, with
-// every user event logged. Shared by the Vite and Nuxt builds.
+// set, `ui-tooltip` on a button, `ui-menu` with a checkbox item whose `:checked` is bound to a ref
+// (set from `@ui-select`), and a dismissible `ui-alert` with `:hidden` bound to a ref, with every
+// user event logged. Shared by the Vite and Nuxt builds.
 import { ref, version } from 'vue';
 import type { OverlayCloseDetail } from '@heliumui/ui/popover';
+import type { MenuSelectDetail } from '@heliumui/ui/menu';
 // Elements without a wrapper are used natively; import them to define them.
 import '@heliumui/ui/alert';
 import '@heliumui/ui/button';
+import '@heliumui/ui/menu';
 import '@heliumui/ui/popover';
 import '@heliumui/ui/tooltip';
 
 const open = ref(false);
 const alertShown = ref(true);
+const grid = ref(false);
 const events = ref<string[]>([]);
 const log = (event: string) => events.value.push(event);
 
@@ -24,6 +28,12 @@ function onOpen() {
 function onClose(event: Event) {
   open.value = false;
   log(`ui-close:${(event as CustomEvent<OverlayCloseDetail>).detail.source}`);
+}
+
+function onMenuSelect(event: Event) {
+  const { value, checked } = (event as CustomEvent<MenuSelectDetail>).detail;
+  if (value === 'grid') grid.value = !!checked;
+  log(`menu-select:${value}`);
 }
 
 const onTooltipClose = (event: Event) =>
@@ -47,6 +57,16 @@ const onTooltipClose = (event: Event) =>
     >
       <ui-button slot="trigger">Export</ui-button>
     </ui-tooltip>
+    <ui-menu @ui-select="onMenuSelect">
+      <ui-button slot="trigger">Actions</ui-button>
+      <ui-menu-item value="rename">Rename</ui-menu-item>
+      <ui-menu-item type="checkbox" value="grid" :checked="grid">Show grid</ui-menu-item>
+      <ui-menu-item value="share">
+        Share
+        <ui-menu-item slot="submenu" value="email">Email</ui-menu-item>
+        <ui-menu-item slot="submenu" value="link">Copy link</ui-menu-item>
+      </ui-menu-item>
+    </ui-menu>
   </section>
   <ui-alert
     variant="danger"
@@ -65,6 +85,10 @@ const onTooltipClose = (event: Event) =>
     <dt>Popover open (bound)</dt>
     <dd>
       <output data-testid="popover-open">{{ open }}</output>
+    </dd>
+    <dt>Grid shown (bound)</dt>
+    <dd>
+      <output data-testid="grid-shown">{{ grid }}</output>
     </dd>
     <dt>Alert shown (bound)</dt>
     <dd>

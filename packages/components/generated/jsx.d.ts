@@ -21,6 +21,17 @@ import type {
 } from '../dist/icon/icon.js';
 import type { inputKeyboard, UiInput } from '../dist/input/input.js';
 import type { linkKeyboard, UiLink } from '../dist/link/link.js';
+import type { UiMenuGroup } from '../dist/menu/menu-group.js';
+import type { UiMenuItem } from '../dist/menu/menu-item.js';
+import type {
+  UiMenuGroup,
+  UiMenuItem,
+  MenuItemType,
+  OverlayCloseDetail,
+  menuKeyboard,
+  UiMenu,
+  MenuSelectDetail,
+} from '../dist/menu/menu.js';
 import type { OverlayCloseDetail, popoverKeyboard, UiPopover } from '../dist/popover/popover.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio, radioGroupKeyboard, UiRadioGroup } from '../dist/radio-group/radio-group.js';
@@ -591,6 +602,94 @@ tells screen readers that the link opens in a new tab. */
   /** The link goes to another site: shows the external-link icon and opens in a new tab unless
 `target` is set. */
   'prop:external'?: UiLink['external'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiMenuGroupProps = {
+  /** Group heading and accessible name. */
+  label?: UiMenuGroup['label'] | undefined;
+};
+
+export type UiMenuGroupSolidJsProps = {
+  /** Group heading and accessible name. */
+  'prop:label'?: UiMenuGroup['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiMenuItemProps = {
+  /** `normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it
+checks it and unchecks the other radio items of its group or menu level). */
+  type?: UiMenuItem['type'] | undefined;
+  /** Passed in the menu's `ui-select` event, to tell items apart without reading their text. */
+  value?: UiMenuItem['value'] | undefined;
+  /** Whether a checkbox or radio item is checked. The menu changes it when the user activates the item. */
+  checked?: UiMenuItem['checked'] | undefined;
+  /** The item cannot be activated; arrow keys and typeahead skip it. */
+  disabled?: UiMenuItem['disabled'] | undefined;
+  /** Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
+setting it from code fires no events. */
+  open?: UiMenuItem['open'] | undefined;
+};
+
+export type UiMenuItemSolidJsProps = {
+  /** `normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it
+checks it and unchecks the other radio items of its group or menu level). */
+  'prop:type'?: UiMenuItem['type'] | undefined;
+  /** Passed in the menu's `ui-select` event, to tell items apart without reading their text. */
+  'prop:value'?: UiMenuItem['value'] | undefined;
+  /** Whether a checkbox or radio item is checked. The menu changes it when the user activates the item. */
+  'prop:checked'?: UiMenuItem['checked'] | undefined;
+  /** The item cannot be activated; arrow keys and typeahead skip it. */
+  'prop:disabled'?: UiMenuItem['disabled'] | undefined;
+  /** Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
+setting it from code fires no events. */
+  'prop:open'?: UiMenuItem['open'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiMenuProps = {
+  /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
+firing `ui-open`/`ui-close`. */
+  open?: UiMenu['open'] | undefined;
+  /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
+  placement?: UiMenu['placement'] | undefined;
+  /** Accessible name of the menu. Defaults to the trigger's text. */
+  label?: UiMenu['label'] | undefined;
+
+  /** The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
+  'onui-select'?: ((e: CustomEvent<MenuSelectDetail>) => void) | undefined;
+  /** The user opened the menu from the trigger. Not fired when `open` is set from code. */
+  'onui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
+  'onui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+};
+
+export type UiMenuSolidJsProps = {
+  /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
+firing `ui-open`/`ui-close`. */
+  'prop:open'?: UiMenu['open'] | undefined;
+  /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
+  'prop:placement'?: UiMenu['placement'] | undefined;
+  /** Accessible name of the menu. Defaults to the trigger's text. */
+  'prop:label'?: UiMenu['label'] | undefined;
+  /** The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
+  'on:ui-select'?: ((e: CustomEvent<MenuSelectDetail>) => void) | undefined;
+  /** The user opened the menu from the trigger. Not fired when `open` is set from code. */
+  'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1793,6 +1892,137 @@ export type CustomElements = {
    * - `icon`: Wrapper around the external-link icon. Rendered only with `external`.
    */
   'ui-link': Partial<UiLinkProps & BaseProps<UiLink> & BaseEvents>;
+
+  /**
+   * A labelled group of `ui-menu-item` elements in a `ui-menu` or a submenu, such as a set of
+   * radio items ("Sort by"). Radio items in a group are one set: checking one unchecks the
+   * others. The heading is not an item: arrow keys and typeahead pass over it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Group heading and accessible name.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The group's `ui-menu-item` elements.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group heading. Not rendered without a `label`.
+   */
+  'ui-menu-group': Partial<UiMenuGroupProps & BaseProps<UiMenuGroup> & BaseEvents>;
+
+  /**
+   * One command in a `ui-menu`: a plain item, a checkbox item that toggles, a radio item that is
+   * one choice of a set, or an item that opens a submenu of the items in its `submenu` slot. The
+   * menu moves focus to it, activates it and fires `ui-select`; the item fires no events itself.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `type`: `normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it
+   * checks it and unchecks the other radio items of its group or menu level).
+   * - `value`: Passed in the menu's `ui-select` event, to tell items apart without reading their text.
+   * - `checked`: Whether a checkbox or radio item is checked. The menu changes it when the user activates the item.
+   * - `disabled`: The item cannot be activated; arrow keys and typeahead skip it.
+   * - `open`: Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
+   * setting it from code fires no events.
+   * - `hasSubmenu`: Whether the item opens a submenu. (property only) (readonly)
+   * - `text`: The item's own text (prefix, suffix and submenu excluded), which typeahead matches. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The item's text.
+   * - `prefix`: An icon before the text.
+   * - `suffix`: Text after the label, such as a keyboard shortcut.
+   * - `submenu`: `ui-menu-item` (and `ui-menu-group`) elements of a submenu that this item opens.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: The space for the check mark of a checkbox or radio item, drawn when checked.
+   * - `label`: The item's text.
+   * - `panel`: The submenu (role `menu`), a popover in the top layer. Rendered only with a submenu.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The submenu is open.
+   */
+  'ui-menu-item': Partial<UiMenuItemProps & BaseProps<UiMenuItem> & BaseEvents>;
+
+  /**
+   * A list of commands that opens from a trigger button: plain items, checkbox and radio items,
+   * groups and submenus, in the top layer next to the trigger. Activating an item fires
+   * `ui-select` and closes the menu.
+   *
+   * Put the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the
+   * default slot, directly or inside `ui-menu-group` elements. An item with items in its
+   * `submenu` slot opens a submenu.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `open`: Whether the menu is open. Setting it from code opens or closes it without moving focus or
+   * firing `ui-open`/`ui-close`.
+   * - `placement`: Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.
+   * - `label`: Accessible name of the menu. Defaults to the trigger's text.
+   * - `items`: The items of the menu's first level, in order, grouped ones included. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-select`: The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.
+   * - `ui-open`: The user opened the menu from the trigger. Not fired when `open` is set from code.
+   * - `ui-close`: The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).
+   * - `trigger`: The button that opens and closes the menu.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the menu. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the menu (and its submenus). Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-menu-panel-max-height`: Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-menu-min-width`: Minimum inline size of the menu. Defaults to `10rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The menu (role `menu`), a popover in the top layer.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The menu is open.
+   */
+  'ui-menu': Partial<UiMenuProps & BaseProps<UiMenu> & BaseEvents>;
 
   /**
    * A non-modal panel of rich content (filters, details, a short form) that opens from a
@@ -3137,6 +3367,141 @@ export type CustomElementsSolidJs = {
   'ui-link': Partial<UiLinkProps & UiLinkSolidJsProps & BaseProps<UiLink> & BaseEvents>;
 
   /**
+   * A labelled group of `ui-menu-item` elements in a `ui-menu` or a submenu, such as a set of
+   * radio items ("Sort by"). Radio items in a group are one set: checking one unchecks the
+   * others. The heading is not an item: arrow keys and typeahead pass over it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Group heading and accessible name.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The group's `ui-menu-item` elements.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group heading. Not rendered without a `label`.
+   */
+  'ui-menu-group': Partial<
+    UiMenuGroupProps & UiMenuGroupSolidJsProps & BaseProps<UiMenuGroup> & BaseEvents
+  >;
+
+  /**
+   * One command in a `ui-menu`: a plain item, a checkbox item that toggles, a radio item that is
+   * one choice of a set, or an item that opens a submenu of the items in its `submenu` slot. The
+   * menu moves focus to it, activates it and fires `ui-select`; the item fires no events itself.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `type`: `normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it
+   * checks it and unchecks the other radio items of its group or menu level).
+   * - `value`: Passed in the menu's `ui-select` event, to tell items apart without reading their text.
+   * - `checked`: Whether a checkbox or radio item is checked. The menu changes it when the user activates the item.
+   * - `disabled`: The item cannot be activated; arrow keys and typeahead skip it.
+   * - `open`: Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
+   * setting it from code fires no events.
+   * - `hasSubmenu`: Whether the item opens a submenu. (property only) (readonly)
+   * - `text`: The item's own text (prefix, suffix and submenu excluded), which typeahead matches. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The item's text.
+   * - `prefix`: An icon before the text.
+   * - `suffix`: Text after the label, such as a keyboard shortcut.
+   * - `submenu`: `ui-menu-item` (and `ui-menu-group`) elements of a submenu that this item opens.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: The space for the check mark of a checkbox or radio item, drawn when checked.
+   * - `label`: The item's text.
+   * - `panel`: The submenu (role `menu`), a popover in the top layer. Rendered only with a submenu.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The submenu is open.
+   */
+  'ui-menu-item': Partial<
+    UiMenuItemProps & UiMenuItemSolidJsProps & BaseProps<UiMenuItem> & BaseEvents
+  >;
+
+  /**
+   * A list of commands that opens from a trigger button: plain items, checkbox and radio items,
+   * groups and submenus, in the top layer next to the trigger. Activating an item fires
+   * `ui-select` and closes the menu.
+   *
+   * Put the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the
+   * default slot, directly or inside `ui-menu-group` elements. An item with items in its
+   * `submenu` slot opens a submenu.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `open`: Whether the menu is open. Setting it from code opens or closes it without moving focus or
+   * firing `ui-open`/`ui-close`.
+   * - `placement`: Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.
+   * - `label`: Accessible name of the menu. Defaults to the trigger's text.
+   * - `items`: The items of the menu's first level, in order, grouped ones included. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-select`: The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.
+   * - `ui-open`: The user opened the menu from the trigger. Not fired when `open` is set from code.
+   * - `ui-close`: The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).
+   * - `trigger`: The button that opens and closes the menu.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the menu. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the menu (and its submenus). Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-menu-panel-max-height`: Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-menu-min-width`: Minimum inline size of the menu. Defaults to `10rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The menu (role `menu`), a popover in the top layer.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The menu is open.
+   */
+  'ui-menu': Partial<UiMenuProps & UiMenuSolidJsProps & BaseProps<UiMenu> & BaseEvents>;
+
+  /**
    * A non-modal panel of rich content (filters, details, a short form) that opens from a
    * trigger in the top layer, placed next to it with CSS anchor positioning. A click outside or
    * Escape closes it.
@@ -3955,6 +4320,10 @@ export type CustomCssProperties = {
   '--ui-link-color'?: string | undefined;
   /** Text colour on hover. Defaults to `--ui-color-text-link-hover`. */
   '--ui-link-color-hover'?: string | undefined;
+  /** Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. */
+  '--ui-menu-panel-max-height'?: string | undefined;
+  /** Minimum inline size of the menu. Defaults to `10rem`. */
+  '--ui-menu-min-width'?: string | undefined;
   /** Maximum inline size of the panel. Defaults to `24rem`. */
   '--ui-popover-max-width'?: string | undefined;
   /** Padding inside the panel. Defaults to `--ui-space-inset-md`. */

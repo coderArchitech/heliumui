@@ -114,6 +114,14 @@
       "types": "./dist/link/link.d.ts",
       "default": "./dist/link/link.js"
     },
+    "./menu": {
+      "types": "./dist/menu/define.d.ts",
+      "default": "./dist/menu/define.js"
+    },
+    "./menu/class": {
+      "types": "./dist/menu/menu.d.ts",
+      "default": "./dist/menu/menu.js"
+    },
     "./popover": {
       "types": "./dist/popover/define.d.ts",
       "default": "./dist/popover/define.js"

@@ -203,6 +203,16 @@
       "values": []
     },
     {
+      "name": "--ui-menu-panel-max-height",
+      "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-menu-min-width",
+      "description": "Minimum inline size of the menu. Defaults to `10rem`.",
+      "values": []
+    },
+    {
       "name": "--ui-popover-max-width",
       "description": "Maximum inline size of the panel. Defaults to `24rem`.",
       "values": []
@@ -521,6 +531,26 @@
     {
       "name": "::part(icon)",
       "description": "Wrapper around the external-link icon. Rendered only with `external`."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The group heading. Not rendered without a `label`."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The space for the check mark of a checkbox or radio item, drawn when checked."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The item's text."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The submenu (role `menu`), a popover in the top layer. Rendered only with a submenu."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The menu (role `menu`), a popover in the top layer."
     },
     {
       "name": "::part(panel)",

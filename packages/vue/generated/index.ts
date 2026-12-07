@@ -12,9 +12,16 @@ import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
 import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
+import type {
+  UiMenu as UiMenuElement,
+  MenuSelectDetail,
+  OverlayCloseDetail,
+} from '@heliumui/ui/menu';
+import type { UiMenuGroup as UiMenuGroupElement } from '@heliumui/ui/menu';
+import type { UiMenuItem as UiMenuItemElement } from '@heliumui/ui/menu';
 import type { UiOption as UiOptionElement } from '@heliumui/ui/select';
 import type { UiOptionGroup as UiOptionGroupElement } from '@heliumui/ui/select';
-import type { UiPopover as UiPopoverElement, OverlayCloseDetail } from '@heliumui/ui/popover';
+import type { UiPopover as UiPopoverElement } from '@heliumui/ui/popover';
 import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiRadio as UiRadioElement } from '@heliumui/ui/radio-group';
 import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-group';
@@ -155,6 +162,24 @@ declare module 'vue' {
     >;
     /** Navigates to another page or place: inside running text (`inline`, underlined) or on its own (`standalone`). `external` marks a link to another site with an icon and opens it in a new tab, which screen readers announce. */
     'ui-link': UiElementType<UiLinkElement, 'href' | 'target' | 'rel' | 'variant' | 'external', {}>;
+    /** A list of commands that opens from a trigger button: plain items, checkbox and radio items, groups and submenus, in the top layer next to the trigger. Activating an item fires `ui-select` and closes the menu. Put the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group` elements. An item with items in its `submenu` slot opens a submenu. */
+    'ui-menu': UiElementType<
+      UiMenuElement,
+      'open' | 'placement' | 'label',
+      {
+        'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiMenuElement };
+        'ui-open': CustomEvent<void> & { currentTarget: UiMenuElement };
+        'ui-select': CustomEvent<MenuSelectDetail> & { currentTarget: UiMenuElement };
+      }
+    >;
+    /** A labelled group of `ui-menu-item` elements in a `ui-menu` or a submenu, such as a set of radio items ("Sort by"). Radio items in a group are one set: checking one unchecks the others. The heading is not an item: arrow keys and typeahead pass over it. */
+    'ui-menu-group': UiElementType<UiMenuGroupElement, 'label', {}>;
+    /** One command in a `ui-menu`: a plain item, a checkbox item that toggles, a radio item that is one choice of a set, or an item that opens a submenu of the items in its `submenu` slot. The menu moves focus to it, activates it and fires `ui-select`; the item fires no events itself. */
+    'ui-menu-item': UiElementType<
+      UiMenuItemElement,
+      'type' | 'value' | 'checked' | 'disabled' | 'open',
+      {}
+    >;
     /** One choice in a `ui-select`. The select marks it selected, moves focus to it while its list is open and takes its `value`; the option fires no events and is not a form control. */
     'ui-option': UiElementType<UiOptionElement, 'value' | 'label' | 'disabled' | 'selected', {}>;
     /** A labelled group of `ui-option` elements inside a `ui-select`, such as the countries of one region. The heading is not an option: arrow keys and typeahead pass over it. */

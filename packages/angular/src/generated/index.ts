@@ -11,6 +11,9 @@ import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
 import { UiLinkComponent } from './link';
+import { UiMenuComponent } from './menu';
+import { UiMenuGroupComponent } from './menu-group';
+import { UiMenuItemComponent } from './menu-item';
 import { UiOptionComponent } from './option';
 import { UiOptionGroupComponent } from './option-group';
 import { UiPopoverComponent } from './popover';
@@ -45,6 +48,9 @@ export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
 export { UiLinkComponent } from './link';
+export { UiMenuComponent } from './menu';
+export { UiMenuGroupComponent } from './menu-group';
+export { UiMenuItemComponent } from './menu-item';
 export { UiOptionComponent } from './option';
 export { UiOptionGroupComponent } from './option-group';
 export { UiPopoverComponent } from './popover';
@@ -81,6 +87,9 @@ export const UI_COMPONENTS = [
   UiIconButtonComponent,
   UiInputComponent,
   UiLinkComponent,
+  UiMenuComponent,
+  UiMenuGroupComponent,
+  UiMenuItemComponent,
   UiOptionComponent,
   UiOptionGroupComponent,
   UiPopoverComponent,

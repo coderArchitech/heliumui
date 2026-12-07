@@ -4426,6 +4426,897 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/menu/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/menu/menu-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/menu/menu-item.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu",
+          "declaration": {
+            "name": "UiMenu",
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-group",
+          "declaration": {
+            "name": "UiMenuGroup",
+            "module": "src/menu/menu-group.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-menu-item",
+          "declaration": {
+            "name": "UiMenuItem",
+            "module": "src/menu/menu-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/menu/menu-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A labelled group of `ui-menu-item` elements in a `ui-menu` or a submenu, such as a set of\nradio items (\"Sort by\"). Radio items in a group are one set: checking one unchecks the\nothers. The heading is not an item: arrow keys and typeahead pass over it.",
+          "name": "UiMenuGroup",
+          "cssParts": [
+            {
+              "description": "The group heading. Not rendered without a `label`.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The group's `ui-menu-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Group heading and accessible name.",
+              "attribute": "label",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Group heading and accessible name.",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-menu-group",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: none"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiMenuGroup",
+          "declaration": {
+            "name": "UiMenuGroup",
+            "module": "src/menu/menu-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/menu/menu-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One command in a `ui-menu`: a plain item, a checkbox item that toggles, a radio item that is\none choice of a set, or an item that opens a submenu of the items in its `submenu` slot. The\nmenu moves focus to it, activates it and fires `ui-select`; the item fires no events itself.",
+          "name": "UiMenuItem",
+          "cssParts": [
+            {
+              "description": "The space for the check mark of a checkbox or radio item, drawn when checked.",
+              "name": "icon"
+            },
+            {
+              "description": "The item's text.",
+              "name": "label"
+            },
+            {
+              "description": "The submenu (role `menu`), a popover in the top layer. Rendered only with a submenu.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The item's text.",
+              "name": ""
+            },
+            {
+              "description": "An icon before the text.",
+              "name": "prefix"
+            },
+            {
+              "description": "Text after the label, such as a keyboard shortcut.",
+              "name": "suffix"
+            },
+            {
+              "description": "`ui-menu-item` (and `ui-menu-group`) elements of a submenu that this item opens.",
+              "name": "submenu"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "MenuItemType"
+              },
+              "default": "'normal'",
+              "description": "`normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it\nchecks it and unchecks the other radio items of its group or menu level).",
+              "attribute": "type",
+              "reflects": true,
+              "parsedType": {
+                "text": "'normal' | 'checkbox' | 'radio'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Passed in the menu's `ui-select` event, to tell items apart without reading their text.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether a checkbox or radio item is checked. The menu changes it when the user activates the item.",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The item cannot be activated; arrow keys and typeahead skip it.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);\nsetting it from code fires no events.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "description": "For the `open` custom state."
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['submenu'])"
+            },
+            {
+              "kind": "field",
+              "name": "#overlay",
+              "privacy": "private",
+              "type": {
+                "text": "OverlayController | undefined"
+              },
+              "description": "Created when the item first gets a submenu.",
+              "parsedType": {
+                "text": "{ #private: any, isOpen: boolean, show: {  }, hide: {  }, toggle: {  }, requestShow: {  }, requestClose: {  }, hostConnected: {  }, hostUpdated: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasSubmenu",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the item opens a submenu.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "The item's own text (prefix, suffix and submenu excluded), which typeahead matches.",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "MenuItemType"
+              },
+              "default": "'normal'",
+              "description": "`normal` (a command), `checkbox` (activating it toggles `checked`) or `radio` (activating it\nchecks it and unchecks the other radio items of its group or menu level).",
+              "fieldName": "type",
+              "parsedType": {
+                "text": "'normal' | 'checkbox' | 'radio'"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Passed in the menu's `ui-select` event, to tell items apart without reading their text.",
+              "fieldName": "value"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether a checkbox or radio item is checked. The menu changes it when the user activates the item.",
+              "fieldName": "checked"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The item cannot be activated; arrow keys and typeahead skip it.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);\nsetting it from code fires no events.",
+              "fieldName": "open"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The submenu is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-menu-item",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: none"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiMenuItem",
+          "declaration": {
+            "name": "UiMenuItem",
+            "module": "src/menu/menu-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/menu/menu.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "menuKeyboard",
+          "default": "[ { keys: ['Enter', ' ', 'ArrowDown'], action: 'On the trigger: open the menu and focus the first item', }, { keys: ['ArrowUp'], action: 'On the trigger: open the menu and focus the last item' }, { keys: ['ArrowDown'], action: 'Focus the next item (wraps to the first)' }, { keys: ['ArrowUp'], action: 'Focus the previous item (wraps to the last)' }, { keys: ['Home'], action: 'Focus the first item' }, { keys: ['End'], action: 'Focus the last item' }, { keys: ['a'], action: 'Type characters to focus the next item whose text starts with them', }, { keys: ['Enter'], action: 'Activate the focused item, close the menu and return focus to the trigger; on an item with a submenu, open it', }, { keys: [' '], action: 'Activate the focused item; a checkbox or radio item toggles and the menu stays open', }, { keys: ['ArrowRight'], action: 'On an item with a submenu: open it and focus its first item (ArrowLeft in RTL)', }, { keys: ['ArrowLeft'], action: 'In a submenu: close it and return focus to its item (ArrowRight in RTL)', }, { keys: ['Escape'], action: 'Close the submenu and return focus to its item; in the menu, close it and return focus to the trigger', }, { keys: ['Tab'], action: 'Close the menu and move focus on from the trigger' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support ([APG menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)\nwith a vertical menu). ArrowRight and ArrowLeft swap in right-to-left text. Disabled items\nare skipped."
+        },
+        {
+          "kind": "class",
+          "description": "A list of commands that opens from a trigger button: plain items, checkbox and radio items,\ngroups and submenus, in the top layer next to the trigger. Activating an item fires\n`ui-select` and closes the menu.\n\nPut the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the\ndefault slot, directly or inside `ui-menu-group` elements. An item with items in its\n`submenu` slot opens a submenu.",
+          "name": "UiMenu",
+          "cssProperties": [
+            {
+              "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.",
+              "name": "--ui-menu-panel-max-height"
+            },
+            {
+              "description": "Minimum inline size of the menu. Defaults to `10rem`.",
+              "name": "--ui-menu-min-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The menu (role `menu`), a popover in the top layer.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).",
+              "name": ""
+            },
+            {
+              "description": "The button that opens and closes the menu.",
+              "name": "trigger"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "attribute": "placement",
+              "reflects": true,
+              "parsedType": {
+                "text": "'block-end' | 'block-start'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the menu. Defaults to the trigger's text.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "OverlayOptions"
+              },
+              "readonly": true,
+              "default": "{ panel: () => this.#panel, anchor: () => this.renderRoot.querySelector('.anchor'), internals: this.#internals, }"
+            },
+            {
+              "kind": "field",
+              "name": "#overlay",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new OverlayController(this, this.#options)"
+            },
+            {
+              "kind": "field",
+              "name": "#levels",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakMap<HTMLElement, Level>()",
+              "description": "Roving focus and typeahead per level, created when a level is first used."
+            },
+            {
+              "kind": "field",
+              "name": "#wasOpen",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The menu was open when the pointer went down on the trigger (light dismiss closes it first)."
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#target",
+              "privacy": "private",
+              "type": {
+                "text": "Element | undefined"
+              },
+              "description": "Where the trigger's ARIA state goes (see `ariaTarget`)."
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "UiMenuItem[]"
+              },
+              "description": "The items of the menu's first level, in order, grouped ones included.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#panel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the menu. Fires no event and does not move focus."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the menu (and its submenus). Fires no event."
+            },
+            {
+              "kind": "method",
+              "name": "#itemsOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UiMenuItem[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "The items of one level: the menu's default slot, or an item's `submenu` slot."
+            },
+            {
+              "kind": "method",
+              "name": "#ownerOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                }
+              ],
+              "description": "The level an item belongs to: the item whose submenu it is in, or the menu."
+            },
+            {
+              "kind": "method",
+              "name": "#level",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Level"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#focus",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Focuses the first or last enabled item of a level."
+            },
+            {
+              "kind": "method",
+              "name": "#openMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Opens the menu (a user action) and focuses its first or last item."
+            },
+            {
+              "kind": "method",
+              "name": "#openSubmenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                },
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Opens an item's submenu, closing the other submenus of its level, and optionally focuses into it."
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                },
+                {
+                  "name": "keepOpen",
+                  "default": "false"
+                }
+              ],
+              "description": "The user activated `item`. Opens its submenu, or toggles a checkable item and fires a\ncancelable `ui-select`; unless cancelled (or `keepOpen`), the menu closes."
+            },
+            {
+              "kind": "method",
+              "name": "#fromTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerOver",
+              "privacy": "private",
+              "description": "Hovering an item with a mouse focuses it and opens its submenu (closing its siblings')."
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onTriggerSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncTrigger",
+              "privacy": "private",
+              "description": "`aria-expanded` and `aria-haspopup` on the trigger (light DOM, so no ID reference)."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<MenuSelectDetail>"
+              },
+              "description": "The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.",
+              "name": "ui-select"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user opened the menu from the trigger. Not fired when `open` is set from code.",
+              "name": "ui-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<OverlayCloseDetail>"
+              },
+              "description": "The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "fieldName": "open"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "fieldName": "placement",
+              "parsedType": {
+                "text": "'block-end' | 'block-start'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the menu. Defaults to the trigger's text.",
+              "fieldName": "label"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The menu is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-menu",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: inline-block",
+          "keyboardMap": {
+            "name": "menuKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " ", "ArrowDown"],
+                "action": "On the trigger: open the menu and focus the first item"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "On the trigger: open the menu and focus the last item"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the next item (wraps to the first)"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the previous item (wraps to the last)"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first item"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last item"
+              },
+              {
+                "keys": ["a"],
+                "action": "Type characters to focus the next item whose text starts with them"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "Activate the focused item, close the menu and return focus to the trigger; on an item with a submenu, open it"
+              },
+              {
+                "keys": [" "],
+                "action": "Activate the focused item; a checkbox or radio item toggles and the menu stays open"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "On an item with a submenu: open it and focus its first item (ArrowLeft in RTL)"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "In a submenu: close it and return focus to its item (ArrowRight in RTL)"
+              },
+              {
+                "keys": ["Escape"],
+                "action": "Close the submenu and return focus to its item; in the menu, close it and return focus to the trigger"
+              },
+              {
+                "keys": ["Tab"],
+                "action": "Close the menu and move focus on from the trigger"
+              }
+            ],
+            "module": "src/menu/menu.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiMenuGroup",
+          "declaration": {
+            "name": "UiMenuGroup",
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiMenuItem",
+          "declaration": {
+            "name": "UiMenuItem",
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MenuItemType",
+          "declaration": {
+            "name": "MenuItemType",
+            "module": "menu-item.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "OverlayCloseDetail",
+          "declaration": {
+            "name": "OverlayCloseDetail",
+            "package": "@heliumui/core/overlay"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "menuKeyboard",
+          "declaration": {
+            "name": "menuKeyboard",
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiMenu",
+          "declaration": {
+            "name": "UiMenu",
+            "module": "src/menu/menu.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/popover/aria-target.ts",
       "declarations": [
         {
