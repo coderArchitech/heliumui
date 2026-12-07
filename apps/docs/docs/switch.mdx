@@ -1,0 +1,72 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/switch/switch.stories';
+
+<Meta of={Stories} />
+
+# Switch <StatusBadge tag="ui-switch" /> <SizeBadge tag="ui-switch" />
+
+An on/off switch for a setting, associated with its form like a checkbox.
+
+## Overview
+
+Use `ui-switch` for a setting that is either on or off ("Email notifications"), especially one that takes effect at once. It renders a native `<input type="checkbox" role="switch">` with its label, hint and error in one shadow root, and is a form-associated custom element: when on it submits `value` (default `on`) under `name`, when off it submits nothing, and `form.reset()` restores the `checked` attribute.
+
+- Use `ui-checkbox` for a choice that is confirmed later (accept terms, then submit) or for items in a list.
+- Write the label as the setting, not the action ("Dark mode", not "Turn on dark mode"); the switch shows the state.
+- There is no indeterminate state.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.States} />
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.WithHint} />
+
+<Canvas of={Stories.DisabledAndReadonly} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.InForm} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-switch" />
+
+`checked` and the `change` event are the two-way binding pair (`@model checked change`): Vue `v-model`, Angular `[(ngModel)]` and `formControlName` (`UiBooleanValueAccessor`), React `checked` plus `onChange`.
+
+## API
+
+<ApiTables tag="ui-switch" />
+
+## Accessibility
+
+- **Role:** `switch` on the native checkbox in the shadow root, so screen readers say "on" and "off" rather than "checked".
+- **Labelling:** the `label` attribute or `label` slot is inside a `<label>` that wraps the control, so clicking the text toggles it. A missing label logs a development warning.
+- **Description:** the hint and the error are linked with `aria-describedby`; the error part is a polite live region and `aria-invalid="true"` is set while it shows.
+- **Read-only:** keeps the switch focusable, sets `aria-readonly="true"` and ignores toggles.
+- **Keyboard:** <KeyboardTable tag="ui-switch" />
+- **Motion:** the thumb slides with a transform from the motion tokens, and does not animate under `prefers-reduced-motion: reduce`.
+- **Forced colours:** the track uses `Canvas`/`CanvasText`, and `Highlight` with a `HighlightText` thumb when on.
+- **Screen readers:** announced as "Email notifications, switch, off".
+
+## Do and don't
+
+- **Do** apply the setting at once when the user toggles the switch, or make it clear that a Save button follows.
+- **Do** keep labels short and positive.
+- **Don't** use a switch for a choice that needs confirmation, such as accepting terms; use a checkbox.
+- **Don't** change the label text with the state ("On"/"Off"); the switch already shows it.
+
+## Related components
+
+- `ui-checkbox`: choices confirmed on submit, and lists of options.
+- `ui-checkbox-group`: several related choices with group validation.
+
+## Changelog
+
+Added in 0.1.0 (experimental): on/off with a form value, label and hint, sizes, read-only, required validation, Enter and Space, RTL thumb direction.

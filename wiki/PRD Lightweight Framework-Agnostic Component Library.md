@@ -310,7 +310,7 @@ Every component follows the same rules for naming, attributes, events, slots and
 | Shared prop names | `size` (`sm`, `md`, `lg`), `variant`, `disabled`, `readonly`, `required`, `loading`, `name`, `value`, `label`, `placeholder`; same names and meanings everywhere |
 | Events | Form controls fire native-style `input` and `change`. Other public events use the `ui-` prefix (`ui-open`, `ui-close`, `ui-select`). All bubble and are composed; `detail` is typed; cancelable where there is a default action to prevent |
 | Event timing | Events fire on user interaction only, never on programmatic property changes |
-| Slots | Default slot for main content. Named slots use a fixed vocabulary: `prefix`, `suffix`, `label`, `hint`, `error`, `header`, `footer`, `actions`, `icon` |
+| Slots | Default slot for main content. Named slots use a fixed vocabulary: `prefix`, `suffix`, `label`, `hint`, `error`, `header`, `footer`, `actions`, `icon`, `media` (`media`: edge-to-edge image or video, added for `ui-card`, RFC-0011) |
 | Styling API | CSS custom properties `--ui-<component>-<property>`; `::part()` on key internal elements; `exportparts` through nested components; custom states with `:state()` |
 | Forms | Inputs are form-associated (`ElementInternals`): `FormData`, `form.reset()`, `checkValidity()`, `setCustomValidity()`, native validation messages, `:user-invalid` styling |
 | Controlled and uncontrolled | `value` property plus `defaultValue` attribute; adapters support controlled patterns (React state, Angular forms, Vue `v-model`) |

@@ -12,10 +12,10 @@ const inputs = [
   'size',
   'defaultChecked',
   'defaultValue',
+  'value',
   'indeterminate',
   'checked',
   'name',
-  'value',
   'disabled',
   'required',
   'readonly',
@@ -38,7 +38,7 @@ export class UiCheckboxComponent {
 /** Inputs: each sets the element property of the same name. Boolean and number inputs also take attribute strings. */
 export interface UiCheckboxComponent extends ProxyInputs<
   UiCheckboxElement,
-  'label' | 'hint' | 'size' | 'defaultValue' | 'name' | 'value',
+  'label' | 'hint' | 'size' | 'defaultValue' | 'value' | 'name',
   'defaultChecked' | 'indeterminate' | 'checked' | 'disabled' | 'required' | 'readonly',
   never
 > {}

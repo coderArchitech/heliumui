@@ -7,6 +7,105 @@
     "html": {
       "elements": [
         {
+          "name": "ui-badge",
+          "description": "A small status or count marker: short text (\"Draft\", \"Overdue\"), a number (`count`, capped\nat `max` as \"99+\") or a dot (`dot`). It is static text, not a control.\n\n`label` replaces what screen readers hear (\"3 unread messages\" for a count of 3); the\nvisual content is then hidden from them. A `dot` has no text, so it needs `label`.\n\n---\n\n\n### **Slots:**\n - _default_ - The badge text. Ignored with `count` or `dot`.\n\n### **CSS Properties:**\n - **--ui-badge-bg** - Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`). _(default: undefined)_\n- **--ui-badge-color** - Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`). _(default: undefined)_\n- **--ui-badge-border-color** - Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`). _(default: undefined)_\n- **--ui-badge-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "variant",
+              "description": "Status colour.",
+              "value": {
+                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+                "default": "'neutral'"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Badge size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "count",
+              "description": "A number to show instead of the slotted text. Values above `max` show as `max+`.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "max",
+              "description": "The largest `count` shown as is.",
+              "value": {
+                "type": "number",
+                "default": "99"
+              }
+            },
+            {
+              "name": "dot",
+              "description": "Shows only a coloured dot. Set `label` to say what it means.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "label",
+              "description": "What screen readers hear instead of the visual content, for example \"3 unread messages\".",
+              "value": {
+                "type": "string | undefined"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The badge text. Ignored with `count` or `dot`."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "variant",
+                "description": "Status colour.",
+                "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'"
+              },
+              {
+                "name": "size",
+                "description": "Badge size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "count",
+                "description": "A number to show instead of the slotted text. Values above `max` show as `max+`.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "max",
+                "description": "The largest `count` shown as is.",
+                "type": "number"
+              },
+              {
+                "name": "dot",
+                "description": "Shows only a coloured dot. Set `label` to say what it means.",
+                "type": "boolean"
+              },
+              {
+                "name": "label",
+                "description": "What screen readers hear instead of the visual content, for example \"3 unread messages\".",
+                "type": "string | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiBadge",
+            "module": "@heliumui/ui/badge"
+          }
+        },
+        {
           "name": "ui-button",
           "description": "Triggers an action, submits or resets a form, or navigates when `href` is set.\n\n---\n\n\n### **Slots:**\n - _default_ - The button label.\n- **prefix** - Content before the label, usually an icon.\n- **suffix** - Content after the label, for example an icon or a count.\n\n### **CSS Properties:**\n - **--ui-button-radius** - Corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-button-height** - Minimum block size. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-button-padding-inline** - Inline padding. Defaults to the size's `--ui-space-inline-*`. _(default: undefined)_\n- **--ui-button-gap** - Space between prefix, label and suffix. Defaults to `--ui-space-2`. _(default: undefined)_\n- **--ui-button-primary-bg** - Primary background. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n- **--ui-button-primary-fg** - Primary text colour. Defaults to `--ui-color-action-primary-fg`. _(default: undefined)_\n- **--ui-button-danger-bg** - Danger background. Defaults to `--ui-color-action-danger-bg`. _(default: undefined)_\n- **--ui-button-danger-fg** - Danger text colour. Defaults to `--ui-color-action-danger-fg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<button>`, or `<a>` when `href` is set.\n- **label** - Wrapper around the default slot.\n- **prefix** - Wrapper around the prefix slot. Not rendered when the slot is empty.\n- **suffix** - Wrapper around the suffix slot. Not rendered when the slot is empty.",
           "doc-url": "",
@@ -15,7 +114,7 @@
               "name": "variant",
               "description": "Visual weight. Use one `primary` button per view.",
               "value": {
-                "type": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'",
+                "type": "'danger' | 'primary' | 'secondary' | 'tertiary' | 'ghost'",
                 "default": "'secondary'"
               }
             },
@@ -100,7 +199,7 @@
               {
                 "name": "variant",
                 "description": "Visual weight. Use one `primary` button per view.",
-                "type": "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost'"
+                "type": "'danger' | 'primary' | 'secondary' | 'tertiary' | 'ghost'"
               },
               {
                 "name": "size",
@@ -153,6 +252,241 @@
           "source": {
             "symbol": "UiButton",
             "module": "@heliumui/ui/button"
+          }
+        },
+        {
+          "name": "ui-card",
+          "description": "A surface that groups related content: optional media at the top, a header, a body and a\nfooter. Empty sections are not rendered.\n\nWith `href` the whole card is a link (the \"block link\" pattern): the header content\nbecomes a native link that names it, and a click anywhere on the card follows the link.\nPut other controls in the footer, which stays clickable on its own.\n\n---\n\n\n### **Slots:**\n - _default_ - The body content.\n- **media** - An image or video shown edge to edge at the top.\n- **header** - The title, usually a heading. Names the link of a card with `href`.\n- **footer** - Actions and meta information at the bottom. Stays clickable in a card with `href`.\n\n### **CSS Properties:**\n - **--ui-card-bg** - Background. Defaults to `--ui-color-surface-raised`. _(default: undefined)_\n- **--ui-card-border-color** - Border colour. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-card-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n- **--ui-card-padding** - Space inside each section. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n- **--ui-card-shadow** - Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover. _(default: undefined)_\n\n### **CSS Parts:**\n - **header** - Wrapper around the header. Hidden when empty.\n- **body** - Wrapper around the body. Hidden when empty.\n- **footer** - Wrapper around the footer. Hidden when empty.\n- **control** - The native link of a card with `href`, around the header content.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "href",
+              "description": "Makes the whole card a link to this URL, named by the header content.",
+              "value": {
+                "type": "string | undefined"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The body content."
+            },
+            {
+              "name": "media",
+              "description": "An image or video shown edge to edge at the top."
+            },
+            {
+              "name": "header",
+              "description": "The title, usually a heading. Names the link of a card with `href`."
+            },
+            {
+              "name": "footer",
+              "description": "Actions and meta information at the bottom. Stays clickable in a card with `href`."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "href",
+                "description": "Makes the whole card a link to this URL, named by the header content.",
+                "type": "string | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiCard",
+            "module": "@heliumui/ui/card"
+          }
+        },
+        {
+          "name": "ui-checkbox-group",
+          "description": "A labelled group of `ui-checkbox` elements that submits the checked values under one name\nand validates as a whole (at least one checked when `required`).\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code.\n- **change** - Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the first checked checkbox that is enabled, else the first enabled one.\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - _default_ - The `ui-checkbox` elements, directly or inside layout wrappers. Leave their `name` empty.\n- **label** - Rich group label. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-checkbox-group-gap** - Space between the checkboxes. Defaults to `--ui-space-2`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The group label.\n- **hint** - The help text. Not rendered when there is none.\n- **body** - The box around the checkboxes.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "orientation",
+              "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
+              "value": {
+                "type": "'vertical' | 'horizontal'",
+                "default": "'vertical'"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-checkbox` elements, directly or inside layout wrappers. Leave their `name` empty."
+            },
+            {
+              "name": "label",
+              "description": "Rich group label. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "description": "Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code."
+            },
+            {
+              "name": "change",
+              "description": "Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the label. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "orientation",
+                "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
+                "type": "'vertical' | 'horizontal'"
+              },
+              {
+                "name": "checkboxes",
+                "description": "The checkboxes in the group, in tree order.",
+                "type": "Checkbox[]"
+              },
+              {
+                "name": "values",
+                "description": "Values of the checked checkboxes, in tree order. Setting it checks exactly the checkboxes\nwhose `value` is listed, and fires no events.",
+                "type": "string[]"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's (or the custom) validation message. Empty when valid.",
+                "type": "string"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "input",
+                "description": "Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code."
+              },
+              {
+                "name": "change",
+                "description": "Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiCheckboxGroup",
+            "module": "@heliumui/ui/checkbox-group"
           }
         },
         {
@@ -290,6 +624,11 @@
                 "type": "string"
               },
               {
+                "name": "value",
+                "description": "Value submitted when checked. As on a native checkbox it is the `value` attribute\n(`defaultValue`): setting either sets both, and `form.reset()` keeps it.",
+                "type": "string"
+              },
+              {
                 "name": "indeterminate",
                 "description": "Shows the mixed state. The user's next toggle clears it; it does not change `checked`.",
                 "type": "boolean"
@@ -302,11 +641,6 @@
               {
                 "name": "name",
                 "description": "Form field name. The value is submitted under it.",
-                "type": "string"
-              },
-              {
-                "name": "value",
-                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
                 "type": "string"
               },
               {
@@ -363,6 +697,146 @@
           }
         },
         {
+          "name": "ui-divider",
+          "description": "A line that separates groups of content, horizontal (between sections) or vertical\n(between items in a row), with an optional label in the middle (\"or\").\n\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-divider-color** - Line colour. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-divider-width** - Line thickness. Defaults to `--ui-border-width`. _(default: undefined)_\n- **--ui-divider-spacing** - Space before and after the divider. Defaults to `--ui-space-gap-md`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label. Hidden without a label.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "orientation",
+              "description": "Direction of the line. A vertical divider stretches to the height of its row.",
+              "value": {
+                "type": "'vertical' | 'horizontal'",
+                "default": "'horizontal'"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Text in the middle of the line, also the separator's accessible name.",
+              "value": {
+                "type": "string | undefined"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "orientation",
+                "description": "Direction of the line. A vertical divider stretches to the height of its row.",
+                "type": "'vertical' | 'horizontal'"
+              },
+              {
+                "name": "label",
+                "description": "Text in the middle of the line, also the separator's accessible name.",
+                "type": "string | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiDivider",
+            "module": "@heliumui/ui/divider"
+          }
+        },
+        {
+          "name": "ui-field",
+          "description": "Label, hint, error and required marker for a control that has none of its own: a native\n`<select>`, a third-party widget or a custom control. The `ui-*` form controls have these\nbuilt in and do not need it.\n\n---\n\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the control.\n\n### **Slots:**\n - _default_ - The control: one native or form-associated element, or a wrapper around one.\n- **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the control. Use the `hint` attribute for plain text.\n- **error** - Rich error content, shown while the slot has content. Use the `error` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-field-gap** - Space between label, control, hint and error. Defaults to `--ui-space-1`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The label text above the control.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The error message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label, given to the control as its accessible name. Or use the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the control, given to it as its description. Or use the `hint` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "error",
+              "description": "An error message to show now, for example from the server. While it is set (or the\n`error` slot has content) it replaces the control's own validation message.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "required",
+              "description": "Shows the required marker. The marker also shows when the control itself is `required`.\nValidation stays with the control: set `required` on it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The control: one native or form-associated element, or a wrapper around one."
+            },
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the control. Use the `hint` attribute for plain text."
+            },
+            {
+              "name": "error",
+              "description": "Rich error content, shown while the slot has content. Use the `error` attribute for plain text."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible label, given to the control as its accessible name. Or use the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the control, given to it as its description. Or use the `hint` slot.",
+                "type": "string"
+              },
+              {
+                "name": "error",
+                "description": "An error message to show now, for example from the server. While it is set (or the\n`error` slot has content) it replaces the control's own validation message.",
+                "type": "string"
+              },
+              {
+                "name": "required",
+                "description": "Shows the required marker. The marker also shows when the control itself is `required`.\nValidation stays with the control: set `required` on it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "control",
+                "description": "The control the field labels: the first slotted element, or the native control inside it.",
+                "type": "HTMLElement | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiField",
+            "module": "@heliumui/ui/field"
+          }
+        },
+        {
           "name": "ui-icon-button",
           "description": "A square button that shows only an icon, for compact actions such as close, edit or more.\n`label` is required: it is the button's accessible name.\n\nThe icon comes from the icon registry by name (`icon`, the same registry and resolver as\n`ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`.\n\n---\n\n\n### **Slots:**\n - _default_ - Icon content, used when `icon` is not set. It is decorative; the name comes from `label`.\n- **label** - Rich accessible name, visually hidden. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-icon-button-size** - Width and height. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-icon-button-radius** - Corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-icon-button-icon-size** - Icon size. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<button>`.\n- **icon** - Wrapper around the icon.",
           "doc-url": "",
@@ -385,7 +859,7 @@
               "name": "variant",
               "description": "Visual weight.",
               "value": {
-                "type": "'primary' | 'secondary' | 'danger' | 'ghost'",
+                "type": "'danger' | 'primary' | 'secondary' | 'ghost'",
                 "default": "'ghost'"
               }
             },
@@ -432,7 +906,7 @@
               {
                 "name": "variant",
                 "description": "Visual weight.",
-                "type": "'primary' | 'secondary' | 'danger' | 'ghost'"
+                "type": "'danger' | 'primary' | 'secondary' | 'ghost'"
               },
               {
                 "name": "size",
@@ -776,11 +1250,936 @@
             "symbol": "UiInput",
             "module": "@heliumui/ui/input"
           }
+        },
+        {
+          "name": "ui-link",
+          "description": "Navigates to another page or place: inside running text (`inline`, underlined) or on its\nown (`standalone`). `external` marks a link to another site with an icon and opens it in a\nnew tab, which screen readers announce.\n\n---\n\n\n### **Slots:**\n - _default_ - The link text.\n\n### **CSS Properties:**\n - **--ui-link-color** - Text colour. Defaults to `--ui-color-text-link`. _(default: undefined)_\n- **--ui-link-color-hover** - Text colour on hover. Defaults to `--ui-color-text-link-hover`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<a>`.\n- **icon** - Wrapper around the external-link icon. Rendered only with `external`.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "href",
+              "description": "The URL the link goes to. Without it the link is not focusable and not announced as a link.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "target",
+              "description": "Where to open `href`. `_blank` adds `rel=\"noopener noreferrer\"` (unless `rel` is set) and\ntells screen readers that the link opens in a new tab.",
+              "value": {
+                "type": "'_blank' | '_self' | '_parent' | '_top' | undefined"
+              }
+            },
+            {
+              "name": "rel",
+              "description": "Relationship of the linked page, for example `nofollow`.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "variant",
+              "description": "`inline` (underlined, inherits the surrounding font) or `standalone` (label font).",
+              "value": {
+                "type": "'inline' | 'standalone'",
+                "default": "'inline'"
+              }
+            },
+            {
+              "name": "external",
+              "description": "The link goes to another site: shows the external-link icon and opens in a new tab unless\n`target` is set.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The link text."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "href",
+                "description": "The URL the link goes to. Without it the link is not focusable and not announced as a link.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "target",
+                "description": "Where to open `href`. `_blank` adds `rel=\"noopener noreferrer\"` (unless `rel` is set) and\ntells screen readers that the link opens in a new tab.",
+                "type": "'_blank' | '_self' | '_parent' | '_top' | undefined"
+              },
+              {
+                "name": "rel",
+                "description": "Relationship of the linked page, for example `nofollow`.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "variant",
+                "description": "`inline` (underlined, inherits the surrounding font) or `standalone` (label font).",
+                "type": "'inline' | 'standalone'"
+              },
+              {
+                "name": "external",
+                "description": "The link goes to another site: shows the external-link icon and opens in a new tab unless\n`target` is set.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiLink",
+            "module": "@heliumui/ui/link"
+          }
+        },
+        {
+          "name": "ui-progress",
+          "description": "A horizontal bar that shows how far a task has got: determinate with `value` (out of\n`max`), or indeterminate without one. The label above the bar names it for screen readers.\n\nUse `ui-spinner` for a short wait with no label.\n\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-progress-height** - Thickness of the bar. Defaults to `--ui-space-2`. _(default: undefined)_\n- **--ui-progress-track-color** - Track colour. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-progress-indicator-color** - Colour of the filled part. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n- **--ui-progress-radius** - Corner radius of the track. Defaults to `--ui-radius-full`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label. Hidden without a label.\n- **control** - The track, which has the `progressbar` role.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "Work done, from 0 to `max`. Leave it unset for an indeterminate bar.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "max",
+              "description": "The value of finished work.",
+              "value": {
+                "type": "number",
+                "default": "100"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Text above the bar, also its accessible name.",
+              "value": {
+                "type": "string | undefined"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "Work done, from 0 to `max`. Leave it unset for an indeterminate bar.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "max",
+                "description": "The value of finished work.",
+                "type": "number"
+              },
+              {
+                "name": "label",
+                "description": "Text above the bar, also its accessible name.",
+                "type": "string | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiProgress",
+            "module": "@heliumui/ui/progress"
+          }
+        },
+        {
+          "name": "ui-spinner",
+          "description": "A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers\nannounce it as a busy progress bar named \"Loading\" (translated), or `label`.\n\nUse `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a\nbutton's own action.\n\n---\n\n\n### **CSS Properties:**\n - **--ui-spinner-color** - Colour of the arc. Defaults to the text colour (`currentColor`). _(default: undefined)_\n- **--ui-spinner-size** - Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. _(default: undefined)_",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "size",
+              "description": "Spinner size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "label",
+              "description": "What screen readers hear, for example \"Loading invoices\". Defaults to the translated \"Loading\".",
+              "value": {
+                "type": "string | undefined"
+              }
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "size",
+                "description": "Spinner size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "label",
+                "description": "What screen readers hear, for example \"Loading invoices\". Defaults to the translated \"Loading\".",
+                "type": "string | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiSpinner",
+            "module": "@heliumui/ui/spinner"
+          }
+        },
+        {
+          "name": "ui-stack",
+          "description": "Lays out its children in a column or a row with a token gap, optional wrapping and\nalignment. It is a flex container with no semantics of its own.\n\nThe same layout is available without JavaScript as CSS classes in\n`@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`,\n`ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and\n`ui-stack-justify-{start|center|end|between}`.\n\n---\n\n\n### **Slots:**\n - _default_ - The children to lay out. Each one is a flex item.\n\n### **CSS Properties:**\n - **--ui-stack-gap** - Space between children. Overrides `gap`. _(default: undefined)_",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "direction",
+              "description": "Main axis. `row` follows the writing direction, so it mirrors in RTL.",
+              "value": {
+                "type": "'column' | 'row'",
+                "default": "'column'"
+              }
+            },
+            {
+              "name": "gap",
+              "description": "Space between children.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg' | 'none'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "wrap",
+              "description": "Lets children wrap onto more lines when they do not fit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "align",
+              "description": "Cross-axis alignment of the children.",
+              "value": {
+                "type": "'start' | 'end' | 'center' | 'stretch' | 'baseline'",
+                "default": "'stretch'"
+              }
+            },
+            {
+              "name": "justify",
+              "description": "Main-axis distribution of the children. `between` puts the free space between them.",
+              "value": {
+                "type": "'start' | 'end' | 'center' | 'between'",
+                "default": "'start'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The children to lay out. Each one is a flex item."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "direction",
+                "description": "Main axis. `row` follows the writing direction, so it mirrors in RTL.",
+                "type": "'column' | 'row'"
+              },
+              {
+                "name": "gap",
+                "description": "Space between children.",
+                "type": "'sm' | 'md' | 'lg' | 'none'"
+              },
+              {
+                "name": "wrap",
+                "description": "Lets children wrap onto more lines when they do not fit.",
+                "type": "boolean"
+              },
+              {
+                "name": "align",
+                "description": "Cross-axis alignment of the children.",
+                "type": "'start' | 'end' | 'center' | 'stretch' | 'baseline'"
+              },
+              {
+                "name": "justify",
+                "description": "Main-axis distribution of the children. `between` puts the free space between them.",
+                "type": "'start' | 'end' | 'center' | 'between'"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiStack",
+            "module": "@heliumui/ui/stack"
+          }
+        },
+        {
+          "name": "ui-switch",
+          "description": "An on/off switch for a setting, associated with its form like a checkbox.\n\n---\n\n\n### **Events:**\n - **change** - Fires when the user turns the switch on or off. Not fired when `checked` is set from code.\n- **input** - Fires when the user turns the switch on or off. Not fired when `checked` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-switch-width** - Inline size of the track. Defaults to twice the height. _(default: undefined)_\n- **--ui-switch-height** - Block size of the track. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n- **--ui-switch-checked-bg** - Track colour when on. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<input type=\"checkbox\" role=\"switch\">`, drawn as the track.\n- **icon** - The thumb that slides along the track.\n- **label** - The label text.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label. Every switch needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Control size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "checked",
+              "description": "Initial state, from the `checked` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": "Event",
+              "description": "Fires when the user turns the switch on or off. Not fired when `checked` is set from code."
+            },
+            {
+              "name": "input",
+              "description": "Fires when the user turns the switch on or off. Not fired when `checked` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible label. Every switch needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the label. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "size",
+                "description": "Control size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "defaultChecked",
+                "description": "Initial state, from the `checked` attribute. `form.reset()` restores it.",
+                "type": "boolean"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Value submitted when on, from the `value` attribute. Defaults to `on`, as on checkboxes.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Value submitted when on. As on a native checkbox it is the `value` attribute\n(`defaultValue`): setting either sets both, and `form.reset()` keeps it.",
+                "type": "string"
+              },
+              {
+                "name": "checked",
+                "description": "Whether the switch is on. Setting it from code fires no events.",
+                "type": "boolean"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's (or the custom) validation message. Empty when valid.",
+                "type": "string"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "change",
+                "type": "Event",
+                "description": "Fires when the user turns the switch on or off. Not fired when `checked` is set from code."
+              },
+              {
+                "name": "input",
+                "description": "Fires when the user turns the switch on or off. Not fired when `checked` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiSwitch",
+            "module": "@heliumui/ui/switch"
+          }
+        },
+        {
+          "name": "ui-tag",
+          "description": "A compact label for a keyword, filter or chosen value. `removable` adds a remove button;\n`selectable` makes the tag a toggle button (a filter chip).\n\nThe tag does not remove itself: `ui-remove` tells the app, which removes it from its data\nand moves focus to a sensible place (the next tag, or the input that adds tags).\n\n---\n\n\n### **Events:**\n - **ui-remove** - The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code.\n- **ui-change** - The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code.\n\n### **Slots:**\n - _default_ - The tag text. It also names the remove button (\"Remove Design\" for a tag \"Design\").\n\n### **CSS Properties:**\n - **--ui-tag-bg** - Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-tag-color** - Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. _(default: undefined)_\n- **--ui-tag-border-color** - Border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-tag-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native toggle `<button>`. Rendered only with `selectable`.\n- **label** - Wrapper around the text. Rendered only without `selectable`.\n- **icon** - The remove `<button>`. Rendered only with `removable`.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "size",
+              "description": "Tag size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "removable",
+              "description": "Shows a remove button; Delete and Backspace remove too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "selectable",
+              "description": "Makes the tag a toggle button (`aria-pressed`).",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "selected",
+              "description": "Whether a selectable tag is selected.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables selecting and removing. A tag that is neither selectable nor removable looks the same.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The tag text. It also names the remove button (\"Remove Design\" for a tag \"Design\")."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-remove",
+              "type": "CustomEvent<void>",
+              "description": "The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code."
+            },
+            {
+              "name": "ui-change",
+              "type": "CustomEvent<TagChangeDetail>",
+              "description": "The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "size",
+                "description": "Tag size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "removable",
+                "description": "Shows a remove button; Delete and Backspace remove too.",
+                "type": "boolean"
+              },
+              {
+                "name": "selectable",
+                "description": "Makes the tag a toggle button (`aria-pressed`).",
+                "type": "boolean"
+              },
+              {
+                "name": "selected",
+                "description": "Whether a selectable tag is selected.",
+                "type": "boolean"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables selecting and removing. A tag that is neither selectable nor removable looks the same.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-remove",
+                "type": "CustomEvent<void>",
+                "description": "The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code."
+              },
+              {
+                "name": "ui-change",
+                "type": "CustomEvent<TagChangeDetail>",
+                "description": "The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiTag",
+            "module": "@heliumui/ui/tag"
+          }
+        },
+        {
+          "name": "ui-textarea",
+          "description": "A multi-line text field with a label, hint, inline validation, optional auto-resize and a\ncharacter count, associated with its form.\n\n---\n\n\n### **Events:**\n - **change** - Fires when the user commits a value (blur after editing). Not fired when `value` is set from code.\n- **input** - Fires on each user edit. Not fired when `value` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-textarea-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-textarea-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-textarea-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-textarea-max-height** - Largest block size `resize=\"auto\"` grows to before it scrolls. Defaults to `none`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **control** - The native `<textarea>`.\n- **hint** - The help text. Not rendered when there is none.\n- **count** - The character count. Rendered only with `maxlength`.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label. Every textarea needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the field. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Control size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "placeholder",
+              "description": "Example of the expected value. Not a substitute for a label.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "rows",
+              "description": "Visible text lines. With `resize=\"auto\"`, the smallest height.",
+              "value": {
+                "type": "number",
+                "default": "3"
+              }
+            },
+            {
+              "name": "resize",
+              "description": "`vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks\nwith the content, from `rows` up to `--ui-textarea-max-height`.",
+              "value": {
+                "type": "'vertical' | 'none' | 'auto'",
+                "default": "'vertical'"
+              }
+            },
+            {
+              "name": "minlength",
+              "description": "Minimum length, checked by constraint validation.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "maxlength",
+              "description": "Maximum length. The user cannot type more, and a character count shows under the field.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "autocomplete",
+              "description": "Autofill hint.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the field. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": "Event",
+              "description": "Fires when the user commits a value (blur after editing). Not fired when `value` is set from code."
+            },
+            {
+              "name": "input",
+              "description": "Fires on each user edit. Not fired when `value` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible label. Every textarea needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the field. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "size",
+                "description": "Control size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "placeholder",
+                "description": "Example of the expected value. Not a substitute for a label.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "rows",
+                "description": "Visible text lines. With `resize=\"auto\"`, the smallest height.",
+                "type": "number"
+              },
+              {
+                "name": "resize",
+                "description": "`vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks\nwith the content, from `rows` up to `--ui-textarea-max-height`.",
+                "type": "'vertical' | 'none' | 'auto'"
+              },
+              {
+                "name": "minlength",
+                "description": "Minimum length, checked by constraint validation.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "maxlength",
+                "description": "Maximum length. The user cannot type more, and a character count shows under the field.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "autocomplete",
+                "description": "Autofill hint.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's (or the custom) validation message. Empty when valid.",
+                "type": "string"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "change",
+                "type": "Event",
+                "description": "Fires when the user commits a value (blur after editing). Not fired when `value` is set from code."
+              },
+              {
+                "name": "input",
+                "description": "Fires on each user edit. Not fired when `value` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiTextarea",
+            "module": "@heliumui/ui/textarea"
+          }
+        },
+        {
+          "name": "ui-theme",
+          "description": "Applies a colour theme, density and brand to everything inside it, for example a dark\nsidebar in a light app or a tenant's brand preview in an admin screen.\n\nEach property reflects to the attribute the token CSS selects on (`data-ui-theme`,\n`data-ui-density`, `data-ui-brand`), and the token custom properties inherit into every\ncomponent below. In HTML, write those attributes: they work before the element is\ndefined, and on the server. A brand id needs its CSS, from `createBrandTheme()` and\n`adoptTheme()` in `@heliumui/tokens/brand`.\n\nThe element has no box of its own (`display: contents`), so it paints no background. Give\nthe content a surface (`background: var(--ui-color-surface-default)`) where the theme differs\nfrom its surroundings.\n\n---\n\n\n### **Slots:**\n - _default_ - The content to theme.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "data-ui-theme",
+              "description": "Colour theme for the content. Unset: inherited from the page or an outer scope.",
+              "value": {
+                "type": "'light' | 'dark' | 'high-contrast' | undefined"
+              }
+            },
+            {
+              "name": "data-ui-density",
+              "description": "Density for the content. Unset: inherited.",
+              "value": {
+                "type": "'compact' | 'comfortable' | 'spacious' | undefined"
+              }
+            },
+            {
+              "name": "data-ui-brand",
+              "description": "Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited.",
+              "value": {
+                "type": "string | undefined"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The content to theme."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "theme",
+                "description": "Colour theme for the content. Unset: inherited from the page or an outer scope.",
+                "type": "'light' | 'dark' | 'high-contrast' | undefined"
+              },
+              {
+                "name": "density",
+                "description": "Density for the content. Unset: inherited.",
+                "type": "'compact' | 'comfortable' | 'spacious' | undefined"
+              },
+              {
+                "name": "brand",
+                "description": "Id of a brand theme (`createBrandTheme({ id })`) for the content. Unset: inherited.",
+                "type": "string | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiTheme",
+            "module": "@heliumui/ui/theme"
+          }
+        },
+        {
+          "name": "ui-visually-hidden",
+          "description": "Hides its content visually but keeps it for screen readers: extra context such as\n\"(opens in a new tab)\", the name of an icon-only control, or a table caption that sighted\nusers get from the layout.\n\nContent that receives focus, such as a skip link, becomes visible while it has focus, so\nkeyboard users can see where they are.\n\n---\n\n\n### **Slots:**\n - _default_ - The content for screen readers.",
+          "doc-url": "",
+          "attributes": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "The content for screen readers."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiVisuallyHidden",
+            "module": "@heliumui/ui/visually-hidden"
+          }
         }
       ]
     },
     "css": {
       "properties": [
+        {
+          "name": "--ui-badge-bg",
+          "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`)."
+        },
+        {
+          "name": "--ui-badge-color",
+          "description": "Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`)."
+        },
+        {
+          "name": "--ui-badge-border-color",
+          "description": "Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`)."
+        },
+        {
+          "name": "--ui-badge-radius",
+          "description": "Corner radius. Defaults to `--ui-radius-full`."
+        },
         {
           "name": "--ui-button-radius",
           "description": "Corner radius. Defaults to `--ui-radius-control`."
@@ -814,6 +2213,30 @@
           "description": "Danger text colour. Defaults to `--ui-color-action-danger-fg`."
         },
         {
+          "name": "--ui-card-bg",
+          "description": "Background. Defaults to `--ui-color-surface-raised`."
+        },
+        {
+          "name": "--ui-card-border-color",
+          "description": "Border colour. Defaults to `--ui-color-border-subtle`."
+        },
+        {
+          "name": "--ui-card-radius",
+          "description": "Corner radius. Defaults to `--ui-radius-surface`."
+        },
+        {
+          "name": "--ui-card-padding",
+          "description": "Space inside each section. Defaults to `--ui-space-inset-md`."
+        },
+        {
+          "name": "--ui-card-shadow",
+          "description": "Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover."
+        },
+        {
+          "name": "--ui-checkbox-group-gap",
+          "description": "Space between the checkboxes. Defaults to `--ui-space-2`."
+        },
+        {
           "name": "--ui-checkbox-size",
           "description": "Size of the box. Defaults to the size's `--ui-icon-size-*`."
         },
@@ -824,6 +2247,22 @@
         {
           "name": "--ui-checkbox-checked-bg",
           "description": "Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
+          "name": "--ui-divider-color",
+          "description": "Line colour. Defaults to `--ui-color-border-subtle`."
+        },
+        {
+          "name": "--ui-divider-width",
+          "description": "Line thickness. Defaults to `--ui-border-width`."
+        },
+        {
+          "name": "--ui-divider-spacing",
+          "description": "Space before and after the divider. Defaults to `--ui-space-gap-md`."
+        },
+        {
+          "name": "--ui-field-gap",
+          "description": "Space between label, control, hint and error. Defaults to `--ui-space-1`."
         },
         {
           "name": "--ui-icon-button-size",
@@ -856,6 +2295,86 @@
         {
           "name": "--ui-input-border-color",
           "description": "Field border colour. Defaults to `--ui-color-border-default`."
+        },
+        {
+          "name": "--ui-link-color",
+          "description": "Text colour. Defaults to `--ui-color-text-link`."
+        },
+        {
+          "name": "--ui-link-color-hover",
+          "description": "Text colour on hover. Defaults to `--ui-color-text-link-hover`."
+        },
+        {
+          "name": "--ui-progress-height",
+          "description": "Thickness of the bar. Defaults to `--ui-space-2`."
+        },
+        {
+          "name": "--ui-progress-track-color",
+          "description": "Track colour. Defaults to `--ui-color-surface-sunken`."
+        },
+        {
+          "name": "--ui-progress-indicator-color",
+          "description": "Colour of the filled part. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
+          "name": "--ui-progress-radius",
+          "description": "Corner radius of the track. Defaults to `--ui-radius-full`."
+        },
+        {
+          "name": "--ui-spinner-color",
+          "description": "Colour of the arc. Defaults to the text colour (`currentColor`)."
+        },
+        {
+          "name": "--ui-spinner-size",
+          "description": "Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`."
+        },
+        {
+          "name": "--ui-stack-gap",
+          "description": "Space between children. Overrides `gap`."
+        },
+        {
+          "name": "--ui-switch-width",
+          "description": "Inline size of the track. Defaults to twice the height."
+        },
+        {
+          "name": "--ui-switch-height",
+          "description": "Block size of the track. Defaults to the size's `--ui-icon-size-*`."
+        },
+        {
+          "name": "--ui-switch-checked-bg",
+          "description": "Track colour when on. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
+          "name": "--ui-tag-bg",
+          "description": "Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`."
+        },
+        {
+          "name": "--ui-tag-color",
+          "description": "Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`."
+        },
+        {
+          "name": "--ui-tag-border-color",
+          "description": "Border colour. Defaults to `--ui-color-border-default`."
+        },
+        {
+          "name": "--ui-tag-radius",
+          "description": "Corner radius. Defaults to `--ui-radius-full`."
+        },
+        {
+          "name": "--ui-textarea-radius",
+          "description": "Corner radius of the field. Defaults to `--ui-radius-control`."
+        },
+        {
+          "name": "--ui-textarea-bg",
+          "description": "Field background. Defaults to `--ui-color-control-bg`."
+        },
+        {
+          "name": "--ui-textarea-border-color",
+          "description": "Field border colour. Defaults to `--ui-color-border-default`."
+        },
+        {
+          "name": "--ui-textarea-max-height",
+          "description": "Largest block size `resize=\"auto\"` grows to before it scrolls. Defaults to `none`."
         }
       ],
       "pseudo-elements": [
@@ -876,6 +2395,38 @@
           "description": "Wrapper around the suffix slot. Not rendered when the slot is empty."
         },
         {
+          "name": "part(header)",
+          "description": "Wrapper around the header. Hidden when empty."
+        },
+        {
+          "name": "part(body)",
+          "description": "Wrapper around the body. Hidden when empty."
+        },
+        {
+          "name": "part(footer)",
+          "description": "Wrapper around the footer. Hidden when empty."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native link of a card with `href`, around the header content."
+        },
+        {
+          "name": "part(label)",
+          "description": "The group label."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(body)",
+          "description": "The box around the checkboxes."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
+        },
+        {
           "name": "part(control)",
           "description": "The native `<input type=\"checkbox\">`, drawn as the box."
         },
@@ -894,6 +2445,22 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the label. Hidden without a label."
+        },
+        {
+          "name": "part(label)",
+          "description": "The label text above the control."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(error)",
+          "description": "The error message, a polite live region."
         },
         {
           "name": "part(control)",
@@ -926,6 +2493,74 @@
         {
           "name": "part(hint)",
           "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native `<a>`."
+        },
+        {
+          "name": "part(icon)",
+          "description": "Wrapper around the external-link icon. Rendered only with `external`."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the label. Hidden without a label."
+        },
+        {
+          "name": "part(control)",
+          "description": "The track, which has the `progressbar` role."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native `<input type=\"checkbox\" role=\"switch\">`, drawn as the track."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The thumb that slides along the track."
+        },
+        {
+          "name": "part(label)",
+          "description": "The label text."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native toggle `<button>`. Rendered only with `selectable`."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the text. Rendered only without `selectable`."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The remove `<button>`. Rendered only with `removable`."
+        },
+        {
+          "name": "part(label)",
+          "description": "The `<label>`."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native `<textarea>`."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(count)",
+          "description": "The character count. Rendered only with `maxlength`."
         },
         {
           "name": "part(error)",

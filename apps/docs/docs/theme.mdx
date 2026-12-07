@@ -1,0 +1,86 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/theme/theme.stories';
+
+<Meta of={Stories} />
+
+# Theme <StatusBadge tag="ui-theme" /> <SizeBadge tag="ui-theme" />
+
+Applies a colour theme, density and brand to everything inside it.
+
+## Overview
+
+Use `ui-theme` to give part of a page its own theme: a dark navigation rail in a light app, a compact data panel, or a tenant's brand preview in an admin screen. For the whole page, set the same attributes on `<html>`.
+
+```html
+<ui-theme data-ui-theme="dark">
+  <nav style="background: var(--ui-color-surface-default); color: var(--ui-color-text-default)">
+    …
+  </nav>
+</ui-theme>
+
+<ui-theme data-ui-density="compact">…</ui-theme>
+
+<ui-theme data-ui-brand="acme">…</ui-theme>
+```
+
+- The properties `theme`, `density` and `brand` reflect to `data-ui-theme`, `data-ui-density` and `data-ui-brand`, the attributes the token CSS selects on. **In HTML, write the `data-ui-*` attributes**: they theme the content before the element is defined and in server-rendered markup. A plain `theme` attribute is ignored and warns in development.
+- Unset values inherit from the page or an outer scope. Scopes nest; the innermost wins.
+- The element has no box (`display: contents`) and paints nothing. Give the content a surface from the scope (`background: var(--ui-color-surface-default); color: var(--ui-color-text-default)`).
+- A brand needs its CSS installed once at start-up:
+
+```js
+import { adoptTheme, createBrandTheme } from '@heliumui/tokens/brand';
+
+adoptTheme(createBrandTheme({ id: 'acme', primary: '#0a7f5a', radius: '0.25rem' }));
+```
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Themes} />
+
+<Canvas of={Stories.Densities} />
+
+<Canvas of={Stories.Brand} />
+
+<Canvas of={Stories.Nested} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-theme" />
+
+In server-rendered apps (Next, Nuxt, Angular SSR), pass the `data-ui-*` attributes rather than the `theme` property: a property is only set once the element upgrades in the browser, so the server HTML would show the outer theme first.
+
+## API
+
+<ApiTables tag="ui-theme" />
+
+## Accessibility
+
+- **Role:** none. The element has no box and no semantics; the content keeps its own.
+- **Keyboard:** <KeyboardTable tag="ui-theme" /> Not focusable.
+- **Contrast:** every theme's text and UI colour pairs are checked in CI, and brand themes check their on-colour. That holds only when the content sits on a surface from the same scope, so always paint one where the theme differs from its surroundings.
+- **Forced colours:** system colours replace the theme, as on the rest of the page.
+- **Direction and language** are not part of the scope; set `dir` and `lang` where needed.
+
+## Do and don't
+
+- **Do** use `data-ui-*` attributes in HTML and server-rendered markup.
+- **Do** paint a surface inside a scope whose theme differs from the page.
+- **Don't** scope single components to fix a colour; use the component's custom properties.
+- **Don't** create brand themes on every render; adopt each brand once.
+
+## Related components
+
+- Foundations/Tokens: the tokens each scope sets.
+- `ui-card`: a surface that picks up the scope's tokens.
+
+## Changelog
+
+Added in 0.1.0 (experimental): theme, density and brand scopes.

@@ -1,6 +1,6 @@
 # playground-vue
 
-Vue playground for [`@heliumui/vue`](../../packages/vue) (TDD §15, §21). Private workspace package, not published. It renders the shared e2e scenario [`/scenarios/pilot-form`](../../e2e/README.md#the-scenario-contract) (`src/PilotForm.vue`: `v-model` on `UiInput` and `UiCheckbox`, a raw `<ui-button>`, native form submit) in two builds:
+Vue playground for [`@heliumui/vue`](../../packages/vue) (TDD §15, §21). Private workspace package, not published. It renders the shared e2e scenarios [`/scenarios/pilot-form`](../../e2e/README.md#the-scenario-contract) (`src/PilotForm.vue`: `v-model` on `UiInput` and `UiCheckbox`, a raw `<ui-button>`, native form submit) and [`/scenarios/settings-form`](../../e2e/README.md#scenariossettings-form) (`src/SettingsForm.vue`: `v-model` on `UiTextarea`, `UiCheckboxGroup` and `UiSwitch`, native submit and reset) in two builds:
 
 | Build | Output | e2e project | Port |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # playground-html
 
-Plain HTML playground (TDD §15, §21, §26). Private workspace package, not published. No build step: `scenarios/pilot-form.html` uses raw `ui-*` tags loaded by the CDN autoloader, with a few lines of plain JavaScript (`scenarios/pilot-form.js`) for the shared e2e scenario [`/scenarios/pilot-form`](../../e2e/README.md#the-scenario-contract).
+Plain HTML playground (TDD §15, §21, §26). Private workspace package, not published. No build step: `scenarios/pilot-form.html` and `scenarios/settings-form.html` use raw `ui-*` tags loaded by the CDN autoloader, with a few lines of plain JavaScript (`scenarios/*.js`) for the shared e2e scenarios [`/scenarios/pilot-form`](../../e2e/README.md#the-scenario-contract) and [`/scenarios/settings-form`](../../e2e/README.md#scenariossettings-form).
 
 It is served by `e2e/serve.ts` with the strict Content-Security-Policy from TDD §26 (Trusted Types required, CSP reports collected), and maps:
 

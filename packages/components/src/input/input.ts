@@ -1,4 +1,4 @@
-import { html, nothing, type PropertyDeclarations } from 'lit';
+import { html, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
 import { UiElement } from '@heliumui/core';
 import type { KeyboardMap } from '@heliumui/core';
 import { FormAssociated, focusFirstInvalid } from '@heliumui/core/form-associated';
@@ -119,6 +119,16 @@ export class UiInput extends FormAssociated(UiElement) {
     this.validationTarget = this.renderRoot.querySelector('input');
   }
 
+  protected override updated(changed: PropertyValues): void {
+    // The control's value is written here, not bound in the template, and only when it differs:
+    // rewriting the same value after each keystroke makes Firefox drop the "last changed by
+    // user edit" flag, which turns off minlength/maxlength validation (tooShort/tooLong).
+    // It runs before `super.updated()`, which reads the control's validity.
+    const control = this.validationTarget;
+    if (control && control.value !== this.value) control.value = this.value;
+    super.updated(changed);
+  }
+
   #onInput(event: Event) {
     this.setUserValue((event.target as HTMLInputElement).value);
   }
@@ -180,7 +190,6 @@ export class UiInput extends FormAssociated(UiElement) {
         <input
           part="control"
           id="control"
-          .value=${this.value}
           name=${this.name || nothing}
           type=${this.type}
           ?required=${this.required}

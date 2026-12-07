@@ -20,6 +20,8 @@ Every module is its own subpath, and the root entry re-exports all of them excep
 | `./localize` | `LocalizeController`, `registerTranslation`, `getTranslation`, `en`, `pseudoLocalize`, `createPseudoTranslation` | Yes |
 | `./announce` | `announce` | Yes |
 | `./resize` | `ResizeController` | Yes |
+| `./roving-tabindex` | `RovingTabindexController`, `rovingTabindexKeyboard` | Yes |
+| `./typeahead` | `TypeaheadController` | Yes |
 | `./env` | `DEV` | No |
 
 Components import from the subpaths (`@heliumui/core/overlay`), as TDD §8 does. `sideEffects: false` lets bundlers drop unused root re-exports either way.
@@ -109,7 +111,7 @@ Not covered here, left to `ui-dialog` and `ui-toast` (P1-24, P1-25): the referen
 
 - `lang`: nearest `lang` attribute walking up through shadow roots to their hosts, then `<html lang>` (also when the element is disconnected), then `en`. `dir`: `:dir(rtl)`, which already follows `dir` through shadow roots and resolves `dir="auto"`; if `:dir()` throws, it walks `dir` attributes the same way as `lang`.
 - `term(key, ...args)` is typed: function entries such as `selectedCount` require their arguments. Lookup is `de-CH` → `de` → `en`.
-- The `Translation` keys are the TDD's list plus `loading` (the button spinner's label). New built-in strings add a key here.
+- The `Translation` keys are the TDD's list plus `loading` (the button spinner's label), `opensInNewTab` (`ui-link`), `remove` (`ui-tag`) and `characterCount(count, max)` (`ui-textarea`). New built-in strings add a key here.
 - `date()` reads plain ISO dates (`2026-11-26`) as local dates. `new Date('2026-11-26')` would be UTC midnight and show the previous day west of UTC.
 - Formatters are cached per constructor, locale and options (`JSON.stringify`), never evicted. The key count is bounded by the locales and option sets a page uses.
 - One `MutationObserver` on `<html>` (`lang`, `dir`) exists only while at least one localised component is connected. A `lang` change on an element other than `<html>` is not observed; components pick it up on their next update (same limitation as the TDD).
@@ -129,3 +131,23 @@ Not covered here, left to `ui-dialog` and `ui-toast` (P1-24, P1-25): the referen
 - When a second callback subscribes to an element that is already observed, the element is re-observed so the new callback also gets an initial entry.
 - The controller calls `callback(entry)` only. It does not call `requestUpdate()`; components decide whether a size change needs a render, and read layout only in the callback (TDD §25).
 - WebKit (Playwright on Windows) delivers resize observations with rendering updates, so the tests let a few animation frames run after changing a size before polling.
+
+## `RovingTabindexController` (TDD §7, §12)
+
+- Shared controller with its own 1.5 kB entry (ADR-013); it is not part of the base runtime. Composite components import it from `@heliumui/core/roving-tabindex`.
+- `items()` returns every item in DOM order, disabled ones included; `skip(item)` (default: `disabled` attribute or `aria-disabled="true"`) decides which ones keys and `sync()` pass over. Menus that keep disabled items focusable (APG) pass `skip: () => false`.
+- Exactly one item has `tabindex="0"`. `sync()` keeps the active item while it is present and not skipped, else picks the first one that is not; it runs after every host update, and components call it on `slotchange`. `setActive(item, focus?)` is for selection set from code (the checked radio, the selected tab).
+- `keydown` and `focusin` listeners live on the host only while it is connected, never on `document`. A key counts only when its origin (`composedPath()`) is one of the items, so inputs inside a toolbar keep their arrow keys. Keys with Ctrl, Alt or Meta and already prevented events are ignored.
+- `orientation`: `horizontal` (ArrowLeft/Right), `vertical` (ArrowUp/Down) or `both` (default). `wrap` defaults to `true`. Home and End always work.
+- RTL: ArrowLeft and ArrowRight swap when the host's direction is `rtl`. The default reads `getComputedStyle(host).direction` on each key press (not in render), so the controller needs no `LocalizeController` and stays out of its budget; a component that already has one passes `dir: () => this.localize.dir` (TDD §17).
+- `onMove(item, event)` runs only after a key press moved focus, never for `setActive()`, so selection-follows-focus widgets fire their `change` on user interaction only.
+- `rovingTabindexKeyboard` lists the keys as data. Components copy the rows for their orientation into their own exported keyboard map.
+
+## `TypeaheadController` (TDD §7, §12)
+
+- Shared controller with its own 1.5 kB entry (ADR-013), `@heliumui/core/typeahead`.
+- Single printable characters (`[...key].length === 1`) without Ctrl, Alt or Meta build a lower-cased search string. The buffer expires 500 ms (`timeout`) after the last key, compared by `Date.now()` timestamps, so there is no timer to clear on disconnect.
+- Search is a case-insensitive prefix match on `text(item)` (default: trimmed `textContent`), starting after `current()` and wrapping. A longer search may stay on the current item (`ba` after `b` keeps Banana); typing the same character repeatedly cycles through the items that start with it (APG).
+- Space joins the search only when a search is under way, so it still activates or selects otherwise.
+- `onMatch(item, event)` is called and the event's default prevented only on a match. The component decides what a match does: focus the item through `RovingTabindexController.setActive(item, true)` (menu, tree), or change the value directly (a closed select, TDD §20).
+- Listens for `keydown` on the host while connected; `listen: false` with an explicit `handleKeydown(event)` call covers keys that arrive elsewhere or must run after other handlers. `reset()` clears the buffer (for example when a listbox closes).

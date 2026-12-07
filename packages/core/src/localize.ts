@@ -18,11 +18,15 @@ export interface Translation {
   $code: string;
   /** Writing direction of the language. */
   $dir: 'ltr' | 'rtl';
+  /** Character counter of a text field with a maximum length (`ui-textarea`). */
+  characterCount: (count: number, max: number) => string;
   close: string;
   clearEntry: string;
   loading: string;
   nextMonth: string;
+  opensInNewTab: string;
   previousMonth: string;
+  remove: string;
   rowsPerPage: string;
   selectedCount: (count: number) => string;
 }
@@ -41,11 +45,14 @@ export type TranslationArgs<K extends TranslationKey> = Translation[K] extends (
 export const en: Translation = {
   $code: 'en',
   $dir: 'ltr',
+  characterCount: (count, max) => `${count} of ${max} characters`,
   close: 'Close',
   clearEntry: 'Clear entry',
   loading: 'Loading',
   nextMonth: 'Next month',
+  opensInNewTab: 'opens in a new tab',
   previousMonth: 'Previous month',
+  remove: 'Remove',
   rowsPerPage: 'Rows per page',
   selectedCount: (count) => (count === 1 ? '1 item selected' : `${count} items selected`),
 };

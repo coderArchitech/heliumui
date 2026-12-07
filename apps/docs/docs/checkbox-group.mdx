@@ -1,0 +1,70 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/checkbox-group/checkbox-group.stories';
+
+<Meta of={Stories} />
+
+# Checkbox group <StatusBadge tag="ui-checkbox-group" /> <SizeBadge tag="ui-checkbox-group" />
+
+A labelled group of `ui-checkbox` elements that submits the checked values under one name and validates as a whole.
+
+## Overview
+
+Use `ui-checkbox-group` when people may pick several options from a short list ("Notify me by: Email, SMS, Push") and the answer belongs to one form field. The group is a form-associated custom element: it submits one entry per checked value under its `name` (like `<select multiple>`), and with `required` it is invalid until at least one box is checked.
+
+- Put `ui-checkbox` elements in the default slot, directly or inside layout wrappers. Give each a `value`; leave their `name` empty, the group submits for them (a development warning says so).
+- `values` is the list of checked values. Setting it from code checks exactly those boxes and fires no events.
+- The group fires `input` and `change` when the user toggles a box. The checkbox's own events stop at the group, so a listener on the group or the form sees one control.
+- `disabled` and `readonly` on the group apply to every checkbox; the group restores only the ones it changed.
+- Use a single `ui-checkbox` for one yes/no choice, `ui-radio-group` when exactly one option may be picked.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Horizontal} />
+
+<Canvas of={Stories.WithHint} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.InForm} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-checkbox-group" />
+
+`values` (a string array) and the `change` event are the binding pair (`@model values change`): Vue `v-model`, Angular `[(ngModel)]` and `formControlName` through `UiMultiValueAccessor`, React `values` plus `onChange`.
+
+## API
+
+<ApiTables tag="ui-checkbox-group" />
+
+## Accessibility
+
+- **Role:** `group`, rendered in the shadow root around the slotted checkboxes, so they are its children in the accessibility tree. Each checkbox keeps its own `checkbox` role and name.
+- **Labelling:** the `label` attribute or `label` slot names the group (`aria-labelledby` inside the shadow root); the hint and the error describe it. A missing label logs a development warning.
+- **Validation:** the error shows after focus leaves the group or a submit attempt, in a polite live region that is part of the group's description. The message comes from the browser ("Please select an item in the list.") unless `setCustomValidity()` sets one.
+- **Keyboard:** <KeyboardTable tag="ui-checkbox-group" />
+- **Screen readers:** entering the group reads "Notify me by, group", then each checkbox. The required marker is hidden from assistive technology; say "at least one" in the label or hint when it matters.
+
+## Do and don't
+
+- **Do** keep the list short (up to about seven options); use a multi-select for long lists.
+- **Do** order options logically (by frequency or alphabetically) and keep labels parallel.
+- **Don't** set `name` on the checkboxes inside; they would be submitted twice.
+- **Don't** use a checkbox group when only one option may be chosen.
+
+## Related components
+
+- `ui-checkbox`: the items, and single yes/no choices.
+- `ui-radio-group`: exactly one option.
+- `ui-field`: label and errors for native controls.
+
+## Changelog
+
+Added in 0.1.0 (experimental): group label and hint, horizontal layout, `values`, group-level `input`/`change`, required (at least one) validation, form submission of every checked value, disabled and read-only for all checkboxes.

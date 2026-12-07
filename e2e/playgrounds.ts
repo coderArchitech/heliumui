@@ -90,6 +90,7 @@ export const PLAYGROUNDS: Playground[] = [
         '--mount /cdn/ui/cdn/=packages/components/cdn',
         '--mount /cdn/tokens/=packages/tokens/dist',
         '--route /scenarios/pilot-form=scenarios/pilot-form.html',
+        '--route /scenarios/settings-form=scenarios/settings-form.html',
         '--route /scenarios/icons=scenarios/icons.html',
         '--reports',
       ].join(' '),

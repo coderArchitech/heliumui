@@ -30,6 +30,22 @@ Outputs (`<output data-testid="…">`):
 
 Angular forms get `ngNativeValidate`, so all playgrounds keep the components' native validation (Angular adds `novalidate` otherwise).
 
+### `/scenarios/settings-form`
+
+The second wave of form controls in a native `<form data-testid="settings-form">` with a submit and a reset button. Every playground mirrors the form's `reset` event into its own state (the controls reset themselves through `formResetCallback`, which fires no events).
+
+| Element | Name | Binding |
+| --- | --- | --- |
+| `ui-textarea` (`name="bio"`, `required`, `minlength="10"`, `maxlength="200"`, hint) | textbox "Bio" | React controlled `Textarea` (`value` + `onInput`), Angular `[formControl]` (`UiTextValueAccessor`), Vue `v-model` on `UiTextarea`, HTML listeners |
+| `ui-checkbox-group` (`name="topics"`, `required`) with `ui-checkbox` "News" `news`, "Events" `events`, "Offers" `offers` | group "Topics" | React controlled `CheckboxGroup` (`values` + `onChange`), Angular `[formControl]` (`UiMultiValueAccessor`), Vue `v-model` on `UiCheckboxGroup`, HTML listeners |
+| `ui-switch` (`name="alerts"`, on by default: the `checked` attribute, `defaultChecked` in React and Vue) | switch "Email alerts" | React controlled `Switch` (`checked` + `onChange`), Angular `[(ngModel)]` (`UiBooleanValueAccessor`), Vue `v-model` on `UiSwitch`, HTML listeners |
+| `ui-button type="submit"`, `ui-button type="reset"` | buttons "Submit", "Reset" | native submit and reset |
+| `ui-button type="button"` | button "Fill from code" | sets bio to `Hello from code`, topics to `events,offers` and alerts off from code (no events expected) |
+
+Angular puts `ngNoForm` on the `<form>`, so the browser's own reset runs (no `NgForm`) and the controls keep native validation.
+
+Outputs: `framework`; `bio-value`, `topics-value` (comma-separated), `alerts-value` (the bound state); `event-log` (`input:bio`, `change:bio`, `change:topics`, `change:alerts`, from user interaction only); `form-result` (`new URLSearchParams(new FormData(form))` on submit, so repeated names show, for example `bio=Hello+there&topics=news&topics=offers&alerts=on`).
+
 ### `/scenarios/icons` (`html-cdn` only)
 
 `ui-icon` from the CDN under the strict CSP: `save` (decorative), `mail` (img "Email"), `warning` (img "Warning"), and `download` in a `ui-button` prefix. The CDN resolver loads `cdn/icons/<name>.svg`; parsing goes through the `heliumui-icons` Trusted Types policy.
@@ -41,7 +57,8 @@ Angular forms get `ngNativeValidate`, so all playgrounds keep the components' na
 | `button.spec.ts` | Properties from the framework, click events, validate-then-submit, FormData |
 | `input-form.spec.ts` | Value binding both ways, no events for values set from code, error after a submit attempt, Escape to clear |
 | `checkbox-form.spec.ts` | Checked binding both ways, no events from code, required blocks submit, error clears while focused (no blur) |
-| `ssr.spec.ts` | `next` and `nuxt`: server HTML contains the tags, hydration without console errors |
+| `settings-form.spec.ts` | `ui-textarea`, `ui-checkbox-group` and `ui-switch`: value binding both ways, no events from code, required and `minlength`, one `change` per toggle from the group, FormData with repeated names, form reset of controls and framework state |
+| `ssr.spec.ts` | `next` and `nuxt`: server HTML contains the tags (both form scenarios), hydration without console errors |
 | `csp.spec.ts` | `html-cdn`: autoloader requests each used component once; the CSP header is sent and no violation is reported; CDN icons render through the `heliumui-icons` policy, one request per name |
 
 The shared fixture (`fixtures.ts`) fails any test that logs a console error or throws, which catches hydration mismatches and CSP violations in every project.

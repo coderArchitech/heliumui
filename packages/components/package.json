@@ -18,6 +18,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./badge": {
+      "types": "./dist/badge/define.d.ts",
+      "default": "./dist/badge/define.js"
+    },
+    "./badge/class": {
+      "types": "./dist/badge/badge.d.ts",
+      "default": "./dist/badge/badge.js"
+    },
     "./button": {
       "types": "./dist/button/define.d.ts",
       "default": "./dist/button/define.js"
@@ -26,6 +34,14 @@
       "types": "./dist/button/button.d.ts",
       "default": "./dist/button/button.js"
     },
+    "./card": {
+      "types": "./dist/card/define.d.ts",
+      "default": "./dist/card/define.js"
+    },
+    "./card/class": {
+      "types": "./dist/card/card.d.ts",
+      "default": "./dist/card/card.js"
+    },
     "./checkbox": {
       "types": "./dist/checkbox/define.d.ts",
       "default": "./dist/checkbox/define.js"
@@ -33,6 +49,30 @@
     "./checkbox/class": {
       "types": "./dist/checkbox/checkbox.d.ts",
       "default": "./dist/checkbox/checkbox.js"
+    },
+    "./checkbox-group": {
+      "types": "./dist/checkbox-group/define.d.ts",
+      "default": "./dist/checkbox-group/define.js"
+    },
+    "./checkbox-group/class": {
+      "types": "./dist/checkbox-group/checkbox-group.d.ts",
+      "default": "./dist/checkbox-group/checkbox-group.js"
+    },
+    "./divider": {
+      "types": "./dist/divider/define.d.ts",
+      "default": "./dist/divider/define.js"
+    },
+    "./divider/class": {
+      "types": "./dist/divider/divider.d.ts",
+      "default": "./dist/divider/divider.js"
+    },
+    "./field": {
+      "types": "./dist/field/define.d.ts",
+      "default": "./dist/field/define.js"
+    },
+    "./field/class": {
+      "types": "./dist/field/field.d.ts",
+      "default": "./dist/field/field.js"
     },
     "./icon": {
       "types": "./dist/icon/define.d.ts",
@@ -58,7 +98,80 @@
       "types": "./dist/input/input.d.ts",
       "default": "./dist/input/input.js"
     },
+    "./link": {
+      "types": "./dist/link/define.d.ts",
+      "default": "./dist/link/define.js"
+    },
+    "./link/class": {
+      "types": "./dist/link/link.d.ts",
+      "default": "./dist/link/link.js"
+    },
+    "./progress": {
+      "types": "./dist/progress/define.d.ts",
+      "default": "./dist/progress/define.js"
+    },
+    "./progress/class": {
+      "types": "./dist/progress/progress.d.ts",
+      "default": "./dist/progress/progress.js"
+    },
+    "./spinner": {
+      "types": "./dist/spinner/define.d.ts",
+      "default": "./dist/spinner/define.js"
+    },
+    "./spinner/class": {
+      "types": "./dist/spinner/spinner.d.ts",
+      "default": "./dist/spinner/spinner.js"
+    },
+    "./stack": {
+      "types": "./dist/stack/define.d.ts",
+      "default": "./dist/stack/define.js"
+    },
+    "./stack/class": {
+      "types": "./dist/stack/stack.d.ts",
+      "default": "./dist/stack/stack.js"
+    },
+    "./switch": {
+      "types": "./dist/switch/define.d.ts",
+      "default": "./dist/switch/define.js"
+    },
+    "./switch/class": {
+      "types": "./dist/switch/switch.d.ts",
+      "default": "./dist/switch/switch.js"
+    },
+    "./tag": {
+      "types": "./dist/tag/define.d.ts",
+      "default": "./dist/tag/define.js"
+    },
+    "./tag/class": {
+      "types": "./dist/tag/tag.d.ts",
+      "default": "./dist/tag/tag.js"
+    },
+    "./textarea": {
+      "types": "./dist/textarea/define.d.ts",
+      "default": "./dist/textarea/define.js"
+    },
+    "./textarea/class": {
+      "types": "./dist/textarea/textarea.d.ts",
+      "default": "./dist/textarea/textarea.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/define.d.ts",
+      "default": "./dist/theme/define.js"
+    },
+    "./theme/class": {
+      "types": "./dist/theme/theme.d.ts",
+      "default": "./dist/theme/theme.js"
+    },
+    "./visually-hidden": {
+      "types": "./dist/visually-hidden/define.d.ts",
+      "default": "./dist/visually-hidden/define.js"
+    },
+    "./visually-hidden/class": {
+      "types": "./dist/visually-hidden/visually-hidden.d.ts",
+      "default": "./dist/visually-hidden/visually-hidden.js"
+    },
     "./styles/global.css": "./dist/styles/global.css",
+    "./styles/layout.css": "./dist/styles/layout.css",
     "./custom-elements.json": "./custom-elements.json",
     "./jsx": {
       "types": "./generated/jsx.d.ts"
@@ -85,7 +198,7 @@
     "build": "vite build && vite build -c vite.cdn.config.ts && tsc -p tsconfig.build.json",
     "codegen": "heliumui-codegen",
     "codegen:check": "heliumui-codegen --check",
-    "lint": "eslint . && stylelint \"src/**/*.styles.ts\" --allow-empty-input && publint --strict",
+    "lint": "eslint . && stylelint \"src/**/*.styles.ts\" \"src/styles/*.css\" --allow-empty-input && publint --strict",
     "test": "vitest run --root ../.. --passWithNoTests packages/components/",
     "typecheck": "tsc -p tsconfig.json"
   },
@@ -95,6 +208,7 @@
   },
   "devDependencies": {
     "@heliumui/icons": "workspace:*",
+    "@heliumui/tokens": "workspace:*",
     "@storybook/web-components-vite": "^10.6.9",
     "@wc-toolkit/storybook-helpers": "^10.7.7",
     "codegen": "workspace:*",

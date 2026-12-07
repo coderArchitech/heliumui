@@ -232,6 +232,7 @@ Declarations come from `tsc -p tsconfig.build.json --emitDeclarationOnly`. The `
     "./button": { "types": "./dist/button/define.d.ts", "default": "./dist/button/define.js" },
     "./button/class": { "types": "./dist/button/button.d.ts", "default": "./dist/button/button.js" },
     "./styles/global.css": "./dist/styles/global.css",
+    "./styles/layout.css": "./dist/styles/layout.css",
     "./custom-elements.json": "./custom-elements.json",
     "./jsx": { "types": "./generated/jsx.d.ts" },
     "./package.json": "./package.json"
@@ -367,6 +368,8 @@ export class UiTheme extends UiElement {
 ```
 
 The element reflects attributes onto itself, so the token selectors match it and its descendants inherit the values. Apps that prefer no extra element can set the same attributes on any container.
+
+**As built (P1-13, RFC-0015).** Declared with `static properties` (no decorators), plus `brand` → `data-ui-brand`. The HTML attributes are the `data-ui-*` selectors, so markup is themed before upgrade and on the server; a `theme`, `density` or `brand` attribute is ignored and warns in development. `@reserve display: contents; visibility: visible` exempts the element from the generated `:not(:defined)` hiding. A scope paints no background; apps give the content a surface from the scope.
 
 **Brand themes at runtime** \[FR-THEME-3, FR-THEME-4\]
 
@@ -678,7 +681,7 @@ export default css`
 | Missing theme | In dev builds, the first component to connect checks `--ui-tokens-loaded` once and warns if theme CSS is missing |
 | Variants and sizes | Reflected attributes: `:host([variant='danger'])` |
 | Internal states | `ElementInternals.states` and `:host(:state(user-invalid))`, `:state(open)`, `:state(checked)`, also exposed to consumers |
-| Parts | Stable names from a fixed list: `control`, `label`, `field`, `prefix`, `suffix`, `hint`, `error`, `panel`, `header`, `body`, `footer`, `icon` |
+| Parts | Stable names from a fixed list: `control`, `label`, `field`, `prefix`, `suffix`, `hint`, `error`, `panel`, `header`, `body`, `footer`, `icon`, `count` (`count`: a character counter, added for `ui-textarea`, RFC-0017) |
 | Logical properties | Only logical properties (`padding-inline`, `inset-inline-start`); a Stylelint rule rejects physical ones \[FR-I18N-4\] |
 | Colour | Only `var(--ui-*)` and system colours; Stylelint rejects hex, `rgb()` and named colours in component styles |
 | Motion | Durations come from tokens, which drop to 0 ms under `prefers-reduced-motion` |
@@ -910,6 +913,7 @@ The hardest accessibility problem in Web Components is that ID references cannot
 - Icon-only controls (`ui-icon-button`) require `label`. In dev builds a missing label logs a warning, and the a11y tests fail.
 - `ui-tooltip` never acts as the only accessible name. It adds a description: where Reference Target is supported, it uses it; otherwise it mirrors its text into the trigger's `aria-description`.
 - `ariaLabelledByElements` and the other element-reflection properties are used only where an inner element must point to a light-DOM element (inner to outer), which the platform allows. Outer-to-inner references wait for Reference Target \[NFR-A11Y-5\].
+- As built (P1-15, RFC-0016): `ui-field` labels a slotted light-DOM control, an outer-to-inner case, by writing its label as `aria-label` and its hint and error as `aria-description` onto the control (only attributes the author did not set). Reference Target will replace this.
 
 **Keyboard maps as data**
 

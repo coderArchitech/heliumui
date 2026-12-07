@@ -1,0 +1,77 @@
+/*
+ * @heliumui/ui/styles/layout.css: the ui-stack layout as CSS classes, for markup that does not
+ * need a custom element (server templates, e-mails rendered in a browser, framework lists).
+ * Same tokens and defaults as <ui-stack>. Inside `@layer ui.utilities`, so app CSS wins.
+ *
+ *   <div class="ui-stack ui-stack-row ui-stack-gap-sm ui-stack-align-center">…</div>
+ */
+@layer ui.utilities {
+  .ui-stack {
+    --_ui-stack-gap: var(--ui-space-gap-md);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--ui-stack-gap, var(--_ui-stack-gap));
+  }
+
+  .ui-stack-row {
+    flex-direction: row;
+  }
+
+  .ui-stack-wrap {
+    flex-wrap: wrap;
+  }
+
+  .ui-stack-gap-none {
+    --_ui-stack-gap: 0;
+  }
+
+  .ui-stack-gap-sm {
+    --_ui-stack-gap: var(--ui-space-gap-sm);
+  }
+
+  .ui-stack-gap-md {
+    --_ui-stack-gap: var(--ui-space-gap-md);
+  }
+
+  .ui-stack-gap-lg {
+    --_ui-stack-gap: var(--ui-space-gap-lg);
+  }
+
+  .ui-stack-align-start {
+    align-items: flex-start;
+  }
+
+  .ui-stack-align-center {
+    align-items: center;
+  }
+
+  .ui-stack-align-end {
+    align-items: flex-end;
+  }
+
+  .ui-stack-align-stretch {
+    align-items: stretch;
+  }
+
+  .ui-stack-align-baseline {
+    align-items: baseline;
+  }
+
+  .ui-stack-justify-start {
+    justify-content: flex-start;
+  }
+
+  .ui-stack-justify-center {
+    justify-content: center;
+  }
+
+  .ui-stack-justify-end {
+    justify-content: flex-end;
+  }
+
+  .ui-stack-justify-between {
+    justify-content: space-between;
+  }
+}

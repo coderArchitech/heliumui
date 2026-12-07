@@ -25,3 +25,17 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0003](0003-ui-input.md) | `ui-input` (backfill, as shipped in P0-45) | accepted |
 | [RFC-0004](0004-ui-checkbox.md) | `ui-checkbox` (backfill, as shipped in P0-45) | accepted |
 | [RFC-0005](0005-ui-icon-button.md) | `ui-icon-button` | accepted |
+| [RFC-0006](0006-ui-link.md) | `ui-link` | accepted |
+| [RFC-0007](0007-ui-badge.md) | `ui-badge` | accepted |
+| [RFC-0008](0008-ui-tag.md) | `ui-tag` | accepted |
+| [RFC-0009](0009-ui-divider.md) | `ui-divider` | accepted |
+| [RFC-0010](0010-ui-stack.md) | `ui-stack` | accepted |
+| [RFC-0011](0011-ui-card.md) | `ui-card` | accepted |
+| [RFC-0012](0012-ui-spinner.md) | `ui-spinner` | accepted |
+| [RFC-0013](0013-ui-progress.md) | `ui-progress` | accepted |
+| [RFC-0014](0014-ui-visually-hidden.md) | `ui-visually-hidden` | accepted |
+| [RFC-0015](0015-ui-theme.md) | `ui-theme` | accepted |
+| [RFC-0016](0016-ui-field.md) | `ui-field` | accepted |
+| [RFC-0017](0017-ui-textarea.md) | `ui-textarea` | accepted |
+| [RFC-0018](0018-ui-checkbox-group.md) | `ui-checkbox-group` | accepted |
+| [RFC-0019](0019-ui-switch.md) | `ui-switch` | accepted |

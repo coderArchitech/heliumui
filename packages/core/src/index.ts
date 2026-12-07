@@ -53,3 +53,10 @@ export {
 } from './localize.js';
 export { announce, type AnnounceOptions, type Politeness } from './announce.js';
 export { ResizeController, type ResizeCallback, type ResizeControllerOptions } from './resize.js';
+export {
+  RovingTabindexController,
+  rovingTabindexKeyboard,
+  type RovingOrientation,
+  type RovingTabindexOptions,
+} from './roving-tabindex.js';
+export { TypeaheadController, type TypeaheadOptions } from './typeahead.js';

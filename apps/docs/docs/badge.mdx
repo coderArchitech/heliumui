@@ -1,0 +1,76 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/badge/badge.stories';
+
+<Meta of={Stories} />
+
+# Badge <StatusBadge tag="ui-badge" /> <SizeBadge tag="ui-badge" />
+
+A small status or count marker.
+
+## Overview
+
+Use `ui-badge` for a short status ("Draft", "Overdue"), a count next to a navigation item, or a presence dot next to a name. It is static text: not focusable and not clickable.
+
+```html
+<ui-badge variant="danger">Overdue</ui-badge>
+<ui-badge count="120" label="More than 99 unread messages"></ui-badge>
+<ui-badge dot variant="success" label="Online"></ui-badge>
+```
+
+- `variant` picks the status colour from the feedback tokens: `neutral` (the default), `info`, `success`, `warning`, `danger`.
+- `count` shows a number instead of the text; above `max` (99 by default) it shows "99+".
+- `dot` shows only a dot. Give it a `label`.
+- `label` is what screen readers hear instead of the visual content, for example "3 unread messages" for a count of 3.
+- For chips people can remove or select, use `ui-tag`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Variants} />
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.Count} />
+
+<Canvas of={Stories.Dot} />
+
+<Canvas of={Stories.InContext} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-badge" />
+
+## API
+
+<ApiTables tag="ui-badge" />
+
+## Accessibility
+
+- **Role:** none. The badge's text is read in place with the content around it.
+- **Labelling:** `label` replaces the visual content for screen readers: the count or dot is hidden from them and the label is read instead. A `dot` without `label` warns in development builds, because a colour alone says nothing.
+- **Keyboard:** <KeyboardTable tag="ui-badge" />
+- **Colour:** text badges say their status in words, so colour is not the only signal. In forced-colours mode the badge gets a `CanvasText` border and dots are drawn in `CanvasText`.
+- **Updates** are not announced. When a count change matters (new messages), call `announce()` from `@heliumui/core/announce`.
+- **Screen readers:** a text badge reads as its text ("Overdue"); a labelled count as its label ("3 unread messages").
+
+## Do and don't
+
+- **Do** keep badge text to one or two words.
+- **Do** give counts and dots a `label` that says what they count or mean.
+- **Don't** rely on colour alone: "Overdue" in red, not a red badge with no text.
+- **Don't** make badges clickable; put them inside a link or button, or use `ui-tag`.
+
+## Related components
+
+- `ui-tag`: removable and selectable chips.
+- `ui-alert`: messages that need more than a word (Phase 1, wave 3).
+
+## Changelog
+
+Added in 0.1.0 (experimental): status variants, sizes, `count` with `max`, `dot` and `label`.

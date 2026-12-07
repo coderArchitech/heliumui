@@ -1,0 +1,73 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/textarea/textarea.stories';
+
+<Meta of={Stories} />
+
+# Textarea <StatusBadge tag="ui-textarea" /> <SizeBadge tag="ui-textarea" />
+
+A multi-line text field with a label, hint, inline validation, optional auto-resize and a character count, associated with its form.
+
+## Overview
+
+Use `ui-textarea` for free text that may run over several lines: comments, descriptions, reasons. It renders a native `<textarea>` with its label, hint and error in one shadow root and is a form-associated custom element: it submits `value` under `name`, `form.reset()` restores the `value` attribute, and `required`, `minlength` and `maxlength` take part in constraint validation.
+
+- `rows` sets the visible lines (default 3).
+- `resize`: `vertical` (default) lets the user drag the height, `none` fixes it, `auto` grows and shrinks with the content from `rows` up to `--ui-textarea-max-height`, then scrolls.
+- `maxlength` stops input at the limit and shows a character count under the field ("12 of 200 characters", translated).
+- Use `ui-input` for a single line.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.WithHint} />
+
+<Canvas of={Stories.CharacterCount} />
+
+<Canvas of={Stories.AutoResize} />
+
+<Canvas of={Stories.DisabledAndReadonly} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.InForm} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-textarea" />
+
+`value` and the `input` event are the two-way binding pair (`@model value input`): Vue `v-model`, Angular `[(ngModel)]` and `formControlName`, React `value` plus `onInput`.
+
+## API
+
+<ApiTables tag="ui-textarea" />
+
+## Accessibility
+
+- **Role:** `textbox` (multi-line), from the native `<textarea>` in the shadow root.
+- **Labelling:** the `label` attribute or `label` slot is a `<label for>` in the same shadow root. A missing label logs a development warning.
+- **Description:** the hint, the character count and the error are linked with `aria-describedby`, so the count is read when the field gets focus. It is not a live region, so typing is not interrupted by announcements.
+- **Errors:** after the user leaves the field or tries to submit, the browser's validation message shows in the error part (a polite live region) and `aria-invalid="true"` is set.
+- **Keyboard:** <KeyboardTable tag="ui-textarea" /> Enter inserts a line break; it does not submit the form.
+- **Forced colours:** the field border uses `FieldText`; an invalid field gets a double border.
+
+## Do and don't
+
+- **Do** size `rows` to the expected answer, so people see how much to write.
+- **Do** say in the hint what the text is used for and who sees it.
+- **Don't** use `maxlength` to stop people from explaining; prefer a soft limit with `setCustomValidity()` if the limit is advice, not a hard rule.
+- **Don't** use `resize="auto"` without `--ui-textarea-max-height` in dense layouts; long text would push the page down.
+
+## Related components
+
+- `ui-input`: single-line text.
+- `ui-field`: label and errors for native or third-party controls.
+
+## Changelog
+
+Added in 0.1.0 (experimental): label and hint, sizes, rows, vertical/none/auto resize, character count, read-only, required and length validation, full form association.

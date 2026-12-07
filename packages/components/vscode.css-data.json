@@ -3,6 +3,26 @@
   "version": 1.1,
   "properties": [
     {
+      "name": "--ui-badge-bg",
+      "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`).",
+      "values": []
+    },
+    {
+      "name": "--ui-badge-color",
+      "description": "Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`).",
+      "values": []
+    },
+    {
+      "name": "--ui-badge-border-color",
+      "description": "Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`).",
+      "values": []
+    },
+    {
+      "name": "--ui-badge-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-full`.",
+      "values": []
+    },
+    {
       "name": "--ui-button-radius",
       "description": "Corner radius. Defaults to `--ui-radius-control`.",
       "values": []
@@ -43,6 +63,36 @@
       "values": []
     },
     {
+      "name": "--ui-card-bg",
+      "description": "Background. Defaults to `--ui-color-surface-raised`.",
+      "values": []
+    },
+    {
+      "name": "--ui-card-border-color",
+      "description": "Border colour. Defaults to `--ui-color-border-subtle`.",
+      "values": []
+    },
+    {
+      "name": "--ui-card-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-surface`.",
+      "values": []
+    },
+    {
+      "name": "--ui-card-padding",
+      "description": "Space inside each section. Defaults to `--ui-space-inset-md`.",
+      "values": []
+    },
+    {
+      "name": "--ui-card-shadow",
+      "description": "Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover.",
+      "values": []
+    },
+    {
+      "name": "--ui-checkbox-group-gap",
+      "description": "Space between the checkboxes. Defaults to `--ui-space-2`.",
+      "values": []
+    },
+    {
       "name": "--ui-checkbox-size",
       "description": "Size of the box. Defaults to the size's `--ui-icon-size-*`.",
       "values": []
@@ -55,6 +105,26 @@
     {
       "name": "--ui-checkbox-checked-bg",
       "description": "Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-divider-color",
+      "description": "Line colour. Defaults to `--ui-color-border-subtle`.",
+      "values": []
+    },
+    {
+      "name": "--ui-divider-width",
+      "description": "Line thickness. Defaults to `--ui-border-width`.",
+      "values": []
+    },
+    {
+      "name": "--ui-divider-spacing",
+      "description": "Space before and after the divider. Defaults to `--ui-space-gap-md`.",
+      "values": []
+    },
+    {
+      "name": "--ui-field-gap",
+      "description": "Space between label, control, hint and error. Defaults to `--ui-space-1`.",
       "values": []
     },
     {
@@ -96,6 +166,106 @@
       "name": "--ui-input-border-color",
       "description": "Field border colour. Defaults to `--ui-color-border-default`.",
       "values": []
+    },
+    {
+      "name": "--ui-link-color",
+      "description": "Text colour. Defaults to `--ui-color-text-link`.",
+      "values": []
+    },
+    {
+      "name": "--ui-link-color-hover",
+      "description": "Text colour on hover. Defaults to `--ui-color-text-link-hover`.",
+      "values": []
+    },
+    {
+      "name": "--ui-progress-height",
+      "description": "Thickness of the bar. Defaults to `--ui-space-2`.",
+      "values": []
+    },
+    {
+      "name": "--ui-progress-track-color",
+      "description": "Track colour. Defaults to `--ui-color-surface-sunken`.",
+      "values": []
+    },
+    {
+      "name": "--ui-progress-indicator-color",
+      "description": "Colour of the filled part. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-progress-radius",
+      "description": "Corner radius of the track. Defaults to `--ui-radius-full`.",
+      "values": []
+    },
+    {
+      "name": "--ui-spinner-color",
+      "description": "Colour of the arc. Defaults to the text colour (`currentColor`).",
+      "values": []
+    },
+    {
+      "name": "--ui-spinner-size",
+      "description": "Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-stack-gap",
+      "description": "Space between children. Overrides `gap`.",
+      "values": []
+    },
+    {
+      "name": "--ui-switch-width",
+      "description": "Inline size of the track. Defaults to twice the height.",
+      "values": []
+    },
+    {
+      "name": "--ui-switch-height",
+      "description": "Block size of the track. Defaults to the size's `--ui-icon-size-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-switch-checked-bg",
+      "description": "Track colour when on. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tag-bg",
+      "description": "Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tag-color",
+      "description": "Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tag-border-color",
+      "description": "Border colour. Defaults to `--ui-color-border-default`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tag-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-full`.",
+      "values": []
+    },
+    {
+      "name": "--ui-textarea-radius",
+      "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-textarea-bg",
+      "description": "Field background. Defaults to `--ui-color-control-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-textarea-border-color",
+      "description": "Field border colour. Defaults to `--ui-color-border-default`.",
+      "values": []
+    },
+    {
+      "name": "--ui-textarea-max-height",
+      "description": "Largest block size `resize=\"auto\"` grows to before it scrolls. Defaults to `none`.",
+      "values": []
     }
   ],
   "pseudoElements": [
@@ -116,6 +286,38 @@
       "description": "Wrapper around the suffix slot. Not rendered when the slot is empty."
     },
     {
+      "name": "::part(header)",
+      "description": "Wrapper around the header. Hidden when empty."
+    },
+    {
+      "name": "::part(body)",
+      "description": "Wrapper around the body. Hidden when empty."
+    },
+    {
+      "name": "::part(footer)",
+      "description": "Wrapper around the footer. Hidden when empty."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native link of a card with `href`, around the header content."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The group label."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The box around the checkboxes."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
+    },
+    {
       "name": "::part(control)",
       "description": "The native `<input type=\"checkbox\">`, drawn as the box."
     },
@@ -134,6 +336,22 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the label. Hidden without a label."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The label text above the control."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The error message, a polite live region."
     },
     {
       "name": "::part(control)",
@@ -166,6 +384,74 @@
     {
       "name": "::part(hint)",
       "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<a>`."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the external-link icon. Rendered only with `external`."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the label. Hidden without a label."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The track, which has the `progressbar` role."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<input type=\"checkbox\" role=\"switch\">`, drawn as the track."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The thumb that slides along the track."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The label text."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native toggle `<button>`. Rendered only with `selectable`."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the text. Rendered only without `selectable`."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The remove `<button>`. Rendered only with `removable`."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The `<label>`."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<textarea>`."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(count)",
+      "description": "The character count. Rendered only with `maxlength`."
     },
     {
       "name": "::part(error)",

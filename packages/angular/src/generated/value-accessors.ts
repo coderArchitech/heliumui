@@ -4,9 +4,10 @@ import { NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import { UiValueAccessor } from '../value-accessor';
 
-/** Reactive Forms and `ngModel` for `<ui-checkbox>`: writes `checked`, reads it on `change`. */
+/** Reactive Forms and `ngModel` for `<ui-checkbox>`, `<ui-switch>`: writes `checked`, reads it on `change`. */
 @Directive({
-  selector: 'ui-checkbox[formControlName],ui-checkbox[formControl],ui-checkbox[ngModel]',
+  selector:
+    'ui-checkbox[formControlName],ui-checkbox[formControl],ui-checkbox[ngModel],ui-switch[formControlName],ui-switch[formControl],ui-switch[ngModel]',
   standalone: true,
   providers: [
     {
@@ -22,9 +23,29 @@ export class UiBooleanValueAccessor extends UiValueAccessor<boolean> {
   protected readonly empty: boolean = false;
 }
 
-/** Reactive Forms and `ngModel` for `<ui-input>`: writes `value`, reads it on `input`. */
+/** Reactive Forms and `ngModel` for `<ui-checkbox-group>`: writes `values`, reads it on `change`. */
 @Directive({
-  selector: 'ui-input[formControlName],ui-input[formControl],ui-input[ngModel]',
+  selector:
+    'ui-checkbox-group[formControlName],ui-checkbox-group[formControl],ui-checkbox-group[ngModel]',
+  standalone: true,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => UiMultiValueAccessor),
+      multi: true,
+    },
+  ],
+  host: { '(change)': 'handleEvent($event)', '(focusout)': 'onTouched()' },
+})
+export class UiMultiValueAccessor extends UiValueAccessor<string[]> {
+  protected readonly property = 'values';
+  protected readonly empty: string[] = [];
+}
+
+/** Reactive Forms and `ngModel` for `<ui-input>`, `<ui-textarea>`: writes `value`, reads it on `input`. */
+@Directive({
+  selector:
+    'ui-input[formControlName],ui-input[formControl],ui-input[ngModel],ui-textarea[formControlName],ui-textarea[formControl],ui-textarea[ngModel]',
   standalone: true,
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UiTextValueAccessor), multi: true },

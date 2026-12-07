@@ -10,14 +10,17 @@ export { HasSlotController as m3_HasSlotController } from '@heliumui/core/has-sl
 export {
   check as m4_check,
   close as m4_close,
+  externalLink as m4_externalLink,
   glyphStyles as m4_glyphStyles,
   minus as m4_minus,
   spinner as m4_spinner,
 } from '@heliumui/core/icons';
-export { focusRing as m5_focusRing } from '@heliumui/core/styles';
+export { LocalizeController as m5_LocalizeController, en as m5_en } from '@heliumui/core/localize';
+export { ResizeController as m6_ResizeController } from '@heliumui/core/resize';
+export { focusRing as m7_focusRing } from '@heliumui/core/styles';
 export {
-  css as m6_css,
-  html as m6_html,
-  isServer as m6_isServer,
-  nothing as m6_nothing,
+  css as m8_css,
+  html as m8_html,
+  isServer as m8_isServer,
+  nothing as m8_nothing,
 } from 'lit';

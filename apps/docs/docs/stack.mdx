@@ -1,0 +1,98 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/stack/stack.stories';
+
+<Meta of={Stories} />
+
+# Stack <StatusBadge tag="ui-stack" /> <SizeBadge tag="ui-stack" />
+
+Lays out children in a column or a row with a token gap.
+
+## Overview
+
+Use `ui-stack` to space and align a group of elements without writing CSS: fields in a form, buttons in a footer, tags that wrap.
+
+```html
+<ui-stack gap="lg">
+  <ui-input label="Name"></ui-input>
+  <ui-input label="Email" type="email"></ui-input>
+  <ui-stack direction="row" justify="end" gap="sm">
+    <ui-button variant="secondary">Cancel</ui-button>
+    <ui-button variant="primary" type="submit">Save</ui-button>
+  </ui-stack>
+</ui-stack>
+```
+
+- `direction="row"` follows the writing direction, so rows start at the right in RTL.
+- `gap` uses the `--ui-space-gap-*` tokens (and follows density); `--ui-stack-gap` sets any length.
+- `wrap`, `align` (cross axis) and `justify` (main axis) map to the flex properties of the same idea.
+
+**Without JavaScript:** the same layout is available as CSS classes. Import `@heliumui/ui/styles/layout.css` once (or link `dist/styles/layout.css` from the CDN):
+
+```html
+<ul class="ui-stack ui-stack-row ui-stack-wrap ui-stack-gap-sm">
+  <li>…</li>
+</ul>
+```
+
+| Class                                                              | Same as                                           |
+| ------------------------------------------------------------------ | ------------------------------------------------- |
+| `ui-stack`                                                         | `<ui-stack>` with its defaults (column, `md` gap) |
+| `ui-stack-row`                                                     | `direction="row"`                                 |
+| `ui-stack-wrap`                                                    | `wrap`                                            |
+| `ui-stack-gap-none`, `-sm`, `-md`, `-lg`                           | `gap`                                             |
+| `ui-stack-align-start`, `-center`, `-end`, `-stretch`, `-baseline` | `align`                                           |
+| `ui-stack-justify-start`, `-center`, `-end`, `-between`            | `justify`                                         |
+
+The classes live in `@layer ui.utilities`, so any CSS of yours wins.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Row} />
+
+<Canvas of={Stories.Gaps} />
+
+<Canvas of={Stories.Wrap} />
+
+<Canvas of={Stories.Alignment} />
+
+<Canvas of={Stories.Toolbar} />
+
+<Canvas of={Stories.CssClasses} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-stack" />
+
+## API
+
+<ApiTables tag="ui-stack" />
+
+## Accessibility
+
+- **Role:** none. A stack only lays out its children, which keep their own roles. When the children are a list, use a list element with the classes (`<ul class="ui-stack">`).
+- **Keyboard:** <KeyboardTable tag="ui-stack" />
+- **Order:** the visual order always matches the DOM order (no reversing), so reading and tab order match what people see, in LTR and RTL.
+- **Zoom and reflow:** use `wrap` for rows of items that may not fit at 400% zoom or on narrow screens.
+
+## Do and don't
+
+- **Do** use the gap tokens rather than margins on children.
+- **Do** use `wrap` for rows of tags, chips or buttons.
+- **Don't** nest stacks only to add space around one item; set `gap` on the outer stack.
+- **Don't** use a stack for two-dimensional layouts; use CSS grid.
+
+## Related components
+
+- `ui-divider`: a visible line between groups.
+- `ui-card`: a surface that groups content (Phase 1, wave 1).
+
+## Changelog
+
+Added in 0.1.0 (experimental): direction, gap, wrap, align and justify, plus the `layout.css` classes.

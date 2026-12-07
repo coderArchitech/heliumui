@@ -6,6 +6,9 @@ export default function Index() {
         <li>
           <a href="/scenarios/pilot-form">Pilot form</a>
         </li>
+        <li>
+          <a href="/scenarios/settings-form">Settings form</a>
+        </li>
       </ul>
     </>
   );

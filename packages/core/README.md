@@ -1,6 +1,6 @@
 # @heliumui/core
 
-The shared runtime behind [`@heliumui/ui`](../components): the `UiElement` base class, the `FormAssociated` mixin, overlay, presence, localisation, slot, resize and live-region controllers, internal glyphs and safe custom element registration. Its only dependency is `lit`.
+The shared runtime behind [`@heliumui/ui`](../components): the `UiElement` base class, the `FormAssociated` mixin, overlay, presence, localisation, slot, resize, roving-tabindex, typeahead and live-region controllers, internal glyphs and safe custom element registration. Its only dependency is `lit`.
 
 > **Pre-release.** This package is at `0.0.0` and not published to npm yet. Its API follows the components' needs and may change before 1.0.
 
@@ -18,7 +18,7 @@ Installed automatically with `@heliumui/ui`. Dependency: `lit` 3.
 
 ### Translations
 
-Built-in strings of components ("Close", "Rows per page", …) come from a translation registry. The three components shipped so far have no built-in strings; the registry is ready for the ones that do. The nearest `lang` attribute, then `<html lang>`, picks the language; lookup goes `de-CH` → `de` → `en`.
+Built-in strings of components ("Close", "Rows per page", …) come from a translation registry. `ui-link` uses `opensInNewTab` ("(opens in a new tab)") and `ui-tag` uses `remove` ("Remove"); later components add their own keys. The nearest `lang` attribute, then `<html lang>`, picks the language; lookup goes `de-CH` → `de` → `en`.
 
 ```ts
 import { registerTranslation } from '@heliumui/core';
@@ -30,7 +30,9 @@ registerTranslation({
   clearEntry: 'Eingabe löschen',
   loading: 'Wird geladen',
   nextMonth: 'Nächster Monat',
+  opensInNewTab: 'öffnet in einem neuen Tab',
   previousMonth: 'Vorheriger Monat',
+  remove: 'Entfernen',
   rowsPerPage: 'Zeilen pro Seite',
   selectedCount: (count) => (count === 1 ? '1 Element ausgewählt' : `${count} Elemente ausgewählt`),
 });
@@ -65,20 +67,22 @@ await announce('3 rows deleted'); // polite by default
 | `@heliumui/core/form-associated` | `FormAssociated` mixin, `focusFirstInvalid`, `FormAssociatedElement` |
 | `@heliumui/core/has-slot` | `HasSlotController`, `DEFAULT_SLOT` |
 | `@heliumui/core/styles` | `focusRing()` |
-| `@heliumui/core/icons` | Internal glyphs (`check`, `minus`, `close`, `chevronDown`, …) and `glyphStyles` |
+| `@heliumui/core/icons` | Internal glyphs (`check`, `minus`, `close`, `chevronDown`, `externalLink`, …) and `glyphStyles` |
 | `@heliumui/core/overlay` | `OverlayController` (Popover API and `<dialog>`, top layer, CSS anchor positioning), `supportsAnchorPositioning` |
 | `@heliumui/core/position-fallback` | `autoPosition`, `computePosition`: loaded lazily by `OverlayController` only in browsers without anchor positioning |
 | `@heliumui/core/presence` | `PresenceController`, `animationsFinished` |
 | `@heliumui/core/localize` | `LocalizeController`, `registerTranslation`, `getTranslation`, `en`, `pseudoLocalize`, `createPseudoTranslation` |
 | `@heliumui/core/announce` | `announce()` |
 | `@heliumui/core/resize` | `ResizeController` (one shared `ResizeObserver`) |
+| `@heliumui/core/roving-tabindex` | `RovingTabindexController`, `rovingTabindexKeyboard` (one tabbable item; arrows, Home, End; RTL aware) |
+| `@heliumui/core/typeahead` | `TypeaheadController` (jump to an item by typing its first letters) |
 | `@heliumui/core/env` | `DEV`: `true` under the `development` export condition, `false` otherwise |
 
 The package has no side effects, and no module touches `window` or `document` at import time. Development warnings (a control without a label, a tag claimed twice) only run under the `development` condition, which dev servers and test runners set and production builds do not.
 
 ## Size
 
-Lit plus the base modules the components share (element, forms, define, slots, glyphs, styles) is 6.91 kB min + brotli (budget 7 kB). Each other controller is its own budgeted entry: overlay 1.68 kB, localize 1.21 kB, position fallback 683 B, presence 534 B, resize 447 B, announce 420 B.
+Lit plus the base modules the components share (element, forms, define, slots, glyphs, styles) is 6.98 kB min + brotli (budget 7 kB). Each other controller is its own budgeted entry: overlay 1.68 kB, localize 796 B (the bindings components import), position fallback 683 B, roving tabindex 896 B, typeahead 606 B, presence 534 B, resize 447 B, announce 420 B.
 
 ## Links
 

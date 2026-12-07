@@ -15,3 +15,14 @@ test('server-renders the form and hydrates it', async ({ page, request }, testIn
   await page.getByRole('textbox', { name: 'Email' }).fill('ada@example.com');
   await expect(page.getByTestId('email-value')).toHaveText('ada@example.com');
 });
+
+test('server-renders the settings form and hydrates it', async ({ page, request }, testInfo) => {
+  test.skip(!['next', 'nuxt'].includes(testInfo.project.name), 'client-rendered playground');
+  const html = await (await request.get('/scenarios/settings-form')).text();
+  expect(html).toContain('<ui-textarea');
+  expect(html).toContain('<ui-checkbox-group');
+  expect(html).toContain('<ui-switch');
+  await page.goto('/scenarios/settings-form');
+  await page.getByRole('checkbox', { name: 'Events' }).check();
+  await expect(page.getByTestId('topics-value')).toHaveText('events');
+});

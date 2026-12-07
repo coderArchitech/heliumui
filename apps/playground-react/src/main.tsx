@@ -6,10 +6,12 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { PilotForm } from './PilotForm';
+import { SettingsForm } from './SettingsForm';
 
 /** One page per scenario, picked by path (no router). */
 const routes: Record<string, () => React.JSX.Element> = {
   '/scenarios/pilot-form': PilotForm,
+  '/scenarios/settings-form': SettingsForm,
 };
 
 function Index() {
@@ -19,6 +21,9 @@ function Index() {
       <ul>
         <li>
           <a href="/scenarios/pilot-form">Pilot form</a>
+        </li>
+        <li>
+          <a href="/scenarios/settings-form">Settings form</a>
         </li>
       </ul>
     </>
