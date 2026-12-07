@@ -6,9 +6,8 @@ import { css } from 'lit';
 // item's inline end, aligned with its top, and flips to the other side when there is no room.
 // Areas are physical and mirrored with `:host(:dir(rtl))` (logical and `self-*` areas resolve
 // against the top layer's LTR containing block in some engines; see ui-popover).
-// `justify-self` is physical too (`left` in LTR, `right` in RTL), keeping the panel against
-// the item: Firefox resolves `self-start` against the top layer's LTR containing block.
-// `align-self: self-start` keeps it from stretching down the area now that the insets are 0.
+// Each rule pins the panel with physical insets (0 on the item's side and top) instead of
+// `justify-self`/`align-self`, which Firefox ignores in spanning areas under RTL.
 export default css`
   :host {
     anchor-name: --ui-anchor;
@@ -64,11 +63,8 @@ export default css`
   [part='panel'] {
     position-anchor: --ui-anchor;
     position-area: right span-bottom;
-    justify-self: left;
-    align-self: self-start;
+    inset: 0 auto auto 0;
     position-try-fallbacks: flip-inline, flip-block;
-    /* 0, not auto: Firefox keeps auto insets at the static position instead of the area. */
-    inset: 0;
     box-sizing: border-box;
     min-inline-size: 10rem;
     max-block-size: var(--ui-menu-panel-max-height, 20rem);
@@ -87,8 +83,7 @@ export default css`
 
   :host(:dir(rtl)) [part='panel'] {
     position-area: left span-bottom;
-    justify-self: right;
-    align-self: self-start;
+    inset: 0 0 auto auto;
   }
 
   :host([disabled]) {

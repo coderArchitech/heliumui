@@ -5,11 +5,10 @@ import { css } from 'lit';
 // flipped when there is no room. Areas are physical and mirrored with `:host(:dir(rtl))`, as
 // ui-popover: logical areas follow the top layer's containing block (always LTR), and Firefox
 // resolves `self-*` areas against it too. Assumes a horizontal writing mode.
-// `justify-self` is physical too, per direction (`left` in LTR, `right` in RTL), keeping the
-// panel against the trigger's inline-start edge: Firefox resolves `self-start` against the
-// top layer's LTR containing block, which put RTL panels at x = 0. `align-self`
-// (`self-start` below, `self-end` above) keeps it from stretching across the area now that
-// the insets are 0.
+// Each rule pins the panel with physical insets (0 on the sides that touch the trigger, auto
+// on the others) instead of `justify-self`/`align-self`: Firefox keeps `inset: auto` panels at
+// their static position, and ignores self alignment in spanning areas under RTL. The fallbacks
+// flip the insets with the area.
 export default css`
   :host {
     display: inline-block;
@@ -23,11 +22,8 @@ export default css`
   [part='panel'] {
     position-anchor: --ui-anchor;
     position-area: bottom span-right;
-    justify-self: left;
-    align-self: self-start;
+    inset: 0 auto auto 0;
     position-try-fallbacks: flip-block, flip-inline;
-    /* 0, not auto: Firefox keeps auto insets at the static position instead of the area. */
-    inset: 0;
     box-sizing: border-box;
     min-inline-size: max(anchor-size(inline), var(--ui-menu-min-width, 10rem));
     max-block-size: var(--ui-menu-panel-max-height, 20rem);
@@ -45,20 +41,17 @@ export default css`
 
   :host(:dir(rtl)) [part='panel'] {
     position-area: bottom span-left;
-    justify-self: right;
-    align-self: self-start;
+    inset: 0 0 auto auto;
   }
 
   :host([placement='block-start']) [part='panel'] {
     position-area: top span-right;
-    justify-self: left;
-    align-self: self-end;
+    inset: auto auto 0 0;
   }
 
   :host(:dir(rtl)[placement='block-start']) [part='panel'] {
     position-area: top span-left;
-    justify-self: right;
-    align-self: self-end;
+    inset: auto 0 0 auto;
   }
 
   ::slotted(ui-divider) {
