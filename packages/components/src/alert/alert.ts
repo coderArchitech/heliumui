@@ -27,7 +27,8 @@ const circle = 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0';
 const icons: Record<AlertVariant, string> = {
   info: `${circle}M12 16v-4m0-4h.01`,
   success: `${circle}m6 0 3 3 5-6`,
-  warning: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01',
+  warning:
+    'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01',
   danger: `${circle}M15 9l-6 6m0-6 6 6`,
 };
 
@@ -89,7 +90,8 @@ export class UiAlert extends UiElement {
   }
 
   #dismiss() {
-    if (!this.emit('ui-close', undefined, { cancelable: true }).defaultPrevented) this.hidden = true;
+    if (!this.emit('ui-close', undefined, { cancelable: true }).defaultPrevented)
+      this.hidden = true;
   }
 
   override render() {
@@ -108,8 +110,7 @@ export class UiAlert extends UiElement {
             stroke-linejoin="round"
           >
             <path d=${icons[this.variant] ?? icons.info} /></svg></slot
-        ></span
-      >
+      ></span>
       <div class="content">
         <div role=${urgent ? 'alert' : 'status'}>
           <div part="label" ?hidden=${!this.label && !this.#slots.has('label')}>
@@ -121,15 +122,17 @@ export class UiAlert extends UiElement {
           <slot name="actions"></slot>
         </div>
       </div>
-      ${this.dismissible
-        ? html`<button
-            part="control"
-            type="button"
-            aria-label=${this.#localize?.term('close') ?? en.close}
-            @click=${this.#dismiss}
-          >
-            ${close()}
-          </button>`
-        : nothing}`;
+      ${
+        this.dismissible
+          ? html`<button
+              part="control"
+              type="button"
+              aria-label=${this.#localize?.term('close') ?? en.close}
+              @click=${this.#dismiss}
+            >
+              ${close()}
+            </button>`
+          : nothing
+      }`;
   }
 }
