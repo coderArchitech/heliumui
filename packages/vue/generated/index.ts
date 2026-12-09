@@ -20,6 +20,10 @@ import type { UiMenuGroup as UiMenuGroupElement } from '@heliumui/ui/menu';
 import type { UiMenuItem as UiMenuItemElement } from '@heliumui/ui/menu';
 import type { UiOption as UiOptionElement } from '@heliumui/ui/select';
 import type { UiOptionGroup as UiOptionGroupElement } from '@heliumui/ui/select';
+import type {
+  UiPagination as UiPaginationElement,
+  PaginationChangeDetail,
+} from '@heliumui/ui/pagination';
 import type { UiPopover as UiPopoverElement } from '@heliumui/ui/popover';
 import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiRadio as UiRadioElement } from '@heliumui/ui/radio-group';
@@ -205,6 +209,12 @@ declare module 'vue' {
     'ui-option': UiElementType<UiOptionElement, 'value' | 'label' | 'disabled' | 'selected', {}>;
     /** A labelled group of `ui-option` elements inside a `ui-select`, such as the countries of one region. The heading is not an option: arrow keys and typeahead pass over it. */
     'ui-option-group': UiElementType<UiOptionGroupElement, 'label', {}>;
+    /** Moves through a list or table split into pages: previous and next buttons, page numbers, the range of items shown out of the total, and an optional page-size select. The app loads the page; the component only asks for it with `ui-change`. */
+    'ui-pagination': UiElementType<
+      UiPaginationElement,
+      'page' | 'pageSize' | 'total' | 'pageSizes' | 'label' | 'disabled',
+      { 'ui-change': CustomEvent<PaginationChangeDetail> & { currentTarget: UiPaginationElement } }
+    >;
     /** A non-modal panel of rich content (filters, details, a short form) that opens from a trigger in the top layer, placed next to it with CSS anchor positioning. A click outside or Escape closes it. Put the trigger, usually a button, in the `trigger` slot; the popover opens and closes when it is clicked and keeps its `aria-expanded` up to date. */
     'ui-popover': UiElementType<
       UiPopoverElement,

@@ -1916,6 +1916,110 @@
           }
         },
         {
+          "name": "ui-pagination",
+          "description": "Moves through a list or table split into pages: previous and next buttons, page numbers,\nthe range of items shown out of the total, and an optional page-size select. The app loads\nthe page; the component only asks for it with `ui-change`.\n\n---\n\n\n### **Events:**\n - **ui-change** - The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code.\n\n### **CSS Properties:**\n - **--ui-pagination-current-bg** - Background of the current page button. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The range of items shown (\"21–30 of 248\"). Not rendered while `total` is 0.\n- **body** - The list of page buttons.\n- **field** - The page-size label and select. Rendered only with `pageSizes`.\n- **control** - The native page-size `<select>`.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "page",
+              "description": "The current page, from 1. Shown clamped between 1 and the page count (the property keeps\nwhat was set, so a page set before `total` arrives still applies). Setting it from code\nfires no event.",
+              "value": {
+                "type": "number",
+                "default": "1"
+              }
+            },
+            {
+              "name": "page-size",
+              "description": "Items per page.",
+              "value": {
+                "type": "number",
+                "default": "10"
+              }
+            },
+            {
+              "name": "total",
+              "description": "The number of items in all pages. 0 shows one empty page.",
+              "value": {
+                "type": "number",
+                "default": "0"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Accessible name of the navigation landmark. Defaults to the translated \"Pagination\".",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Every button and the select are disabled, for example while a page loads.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-change",
+              "type": "CustomEvent<PaginationChangeDetail>",
+              "description": "The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "page",
+                "description": "The current page, from 1. Shown clamped between 1 and the page count (the property keeps\nwhat was set, so a page set before `total` arrives still applies). Setting it from code\nfires no event.",
+                "type": "number"
+              },
+              {
+                "name": "pageSize",
+                "description": "Items per page.",
+                "type": "number"
+              },
+              {
+                "name": "total",
+                "description": "The number of items in all pages. 0 shows one empty page.",
+                "type": "number"
+              },
+              {
+                "name": "pageSizes",
+                "description": "Page sizes to choose from, for example `[10, 25, 50]`. Empty (the default) shows no select.",
+                "type": "number[]"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the navigation landmark. Defaults to the translated \"Pagination\".",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Every button and the select are disabled, for example while a page loads.",
+                "type": "boolean"
+              },
+              {
+                "name": "pageCount",
+                "description": "The number of pages, at least 1.",
+                "type": "number"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-change",
+                "type": "CustomEvent<PaginationChangeDetail>",
+                "description": "The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiPagination",
+            "module": "@heliumui/ui/pagination"
+          }
+        },
+        {
           "name": "ui-popover",
           "description": "A non-modal panel of rich content (filters, details, a short form) that opens from a\ntrigger in the top layer, placed next to it with CSS anchor positioning. A click outside or\nEscape closes it.\n\nPut the trigger, usually a button, in the `trigger` slot; the popover opens and closes when\nit is clicked and keeps its `aria-expanded` up to date.\n\n---\n\n\n### **Events:**\n - **ui-open** - The user opened the panel from the trigger. Not fired when `open` is set from code.\n- **ui-close** - The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the panel. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the panel. Fires no event.\n- **toggle(): _void_** - Opens or closes the panel. Fires no event.\n\n### **Slots:**\n - _default_ - The panel content.\n- **trigger** - The element that opens and closes the panel, usually a button.\n- **label** - A visible heading at the top of the panel, which also names it. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-popover-max-width** - Maximum inline size of the panel. Defaults to `24rem`. _(default: undefined)_\n- **--ui-popover-padding** - Padding inside the panel. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n- **--ui-popover-bg** - Panel background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n- **--ui-popover-radius** - Panel corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The panel (role `dialog`), a popover in the top layer.\n- **label** - The heading. Not rendered when the `label` slot is empty.",
           "doc-url": "",
@@ -4076,6 +4180,10 @@
           "description": "Minimum inline size of the menu. Defaults to `10rem`."
         },
         {
+          "name": "--ui-pagination-current-bg",
+          "description": "Background of the current page button. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
           "name": "--ui-popover-max-width",
           "description": "Maximum inline size of the panel. Defaults to `24rem`."
         },
@@ -4444,6 +4552,22 @@
         {
           "name": "part(panel)",
           "description": "The menu (role `menu`), a popover in the top layer."
+        },
+        {
+          "name": "part(label)",
+          "description": "The range of items shown (\"21–30 of 248\"). Not rendered while `total` is 0."
+        },
+        {
+          "name": "part(body)",
+          "description": "The list of page buttons."
+        },
+        {
+          "name": "part(field)",
+          "description": "The page-size label and select. Rendered only with `pageSizes`."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native page-size `<select>`."
         },
         {
           "name": "part(panel)",

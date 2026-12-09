@@ -6124,6 +6124,315 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/pagination/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/pagination/pagination.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-pagination",
+          "declaration": {
+            "name": "UiPagination",
+            "module": "src/pagination/pagination.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/pagination/pagination.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "pageItems",
+          "return": {
+            "type": {
+              "text": "number[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "The page numbers to show for `page` of `count`: every page up to 7, else the first, the\nlast, the current one and its neighbours, with `0` for each gap (\"…\"). Always 7 entries\npast 7 pages, so the buttons do not move while paging."
+        },
+        {
+          "kind": "class",
+          "description": "Moves through a list or table split into pages: previous and next buttons, page numbers,\nthe range of items shown out of the total, and an optional page-size select. The app loads\nthe page; the component only asks for it with `ui-change`.",
+          "name": "UiPagination",
+          "cssProperties": [
+            {
+              "description": "Background of the current page button. Defaults to `--ui-color-action-primary-bg`.",
+              "name": "--ui-pagination-current-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The range of items shown (\"21–30 of 248\"). Not rendered while `total` is 0.",
+              "name": "label"
+            },
+            {
+              "description": "The list of page buttons.",
+              "name": "body"
+            },
+            {
+              "description": "The page-size label and select. Rendered only with `pageSizes`.",
+              "name": "field"
+            },
+            {
+              "description": "The native page-size `<select>`.",
+              "name": "control"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "page",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The current page, from 1. Shown clamped between 1 and the page count (the property keeps\nwhat was set, so a page set before `total` arrives still applies). Setting it from code\nfires no event.",
+              "attribute": "page",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pageSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "Items per page.",
+              "attribute": "page-size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The number of items in all pages. 0 shows one empty page.",
+              "attribute": "total",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pageSizes",
+              "privacy": "public",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "Page sizes to choose from, for example `[10, 25, 50]`. Empty (the default) shows no select."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark. Defaults to the translated \"Pagination\".",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Every button and the select are disabled, for example while a page loads.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "pageCount",
+              "type": {
+                "text": "number"
+              },
+              "description": "The number of pages, at least 1.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#request",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "pageSize",
+                  "default": "this.pageSize"
+                }
+              ],
+              "description": "Ask for `page` (and `pageSize`) with a cancelable `ui-change`, then show it."
+            },
+            {
+              "kind": "field",
+              "name": "#current",
+              "privacy": "private",
+              "description": "`page`, clamped to the pages there are.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#go",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onSize",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<PaginationChangeDetail>"
+              },
+              "description": "The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code.",
+              "name": "ui-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The current page, from 1. Shown clamped between 1 and the page count (the property keeps\nwhat was set, so a page set before `total` arrives still applies). Setting it from code\nfires no event.",
+              "fieldName": "page"
+            },
+            {
+              "name": "page-size",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "Items per page.",
+              "fieldName": "pageSize"
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The number of items in all pages. 0 shows one empty page.",
+              "fieldName": "total"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark. Defaults to the translated \"Pagination\".",
+              "fieldName": "label"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Every button and the select are disabled, for example while a page loads.",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-pagination",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: block; min-block-size: 40px"
+        },
+        {
+          "kind": "variable",
+          "name": "page"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "pageItems",
+          "declaration": {
+            "name": "pageItems",
+            "module": "src/pagination/pagination.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiPagination",
+          "declaration": {
+            "name": "UiPagination",
+            "module": "src/pagination/pagination.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/popover/aria-target.ts",
       "declarations": [
         {
@@ -11679,7 +11988,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@369: {  }, __@dispose@1399: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@370: {  }, __@dispose@1416: {  } } | undefined"
               }
             },
             {

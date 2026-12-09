@@ -19,6 +19,7 @@ export { MenuGroup } from './menu-group.js';
 export { MenuItem } from './menu-item.js';
 export { Option } from './option.js';
 export { OptionGroup } from './option-group.js';
+export { Pagination } from './pagination.js';
 export { Popover } from './popover.js';
 export { Progress } from './progress.js';
 export { Radio } from './radio.js';

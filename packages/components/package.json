@@ -146,6 +146,14 @@
       "types": "./dist/menu/menu.d.ts",
       "default": "./dist/menu/menu.js"
     },
+    "./pagination": {
+      "types": "./dist/pagination/define.d.ts",
+      "default": "./dist/pagination/define.js"
+    },
+    "./pagination/class": {
+      "types": "./dist/pagination/pagination.d.ts",
+      "default": "./dist/pagination/pagination.js"
+    },
     "./popover": {
       "types": "./dist/popover/define.d.ts",
       "default": "./dist/popover/define.js"

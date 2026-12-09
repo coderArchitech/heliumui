@@ -17,6 +17,7 @@ import '../../dist/icon-button/define.js';
 import '../../dist/input/define.js';
 import '../../dist/link/define.js';
 import '../../dist/menu/define.js';
+import '../../dist/pagination/define.js';
 import '../../dist/popover/define.js';
 import '../../dist/progress/define.js';
 import '../../dist/radio-group/define.js';

@@ -19,6 +19,7 @@ import { UiMenuGroupComponent } from './menu-group';
 import { UiMenuItemComponent } from './menu-item';
 import { UiOptionComponent } from './option';
 import { UiOptionGroupComponent } from './option-group';
+import { UiPaginationComponent } from './pagination';
 import { UiPopoverComponent } from './popover';
 import { UiProgressComponent } from './progress';
 import { UiRadioComponent } from './radio';
@@ -64,6 +65,7 @@ export { UiMenuGroupComponent } from './menu-group';
 export { UiMenuItemComponent } from './menu-item';
 export { UiOptionComponent } from './option';
 export { UiOptionGroupComponent } from './option-group';
+export { UiPaginationComponent } from './pagination';
 export { UiPopoverComponent } from './popover';
 export { UiProgressComponent } from './progress';
 export { UiRadioComponent } from './radio';
@@ -111,6 +113,7 @@ export const UI_COMPONENTS = [
   UiMenuItemComponent,
   UiOptionComponent,
   UiOptionGroupComponent,
+  UiPaginationComponent,
   UiPopoverComponent,
   UiProgressComponent,
   UiRadioComponent,

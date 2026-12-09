@@ -21,6 +21,7 @@ import type { UiMenuGroup } from '../dist/menu/menu-group.js';
 import type { UiMenuItem } from '../dist/menu/menu-item.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOptionGroup } from '../dist/select/option-group.js';
+import type { UiPagination } from '../dist/pagination/pagination.js';
 import type { UiPopover } from '../dist/popover/popover.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio } from '../dist/radio-group/radio.js';
@@ -308,6 +309,24 @@ declare module 'svelte/elements' {
     'ui-option-group': HTMLAttributes<UiOptionGroup> & {
       /** Group heading and accessible name. Every group needs one. */
       label?: UiOptionGroup['label'] | null;
+    };
+    'ui-pagination': HTMLAttributes<UiPagination> & {
+      /** The current page, from 1. Shown clamped between 1 and the page count (the property keeps
+      what was set, so a page set before `total` arrives still applies). Setting it from code
+      fires no event. */
+      page?: UiPagination['page'] | null;
+      /** Items per page. */
+      'page-size'?: UiPagination['pageSize'] | null;
+      /** The number of items in all pages. 0 shows one empty page. */
+      total?: UiPagination['total'] | null;
+      /** Accessible name of the navigation landmark. Defaults to the translated "Pagination". */
+      label?: UiPagination['label'] | null;
+      /** Every button and the select are disabled, for example while a page loads. */
+      disabled?: UiPagination['disabled'] | null;
+      /** The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code. */
+      'onui-change'?: (
+        event: CustomEvent<PaginationChangeDetail> & { currentTarget: UiPagination },
+      ) => void;
     };
     'ui-popover': HTMLAttributes<UiPopover> & {
       /** Whether the panel is open. Setting it from code opens or closes the panel without moving

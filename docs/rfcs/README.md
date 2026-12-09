@@ -49,3 +49,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0027](0027-ui-toast.md) | `ui-toast`, `ui-toast-region`, `toast()` | accepted |
 | [RFC-0028](0028-ui-tabs.md) | `ui-tabs`, `ui-tab`, `ui-tab-panel` | accepted |
 | [RFC-0029](0029-ui-accordion.md) | `ui-accordion`, `ui-details` | accepted |
+| [RFC-0030](0030-ui-pagination.md) | `ui-pagination` | accepted |

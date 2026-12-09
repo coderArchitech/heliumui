@@ -35,6 +35,11 @@ import type {
   UiMenu,
   MenuSelectDetail,
 } from '../dist/menu/menu.js';
+import type {
+  pageItems,
+  UiPagination,
+  PaginationChangeDetail,
+} from '../dist/pagination/pagination.js';
 import type { OverlayCloseDetail, popoverKeyboard, UiPopover } from '../dist/popover/popover.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio, radioGroupKeyboard, UiRadioGroup } from '../dist/radio-group/radio-group.js';
@@ -795,6 +800,54 @@ firing `ui-open`/`ui-close`. */
   'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
   /** The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
   'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiPaginationProps = {
+  /** The current page, from 1. Shown clamped between 1 and the page count (the property keeps
+what was set, so a page set before `total` arrives still applies). Setting it from code
+fires no event. */
+  page?: UiPagination['page'] | undefined;
+  /** Items per page. */
+  'page-size'?: UiPagination['pageSize'] | undefined;
+  /** Items per page. */
+  pageSize?: UiPagination['pageSize'] | undefined;
+  /** The number of items in all pages. 0 shows one empty page. */
+  total?: UiPagination['total'] | undefined;
+  /** Accessible name of the navigation landmark. Defaults to the translated "Pagination". */
+  label?: UiPagination['label'] | undefined;
+  /** Every button and the select are disabled, for example while a page loads. */
+  disabled?: UiPagination['disabled'] | undefined;
+  /** Page sizes to choose from, for example `[10, 25, 50]`. Empty (the default) shows no select. */
+  pageSizes?: UiPagination['pageSizes'] | undefined;
+
+  /** The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code. */
+  'onui-change'?: ((e: CustomEvent<PaginationChangeDetail>) => void) | undefined;
+};
+
+export type UiPaginationSolidJsProps = {
+  /** The current page, from 1. Shown clamped between 1 and the page count (the property keeps
+what was set, so a page set before `total` arrives still applies). Setting it from code
+fires no event. */
+  'prop:page'?: UiPagination['page'] | undefined;
+  /** Items per page. */
+  'attr:page-size'?: UiPagination['pageSize'] | undefined;
+  /** Items per page. */
+  'prop:pageSize'?: UiPagination['pageSize'] | undefined;
+  /** The number of items in all pages. 0 shows one empty page. */
+  'prop:total'?: UiPagination['total'] | undefined;
+  /** Accessible name of the navigation landmark. Defaults to the translated "Pagination". */
+  'prop:label'?: UiPagination['label'] | undefined;
+  /** Every button and the select are disabled, for example while a page loads. */
+  'prop:disabled'?: UiPagination['disabled'] | undefined;
+  /** Page sizes to choose from, for example `[10, 25, 50]`. Empty (the default) shows no select. */
+  'prop:pageSizes'?: UiPagination['pageSizes'] | undefined;
+  /** The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code. */
+  'on:ui-change'?: ((e: CustomEvent<PaginationChangeDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2405,6 +2458,48 @@ export type CustomElements = {
    * - `open`: The menu is open.
    */
   'ui-menu': Partial<UiMenuProps & BaseProps<UiMenu> & BaseEvents>;
+
+  /**
+   * Moves through a list or table split into pages: previous and next buttons, page numbers,
+   * the range of items shown out of the total, and an optional page-size select. The app loads
+   * the page; the component only asks for it with `ui-change`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `page`: The current page, from 1. Shown clamped between 1 and the page count (the property keeps
+   * what was set, so a page set before `total` arrives still applies). Setting it from code
+   * fires no event.
+   * - `page-size`/`pageSize`: Items per page.
+   * - `total`: The number of items in all pages. 0 shows one empty page.
+   * - `label`: Accessible name of the navigation landmark. Defaults to the translated "Pagination".
+   * - `disabled`: Every button and the select are disabled, for example while a page loads.
+   * - `pageSizes`: Page sizes to choose from, for example `[10, 25, 50]`. Empty (the default) shows no select. (property only)
+   * - `pageCount`: The number of pages, at least 1. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-change`: The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-pagination-current-bg`: Background of the current page button. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The range of items shown ("21–30 of 248"). Not rendered while `total` is 0.
+   * - `body`: The list of page buttons.
+   * - `field`: The page-size label and select. Rendered only with `pageSizes`.
+   * - `control`: The native page-size `<select>`.
+   */
+  'ui-pagination': Partial<UiPaginationProps & BaseProps<UiPagination> & BaseEvents>;
 
   /**
    * A non-modal panel of rich content (filters, details, a short form) that opens from a
@@ -4264,6 +4359,50 @@ export type CustomElementsSolidJs = {
   'ui-menu': Partial<UiMenuProps & UiMenuSolidJsProps & BaseProps<UiMenu> & BaseEvents>;
 
   /**
+   * Moves through a list or table split into pages: previous and next buttons, page numbers,
+   * the range of items shown out of the total, and an optional page-size select. The app loads
+   * the page; the component only asks for it with `ui-change`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `page`: The current page, from 1. Shown clamped between 1 and the page count (the property keeps
+   * what was set, so a page set before `total` arrives still applies). Setting it from code
+   * fires no event.
+   * - `page-size`/`pageSize`: Items per page.
+   * - `total`: The number of items in all pages. 0 shows one empty page.
+   * - `label`: Accessible name of the navigation landmark. Defaults to the translated "Pagination".
+   * - `disabled`: Every button and the select are disabled, for example while a page loads.
+   * - `pageSizes`: Page sizes to choose from, for example `[10, 25, 50]`. Empty (the default) shows no select. (property only)
+   * - `pageCount`: The number of pages, at least 1. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-change`: The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-pagination-current-bg`: Background of the current page button. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The range of items shown ("21–30 of 248"). Not rendered while `total` is 0.
+   * - `body`: The list of page buttons.
+   * - `field`: The page-size label and select. Rendered only with `pageSizes`.
+   * - `control`: The native page-size `<select>`.
+   */
+  'ui-pagination': Partial<
+    UiPaginationProps & UiPaginationSolidJsProps & BaseProps<UiPagination> & BaseEvents
+  >;
+
+  /**
    * A non-modal panel of rich content (filters, details, a short form) that opens from a
    * trigger in the top layer, placed next to it with CSS anchor positioning. A click outside or
    * Escape closes it.
@@ -5332,6 +5471,8 @@ export type CustomCssProperties = {
   '--ui-menu-panel-max-height'?: string | undefined;
   /** Minimum inline size of the menu. Defaults to `10rem`. */
   '--ui-menu-min-width'?: string | undefined;
+  /** Background of the current page button. Defaults to `--ui-color-action-primary-bg`. */
+  '--ui-pagination-current-bg'?: string | undefined;
   /** Maximum inline size of the panel. Defaults to `24rem`. */
   '--ui-popover-max-width'?: string | undefined;
   /** Padding inside the panel. Defaults to `--ui-space-inset-md`. */

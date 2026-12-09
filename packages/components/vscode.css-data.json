@@ -243,6 +243,11 @@
       "values": []
     },
     {
+      "name": "--ui-pagination-current-bg",
+      "description": "Background of the current page button. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
       "name": "--ui-popover-max-width",
       "description": "Maximum inline size of the panel. Defaults to `24rem`.",
       "values": []
@@ -651,6 +656,22 @@
     {
       "name": "::part(panel)",
       "description": "The menu (role `menu`), a popover in the top layer."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The range of items shown (\"21–30 of 248\"). Not rendered while `total` is 0."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The list of page buttons."
+    },
+    {
+      "name": "::part(field)",
+      "description": "The page-size label and select. Rendered only with `pageSizes`."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native page-size `<select>`."
     },
     {
       "name": "::part(panel)",
