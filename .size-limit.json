@@ -59,9 +59,29 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "@heliumui/core/virtualizer (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-virtualizer.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "shared runtime (lit + all core used by components)",
     "path": "packages/components/generated/size/shared.js",
     "limit": "12 kB"
+  },
+  {
+    "name": "ui-accordion (incremental, simple)",
+    "path": "packages/components/dist/accordion/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../details/define.js",
+      "../details/details.js"
+    ],
+    "limit": "1.5 kB"
   },
   {
     "name": "ui-alert (incremental, simple)",
@@ -98,6 +118,12 @@
     "path": "packages/components/dist/checkbox-group/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "4 kB"
+  },
+  {
+    "name": "ui-details (incremental, simple)",
+    "path": "packages/components/dist/details/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
   },
   {
     "name": "ui-dialog (incremental, medium)",
@@ -169,6 +195,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-pagination (incremental, medium)",
+    "path": "packages/components/dist/pagination/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-popover (incremental, medium)",
     "path": "packages/components/dist/popover/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
@@ -207,6 +239,18 @@
   {
     "name": "ui-switch (incremental, medium)",
     "path": "packages/components/dist/switch/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
+    "name": "ui-table (incremental, medium)",
+    "path": "packages/components/dist/table/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
+    "name": "ui-tab + ui-tab-panel + ui-tabs (incremental, medium)",
+    "path": "packages/components/dist/tabs/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "4 kB"
   },
@@ -252,6 +296,12 @@
       "@heliumui/core",
       "../popover/aria-target.js"
     ],
+    "limit": "4 kB"
+  },
+  {
+    "name": "ui-virtual-list (incremental, medium)",
+    "path": "packages/components/dist/virtual-list/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "4 kB"
   },
   {

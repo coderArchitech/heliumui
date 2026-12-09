@@ -1,0 +1,70 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/pagination/pagination.stories';
+
+<Meta of={Stories} />
+
+# Pagination <StatusBadge tag="ui-pagination" /> <SizeBadge tag="ui-pagination" />
+
+Moves through a list or table split into pages: previous and next, page numbers, the range shown out of the total, and an optional page-size select.
+
+## Overview
+
+Use `ui-pagination` under a table or list whose items load a page at a time. The app owns the data: it sets `total`, `page` and `pageSize`, and loads the page `ui-change` asks for.
+
+- `import '@heliumui/ui/pagination'` defines `ui-pagination`.
+- `total` is the item count; `pageSize` (attribute `page-size`) the items per page; `page` the current page, from 1. `pageCount` is derived.
+- Up to 7 pages are all listed; beyond that the first, the last, the current page and its neighbours, with gaps ("…").
+- `pageSizes` (a property, for example `[10, 25, 50]`) adds a "Rows per page" select. Picking a size keeps the first item of the current page in view.
+- `ui-change` fires when the user asks for a page or size, with `detail.page` and `detail.pageSize`; it is cancelable (keep the current page while data loads, then set `page` yourself). Setting `page` from code fires nothing; a `page` past the end shows the last page.
+- `disabled` disables every button, for example while a page loads.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.FewPages} />
+
+<Canvas of={Stories.WithPageSizes} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.Empty} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-pagination" />
+
+Bind `page`, `pageSize` and `total`, and listen to `ui-change`: React `onUiChange` on `Pagination`, Angular `(uiChange)`, Vue `@ui-change`. Arrays go in as properties (`pageSizes` in React and Angular, `:page-sizes.prop` or `.pageSizes` in Vue and plain HTML).
+
+## API
+
+<ApiTables tag="ui-pagination" />
+
+## Accessibility
+
+- **Role:** a `navigation` landmark named "Pagination" (translation key `pagination`), or by `label` when a page has more than one.
+- **Buttons:** native buttons in a list. Page buttons are named "Page 3" (`goToPage`), so the name contains the visible number; the current one has `aria-current="page"`. Previous and next are named by `previousPage` and `nextPage` and stay focusable at the ends with `aria-disabled`, so focus is not lost. Gaps are hidden from assistive technology.
+- **Range and select:** the range text uses `itemRange` and `Intl` number formatting; the select is labelled by `rowsPerPage`.
+- **Keyboard:** Tab and Shift+Tab move between the buttons and the select; Enter or Space activates.
+- **Screen readers:** the range is not a live region; when a new page loads, move focus or announce the change in the app if the content changes far from the pagination.
+
+## Do and don't
+
+- **Do** put the pagination right after the content it pages.
+- **Do** cancel `ui-change` while you cannot load, or set `disabled`.
+- **Don't** use pagination for a few items: show them all.
+- **Don't** page very long, scrolled lists; use a virtual list.
+
+## Related components
+
+- `ui-table`: the table it usually pages.
+- `ui-virtual-list`: long lists without pages.
+
+## Changelog
+
+Added in 0.1.0 (experimental): page buttons with gaps, previous and next, range text, optional page-size select, cancelable `ui-change`, translated strings and numbers, RTL.

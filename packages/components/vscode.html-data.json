@@ -3,6 +3,18 @@
   "version": 1.1,
   "tags": [
     {
+      "name": "ui-accordion",
+      "description": "A stack of `ui-details` items, separated by lines. By default opening one closes the others;\n`multiple` lets several stay open. The arrow keys move between the summaries.\n---\n\n\n### **Slots:**\n - _default_ - The `ui-details` items.\n\n### **CSS Properties:**\n - **--ui-accordion-border-color** - Colour of the lines between and around the items. Defaults to `--ui-color-border-subtle`. _(default: undefined)_",
+      "attributes": [
+        {
+          "name": "multiple",
+          "description": "Several items may be open at once. Without it, opening an item closes the others.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-alert",
       "description": "A message about the page or a task: information, a success, a warning or an error, with an\noptional title, actions and dismiss button. Errors and warnings are announced at once\n(`role=\"alert\"`); information and success politely (`role=\"status\"`).\n\nA dismissed alert hides itself (the `hidden` attribute); the app can cancel that, or remove\nthe alert, from `ui-close`.\n---\n\n\n### **Events:**\n - **ui-close** - The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code.\n\n### **Slots:**\n - _default_ - The message.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **icon** - Replaces the status icon.\n- **actions** - Buttons or links that act on the message, shown below it.\n\n### **CSS Properties:**\n - **--ui-alert-bg** - Background. Defaults to `--ui-color-feedback-<variant>-bg`. _(default: undefined)_\n- **--ui-alert-color** - Text and icon colour. Defaults to `--ui-color-feedback-<variant>-fg`. _(default: undefined)_\n- **--ui-alert-border-color** - Border colour. Defaults to `--ui-color-feedback-<variant>-border`. _(default: undefined)_\n- **--ui-alert-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n- **--ui-alert-padding** - Space inside the alert. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the status icon.\n- **label** - Wrapper around the title. Hidden when there is none.\n- **message** - Wrapper around the message.\n- **actions** - Wrapper around the actions. Hidden when empty.\n- **control** - The dismiss `<button>`. Rendered only with `dismissible`.",
       "attributes": [
@@ -329,6 +341,28 @@
         {
           "name": "readonly",
           "description": "The value cannot be edited. Read-only controls are not validated.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-details",
+      "description": "A disclosure: a summary line that shows or hides more content below it. Built on the native\n`<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`.\n---\n\n\n### **Events:**\n - **ui-open** - The user opened it (click, Enter or Space on the summary). Cancelable: `preventDefault()` keeps it closed. Not fired when `open` is set from code.\n- **ui-close** - The user closed it. Cancelable: `preventDefault()` keeps it open. Not fired when `open` is set from code, or when a `ui-accordion` closes it because another item opened.\n\n### **Slots:**\n - _default_ - The content shown when open.\n- **label** - Rich summary content. Use the `label` attribute for plain text.\n- **suffix** - Content at the end of the summary line, such as a badge.\n\n### **CSS Properties:**\n - **--ui-details-padding** - Space inside the summary and the content. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **header** - The native `<summary>`, the button that opens and closes it.\n- **label** - The summary text.\n- **icon** - The chevron, which turns when open.\n- **body** - The box around the content.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "The summary text, and the accessible name of the summary button. The `label` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "open",
+          "description": "Whether the content is shown. Setting it from code fires no event.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "The summary cannot be toggled; it stays focusable and reports `aria-disabled`.",
           "values": []
         }
       ],
@@ -751,6 +785,38 @@
       "references": []
     },
     {
+      "name": "ui-pagination",
+      "description": "Moves through a list or table split into pages: previous and next buttons, page numbers,\nthe range of items shown out of the total, and an optional page-size select. The app loads\nthe page; the component only asks for it with `ui-change`.\n---\n\n\n### **Events:**\n - **ui-change** - The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code.\n\n### **CSS Properties:**\n - **--ui-pagination-current-bg** - Background of the current page button. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The range of items shown (\"21–30 of 248\"). Not rendered while `total` is 0.\n- **body** - The list of page buttons.\n- **field** - The page-size label and select. Rendered only with `pageSizes`.\n- **control** - The native page-size `<select>`.",
+      "attributes": [
+        {
+          "name": "page",
+          "description": "The current page, from 1. Shown clamped between 1 and the page count (the property keeps\nwhat was set, so a page set before `total` arrives still applies). Setting it from code\nfires no event.",
+          "values": []
+        },
+        {
+          "name": "page-size",
+          "description": "Items per page.",
+          "values": []
+        },
+        {
+          "name": "total",
+          "description": "The number of items in all pages. 0 shows one empty page.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "Accessible name of the navigation landmark. Defaults to the translated \"Pagination\".",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Every button and the select are disabled, for example while a page loads.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-popover",
       "description": "A non-modal panel of rich content (filters, details, a short form) that opens from a\ntrigger in the top layer, placed next to it with CSS anchor positioning. A click outside or\nEscape closes it.\n\nPut the trigger, usually a button, in the `trigger` slot; the popover opens and closes when\nit is clicked and keeps its `aria-expanded` up to date.\n---\n\n\n### **Events:**\n - **ui-open** - The user opened the panel from the trigger. Not fired when `open` is set from code.\n- **ui-close** - The panel closed after a user action. `detail.source` is `trigger` (the trigger was activated again), `escape` (Escape with focus in the popover) or `light-dismiss` (a click outside, or Escape elsewhere). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the panel. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the panel. Fires no event.\n- **toggle(): _void_** - Opens or closes the panel. Fires no event.\n\n### **Slots:**\n - _default_ - The panel content.\n- **trigger** - The element that opens and closes the panel, usually a button.\n- **label** - A visible heading at the top of the panel, which also names it. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-popover-max-width** - Maximum inline size of the panel. Defaults to `24rem`. _(default: undefined)_\n- **--ui-popover-padding** - Padding inside the panel. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n- **--ui-popover-bg** - Panel background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n- **--ui-popover-radius** - Panel corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The panel (role `dialog`), a popover in the top layer.\n- **label** - The heading. Not rendered when the `label` slot is empty.",
       "attributes": [
@@ -1155,6 +1221,125 @@
       "references": []
     },
     {
+      "name": "ui-table",
+      "description": "A styled, semantic data table for up to a few hundred rows: rendered from `columns` and\n`rows`, with sortable headers, row selection, a header that stays in view while the table\nscrolls, and row height from the density tokens. Use `ui-data-grid` for large or editable\ndata.\n---\n\n\n### **Events:**\n - **ui-sort-change** - The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code.\n- **ui-selection-change** - The user selected or cleared rows (a row's control or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.\n\n### **Slots:**\n - **label** - A visible caption. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-table-max-height** - Block size after which the table scrolls under its header. Defaults to `none`. _(default: undefined)_\n- **--ui-table-header-bg** - Header background. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-table-row-selected-bg** - Background of selected rows. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-table-row-selected-color** - Text colour of selected rows. Defaults to `--ui-color-selection-fg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The caption. Not rendered without the `label` slot.\n- **body** - The scroll container around the table.\n- **header** - The header row.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Accessible name of the table, not shown. The `label` slot shows a caption instead.",
+          "values": []
+        },
+        {
+          "name": "selection",
+          "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+          "values": [
+            {
+              "name": "none"
+            },
+            {
+              "name": "single"
+            },
+            {
+              "name": "multiple"
+            }
+          ]
+        },
+        {
+          "name": "sort-column",
+          "description": "The `id` of the column the rows are sorted by. Empty: the order of `rows`.",
+          "values": []
+        },
+        {
+          "name": "sort-direction",
+          "description": "The sort order of `sortColumn`.",
+          "values": [
+            {
+              "name": "ascending"
+            },
+            {
+              "name": "descending"
+            }
+          ]
+        },
+        {
+          "name": "manual-sort",
+          "description": "The app sorts `rows` itself (on the server, say): the headers show the sort and fire\n`ui-sort-change`, but the table keeps the order of `rows`.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-tab-panel",
+      "description": "The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is\nselected and hides it otherwise. A `<template>` child is a lazy panel: its content is added\nto the panel the first time the panel is shown.\n---\n\n\n### **Slots:**\n - _default_ - The panel content, or a `<template>` with it for a lazy panel.\n\n### **CSS Properties:**\n - **--ui-tab-panel-padding** - Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis. _(default: undefined)_",
+      "attributes": [
+        {
+          "name": "value",
+          "description": "Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-tab",
+      "description": "One tab of a `ui-tabs`. The tabs element selects it, moves focus to it with the arrow keys\nand shows its panel; the tab fires no events itself.\n---\n\n\n### **Slots:**\n - _default_ - The tab's label.\n- **prefix** - An icon before the label.\n- **suffix** - Content after the label, such as a count badge.\n\n### **CSS Properties:**\n - **--ui-tab-indicator-color** - Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label.",
+      "attributes": [
+        {
+          "name": "value",
+          "description": "Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the\n`ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its\nposition and is identified by its index (`'0'`, `'1'`, …).",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "The tab cannot be selected; the arrow keys skip it.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-tabs",
+      "description": "Layers of related content in one place, one layer at a time: a strip of `ui-tab` elements\nand the `ui-tab-panel` of the selected tab. Arrow keys move between the tabs; a strip that\ndoes not fit scrolls, with scroll buttons for pointer users.\n---\n\n\n### **Events:**\n - **ui-change** - The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the selected tab.\n\n### **Slots:**\n - _default_ - The `ui-tab-panel` elements, in the order of their tabs.\n- **tab** - The `ui-tab` elements. A `ui-tab` puts itself in this slot when it has no `slot` attribute.\n- **label** - A visible label for the tab list. Use the `label` attribute for one that is not shown.\n\n### **CSS Properties:**\n - **--ui-tabs-border-color** - Colour of the line under the tab strip. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **header** - The tab strip: the tab list and its scroll buttons.\n- **body** - The box around the panels.",
+      "attributes": [
+        {
+          "name": "value",
+          "description": "The selected tab's `value` (its index as a string when it has none). Empty or unknown\nvalues select the first enabled tab and are replaced with its value. Setting it from code\nfires no event.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "Accessible name of the tab list, not shown. The `label` slot shows a visible one instead.",
+          "values": []
+        },
+        {
+          "name": "activation",
+          "description": "`automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space.",
+          "values": [
+            {
+              "name": "automatic"
+            },
+            {
+              "name": "manual"
+            }
+          ]
+        },
+        {
+          "name": "orientation",
+          "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
+          "values": [
+            {
+              "name": "vertical"
+            },
+            {
+              "name": "horizontal"
+            }
+          ]
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-tag",
       "description": "A compact label for a keyword, filter or chosen value. `removable` adds a remove button;\n`selectable` makes the tag a toggle button (a filter chip).\n\nThe tag does not remove itself: `ui-remove` tells the app, which removes it from its data\nand moves focus to a sensible place (the next tag, or the input that adds tags).\n---\n\n\n### **Events:**\n - **ui-remove** - The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code.\n- **ui-change** - The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code.\n\n### **Slots:**\n - _default_ - The tag text. It also names the remove button (\"Remove Design\" for a tag \"Design\").\n\n### **CSS Properties:**\n - **--ui-tag-bg** - Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-tag-color** - Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. _(default: undefined)_\n- **--ui-tag-border-color** - Border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-tag-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native toggle `<button>`. Rendered only with `selectable`.\n- **label** - Wrapper around the text. Rendered only without `selectable`.\n- **icon** - The remove `<button>`. Rendered only with `removable`.",
       "attributes": [
@@ -1427,6 +1612,23 @@
         {
           "name": "open",
           "description": "Whether the tooltip is shown. Setting it from code shows or hides it without firing\n`ui-open`/`ui-close`.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-virtual-list",
+      "description": "A scrolling list of any length that renders only the items in view (TDD §19): every item\nhas the same block size, from `item-size` or the density's row height. Items come from the\n`items` property and are drawn by `renderItem`.\n---\n\n\n### **Methods:**\n - **scrollToIndex(index: _number_, align: _'start' | 'nearest'_): _void_** - Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`).\n\n### **Slots:**\n - **label** - A visible label. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-virtual-list-height** - Block size of the list. Defaults to `20rem`. _(default: undefined)_\n- **--ui-virtual-list-item-padding** - Inline padding of each item. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **body** - The scroll container, the element with `role=\"list\"`.",
+      "attributes": [
+        {
+          "name": "item-size",
+          "description": "Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`).",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
           "values": []
         }
       ],

@@ -7,6 +7,47 @@
     "html": {
       "elements": [
         {
+          "name": "ui-accordion",
+          "description": "A stack of `ui-details` items, separated by lines. By default opening one closes the others;\n`multiple` lets several stay open. The arrow keys move between the summaries.\n\n---\n\n\n### **Slots:**\n - _default_ - The `ui-details` items.\n\n### **CSS Properties:**\n - **--ui-accordion-border-color** - Colour of the lines between and around the items. Defaults to `--ui-color-border-subtle`. _(default: undefined)_",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "multiple",
+              "description": "Several items may be open at once. Without it, opening an item closes the others.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-details` items."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "multiple",
+                "description": "Several items may be open at once. Without it, opening an item closes the others.",
+                "type": "boolean"
+              },
+              {
+                "name": "items",
+                "description": "The `ui-details` children, in order.",
+                "type": "UiDetails[]"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiAccordion",
+            "module": "@heliumui/ui/accordion"
+          }
+        },
+        {
           "name": "ui-alert",
           "description": "A message about the page or a task: information, a success, a warning or an error, with an\noptional title, actions and dismiss button. Errors and warnings are announced at once\n(`role=\"alert\"`); information and success politely (`role=\"status\"`).\n\nA dismissed alert hides itself (the `hidden` attribute); the app can cancel that, or remove\nthe alert, from `ui-close`.\n\n---\n\n\n### **Events:**\n - **ui-close** - The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code.\n\n### **Slots:**\n - _default_ - The message.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **icon** - Replaces the status icon.\n- **actions** - Buttons or links that act on the message, shown below it.\n\n### **CSS Properties:**\n - **--ui-alert-bg** - Background. Defaults to `--ui-color-feedback-<variant>-bg`. _(default: undefined)_\n- **--ui-alert-color** - Text and icon colour. Defaults to `--ui-color-feedback-<variant>-fg`. _(default: undefined)_\n- **--ui-alert-border-color** - Border colour. Defaults to `--ui-color-feedback-<variant>-border`. _(default: undefined)_\n- **--ui-alert-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n- **--ui-alert-padding** - Space inside the alert. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the status icon.\n- **label** - Wrapper around the title. Hidden when there is none.\n- **message** - Wrapper around the message.\n- **actions** - Wrapper around the actions. Hidden when empty.\n- **control** - The dismiss `<button>`. Rendered only with `dismissible`.",
           "doc-url": "",
@@ -779,6 +820,98 @@
           "source": {
             "symbol": "UiCheckbox",
             "module": "@heliumui/ui/checkbox"
+          }
+        },
+        {
+          "name": "ui-details",
+          "description": "A disclosure: a summary line that shows or hides more content below it. Built on the native\n`<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`.\n\n---\n\n\n### **Events:**\n - **ui-open** - The user opened it (click, Enter or Space on the summary). Cancelable: `preventDefault()` keeps it closed. Not fired when `open` is set from code.\n- **ui-close** - The user closed it. Cancelable: `preventDefault()` keeps it open. Not fired when `open` is set from code, or when a `ui-accordion` closes it because another item opened.\n\n### **Slots:**\n - _default_ - The content shown when open.\n- **label** - Rich summary content. Use the `label` attribute for plain text.\n- **suffix** - Content at the end of the summary line, such as a badge.\n\n### **CSS Properties:**\n - **--ui-details-padding** - Space inside the summary and the content. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **header** - The native `<summary>`, the button that opens and closes it.\n- **label** - The summary text.\n- **icon** - The chevron, which turns when open.\n- **body** - The box around the content.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "The summary text, and the accessible name of the summary button. The `label` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Whether the content is shown. Setting it from code fires no event.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "The summary cannot be toggled; it stays focusable and reports `aria-disabled`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The content shown when open."
+            },
+            {
+              "name": "label",
+              "description": "Rich summary content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "suffix",
+              "description": "Content at the end of the summary line, such as a badge."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-open",
+              "type": "CustomEvent<void>",
+              "description": "The user opened it (click, Enter or Space on the summary). Cancelable: `preventDefault()` keeps it closed. Not fired when `open` is set from code."
+            },
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<void>",
+              "description": "The user closed it. Cancelable: `preventDefault()` keeps it open. Not fired when `open` is set from code, or when a `ui-accordion` closes it because another item opened."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "The summary text, and the accessible name of the summary button. The `label` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "open",
+                "description": "Whether the content is shown. Setting it from code fires no event.",
+                "type": "boolean"
+              },
+              {
+                "name": "disabled",
+                "description": "The summary cannot be toggled; it stays focusable and reports `aria-disabled`.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-open",
+                "type": "CustomEvent<void>",
+                "description": "The user opened it (click, Enter or Space on the summary). Cancelable: `preventDefault()` keeps it closed. Not fired when `open` is set from code."
+              },
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<void>",
+                "description": "The user closed it. Cancelable: `preventDefault()` keeps it open. Not fired when `open` is set from code, or when a `ui-accordion` closes it because another item opened."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiDetails",
+            "module": "@heliumui/ui/details"
           }
         },
         {
@@ -1780,6 +1913,110 @@
           "source": {
             "symbol": "UiMenu",
             "module": "@heliumui/ui/menu"
+          }
+        },
+        {
+          "name": "ui-pagination",
+          "description": "Moves through a list or table split into pages: previous and next buttons, page numbers,\nthe range of items shown out of the total, and an optional page-size select. The app loads\nthe page; the component only asks for it with `ui-change`.\n\n---\n\n\n### **Events:**\n - **ui-change** - The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code.\n\n### **CSS Properties:**\n - **--ui-pagination-current-bg** - Background of the current page button. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The range of items shown (\"21–30 of 248\"). Not rendered while `total` is 0.\n- **body** - The list of page buttons.\n- **field** - The page-size label and select. Rendered only with `pageSizes`.\n- **control** - The native page-size `<select>`.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "page",
+              "description": "The current page, from 1. Shown clamped between 1 and the page count (the property keeps\nwhat was set, so a page set before `total` arrives still applies). Setting it from code\nfires no event.",
+              "value": {
+                "type": "number",
+                "default": "1"
+              }
+            },
+            {
+              "name": "page-size",
+              "description": "Items per page.",
+              "value": {
+                "type": "number",
+                "default": "10"
+              }
+            },
+            {
+              "name": "total",
+              "description": "The number of items in all pages. 0 shows one empty page.",
+              "value": {
+                "type": "number",
+                "default": "0"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Accessible name of the navigation landmark. Defaults to the translated \"Pagination\".",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Every button and the select are disabled, for example while a page loads.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-change",
+              "type": "CustomEvent<PaginationChangeDetail>",
+              "description": "The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "page",
+                "description": "The current page, from 1. Shown clamped between 1 and the page count (the property keeps\nwhat was set, so a page set before `total` arrives still applies). Setting it from code\nfires no event.",
+                "type": "number"
+              },
+              {
+                "name": "pageSize",
+                "description": "Items per page.",
+                "type": "number"
+              },
+              {
+                "name": "total",
+                "description": "The number of items in all pages. 0 shows one empty page.",
+                "type": "number"
+              },
+              {
+                "name": "pageSizes",
+                "description": "Page sizes to choose from, for example `[10, 25, 50]`. Empty (the default) shows no select.",
+                "type": "number[]"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the navigation landmark. Defaults to the translated \"Pagination\".",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Every button and the select are disabled, for example while a page loads.",
+                "type": "boolean"
+              },
+              {
+                "name": "pageCount",
+                "description": "The number of pages, at least 1.",
+                "type": "number"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-change",
+                "type": "CustomEvent<PaginationChangeDetail>",
+                "description": "The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiPagination",
+            "module": "@heliumui/ui/pagination"
           }
         },
         {
@@ -2849,6 +3086,339 @@
           }
         },
         {
+          "name": "ui-table",
+          "description": "A styled, semantic data table for up to a few hundred rows: rendered from `columns` and\n`rows`, with sortable headers, row selection, a header that stays in view while the table\nscrolls, and row height from the density tokens. Use `ui-data-grid` for large or editable\ndata.\n\n---\n\n\n### **Events:**\n - **ui-sort-change** - The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code.\n- **ui-selection-change** - The user selected or cleared rows (a row's control or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.\n\n### **Slots:**\n - **label** - A visible caption. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-table-max-height** - Block size after which the table scrolls under its header. Defaults to `none`. _(default: undefined)_\n- **--ui-table-header-bg** - Header background. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-table-row-selected-bg** - Background of selected rows. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-table-row-selected-color** - Text colour of selected rows. Defaults to `--ui-color-selection-fg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The caption. Not rendered without the `label` slot.\n- **body** - The scroll container around the table.\n- **header** - The header row.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Accessible name of the table, not shown. The `label` slot shows a caption instead.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "selection",
+              "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+              "value": {
+                "type": "'none' | 'single' | 'multiple'",
+                "default": "'none'"
+              }
+            },
+            {
+              "name": "sort-column",
+              "description": "The `id` of the column the rows are sorted by. Empty: the order of `rows`.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "sort-direction",
+              "description": "The sort order of `sortColumn`.",
+              "value": {
+                "type": "'ascending' | 'descending'",
+                "default": "'ascending'"
+              }
+            },
+            {
+              "name": "manual-sort",
+              "description": "The app sorts `rows` itself (on the server, say): the headers show the sort and fire\n`ui-sort-change`, but the table keeps the order of `rows`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "A visible caption. Use the `label` attribute for a name that is not shown."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-sort-change",
+              "type": "CustomEvent<TableSortChangeDetail>",
+              "description": "The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code."
+            },
+            {
+              "name": "ui-selection-change",
+              "type": "CustomEvent<TableSelectionChangeDetail>",
+              "description": "The user selected or cleared rows (a row's control or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "columns",
+                "description": "The columns, in order.",
+                "type": "TableColumn[]"
+              },
+              {
+                "name": "rows",
+                "description": "The data, one object per row.",
+                "type": "TableRow[]"
+              },
+              {
+                "name": "rowKey",
+                "description": "The key of a row, for `selected`. Default: its `id` property, else its index in `rows`.",
+                "type": "(row: TableRow, index: number) => string"
+              },
+              {
+                "name": "selected",
+                "description": "The keys of the selected rows.",
+                "type": "string[]"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the table, not shown. The `label` slot shows a caption instead.",
+                "type": "string"
+              },
+              {
+                "name": "selection",
+                "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+                "type": "'none' | 'single' | 'multiple'"
+              },
+              {
+                "name": "sortColumn",
+                "description": "The `id` of the column the rows are sorted by. Empty: the order of `rows`.",
+                "type": "string"
+              },
+              {
+                "name": "sortDirection",
+                "description": "The sort order of `sortColumn`.",
+                "type": "'ascending' | 'descending'"
+              },
+              {
+                "name": "manualSort",
+                "description": "The app sorts `rows` itself (on the server, say): the headers show the sort and fire\n`ui-sort-change`, but the table keeps the order of `rows`.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-sort-change",
+                "type": "CustomEvent<TableSortChangeDetail>",
+                "description": "The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code."
+              },
+              {
+                "name": "ui-selection-change",
+                "type": "CustomEvent<TableSelectionChangeDetail>",
+                "description": "The user selected or cleared rows (a row's control or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiTable",
+            "module": "@heliumui/ui/table"
+          }
+        },
+        {
+          "name": "ui-tab-panel",
+          "description": "The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is\nselected and hides it otherwise. A `<template>` child is a lazy panel: its content is added\nto the panel the first time the panel is shown.\n\n---\n\n\n### **Slots:**\n - _default_ - The panel content, or a `<template>` with it for a lazy panel.\n\n### **CSS Properties:**\n - **--ui-tab-panel-padding** - Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis. _(default: undefined)_",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The panel content, or a `<template>` with it for a lazy panel."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position.",
+                "type": "string"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiTabPanel",
+            "module": "@heliumui/ui/tabs"
+          }
+        },
+        {
+          "name": "ui-tab",
+          "description": "One tab of a `ui-tabs`. The tabs element selects it, moves focus to it with the arrow keys\nand shows its panel; the tab fires no events itself.\n\n---\n\n\n### **Slots:**\n - _default_ - The tab's label.\n- **prefix** - An icon before the label.\n- **suffix** - Content after the label, such as a count badge.\n\n### **CSS Properties:**\n - **--ui-tab-indicator-color** - Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the\n`ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its\nposition and is identified by its index (`'0'`, `'1'`, …).",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "The tab cannot be selected; the arrow keys skip it.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The tab's label."
+            },
+            {
+              "name": "prefix",
+              "description": "An icon before the label."
+            },
+            {
+              "name": "suffix",
+              "description": "Content after the label, such as a count badge."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the\n`ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its\nposition and is identified by its index (`'0'`, `'1'`, …).",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "The tab cannot be selected; the arrow keys skip it.",
+                "type": "boolean"
+              },
+              {
+                "name": "selected",
+                "description": "Whether the tab is selected. The tabs element sets it from its `value`; set that to change it.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiTab",
+            "module": "@heliumui/ui/tabs"
+          }
+        },
+        {
+          "name": "ui-tabs",
+          "description": "Layers of related content in one place, one layer at a time: a strip of `ui-tab` elements\nand the `ui-tab-panel` of the selected tab. Arrow keys move between the tabs; a strip that\ndoes not fit scrolls, with scroll buttons for pointer users.\n\n---\n\n\n### **Events:**\n - **ui-change** - The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the selected tab.\n\n### **Slots:**\n - _default_ - The `ui-tab-panel` elements, in the order of their tabs.\n- **tab** - The `ui-tab` elements. A `ui-tab` puts itself in this slot when it has no `slot` attribute.\n- **label** - A visible label for the tab list. Use the `label` attribute for one that is not shown.\n\n### **CSS Properties:**\n - **--ui-tabs-border-color** - Colour of the line under the tab strip. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **header** - The tab strip: the tab list and its scroll buttons.\n- **body** - The box around the panels.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "The selected tab's `value` (its index as a string when it has none). Empty or unknown\nvalues select the first enabled tab and are replaced with its value. Setting it from code\nfires no event.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Accessible name of the tab list, not shown. The `label` slot shows a visible one instead.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "activation",
+              "description": "`automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space.",
+              "value": {
+                "type": "'automatic' | 'manual'",
+                "default": "'automatic'"
+              }
+            },
+            {
+              "name": "orientation",
+              "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
+              "value": {
+                "type": "'vertical' | 'horizontal'",
+                "default": "'horizontal'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-tab-panel` elements, in the order of their tabs."
+            },
+            {
+              "name": "tab",
+              "description": "The `ui-tab` elements. A `ui-tab` puts itself in this slot when it has no `slot` attribute."
+            },
+            {
+              "name": "label",
+              "description": "A visible label for the tab list. Use the `label` attribute for one that is not shown."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-change",
+              "type": "CustomEvent<TabsChangeDetail>",
+              "description": "The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "The selected tab's `value` (its index as a string when it has none). Empty or unknown\nvalues select the first enabled tab and are replaced with its value. Setting it from code\nfires no event.",
+                "type": "string"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the tab list, not shown. The `label` slot shows a visible one instead.",
+                "type": "string"
+              },
+              {
+                "name": "activation",
+                "description": "`automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space.",
+                "type": "'automatic' | 'manual'"
+              },
+              {
+                "name": "orientation",
+                "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
+                "type": "'vertical' | 'horizontal'"
+              },
+              {
+                "name": "tabs",
+                "description": "The `ui-tab` children, in order.",
+                "type": "UiTab[]"
+              },
+              {
+                "name": "panels",
+                "description": "The `ui-tab-panel` children, in order.",
+                "type": "UiTabPanel[]"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-change",
+                "type": "CustomEvent<TabsChangeDetail>",
+                "description": "The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiTabs",
+            "module": "@heliumui/ui/tabs"
+          }
+        },
+        {
           "name": "ui-tag",
           "description": "A compact label for a keyword, filter or chosen value. `removable` adds a remove button;\n`selectable` makes the tag a toggle button (a filter chip).\n\nThe tag does not remove itself: `ui-remove` tells the app, which removes it from its data\nand moves focus to a sensible place (the next tag, or the input that adds tags).\n\n---\n\n\n### **Events:**\n - **ui-remove** - The user pressed the remove button, Delete or Backspace. The app removes the tag. Not fired from code.\n- **ui-change** - The user toggled a selectable tag; `detail.selected` is the new state. Cancelable: `preventDefault()` keeps the old state. Not fired from code.\n\n### **Slots:**\n - _default_ - The tag text. It also names the remove button (\"Remove Design\" for a tag \"Design\").\n\n### **CSS Properties:**\n - **--ui-tag-bg** - Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-tag-color** - Text colour. Defaults to `--ui-color-text-default`; selected: `--ui-color-selection-fg`. _(default: undefined)_\n- **--ui-tag-border-color** - Border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-tag-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native toggle `<button>`. Rendered only with `selectable`.\n- **label** - Wrapper around the text. Rendered only without `selectable`.\n- **icon** - The remove `<button>`. Rendered only with `removable`.",
           "doc-url": "",
@@ -3523,6 +4093,65 @@
           }
         },
         {
+          "name": "ui-virtual-list",
+          "description": "A scrolling list of any length that renders only the items in view (TDD §19): every item\nhas the same block size, from `item-size` or the density's row height. Items come from the\n`items` property and are drawn by `renderItem`.\n\n---\n\n\n### **Methods:**\n - **scrollToIndex(index: _number_, align: _'start' | 'nearest'_): _void_** - Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`).\n\n### **Slots:**\n - **label** - A visible label. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-virtual-list-height** - Block size of the list. Defaults to `20rem`. _(default: undefined)_\n- **--ui-virtual-list-item-padding** - Inline padding of each item. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **body** - The scroll container, the element with `role=\"list\"`.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "item-size",
+              "description": "Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`).",
+              "value": {
+                "type": "number",
+                "default": "0"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "A visible label. Use the `label` attribute for a name that is not shown."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "items",
+                "description": "The data, one entry per item.",
+                "type": "T[]"
+              },
+              {
+                "name": "renderItem",
+                "description": "Draws an item. Default: the item as text.",
+                "type": "{  }"
+              },
+              {
+                "name": "itemSize",
+                "description": "Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`).",
+                "type": "number"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+                "type": "string"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiVirtualList",
+            "module": "@heliumui/ui/virtual-list"
+          }
+        },
+        {
           "name": "ui-visually-hidden",
           "description": "Hides its content visually but keeps it for screen readers: extra context such as\n\"(opens in a new tab)\", the name of an icon-only control, or a table caption that sighted\nusers get from the layout.\n\nContent that receives focus, such as a skip link, becomes visible while it has focus, so\nkeyboard users can see where they are.\n\n---\n\n\n### **Slots:**\n - _default_ - The content for screen readers.",
           "doc-url": "",
@@ -3547,6 +4176,10 @@
     },
     "css": {
       "properties": [
+        {
+          "name": "--ui-accordion-border-color",
+          "description": "Colour of the lines between and around the items. Defaults to `--ui-color-border-subtle`."
+        },
         {
           "name": "--ui-alert-bg",
           "description": "Background. Defaults to `--ui-color-feedback-<variant>-bg`."
@@ -3652,6 +4285,10 @@
           "description": "Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`."
         },
         {
+          "name": "--ui-details-padding",
+          "description": "Space inside the summary and the content. Defaults to `--ui-space-3`."
+        },
+        {
           "name": "--ui-dialog-width",
           "description": "Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport."
         },
@@ -3730,6 +4367,10 @@
         {
           "name": "--ui-menu-min-width",
           "description": "Minimum inline size of the menu. Defaults to `10rem`."
+        },
+        {
+          "name": "--ui-pagination-current-bg",
+          "description": "Background of the current page button. Defaults to `--ui-color-action-primary-bg`."
         },
         {
           "name": "--ui-popover-max-width",
@@ -3820,6 +4461,34 @@
           "description": "Track colour when on. Defaults to `--ui-color-action-primary-bg`."
         },
         {
+          "name": "--ui-table-max-height",
+          "description": "Block size after which the table scrolls under its header. Defaults to `none`."
+        },
+        {
+          "name": "--ui-table-header-bg",
+          "description": "Header background. Defaults to `--ui-color-surface-sunken`."
+        },
+        {
+          "name": "--ui-table-row-selected-bg",
+          "description": "Background of selected rows. Defaults to `--ui-color-selection-bg`."
+        },
+        {
+          "name": "--ui-table-row-selected-color",
+          "description": "Text colour of selected rows. Defaults to `--ui-color-selection-fg`."
+        },
+        {
+          "name": "--ui-tab-panel-padding",
+          "description": "Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis."
+        },
+        {
+          "name": "--ui-tab-indicator-color",
+          "description": "Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
+          "name": "--ui-tabs-border-color",
+          "description": "Colour of the line under the tab strip. Defaults to `--ui-color-border-subtle`."
+        },
+        {
           "name": "--ui-tag-bg",
           "description": "Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`."
         },
@@ -3878,6 +4547,14 @@
         {
           "name": "--ui-tooltip-radius",
           "description": "Corner radius. Defaults to `--ui-radius-sm`."
+        },
+        {
+          "name": "--ui-virtual-list-height",
+          "description": "Block size of the list. Defaults to `20rem`."
+        },
+        {
+          "name": "--ui-virtual-list-item-padding",
+          "description": "Inline padding of each item. Defaults to `--ui-space-3`."
         }
       ],
       "pseudo-elements": [
@@ -3968,6 +4645,22 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(header)",
+          "description": "The native `<summary>`, the button that opens and closes it."
+        },
+        {
+          "name": "part(label)",
+          "description": "The summary text."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The chevron, which turns when open."
+        },
+        {
+          "name": "part(body)",
+          "description": "The box around the content."
         },
         {
           "name": "part(panel)",
@@ -4074,6 +4767,22 @@
           "description": "The menu (role `menu`), a popover in the top layer."
         },
         {
+          "name": "part(label)",
+          "description": "The range of items shown (\"21–30 of 248\"). Not rendered while `total` is 0."
+        },
+        {
+          "name": "part(body)",
+          "description": "The list of page buttons."
+        },
+        {
+          "name": "part(field)",
+          "description": "The page-size label and select. Rendered only with `pageSizes`."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native page-size `<select>`."
+        },
+        {
           "name": "part(panel)",
           "description": "The panel (role `dialog`), a popover in the top layer."
         },
@@ -4174,6 +4883,34 @@
           "description": "The validation message, a polite live region."
         },
         {
+          "name": "part(label)",
+          "description": "The caption. Not rendered without the `label` slot."
+        },
+        {
+          "name": "part(body)",
+          "description": "The scroll container around the table."
+        },
+        {
+          "name": "part(header)",
+          "description": "The header row."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the label."
+        },
+        {
+          "name": "part(label)",
+          "description": "The visible label. Not rendered without the `label` slot."
+        },
+        {
+          "name": "part(header)",
+          "description": "The tab strip: the tab list and its scroll buttons."
+        },
+        {
+          "name": "part(body)",
+          "description": "The box around the panels."
+        },
+        {
           "name": "part(control)",
           "description": "The native toggle `<button>`. Rendered only with `selectable`."
         },
@@ -4228,6 +4965,14 @@
         {
           "name": "part(panel)",
           "description": "The tooltip (role `tooltip`), a popover in the top layer."
+        },
+        {
+          "name": "part(label)",
+          "description": "The visible label. Not rendered without the `label` slot."
+        },
+        {
+          "name": "part(body)",
+          "description": "The scroll container, the element with `role=\"list\"`."
         }
       ]
     }

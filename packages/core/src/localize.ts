@@ -22,12 +22,24 @@ export interface Translation {
   characterCount: (count: number, max: number) => string;
   close: string;
   clearEntry: string;
+  /** Accessible name of a page button (`ui-pagination`): "Page 3". */
+  goToPage: (page: string) => string;
+  /** Items shown on this page, from a total (`ui-pagination`): "21–30 of 248". */
+  itemRange: (start: string, end: string, total: string) => string;
   loading: string;
   nextMonth: string;
+  nextPage: string;
   opensInNewTab: string;
+  /** Accessible name of the pagination landmark (`ui-pagination`). */
+  pagination: string;
   previousMonth: string;
+  previousPage: string;
   remove: string;
   rowsPerPage: string;
+  /** Accessible name of the checkbox that selects every row (`ui-table`). */
+  selectAllRows: string;
+  /** Accessible name of a row's selection checkbox, from the row's first cell (`ui-table`). */
+  selectRow: (name: string) => string;
   selectedCount: (count: number) => string;
   /** Error of a required group with nothing checked (`ui-checkbox-group`). */
   selectAtLeastOne: string;
@@ -52,12 +64,19 @@ export const en: Translation = {
   characterCount: (count, max) => `${count} of ${max} characters`,
   close: 'Close',
   clearEntry: 'Clear entry',
+  goToPage: (page) => `Page ${page}`,
+  itemRange: (start, end, total) => `${start}–${end} of ${total}`,
   loading: 'Loading',
   nextMonth: 'Next month',
+  nextPage: 'Next page',
   opensInNewTab: 'opens in a new tab',
+  pagination: 'Pagination',
   previousMonth: 'Previous month',
+  previousPage: 'Previous page',
   remove: 'Remove',
   rowsPerPage: 'Rows per page',
+  selectAllRows: 'Select all rows',
+  selectRow: (name) => `Select ${name}`,
   selectedCount: (count) => (count === 1 ? '1 item selected' : `${count} items selected`),
   selectAtLeastOne: 'Select at least one option.',
   selectOne: 'Select an option.',

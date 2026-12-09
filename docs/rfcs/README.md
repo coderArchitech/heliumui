@@ -47,3 +47,8 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0025](0025-ui-menu.md) | `ui-menu`, `ui-menu-item`, `ui-menu-group` | accepted |
 | [RFC-0026](0026-ui-dialog.md) | `ui-dialog` | accepted |
 | [RFC-0027](0027-ui-toast.md) | `ui-toast`, `ui-toast-region`, `toast()` | accepted |
+| [RFC-0028](0028-ui-tabs.md) | `ui-tabs`, `ui-tab`, `ui-tab-panel` | accepted |
+| [RFC-0029](0029-ui-accordion.md) | `ui-accordion`, `ui-details` | accepted |
+| [RFC-0030](0030-ui-pagination.md) | `ui-pagination` | accepted |
+| [RFC-0031](0031-ui-table.md) | `ui-table` | accepted |
+| [RFC-0032](0032-ui-virtual-list.md) | `ui-virtual-list`, `VirtualizerController` | accepted |

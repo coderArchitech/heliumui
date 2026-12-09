@@ -1,0 +1,65 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/details/details.stories';
+
+<Meta of={Stories} />
+
+# Details <StatusBadge tag="ui-details" /> <SizeBadge tag="ui-details" />
+
+A disclosure: a summary line that shows or hides more content below it, built on the native `<details>` and `<summary>`.
+
+## Overview
+
+Use `ui-details` for secondary content people may want to see: shipping terms under a price, advanced options under a form, the full text of an error. Group several in `ui-accordion`.
+
+- `import '@heliumui/ui/details'` defines `ui-details`.
+- `label` (or the `label` slot) is the summary; the default slot is the content; `suffix` holds a count or badge at the end of the summary line.
+- `open` shows the content. The user toggles it with a click, Enter or Space on the summary: `ui-open` or `ui-close` fires first and is cancelable. Setting `open` from code fires nothing.
+- The native element keeps find-in-page working: the browser opens a closed item when the search matches its content, and `open` follows.
+- `disabled` keeps the summary focusable (with `aria-disabled`) but stops it toggling.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Open} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.WithSlots} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-details" />
+
+Bind `open` and listen to `ui-open` and `ui-close`: React `open` with `onUiOpen`/`onUiClose` on `Details`, Angular `[open]` with `(uiOpen)`/`(uiClose)`, Vue `:open` with `@ui-open`/`@ui-close`.
+
+## API
+
+<ApiTables tag="ui-details" />
+
+## Accessibility
+
+- **Role:** the native `<summary>` in the shadow root, which browsers expose as a disclosure button with an expanded state. The label, suffix and chevron are inside it; the chevron is hidden from assistive technology.
+- **Labelling:** the `label` attribute or `label` slot is the summary's text and its accessible name. A missing label logs a development warning.
+- **Keyboard:** Tab reaches the summary; Enter and Space toggle it (native). `focus()` focuses the summary (`delegatesFocus`).
+- **Screen readers:** "Shipping and delivery, button, collapsed". The summary is not a heading: put a heading around the component when the content is a page section.
+
+## Do and don't
+
+- **Do** write the summary as the question or topic the content answers.
+- **Don't** hide content people need to finish their task.
+- **Don't** put interactive controls in the `label` slot: the whole summary is one button.
+
+## Related components
+
+- `ui-accordion`: a stack of `ui-details` with one open at a time.
+- `ui-tabs`: peer sections, one shown at a time.
+
+## Changelog
+
+Added in 0.1.0 (experimental): native `<details>` disclosure with `label`, `suffix`, `open`, `disabled`, and cancelable `ui-open`/`ui-close`.

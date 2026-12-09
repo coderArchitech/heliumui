@@ -1,0 +1,72 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/table/table.stories';
+
+<Meta of={Stories} />
+
+# Table <StatusBadge tag="ui-table" /> <SizeBadge tag="ui-table" />
+
+A styled, semantic data table for up to a few hundred rows, rendered from `columns` and `rows`, with sortable headers, row selection and a sticky header.
+
+## Overview
+
+Use `ui-table` for lists of records people read and compare: members, invoices, API keys. It renders a native `<table>`, so screen readers navigate it as a table.
+
+- `import '@heliumui/ui/table'` defines `ui-table`.
+- `columns` (a property) lists the columns: `id`, `header`, and how to read a cell (`field`, or `value(row)`), show it (`format(value, row)` for text, `cell(row)` for a Lit template), `sortable` and `align` (`end` for numbers). The first column is the row header.
+- `rows` (a property) is the data. `rowKey(row, index)` gives each row a key (default `row.id`, else the index).
+- `sortable` columns have a button in the header. A click sorts ascending, then descending, and fires a cancelable `ui-sort-change`. The table sorts `rows` itself (numbers numerically, text with the page language); with `manual-sort` it only shows the order and the app sorts (on the server, say). `sort-column` and `sort-direction` set it from code.
+- `selection="multiple"` adds a checkbox per row and a "select all" checkbox; `single` a radio button per row. `selected` holds the keys; `ui-selection-change` (cancelable, `detail.selected`) fires on user changes only.
+- The header cells are sticky: set `--ui-table-max-height` (or a block size) and the rows scroll under the header. Row height follows the density tokens.
+- For thousands of rows, inline editing or column resizing, use `ui-data-grid`. For paging, put a `ui-pagination` under the table.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Sorted} />
+
+<Canvas of={Stories.MultipleSelection} />
+
+<Canvas of={Stories.SingleSelection} />
+
+<Canvas of={Stories.StickyHeader} />
+
+<Canvas of={Stories.WithCaption} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-table" />
+
+`columns`, `rows`, `rowKey` and `selected` are properties: React passes them as props on `Table`, Angular binds `[columns]`, Vue uses `.prop` bindings or the raw property. Listen to `ui-sort-change` (`onUiSortChange`, `(uiSortChange)`, `@ui-sort-change`) and `ui-selection-change`.
+
+## API
+
+<ApiTables tag="ui-table" />
+
+## Accessibility
+
+- **Roles:** a native `table` in the shadow root, named by `label` (`aria-label`) or by a visible `<caption>` from the `label` slot. Column headers are `<th scope="col">`; the first cell of each row is a row header (`<th scope="row">`). A missing label logs a development warning.
+- **Sorting:** sortable headers contain a native button; the sorted column's header has `aria-sort="ascending"` or `"descending"`. The sort arrows are hidden from assistive technology.
+- **Selection:** native checkboxes or radio buttons named "Select Ada Lovelace" from the row header (`selectRow`), and "Select all rows" (`selectAllRows`) with a mixed state when some rows are selected.
+- **Keyboard:** Tab moves between the sort buttons and the selection controls; Space toggles a checkbox, the arrow keys move between the radio buttons of single selection. A table is not a grid: there is no cell navigation (use `ui-data-grid` for that).
+- **Screen readers:** table navigation commands read the row and column headers with each cell.
+
+## Do and don't
+
+- **Do** align numbers to the end (`align: 'end'`) and use `format` for units and dates.
+- **Do** keep the first column a meaningful name: it labels the selection controls.
+- **Don't** render thousands of rows; page them or use the data grid.
+
+## Related components
+
+- `ui-pagination`: page through rows.
+- `ui-data-grid`: large, editable data with grid keyboard navigation.
+
+## Changelog
+
+Added in 0.1.0 (experimental): columns and rows from data, client or manual sorting with `aria-sort`, single and multiple selection, sticky header, density-aware rows, cell renderers.

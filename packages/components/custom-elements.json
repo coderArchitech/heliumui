@@ -4,6 +4,151 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/accordion/accordion.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "accordionKeyboard",
+          "default": "[ { keys: ['Enter', ' '], action: 'Open or close the focused item' }, { keys: ['ArrowDown'], action: 'Focus the next summary, wrapping' }, { keys: ['ArrowUp'], action: 'Focus the previous summary, wrapping' }, { keys: ['Home'], action: 'Focus the first summary' }, { keys: ['End'], action: 'Focus the last summary' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support (APG accordion pattern). Every summary is in the tab order; the arrow keys,\nHome and End are the optional shortcuts between summaries. Disabled items are skipped."
+        },
+        {
+          "kind": "class",
+          "description": "A stack of `ui-details` items, separated by lines. By default opening one closes the others;\n`multiple` lets several stay open. The arrow keys move between the summaries.",
+          "name": "UiAccordion",
+          "cssProperties": [
+            {
+              "description": "Colour of the lines between and around the items. Defaults to `--ui-color-border-subtle`.",
+              "name": "--ui-accordion-border-color"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-details` items.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "multiple",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Several items may be open at once. Without it, opening an item closes the others.",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "UiDetails[]"
+              },
+              "description": "The `ui-details` children, in order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Several items may be open at once. Without it, opening an item closes the others.",
+              "fieldName": "multiple"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-accordion",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: block",
+          "keyboardMap": {
+            "name": "accordionKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " "],
+                "action": "Open or close the focused item"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the next summary, wrapping"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the previous summary, wrapping"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first summary"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last summary"
+              }
+            ],
+            "module": "src/accordion/accordion.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "accordionKeyboard",
+          "declaration": {
+            "name": "accordionKeyboard",
+            "module": "src/accordion/accordion.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiAccordion",
+          "declaration": {
+            "name": "UiAccordion",
+            "module": "src/accordion/accordion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/accordion/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/accordion/accordion.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-accordion",
+          "declaration": {
+            "name": "UiAccordion",
+            "module": "src/accordion/accordion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/alert/alert.ts",
       "declarations": [
         {
@@ -2327,6 +2472,231 @@
           "declaration": {
             "name": "UiCheckbox",
             "module": "src/checkbox/checkbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/details/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/details/details.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-details",
+          "declaration": {
+            "name": "UiDetails",
+            "module": "src/details/details.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/details/details.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A disclosure: a summary line that shows or hides more content below it. Built on the native\n`<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`.",
+          "name": "UiDetails",
+          "cssProperties": [
+            {
+              "description": "Space inside the summary and the content. Defaults to `--ui-space-3`.",
+              "name": "--ui-details-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<summary>`, the button that opens and closes it.",
+              "name": "header"
+            },
+            {
+              "description": "The summary text.",
+              "name": "label"
+            },
+            {
+              "description": "The chevron, which turns when open.",
+              "name": "icon"
+            },
+            {
+              "description": "The box around the content.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The content shown when open.",
+              "name": ""
+            },
+            {
+              "description": "Rich summary content. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Content at the end of the summary line, such as a badge.",
+              "name": "suffix"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The summary text, and the accessible name of the summary button. The `label` slot takes rich content.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Setting it from code fires no event.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The summary cannot be toggled; it stays focusable and reports `aria-disabled`.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "description": "For the `open` custom state."
+            },
+            {
+              "kind": "method",
+              "name": "#onClick",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ],
+              "description": "The user activated the summary: ask with a cancelable event, then toggle."
+            },
+            {
+              "kind": "method",
+              "name": "#onToggle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "Find-in-page opens a closed `<details>` itself; follow it (no event: not a click)."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user opened it (click, Enter or Space on the summary). Cancelable: `preventDefault()` keeps it closed. Not fired when `open` is set from code.",
+              "name": "ui-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user closed it. Cancelable: `preventDefault()` keeps it open. Not fired when `open` is set from code, or when a `ui-accordion` closes it because another item opened.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The summary text, and the accessible name of the summary button. The `label` slot takes rich content.",
+              "fieldName": "label"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Setting it from code fires no event.",
+              "fieldName": "open"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The summary cannot be toggled; it stays focusable and reports `aria-disabled`.",
+              "fieldName": "disabled"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The content is shown.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-details",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: block; min-block-size: 40px"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiDetails",
+          "declaration": {
+            "name": "UiDetails",
+            "module": "src/details/details.ts"
           }
         }
       ]
@@ -5754,6 +6124,315 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/pagination/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/pagination/pagination.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-pagination",
+          "declaration": {
+            "name": "UiPagination",
+            "module": "src/pagination/pagination.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/pagination/pagination.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "pageItems",
+          "return": {
+            "type": {
+              "text": "number[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "The page numbers to show for `page` of `count`: every page up to 7, else the first, the\nlast, the current one and its neighbours, with `0` for each gap (\"…\"). Always 7 entries\npast 7 pages, so the buttons do not move while paging."
+        },
+        {
+          "kind": "class",
+          "description": "Moves through a list or table split into pages: previous and next buttons, page numbers,\nthe range of items shown out of the total, and an optional page-size select. The app loads\nthe page; the component only asks for it with `ui-change`.",
+          "name": "UiPagination",
+          "cssProperties": [
+            {
+              "description": "Background of the current page button. Defaults to `--ui-color-action-primary-bg`.",
+              "name": "--ui-pagination-current-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The range of items shown (\"21–30 of 248\"). Not rendered while `total` is 0.",
+              "name": "label"
+            },
+            {
+              "description": "The list of page buttons.",
+              "name": "body"
+            },
+            {
+              "description": "The page-size label and select. Rendered only with `pageSizes`.",
+              "name": "field"
+            },
+            {
+              "description": "The native page-size `<select>`.",
+              "name": "control"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "page",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The current page, from 1. Shown clamped between 1 and the page count (the property keeps\nwhat was set, so a page set before `total` arrives still applies). Setting it from code\nfires no event.",
+              "attribute": "page",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pageSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "Items per page.",
+              "attribute": "page-size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The number of items in all pages. 0 shows one empty page.",
+              "attribute": "total",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pageSizes",
+              "privacy": "public",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "Page sizes to choose from, for example `[10, 25, 50]`. Empty (the default) shows no select."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark. Defaults to the translated \"Pagination\".",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Every button and the select are disabled, for example while a page loads.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "pageCount",
+              "type": {
+                "text": "number"
+              },
+              "description": "The number of pages, at least 1.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#request",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "pageSize",
+                  "default": "this.pageSize"
+                }
+              ],
+              "description": "Ask for `page` (and `pageSize`) with a cancelable `ui-change`, then show it."
+            },
+            {
+              "kind": "field",
+              "name": "#current",
+              "privacy": "private",
+              "description": "`page`, clamped to the pages there are.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#go",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "page",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onSize",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<PaginationChangeDetail>"
+              },
+              "description": "The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code.",
+              "name": "ui-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The current page, from 1. Shown clamped between 1 and the page count (the property keeps\nwhat was set, so a page set before `total` arrives still applies). Setting it from code\nfires no event.",
+              "fieldName": "page"
+            },
+            {
+              "name": "page-size",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "Items per page.",
+              "fieldName": "pageSize"
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The number of items in all pages. 0 shows one empty page.",
+              "fieldName": "total"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark. Defaults to the translated \"Pagination\".",
+              "fieldName": "label"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Every button and the select are disabled, for example while a page loads.",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-pagination",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: block; min-block-size: 40px"
+        },
+        {
+          "kind": "variable",
+          "name": "page"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "pageItems",
+          "declaration": {
+            "name": "pageItems",
+            "module": "src/pagination/pagination.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiPagination",
+          "declaration": {
+            "name": "UiPagination",
+            "module": "src/pagination/pagination.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/popover/aria-target.ts",
       "declarations": [
         {
@@ -9119,6 +9798,1028 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/table/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/table/table.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-table",
+          "declaration": {
+            "name": "UiTable",
+            "module": "src/table/table.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/table/table.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A styled, semantic data table for up to a few hundred rows: rendered from `columns` and\n`rows`, with sortable headers, row selection, a header that stays in view while the table\nscrolls, and row height from the density tokens. Use `ui-data-grid` for large or editable\ndata.",
+          "name": "UiTable",
+          "cssProperties": [
+            {
+              "description": "Block size after which the table scrolls under its header. Defaults to `none`.",
+              "name": "--ui-table-max-height"
+            },
+            {
+              "description": "Header background. Defaults to `--ui-color-surface-sunken`.",
+              "name": "--ui-table-header-bg"
+            },
+            {
+              "description": "Background of selected rows. Defaults to `--ui-color-selection-bg`.",
+              "name": "--ui-table-row-selected-bg"
+            },
+            {
+              "description": "Text colour of selected rows. Defaults to `--ui-color-selection-fg`.",
+              "name": "--ui-table-row-selected-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The caption. Not rendered without the `label` slot.",
+              "name": "label"
+            },
+            {
+              "description": "The scroll container around the table.",
+              "name": "body"
+            },
+            {
+              "description": "The header row.",
+              "name": "header"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A visible caption. Use the `label` attribute for a name that is not shown.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "TableColumn[]"
+              },
+              "default": "[]",
+              "description": "The columns, in order."
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "TableRow[]"
+              },
+              "default": "[]",
+              "description": "The data, one object per row."
+            },
+            {
+              "kind": "field",
+              "name": "rowKey",
+              "privacy": "public",
+              "type": {
+                "text": "(row: TableRow, index: number) => string"
+              },
+              "description": "The key of a row, for `selected`. Default: its `id` property, else its index in `rows`."
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "The keys of the selected rows."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the table, not shown. The `label` slot shows a caption instead.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selection",
+              "privacy": "public",
+              "type": {
+                "text": "TableSelection"
+              },
+              "default": "'none'",
+              "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+              "attribute": "selection",
+              "reflects": true,
+              "parsedType": {
+                "text": "'none' | 'single' | 'multiple'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sortColumn",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The `id` of the column the rows are sorted by. Empty: the order of `rows`.",
+              "attribute": "sort-column",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sortDirection",
+              "privacy": "public",
+              "type": {
+                "text": "TableSortDirection"
+              },
+              "default": "'ascending'",
+              "description": "The sort order of `sortColumn`.",
+              "attribute": "sort-direction",
+              "reflects": true,
+              "parsedType": {
+                "text": "'ascending' | 'descending'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "manualSort",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The app sorts `rows` itself (on the server, say): the headers show the sort and fire\n`ui-sort-change`, but the table keeps the order of `rows`.",
+              "attribute": "manual-sort",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#id",
+              "privacy": "private",
+              "readonly": true,
+              "default": "`ui-table-${++ids}`"
+            },
+            {
+              "kind": "field",
+              "name": "#view",
+              "privacy": "private",
+              "type": {
+                "text": "{ row: TableRow; key: string }[]"
+              },
+              "default": "[]",
+              "description": "`rows` with their keys, in display order; derived in `willUpdate`."
+            },
+            {
+              "kind": "method",
+              "name": "#sort",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "TableColumn"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ],
+              "description": "Ask to change the selection with a cancelable event; if cancelled, put the inputs back."
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<TableSortChangeDetail>"
+              },
+              "description": "The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code.",
+              "name": "ui-sort-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<TableSelectionChangeDetail>"
+              },
+              "description": "The user selected or cleared rows (a row's control or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.",
+              "name": "ui-selection-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the table, not shown. The `label` slot shows a caption instead.",
+              "fieldName": "label"
+            },
+            {
+              "name": "selection",
+              "type": {
+                "text": "TableSelection"
+              },
+              "default": "'none'",
+              "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+              "fieldName": "selection",
+              "parsedType": {
+                "text": "'none' | 'single' | 'multiple'"
+              }
+            },
+            {
+              "name": "sort-column",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The `id` of the column the rows are sorted by. Empty: the order of `rows`.",
+              "fieldName": "sortColumn"
+            },
+            {
+              "name": "sort-direction",
+              "type": {
+                "text": "TableSortDirection"
+              },
+              "default": "'ascending'",
+              "description": "The sort order of `sortColumn`.",
+              "fieldName": "sortDirection",
+              "parsedType": {
+                "text": "'ascending' | 'descending'"
+              }
+            },
+            {
+              "name": "manual-sort",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The app sorts `rows` itself (on the server, say): the headers show the sort and fire\n`ui-sort-change`, but the table keeps the order of `rows`.",
+              "fieldName": "manualSort"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-table",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: block"
+        },
+        {
+          "kind": "variable",
+          "name": "direction",
+          "type": {
+            "text": "TableSortDirection"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiTable",
+          "declaration": {
+            "name": "UiTable",
+            "module": "src/table/table.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tabs/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/tabs/tab.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/tabs/tab-panel.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/tabs/tabs.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tab",
+          "declaration": {
+            "name": "UiTab",
+            "module": "src/tabs/tab.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tab-panel",
+          "declaration": {
+            "name": "UiTabPanel",
+            "module": "src/tabs/tab-panel.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tabs",
+          "declaration": {
+            "name": "UiTabs",
+            "module": "src/tabs/tabs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tabs/tab-panel.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is\nselected and hides it otherwise. A `<template>` child is a lazy panel: its content is added\nto the panel the first time the panel is shown.",
+          "name": "UiTabPanel",
+          "cssProperties": [
+            {
+              "description": "Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis.",
+              "name": "--ui-tab-panel-padding"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The panel content, or a `<template>` with it for a lazy panel.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position.",
+              "attribute": "value",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position.",
+              "fieldName": "value"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-tab-panel",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiTabPanel",
+          "declaration": {
+            "name": "UiTabPanel",
+            "module": "src/tabs/tab-panel.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tabs/tab.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One tab of a `ui-tabs`. The tabs element selects it, moves focus to it with the arrow keys\nand shows its panel; the tab fires no events itself.",
+          "name": "UiTab",
+          "cssProperties": [
+            {
+              "description": "Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`.",
+              "name": "--ui-tab-indicator-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wrapper around the label.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The tab's label.",
+              "name": ""
+            },
+            {
+              "description": "An icon before the label.",
+              "name": "prefix"
+            },
+            {
+              "description": "Content after the label, such as a count badge.",
+              "name": "suffix"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the\n`ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its\nposition and is identified by its index (`'0'`, `'1'`, …).",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The tab cannot be selected; the arrow keys skip it.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the tab is selected. The tabs element sets it from its `value`; set that to change it."
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "description": "For the `selected` custom state."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Identifies the tab in the tabs' `value` and `ui-change`, and pairs it with the\n`ui-tab-panel` of the same `value`. Without one, the tab pairs with the panel at its\nposition and is identified by its index (`'0'`, `'1'`, …).",
+              "fieldName": "value"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The tab cannot be selected; the arrow keys skip it.",
+              "fieldName": "disabled"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The tab is the selected one.",
+              "name": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-tab",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: none"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiTab",
+          "declaration": {
+            "name": "UiTab",
+            "module": "src/tabs/tab.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tabs/tabs.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "tabsKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'Move focus to the selected tab, then to its panel' }, { keys: ['ArrowRight'], action: 'Focus the next tab (previous in RTL), wrapping; horizontal. Selects it with automatic activation', }, { keys: ['ArrowLeft'], action: 'Focus the previous tab (next in RTL), wrapping; horizontal. Selects it with automatic activation', }, { keys: ['ArrowDown'], action: 'Focus the next tab, wrapping; vertical. Selects it with automatic activation', }, { keys: ['ArrowUp'], action: 'Focus the previous tab, wrapping; vertical. Selects it with automatic activation', }, { keys: ['Home'], action: 'Focus the first tab. Selects it with automatic activation' }, { keys: ['End'], action: 'Focus the last tab. Selects it with automatic activation' }, { keys: ['Enter', ' '], action: 'Select the focused tab (manual activation)' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support (APG tabs pattern): the tab list is one tab stop. ArrowLeft and ArrowRight\nswap in right-to-left text. Disabled tabs are skipped."
+        },
+        {
+          "kind": "class",
+          "description": "Layers of related content in one place, one layer at a time: a strip of `ui-tab` elements\nand the `ui-tab-panel` of the selected tab. Arrow keys move between the tabs; a strip that\ndoes not fit scrolls, with scroll buttons for pointer users.",
+          "name": "UiTabs",
+          "cssProperties": [
+            {
+              "description": "Colour of the line under the tab strip. Defaults to `--ui-color-border-subtle`.",
+              "name": "--ui-tabs-border-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The visible label. Not rendered without the `label` slot.",
+              "name": "label"
+            },
+            {
+              "description": "The tab strip: the tab list and its scroll buttons.",
+              "name": "header"
+            },
+            {
+              "description": "The box around the panels.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-tab-panel` elements, in the order of their tabs.",
+              "name": ""
+            },
+            {
+              "description": "The `ui-tab` elements. A `ui-tab` puts itself in this slot when it has no `slot` attribute.",
+              "name": "tab"
+            },
+            {
+              "description": "A visible label for the tab list. Use the `label` attribute for one that is not shown.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The selected tab's `value` (its index as a string when it has none). Empty or unknown\nvalues select the first enabled tab and are replaced with its value. Setting it from code\nfires no event.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the tab list, not shown. The `label` slot shows a visible one instead.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "activation",
+              "privacy": "public",
+              "type": {
+                "text": "TabsActivation"
+              },
+              "default": "'automatic'",
+              "description": "`automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space.",
+              "attribute": "activation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'automatic' | 'manual'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "TabsOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#rovingOptions",
+              "privacy": "private",
+              "type": {
+                "text": "RovingTabindexOptions<UiTab>"
+              },
+              "readonly": true,
+              "default": "{ items: () => this.tabs, skip: (tab) => tab.disabled, onMove: (tab) => this.activation === 'automatic' && this.#select(tab), }",
+              "description": "The roving controller reads `orientation` on every key press; `willUpdate` keeps it current."
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RovingTabindexController<UiTab>(this, this.#rovingOptions)"
+            },
+            {
+              "kind": "field",
+              "name": "#selected",
+              "privacy": "private",
+              "type": {
+                "text": "UiTab | undefined"
+              },
+              "description": "The selected tab, derived from `value` in `willUpdate`."
+            },
+            {
+              "kind": "field",
+              "name": "#synced",
+              "privacy": "private",
+              "type": {
+                "text": "UiTab | undefined"
+              },
+              "description": "The tab that was selected at the last sync, to move the tab stop only when it changes."
+            },
+            {
+              "kind": "field",
+              "name": "tabs",
+              "type": {
+                "text": "UiTab[]"
+              },
+              "description": "The `ui-tab` children, in order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panels",
+              "type": {
+                "text": "UiTabPanel[]"
+              },
+              "description": "The `ui-tab-panel` children, in order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the selected tab."
+            },
+            {
+              "kind": "method",
+              "name": "#panelOf",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "tab",
+                  "type": {
+                    "text": "UiTab"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "panels",
+                  "default": "this.panels"
+                }
+              ],
+              "description": "The panel shown for `tab`: the panel with its `value`, else the one at its position."
+            },
+            {
+              "kind": "method",
+              "name": "#tabOf",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "The tab an event came from, if it is one of this element's tabs."
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "tab",
+                  "type": {
+                    "text": "UiTab"
+                  }
+                }
+              ],
+              "description": "The user picked `tab`: fire `ui-change` and select it unless the event is cancelled."
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#measure",
+              "privacy": "private",
+              "description": "Shows the scroll buttons while the tab list overflows (a `ResizeObserver` callback or a frame after an update)."
+            },
+            {
+              "kind": "method",
+              "name": "#scroll",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "-1 | 1"
+                  }
+                }
+              ],
+              "description": "Scrolls the tab list by most of its width, towards the inline start (`-1`) or end (`1`)."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<TabsChangeDetail>"
+              },
+              "description": "The user selected another tab (click; arrow keys, Home or End with automatic activation; Enter or Space with manual activation). Cancelable: `preventDefault()` keeps the current tab. Not fired when `value` is set from code.",
+              "name": "ui-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The selected tab's `value` (its index as a string when it has none). Empty or unknown\nvalues select the first enabled tab and are replaced with its value. Setting it from code\nfires no event.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the tab list, not shown. The `label` slot shows a visible one instead.",
+              "fieldName": "label"
+            },
+            {
+              "name": "activation",
+              "type": {
+                "text": "TabsActivation"
+              },
+              "default": "'automatic'",
+              "description": "`automatic` selects a tab as soon as the arrow keys focus it; `manual` waits for Enter or Space.",
+              "fieldName": "activation",
+              "parsedType": {
+                "text": "'automatic' | 'manual'"
+              }
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "TabsOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
+              "fieldName": "orientation",
+              "parsedType": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The tabs do not fit in the strip, which scrolls and shows its scroll buttons.",
+              "name": "overflow"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-tabs",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: block",
+          "keyboardMap": {
+            "name": "tabsKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "Move focus to the selected tab, then to its panel"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "Focus the next tab (previous in RTL), wrapping; horizontal. Selects it with automatic activation"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "Focus the previous tab (next in RTL), wrapping; horizontal. Selects it with automatic activation"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the next tab, wrapping; vertical. Selects it with automatic activation"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the previous tab, wrapping; vertical. Selects it with automatic activation"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first tab. Selects it with automatic activation"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last tab. Selects it with automatic activation"
+              },
+              {
+                "keys": ["Enter", " "],
+                "action": "Select the focused tab (manual activation)"
+              }
+            ],
+            "module": "src/tabs/tabs.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiTab",
+          "declaration": {
+            "name": "UiTab",
+            "module": "src/tabs/tabs.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiTabPanel",
+          "declaration": {
+            "name": "UiTabPanel",
+            "module": "src/tabs/tabs.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "tabsKeyboard",
+          "declaration": {
+            "name": "tabsKeyboard",
+            "module": "src/tabs/tabs.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiTabs",
+          "declaration": {
+            "name": "UiTabs",
+            "module": "src/tabs/tabs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/tag/define.ts",
       "declarations": [],
       "exports": [
@@ -10639,7 +12340,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@363: {  }, __@dispose@1320: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@373: {  }, __@dispose@1450: {  } } | undefined"
               }
             },
             {
@@ -11236,6 +12937,209 @@
           "declaration": {
             "name": "UiTooltip",
             "module": "src/tooltip/tooltip.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/virtual-list/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/virtual-list/virtual-list.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-virtual-list",
+          "declaration": {
+            "name": "UiVirtualList",
+            "module": "src/virtual-list/virtual-list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/virtual-list/virtual-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A scrolling list of any length that renders only the items in view (TDD §19): every item\nhas the same block size, from `item-size` or the density's row height. Items come from the\n`items` property and are drawn by `renderItem`.",
+          "name": "UiVirtualList",
+          "cssProperties": [
+            {
+              "description": "Block size of the list. Defaults to `20rem`.",
+              "name": "--ui-virtual-list-height"
+            },
+            {
+              "description": "Inline padding of each item. Defaults to `--ui-space-3`.",
+              "name": "--ui-virtual-list-item-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The visible label. Not rendered without the `label` slot.",
+              "name": "label"
+            },
+            {
+              "description": "The scroll container, the element with `role=\"list\"`.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A visible label. Use the `label` attribute for a name that is not shown.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "items",
+              "privacy": "public",
+              "type": {
+                "text": "T[]"
+              },
+              "default": "[]",
+              "description": "The data, one entry per item."
+            },
+            {
+              "kind": "field",
+              "name": "renderItem",
+              "privacy": "public",
+              "type": {
+                "text": "VirtualListRenderItem<T>"
+              },
+              "description": "Draws an item. Default: the item as text.",
+              "parsedType": {
+                "text": "{  }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "itemSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`).",
+              "attribute": "item-size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#rowHeight",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "36",
+              "description": "The density's row height in px, measured from a probe element."
+            },
+            {
+              "kind": "field",
+              "name": "#virtual",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new VirtualizerController(this, { scroller: () => this.renderRoot.querySelector<HTMLElement>('[part=\"body\"]'), count: () => this.items.length, itemSize: () => this.#size, })"
+            },
+            {
+              "kind": "field",
+              "name": "#size",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "scrollToIndex",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "align",
+                  "default": "'nearest'",
+                  "type": {
+                    "text": "'start' | 'nearest'"
+                  }
+                }
+              ],
+              "description": "Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`)."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "item-size",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`).",
+              "fieldName": "itemSize"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-virtual-list",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: block; block-size: var(--ui-virtual-list-height, 20rem)"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiVirtualList",
+          "declaration": {
+            "name": "UiVirtualList",
+            "module": "src/virtual-list/virtual-list.ts"
           }
         }
       ]

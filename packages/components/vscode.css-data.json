@@ -3,6 +3,11 @@
   "version": 1.1,
   "properties": [
     {
+      "name": "--ui-accordion-border-color",
+      "description": "Colour of the lines between and around the items. Defaults to `--ui-color-border-subtle`.",
+      "values": []
+    },
+    {
       "name": "--ui-alert-bg",
       "description": "Background. Defaults to `--ui-color-feedback-<variant>-bg`.",
       "values": []
@@ -133,6 +138,11 @@
       "values": []
     },
     {
+      "name": "--ui-details-padding",
+      "description": "Space inside the summary and the content. Defaults to `--ui-space-3`.",
+      "values": []
+    },
+    {
       "name": "--ui-dialog-width",
       "description": "Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport.",
       "values": []
@@ -230,6 +240,11 @@
     {
       "name": "--ui-menu-min-width",
       "description": "Minimum inline size of the menu. Defaults to `10rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-pagination-current-bg",
+      "description": "Background of the current page button. Defaults to `--ui-color-action-primary-bg`.",
       "values": []
     },
     {
@@ -343,6 +358,41 @@
       "values": []
     },
     {
+      "name": "--ui-table-max-height",
+      "description": "Block size after which the table scrolls under its header. Defaults to `none`.",
+      "values": []
+    },
+    {
+      "name": "--ui-table-header-bg",
+      "description": "Header background. Defaults to `--ui-color-surface-sunken`.",
+      "values": []
+    },
+    {
+      "name": "--ui-table-row-selected-bg",
+      "description": "Background of selected rows. Defaults to `--ui-color-selection-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-table-row-selected-color",
+      "description": "Text colour of selected rows. Defaults to `--ui-color-selection-fg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tab-panel-padding",
+      "description": "Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis.",
+      "values": []
+    },
+    {
+      "name": "--ui-tab-indicator-color",
+      "description": "Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tabs-border-color",
+      "description": "Colour of the line under the tab strip. Defaults to `--ui-color-border-subtle`.",
+      "values": []
+    },
+    {
       "name": "--ui-tag-bg",
       "description": "Background. Defaults to `--ui-color-surface-sunken`; selected: `--ui-color-selection-bg`.",
       "values": []
@@ -415,6 +465,16 @@
     {
       "name": "--ui-tooltip-radius",
       "description": "Corner radius. Defaults to `--ui-radius-sm`.",
+      "values": []
+    },
+    {
+      "name": "--ui-virtual-list-height",
+      "description": "Block size of the list. Defaults to `20rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-virtual-list-item-padding",
+      "description": "Inline padding of each item. Defaults to `--ui-space-3`.",
       "values": []
     }
   ],
@@ -506,6 +566,22 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(header)",
+      "description": "The native `<summary>`, the button that opens and closes it."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The summary text."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The chevron, which turns when open."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The box around the content."
     },
     {
       "name": "::part(panel)",
@@ -612,6 +688,22 @@
       "description": "The menu (role `menu`), a popover in the top layer."
     },
     {
+      "name": "::part(label)",
+      "description": "The range of items shown (\"21–30 of 248\"). Not rendered while `total` is 0."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The list of page buttons."
+    },
+    {
+      "name": "::part(field)",
+      "description": "The page-size label and select. Rendered only with `pageSizes`."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native page-size `<select>`."
+    },
+    {
       "name": "::part(panel)",
       "description": "The panel (role `dialog`), a popover in the top layer."
     },
@@ -712,6 +804,34 @@
       "description": "The validation message, a polite live region."
     },
     {
+      "name": "::part(label)",
+      "description": "The caption. Not rendered without the `label` slot."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The scroll container around the table."
+    },
+    {
+      "name": "::part(header)",
+      "description": "The header row."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the label."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The visible label. Not rendered without the `label` slot."
+    },
+    {
+      "name": "::part(header)",
+      "description": "The tab strip: the tab list and its scroll buttons."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The box around the panels."
+    },
+    {
       "name": "::part(control)",
       "description": "The native toggle `<button>`. Rendered only with `selectable`."
     },
@@ -766,6 +886,14 @@
     {
       "name": "::part(panel)",
       "description": "The tooltip (role `tooltip`), a popover in the top layer."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The visible label. Not rendered without the `label` slot."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The scroll container, the element with `role=\"list\"`."
     }
   ]
 }

@@ -1,0 +1,62 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/accordion/accordion.stories';
+
+<Meta of={Stories} />
+
+# Accordion <StatusBadge tag="ui-accordion" /> <SizeBadge tag="ui-accordion" />
+
+A stack of `ui-details` items, separated by lines, with one open at a time unless `multiple` is set.
+
+## Overview
+
+Use `ui-accordion` for a list of sections people scan by title and open one at a time: FAQs, settings groups, filters in a side panel.
+
+- `import '@heliumui/ui/accordion'` defines `ui-accordion` and `ui-details`.
+- Put `ui-details` items in the default slot. Each item fires its own `ui-open` and `ui-close` when the user toggles it.
+- Without `multiple`, opening an item (by the user or from code) closes the others; they fire no `ui-close`. With `multiple`, items open independently; turning `multiple` off keeps the first open item.
+- ArrowDown, ArrowUp, Home and End move between the summaries.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Multiple} />
+
+<Canvas of={Stories.KeyboardInteraction} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-accordion" />
+
+The items are `ui-details` (React `Details`, Angular `UiDetailsComponent`, Vue raw tags); bind each item's `open` and listen to its events.
+
+## API
+
+<ApiTables tag="ui-accordion" />
+
+## Accessibility
+
+- **Roles:** the accordion itself has no role (APG accordion); each item is a native `<summary>` disclosure button with an expanded state, followed by its content.
+- **Focus:** every summary is in the tab order. The optional APG keys move between the summaries and skip disabled items; keys pressed inside an item's content are left alone.
+- **Keyboard:** <KeyboardTable tag="ui-accordion" />
+- **Screen readers:** summaries are not headings. Wrap the accordion in a section with a heading, or put headings in the content, when the structure matters.
+
+## Do and don't
+
+- **Do** keep summaries short and parallel ("Shipping", "Returns", "Warranty").
+- **Do** use `multiple` when people compare sections.
+- **Don't** nest accordions.
+
+## Related components
+
+- `ui-details`: one disclosure.
+- `ui-tabs`: peer sections, one shown at a time, with a visible strip.
+
+## Changelog
+
+Added in 0.1.0 (experimental): single and `multiple` modes, APG arrow, Home and End keys between summaries.

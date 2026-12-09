@@ -1,0 +1,69 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/virtual-list/virtual-list.stories';
+
+<Meta of={Stories} />
+
+# Virtual list <StatusBadge tag="ui-virtual-list" /> <SizeBadge tag="ui-virtual-list" />
+
+A scrolling list of any length that renders only the items in view.
+
+## Overview
+
+Use `ui-virtual-list` for long, read-only lists: logs, activity feeds, search results with thousands of entries. Only the visible items (plus a few each way) are in the DOM, so 100,000 items scroll as smoothly as 100.
+
+- `import '@heliumui/ui/virtual-list'` defines `ui-virtual-list`.
+- `items` (a property) is the data; `renderItem(item, index)` draws one item as text or a Lit template (default: the item as text).
+- Every item has the same block size: `item-size` in px, or by default the density's row height (`--ui-row-height`), so a density change resizes the rows.
+- The list has a fixed block size: `--ui-virtual-list-height` (default `20rem`), or a block size on the host.
+- `scrollToIndex(index, 'start' | 'nearest')` scrolls an item into view. It uses the item size known when called: with the density default, the row height is measured just after the first render, so call it after `updateComplete` and a frame (or set `item-size`).
+- Items are recycled by position: when the list scrolls, the same nodes show other items. Keep item templates stateless (no focus or input state inside items).
+- For tables of data use `ui-table` (a few hundred rows) or `ui-data-grid` (virtualised, keyboard grid). For a list of options to pick from, use `ui-select` or `ui-combobox`.
+
+Components build their own windowed views with `VirtualizerController` from `@heliumui/core/virtualizer` (see the core README).
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.CustomItems} />
+
+<Canvas of={Stories.WithLabel} />
+
+<Canvas of={Stories.ScrollToIndex} />
+
+<Canvas of={Stories.Short} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-virtual-list" />
+
+`items` and `renderItem` are properties: React passes them as props on `VirtualList` (`renderItem` returns a Lit template or a string, not JSX), Angular binds `[items]`, Vue uses `.prop` bindings or the raw property.
+
+## API
+
+<ApiTables tag="ui-virtual-list" />
+
+## Accessibility
+
+- **Roles:** the scroll container is a `list` named by `label` (`aria-label`) or by the `label` slot (`aria-labelledby`); a missing label logs a development warning. Each rendered item is a `listitem` with `aria-posinset` and `aria-setsize`, so screen readers announce its position in the whole list, not the window.
+- **Keyboard:** the list is one tab stop; the arrow keys, Page Up/Down, Home and End scroll it natively.
+- **Limits:** items outside the window are not in the accessibility tree, so "find in page" and a screen reader's list navigation only reach rendered items. Use a non-virtual list when every item must be reachable that way.
+
+## Do and don't
+
+- **Do** keep items one height; text that does not fit is cut with an ellipsis.
+- **Don't** put interactive controls inside items: recycled nodes lose focus when they scroll away.
+
+## Related components
+
+- `ui-table`: tabular data with sorting and selection.
+- `ui-data-grid`: virtualised rows and columns with grid keyboard navigation.
+
+## Changelog
+
+Added in 0.1.0 (experimental): fixed-height virtual list over `items` with `renderItem`, density-aware item height, `scrollToIndex`, positional `listitem` semantics.
