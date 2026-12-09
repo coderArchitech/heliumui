@@ -50,6 +50,11 @@ import type { UiOption, UiOptionGroup, selectKeyboard, UiSelect } from '../dist/
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
+import type {
+  UiTable,
+  TableSortChangeDetail,
+  TableSelectionChangeDetail,
+} from '../dist/table/table.js';
 import type { UiTabPanel } from '../dist/tabs/tab-panel.js';
 import type { UiTab } from '../dist/tabs/tab.js';
 import type {
@@ -1226,6 +1231,78 @@ export type UiSwitchSolidJsProps = {
   'on:change'?: ((e: Event) => void) | undefined;
   /** Fires when the user turns the switch on or off. Not fired when `checked` is set from code. */
   'on:input'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiTableProps = {
+  /** Accessible name of the table, not shown. The `label` slot shows a caption instead. */
+  label?: UiTable['label'] | undefined;
+  /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
+  selection?: UiTable['selection'] | undefined;
+  /** The `id` of the column the rows are sorted by. Empty: the order of `rows`. */
+  'sort-column'?: UiTable['sortColumn'] | undefined;
+  /** The `id` of the column the rows are sorted by. Empty: the order of `rows`. */
+  sortColumn?: UiTable['sortColumn'] | undefined;
+  /** The sort order of `sortColumn`. */
+  'sort-direction'?: UiTable['sortDirection'] | undefined;
+  /** The sort order of `sortColumn`. */
+  sortDirection?: UiTable['sortDirection'] | undefined;
+  /** The app sorts `rows` itself (on the server, say): the headers show the sort and fire
+`ui-sort-change`, but the table keeps the order of `rows`. */
+  'manual-sort'?: UiTable['manualSort'] | undefined;
+  /** The app sorts `rows` itself (on the server, say): the headers show the sort and fire
+`ui-sort-change`, but the table keeps the order of `rows`. */
+  manualSort?: UiTable['manualSort'] | undefined;
+  /** The columns, in order. */
+  columns?: UiTable['columns'] | undefined;
+  /** The data, one object per row. */
+  rows?: UiTable['rows'] | undefined;
+  /** The key of a row, for `selected`. Default: its `id` property, else its index in `rows`. */
+  rowKey?: UiTable['rowKey'] | undefined;
+  /** The keys of the selected rows. */
+  selected?: UiTable['selected'] | undefined;
+
+  /** The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code. */
+  'onui-sort-change'?: ((e: CustomEvent<TableSortChangeDetail>) => void) | undefined;
+  /** The user selected or cleared rows (a row's control or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+  'onui-selection-change'?: ((e: CustomEvent<TableSelectionChangeDetail>) => void) | undefined;
+};
+
+export type UiTableSolidJsProps = {
+  /** Accessible name of the table, not shown. The `label` slot shows a caption instead. */
+  'prop:label'?: UiTable['label'] | undefined;
+  /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
+  'prop:selection'?: UiTable['selection'] | undefined;
+  /** The `id` of the column the rows are sorted by. Empty: the order of `rows`. */
+  'attr:sort-column'?: UiTable['sortColumn'] | undefined;
+  /** The `id` of the column the rows are sorted by. Empty: the order of `rows`. */
+  'prop:sortColumn'?: UiTable['sortColumn'] | undefined;
+  /** The sort order of `sortColumn`. */
+  'attr:sort-direction'?: UiTable['sortDirection'] | undefined;
+  /** The sort order of `sortColumn`. */
+  'prop:sortDirection'?: UiTable['sortDirection'] | undefined;
+  /** The app sorts `rows` itself (on the server, say): the headers show the sort and fire
+`ui-sort-change`, but the table keeps the order of `rows`. */
+  'bool:manual-sort'?: UiTable['manualSort'] | undefined;
+  /** The app sorts `rows` itself (on the server, say): the headers show the sort and fire
+`ui-sort-change`, but the table keeps the order of `rows`. */
+  'prop:manualSort'?: UiTable['manualSort'] | undefined;
+  /** The columns, in order. */
+  'prop:columns'?: UiTable['columns'] | undefined;
+  /** The data, one object per row. */
+  'prop:rows'?: UiTable['rows'] | undefined;
+  /** The key of a row, for `selected`. Default: its `id` property, else its index in `rows`. */
+  'prop:rowKey'?: UiTable['rowKey'] | undefined;
+  /** The keys of the selected rows. */
+  'prop:selected'?: UiTable['selected'] | undefined;
+  /** The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code. */
+  'on:ui-sort-change'?: ((e: CustomEvent<TableSortChangeDetail>) => void) | undefined;
+  /** The user selected or cleared rows (a row's control or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+  'on:ui-selection-change'?: ((e: CustomEvent<TableSelectionChangeDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2991,6 +3068,58 @@ export type CustomElements = {
    * - `user-invalid`: The switch is invalid (required and off) and the user has left it or tried to submit.
    */
   'ui-switch': Partial<UiSwitchProps & BaseProps<UiSwitch> & BaseEvents>;
+
+  /**
+   * A styled, semantic data table for up to a few hundred rows: rendered from `columns` and
+   * `rows`, with sortable headers, row selection, a header that stays in view while the table
+   * scrolls, and row height from the density tokens. Use `ui-data-grid` for large or editable
+   * data.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the table, not shown. The `label` slot shows a caption instead.
+   * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
+   * - `sort-column`/`sortColumn`: The `id` of the column the rows are sorted by. Empty: the order of `rows`.
+   * - `sort-direction`/`sortDirection`: The sort order of `sortColumn`.
+   * - `manual-sort`/`manualSort`: The app sorts `rows` itself (on the server, say): the headers show the sort and fire
+   * `ui-sort-change`, but the table keeps the order of `rows`.
+   * - `columns`: The columns, in order. (property only)
+   * - `rows`: The data, one object per row. (property only)
+   * - `rowKey`: The key of a row, for `selected`. Default: its `id` property, else its index in `rows`. (property only)
+   * - `selected`: The keys of the selected rows. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-sort-change`: The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code.
+   * - `ui-selection-change`: The user selected or cleared rows (a row's control or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: A visible caption. Use the `label` attribute for a name that is not shown.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-table-max-height`: Block size after which the table scrolls under its header. Defaults to `none`. (default: `undefined`)
+   * - `--ui-table-header-bg`: Header background. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   * - `--ui-table-row-selected-bg`: Background of selected rows. Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The caption. Not rendered without the `label` slot.
+   * - `body`: The scroll container around the table.
+   * - `header`: The header row.
+   */
+  'ui-table': Partial<UiTableProps & BaseProps<UiTable> & BaseEvents>;
 
   /**
    * The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is
@@ -4900,6 +5029,58 @@ export type CustomElementsSolidJs = {
   'ui-switch': Partial<UiSwitchProps & UiSwitchSolidJsProps & BaseProps<UiSwitch> & BaseEvents>;
 
   /**
+   * A styled, semantic data table for up to a few hundred rows: rendered from `columns` and
+   * `rows`, with sortable headers, row selection, a header that stays in view while the table
+   * scrolls, and row height from the density tokens. Use `ui-data-grid` for large or editable
+   * data.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the table, not shown. The `label` slot shows a caption instead.
+   * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
+   * - `sort-column`/`sortColumn`: The `id` of the column the rows are sorted by. Empty: the order of `rows`.
+   * - `sort-direction`/`sortDirection`: The sort order of `sortColumn`.
+   * - `manual-sort`/`manualSort`: The app sorts `rows` itself (on the server, say): the headers show the sort and fire
+   * `ui-sort-change`, but the table keeps the order of `rows`.
+   * - `columns`: The columns, in order. (property only)
+   * - `rows`: The data, one object per row. (property only)
+   * - `rowKey`: The key of a row, for `selected`. Default: its `id` property, else its index in `rows`. (property only)
+   * - `selected`: The keys of the selected rows. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-sort-change`: The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code.
+   * - `ui-selection-change`: The user selected or cleared rows (a row's control or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: A visible caption. Use the `label` attribute for a name that is not shown.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-table-max-height`: Block size after which the table scrolls under its header. Defaults to `none`. (default: `undefined`)
+   * - `--ui-table-header-bg`: Header background. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   * - `--ui-table-row-selected-bg`: Background of selected rows. Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The caption. Not rendered without the `label` slot.
+   * - `body`: The scroll container around the table.
+   * - `header`: The header row.
+   */
+  'ui-table': Partial<UiTableProps & UiTableSolidJsProps & BaseProps<UiTable> & BaseEvents>;
+
+  /**
    * The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is
    * selected and hides it otherwise. A `<template>` child is a lazy panel: its content is added
    * to the panel the first time the panel is shown.
@@ -5517,6 +5698,12 @@ export type CustomCssProperties = {
   '--ui-switch-height'?: string | undefined;
   /** Track colour when on. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-switch-checked-bg'?: string | undefined;
+  /** Block size after which the table scrolls under its header. Defaults to `none`. */
+  '--ui-table-max-height'?: string | undefined;
+  /** Header background. Defaults to `--ui-color-surface-sunken`. */
+  '--ui-table-header-bg'?: string | undefined;
+  /** Background of selected rows. Defaults to `--ui-color-selection-bg`. */
+  '--ui-table-row-selected-bg'?: string | undefined;
   /** Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis. */
   '--ui-tab-panel-padding'?: string | undefined;
   /** Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`. */

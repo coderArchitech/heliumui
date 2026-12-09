@@ -36,6 +36,10 @@ export interface Translation {
   previousPage: string;
   remove: string;
   rowsPerPage: string;
+  /** Accessible name of the checkbox that selects every row (`ui-table`). */
+  selectAllRows: string;
+  /** Accessible name of a row's selection checkbox, from the row's first cell (`ui-table`). */
+  selectRow: (name: string) => string;
   selectedCount: (count: number) => string;
   /** Error of a required group with nothing checked (`ui-checkbox-group`). */
   selectAtLeastOne: string;
@@ -71,6 +75,8 @@ export const en: Translation = {
   previousPage: 'Previous page',
   remove: 'Remove',
   rowsPerPage: 'Rows per page',
+  selectAllRows: 'Select all rows',
+  selectRow: (name) => `Select ${name}`,
   selectedCount: (count) => (count === 1 ? '1 item selected' : `${count} items selected`),
   selectAtLeastOne: 'Select at least one option.',
   selectOne: 'Select an option.',

@@ -9798,6 +9798,354 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/table/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/table/table.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-table",
+          "declaration": {
+            "name": "UiTable",
+            "module": "src/table/table.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/table/table.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A styled, semantic data table for up to a few hundred rows: rendered from `columns` and\n`rows`, with sortable headers, row selection, a header that stays in view while the table\nscrolls, and row height from the density tokens. Use `ui-data-grid` for large or editable\ndata.",
+          "name": "UiTable",
+          "cssProperties": [
+            {
+              "description": "Block size after which the table scrolls under its header. Defaults to `none`.",
+              "name": "--ui-table-max-height"
+            },
+            {
+              "description": "Header background. Defaults to `--ui-color-surface-sunken`.",
+              "name": "--ui-table-header-bg"
+            },
+            {
+              "description": "Background of selected rows. Defaults to `--ui-color-selection-bg`.",
+              "name": "--ui-table-row-selected-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The caption. Not rendered without the `label` slot.",
+              "name": "label"
+            },
+            {
+              "description": "The scroll container around the table.",
+              "name": "body"
+            },
+            {
+              "description": "The header row.",
+              "name": "header"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A visible caption. Use the `label` attribute for a name that is not shown.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "TableColumn[]"
+              },
+              "default": "[]",
+              "description": "The columns, in order."
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "TableRow[]"
+              },
+              "default": "[]",
+              "description": "The data, one object per row."
+            },
+            {
+              "kind": "field",
+              "name": "rowKey",
+              "privacy": "public",
+              "type": {
+                "text": "(row: TableRow, index: number) => string"
+              },
+              "description": "The key of a row, for `selected`. Default: its `id` property, else its index in `rows`."
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "The keys of the selected rows."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the table, not shown. The `label` slot shows a caption instead.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selection",
+              "privacy": "public",
+              "type": {
+                "text": "TableSelection"
+              },
+              "default": "'none'",
+              "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+              "attribute": "selection",
+              "reflects": true,
+              "parsedType": {
+                "text": "'none' | 'single' | 'multiple'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sortColumn",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The `id` of the column the rows are sorted by. Empty: the order of `rows`.",
+              "attribute": "sort-column",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sortDirection",
+              "privacy": "public",
+              "type": {
+                "text": "TableSortDirection"
+              },
+              "default": "'ascending'",
+              "description": "The sort order of `sortColumn`.",
+              "attribute": "sort-direction",
+              "reflects": true,
+              "parsedType": {
+                "text": "'ascending' | 'descending'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "manualSort",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The app sorts `rows` itself (on the server, say): the headers show the sort and fire\n`ui-sort-change`, but the table keeps the order of `rows`.",
+              "attribute": "manual-sort",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#id",
+              "privacy": "private",
+              "readonly": true,
+              "default": "`ui-table-${++ids}`"
+            },
+            {
+              "kind": "field",
+              "name": "#view",
+              "privacy": "private",
+              "type": {
+                "text": "{ row: TableRow; key: string }[]"
+              },
+              "default": "[]",
+              "description": "`rows` with their keys, in display order; derived in `willUpdate`."
+            },
+            {
+              "kind": "method",
+              "name": "#sort",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "column",
+                  "type": {
+                    "text": "TableColumn"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ],
+              "description": "Ask to change the selection with a cancelable event; if cancelled, put the inputs back."
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<TableSortChangeDetail>"
+              },
+              "description": "The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code.",
+              "name": "ui-sort-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<TableSelectionChangeDetail>"
+              },
+              "description": "The user selected or cleared rows (a row's control or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.",
+              "name": "ui-selection-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the table, not shown. The `label` slot shows a caption instead.",
+              "fieldName": "label"
+            },
+            {
+              "name": "selection",
+              "type": {
+                "text": "TableSelection"
+              },
+              "default": "'none'",
+              "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+              "fieldName": "selection",
+              "parsedType": {
+                "text": "'none' | 'single' | 'multiple'"
+              }
+            },
+            {
+              "name": "sort-column",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The `id` of the column the rows are sorted by. Empty: the order of `rows`.",
+              "fieldName": "sortColumn"
+            },
+            {
+              "name": "sort-direction",
+              "type": {
+                "text": "TableSortDirection"
+              },
+              "default": "'ascending'",
+              "description": "The sort order of `sortColumn`.",
+              "fieldName": "sortDirection",
+              "parsedType": {
+                "text": "'ascending' | 'descending'"
+              }
+            },
+            {
+              "name": "manual-sort",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The app sorts `rows` itself (on the server, say): the headers show the sort and fire\n`ui-sort-change`, but the table keeps the order of `rows`.",
+              "fieldName": "manualSort"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-table",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: block"
+        },
+        {
+          "kind": "variable",
+          "name": "direction",
+          "type": {
+            "text": "TableSortDirection"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiTable",
+          "declaration": {
+            "name": "UiTable",
+            "module": "src/table/table.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/tabs/define.ts",
       "declarations": [],
       "exports": [
@@ -11988,7 +12336,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@370: {  }, __@dispose@1416: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@371: {  }, __@dispose@1443: {  } } | undefined"
               }
             },
             {

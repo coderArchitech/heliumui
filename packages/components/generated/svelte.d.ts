@@ -32,6 +32,7 @@ import type { UiStack } from '../dist/stack/stack.js';
 import type { UiSwitch } from '../dist/switch/switch.js';
 import type { UiTab } from '../dist/tabs/tab.js';
 import type { UiTabPanel } from '../dist/tabs/tab-panel.js';
+import type { UiTable } from '../dist/table/table.js';
 import type { UiTabs } from '../dist/tabs/tabs.js';
 import type { UiTag } from '../dist/tag/tag.js';
 import type { UiTextarea } from '../dist/textarea/textarea.js';
@@ -467,6 +468,27 @@ declare module 'svelte/elements' {
     'ui-tab-panel': HTMLAttributes<UiTabPanel> & {
       /** Pairs the panel with the `ui-tab` of the same `value`. Without one, it pairs by position. */
       value?: UiTabPanel['value'] | null;
+    };
+    'ui-table': HTMLAttributes<UiTable> & {
+      /** Accessible name of the table, not shown. The `label` slot shows a caption instead. */
+      label?: UiTable['label'] | null;
+      /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
+      selection?: UiTable['selection'] | null;
+      /** The `id` of the column the rows are sorted by. Empty: the order of `rows`. */
+      'sort-column'?: UiTable['sortColumn'] | null;
+      /** The sort order of `sortColumn`. */
+      'sort-direction'?: UiTable['sortDirection'] | null;
+      /** The app sorts `rows` itself (on the server, say): the headers show the sort and fire
+      `ui-sort-change`, but the table keeps the order of `rows`. */
+      'manual-sort'?: UiTable['manualSort'] | null;
+      /** The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code. */
+      'onui-sort-change'?: (
+        event: CustomEvent<TableSortChangeDetail> & { currentTarget: UiTable },
+      ) => void;
+      /** The user selected or cleared rows (a row's control or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+      'onui-selection-change'?: (
+        event: CustomEvent<TableSelectionChangeDetail> & { currentTarget: UiTable },
+      ) => void;
     };
     'ui-tabs': HTMLAttributes<UiTabs> & {
       /** The selected tab's `value` (its index as a string when it has none). Empty or unknown

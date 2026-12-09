@@ -1221,6 +1221,55 @@
       "references": []
     },
     {
+      "name": "ui-table",
+      "description": "A styled, semantic data table for up to a few hundred rows: rendered from `columns` and\n`rows`, with sortable headers, row selection, a header that stays in view while the table\nscrolls, and row height from the density tokens. Use `ui-data-grid` for large or editable\ndata.\n---\n\n\n### **Events:**\n - **ui-sort-change** - The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code.\n- **ui-selection-change** - The user selected or cleared rows (a row's control or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.\n\n### **Slots:**\n - **label** - A visible caption. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-table-max-height** - Block size after which the table scrolls under its header. Defaults to `none`. _(default: undefined)_\n- **--ui-table-header-bg** - Header background. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-table-row-selected-bg** - Background of selected rows. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The caption. Not rendered without the `label` slot.\n- **body** - The scroll container around the table.\n- **header** - The header row.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Accessible name of the table, not shown. The `label` slot shows a caption instead.",
+          "values": []
+        },
+        {
+          "name": "selection",
+          "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+          "values": [
+            {
+              "name": "none"
+            },
+            {
+              "name": "single"
+            },
+            {
+              "name": "multiple"
+            }
+          ]
+        },
+        {
+          "name": "sort-column",
+          "description": "The `id` of the column the rows are sorted by. Empty: the order of `rows`.",
+          "values": []
+        },
+        {
+          "name": "sort-direction",
+          "description": "The sort order of `sortColumn`.",
+          "values": [
+            {
+              "name": "ascending"
+            },
+            {
+              "name": "descending"
+            }
+          ]
+        },
+        {
+          "name": "manual-sort",
+          "description": "The app sorts `rows` itself (on the server, say): the headers show the sort and fire\n`ui-sort-change`, but the table keeps the order of `rows`.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-tab-panel",
       "description": "The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is\nselected and hides it otherwise. A `<template>` child is a lazy panel: its content is added\nto the panel the first time the panel is shown.\n---\n\n\n### **Slots:**\n - _default_ - The panel content, or a `<template>` with it for a lazy panel.\n\n### **CSS Properties:**\n - **--ui-tab-panel-padding** - Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis. _(default: undefined)_",
       "attributes": [

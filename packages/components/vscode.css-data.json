@@ -358,6 +358,21 @@
       "values": []
     },
     {
+      "name": "--ui-table-max-height",
+      "description": "Block size after which the table scrolls under its header. Defaults to `none`.",
+      "values": []
+    },
+    {
+      "name": "--ui-table-header-bg",
+      "description": "Header background. Defaults to `--ui-color-surface-sunken`.",
+      "values": []
+    },
+    {
+      "name": "--ui-table-row-selected-bg",
+      "description": "Background of selected rows. Defaults to `--ui-color-selection-bg`.",
+      "values": []
+    },
+    {
       "name": "--ui-tab-panel-padding",
       "description": "Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis.",
       "values": []
@@ -772,6 +787,18 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The caption. Not rendered without the `label` slot."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The scroll container around the table."
+    },
+    {
+      "name": "::part(header)",
+      "description": "The header row."
     },
     {
       "name": "::part(label)",

@@ -3086,6 +3086,136 @@
           }
         },
         {
+          "name": "ui-table",
+          "description": "A styled, semantic data table for up to a few hundred rows: rendered from `columns` and\n`rows`, with sortable headers, row selection, a header that stays in view while the table\nscrolls, and row height from the density tokens. Use `ui-data-grid` for large or editable\ndata.\n\n---\n\n\n### **Events:**\n - **ui-sort-change** - The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code.\n- **ui-selection-change** - The user selected or cleared rows (a row's control or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.\n\n### **Slots:**\n - **label** - A visible caption. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-table-max-height** - Block size after which the table scrolls under its header. Defaults to `none`. _(default: undefined)_\n- **--ui-table-header-bg** - Header background. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-table-row-selected-bg** - Background of selected rows. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The caption. Not rendered without the `label` slot.\n- **body** - The scroll container around the table.\n- **header** - The header row.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Accessible name of the table, not shown. The `label` slot shows a caption instead.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "selection",
+              "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+              "value": {
+                "type": "'none' | 'single' | 'multiple'",
+                "default": "'none'"
+              }
+            },
+            {
+              "name": "sort-column",
+              "description": "The `id` of the column the rows are sorted by. Empty: the order of `rows`.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "sort-direction",
+              "description": "The sort order of `sortColumn`.",
+              "value": {
+                "type": "'ascending' | 'descending'",
+                "default": "'ascending'"
+              }
+            },
+            {
+              "name": "manual-sort",
+              "description": "The app sorts `rows` itself (on the server, say): the headers show the sort and fire\n`ui-sort-change`, but the table keeps the order of `rows`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "A visible caption. Use the `label` attribute for a name that is not shown."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-sort-change",
+              "type": "CustomEvent<TableSortChangeDetail>",
+              "description": "The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code."
+            },
+            {
+              "name": "ui-selection-change",
+              "type": "CustomEvent<TableSelectionChangeDetail>",
+              "description": "The user selected or cleared rows (a row's control or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "columns",
+                "description": "The columns, in order.",
+                "type": "TableColumn[]"
+              },
+              {
+                "name": "rows",
+                "description": "The data, one object per row.",
+                "type": "TableRow[]"
+              },
+              {
+                "name": "rowKey",
+                "description": "The key of a row, for `selected`. Default: its `id` property, else its index in `rows`.",
+                "type": "(row: TableRow, index: number) => string"
+              },
+              {
+                "name": "selected",
+                "description": "The keys of the selected rows.",
+                "type": "string[]"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the table, not shown. The `label` slot shows a caption instead.",
+                "type": "string"
+              },
+              {
+                "name": "selection",
+                "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+                "type": "'none' | 'single' | 'multiple'"
+              },
+              {
+                "name": "sortColumn",
+                "description": "The `id` of the column the rows are sorted by. Empty: the order of `rows`.",
+                "type": "string"
+              },
+              {
+                "name": "sortDirection",
+                "description": "The sort order of `sortColumn`.",
+                "type": "'ascending' | 'descending'"
+              },
+              {
+                "name": "manualSort",
+                "description": "The app sorts `rows` itself (on the server, say): the headers show the sort and fire\n`ui-sort-change`, but the table keeps the order of `rows`.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-sort-change",
+                "type": "CustomEvent<TableSortChangeDetail>",
+                "description": "The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code."
+              },
+              {
+                "name": "ui-selection-change",
+                "type": "CustomEvent<TableSelectionChangeDetail>",
+                "description": "The user selected or cleared rows (a row's control or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiTable",
+            "module": "@heliumui/ui/table"
+          }
+        },
+        {
           "name": "ui-tab-panel",
           "description": "The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is\nselected and hides it otherwise. A `<template>` child is a lazy panel: its content is added\nto the panel the first time the panel is shown.\n\n---\n\n\n### **Slots:**\n - _default_ - The panel content, or a `<template>` with it for a lazy panel.\n\n### **CSS Properties:**\n - **--ui-tab-panel-padding** - Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis. _(default: undefined)_",
           "doc-url": "",
@@ -4272,6 +4402,18 @@
           "description": "Track colour when on. Defaults to `--ui-color-action-primary-bg`."
         },
         {
+          "name": "--ui-table-max-height",
+          "description": "Block size after which the table scrolls under its header. Defaults to `none`."
+        },
+        {
+          "name": "--ui-table-header-bg",
+          "description": "Header background. Defaults to `--ui-color-surface-sunken`."
+        },
+        {
+          "name": "--ui-table-row-selected-bg",
+          "description": "Background of selected rows. Defaults to `--ui-color-selection-bg`."
+        },
+        {
           "name": "--ui-tab-panel-padding",
           "description": "Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis."
         },
@@ -4668,6 +4810,18 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(label)",
+          "description": "The caption. Not rendered without the `label` slot."
+        },
+        {
+          "name": "part(body)",
+          "description": "The scroll container around the table."
+        },
+        {
+          "name": "part(header)",
+          "description": "The header row."
         },
         {
           "name": "part(label)",

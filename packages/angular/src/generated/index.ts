@@ -30,6 +30,7 @@ import { UiStackComponent } from './stack';
 import { UiSwitchComponent } from './switch';
 import { UiTabComponent } from './tab';
 import { UiTabPanelComponent } from './tab-panel';
+import { UiTableComponent } from './table';
 import { UiTabsComponent } from './tabs';
 import { UiTagComponent } from './tag';
 import { UiTextareaComponent } from './textarea';
@@ -76,6 +77,7 @@ export { UiStackComponent } from './stack';
 export { UiSwitchComponent } from './switch';
 export { UiTabComponent } from './tab';
 export { UiTabPanelComponent } from './tab-panel';
+export { UiTableComponent } from './table';
 export { UiTabsComponent } from './tabs';
 export { UiTagComponent } from './tag';
 export { UiTextareaComponent } from './textarea';
@@ -124,6 +126,7 @@ export const UI_COMPONENTS = [
   UiSwitchComponent,
   UiTabComponent,
   UiTabPanelComponent,
+  UiTableComponent,
   UiTabsComponent,
   UiTagComponent,
   UiTextareaComponent,

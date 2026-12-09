@@ -34,6 +34,11 @@ import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
 import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
 import type { UiTab as UiTabElement } from '@heliumui/ui/tabs';
 import type { UiTabPanel as UiTabPanelElement } from '@heliumui/ui/tabs';
+import type {
+  UiTable as UiTableElement,
+  TableSelectionChangeDetail,
+  TableSortChangeDetail,
+} from '@heliumui/ui/table';
 import type { UiTabs as UiTabsElement, TabsChangeDetail } from '@heliumui/ui/tabs';
 import type { UiTag as UiTagElement, TagChangeDetail } from '@heliumui/ui/tag';
 import type { UiTextarea as UiTextareaElement } from '@heliumui/ui/textarea';
@@ -297,6 +302,25 @@ declare module 'vue' {
     'ui-tab': UiElementType<UiTabElement, 'value' | 'disabled' | 'selected', {}>;
     /** The content shown for one tab of a `ui-tabs`. The tabs element shows it while its tab is selected and hides it otherwise. A `<template>` child is a lazy panel: its content is added to the panel the first time the panel is shown. */
     'ui-tab-panel': UiElementType<UiTabPanelElement, 'value', {}>;
+    /** A styled, semantic data table for up to a few hundred rows: rendered from `columns` and `rows`, with sortable headers, row selection, a header that stays in view while the table scrolls, and row height from the density tokens. Use `ui-data-grid` for large or editable data. */
+    'ui-table': UiElementType<
+      UiTableElement,
+      | 'columns'
+      | 'rows'
+      | 'rowKey'
+      | 'selected'
+      | 'label'
+      | 'selection'
+      | 'sortColumn'
+      | 'sortDirection'
+      | 'manualSort',
+      {
+        'ui-selection-change': CustomEvent<TableSelectionChangeDetail> & {
+          currentTarget: UiTableElement;
+        };
+        'ui-sort-change': CustomEvent<TableSortChangeDetail> & { currentTarget: UiTableElement };
+      }
+    >;
     /** Layers of related content in one place, one layer at a time: a strip of `ui-tab` elements and the `ui-tab-panel` of the selected tab. Arrow keys move between the tabs; a strip that does not fit scrolls, with scroll buttons for pointer users. */
     'ui-tabs': UiElementType<
       UiTabsElement,

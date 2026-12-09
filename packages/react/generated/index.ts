@@ -30,6 +30,7 @@ export { Stack } from './stack.js';
 export { Switch } from './switch.js';
 export { Tab } from './tab.js';
 export { TabPanel } from './tab-panel.js';
+export { Table } from './table.js';
 export { Tabs } from './tabs.js';
 export { Tag } from './tag.js';
 export { Textarea } from './textarea.js';
