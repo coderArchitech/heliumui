@@ -3,6 +3,11 @@
   "version": 1.1,
   "properties": [
     {
+      "name": "--ui-accordion-border-color",
+      "description": "Colour of the lines between and around the items. Defaults to `--ui-color-border-subtle`.",
+      "values": []
+    },
+    {
       "name": "--ui-alert-bg",
       "description": "Background. Defaults to `--ui-color-feedback-<variant>-bg`.",
       "values": []
@@ -130,6 +135,11 @@
     {
       "name": "--ui-checkbox-checked-bg",
       "description": "Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-details-padding",
+      "description": "Space inside the summary and the content. Defaults to `--ui-space-3`.",
       "values": []
     },
     {
@@ -521,6 +531,22 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(header)",
+      "description": "The native `<summary>`, the button that opens and closes it."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The summary text."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The chevron, which turns when open."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The box around the content."
     },
     {
       "name": "::part(panel)",

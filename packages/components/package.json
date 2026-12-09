@@ -18,6 +18,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./accordion": {
+      "types": "./dist/accordion/define.d.ts",
+      "default": "./dist/accordion/define.js"
+    },
+    "./accordion/class": {
+      "types": "./dist/accordion/accordion.d.ts",
+      "default": "./dist/accordion/accordion.js"
+    },
     "./alert": {
       "types": "./dist/alert/define.d.ts",
       "default": "./dist/alert/define.js"
@@ -65,6 +73,14 @@
     "./checkbox-group/class": {
       "types": "./dist/checkbox-group/checkbox-group.d.ts",
       "default": "./dist/checkbox-group/checkbox-group.js"
+    },
+    "./details": {
+      "types": "./dist/details/define.d.ts",
+      "default": "./dist/details/define.js"
+    },
+    "./details/class": {
+      "types": "./dist/details/details.d.ts",
+      "default": "./dist/details/details.js"
     },
     "./dialog": {
       "types": "./dist/dialog/define.d.ts",

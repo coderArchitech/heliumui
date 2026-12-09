@@ -25,7 +25,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | --- | --- | --- |
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
-| Phase 1 – P0 components | 32 | 27 |
+| Phase 1 – P0 components | 32 | 28 |
 | Phase 2 – P1 components and data grid | 39 | 0 |
 | Release – v1.0 GA | 14 | 3 |
 
@@ -174,7 +174,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | P1-27 | `ui-tabs` (automatic/manual activation, overflow, lazy panels) | §12 | P1-14 | DONE | RFC-0028. One entry, `@heliumui/ui/tabs`: `ui-tabs`, `ui-tab`, `ui-tab-panel` as light-DOM siblings (TDD §20); `tablist` on a shadow wrapper around the `tab` slot (tabs add `slot="tab"` themselves), `tab`/`tabpanel` roles and `aria-controls`/`aria-labelledby` as host attributes with generated IDs. `value` pairing (else by position), `activation` automatic/manual, `orientation`, disabled tabs, cancelable `ui-change`, roving tabindex (RTL), overflow scroll buttons (`ResizeController`, pointer-only), lazy `<template>` panels. Tabs 2.77/4 kB `medium`; base 6.98/7 kB (chevrons drawn inline), shared 10.47/12 kB. 28 browser tests (97.5% lines), 9 stories (axe). No e2e scenario (no form or overlay; `ui-*` event binding already covered). Also restored TDD §12–§30, lost in the ui-menu commit. Left for people: NVDA/VoiceOver pass, design sign-off, Firefox/WebKit runs |
-| P1-28 | `ui-accordion` and `ui-details` | §12 | P0-45 | TODO | |
+| P1-28 | `ui-accordion` and `ui-details` | §12 | P0-45 | DONE | RFC-0029. `ui-details` (`@heliumui/ui/details`): native `<details>`/`<summary>` in the shadow root, `label`/slot, `suffix`, `open`, `disabled`, cancelable `ui-open`/`ui-close` on user action only, follows find-in-page. `ui-accordion` (`@heliumui/ui/accordion`, also defines `ui-details`): single (default) or `multiple`, APG ArrowUp/Down/Home/End between summaries. Details 1.15/1.5 kB, accordion 0.81/1.5 kB `simple`; base 6.98/7 kB (chevron inline), shared 10.47/12 kB. 19 browser tests (100% lines), 10 stories (axe). No e2e (no form or overlay). Left for people: NVDA/VoiceOver pass (summary announced as a disclosure button, no heading level), design sign-off, Firefox/WebKit runs |
 | P1-29 | `ui-pagination` | §8 | P1-20 | TODO | |
 | P1-30 | `ui-table` (sortable headers, row selection, sticky header) | §8 | P0-45 | TODO | |
 | P1-31 | `VirtualizerController` and `ui-virtual-list` (built early to protect the grid stream) | §19 | P0-26 | TODO | Weeks 9–10, critical path |

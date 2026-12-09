@@ -4,6 +4,151 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/accordion/accordion.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "accordionKeyboard",
+          "default": "[ { keys: ['Enter', ' '], action: 'Open or close the focused item' }, { keys: ['ArrowDown'], action: 'Focus the next summary, wrapping' }, { keys: ['ArrowUp'], action: 'Focus the previous summary, wrapping' }, { keys: ['Home'], action: 'Focus the first summary' }, { keys: ['End'], action: 'Focus the last summary' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support (APG accordion pattern). Every summary is in the tab order; the arrow keys,\nHome and End are the optional shortcuts between summaries. Disabled items are skipped."
+        },
+        {
+          "kind": "class",
+          "description": "A stack of `ui-details` items, separated by lines. By default opening one closes the others;\n`multiple` lets several stay open. The arrow keys move between the summaries.",
+          "name": "UiAccordion",
+          "cssProperties": [
+            {
+              "description": "Colour of the lines between and around the items. Defaults to `--ui-color-border-subtle`.",
+              "name": "--ui-accordion-border-color"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-details` items.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "multiple",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Several items may be open at once. Without it, opening an item closes the others.",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "UiDetails[]"
+              },
+              "description": "The `ui-details` children, in order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Several items may be open at once. Without it, opening an item closes the others.",
+              "fieldName": "multiple"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-accordion",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: block",
+          "keyboardMap": {
+            "name": "accordionKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " "],
+                "action": "Open or close the focused item"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the next summary, wrapping"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the previous summary, wrapping"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first summary"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last summary"
+              }
+            ],
+            "module": "src/accordion/accordion.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "accordionKeyboard",
+          "declaration": {
+            "name": "accordionKeyboard",
+            "module": "src/accordion/accordion.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiAccordion",
+          "declaration": {
+            "name": "UiAccordion",
+            "module": "src/accordion/accordion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/accordion/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/accordion/accordion.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-accordion",
+          "declaration": {
+            "name": "UiAccordion",
+            "module": "src/accordion/accordion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/alert/alert.ts",
       "declarations": [
         {
@@ -2327,6 +2472,231 @@
           "declaration": {
             "name": "UiCheckbox",
             "module": "src/checkbox/checkbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/details/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/details/details.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-details",
+          "declaration": {
+            "name": "UiDetails",
+            "module": "src/details/details.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/details/details.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A disclosure: a summary line that shows or hides more content below it. Built on the native\n`<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`.",
+          "name": "UiDetails",
+          "cssProperties": [
+            {
+              "description": "Space inside the summary and the content. Defaults to `--ui-space-3`.",
+              "name": "--ui-details-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<summary>`, the button that opens and closes it.",
+              "name": "header"
+            },
+            {
+              "description": "The summary text.",
+              "name": "label"
+            },
+            {
+              "description": "The chevron, which turns when open.",
+              "name": "icon"
+            },
+            {
+              "description": "The box around the content.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The content shown when open.",
+              "name": ""
+            },
+            {
+              "description": "Rich summary content. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Content at the end of the summary line, such as a badge.",
+              "name": "suffix"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The summary text, and the accessible name of the summary button. The `label` slot takes rich content.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Setting it from code fires no event.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The summary cannot be toggled; it stays focusable and reports `aria-disabled`.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "description": "For the `open` custom state."
+            },
+            {
+              "kind": "method",
+              "name": "#onClick",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ],
+              "description": "The user activated the summary: ask with a cancelable event, then toggle."
+            },
+            {
+              "kind": "method",
+              "name": "#onToggle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "Find-in-page opens a closed `<details>` itself; follow it (no event: not a click)."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user opened it (click, Enter or Space on the summary). Cancelable: `preventDefault()` keeps it closed. Not fired when `open` is set from code.",
+              "name": "ui-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user closed it. Cancelable: `preventDefault()` keeps it open. Not fired when `open` is set from code, or when a `ui-accordion` closes it because another item opened.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The summary text, and the accessible name of the summary button. The `label` slot takes rich content.",
+              "fieldName": "label"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Setting it from code fires no event.",
+              "fieldName": "open"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The summary cannot be toggled; it stays focusable and reports `aria-disabled`.",
+              "fieldName": "disabled"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The content is shown.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-details",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "reserve": "display: block; min-block-size: 40px"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiDetails",
+          "declaration": {
+            "name": "UiDetails",
+            "module": "src/details/details.ts"
           }
         }
       ]
@@ -11309,7 +11679,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@365: {  }, __@dispose@1371: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@369: {  }, __@dispose@1399: {  } } | undefined"
               }
             },
             {

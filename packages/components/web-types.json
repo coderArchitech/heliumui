@@ -7,6 +7,47 @@
     "html": {
       "elements": [
         {
+          "name": "ui-accordion",
+          "description": "A stack of `ui-details` items, separated by lines. By default opening one closes the others;\n`multiple` lets several stay open. The arrow keys move between the summaries.\n\n---\n\n\n### **Slots:**\n - _default_ - The `ui-details` items.\n\n### **CSS Properties:**\n - **--ui-accordion-border-color** - Colour of the lines between and around the items. Defaults to `--ui-color-border-subtle`. _(default: undefined)_",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "multiple",
+              "description": "Several items may be open at once. Without it, opening an item closes the others.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-details` items."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "multiple",
+                "description": "Several items may be open at once. Without it, opening an item closes the others.",
+                "type": "boolean"
+              },
+              {
+                "name": "items",
+                "description": "The `ui-details` children, in order.",
+                "type": "UiDetails[]"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiAccordion",
+            "module": "@heliumui/ui/accordion"
+          }
+        },
+        {
           "name": "ui-alert",
           "description": "A message about the page or a task: information, a success, a warning or an error, with an\noptional title, actions and dismiss button. Errors and warnings are announced at once\n(`role=\"alert\"`); information and success politely (`role=\"status\"`).\n\nA dismissed alert hides itself (the `hidden` attribute); the app can cancel that, or remove\nthe alert, from `ui-close`.\n\n---\n\n\n### **Events:**\n - **ui-close** - The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code.\n\n### **Slots:**\n - _default_ - The message.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **icon** - Replaces the status icon.\n- **actions** - Buttons or links that act on the message, shown below it.\n\n### **CSS Properties:**\n - **--ui-alert-bg** - Background. Defaults to `--ui-color-feedback-<variant>-bg`. _(default: undefined)_\n- **--ui-alert-color** - Text and icon colour. Defaults to `--ui-color-feedback-<variant>-fg`. _(default: undefined)_\n- **--ui-alert-border-color** - Border colour. Defaults to `--ui-color-feedback-<variant>-border`. _(default: undefined)_\n- **--ui-alert-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n- **--ui-alert-padding** - Space inside the alert. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the status icon.\n- **label** - Wrapper around the title. Hidden when there is none.\n- **message** - Wrapper around the message.\n- **actions** - Wrapper around the actions. Hidden when empty.\n- **control** - The dismiss `<button>`. Rendered only with `dismissible`.",
           "doc-url": "",
@@ -779,6 +820,98 @@
           "source": {
             "symbol": "UiCheckbox",
             "module": "@heliumui/ui/checkbox"
+          }
+        },
+        {
+          "name": "ui-details",
+          "description": "A disclosure: a summary line that shows or hides more content below it. Built on the native\n`<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`.\n\n---\n\n\n### **Events:**\n - **ui-open** - The user opened it (click, Enter or Space on the summary). Cancelable: `preventDefault()` keeps it closed. Not fired when `open` is set from code.\n- **ui-close** - The user closed it. Cancelable: `preventDefault()` keeps it open. Not fired when `open` is set from code, or when a `ui-accordion` closes it because another item opened.\n\n### **Slots:**\n - _default_ - The content shown when open.\n- **label** - Rich summary content. Use the `label` attribute for plain text.\n- **suffix** - Content at the end of the summary line, such as a badge.\n\n### **CSS Properties:**\n - **--ui-details-padding** - Space inside the summary and the content. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **header** - The native `<summary>`, the button that opens and closes it.\n- **label** - The summary text.\n- **icon** - The chevron, which turns when open.\n- **body** - The box around the content.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "The summary text, and the accessible name of the summary button. The `label` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Whether the content is shown. Setting it from code fires no event.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "The summary cannot be toggled; it stays focusable and reports `aria-disabled`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The content shown when open."
+            },
+            {
+              "name": "label",
+              "description": "Rich summary content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "suffix",
+              "description": "Content at the end of the summary line, such as a badge."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-open",
+              "type": "CustomEvent<void>",
+              "description": "The user opened it (click, Enter or Space on the summary). Cancelable: `preventDefault()` keeps it closed. Not fired when `open` is set from code."
+            },
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<void>",
+              "description": "The user closed it. Cancelable: `preventDefault()` keeps it open. Not fired when `open` is set from code, or when a `ui-accordion` closes it because another item opened."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "The summary text, and the accessible name of the summary button. The `label` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "open",
+                "description": "Whether the content is shown. Setting it from code fires no event.",
+                "type": "boolean"
+              },
+              {
+                "name": "disabled",
+                "description": "The summary cannot be toggled; it stays focusable and reports `aria-disabled`.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-open",
+                "type": "CustomEvent<void>",
+                "description": "The user opened it (click, Enter or Space on the summary). Cancelable: `preventDefault()` keeps it closed. Not fired when `open` is set from code."
+              },
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<void>",
+                "description": "The user closed it. Cancelable: `preventDefault()` keeps it open. Not fired when `open` is set from code, or when a `ui-accordion` closes it because another item opened."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiDetails",
+            "module": "@heliumui/ui/details"
           }
         },
         {
@@ -3751,6 +3884,10 @@
     "css": {
       "properties": [
         {
+          "name": "--ui-accordion-border-color",
+          "description": "Colour of the lines between and around the items. Defaults to `--ui-color-border-subtle`."
+        },
+        {
           "name": "--ui-alert-bg",
           "description": "Background. Defaults to `--ui-color-feedback-<variant>-bg`."
         },
@@ -3853,6 +3990,10 @@
         {
           "name": "--ui-checkbox-checked-bg",
           "description": "Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
+          "name": "--ui-details-padding",
+          "description": "Space inside the summary and the content. Defaults to `--ui-space-3`."
         },
         {
           "name": "--ui-dialog-width",
@@ -4183,6 +4324,22 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(header)",
+          "description": "The native `<summary>`, the button that opens and closes it."
+        },
+        {
+          "name": "part(label)",
+          "description": "The summary text."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The chevron, which turns when open."
+        },
+        {
+          "name": "part(body)",
+          "description": "The box around the content."
         },
         {
           "name": "part(panel)",

@@ -64,6 +64,20 @@
     "limit": "12 kB"
   },
   {
+    "name": "ui-accordion (incremental, simple)",
+    "path": "packages/components/dist/accordion/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../details/define.js",
+      "../details/details.js"
+    ],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-alert (incremental, simple)",
     "path": "packages/components/dist/alert/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
@@ -98,6 +112,12 @@
     "path": "packages/components/dist/checkbox-group/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "4 kB"
+  },
+  {
+    "name": "ui-details (incremental, simple)",
+    "path": "packages/components/dist/details/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
   },
   {
     "name": "ui-dialog (incremental, medium)",

@@ -1494,6 +1494,8 @@ As built (P1-20, RFC-0021): `ui-select` also accepts `ui-option-group` (a labell
 
 As built (P1-27, RFC-0028): `ui-tabs` puts its `tablist` role on a wrapper in its shadow root around a `tab` slot; each `ui-tab` adds `slot="tab"` to itself when it has none (server-rendered pages write it, for Full SSR). Tabs and panels pair by `value`, else by position, and `value` on `ui-tabs` is the selected tab's value (its index when it has none). Roles and `aria-*` are host attributes, as for `ui-radio`. Selection fires a cancelable `ui-change`. Overflow scrolls the tab list with pointer-only scroll buttons (`aria-hidden`), shown through `:state(overflow)` from `ResizeController`; lazy panels are a `<template>` child stamped on first show.
 
+As built (P1-28, RFC-0029): `ui-details` renders a native `<details>`/`<summary>` in its shadow root (a single native control, `delegatesFocus`), so the name and expanded state are native and find-in-page opens it; the user's toggle goes through a cancelable `ui-open`/`ui-close`. `ui-accordion` stacks `ui-details` children with no role of its own, closes the others in single mode (the native `name` grouping does not cross shadow roots), and adds the APG arrow, Home and End keys between summaries without a roving tabindex.
+
 **Shared rules across these components**
 
 - Any list over 100 items uses `VirtualizerController`.
