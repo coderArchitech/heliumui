@@ -196,6 +196,51 @@ export const SingleSelection: Story = {
   `,
 };
 
+/**
+ * `filter` on a column adds a control to the filter row (loaded on demand): `text`, `number`
+ * and `date` ranges, or `set` (one of the column's values). Enter or F2 edits a filter cell,
+ * Escape goes back to the grid.
+ */
+export const Filtering: Story = {
+  render: () => html`
+    <ui-data-grid
+      label="Employees"
+      .columns=${columns.map((c) => ({
+        ...c,
+        filter: ({ name: 'text', team: 'set', salary: 'number', started: 'date' } as const)[
+          c.id as 'name'
+        ],
+      }))}
+      .rows=${rows.slice(0, 5000)}
+    ></ui-data-grid>
+  `,
+  play: async ({ canvasElement }) => {
+    const grid = host(canvasElement);
+    const canvas = inGrid(canvasElement);
+    const onFilter = fn();
+    grid.addEventListener('ui-filter-change', onFilter);
+    const team = await canvas.findByRole('combobox', { name: 'Filter Team' });
+    await userEvent.selectOptions(team, within(team).getByRole('option', { name: 'Data' }));
+    await expect(onFilter).toHaveBeenCalledTimes(1);
+    await expect(grid.filters).toEqual([{ id: 'team', type: 'set', values: ['Data'] }]);
+    await waitFor(() =>
+      expect(grid.shadowRoot!.querySelector('[role="grid"]')).toHaveAttribute(
+        'aria-rowcount',
+        '1002',
+      ),
+    );
+    await userEvent.type(canvas.getByRole('searchbox', { name: 'Filter Name' }), 'Employee 13');
+    await waitFor(() => expect(dataRows(canvasElement).length).toBeLessThan(20));
+    // Escape leaves the control for its cell; the arrow keys move through the grid again.
+    await userEvent.keyboard('{Escape}{ArrowDown}');
+    await waitFor(() =>
+      expect(
+        (grid.shadowRoot!.activeElement as HTMLElement).closest('[role="row"]'),
+      ).toHaveAttribute('aria-rowindex', '3'),
+    );
+  },
+};
+
 /** Columns pinned to the start and the end stay in view while the grid scrolls sideways. */
 export const PinnedColumns: Story = {
   render: () => html`

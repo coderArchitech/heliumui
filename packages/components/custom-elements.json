@@ -2483,7 +2483,7 @@
         {
           "kind": "variable",
           "name": "dataGridKeyboard",
-          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the cell below' }, { keys: ['ArrowUp'], action: 'Focus the cell above' }, { keys: ['Home'], action: 'Focus the first cell in the row' }, { keys: ['End'], action: 'Focus the last cell in the row' }, { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' }, { keys: ['Control+End'], action: 'Focus the last cell of the last row' }, { keys: ['PageDown'], action: 'Move focus down by the rows in view' }, { keys: ['PageUp'], action: 'Move focus up by the rows in view' }, { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column', }, { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' }, { keys: ['Control+a'], action: 'Select every row (`selection=\"multiple\"`)' }, ] as const satisfies KeyboardMap",
+          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the cell below' }, { keys: ['ArrowUp'], action: 'Focus the cell above' }, { keys: ['Home'], action: 'Focus the first cell in the row' }, { keys: ['End'], action: 'Focus the last cell in the row' }, { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' }, { keys: ['Control+End'], action: 'Focus the last cell of the last row' }, { keys: ['PageDown'], action: 'Move focus down by the rows in view' }, { keys: ['PageUp'], action: 'Move focus up by the rows in view' }, { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter', }, { keys: ['F2'], action: 'On a filter cell: edit the filter' }, { keys: ['Escape'], action: 'While editing a filter: back to the filter cell' }, { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' }, { keys: ['Control+a'], action: 'Select every row (`selection=\"multiple\"`)' }, ] as const satisfies KeyboardMap",
           "description": "Keyboard support (APG grid pattern): the grid is one tab stop; the arrow keys move between\ncells, including the header row. ArrowLeft and ArrowRight swap in right-to-left text. A\ncell holding a control (a sort button, a checkbox) focuses the control."
         },
         {
@@ -2537,7 +2537,7 @@
                 "text": "ColumnDef<Row>[]"
               },
               "default": "[]",
-              "description": "The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`."
+              "description": "The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`."
             },
             {
               "kind": "field",
@@ -2610,6 +2610,19 @@
               "description": "The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it\n(numbers by value, text with the page language). Every column sorts unless `sortable: false`.",
               "parsedType": {
                 "text": "{ id: string, direction: 'asc' | 'desc' }[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "filters",
+              "privacy": "public",
+              "type": {
+                "text": "FilterModel"
+              },
+              "default": "[]",
+              "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
+              "parsedType": {
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@374: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@374: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -2725,7 +2738,49 @@
                 "text": "number"
               },
               "default": "1",
-              "description": "Header rows above the data (the header)."
+              "description": "Header rows above the data: the header, and the filter row once filtering has loaded."
+            },
+            {
+              "kind": "field",
+              "name": "#filtering",
+              "privacy": "private",
+              "type": {
+                "text": "typeof Filtering | undefined"
+              },
+              "description": "The filtering feature, loaded when a column has `filter`.",
+              "parsedType": {
+                "text": "{ setValues: {  }, filterControls: {  }, writeFilter: {  }, readFilter: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#loadingFilters",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#editing",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1",
+              "description": "Column of the filter cell being edited (its controls are tabbable), or -1."
+            },
+            {
+              "kind": "field",
+              "name": "#announceTimer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "parsedType": {
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@985: {  } } | undefined"
+              }
             },
             {
               "kind": "field",
@@ -3070,6 +3125,34 @@
             },
             {
               "kind": "method",
+              "name": "#onInput",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "A filter control changed: the new filters, through a cancelable event."
+            },
+            {
+              "kind": "method",
+              "name": "#onFocusOut",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ],
+              "description": "Leaving the edited filter cell ends editing."
+            },
+            {
+              "kind": "method",
               "name": "#onDblClick",
               "privacy": "private",
               "parameters": [
@@ -3196,6 +3279,20 @@
             },
             {
               "kind": "method",
+              "name": "#filterCell",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "col",
+                  "type": {
+                    "text": "GridColumn<Row>"
+                  }
+                }
+              ],
+              "description": "A filter row cell: the column's filter controls, or empty."
+            },
+            {
+              "kind": "method",
               "name": "#cell",
               "privacy": "private",
               "parameters": [
@@ -3273,6 +3370,13 @@
             }
           ],
           "events": [
+            {
+              "type": {
+                "text": "CustomEvent<DataGridFilterChangeDetail>"
+              },
+              "description": "The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code.",
+              "name": "ui-filter-change"
+            },
             {
               "type": {
                 "text": "CustomEvent<DataGridSortChangeDetail>"
@@ -3380,7 +3484,15 @@
               },
               {
                 "keys": ["Enter"],
-                "action": "On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column"
+                "action": "On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter"
+              },
+              {
+                "keys": ["F2"],
+                "action": "On a filter cell: edit the filter"
+              },
+              {
+                "keys": ["Escape"],
+                "action": "While editing a filter: back to the filter cell"
               },
               {
                 "keys": [" "],
@@ -3529,6 +3641,160 @@
           "declaration": {
             "name": "UiDataGrid",
             "module": "src/data-grid/data-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/filtering.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "setValues",
+          "return": {
+            "type": {
+              "text": "unknown[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "def",
+              "type": {
+                "text": "ColumnDef<Row>"
+              }
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "readonly Row[]"
+              }
+            }
+          ],
+          "description": "The values a set filter offers for `def`: the column's distinct values, sorted, at most 200."
+        },
+        {
+          "kind": "function",
+          "name": "filterControls",
+          "return": {
+            "type": {
+              "text": "TemplateResult | typeof nothing"
+            }
+          },
+          "parameters": [
+            {
+              "name": "o",
+              "type": {
+                "text": "FilterCellOptions<Row>"
+              }
+            }
+          ],
+          "description": "The controls of one filter cell. Every control has the class `f`."
+        },
+        {
+          "kind": "function",
+          "name": "writeFilter",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "def",
+              "type": {
+                "text": "ColumnDef<Row>"
+              }
+            },
+            {
+              "name": "cell",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "filter",
+              "type": {
+                "text": "ColumnFilter | undefined"
+              }
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "readonly Row[]"
+              }
+            }
+          ],
+          "description": "Puts the controls in `cell` back to `filter` (after a cancelled `ui-filter-change`)."
+        },
+        {
+          "kind": "function",
+          "name": "readFilter",
+          "return": {
+            "type": {
+              "text": "ColumnFilter | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "def",
+              "type": {
+                "text": "ColumnDef<Row>"
+              }
+            },
+            {
+              "name": "cell",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "readonly Row[]"
+              }
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "ColumnFilter | undefined"
+              }
+            }
+          ],
+          "description": "The filter the controls in `cell` describe, or `undefined` when they keep every row."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "setValues",
+          "declaration": {
+            "name": "setValues",
+            "module": "src/data-grid/filtering.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "filterControls",
+          "declaration": {
+            "name": "filterControls",
+            "module": "src/data-grid/filtering.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "writeFilter",
+          "declaration": {
+            "name": "writeFilter",
+            "module": "src/data-grid/filtering.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "readFilter",
+          "declaration": {
+            "name": "readFilter",
+            "module": "src/data-grid/filtering.ts"
           }
         }
       ]
@@ -13397,7 +13663,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@1534: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@985: {  } } | undefined"
               }
             },
             {

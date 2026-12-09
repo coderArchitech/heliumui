@@ -142,6 +142,31 @@ export default css`
     accent-color: var(--ui-color-action-primary-bg);
   }
 
+  .filter {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-1);
+    padding-inline: var(--ui-space-1);
+  }
+
+  .f {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    block-size: max(24px, calc(100% - 2 * var(--ui-space-1)));
+    box-sizing: border-box;
+    margin: 0;
+    padding-inline: var(--ui-space-1);
+    border: var(--ui-border-width) solid var(--ui-color-border-default);
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-color-control-bg);
+    color: var(--ui-color-text-default);
+    font: inherit;
+  }
+
+  .f::placeholder {
+    color: var(--ui-color-text-muted);
+  }
+
   .sort {
     display: flex;
     align-items: center;
@@ -196,7 +221,8 @@ export default css`
   [role='gridcell']:focus-visible,
   [role='columnheader']:focus-visible,
   .r button:focus-visible,
-  .r input:focus-visible {
+  .r input:focus-visible,
+  .r select:focus-visible {
     outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring);
     outline-offset: calc(-1 * var(--ui-focus-ring-width));
   }
@@ -222,8 +248,15 @@ export default css`
     [role='gridcell']:focus-visible,
     [role='columnheader']:focus-visible,
     .r button:focus-visible,
-    .r input:focus-visible {
+    .r input:focus-visible,
+    .r select:focus-visible {
       outline-color: Highlight;
+    }
+
+    .f {
+      border-color: FieldText;
+      background: Field;
+      color: FieldText;
     }
   }
 `;

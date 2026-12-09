@@ -92,6 +92,7 @@ export const PLAYGROUNDS: Playground[] = [
         '--route /scenarios/pilot-form=scenarios/pilot-form.html',
         '--route /scenarios/settings-form=scenarios/settings-form.html',
         '--route /scenarios/overlays=scenarios/overlays.html',
+        '--route /scenarios/data-grid=scenarios/data-grid.html',
         '--route /scenarios/icons=scenarios/icons.html',
         '--reports',
       ].join(' '),

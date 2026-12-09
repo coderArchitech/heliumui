@@ -278,6 +278,11 @@ const at = (el: HTMLElement) => {
   const cell = active(el)!.closest<HTMLElement>('[data-c]')!;
   return [Number(cell.parentElement!.dataset.r), Number(cell.dataset.c)];
 };
+/** Waits for the lazily loaded filter row. */
+const filterRow = async (el: HTMLElement & { updateComplete: Promise<unknown> }) => {
+  await expect.poll(() => el.shadowRoot!.querySelector('.filters')).not.toBeNull();
+  await el.updateComplete;
+};
 /** Focuses the grid's tab stop (the first header cell's control) the way Tab would. */
 const focusFirst = async (el: HTMLElement & { updateComplete: Promise<unknown> }) => {
   el.shadowRoot!.querySelector<HTMLElement>('[tabindex="0"]')!.focus();
@@ -295,13 +300,15 @@ describe('ui-data-grid keyboard', () => {
   });
 
   test('every key in the map does what it says', async () => {
-    const el = await grid({ rows: many(200), selection: 'multiple' });
+    const filtered = columns.map((c) => (c.id === 'team' ? { ...c, filter: 'text' as const } : c));
+    const el = await grid({ rows: many(200), selection: 'multiple', columns: filtered });
+    await filterRow(el);
     await frame();
     await testKeyboardMap(el, dataGridKeyboard, {
       events: ['ui-row-activate'],
       setup: async ({ key }) => {
-        // Start in the middle so every move has room.
-        const start = key === 'Enter' ? [1, 2] : [3, 2];
+        // Start in the middle so every move has room; F2 and Escape start in the filter row.
+        const start = key === 'Enter' ? [2, 2] : key === 'F2' || key === 'Escape' ? [1, 3] : [4, 2];
         el.selected = [];
         el.scrollToIndex(0, 'start');
         await frame();
@@ -311,20 +318,23 @@ describe('ui-data-grid keyboard', () => {
           `[data-r="${start[0]}"] > [data-c="${start[1]}"]`,
         )!;
         cell.focus();
+        if (key === 'Escape') cell.querySelector<HTMLElement>('.f')!.focus();
         await el.updateComplete;
       },
       expect: {
-        ArrowRight: () => expect(at(el)).toEqual([3, 3]),
-        ArrowLeft: () => expect(at(el)).toEqual([3, 1]),
-        ArrowDown: () => expect(at(el)).toEqual([4, 2]),
-        ArrowUp: () => expect(at(el)).toEqual([2, 2]),
-        Home: () => expect(at(el)).toEqual([3, 0]),
-        End: () => expect(at(el)).toEqual([3, 3]),
+        ArrowRight: () => expect(at(el)).toEqual([4, 3]),
+        ArrowLeft: () => expect(at(el)).toEqual([4, 1]),
+        ArrowDown: () => expect(at(el)).toEqual([5, 2]),
+        ArrowUp: () => expect(at(el)).toEqual([3, 2]),
+        Home: () => expect(at(el)).toEqual([4, 0]),
+        End: () => expect(at(el)).toEqual([4, 3]),
         'Control+Home': () => expect(at(el)).toEqual([0, 0]),
-        'Control+End': () => expect(at(el)).toEqual([200, 3]),
-        PageDown: () => expect(at(el)[0]).toBeGreaterThan(5),
-        PageUp: () => expect(at(el)).toEqual([1, 2]),
+        'Control+End': () => expect(at(el)).toEqual([201, 3]),
+        PageDown: () => expect(at(el)[0]).toBeGreaterThan(6),
+        PageUp: () => expect(at(el)).toEqual([2, 2]),
         Enter: ({ effects }) => expect(effects.events).toContain('ui-row-activate'),
+        F2: () => expect(active(el)!.matches('input.f[tabindex="0"]')).toBe(true),
+        Escape: () => expect(active(el)!.matches('[data-c="3"].filter')).toBe(true),
         ' ': () => expect(el.selected).toHaveLength(1),
         'Control+a': () => expect(el.selected).toHaveLength(200),
       },
@@ -581,5 +591,155 @@ describe('ui-data-grid selection', () => {
     const el = await grid({ selection: 'multiple', rowKey: (p: Person) => `k-${p.name}` });
     await userEvent.click(page.getByRole('checkbox', { name: 'Select Alan' }));
     expect(el.selected).toEqual(['k-Alan']);
+  });
+});
+
+const filterColumns: ColumnDef<Person>[] = [
+  { id: 'name', header: 'Name', filter: 'text' },
+  { id: 'age', header: 'Age', filter: 'number' },
+  { id: 'team', header: 'Team', filter: 'set' },
+];
+
+describe('ui-data-grid filtering', () => {
+  test('without a `filter` column there is no filter row', async () => {
+    const el = await grid();
+    await frame();
+    expect(root(el).querySelector('.filters')).toBeNull();
+    expect(root(el).querySelector('[role="grid"]')).toHaveAttribute('aria-rowcount', '4');
+  });
+
+  test('a filter row below the header, counted in aria-rowcount', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    const row = root(el).querySelector('.filters')!;
+    expect(row).toHaveAttribute('aria-rowindex', '2');
+    expect(root(el).querySelector('[role="grid"]')).toHaveAttribute('aria-rowcount', '5');
+    expect(dataRows(el)[0]).toHaveAttribute('aria-rowindex', '3');
+    await expect.element(page.getByRole('searchbox', { name: 'Filter Name' })).toBeInTheDocument();
+    await expect
+      .element(page.getByRole('spinbutton', { name: 'Filter Age (From)' }))
+      .toBeInTheDocument();
+    await expect.element(page.getByRole('combobox', { name: 'Filter Team' })).toBeInTheDocument();
+    // Controls are not tab stops until their cell is edited.
+    expect(row.querySelectorAll('[tabindex="0"]')).toHaveLength(0);
+  });
+
+  test('typing in a text filter fires ui-filter-change and filters the rows, then announces the count', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    const spy = vi.fn();
+    el.addEventListener('ui-filter-change', spy);
+    await userEvent.fill(page.getByRole('searchbox', { name: 'Filter Name' }), 'al');
+    expect(spy).toHaveBeenCalled();
+    const { detail } = spy.mock.lastCall![0] as CustomEvent;
+    expect(detail).toEqual({
+      filters: [{ id: 'name', type: 'text', value: 'al' }],
+      column: 'name',
+    });
+    expect(el.filters).toEqual([{ id: 'name', type: 'text', value: 'al' }]);
+    await el.updateComplete;
+    expect(names(el)).toEqual(['Alan']);
+    await expect
+      .poll(() => document.querySelector('[data-ui-announcer="polite"]')?.textContent, {
+        timeout: 2000,
+      })
+      .toContain('1 row');
+  });
+
+  test('number bounds and the set filter combine (AND)', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    await userEvent.fill(page.getByRole('spinbutton', { name: 'Filter Age (From)' }), '30');
+    await el.updateComplete;
+    expect(names(el).sort()).toEqual(['Ada', 'Alan']);
+    await userEvent.selectOptions(page.getByRole('combobox', { name: 'Filter Team' }), 'data');
+    await el.updateComplete;
+    expect(names(el)).toEqual(['Alan']);
+    expect(el.filters).toEqual([
+      { id: 'age', type: 'number', min: 30, max: undefined },
+      { id: 'team', type: 'set', values: ['data'] },
+    ]);
+    await userEvent.selectOptions(page.getByRole('combobox', { name: 'Filter Team' }), 'All');
+    expect(el.filters).toEqual([{ id: 'age', type: 'number', min: 30, max: undefined }]);
+  });
+
+  test('a date filter keeps rows between the bounds', async () => {
+    const rows = [
+      { id: '1', name: 'Old', on: '2020-05-01' },
+      { id: '2', name: 'New', on: '2024-05-01' },
+    ];
+    const el = await grid<(typeof rows)[number]>({
+      rows,
+      columns: [
+        { id: 'name', header: 'Name' },
+        { id: 'on', header: 'On', filter: 'date' },
+      ],
+    });
+    await filterRow(el);
+    await userEvent.fill(page.getByRole('textbox', { name: 'Filter On (From)' }), '2023-01-01');
+    await el.updateComplete;
+    expect(names(el)).toEqual(['New']);
+    expect(el.filters).toEqual([{ id: 'on', type: 'date', from: '2023-01-01', to: undefined }]);
+  });
+
+  test('cancelling ui-filter-change keeps the filters and puts the control back', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    el.addEventListener('ui-filter-change', (e) => e.preventDefault());
+    const input = page.getByRole('searchbox', { name: 'Filter Name' });
+    await userEvent.fill(input, 'x');
+    await el.updateComplete;
+    expect(el.filters).toEqual([]);
+    expect(dataRows(el)).toHaveLength(3);
+    await expect.element(input).toHaveValue('');
+  });
+
+  test('setting filters from code filters and shows them, without an event', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    const spy = vi.fn();
+    el.addEventListener('ui-filter-change', spy);
+    el.filters = [
+      { id: 'name', type: 'text', value: 'gr' },
+      { id: 'team', type: 'set', values: ['web'] },
+    ];
+    await el.updateComplete;
+    expect(names(el)).toEqual(['Grace']);
+    await expect.element(page.getByRole('searchbox', { name: 'Filter Name' })).toHaveValue('gr');
+    await expect
+      .element(page.getByRole('combobox', { name: 'Filter Team' }))
+      .toHaveDisplayValue('web');
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  test('Enter edits a filter cell, Escape returns to it, leaving ends editing', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    root(el).querySelector<HTMLElement>('[tabindex="0"]')!.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await el.updateComplete;
+    expect(at(el)).toEqual([1, 0]);
+    await userEvent.keyboard('{ArrowRight}{Enter}');
+    await el.updateComplete;
+    expect(active(el)).toHaveAttribute('data-b', 'low');
+    // While editing, Tab moves between the cell's controls and arrow keys stay in them.
+    await userEvent.tab();
+    expect(active(el)).toHaveAttribute('data-b', 'high');
+    await userEvent.keyboard('{ArrowLeft}{Escape}');
+    await el.updateComplete;
+    expect(at(el)).toEqual([1, 1]);
+    expect(active(el)!.classList.contains('filter')).toBe(true);
+    expect(root(el).querySelectorAll('.f[tabindex="0"]')).toHaveLength(0);
+    await userEvent.keyboard('{ArrowDown}');
+    expect(at(el)).toEqual([2, 1]);
+  });
+
+  test('removing every column `filter` removes the filter row', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    // Columns change to have no filter: the filter row goes away.
+    el.columns = columns;
+    await el.updateComplete;
+    expect(root(el).querySelector('.filters')).toBeNull();
   });
 });

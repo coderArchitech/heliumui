@@ -22,7 +22,7 @@ is in the branch.
 | P2-02 | Renderer: virtualised rows and columns, sticky header, pinned columns, `cell`/`format`/`renderCell`, `ui-viewport-change` | Done |
 | P2-03 | APG grid keyboard, `aria-rowcount`/`aria-colcount`, `ui-row-activate` | Done |
 | P2-04 | Sorting (multi-sort) and single or multiple selection, with announcements | Done |
-| P2-05 | Filtering (lazily loaded filter row) | Planned |
+| P2-05 | Filtering: a filter row loaded on demand (text, number and date ranges, set), with announcements | Done |
 | P2-06 to P2-10 | Resize, reorder and pinning UI, editing, CSV export, server data source | Later wave |
 
 ## Problem and use cases
@@ -42,7 +42,7 @@ table for up to a few hundred rows; above that, or when cells need grid navigati
 | `selection` | `selection` | `'none' \| 'single' \| 'multiple'` | `'none'` | yes | Adds a selection column (P2-04). |
 | `selected` | – | `string[]` | `[]` | no | Keys of the selected rows (P2-04). |
 | `sort` | – | `SortModel` | `[]` | no | `[{ id, direction }]`, first entry is the primary sort (P2-04). |
-| `filters` | – | `FilterModel` | `[]` | no | Active column filters, plain serialisable data (P2-05). |
+| `filters` | – | `FilterModel` | `[]` | no | Active column filters, plain serialisable data: `{ id, type: 'text', value, op? }`, `{ id, type: 'number', min?, max? }`, `{ id, type: 'date', from?, to? }`, `{ id, type: 'set', values }`. A row must match all. |
 
 `dataSource`, `features` and the other TDD §19 options arrive with their tasks (P2-06 to P2-10).
 
@@ -92,7 +92,9 @@ first header cell.
 | Home / End | First / last cell in the row |
 | Ctrl+Home / Ctrl+End | First header cell / last cell of the last row (Cmd on macOS) |
 | PageDown / PageUp | Down / up by the rows in view |
-| Enter | On a data cell: `ui-row-activate`; on a header: sort (P2-05: on a filter cell, edit) |
+| Enter | On a data cell: `ui-row-activate`; on a header: sort; on a filter cell: edit the filter |
+| F2 | On a filter cell: edit the filter |
+| Escape | While editing a filter: back to the filter cell |
 | Space | Toggle the row's selection (on a header: sort) |
 | Ctrl+A | Select every row (`multiple`) |
 
@@ -143,9 +145,27 @@ Rendering, as built (P2-02):
 - Both go through cancelable events; on `preventDefault()` the state stays and the controls are put back.
 - Announcements through `announce()` (polite): the new primary sort, or "Not sorted"; the selected count.
 
+## Filtering (P2-05)
+
+- TDD §19 feature module: `data-grid/filtering.ts` is imported on demand when a column has `filter`, so grids without
+  filters never load it (it is its own chunk in `dist/`). Until it loads there is no filter row.
+- The filter row is the second row of the header rowgroup (`aria-rowindex="2"`, counted in `aria-rowcount`); a cell per
+  column, empty for columns without `filter`. Controls are native: `text` an `<input type="search">` (contains),
+  `number` and `date` two inputs (from, to; inclusive), `set` a `<select>` of the column's distinct values (sorted, at most
+  200) plus "All".
+- APG "widgets in cells": the filter cell is the grid's tab stop and its controls have `tabindex="-1"`; Enter or F2 (or a
+  click) edits the cell, which makes its controls tabbable so Tab moves between the two bounds and the keys stay with the
+  control; Escape goes back to the cell, and focus leaving the cell ends editing.
+- Each `input` builds the column's filter from its controls (an empty control removes it) and fires a cancelable
+  `ui-filter-change`; on `preventDefault()` the filters stay and the controls are put back. The row count is announced
+  (polite) once typing pauses for 500 ms.
+- Deviation: a `set` filter chosen in the row is one value; several values come from `filters` (shown as one extra
+  option). A multi-select set picker would need a popup, which the filter row does not have yet.
+
 ## Built-in strings and formatting
 
-New keys in `@heliumui/core/localize`: `sortedAscending(column)`, `sortedDescending(column)`, `sortCleared`. Reused:
+New keys in `@heliumui/core/localize`: `sortedAscending(column)`, `sortedDescending(column)`, `sortCleared` (P2-04);
+`filterColumn(column)` ("Filter Name"), `filterFrom`, `filterTo`, `filterAll`, `rowCount(count)` (P2-05). Reused:
 `selectAllRows`, `selectRow(name)` (the row's first column text), `selectedCount(count)`. Cell text comes from `format`
 (the documented fast path).
 

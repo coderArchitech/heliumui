@@ -47,6 +47,15 @@ export interface Translation {
   sortedDescending: (column: string) => string;
   /** Announced when the user removes the sort (`ui-data-grid`). */
   sortCleared: string;
+  /** Accessible name of a column's filter (`ui-data-grid`): "Filter Name". */
+  filterColumn: (column: string) => string;
+  /** Lower and upper bound inputs of a number or date filter (`ui-data-grid`). */
+  filterFrom: string;
+  filterTo: string;
+  /** The set filter option that keeps every row (`ui-data-grid`). */
+  filterAll: string;
+  /** Announced when the user filters (`ui-data-grid`): "248 rows". */
+  rowCount: (count: number) => string;
   /** Error of a required group with nothing checked (`ui-checkbox-group`). */
   selectAtLeastOne: string;
   /** Error of a required single choice with nothing chosen (`ui-radio-group`). */
@@ -87,6 +96,11 @@ export const en: Translation = {
   sortedAscending: (column) => `Sorted by ${column}, ascending`,
   sortedDescending: (column) => `Sorted by ${column}, descending`,
   sortCleared: 'Not sorted',
+  filterColumn: (column) => `Filter ${column}`,
+  filterFrom: 'From',
+  filterTo: 'To',
+  filterAll: 'All',
+  rowCount: (count) => (count === 1 ? '1 row' : `${count} rows`),
   selectAtLeastOne: 'Select at least one option.',
   selectOne: 'Select an option.',
 };

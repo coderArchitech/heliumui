@@ -154,6 +154,10 @@ declare module 'svelte/elements' {
       label?: UiDataGrid['label'] | null;
       /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
       selection?: UiDataGrid['selection'] | null;
+      /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
+      'onui-filter-change'?: (
+        event: CustomEvent<DataGridFilterChangeDetail> & { currentTarget: UiDataGrid },
+      ) => void;
       /** The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code. */
       'onui-sort-change'?: (
         event: CustomEvent<DataGridSortChangeDetail> & { currentTarget: UiDataGrid },

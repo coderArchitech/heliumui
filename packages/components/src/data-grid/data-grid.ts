@@ -7,6 +7,8 @@ import { ResizeController } from '@heliumui/core/resize';
 import { MAX_SIZE, VirtualizerController, computeRange } from '@heliumui/core/virtualizer';
 
 import styles from './data-grid.styles.js';
+// Types only: the module itself is imported on demand.
+import type * as Filtering from './filtering.js';
 import {
   autoKey,
   columnWindow,
@@ -14,6 +16,8 @@ import {
   getCellValue,
   nextSortModel,
   type ColumnDef,
+  type ColumnFilter,
+  type FilterModel,
   type GridModel,
   type SelectionMode,
   type SortDirection,
@@ -55,6 +59,14 @@ export interface DataGridSortChangeDetail {
   direction: SortDirection | null;
 }
 
+/** `detail` of `ui-filter-change`. */
+export interface DataGridFilterChangeDetail {
+  /** The filters after the change. */
+  filters: FilterModel;
+  /** Id of the column whose filter changed. */
+  column: string;
+}
+
 /** `detail` of `ui-selection-change`. */
 export interface DataGridSelectionChangeDetail {
   /** The keys of the selected rows after the change. */
@@ -89,8 +101,11 @@ export const dataGridKeyboard = [
   { keys: ['PageUp'], action: 'Move focus up by the rows in view' },
   {
     keys: ['Enter'],
-    action: 'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column',
+    action:
+      'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter',
   },
+  { keys: ['F2'], action: 'On a filter cell: edit the filter' },
+  { keys: ['Escape'], action: 'While editing a filter: back to the filter cell' },
   { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' },
   { keys: ['Control+a'], action: 'Select every row (`selection="multiple"`)' },
 ] as const satisfies KeyboardMap;
@@ -133,6 +148,7 @@ const defaultKey = (row: unknown) => {
  * @cssprop --ui-data-grid-header-bg - Header background. Defaults to `--ui-color-surface-sunken`.
  * @cssprop --ui-data-grid-row-selected-bg - Background of selected rows. Defaults to `--ui-color-selection-bg`.
  * @cssprop --ui-data-grid-row-selected-color - Text colour of selected rows. Defaults to `--ui-color-selection-fg`.
+ * @fires {CustomEvent<DataGridFilterChangeDetail>} ui-filter-change - The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code.
  * @fires {CustomEvent<DataGridSortChangeDetail>} ui-sort-change - The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.
  * @fires {CustomEvent<DataGridSelectionChangeDetail>} ui-selection-change - The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
  * @fires {CustomEvent<DataGridRowActivateDetail>} ui-row-activate - The user pressed Enter on a data cell or double-clicked a row.
@@ -148,11 +164,12 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     rowKey: { attribute: false },
     selected: { attribute: false },
     sort: { attribute: false },
+    filters: { attribute: false },
     label: { reflect: true, useDefault: true },
     selection: { reflect: true, useDefault: true },
   };
 
-  /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. */
+  /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. */
   columns: ColumnDef<Row>[] = [];
 
   /** The data, one object per row. */
@@ -176,6 +193,12 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
    */
   sort: SortModel = [];
 
+  /**
+   * The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
+   * A column with `filter` gets a control in the filter row below the header.
+   */
+  filters: FilterModel = [];
+
   readonly #slots = new HasSlotController(this, ['label']);
   readonly #localize = new LocalizeController(this);
   readonly #model: GridModel<Row> = createGridModel<Row>({
@@ -195,8 +218,14 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   #first = -1;
   #last = -1;
 
-  /** Header rows above the data (the header). */
+  /** Header rows above the data: the header, and the filter row once filtering has loaded. */
   #headerRows = 1;
+  /** The filtering feature, loaded when a column has `filter`. */
+  #filtering: typeof Filtering | undefined;
+  #loadingFilters = false;
+  /** Column of the filter cell being edited (its controls are tabbable), or -1. */
+  #editing = -1;
+  #announceTimer: ReturnType<typeof setTimeout> | undefined;
   /** Every visible column, in display order. */
   #cols: GridColumn<Row>[] = [];
   /** Rendered columns; `null` is a gap standing in for scrolled-out columns. */
@@ -272,6 +301,7 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     this.#scroller = undefined;
     cancelAnimationFrame(this.#frame);
     this.#frame = 0;
+    clearTimeout(this.#announceTimer);
     for (const { cleanup } of this.#mounts.values()) cleanup?.();
     this.#mounts.clear();
   }
@@ -330,6 +360,14 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     if (changed.has('columns')) model.setColumns(this.columns);
     if (changed.has('rows')) model.setRows(this.rows);
     if (changed.has('sort')) model.setSort(this.sort);
+    if (changed.has('filters')) model.setFilters(this.filters);
+    if (!this.#filtering && !this.#loadingFilters && this.columns.some((c) => c.filter)) {
+      this.#loadingFilters = true;
+      void import('./filtering.js').then((m) => {
+        this.#filtering = m;
+        this.requestUpdate();
+      });
+    }
     if (changed.has('selection')) model.setSelectionMode(this.selection);
     if (changed.has('selected') || changed.has('selection')) {
       const keys = this.selection === 'single' ? this.selected.slice(0, 1) : this.selected;
@@ -351,6 +389,12 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   /** Columns, their widths, pinning and the column window (no layout reads). */
   #layout() {
     const model = this.#model;
+    const headerRows = this.#filtering && this.columns.some((c) => c.filter) ? 2 : 1;
+    if (headerRows !== this.#headerRows) {
+      if (this.#focus.r > 0)
+        this.#focus = { ...this.#focus, r: this.#focus.r + headerRows - this.#headerRows };
+      this.#headerRows = headerRows;
+    }
     const layout = model.getColumnLayout();
     const cols: GridColumn<Row>[] = [];
     const add = (def: ColumnDef<Row> | undefined, width: number, pin?: 's' | 'e') =>
@@ -464,7 +508,7 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   #focusTarget() {
     const { r, c } = this.#focus;
     const cell = this.renderRoot.querySelector<HTMLElement>(`[data-r="${r}"] > [data-c="${c}"]`);
-    return cell?.querySelector<HTMLElement>('button,input,select') ?? cell;
+    return cell?.querySelector<HTMLElement>('button,input:not(.f)') ?? cell;
   }
 
   /** Runs `renderCell` for bridge cells whose row or column changed, and cleans up the rest. */
@@ -493,9 +537,19 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   /** Grid navigation (see {@link dataGridKeyboard}). */
   #onKeydown(event: KeyboardEvent) {
     const target = event.target as HTMLElement;
+    const { r, c } = this.#focus;
+    if (target.matches('.f')) {
+      // A filter control keeps its keys; Escape goes back to the cell.
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        this.#editing = -1;
+        this.requestUpdate();
+        target.closest<HTMLElement>('[data-c]')!.focus();
+      }
+      return;
+    }
     // Text entry inside a cell keeps its keys.
     if (target.matches('input:not([type="checkbox"],[type="radio"]),select,textarea')) return;
-    const { r, c } = this.#focus;
     const count = this.#model.getRowCount();
     const lastRow = this.#headerRows + count - 1;
     const lastCol = this.#cols.length - 1;
@@ -521,6 +575,14 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     if (move) {
       event.preventDefault();
       void this.#moveTo(move[0], move[1]);
+    } else if ((key === 'Enter' || key === 'F2') && r === 1 && this.#headerRows === 2) {
+      const control = target.querySelector<HTMLElement>('.f');
+      if (control) {
+        event.preventDefault();
+        this.#editing = c;
+        this.requestUpdate();
+        void this.updateComplete.then(() => control.focus());
+      }
     } else if (
       key === 'Enter' &&
       r >= this.#headerRows &&
@@ -606,6 +668,43 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     else this.#toggle(key, input.checked);
   }
 
+  /** A filter control changed: the new filters, through a cancelable event. */
+  #onInput(event: Event) {
+    const control = event.target as HTMLElement;
+    if (!this.#filtering || !control.matches('.f')) return;
+    const cell = control.closest<HTMLElement>('[data-c]')!;
+    const def = this.#cols[Number(cell.dataset.c)]!.def!;
+    const current = this.filters.find((f) => f.id === def.id);
+    const next = this.#filtering.readFilter(def, cell, this.rows, current);
+    if (JSON.stringify(next) === JSON.stringify(current)) return;
+    const filters: ColumnFilter[] = this.filters.filter((f) => f.id !== def.id);
+    if (next) filters.push(next);
+    const detail = { filters, column: def.id };
+    if (
+      this.emit<DataGridFilterChangeDetail>('ui-filter-change', detail, { cancelable: true })
+        .defaultPrevented
+    ) {
+      this.#filtering.writeFilter(def, cell, current, this.rows);
+      return;
+    }
+    this.filters = filters;
+    // The row count, once typing pauses.
+    clearTimeout(this.#announceTimer);
+    this.#announceTimer = setTimeout(() => {
+      void announce(this.#localize.term('rowCount', this.#model.getRowCount()));
+    }, 500);
+  }
+
+  /** Leaving the edited filter cell ends editing. */
+  #onFocusOut(event: FocusEvent) {
+    if (this.#editing < 0) return;
+    const cell = (event.target as HTMLElement).closest('[data-c]');
+    if (!cell?.contains(event.relatedTarget as Node | null)) {
+      this.#editing = -1;
+      this.requestUpdate();
+    }
+  }
+
   #onDblClick(event: MouseEvent) {
     const r = Number((event.target as HTMLElement).closest<HTMLElement>('.rows > .r')?.dataset.r);
     if (!Number.isNaN(r)) this.#activate(r - this.#headerRows);
@@ -669,6 +768,11 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     const r = Number(cell?.parentElement?.dataset.r);
     if (!cell || Number.isNaN(r)) return;
     const c = Number(cell.dataset.c);
+    // Clicking or tabbing into a filter control edits its cell.
+    if ((event.target as HTMLElement).matches('.f') && this.#editing !== c) {
+      this.#editing = c;
+      this.requestUpdate();
+    }
     if (r !== this.#focus.r || c !== this.#focus.c) {
       this.#focus = { r, c };
       this.requestUpdate();
@@ -760,6 +864,33 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
               ${this.sort.length > 1 && item ? html`<span class="order" aria-hidden="true">${index + 1}</span>` : nothing}
             </button>`
           : def.header
+      }
+    </div>`;
+  }
+
+  /** A filter row cell: the column's filter controls, or empty. */
+  #filterCell(col: GridColumn<Row>) {
+    const { def, index: c } = col;
+    const { ps, pe } = this.#pinAttrs(col);
+    return html`<div
+      role="gridcell"
+      class="filter"
+      aria-colindex=${c + 1}
+      data-c=${c}
+      data-ps=${ps}
+      data-pe=${pe}
+      tabindex=${this.#tabIndex(1, c)}
+    >
+      ${
+        def?.filter
+          ? this.#filtering!.filterControls({
+              def,
+              filter: this.filters.find((f) => f.id === def.id),
+              rows: this.rows,
+              localize: this.#localize,
+              tab: this.#editing === c ? 0 : -1,
+            })
+          : nothing
       }
     </div>`;
   }
@@ -867,11 +998,20 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
         @keydown=${this.#onKeydown}
         @dblclick=${this.#onDblClick}
         @change=${this.#onChange}
+        @input=${this.#onInput}
+        @focusout=${this.#onFocusOut}
       >
         <div part="header" class="head" role="rowgroup">
           <div role="row" class="r" aria-rowindex="1" data-r="0">
             ${this.#rendered.map((col) => (col ? this.#headerCell(col) : this.#gap()))}
           </div>
+          ${
+            this.#headerRows === 2
+              ? html`<div role="row" class="r filters" aria-rowindex="2" data-r="1">
+                  ${this.#rendered.map((col) => (col ? this.#filterCell(col) : this.#gap()))}
+                </div>`
+              : nothing
+          }
         </div>
         <div class="rows" role="rowgroup">
           ${rows}

@@ -1470,6 +1470,8 @@ As built (P1-31, RFC-0032): `VirtualizerController` lives in `@heliumui/core/vir
 | Tree data and grouping | `treeData` is set | P2 |
 | Variable row heights | `rowHeight: 'auto'` | P2 |
 
+As built (P2-04, P2-05, RFC-0033): sorting and selection are in the grid module (core, as the table says). Filtering is `data-grid/filtering.ts`, imported on demand when a column has `filter`; it renders a filter row (the second header row) of native controls and reads filters back from them, while the grid keeps the state, the cancelable `ui-filter-change` and the keyboard (Enter or F2 edits a filter cell, Escape leaves, following the APG's widgets-in-cells rule). The feature modules are plain functions the grid calls, not a `GridFeature` interface yet: with two features the interface would be speculative; it is the shape to extract when resize and reorder (P2-06, P2-07) land. A set filter picked in the row is one value (no popup yet); several come from `filters`. Besides sort and selection count, the filtered row count is announced.
+
 **Framework cell renderers:** `renderCell(cellEl, row)` lets adapters mount framework components into cells. The React adapter uses `createRoot` with a pooled root per recycled cell, the Angular adapter uses `ViewContainerRef.createEmbeddedView` with a template, and Vue uses `render()`. Each returns a cleanup that runs when the slot is recycled. Plain `format` is preferred for speed and is the documented default.
 
 **Selection in server mode:** stored as `{ mode: 'some', keys }` or `{ mode: 'all', except }`, so "select all 2 million rows" needs no row data.

@@ -4,6 +4,7 @@ import * as React from 'react';
 import { createComponent, type EventName } from '@lit/react';
 import {
   UiDataGrid,
+  type DataGridFilterChangeDetail,
   type DataGridRowActivateDetail,
   type DataGridSelectionChangeDetail,
   type DataGridSortChangeDetail,
@@ -17,6 +18,10 @@ export const DataGrid = createComponent({
   react: React,
   displayName: 'DataGrid',
   events: {
+    /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
+    onUiFilterChange: 'ui-filter-change' as EventName<
+      CustomEvent<DataGridFilterChangeDetail> & { currentTarget: UiDataGrid }
+    >,
     /** The user pressed Enter on a data cell or double-clicked a row. */
     onUiRowActivate: 'ui-row-activate' as EventName<
       CustomEvent<DataGridRowActivateDetail> & { currentTarget: UiDataGrid }

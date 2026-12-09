@@ -24,6 +24,7 @@ import type {
   TextFilter,
   dataGridKeyboard,
   UiDataGrid,
+  DataGridFilterChangeDetail,
   DataGridSortChangeDetail,
   DataGridSelectionChangeDetail,
   DataGridRowActivateDetail,
@@ -446,7 +447,7 @@ export type UiDataGridProps = {
   label?: UiDataGrid['label'] | undefined;
   /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
   selection?: UiDataGrid['selection'] | undefined;
-  /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. */
+  /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. */
   columns?: UiDataGrid['columns'] | undefined;
   /** The data, one object per row. */
   rows?: UiDataGrid['rows'] | undefined;
@@ -457,7 +458,12 @@ export type UiDataGridProps = {
   /** The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
 (numbers by value, text with the page language). Every column sorts unless `sortable: false`. */
   sort?: UiDataGrid['sort'] | undefined;
+  /** The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
+A column with `filter` gets a control in the filter row below the header. */
+  filters?: UiDataGrid['filters'] | undefined;
 
+  /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
+  'onui-filter-change'?: ((e: CustomEvent<DataGridFilterChangeDetail>) => void) | undefined;
   /** The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code. */
   'onui-sort-change'?: ((e: CustomEvent<DataGridSortChangeDetail>) => void) | undefined;
   /** The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
@@ -473,7 +479,7 @@ export type UiDataGridSolidJsProps = {
   'prop:label'?: UiDataGrid['label'] | undefined;
   /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
   'prop:selection'?: UiDataGrid['selection'] | undefined;
-  /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. */
+  /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. */
   'prop:columns'?: UiDataGrid['columns'] | undefined;
   /** The data, one object per row. */
   'prop:rows'?: UiDataGrid['rows'] | undefined;
@@ -484,6 +490,11 @@ export type UiDataGridSolidJsProps = {
   /** The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
 (numbers by value, text with the page language). Every column sorts unless `sortable: false`. */
   'prop:sort'?: UiDataGrid['sort'] | undefined;
+  /** The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
+A column with `filter` gets a control in the filter row below the header. */
+  'prop:filters'?: UiDataGrid['filters'] | undefined;
+  /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
+  'on:ui-filter-change'?: ((e: CustomEvent<DataGridFilterChangeDetail>) => void) | undefined;
   /** The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code. */
   'on:ui-sort-change'?: ((e: CustomEvent<DataGridSortChangeDetail>) => void) | undefined;
   /** The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
@@ -2129,17 +2140,20 @@ export type CustomElements = {
    *
    * - `label`: Accessible name of the grid, not shown. The `label` slot shows a visible one instead.
    * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
-   * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. (property only)
+   * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. (property only)
    * - `rows`: The data, one object per row. (property only)
    * - `rowKey`: The key of a row, for selection. Default: its `id` property, else one key per row object. (property only)
    * - `selected`: The keys (`rowKey`) of the selected rows. (property only)
    * - `sort`: The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
    * (numbers by value, text with the page language). Every column sorts unless `sortable: false`. (property only)
+   * - `filters`: The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
+   * A column with `filter` gets a control in the filter row below the header. (property only)
    *
    * ## Events
    *
    * Events that will be emitted by the component.
    *
+   * - `ui-filter-change`: The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code.
    * - `ui-sort-change`: The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.
    * - `ui-selection-change`: The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
    * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
@@ -4176,17 +4190,20 @@ export type CustomElementsSolidJs = {
    *
    * - `label`: Accessible name of the grid, not shown. The `label` slot shows a visible one instead.
    * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
-   * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. (property only)
+   * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. (property only)
    * - `rows`: The data, one object per row. (property only)
    * - `rowKey`: The key of a row, for selection. Default: its `id` property, else one key per row object. (property only)
    * - `selected`: The keys (`rowKey`) of the selected rows. (property only)
    * - `sort`: The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
    * (numbers by value, text with the page language). Every column sorts unless `sortable: false`. (property only)
+   * - `filters`: The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
+   * A column with `filter` gets a control in the filter row below the header. (property only)
    *
    * ## Events
    *
    * Events that will be emitted by the component.
    *
+   * - `ui-filter-change`: The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code.
    * - `ui-sort-change`: The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.
    * - `ui-selection-change`: The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
    * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.

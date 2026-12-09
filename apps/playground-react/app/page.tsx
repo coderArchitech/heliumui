@@ -12,6 +12,9 @@ export default function Index() {
         <li>
           <a href="/scenarios/overlays">Overlays</a>
         </li>
+        <li>
+          <a href="/scenarios/data-grid">Data grid</a>
+        </li>
       </ul>
     </>
   );

@@ -9,6 +9,7 @@ import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiCheckboxGroup as UiCheckboxGroupElement } from '@heliumui/ui/checkbox-group';
 import type {
   UiDataGrid as UiDataGridElement,
+  DataGridFilterChangeDetail,
   DataGridRowActivateDetail,
   DataGridSelectionChangeDetail,
   DataGridSortChangeDetail,
@@ -150,8 +151,11 @@ declare module 'vue' {
     /** A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header stays in view, and row height follows the density tokens. Data comes from `columns` and `rows`. */
     'ui-data-grid': UiElementType<
       UiDataGridElement,
-      'columns' | 'rows' | 'rowKey' | 'label' | 'selection' | 'selected' | 'sort',
+      'columns' | 'rows' | 'rowKey' | 'label' | 'selection' | 'selected' | 'sort' | 'filters',
       {
+        'ui-filter-change': CustomEvent<DataGridFilterChangeDetail> & {
+          currentTarget: UiDataGridElement;
+        };
         'ui-row-activate': CustomEvent<DataGridRowActivateDetail> & {
           currentTarget: UiDataGridElement;
         };
