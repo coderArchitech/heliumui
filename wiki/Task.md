@@ -26,7 +26,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
 | Phase 1 – P0 components | 32 | 31 |
-| Phase 2 – P1 components and data grid | 39 | 0 |
+| Phase 2 – P1 components and data grid | 39 | 1 |
 | Release – v1.0 GA | 14 | 3 |
 
 ---
@@ -188,7 +188,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| P2-01 | Grid state model and row pipeline (Node-tested, memoised stages) | §19 | P0-10 | TODO | |
+| P2-01 | Grid state model and row pipeline (Node-tested, memoised stages) | §19 | P0-10 | DONE | Model from spike S6 kept in `packages/components/src/data-grid/model/` (inside `@heliumui/ui`, TDD §19 names no separate package; recorded in §19 "As built"). Added `setSelectionMode`; new Node tests for state/listeners, selection modes, server mode (debounce, abort, superseded responses, errors, retry, `{ mode: 'all' }`), stage helpers and CSV: 111 tests, 100% lines / 96.9% branches for the model |
 | P2-02 | `ui-data-grid` renderer with virtualised rows and columns, sticky pinned columns | §19 | P2-01, P1-31 | TODO | |
 | P2-03 | APG grid keyboard, `aria-rowcount`/`aria-colcount`, announcements | §19 | P2-02 | TODO | |
 | P2-04 | Sorting and selection features (core) | §19 | P2-02 | TODO | |

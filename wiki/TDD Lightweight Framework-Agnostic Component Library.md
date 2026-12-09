@@ -1474,6 +1474,8 @@ As built (P1-31, RFC-0032): `VirtualizerController` lives in `@heliumui/core/vir
 
 **Build or wrap (Phase 0 spike S6):** the model interface (`GridModel`) is implemented once in-house, as a minimal sort, filter and paginate engine, and once over `@tanstack/table-core`. Both run against the same model test suite; size, speed and feature fit decide.
 
+As built (P2-01): the model lives in `packages/components/src/data-grid/model/` (not a separate package: it ships inside `@heliumui/ui`, is imported only by `ui-data-grid`, and the Node project runs `data-grid/model/**/*.test.ts`). `GridModel` holds the frozen `GridState` (sort, filters, selection, pagination, viewport, column order, visibility, pinning, widths); `createRowPipeline()` memoises filter → sort → page → window → column layout on input identity, and a stage that does nothing returns its input array so the next memo still hits. `ServerRowSource` implements server mode (debounced, aborted, superseded responses dropped). The selection mode can change after creation (`setSelectionMode`; `single` keeps the first selected row). The engine contract (26 tests), model, server and stage tests run in Node at 100% lines.
+
 ## 20. Patterns for other complex components
 
 The remaining complex components reuse the same building blocks: overlay, roving focus, typeahead, form mixin and localisation. Each follows the placement rule in section 12. These are the decisions that differ per component.
