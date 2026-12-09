@@ -1492,6 +1492,8 @@ The remaining complex components reuse the same building blocks: overlay, roving
 
 As built (P1-20, RFC-0021): `ui-select` also accepts `ui-option-group` (a labelled `group` of options), and Home, End and the arrow keys on the closed button open the list. It does not virtualise: its options are light-DOM elements the app renders, which `VirtualizerController` cannot window, so very long lists belong in `ui-combobox`, and the `select-open-10k` benchmark (section 25) applies to the combobox instead. The required check is a hidden `<select required>` in the shadow root, so the message is the browser's.
 
+As built (P1-27, RFC-0028): `ui-tabs` puts its `tablist` role on a wrapper in its shadow root around a `tab` slot; each `ui-tab` adds `slot="tab"` to itself when it has none (server-rendered pages write it, for Full SSR). Tabs and panels pair by `value`, else by position, and `value` on `ui-tabs` is the selected tab's value (its index when it has none). Roles and `aria-*` are host attributes, as for `ui-radio`. Selection fires a cancelable `ui-change`. Overflow scrolls the tab list with pointer-only scroll buttons (`aria-hidden`), shown through `:state(overflow)` from `ResizeController`; lazy panels are a `<template>` child stamped on first show.
+
 **Shared rules across these components**
 
 - Any list over 100 items uses `VirtualizerController`.

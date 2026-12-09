@@ -117,8 +117,6 @@ export class UiTabs extends UiElement {
     onMove: (tab) => this.activation === 'automatic' && this.#select(tab),
   };
   readonly #roving = new RovingTabindexController<UiTab>(this, this.#rovingOptions);
-  /** Watches the tab list for overflow, from the first update (client only). */
-  #resize?: ResizeController;
   /** The selected tab, derived from `value` in `willUpdate`. */
   #selected: UiTab | undefined;
   /** The tab that was selected at the last sync, to move the tab stop only when it changes. */
@@ -228,7 +226,8 @@ export class UiTabs extends UiElement {
   }
 
   protected override firstUpdated(): void {
-    this.#resize ??= new ResizeController(this, {
+    // Watches the tab list for overflow, from the first update (client only).
+    new ResizeController(this, {
       target: () => this.renderRoot.querySelector('[role="tablist"]'),
       callback: () => this.#measure(),
     });

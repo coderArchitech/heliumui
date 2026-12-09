@@ -9502,18 +9502,6 @@
             },
             {
               "kind": "field",
-              "name": "#resize",
-              "privacy": "private",
-              "type": {
-                "text": "ResizeController | undefined"
-              },
-              "description": "Watches the tab list for overflow, from the first update (client only).",
-              "parsedType": {
-                "text": "{ #private: any, hostConnected: {  }, hostUpdated: {  }, hostDisconnected: {  } } | undefined"
-              }
-            },
-            {
-              "kind": "field",
               "name": "#selected",
               "privacy": "private",
               "type": {
@@ -11321,7 +11309,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@365: {  }, __@dispose@1373: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@365: {  }, __@dispose@1371: {  } } | undefined"
               }
             },
             {
