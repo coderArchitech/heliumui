@@ -20,7 +20,7 @@ is in the branch.
 | --- | --- | --- |
 | P2-01 | State model and row pipeline (`data-grid/model/`, Node-tested) | Done |
 | P2-02 | Renderer: virtualised rows and columns, sticky header, pinned columns, `cell`/`format`/`renderCell`, `ui-viewport-change` | Done |
-| P2-03 | APG grid keyboard, `aria-rowcount`/`aria-colcount`, announcements | Planned |
+| P2-03 | APG grid keyboard, `aria-rowcount`/`aria-colcount`, `ui-row-activate` | Done |
 | P2-04 | Sorting and selection | Planned |
 | P2-05 | Filtering (lazily loaded filter row) | Planned |
 | P2-06 to P2-10 | Resize, reorder and pinning UI, editing, CSV export, server data source | Later wave |
@@ -81,7 +81,23 @@ Row height follows the density token `--ui-row-height` (measured, so density cha
 
 ## Keyboard map
 
-Exported as `dataGridKeyboard` (P2-03). APG grid pattern; one cell (or the widget inside it) is tabbable.
+Exported as `dataGridKeyboard`. [APG grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/): the grid is one
+tab stop; one cell (or the control inside it: sort button, selection checkbox) has `tabindex="0"`, starting with the
+first header cell.
+
+| Key | Action |
+| --- | --- |
+| ArrowRight / ArrowLeft | Next / previous cell in the row (swapped in RTL) |
+| ArrowDown / ArrowUp | Cell below / above (the header row is row 1) |
+| Home / End | First / last cell in the row |
+| Ctrl+Home / Ctrl+End | First header cell / last cell of the last row (Cmd on macOS) |
+| PageDown / PageUp | Down / up by the rows in view |
+| Enter | On a data cell: `ui-row-activate` (P2-04: on a header, sort; P2-05: on a filter cell, edit) |
+
+Moving to a row or column outside the view scrolls it clear of the sticky header and pinned columns (computed from cached
+sizes; no layout read), renders, then focuses with `preventScroll`. Keys typed into a text field inside a cell stay with
+the field. When an update moves the focused cell to another node (slot recycling, or the focused row joining the
+window), focus follows it.
 
 ## Accessibility
 

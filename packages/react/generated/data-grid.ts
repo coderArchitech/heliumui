@@ -2,7 +2,11 @@
 'use client';
 import * as React from 'react';
 import { createComponent, type EventName } from '@lit/react';
-import { UiDataGrid, type DataGridViewportChangeDetail } from '@heliumui/ui/data-grid';
+import {
+  UiDataGrid,
+  type DataGridRowActivateDetail,
+  type DataGridViewportChangeDetail,
+} from '@heliumui/ui/data-grid';
 
 /** A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header stays in view, and row height follows the density tokens. Data comes from `columns` and `rows`. Wraps `<ui-data-grid>`. */
 export const DataGrid = createComponent({
@@ -11,6 +15,10 @@ export const DataGrid = createComponent({
   react: React,
   displayName: 'DataGrid',
   events: {
+    /** The user pressed Enter on a data cell or double-clicked a row. */
+    onUiRowActivate: 'ui-row-activate' as EventName<
+      CustomEvent<DataGridRowActivateDetail> & { currentTarget: UiDataGrid }
+    >,
     /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
     onUiViewportChange: 'ui-viewport-change' as EventName<
       CustomEvent<DataGridViewportChangeDetail> & { currentTarget: UiDataGrid }

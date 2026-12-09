@@ -22,7 +22,9 @@ import type {
   SortItem,
   SortModel,
   TextFilter,
+  dataGridKeyboard,
   UiDataGrid,
+  DataGridRowActivateDetail,
   DataGridViewportChangeDetail,
 } from '../dist/data-grid/data-grid.js';
 import type { UiDetails } from '../dist/details/details.js';
@@ -447,6 +449,8 @@ export type UiDataGridProps = {
   /** The key of a row, for selection. Default: its `id` property, else one key per row object. */
   rowKey?: UiDataGrid['rowKey'] | undefined;
 
+  /** The user pressed Enter on a data cell or double-clicked a row. */
+  'onui-row-activate'?: ((e: CustomEvent<DataGridRowActivateDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
   'onui-viewport-change'?: ((e: CustomEvent<DataGridViewportChangeDetail>) => void) | undefined;
 };
@@ -460,6 +464,8 @@ export type UiDataGridSolidJsProps = {
   'prop:rows'?: UiDataGrid['rows'] | undefined;
   /** The key of a row, for selection. Default: its `id` property, else one key per row object. */
   'prop:rowKey'?: UiDataGrid['rowKey'] | undefined;
+  /** The user pressed Enter on a data cell or double-clicked a row. */
+  'on:ui-row-activate'?: ((e: CustomEvent<DataGridRowActivateDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
   'on:ui-viewport-change'?: ((e: CustomEvent<DataGridViewportChangeDetail>) => void) | undefined;
 
@@ -2106,6 +2112,7 @@ export type CustomElements = {
    *
    * Events that will be emitted by the component.
    *
+   * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
    * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
    *
    * ## Slots
@@ -4146,6 +4153,7 @@ export type CustomElementsSolidJs = {
    *
    * Events that will be emitted by the component.
    *
+   * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
    * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
    *
    * ## Slots

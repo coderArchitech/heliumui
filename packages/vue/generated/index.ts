@@ -9,6 +9,7 @@ import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiCheckboxGroup as UiCheckboxGroupElement } from '@heliumui/ui/checkbox-group';
 import type {
   UiDataGrid as UiDataGridElement,
+  DataGridRowActivateDetail,
   DataGridViewportChangeDetail,
 } from '@heliumui/ui/data-grid';
 import type { UiDetails as UiDetailsElement } from '@heliumui/ui/details';
@@ -149,6 +150,9 @@ declare module 'vue' {
       UiDataGridElement,
       'columns' | 'rows' | 'rowKey' | 'label',
       {
+        'ui-row-activate': CustomEvent<DataGridRowActivateDetail> & {
+          currentTarget: UiDataGridElement;
+        };
         'ui-viewport-change': CustomEvent<DataGridViewportChangeDetail> & {
           currentTarget: UiDataGridElement;
         };

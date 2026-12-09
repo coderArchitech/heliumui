@@ -29,6 +29,7 @@ export { RovingTabindexController as m10_RovingTabindexController } from '@heliu
 export { focusRing as m11_focusRing } from '@heliumui/core/styles';
 export { TypeaheadController as m12_TypeaheadController } from '@heliumui/core/typeahead';
 export {
+  MAX_SIZE as m13_MAX_SIZE,
   VirtualizerController as m13_VirtualizerController,
   computeRange as m13_computeRange,
 } from '@heliumui/core/virtualizer';

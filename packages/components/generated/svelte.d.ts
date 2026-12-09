@@ -152,6 +152,10 @@ declare module 'svelte/elements' {
     'ui-data-grid': HTMLAttributes<UiDataGrid> & {
       /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
       label?: UiDataGrid['label'] | null;
+      /** The user pressed Enter on a data cell or double-clicked a row. */
+      'onui-row-activate'?: (
+        event: CustomEvent<DataGridRowActivateDetail> & { currentTarget: UiDataGrid },
+      ) => void;
       /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
       'onui-viewport-change'?: (
         event: CustomEvent<DataGridViewportChangeDetail> & { currentTarget: UiDataGrid },

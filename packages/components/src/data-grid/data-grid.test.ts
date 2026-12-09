@@ -2,11 +2,12 @@
 // columns, cell renderers and the framework bridge, the viewport event and lifecycle.
 import { html } from 'lit';
 import { fixture } from 'test-utils/fixture';
+import { testKeyboardMap } from 'test-utils/keyboard';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 
 import './define.js';
-import { UiDataGrid, type ColumnDef } from './data-grid.js';
+import { UiDataGrid, dataGridKeyboard, type ColumnDef } from './data-grid.js';
 
 interface Person {
   id: string;
@@ -267,5 +268,141 @@ describe('ui-data-grid lifecycle', () => {
       rows: [{ name: 'no id' }],
     });
     expect(rowText(dataRows(el)[0]!)).toEqual(['no id']);
+  });
+});
+
+/** The focused element inside the grid's shadow root. */
+const active = (el: HTMLElement) => el.shadowRoot!.activeElement as HTMLElement | null;
+/** Grid row (`data-r`) and column (`data-c`) of the focused cell. */
+const at = (el: HTMLElement) => {
+  const cell = active(el)!.closest<HTMLElement>('[data-c]')!;
+  return [Number(cell.parentElement!.dataset.r), Number(cell.dataset.c)];
+};
+const focusFirst = async (el: HTMLElement) => {
+  await userEvent.click(el.shadowRoot!.querySelector<HTMLElement>('[role="columnheader"]')!);
+};
+
+describe('ui-data-grid keyboard', () => {
+  test('one cell is tabbable: the first header cell to start with', async () => {
+    const el = await grid();
+    const tabbable = [...root(el).querySelectorAll('[tabindex="0"]')];
+    expect(tabbable).toHaveLength(1);
+    expect(tabbable[0]!.textContent!.trim()).toBe('Name');
+    await userEvent.tab();
+    expect(active(el)!.textContent!.trim()).toBe('Name');
+  });
+
+  test('every key in the map does what it says', async () => {
+    const el = await grid({ rows: many(200) });
+    await frame();
+    await testKeyboardMap(el, dataGridKeyboard, {
+      events: ['ui-row-activate'],
+      setup: async ({ key }) => {
+        // Start in the middle so every move has room.
+        const start = key === 'Enter' ? [1, 1] : [3, 1];
+        el.scrollToIndex(0, 'start');
+        await frame();
+        await frame();
+        await el.updateComplete;
+        const cell = root(el).querySelector<HTMLElement>(
+          `[data-r="${start[0]}"] > [data-c="${start[1]}"]`,
+        )!;
+        cell.focus();
+        await el.updateComplete;
+      },
+      expect: {
+        ArrowRight: () => expect(at(el)).toEqual([3, 2]),
+        ArrowLeft: () => expect(at(el)).toEqual([3, 0]),
+        ArrowDown: () => expect(at(el)).toEqual([4, 1]),
+        ArrowUp: () => expect(at(el)).toEqual([2, 1]),
+        Home: () => expect(at(el)).toEqual([3, 0]),
+        End: () => expect(at(el)).toEqual([3, 2]),
+        'Control+Home': () => expect(at(el)).toEqual([0, 0]),
+        'Control+End': () => expect(at(el)).toEqual([200, 2]),
+        PageDown: () => expect(at(el)[0]).toBeGreaterThan(5),
+        PageUp: () => expect(at(el)).toEqual([1, 1]),
+        Enter: ({ effects }) => expect(effects.events).toContain('ui-row-activate'),
+      },
+    });
+  });
+
+  test('moves stop at the edges and the header row is part of the grid', async () => {
+    const el = await grid();
+    await focusFirst(el);
+    await userEvent.keyboard('{ArrowUp}{ArrowLeft}');
+    expect(at(el)).toEqual([0, 0]);
+    await userEvent.keyboard('{ArrowDown}');
+    expect(at(el)).toEqual([1, 0]);
+    expect(active(el)!.textContent!.trim()).toBe('Ada');
+    await userEvent.keyboard('{End}{ArrowRight}{Control>}{End}{/Control}{ArrowDown}');
+    expect(at(el)).toEqual([3, 2]);
+    expect([...root(el).querySelectorAll('[tabindex="0"]')]).toHaveLength(1);
+  });
+
+  test('ArrowRight moves to the previous column in RTL', async () => {
+    const el = await grid();
+    el.setAttribute('dir', 'rtl');
+    await focusFirst(el);
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(at(el)).toEqual([0, 1]);
+    await userEvent.keyboard('{ArrowRight}');
+    expect(at(el)).toEqual([0, 0]);
+  });
+
+  test('moving down past the rows in view scrolls the row into view under the header', async () => {
+    const el = await grid({ rows: many(1000) });
+    await frame();
+    await focusFirst(el);
+    for (let i = 0; i < 15; i++) await userEvent.keyboard('{ArrowDown}');
+    expect(at(el)).toEqual([15, 0]);
+    const body = root(el).querySelector<HTMLElement>('[part="body"]')!;
+    const head = root(el).querySelector<HTMLElement>('.head')!.getBoundingClientRect();
+    const cell = active(el)!.getBoundingClientRect();
+    const box = body.getBoundingClientRect();
+    expect(cell.top).toBeGreaterThanOrEqual(head.bottom - 1);
+    expect(cell.bottom).toBeLessThanOrEqual(box.bottom + 1);
+    await userEvent.keyboard('{Control>}{End}{/Control}');
+    expect(at(el)).toEqual([1000, 2]);
+    await frame();
+    await el.updateComplete;
+    expect(active(el)!.textContent!.trim()).toBe('core');
+    await userEvent.keyboard('{Control>}{Home}{/Control}{ArrowDown}');
+    expect(active(el)!.textContent!.trim()).toBe('Person 0');
+  });
+
+  test('moving to a scrolled-out column scrolls it into view (column virtualisation)', async () => {
+    const wide: ColumnDef<Record<string, string>>[] = Array.from({ length: 40 }, (_, c) => ({
+      id: `c${c}`,
+      header: `Column ${c}`,
+      width: 100,
+    }));
+    const el = await grid<Record<string, string>>({ columns: wide, rows: [{ c0: 'x' }] });
+    el.style.inlineSize = '500px';
+    await frame();
+    await frame();
+    await el.updateComplete;
+    await focusFirst(el);
+    await userEvent.keyboard('{End}');
+    expect(active(el)!.textContent!.trim()).toBe('Column 39');
+    await userEvent.keyboard('{Home}');
+    expect(active(el)!.textContent!.trim()).toBe('Column 0');
+  });
+
+  test('Enter on a data cell and a double click fire ui-row-activate', async () => {
+    const el = await grid();
+    const spy = vi.fn();
+    document.addEventListener('ui-row-activate', spy);
+    try {
+      await focusFirst(el);
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+      expect(spy).toHaveBeenCalledTimes(1);
+      expect(spy.mock.lastCall![0].detail).toEqual({ row: people[1], key: 'b', index: 1 });
+      await userEvent.dblClick(page.getByRole('gridcell', { name: 'Alan' }));
+      expect(spy.mock.lastCall![0].detail.key).toBe('c');
+      await userEvent.keyboard('{Control>}{Home}{/Control}{Enter}');
+      expect(spy).toHaveBeenCalledTimes(2);
+    } finally {
+      document.removeEventListener('ui-row-activate', spy);
+    }
   });
 });

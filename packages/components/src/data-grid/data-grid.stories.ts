@@ -3,7 +3,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
-import { expect, waitFor } from 'storybook/test';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
 import './define.js';
 import type { ColumnDef, UiDataGrid } from './data-grid.js';
@@ -85,6 +85,35 @@ export const Default: Story = {
       'aria-rowcount',
       '100001',
     );
+  },
+};
+
+/** Arrow keys, Home/End, Ctrl+Home/End and Page Up/Down move between cells; Enter activates a row. */
+export const KeyboardNavigation: Story = {
+  render: () => html`
+    <ui-data-grid label="Employees" .columns=${columns} .rows=${rows}></ui-data-grid>
+  `,
+  play: async ({ canvasElement }) => {
+    const grid = host(canvasElement);
+    const onActivate = fn();
+    grid.addEventListener('ui-row-activate', onActivate);
+    const root = grid.shadowRoot!;
+    const focused = () => root.activeElement as HTMLElement;
+    await waitFor(() => expect(dataRows(canvasElement).length).toBeGreaterThan(0));
+    await userEvent.click(root.querySelector<HTMLElement>('[role="columnheader"]')!);
+    await expect(focused()).toHaveTextContent('Name');
+    await userEvent.keyboard('{ArrowDown}{ArrowRight}');
+    await waitFor(() => expect(focused()).toHaveTextContent('Core'));
+    await userEvent.keyboard('{End}');
+    await waitFor(() => expect(focused()).toHaveTextContent('Berlin'));
+    await userEvent.keyboard('{Control>}{End}{/Control}');
+    await waitFor(() =>
+      expect(focused().closest('[role="row"]')).toHaveAttribute('aria-rowindex', '100001'),
+    );
+    await userEvent.keyboard('{Home}{Enter}');
+    await expect(onActivate).toHaveBeenCalledTimes(1);
+    await userEvent.keyboard('{Control>}{Home}{/Control}');
+    await waitFor(() => expect(focused()).toHaveTextContent('Name'));
   },
 };
 

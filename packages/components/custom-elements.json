@@ -2481,6 +2481,12 @@
       "path": "src/data-grid/data-grid.ts",
       "declarations": [
         {
+          "kind": "variable",
+          "name": "dataGridKeyboard",
+          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the cell below' }, { keys: ['ArrowUp'], action: 'Focus the cell above' }, { keys: ['Home'], action: 'Focus the first cell in the row' }, { keys: ['End'], action: 'Focus the last cell in the row' }, { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' }, { keys: ['Control+End'], action: 'Focus the last cell of the last row' }, { keys: ['PageDown'], action: 'Move focus down by the rows in view' }, { keys: ['PageUp'], action: 'Move focus up by the rows in view' }, { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`)' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support (APG grid pattern): the grid is one tab stop; the arrow keys move between\ncells, including the header row. ArrowLeft and ArrowRight swap in right-to-left text. A\ncell holding a control (a sort button, a checkbox) focuses the control."
+        },
+        {
           "kind": "class",
           "description": "A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so\n100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header\nstays in view, and row height follows the density tokens. Data comes from `columns` and\n`rows`.",
           "name": "UiDataGrid",
@@ -2574,6 +2580,13 @@
               "privacy": "private",
               "readonly": true,
               "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
             },
             {
               "kind": "field",
@@ -2704,6 +2717,25 @@
                 "text": "number"
               },
               "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#centerFrom",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Index of the first unpinned column and the inline offset of every unpinned column."
+            },
+            {
+              "kind": "field",
+              "name": "#centerOffsets",
+              "privacy": "private",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]"
             },
             {
               "kind": "field",
@@ -2852,6 +2884,16 @@
               "description": "Brings the model in line with the properties set since the last update."
             },
             {
+              "kind": "field",
+              "name": "#hadFocus",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A cell had focus when the update started."
+            },
+            {
               "kind": "method",
               "name": "#layout",
               "privacy": "private",
@@ -2894,6 +2936,67 @@
               "name": "#bridge",
               "privacy": "private",
               "description": "Runs `renderCell` for bridge cells whose row or column changed, and cleans up the rest."
+            },
+            {
+              "kind": "method",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ],
+              "description": "Grid navigation (see dataGridKeyboard)."
+            },
+            {
+              "kind": "method",
+              "name": "#onDblClick",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Fires `ui-row-activate` for the row at `index`."
+            },
+            {
+              "kind": "method",
+              "name": "#moveTo",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "col",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Moves focus to cell (r, c), clamped to the grid: scrolls the row clear of the sticky header\nand the column clear of the pinned columns, renders, then focuses the cell or its control."
             },
             {
               "kind": "method",
@@ -3023,6 +3126,13 @@
           "events": [
             {
               "type": {
+                "text": "CustomEvent<DataGridRowActivateDetail>"
+              },
+              "description": "The user pressed Enter on a data cell or double-clicked a row.",
+              "name": "ui-row-activate"
+            },
+            {
+              "type": {
                 "text": "CustomEvent<DataGridViewportChangeDetail>"
               },
               "description": "The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.",
@@ -3049,7 +3159,57 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "grid",
-          "reserve": "display: block; block-size: var(--ui-data-grid-height, 24rem)"
+          "reserve": "display: block; block-size: var(--ui-data-grid-height, 24rem)",
+          "keyboardMap": {
+            "name": "dataGridKeyboard",
+            "entries": [
+              {
+                "keys": ["ArrowRight"],
+                "action": "Focus the next cell in the row (previous in RTL)"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "Focus the previous cell in the row (next in RTL)"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the cell below"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the cell above"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first cell in the row"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last cell in the row"
+              },
+              {
+                "keys": ["Control+Home"],
+                "action": "Focus the first cell of the grid (the first header)"
+              },
+              {
+                "keys": ["Control+End"],
+                "action": "Focus the last cell of the last row"
+              },
+              {
+                "keys": ["PageDown"],
+                "action": "Move focus down by the rows in view"
+              },
+              {
+                "keys": ["PageUp"],
+                "action": "Move focus up by the rows in view"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "On a data cell: activate the row (`ui-row-activate`)"
+              }
+            ],
+            "module": "src/data-grid/data-grid.ts"
+          }
         }
       ],
       "exports": [
@@ -3139,6 +3299,14 @@
           "declaration": {
             "name": "TextFilter",
             "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "dataGridKeyboard",
+          "declaration": {
+            "name": "dataGridKeyboard",
+            "module": "src/data-grid/data-grid.ts"
           }
         },
         {
@@ -13038,7 +13206,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@1526: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@1529: {  } } | undefined"
               }
             },
             {

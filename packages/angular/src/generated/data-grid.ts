@@ -3,6 +3,7 @@ import { Directive, ElementRef, EventEmitter, NgZone, Output, inject } from '@an
 import '@heliumui/ui/data-grid';
 import type {
   UiDataGrid as UiDataGridElement,
+  DataGridRowActivateDetail,
   DataGridViewportChangeDetail,
 } from '@heliumui/ui/data-grid';
 
@@ -20,6 +21,9 @@ const inputs = ['columns', 'rows', 'rowKey', 'label'];
 export class UiDataGridComponent {
   protected readonly el = inject<ElementRef<UiDataGridElement>>(ElementRef).nativeElement;
 
+  /** The user pressed Enter on a data cell or double-clicked a row. */
+  @Output() readonly uiRowActivate = new EventEmitter<CustomEvent<DataGridRowActivateDetail>>();
+
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
   @Output() readonly uiViewportChange = new EventEmitter<
     CustomEvent<DataGridViewportChangeDetail>
@@ -27,6 +31,9 @@ export class UiDataGridComponent {
 
   constructor() {
     const zone = inject(NgZone);
+    this.el.addEventListener('ui-row-activate', (event) =>
+      zone.run(() => this.uiRowActivate.emit(event as CustomEvent<DataGridRowActivateDetail>)),
+    );
     this.el.addEventListener('ui-viewport-change', (event) =>
       zone.run(() =>
         this.uiViewportChange.emit(event as CustomEvent<DataGridViewportChangeDetail>),

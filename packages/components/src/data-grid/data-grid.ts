@@ -1,8 +1,9 @@
 import { html, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
-import { UiElement } from '@heliumui/core';
+import { UiElement, type KeyboardMap } from '@heliumui/core';
 import { HasSlotController } from '@heliumui/core/has-slot';
+import { LocalizeController } from '@heliumui/core/localize';
 import { ResizeController } from '@heliumui/core/resize';
-import { VirtualizerController, computeRange } from '@heliumui/core/virtualizer';
+import { MAX_SIZE, VirtualizerController, computeRange } from '@heliumui/core/virtualizer';
 
 import styles from './data-grid.styles.js';
 import {
@@ -38,6 +39,35 @@ export interface DataGridViewportChangeDetail {
   /** Index of the last row in view. */
   last: number;
 }
+
+/** `detail` of `ui-row-activate`. */
+export interface DataGridRowActivateDetail<Row = DataGridRow> {
+  /** The row's data. */
+  row: Row;
+  /** The row's key (`rowKey`). */
+  key: string;
+  /** Index of the row in the sorted and filtered rows. */
+  index: number;
+}
+
+/**
+ * Keyboard support (APG grid pattern): the grid is one tab stop; the arrow keys move between
+ * cells, including the header row. ArrowLeft and ArrowRight swap in right-to-left text. A
+ * cell holding a control (a sort button, a checkbox) focuses the control.
+ */
+export const dataGridKeyboard = [
+  { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' },
+  { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' },
+  { keys: ['ArrowDown'], action: 'Focus the cell below' },
+  { keys: ['ArrowUp'], action: 'Focus the cell above' },
+  { keys: ['Home'], action: 'Focus the first cell in the row' },
+  { keys: ['End'], action: 'Focus the last cell in the row' },
+  { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' },
+  { keys: ['Control+End'], action: 'Focus the last cell of the last row' },
+  { keys: ['PageDown'], action: 'Move focus down by the rows in view' },
+  { keys: ['PageUp'], action: 'Move focus up by the rows in view' },
+  { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`)' },
+] as const satisfies KeyboardMap;
 
 /** A rendered column: a data column, or the selection column (no `def`). */
 interface GridColumn<Row> {
@@ -77,6 +107,7 @@ const defaultKey = (row: unknown) => {
  * @cssprop --ui-data-grid-header-bg - Header background. Defaults to `--ui-color-surface-sunken`.
  * @cssprop --ui-data-grid-row-selected-bg - Background of selected rows. Defaults to `--ui-color-selection-bg`.
  * @cssprop --ui-data-grid-row-selected-color - Text colour of selected rows. Defaults to `--ui-color-selection-fg`.
+ * @fires {CustomEvent<DataGridRowActivateDetail>} ui-row-activate - The user pressed Enter on a data cell or double-clicked a row.
  * @fires {CustomEvent<DataGridViewportChangeDetail>} ui-viewport-change - The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
  */
 export class UiDataGrid<Row = DataGridRow> extends UiElement {
@@ -103,6 +134,7 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   label = '';
 
   readonly #slots = new HasSlotController(this, ['label']);
+  readonly #localize = new LocalizeController(this);
   readonly #model: GridModel<Row> = createGridModel<Row>({
     columns: [],
     rowKey: (row) => (this.rowKey ?? defaultKey)(row),
@@ -127,6 +159,9 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   /** Rendered columns; `null` is a gap standing in for scrolled-out columns. */
   #rendered: (GridColumn<Row> | null)[] = [];
   #width = 0;
+  /** Index of the first unpinned column and the inline offset of every unpinned column. */
+  #centerFrom = 0;
+  #centerOffsets: number[] = [];
   #pinStart = 0;
   #pinEnd = 0;
   #layoutCss = '';
@@ -253,8 +288,13 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     if (changed.has('rows')) model.setRows(this.rows);
   }
 
+  /** A cell had focus when the update started. */
+  #hadFocus = false;
+
   protected override willUpdate(changed: PropertyValues): void {
     super.willUpdate(changed);
+    const active = this.shadowRoot?.activeElement as HTMLElement | null | undefined;
+    this.#hadFocus = !!active?.closest('[data-r]');
     this.#sync(changed);
     this.#layout();
   }
@@ -288,6 +328,9 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
         end += col.width;
       });
     const center = cols.slice(from, to);
+    let x = 0;
+    this.#centerFrom = from;
+    this.#centerOffsets = center.map((col) => (x += col.width) - col.width);
     const win = columnWindow(
       center.map((c) => c.width),
       this.#scrollX,
@@ -353,10 +396,10 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
       this.#lastCss = this.#layoutCss;
     }
     this.#bridge();
-    // A recycled node may now show another cell: keep focus on the focused cell.
-    const active = this.shadowRoot!.activeElement as HTMLElement | null;
+    // The update may have moved the focused cell to another node (recycling, or the focused
+    // row joining the window): keep focus on the focused cell.
     const target = this.#focusTarget();
-    if (active?.closest('[data-r]') && target && active !== target) {
+    if (this.#hadFocus && target && this.shadowRoot!.activeElement !== target) {
       target.focus({ preventScroll: true });
     }
   }
@@ -395,6 +438,104 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
         this.#mounts.delete(mount);
       }
     }
+  }
+
+  /** Grid navigation (see {@link dataGridKeyboard}). */
+  #onKeydown(event: KeyboardEvent) {
+    const target = event.target as HTMLElement;
+    // Text entry inside a cell keeps its keys.
+    if (target.matches('input:not([type="checkbox"],[type="radio"]),select,textarea')) return;
+    const { r, c } = this.#focus;
+    const count = this.#model.getRowCount();
+    const lastRow = this.#headerRows + count - 1;
+    const lastCol = this.#cols.length - 1;
+    const step = this.#localize.dir === 'rtl' ? -1 : 1;
+    const page = Math.max(
+      1,
+      Math.floor((this.#viewportHeight - this.#headHeight) / this.#rowHeight),
+    );
+    const key = (event.ctrlKey || event.metaKey ? 'Control+' : '') + event.key;
+    const moves: Record<string, [number, number]> = {
+      ArrowRight: [r, c + step],
+      ArrowLeft: [r, c - step],
+      ArrowDown: [r + 1, c],
+      ArrowUp: [r - 1, c],
+      Home: [r, 0],
+      End: [r, lastCol],
+      'Control+Home': [0, 0],
+      'Control+End': [lastRow, lastCol],
+      PageDown: [r + page, c],
+      PageUp: [Math.max(r < this.#headerRows ? 0 : this.#headerRows, r - page), c],
+    };
+    const move = moves[key];
+    if (move) {
+      event.preventDefault();
+      void this.#moveTo(move[0], move[1]);
+    } else if (
+      key === 'Enter' &&
+      r >= this.#headerRows &&
+      target.getAttribute('role') === 'gridcell'
+    ) {
+      event.preventDefault();
+      this.#activate(r - this.#headerRows);
+    }
+  }
+
+  #onDblClick(event: MouseEvent) {
+    const r = Number((event.target as HTMLElement).closest<HTMLElement>('.rows > .r')?.dataset.r);
+    if (!Number.isNaN(r)) this.#activate(r - this.#headerRows);
+  }
+
+  /** Fires `ui-row-activate` for the row at `index`. */
+  #activate(index: number) {
+    const row = this.#model.getRow(index);
+    if (row !== undefined) {
+      this.emit<DataGridRowActivateDetail<Row>>('ui-row-activate', {
+        row,
+        key: this.#model.getRowKey(row),
+        index,
+      });
+    }
+  }
+
+  /**
+   * Moves focus to cell (r, c), clamped to the grid: scrolls the row clear of the sticky header
+   * and the column clear of the pinned columns, renders, then focuses the cell or its control.
+   */
+  async #moveTo(row: number, col: number) {
+    const lastRow = this.#headerRows + this.#model.getRowCount() - 1;
+    const r = Math.max(0, Math.min(row, lastRow));
+    const c = Math.max(0, Math.min(col, this.#cols.length - 1));
+    this.#focus = { r, c };
+    const body = this.#scroller ?? this.#body()!;
+    const index = r - this.#headerRows;
+    if (index >= 0) {
+      const size = this.#rowHeight;
+      const visible = this.#viewportHeight - this.#headHeight;
+      const top = this.#scrollTop;
+      let y = top;
+      if (index * size < top) y = index * size;
+      else if ((index + 1) * size > top + visible) y = (index + 1) * size - visible;
+      if (this.#model.getRowCount() * size > MAX_SIZE) this.#virtual.scrollToIndex(index);
+      else if (y !== top) body.scrollTop = this.#scrollTop = y;
+    }
+    const center = c - this.#centerFrom;
+    const offset = this.#centerOffsets[center];
+    if (offset !== undefined) {
+      const width = this.#cols[c]!.width;
+      const visible = this.#viewportWidth - this.#pinStart - this.#pinEnd;
+      let x = this.#scrollLeft;
+      if (offset < x) x = offset;
+      else if (offset + width > x + visible) x = offset + width - visible;
+      if (x !== this.#scrollLeft) {
+        // Known before the next render, so the column window already includes the column.
+        this.#scrollLeft = this.#scrollX = x;
+        body.scrollLeft = this.#localize.dir === 'rtl' ? -x : x;
+      }
+    }
+    this.requestUpdate();
+    await this.updateComplete;
+    this.#focusTarget()?.focus({ preventScroll: true });
   }
 
   /** Moves the tab stop to the cell the user clicked or tabbed to. */
@@ -504,6 +645,8 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
         aria-rowcount=${this.#headerRows + count}
         aria-colcount=${this.#cols.length}
         @focusin=${this.#onFocusIn}
+        @keydown=${this.#onKeydown}
+        @dblclick=${this.#onDblClick}
       >
         <div part="header" class="head" role="rowgroup">
           <div role="row" class="r" aria-rowindex="1" data-r="0">
