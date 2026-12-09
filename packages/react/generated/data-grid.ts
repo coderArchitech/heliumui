@@ -5,6 +5,8 @@ import { createComponent, type EventName } from '@lit/react';
 import {
   UiDataGrid,
   type DataGridRowActivateDetail,
+  type DataGridSelectionChangeDetail,
+  type DataGridSortChangeDetail,
   type DataGridViewportChangeDetail,
 } from '@heliumui/ui/data-grid';
 
@@ -18,6 +20,14 @@ export const DataGrid = createComponent({
     /** The user pressed Enter on a data cell or double-clicked a row. */
     onUiRowActivate: 'ui-row-activate' as EventName<
       CustomEvent<DataGridRowActivateDetail> & { currentTarget: UiDataGrid }
+    >,
+    /** The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+    onUiSelectionChange: 'ui-selection-change' as EventName<
+      CustomEvent<DataGridSelectionChangeDetail> & { currentTarget: UiDataGrid }
+    >,
+    /** The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code. */
+    onUiSortChange: 'ui-sort-change' as EventName<
+      CustomEvent<DataGridSortChangeDetail> & { currentTarget: UiDataGrid }
     >,
     /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
     onUiViewportChange: 'ui-viewport-change' as EventName<

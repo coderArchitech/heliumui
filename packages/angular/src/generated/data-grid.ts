@@ -4,13 +4,15 @@ import '@heliumui/ui/data-grid';
 import type {
   UiDataGrid as UiDataGridElement,
   DataGridRowActivateDetail,
+  DataGridSelectionChangeDetail,
+  DataGridSortChangeDetail,
   DataGridViewportChangeDetail,
 } from '@heliumui/ui/data-grid';
 
 import { proxyInputs } from '../proxy';
 import type { ProxyInputs } from '../proxy';
 
-const inputs = ['columns', 'rows', 'rowKey', 'label'];
+const inputs = ['columns', 'rows', 'rowKey', 'label', 'selection', 'selected', 'sort'];
 
 /** A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header stays in view, and row height follows the density tokens. Data comes from `columns` and `rows`. Proxy for `<ui-data-grid>`: inputs set the element's properties. */
 @Directive({
@@ -24,6 +26,14 @@ export class UiDataGridComponent {
   /** The user pressed Enter on a data cell or double-clicked a row. */
   @Output() readonly uiRowActivate = new EventEmitter<CustomEvent<DataGridRowActivateDetail>>();
 
+  /** The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+  @Output() readonly uiSelectionChange = new EventEmitter<
+    CustomEvent<DataGridSelectionChangeDetail>
+  >();
+
+  /** The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code. */
+  @Output() readonly uiSortChange = new EventEmitter<CustomEvent<DataGridSortChangeDetail>>();
+
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
   @Output() readonly uiViewportChange = new EventEmitter<
     CustomEvent<DataGridViewportChangeDetail>
@@ -33,6 +43,14 @@ export class UiDataGridComponent {
     const zone = inject(NgZone);
     this.el.addEventListener('ui-row-activate', (event) =>
       zone.run(() => this.uiRowActivate.emit(event as CustomEvent<DataGridRowActivateDetail>)),
+    );
+    this.el.addEventListener('ui-selection-change', (event) =>
+      zone.run(() =>
+        this.uiSelectionChange.emit(event as CustomEvent<DataGridSelectionChangeDetail>),
+      ),
+    );
+    this.el.addEventListener('ui-sort-change', (event) =>
+      zone.run(() => this.uiSortChange.emit(event as CustomEvent<DataGridSortChangeDetail>)),
     );
     this.el.addEventListener('ui-viewport-change', (event) =>
       zone.run(() =>
@@ -49,7 +67,7 @@ export class UiDataGridComponent {
 /** Inputs: each sets the element property of the same name. Boolean and number inputs also take attribute strings. */
 export interface UiDataGridComponent extends ProxyInputs<
   UiDataGridElement,
-  'columns' | 'rows' | 'rowKey' | 'label',
+  'columns' | 'rows' | 'rowKey' | 'label' | 'selection' | 'selected' | 'sort',
   never,
   never
 > {}

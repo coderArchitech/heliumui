@@ -152,6 +152,16 @@ declare module 'svelte/elements' {
     'ui-data-grid': HTMLAttributes<UiDataGrid> & {
       /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
       label?: UiDataGrid['label'] | null;
+      /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
+      selection?: UiDataGrid['selection'] | null;
+      /** The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code. */
+      'onui-sort-change'?: (
+        event: CustomEvent<DataGridSortChangeDetail> & { currentTarget: UiDataGrid },
+      ) => void;
+      /** The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+      'onui-selection-change'?: (
+        event: CustomEvent<DataGridSelectionChangeDetail> & { currentTarget: UiDataGrid },
+      ) => void;
       /** The user pressed Enter on a data cell or double-clicked a row. */
       'onui-row-activate'?: (
         event: CustomEvent<DataGridRowActivateDetail> & { currentTarget: UiDataGrid },

@@ -2483,7 +2483,7 @@
         {
           "kind": "variable",
           "name": "dataGridKeyboard",
-          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the cell below' }, { keys: ['ArrowUp'], action: 'Focus the cell above' }, { keys: ['Home'], action: 'Focus the first cell in the row' }, { keys: ['End'], action: 'Focus the last cell in the row' }, { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' }, { keys: ['Control+End'], action: 'Focus the last cell of the last row' }, { keys: ['PageDown'], action: 'Move focus down by the rows in view' }, { keys: ['PageUp'], action: 'Move focus up by the rows in view' }, { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`)' }, ] as const satisfies KeyboardMap",
+          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the cell below' }, { keys: ['ArrowUp'], action: 'Focus the cell above' }, { keys: ['Home'], action: 'Focus the first cell in the row' }, { keys: ['End'], action: 'Focus the last cell in the row' }, { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' }, { keys: ['Control+End'], action: 'Focus the last cell of the last row' }, { keys: ['PageDown'], action: 'Move focus down by the rows in view' }, { keys: ['PageUp'], action: 'Move focus up by the rows in view' }, { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column', }, { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' }, { keys: ['Control+a'], action: 'Select every row (`selection=\"multiple\"`)' }, ] as const satisfies KeyboardMap",
           "description": "Keyboard support (APG grid pattern): the grid is one tab stop; the arrow keys move between\ncells, including the header row. ArrowLeft and ArrowRight swap in right-to-left text. A\ncell holding a control (a sort button, a checkbox) focuses the control."
         },
         {
@@ -2573,6 +2573,44 @@
               "description": "Accessible name of the grid, not shown. The `label` slot shows a visible one instead.",
               "attribute": "label",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selection",
+              "privacy": "public",
+              "type": {
+                "text": "SelectionMode"
+              },
+              "default": "'none'",
+              "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+              "attribute": "selection",
+              "reflects": true,
+              "parsedType": {
+                "text": "'none' | 'single' | 'multiple'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "The keys (`rowKey`) of the selected rows."
+            },
+            {
+              "kind": "field",
+              "name": "sort",
+              "privacy": "public",
+              "type": {
+                "text": "SortModel"
+              },
+              "default": "[]",
+              "description": "The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it\n(numbers by value, text with the page language). Every column sorts unless `sortable: false`.",
+              "parsedType": {
+                "text": "{ id: string, direction: 'asc' | 'desc' }[]"
+              }
             },
             {
               "kind": "field",
@@ -2953,6 +2991,85 @@
             },
             {
               "kind": "method",
+              "name": "#sortBy",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                },
+                {
+                  "name": "multi",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Header activation: the next sort for the column, through a cancelable event."
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ],
+              "description": "Asks to change the selection with a cancelable event; if cancelled, puts the controls back."
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "default": "!this.#model.isSelected(key)"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#selectAll",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "\"Select all\": adds (or removes) every row in the result, keeping selected rows filtered out."
+            },
+            {
+              "kind": "method",
+              "name": "#onChange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "Selection controls: a row's checkbox or radio button, or \"select all\"."
+            },
+            {
+              "kind": "method",
               "name": "#onDblClick",
               "privacy": "private",
               "parameters": [
@@ -3075,7 +3192,7 @@
                   }
                 }
               ],
-              "description": "A header cell."
+              "description": "A header cell: \"select all\", a sort button, or the header text."
             },
             {
               "kind": "method",
@@ -3099,9 +3216,41 @@
                   "type": {
                     "text": "number"
                   }
+                },
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
                 }
               ],
               "description": "A data cell: `cell` template, `renderCell` bridge, or text (`format`)."
+            },
+            {
+              "kind": "method",
+              "name": "#text",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                },
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "Row"
+                  }
+                }
+              ],
+              "description": "Text of a cell: `format`, else the value as text."
             },
             {
               "kind": "method",
@@ -3126,6 +3275,20 @@
           "events": [
             {
               "type": {
+                "text": "CustomEvent<DataGridSortChangeDetail>"
+              },
+              "description": "The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.",
+              "name": "ui-sort-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<DataGridSelectionChangeDetail>"
+              },
+              "description": "The user selected or cleared rows (a row's control, Space, Ctrl+A or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.",
+              "name": "ui-selection-change"
+            },
+            {
+              "type": {
                 "text": "CustomEvent<DataGridRowActivateDetail>"
               },
               "description": "The user pressed Enter on a data cell or double-clicked a row.",
@@ -3148,6 +3311,18 @@
               "default": "''",
               "description": "Accessible name of the grid, not shown. The `label` slot shows a visible one instead.",
               "fieldName": "label"
+            },
+            {
+              "name": "selection",
+              "type": {
+                "text": "SelectionMode"
+              },
+              "default": "'none'",
+              "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+              "fieldName": "selection",
+              "parsedType": {
+                "text": "'none' | 'single' | 'multiple'"
+              }
             }
           ],
           "superclass": {
@@ -3205,11 +3380,27 @@
               },
               {
                 "keys": ["Enter"],
-                "action": "On a data cell: activate the row (`ui-row-activate`)"
+                "action": "On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column"
+              },
+              {
+                "keys": [" "],
+                "action": "Select or deselect the row (`selection` single or multiple)"
+              },
+              {
+                "keys": ["Control+a"],
+                "action": "Select every row (`selection=\"multiple\"`)"
               }
             ],
             "module": "src/data-grid/data-grid.ts"
           }
+        },
+        {
+          "kind": "variable",
+          "name": "sort"
+        },
+        {
+          "kind": "variable",
+          "name": "direction"
         }
       ],
       "exports": [
@@ -13206,7 +13397,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@1529: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@1534: {  } } | undefined"
               }
             },
             {

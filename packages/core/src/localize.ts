@@ -41,6 +41,12 @@ export interface Translation {
   /** Accessible name of a row's selection checkbox, from the row's first cell (`ui-table`). */
   selectRow: (name: string) => string;
   selectedCount: (count: number) => string;
+  /** Announced when the user sorts a column ascending (`ui-data-grid`): "Sorted by Name, ascending". */
+  sortedAscending: (column: string) => string;
+  /** Announced when the user sorts a column descending (`ui-data-grid`). */
+  sortedDescending: (column: string) => string;
+  /** Announced when the user removes the sort (`ui-data-grid`). */
+  sortCleared: string;
   /** Error of a required group with nothing checked (`ui-checkbox-group`). */
   selectAtLeastOne: string;
   /** Error of a required single choice with nothing chosen (`ui-radio-group`). */
@@ -78,6 +84,9 @@ export const en: Translation = {
   selectAllRows: 'Select all rows',
   selectRow: (name) => `Select ${name}`,
   selectedCount: (count) => (count === 1 ? '1 item selected' : `${count} items selected`),
+  sortedAscending: (column) => `Sorted by ${column}, ascending`,
+  sortedDescending: (column) => `Sorted by ${column}, descending`,
+  sortCleared: 'Not sorted',
   selectAtLeastOne: 'Select at least one option.',
   selectOne: 'Select an option.',
 };

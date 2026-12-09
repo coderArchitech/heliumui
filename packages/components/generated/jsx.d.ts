@@ -24,6 +24,8 @@ import type {
   TextFilter,
   dataGridKeyboard,
   UiDataGrid,
+  DataGridSortChangeDetail,
+  DataGridSelectionChangeDetail,
   DataGridRowActivateDetail,
   DataGridViewportChangeDetail,
 } from '../dist/data-grid/data-grid.js';
@@ -442,13 +444,24 @@ native checkboxes. */
 export type UiDataGridProps = {
   /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
   label?: UiDataGrid['label'] | undefined;
+  /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
+  selection?: UiDataGrid['selection'] | undefined;
   /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. */
   columns?: UiDataGrid['columns'] | undefined;
   /** The data, one object per row. */
   rows?: UiDataGrid['rows'] | undefined;
   /** The key of a row, for selection. Default: its `id` property, else one key per row object. */
   rowKey?: UiDataGrid['rowKey'] | undefined;
+  /** The keys (`rowKey`) of the selected rows. */
+  selected?: UiDataGrid['selected'] | undefined;
+  /** The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
+(numbers by value, text with the page language). Every column sorts unless `sortable: false`. */
+  sort?: UiDataGrid['sort'] | undefined;
 
+  /** The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code. */
+  'onui-sort-change'?: ((e: CustomEvent<DataGridSortChangeDetail>) => void) | undefined;
+  /** The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+  'onui-selection-change'?: ((e: CustomEvent<DataGridSelectionChangeDetail>) => void) | undefined;
   /** The user pressed Enter on a data cell or double-clicked a row. */
   'onui-row-activate'?: ((e: CustomEvent<DataGridRowActivateDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
@@ -458,12 +471,23 @@ export type UiDataGridProps = {
 export type UiDataGridSolidJsProps = {
   /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
   'prop:label'?: UiDataGrid['label'] | undefined;
+  /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
+  'prop:selection'?: UiDataGrid['selection'] | undefined;
   /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. */
   'prop:columns'?: UiDataGrid['columns'] | undefined;
   /** The data, one object per row. */
   'prop:rows'?: UiDataGrid['rows'] | undefined;
   /** The key of a row, for selection. Default: its `id` property, else one key per row object. */
   'prop:rowKey'?: UiDataGrid['rowKey'] | undefined;
+  /** The keys (`rowKey`) of the selected rows. */
+  'prop:selected'?: UiDataGrid['selected'] | undefined;
+  /** The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
+(numbers by value, text with the page language). Every column sorts unless `sortable: false`. */
+  'prop:sort'?: UiDataGrid['sort'] | undefined;
+  /** The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code. */
+  'on:ui-sort-change'?: ((e: CustomEvent<DataGridSortChangeDetail>) => void) | undefined;
+  /** The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+  'on:ui-selection-change'?: ((e: CustomEvent<DataGridSelectionChangeDetail>) => void) | undefined;
   /** The user pressed Enter on a data cell or double-clicked a row. */
   'on:ui-row-activate'?: ((e: CustomEvent<DataGridRowActivateDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
@@ -2104,14 +2128,20 @@ export type CustomElements = {
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
    * - `label`: Accessible name of the grid, not shown. The `label` slot shows a visible one instead.
+   * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
    * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. (property only)
    * - `rows`: The data, one object per row. (property only)
    * - `rowKey`: The key of a row, for selection. Default: its `id` property, else one key per row object. (property only)
+   * - `selected`: The keys (`rowKey`) of the selected rows. (property only)
+   * - `sort`: The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
+   * (numbers by value, text with the page language). Every column sorts unless `sortable: false`. (property only)
    *
    * ## Events
    *
    * Events that will be emitted by the component.
    *
+   * - `ui-sort-change`: The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.
+   * - `ui-selection-change`: The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
    * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
    * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
    *
@@ -4145,14 +4175,20 @@ export type CustomElementsSolidJs = {
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
    * - `label`: Accessible name of the grid, not shown. The `label` slot shows a visible one instead.
+   * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
    * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. (property only)
    * - `rows`: The data, one object per row. (property only)
    * - `rowKey`: The key of a row, for selection. Default: its `id` property, else one key per row object. (property only)
+   * - `selected`: The keys (`rowKey`) of the selected rows. (property only)
+   * - `sort`: The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
+   * (numbers by value, text with the page language). Every column sorts unless `sortable: false`. (property only)
    *
    * ## Events
    *
    * Events that will be emitted by the component.
    *
+   * - `ui-sort-change`: The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.
+   * - `ui-selection-change`: The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
    * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
    * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
    *

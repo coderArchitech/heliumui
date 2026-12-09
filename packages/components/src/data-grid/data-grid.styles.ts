@@ -128,6 +128,71 @@ export default css`
     background-image: none;
   }
 
+  .sel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .sel input {
+    inline-size: max(16px, var(--ui-icon-size-sm));
+    block-size: max(16px, var(--ui-icon-size-sm));
+    margin: 0;
+    accent-color: var(--ui-color-action-primary-bg);
+  }
+
+  .sort {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-1);
+    inline-size: calc(100% + 2 * var(--ui-space-1));
+    min-block-size: 24px;
+    margin-inline: calc(-1 * var(--ui-space-1));
+    padding-inline: var(--ui-space-1);
+    border: 0;
+    border-radius: var(--ui-radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  [data-align='end'] .sort {
+    flex-direction: row-reverse;
+  }
+
+  [data-align='center'] .sort {
+    justify-content: center;
+  }
+
+  .sort .text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sort svg {
+    flex: none;
+  }
+
+  .sort:hover,
+  [aria-sort] .sort {
+    color: var(--ui-color-text-default);
+  }
+
+  .order {
+    font-size: 0.75em;
+  }
+
+  .hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   [role='gridcell']:focus-visible,
   [role='columnheader']:focus-visible,
   .r button:focus-visible,

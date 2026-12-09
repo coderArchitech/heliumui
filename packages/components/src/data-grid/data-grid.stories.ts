@@ -3,7 +3,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
-import { expect, fn, userEvent, waitFor } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import './define.js';
 import type { ColumnDef, UiDataGrid } from './data-grid.js';
@@ -73,6 +73,8 @@ export default meta;
 type Story = StoryObj;
 
 const host = (root: HTMLElement) => root.querySelector<UiDataGrid<Employee>>('ui-data-grid')!;
+/** Queries inside the grid's shadow root. */
+const inGrid = (root: HTMLElement) => within(host(root).shadowRoot as unknown as HTMLElement);
 const dataRows = (root: HTMLElement) =>
   host(root).shadowRoot!.querySelectorAll<HTMLElement>('.rows [role="row"]');
 
@@ -100,7 +102,8 @@ export const KeyboardNavigation: Story = {
     const root = grid.shadowRoot!;
     const focused = () => root.activeElement as HTMLElement;
     await waitFor(() => expect(dataRows(canvasElement).length).toBeGreaterThan(0));
-    await userEvent.click(root.querySelector<HTMLElement>('[role="columnheader"]')!);
+    // Tab into the grid: the tab stop starts on the first header cell.
+    root.querySelector<HTMLElement>('[tabindex="0"]')!.focus();
     await expect(focused()).toHaveTextContent('Name');
     await userEvent.keyboard('{ArrowDown}{ArrowRight}');
     await waitFor(() => expect(focused()).toHaveTextContent('Core'));
@@ -115,6 +118,82 @@ export const KeyboardNavigation: Story = {
     await userEvent.keyboard('{Control>}{Home}{/Control}');
     await waitFor(() => expect(focused()).toHaveTextContent('Name'));
   },
+};
+
+/** Click a header (or press Enter on it) to sort; Shift+click adds a column to the sort. */
+export const Sorting: Story = {
+  render: () => html`
+    <ui-data-grid
+      label="Employees"
+      .columns=${columns.map((c) => (c.id === 'city' ? { ...c, sortable: false } : c))}
+      .rows=${rows.slice(0, 1000)}
+      .sort=${[{ id: 'team', direction: 'asc' }]}
+    ></ui-data-grid>
+  `,
+  play: async ({ canvasElement }) => {
+    const grid = host(canvasElement);
+    const canvas = inGrid(canvasElement);
+    const onSort = fn();
+    grid.addEventListener('ui-sort-change', onSort);
+    const salary = await canvas.findByRole('button', { name: 'Salary' });
+    await userEvent.click(salary);
+    await expect(onSort).toHaveBeenCalledTimes(1);
+    await expect(salary.closest('[role="columnheader"]')).toHaveAttribute('aria-sort', 'ascending');
+    await userEvent.click(salary);
+    await expect(salary.closest('[role="columnheader"]')).toHaveAttribute(
+      'aria-sort',
+      'descending',
+    );
+    await expect(grid.sort).toEqual([{ id: 'salary', direction: 'desc' }]);
+    // Setting the sort from code fires nothing.
+    grid.sort = [{ id: 'name', direction: 'asc' }];
+    await grid.updateComplete;
+    await expect(onSort).toHaveBeenCalledTimes(2);
+  },
+};
+
+/** `selection="multiple"`: a checkbox per row, "select all" in the header; Space and Ctrl+A from the keyboard. */
+export const Selection: Story = {
+  render: () => html`
+    <ui-data-grid
+      label="Employees"
+      selection="multiple"
+      .columns=${columns}
+      .rows=${rows.slice(0, 1000)}
+      .selected=${['e2', 'e3']}
+    ></ui-data-grid>
+  `,
+  play: async ({ canvasElement }) => {
+    const grid = host(canvasElement);
+    const canvas = inGrid(canvasElement);
+    const onSelect = fn();
+    grid.addEventListener('ui-selection-change', onSelect);
+    await userEvent.click(await canvas.findByRole('checkbox', { name: 'Select Employee 1' }));
+    await expect(onSelect).toHaveBeenCalledTimes(1);
+    await expect(grid.selected).toEqual(['e2', 'e3', 'e1']);
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Select all rows' }));
+    await expect(grid.selected).toHaveLength(1000);
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Select all rows' }));
+    await expect(grid.selected).toEqual([]);
+    // Space on a cell toggles its row.
+    const cell = grid.shadowRoot!.querySelector<HTMLElement>('[data-r="1"] > [data-c="1"]')!;
+    cell.focus();
+    await userEvent.keyboard(' ');
+    await expect(grid.selected).toEqual(['e1']);
+  },
+};
+
+/** `selection="single"`: a radio button per row. */
+export const SingleSelection: Story = {
+  render: () => html`
+    <ui-data-grid
+      label="Employees"
+      selection="single"
+      .columns=${columns}
+      .rows=${rows.slice(0, 1000)}
+      .selected=${['e1']}
+    ></ui-data-grid>
+  `,
 };
 
 /** Columns pinned to the start and the end stay in view while the grid scrolls sideways. */

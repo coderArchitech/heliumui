@@ -1,5 +1,6 @@
 import { html, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
 import { UiElement, type KeyboardMap } from '@heliumui/core';
+import { announce } from '@heliumui/core/announce';
 import { HasSlotController } from '@heliumui/core/has-slot';
 import { LocalizeController } from '@heliumui/core/localize';
 import { ResizeController } from '@heliumui/core/resize';
@@ -11,8 +12,12 @@ import {
   columnWindow,
   createGridModel,
   getCellValue,
+  nextSortModel,
   type ColumnDef,
   type GridModel,
+  type SelectionMode,
+  type SortDirection,
+  type SortModel,
 } from './model/index.js';
 
 export type {
@@ -38,6 +43,22 @@ export interface DataGridViewportChangeDetail {
   first: number;
   /** Index of the last row in view. */
   last: number;
+}
+
+/** `detail` of `ui-sort-change`. */
+export interface DataGridSortChangeDetail {
+  /** The new sort model. */
+  sort: SortModel;
+  /** The column the user sorted by. */
+  column: string;
+  /** Its new direction, or `null` when the user removed it from the sort. */
+  direction: SortDirection | null;
+}
+
+/** `detail` of `ui-selection-change`. */
+export interface DataGridSelectionChangeDetail {
+  /** The keys of the selected rows after the change. */
+  selected: string[];
 }
 
 /** `detail` of `ui-row-activate`. */
@@ -66,7 +87,12 @@ export const dataGridKeyboard = [
   { keys: ['Control+End'], action: 'Focus the last cell of the last row' },
   { keys: ['PageDown'], action: 'Move focus down by the rows in view' },
   { keys: ['PageUp'], action: 'Move focus up by the rows in view' },
-  { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`)' },
+  {
+    keys: ['Enter'],
+    action: 'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column',
+  },
+  { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' },
+  { keys: ['Control+a'], action: 'Select every row (`selection="multiple"`)' },
 ] as const satisfies KeyboardMap;
 
 /** A rendered column: a data column, or the selection column (no `def`). */
@@ -107,6 +133,8 @@ const defaultKey = (row: unknown) => {
  * @cssprop --ui-data-grid-header-bg - Header background. Defaults to `--ui-color-surface-sunken`.
  * @cssprop --ui-data-grid-row-selected-bg - Background of selected rows. Defaults to `--ui-color-selection-bg`.
  * @cssprop --ui-data-grid-row-selected-color - Text colour of selected rows. Defaults to `--ui-color-selection-fg`.
+ * @fires {CustomEvent<DataGridSortChangeDetail>} ui-sort-change - The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.
+ * @fires {CustomEvent<DataGridSelectionChangeDetail>} ui-selection-change - The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
  * @fires {CustomEvent<DataGridRowActivateDetail>} ui-row-activate - The user pressed Enter on a data cell or double-clicked a row.
  * @fires {CustomEvent<DataGridViewportChangeDetail>} ui-viewport-change - The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
  */
@@ -118,7 +146,10 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     columns: { attribute: false },
     rows: { attribute: false },
     rowKey: { attribute: false },
+    selected: { attribute: false },
+    sort: { attribute: false },
     label: { reflect: true, useDefault: true },
+    selection: { reflect: true, useDefault: true },
   };
 
   /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. */
@@ -132,6 +163,18 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
 
   /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
   label = '';
+
+  /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
+  selection: SelectionMode = 'none';
+
+  /** The keys (`rowKey`) of the selected rows. */
+  selected: string[] = [];
+
+  /**
+   * The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
+   * (numbers by value, text with the page language). Every column sorts unless `sortable: false`.
+   */
+  sort: SortModel = [];
 
   readonly #slots = new HasSlotController(this, ['label']);
   readonly #localize = new LocalizeController(this);
@@ -286,6 +329,12 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     const model = this.#model;
     if (changed.has('columns')) model.setColumns(this.columns);
     if (changed.has('rows')) model.setRows(this.rows);
+    if (changed.has('sort')) model.setSort(this.sort);
+    if (changed.has('selection')) model.setSelectionMode(this.selection);
+    if (changed.has('selected') || changed.has('selection')) {
+      const keys = this.selection === 'single' ? this.selected.slice(0, 1) : this.selected;
+      model.setState({ selection: { mode: 'some', keys: new Set(keys) } });
+    }
   }
 
   /** A cell had focus when the update started. */
@@ -306,6 +355,7 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     const cols: GridColumn<Row>[] = [];
     const add = (def: ColumnDef<Row> | undefined, width: number, pin?: 's' | 'e') =>
       cols.push({ def, index: cols.length, width, pin, offset: 0, k: 0 });
+    if (this.selection !== 'none') add(undefined, Math.max(40, this.#rowHeight), 's');
     for (const def of layout.start) add(def, model.getColumnWidth(def.id)!, 's');
     const from = cols.length;
     for (const def of layout.center) add(def, model.getColumnWidth(def.id)!);
@@ -478,7 +528,82 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     ) {
       event.preventDefault();
       this.#activate(r - this.#headerRows);
+    } else if (key === ' ' && !target.matches('button,input')) {
+      // Controls toggle themselves (their `change` or `click` does the work).
+      event.preventDefault();
+      const row = r >= this.#headerRows ? this.#model.getRow(r - this.#headerRows) : undefined;
+      if (row !== undefined && this.selection !== 'none') this.#toggle(this.#model.getRowKey(row));
+    } else if (key === 'Control+a' && this.selection === 'multiple') {
+      event.preventDefault();
+      this.#selectAll(true);
     }
+  }
+
+  /** Header activation: the next sort for the column, through a cancelable event. */
+  #sortBy(def: ColumnDef<Row>, multi: boolean) {
+    const sort = nextSortModel(this.sort, def, multi);
+    const direction = sort.find((s) => s.id === def.id)?.direction ?? null;
+    const detail = { sort, column: def.id, direction };
+    if (
+      !this.emit<DataGridSortChangeDetail>('ui-sort-change', detail, { cancelable: true })
+        .defaultPrevented
+    ) {
+      this.sort = [...sort];
+      const t = this.#localize;
+      const primary = sort[0];
+      const name = primary && this.#model.getColumn(primary.id)?.header;
+      void announce(
+        !primary || !name
+          ? t.term('sortCleared')
+          : primary.direction === 'asc'
+            ? t.term('sortedAscending', name)
+            : t.term('sortedDescending', name),
+      );
+    }
+  }
+
+  /** Asks to change the selection with a cancelable event; if cancelled, puts the controls back. */
+  #select(selected: string[]) {
+    const event = this.emit<DataGridSelectionChangeDetail>(
+      'ui-selection-change',
+      { selected },
+      { cancelable: true },
+    );
+    if (!event.defaultPrevented) {
+      this.selected = selected;
+      void announce(this.#localize.term('selectedCount', selected.length));
+      return;
+    }
+    for (const input of this.renderRoot.querySelectorAll<HTMLInputElement>('.r input')) {
+      const key = input.dataset.key;
+      input.checked =
+        key === undefined ? this.#model.getSelectAllState() === 'all' : this.#model.isSelected(key);
+    }
+  }
+
+  #toggle(key: string, on = !this.#model.isSelected(key)) {
+    const others = this.selected.filter((k) => k !== key);
+    this.#select(on ? (this.selection === 'single' ? [key] : [...others, key]) : others);
+  }
+
+  /** "Select all": adds (or removes) every row in the result, keeping selected rows filtered out. */
+  #selectAll(on: boolean) {
+    const keys = new Set(this.selected);
+    for (const row of this.#model.getSortedRows()) {
+      const key = this.#model.getRowKey(row);
+      if (on) keys.add(key);
+      else keys.delete(key);
+    }
+    this.#select([...keys]);
+  }
+
+  /** Selection controls: a row's checkbox or radio button, or "select all". */
+  #onChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (!input.matches('.r input[type="checkbox"],.r input[type="radio"]')) return;
+    const key = input.dataset.key;
+    if (key === undefined) this.#selectAll(input.checked);
+    else this.#toggle(key, input.checked);
   }
 
   #onDblClick(event: MouseEvent) {
@@ -566,35 +691,111 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     return def.align && def.align !== 'start' ? def.align : nothing;
   }
 
-  /** A header cell. */
+  /** A header cell: "select all", a sort button, or the header text. */
   #headerCell(col: GridColumn<Row>) {
-    const def = col.def!;
+    const { def, index: c } = col;
     const { ps, pe } = this.#pinAttrs(col);
+    const tab = this.#tabIndex(0, c);
+    if (!def) {
+      const t = this.#localize;
+      const state = this.#model.getSelectAllState();
+      return html`<div
+        role="columnheader"
+        aria-colindex=${c + 1}
+        data-c=${c}
+        data-ps=${ps}
+        tabindex=${this.selection === 'multiple' ? nothing : tab}
+        class="sel"
+      >
+        ${
+          this.selection === 'multiple'
+            ? html`<input
+                type="checkbox"
+                tabindex=${tab}
+                aria-label=${t.term('selectAllRows')}
+                .checked=${state === 'all'}
+                .indeterminate=${state === 'some'}
+              />`
+            : html`<span class="hidden">${t.term('selectAllRows')}</span>`
+        }
+      </div>`;
+    }
+    const sortable = def.sortable !== false;
+    const index = this.sort.findIndex((s) => s.id === def.id);
+    const item = this.sort[index];
+    const ariaSort =
+      index === 0 ? (item!.direction === 'asc' ? 'ascending' : 'descending') : nothing;
     return html`<div
       role="columnheader"
-      aria-colindex=${col.index + 1}
-      data-c=${col.index}
+      aria-colindex=${c + 1}
+      aria-sort=${ariaSort}
+      data-c=${c}
       data-ps=${ps}
       data-pe=${pe}
       data-align=${this.#align(def)}
-      tabindex=${this.#tabIndex(0, col.index)}
+      tabindex=${sortable ? nothing : tab}
     >
-      ${def.header}
+      ${
+        sortable
+          ? html`<button
+              type="button"
+              class="sort"
+              tabindex=${tab}
+              @click=${(e: MouseEvent) => this.#sortBy(def, e.shiftKey)}
+            >
+              <span class="text">${def.header}</span>
+              <svg
+                aria-hidden="true"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d=${!item ? 'm7 9 5-5 5 5M7 15l5 5 5-5' : item.direction === 'asc' ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'}
+                />
+              </svg>
+              ${this.sort.length > 1 && item ? html`<span class="order" aria-hidden="true">${index + 1}</span>` : nothing}
+            </button>`
+          : def.header
+      }
     </div>`;
   }
 
   /** A data cell: `cell` template, `renderCell` bridge, or text (`format`). */
-  #cell(col: GridColumn<Row>, row: Row | undefined, r: number) {
-    const def = col.def!;
+  #cell(col: GridColumn<Row>, row: Row | undefined, r: number, key: string, on: boolean) {
     const { ps, pe } = this.#pinAttrs(col);
+    const def = col.def;
+    if (!def) {
+      const first = this.#cols.find((c) => c.def)?.def;
+      const name = first && row !== undefined ? this.#text(first, row) : key;
+      return html`<div
+        role="gridcell"
+        aria-colindex=${col.index + 1}
+        data-c=${col.index}
+        data-ps=${ps}
+        class="sel"
+      >
+        ${
+          row === undefined
+            ? nothing
+            : html`<input
+                type=${this.selection === 'single' ? 'radio' : 'checkbox'}
+                tabindex=${this.#tabIndex(r, col.index)}
+                data-key=${key}
+                aria-label=${this.#localize.term('selectRow', name)}
+                .checked=${on}
+              />`
+        }
+      </div>`;
+    }
     let content: unknown = nothing;
     if (row !== undefined) {
       if (def.cell) content = def.cell(row);
       else if (def.renderCell) content = html`<div class="mount"></div>`;
-      else {
-        const value = getCellValue(row, def);
-        content = def.format ? def.format(value, row) : value == null ? '' : String(value);
-      }
+      else content = this.#text(def, row);
     }
     return html`<div
       role="gridcell"
@@ -609,16 +810,33 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     </div>`;
   }
 
+  /** Text of a cell: `format`, else the value as text. */
+  #text(def: ColumnDef<Row>, row: Row) {
+    const value = getCellValue(row, def);
+    return def.format ? def.format(value, row) : value == null ? '' : String(value);
+  }
+
   #gap() {
     return html`<div class="gap" role="none"></div>`;
   }
 
   /** One data row; `index` is the position in the sorted and filtered rows. */
   #row(index: number) {
-    const row = this.#model.getRow(index);
+    const model = this.#model;
+    const row = model.getRow(index);
     const r = index + this.#headerRows;
-    return html`<div role="row" class="r" aria-rowindex=${r + 1} data-r=${r}>
-      ${this.#rendered.map((col) => (col ? this.#cell(col, row, r) : this.#gap()))}
+    const key = row === undefined ? '' : model.getRowKey(row);
+    const selectable = this.selection !== 'none';
+    const on = selectable && row !== undefined && model.isSelected(key);
+    return html`<div
+      role="row"
+      class="r"
+      aria-rowindex=${r + 1}
+      aria-selected=${selectable ? String(on) : nothing}
+      ?data-selected=${on}
+      data-r=${r}
+    >
+      ${this.#rendered.map((col) => (col ? this.#cell(col, row, r, key, on) : this.#gap()))}
     </div>`;
   }
 
@@ -644,9 +862,11 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
         aria-labelledby=${hasLabel ? 'label' : nothing}
         aria-rowcount=${this.#headerRows + count}
         aria-colcount=${this.#cols.length}
+        aria-multiselectable=${this.selection === 'multiple' ? 'true' : nothing}
         @focusin=${this.#onFocusIn}
         @keydown=${this.#onKeydown}
         @dblclick=${this.#onDblClick}
+        @change=${this.#onChange}
       >
         <div part="header" class="head" role="rowgroup">
           <div role="row" class="r" aria-rowindex="1" data-r="0">

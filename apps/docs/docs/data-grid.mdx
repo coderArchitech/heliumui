@@ -17,6 +17,8 @@ Use `ui-data-grid` for data people scan, compare and act on in bulk: orders, use
 - How a cell is shown: `format(value, row)` returns text (the fast path, use it when you can); `cell(row)` returns a Lit template; `renderCell(element, row)` lets a framework mount into an empty element inside the cell and returns a cleanup, which runs when the cell shows another row.
 - `rows` (a property) is the data. `rowKey(row)` gives each row a stable key (default `row.id`, else one per row object).
 - The grid has a fixed block size: `--ui-data-grid-height` (default `24rem`) or a block size on the host. Row height follows the density tokens (`--ui-row-height`).
+- **Sorting:** every column sorts unless `sortable: false`. A header click (or Enter or Space on it) cycles ascending, descending and unsorted; Shift+click adds the column to the sort. The grid sorts `rows` itself (numbers, dates and booleans by value, text with the page language and numeric collation, empty values last); `sortFn(a, b)` on a column replaces the comparison. `sort` (`[{ id, direction }]`) sets it from code; `ui-sort-change` (cancelable, `detail.sort`, `column`, `direction`) fires on user changes only.
+- **Selection:** `selection="multiple"` adds a checkbox per row and a "select all" checkbox (it selects the rows in the result); `single` a radio button per row. Space toggles the focused row, Ctrl+A selects every row. `selected` holds the keys; `ui-selection-change` (cancelable, `detail.selected`) fires on user changes only.
 - `ui-row-activate` (`detail.row`, `key`, `index`) fires when the user presses Enter on a data cell or double-clicks a row: open a detail view from it.
 - `scrollToIndex(index)` scrolls a row into view. `ui-viewport-change` (`detail.first`, `detail.last`) fires when scrolling changes the rows in view, for analytics or prefetching.
 - Rendered rows are recycled: when the grid scrolls, the same elements show other rows. Keep `cell` templates stateless.
@@ -29,6 +31,12 @@ Use `ui-data-grid` for data people scan, compare and act on in bulk: orders, use
 ## Variants
 
 <Canvas of={Stories.KeyboardNavigation} />
+
+<Canvas of={Stories.Sorting} />
+
+<Canvas of={Stories.Selection} />
+
+<Canvas of={Stories.SingleSelection} />
 
 <Canvas of={Stories.PinnedColumns} />
 
@@ -46,7 +54,7 @@ Use `ui-data-grid` for data people scan, compare and act on in bulk: orders, use
 
 <FrameworkTabs tag="ui-data-grid" />
 
-`columns`, `rows` and `rowKey` are properties: React passes them as props on `DataGrid`, Angular binds `[columns]` and `[rows]`, Vue uses `.prop` bindings or the raw properties. Prefer `format` for cells; `renderCell` is the bridge for framework components in cells (the adapter mounts into the element it receives and returns a cleanup).
+`columns`, `rows`, `rowKey`, `sort` and `selected` are properties: React passes them as props on `DataGrid` (with `onUiSortChange` and `onUiSelectionChange`), Angular binds `[columns]`, `[rows]`, `[selected]` with `(uiSelectionChange)`, Vue uses `:selected` with `@ui-selection-change`. Keep `selected` and `sort` in your state and update them from the events' `detail`. Prefer `format` for cells; `renderCell` is the bridge for framework components in cells (the adapter mounts into the element it receives and returns a cleanup).
 
 ## API
 
@@ -55,6 +63,7 @@ Use `ui-data-grid` for data people scan, compare and act on in bulk: orders, use
 ## Accessibility
 
 - **Roles:** the scroll container is a `grid` named by `label` (`aria-label`) or the `label` slot (`aria-labelledby`); a missing label logs a development warning. Header cells are `columnheader`s, data cells `gridcell`s.
+- **Sorting and selection:** the sorted column's header has `aria-sort` (only the primary column, as the APG asks); selected rows have `aria-selected="true"` and the grid `aria-multiselectable` in `multiple` mode. Sort changes ("Sorted by Name, ascending") and the selection count ("3 items selected") are announced through a polite live region (`announce()`); the strings are translatable (`sortedAscending`, `sortedDescending`, `sortCleared`, `selectedCount`, `selectAllRows`, `selectRow`).
 - **Position:** `aria-rowcount` and `aria-colcount` give the full totals; rows carry `aria-rowindex` and cells `aria-colindex`, so screen readers announce a cell's position in the whole data set, not in the rendered window.
 - **Focus:** the grid is one tab stop; one cell (or the control inside it) is tabbable, starting with the first header. The focused row stays rendered when it scrolls out of view, so focus is never lost. Moving to a row or column out of view scrolls it clear of the sticky header and pinned columns.
 - **Keyboard** (APG grid pattern):
@@ -78,4 +87,4 @@ Use `ui-data-grid` for data people scan, compare and act on in bulk: orders, use
 
 ## Changelog
 
-Added in 0.1.0 (experimental): virtualised rows and columns, sticky header, pinned columns, `format`/`cell`/`renderCell` cells, `scrollToIndex`, `ui-viewport-change`; APG grid keyboard and `ui-row-activate`.
+Added in 0.1.0 (experimental): virtualised rows and columns, sticky header, pinned columns, `format`/`cell`/`renderCell` cells, `scrollToIndex`, `ui-viewport-change`; APG grid keyboard and `ui-row-activate`; sorting (multi-sort) and single or multiple selection.

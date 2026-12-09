@@ -278,8 +278,10 @@ const at = (el: HTMLElement) => {
   const cell = active(el)!.closest<HTMLElement>('[data-c]')!;
   return [Number(cell.parentElement!.dataset.r), Number(cell.dataset.c)];
 };
-const focusFirst = async (el: HTMLElement) => {
-  await userEvent.click(el.shadowRoot!.querySelector<HTMLElement>('[role="columnheader"]')!);
+/** Focuses the grid's tab stop (the first header cell's control) the way Tab would. */
+const focusFirst = async (el: HTMLElement & { updateComplete: Promise<unknown> }) => {
+  el.shadowRoot!.querySelector<HTMLElement>('[tabindex="0"]')!.focus();
+  await el.updateComplete;
 };
 
 describe('ui-data-grid keyboard', () => {
@@ -293,13 +295,14 @@ describe('ui-data-grid keyboard', () => {
   });
 
   test('every key in the map does what it says', async () => {
-    const el = await grid({ rows: many(200) });
+    const el = await grid({ rows: many(200), selection: 'multiple' });
     await frame();
     await testKeyboardMap(el, dataGridKeyboard, {
       events: ['ui-row-activate'],
       setup: async ({ key }) => {
         // Start in the middle so every move has room.
-        const start = key === 'Enter' ? [1, 1] : [3, 1];
+        const start = key === 'Enter' ? [1, 2] : [3, 2];
+        el.selected = [];
         el.scrollToIndex(0, 'start');
         await frame();
         await frame();
@@ -311,17 +314,19 @@ describe('ui-data-grid keyboard', () => {
         await el.updateComplete;
       },
       expect: {
-        ArrowRight: () => expect(at(el)).toEqual([3, 2]),
-        ArrowLeft: () => expect(at(el)).toEqual([3, 0]),
-        ArrowDown: () => expect(at(el)).toEqual([4, 1]),
-        ArrowUp: () => expect(at(el)).toEqual([2, 1]),
+        ArrowRight: () => expect(at(el)).toEqual([3, 3]),
+        ArrowLeft: () => expect(at(el)).toEqual([3, 1]),
+        ArrowDown: () => expect(at(el)).toEqual([4, 2]),
+        ArrowUp: () => expect(at(el)).toEqual([2, 2]),
         Home: () => expect(at(el)).toEqual([3, 0]),
-        End: () => expect(at(el)).toEqual([3, 2]),
+        End: () => expect(at(el)).toEqual([3, 3]),
         'Control+Home': () => expect(at(el)).toEqual([0, 0]),
-        'Control+End': () => expect(at(el)).toEqual([200, 2]),
+        'Control+End': () => expect(at(el)).toEqual([200, 3]),
         PageDown: () => expect(at(el)[0]).toBeGreaterThan(5),
-        PageUp: () => expect(at(el)).toEqual([1, 1]),
+        PageUp: () => expect(at(el)).toEqual([1, 2]),
         Enter: ({ effects }) => expect(effects.events).toContain('ui-row-activate'),
+        ' ': () => expect(el.selected).toHaveLength(1),
+        'Control+a': () => expect(el.selected).toHaveLength(200),
       },
     });
   });
@@ -404,5 +409,177 @@ describe('ui-data-grid keyboard', () => {
     } finally {
       document.removeEventListener('ui-row-activate', spy);
     }
+  });
+});
+
+const names = (el: HTMLElement) => dataRows(el).map((row) => rowText(row)[0]);
+/** Data rows in visual order (the DOM holds them in slot order). */
+const ordered = (el: HTMLElement) =>
+  dataRows(el)
+    .sort((a, b) => Number(a.dataset.r) - Number(b.dataset.r))
+    .map((row) => rowText(row).filter((t) => t !== '')[0]);
+const header = (name: string) => page.getByRole('button', { name });
+const announced = async () => {
+  await frame();
+  return document.querySelector('[data-ui-announcer="polite"]')?.textContent;
+};
+
+describe('ui-data-grid sorting', () => {
+  test('a header click cycles ascending, descending and unsorted, with aria-sort', async () => {
+    const el = await grid();
+    const spy = vi.fn();
+    el.addEventListener('ui-sort-change', spy);
+    await userEvent.click(header('Name'));
+    expect(el.sort).toEqual([{ id: 'name', direction: 'asc' }]);
+    expect(ordered(el)).toEqual(['Ada', 'Alan', 'Grace']);
+    const th = root(el).querySelector('[role="columnheader"]')!;
+    expect(th.getAttribute('aria-sort')).toBe('ascending');
+    expect(await announced()).toBe('Sorted by Name, ascending');
+    await userEvent.click(header('Name'));
+    expect(ordered(el)).toEqual(['Grace', 'Alan', 'Ada']);
+    expect(th.getAttribute('aria-sort')).toBe('descending');
+    expect(await announced()).toBe('Sorted by Name, descending');
+    await userEvent.click(header('Name'));
+    expect(el.sort).toEqual([]);
+    expect(th.hasAttribute('aria-sort')).toBe(false);
+    expect(await announced()).toBe('Not sorted');
+    expect(spy).toHaveBeenCalledTimes(3);
+    expect(spy.mock.calls[0]![0].detail).toEqual({
+      sort: [{ id: 'name', direction: 'asc' }],
+      column: 'name',
+      direction: 'asc',
+    });
+    expect(spy.mock.calls[2]![0].detail.direction).toBeNull();
+  });
+
+  test('Shift+click adds a column; only the primary column has aria-sort', async () => {
+    const el = await grid({ rows: [...people, { id: 'd', name: 'Bea', age: 25, team: 'web' }] });
+    await userEvent.click(header('Age'));
+    await userEvent.keyboard('{Shift>}');
+    await userEvent.click(header('Name'));
+    await userEvent.keyboard('{/Shift}');
+    expect(el.sort).toEqual([
+      { id: 'age', direction: 'asc' },
+      { id: 'name', direction: 'asc' },
+    ]);
+    expect(ordered(el)).toEqual(['Bea', 'Grace', 'Ada', 'Alan']);
+    expect(root(el).querySelectorAll('[aria-sort]')).toHaveLength(1);
+    expect([...root(el).querySelectorAll('.order')].map((o) => o.textContent)).toEqual(['2', '1']);
+  });
+
+  test('Enter on a header sorts; unsortable columns have no button', async () => {
+    const el = await grid({
+      columns: columns.map((c) => (c.id === 'team' ? { ...c, sortable: false } : c)),
+    });
+    await focusFirst(el);
+    await userEvent.keyboard('{Enter}');
+    expect(el.sort).toEqual([{ id: 'name', direction: 'asc' }]);
+    expect(root(el).querySelectorAll('.sort')).toHaveLength(2);
+    await userEvent.keyboard('{End}');
+    expect(active(el)!.getAttribute('role')).toBe('columnheader');
+  });
+
+  test('preventDefault keeps the order; setting sort from code fires nothing', async () => {
+    const el = await grid();
+    const spy = vi.fn((e: Event) => e.preventDefault());
+    el.addEventListener('ui-sort-change', spy);
+    await userEvent.click(header('Age'));
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(el.sort).toEqual([]);
+    expect(names(el)).toEqual(['Ada', 'Grace', 'Alan']);
+    el.sort = [{ id: 'age', direction: 'desc' }];
+    await el.updateComplete;
+    expect(ordered(el)).toEqual(['Alan', 'Ada', 'Grace']);
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  test('sorts 100,000 rows', async () => {
+    const el = await grid({ rows: many(100_000) });
+    el.sort = [{ id: 'age', direction: 'desc' }];
+    await el.updateComplete;
+    expect(rowText(dataRows(el).find((r) => r.dataset.r === '1')!)[1]).toBe('89 y');
+  });
+});
+
+describe('ui-data-grid selection', () => {
+  test('multiple: row checkboxes, select all and aria-selected', async () => {
+    const el = await grid({ selection: 'multiple' });
+    const spy = vi.fn();
+    el.addEventListener('ui-selection-change', spy);
+    expect(root(el).querySelector('[role="grid"]')!.getAttribute('aria-multiselectable')).toBe(
+      'true',
+    );
+    await userEvent.click(page.getByRole('checkbox', { name: 'Select Grace' }));
+    expect(el.selected).toEqual(['b']);
+    expect(spy.mock.lastCall![0].detail).toEqual({ selected: ['b'] });
+    expect(await announced()).toBe('1 item selected');
+    const row = root(el).querySelector('[data-r="2"]')!;
+    expect(row.getAttribute('aria-selected')).toBe('true');
+    expect(row.hasAttribute('data-selected')).toBe(true);
+    const all = root(el).querySelector<HTMLInputElement>('[role="columnheader"] input')!;
+    expect(all.indeterminate).toBe(true);
+    await userEvent.click(page.getByRole('checkbox', { name: 'Select all rows' }));
+    expect(el.selected.sort()).toEqual(['a', 'b', 'c']);
+    expect(all.checked).toBe(true);
+    expect(await announced()).toBe('3 items selected');
+    await userEvent.click(page.getByRole('checkbox', { name: 'Select all rows' }));
+    expect(el.selected).toEqual([]);
+  });
+
+  test('single: radio buttons replace the selection; Space toggles the focused row', async () => {
+    const el = await grid({ selection: 'single' });
+    await userEvent.click(page.getByRole('radio', { name: 'Select Ada' }));
+    await userEvent.click(page.getByRole('radio', { name: 'Select Alan' }));
+    expect(el.selected).toEqual(['c']);
+    // Focus a text cell in Grace's row and press Space.
+    root(el).querySelector<HTMLElement>('[data-r="2"] > [data-c="1"]')!.focus();
+    await userEvent.keyboard(' ');
+    expect(el.selected).toEqual(['b']);
+    await userEvent.keyboard(' ');
+    expect(el.selected).toEqual([]);
+    expect(root(el).querySelector('[role="columnheader"].sel')!.textContent!.trim()).toBe(
+      'Select all rows',
+    );
+  });
+
+  test('Ctrl+A selects every row in multiple mode', async () => {
+    const el = await grid({ selection: 'multiple' });
+    root(el).querySelector<HTMLElement>('[data-r="1"] > [data-c="1"]')!.focus();
+    await userEvent.keyboard('{Control>}a{/Control}');
+    expect(el.selected).toHaveLength(3);
+  });
+
+  test('preventDefault keeps the selection and puts the control back', async () => {
+    const el = await grid({ selection: 'multiple', selected: ['a'] });
+    el.addEventListener('ui-selection-change', (e) => e.preventDefault());
+    const box = page.getByRole('checkbox', { name: 'Select Ada' });
+    await userEvent.click(box);
+    expect(el.selected).toEqual(['a']);
+    await expect.element(box).toBeChecked();
+    await userEvent.click(page.getByRole('checkbox', { name: 'Select all rows' }));
+    await expect.element(page.getByRole('checkbox', { name: 'Select all rows' })).not.toBeChecked();
+  });
+
+  test('setting selected or selection from code fires nothing; single keeps one key', async () => {
+    const el = await grid({ selection: 'multiple' });
+    const spy = vi.fn();
+    el.addEventListener('ui-selection-change', spy);
+    el.selected = ['a', 'c'];
+    await el.updateComplete;
+    expect(root(el).querySelectorAll('[aria-selected="true"]')).toHaveLength(2);
+    el.selection = 'single';
+    await el.updateComplete;
+    expect(root(el).querySelectorAll('[aria-selected="true"]')).toHaveLength(1);
+    el.selection = 'none';
+    await el.updateComplete;
+    expect(root(el).querySelector('.sel')).toBeNull();
+    expect(root(el).querySelector('[aria-selected]')).toBeNull();
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  test('a custom rowKey', async () => {
+    const el = await grid({ selection: 'multiple', rowKey: (p: Person) => `k-${p.name}` });
+    await userEvent.click(page.getByRole('checkbox', { name: 'Select Alan' }));
+    expect(el.selected).toEqual(['k-Alan']);
   });
 });

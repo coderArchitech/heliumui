@@ -21,7 +21,7 @@ is in the branch.
 | P2-01 | State model and row pipeline (`data-grid/model/`, Node-tested) | Done |
 | P2-02 | Renderer: virtualised rows and columns, sticky header, pinned columns, `cell`/`format`/`renderCell`, `ui-viewport-change` | Done |
 | P2-03 | APG grid keyboard, `aria-rowcount`/`aria-colcount`, `ui-row-activate` | Done |
-| P2-04 | Sorting and selection | Planned |
+| P2-04 | Sorting (multi-sort) and single or multiple selection, with announcements | Done |
 | P2-05 | Filtering (lazily loaded filter row) | Planned |
 | P2-06 to P2-10 | Resize, reorder and pinning UI, editing, CSV export, server data source | Later wave |
 
@@ -92,7 +92,9 @@ first header cell.
 | Home / End | First / last cell in the row |
 | Ctrl+Home / Ctrl+End | First header cell / last cell of the last row (Cmd on macOS) |
 | PageDown / PageUp | Down / up by the rows in view |
-| Enter | On a data cell: `ui-row-activate` (P2-04: on a header, sort; P2-05: on a filter cell, edit) |
+| Enter | On a data cell: `ui-row-activate`; on a header: sort (P2-05: on a filter cell, edit) |
+| Space | Toggle the row's selection (on a header: sort) |
+| Ctrl+A | Select every row (`multiple`) |
 
 Moving to a row or column outside the view scrolls it clear of the sticky header and pinned columns (computed from cached
 sizes; no layout read), renders, then focuses with `preventScroll`. Keys typed into a text field inside a cell stay with
@@ -114,7 +116,7 @@ Not a form control.
 ## Size, core modules and SSR
 
 Tier `grid` (20 kB incremental, TDD §25). Core: `VirtualizerController` (rows), `ResizeController`, `HasSlotController`,
-`LocalizeController` and `announce()` from P2-03. Column virtualisation (above 30 columns) uses the pure
+`LocalizeController` and `announce()`. Column virtualisation (above 30 columns) uses the pure
 `columnWindow()` in the model. SSR level: Full shell (data are properties).
 
 Rendering, as built (P2-02):
@@ -129,9 +131,23 @@ Rendering, as built (P2-02):
 - `renderCell(mount, row)` receives an empty element inside the cell that the framework owns; the cleanup runs when the
   slot shows another row or column, or the grid disconnects.
 
+## Sorting and selection (P2-04)
+
+- Every column sorts unless `sortable: false` (the model's default). The header holds a `<button>` (the cell's focus
+  target); click, Enter or Space cycles none → ascending → descending → none (`nextSortModel`), Shift+click adds or cycles
+  the column in a multi-sort, whose order shows as a small number. Only the primary column carries `aria-sort` (APG).
+- The selection column is pinned at the start. `multiple`: a checkbox per row and "select all" (adds or removes the rows
+  in the result, keeping selected rows that are filtered out); `single`: a radio button per row (no `name`, so arrow keys
+  stay with the grid). Space on any data cell toggles its row; Ctrl+A selects every row. Rows carry `aria-selected`, the
+  grid `aria-multiselectable` in `multiple` mode.
+- Both go through cancelable events; on `preventDefault()` the state stays and the controls are put back.
+- Announcements through `announce()` (polite): the new primary sort, or "Not sorted"; the selected count.
+
 ## Built-in strings and formatting
 
-From P2-03/P2-04/P2-05 (see their sections when they land). Cell text comes from `format` (the documented fast path).
+New keys in `@heliumui/core/localize`: `sortedAscending(column)`, `sortedDescending(column)`, `sortCleared`. Reused:
+`selectAllRows`, `selectRow(name)` (the row's first column text), `selectedCount(count)`. Cell text comes from `format`
+(the documented fast path).
 
 ## Alternatives considered
 
