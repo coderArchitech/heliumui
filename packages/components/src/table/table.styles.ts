@@ -69,8 +69,12 @@ export default css`
     background: var(--ui-color-action-ghost-bg-hover);
   }
 
-  tr[data-selected] {
+  /* After the hover rule and as specific, so a hovered selected row keeps its colours. The text
+     colour is paired with the background: in the high-contrast theme the selection background is
+     dark. */
+  tbody tr[data-selected] {
     background: var(--ui-table-row-selected-bg, var(--ui-color-selection-bg));
+    color: var(--ui-table-row-selected-color, var(--ui-color-selection-fg));
   }
 
   .select {
@@ -130,7 +134,7 @@ export default css`
       border-color: CanvasText;
     }
 
-    tr[data-selected] {
+    tbody tr[data-selected] {
       background: Highlight;
       color: HighlightText;
     }

@@ -9839,6 +9839,10 @@
             {
               "description": "Background of selected rows. Defaults to `--ui-color-selection-bg`.",
               "name": "--ui-table-row-selected-bg"
+            },
+            {
+              "description": "Text colour of selected rows. Defaults to `--ui-color-selection-fg`.",
+              "name": "--ui-table-row-selected-color"
             }
           ],
           "cssParts": [

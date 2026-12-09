@@ -49,7 +49,7 @@ Names match the data grid's (TDD §19). Not fired when properties are set from c
 ## CSS parts, custom states and custom properties
 
 Parts `label` (caption), `body` (scroll container), `header` (header row). `--ui-table-max-height`,
-`--ui-table-header-bg`, `--ui-table-row-selected-bg`. Row height is `--ui-row-height` (density tokens).
+`--ui-table-header-bg`, `--ui-table-row-selected-bg`, `--ui-table-row-selected-color` (paired with the background; defaults to `--ui-color-selection-fg`). Row height is `--ui-row-height` (density tokens).
 
 ## Methods
 

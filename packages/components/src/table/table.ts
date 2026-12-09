@@ -76,6 +76,7 @@ let ids = 0;
  * @cssprop --ui-table-max-height - Block size after which the table scrolls under its header. Defaults to `none`.
  * @cssprop --ui-table-header-bg - Header background. Defaults to `--ui-color-surface-sunken`.
  * @cssprop --ui-table-row-selected-bg - Background of selected rows. Defaults to `--ui-color-selection-bg`.
+ * @cssprop --ui-table-row-selected-color - Text colour of selected rows. Defaults to `--ui-color-selection-fg`.
  * @fires {CustomEvent<TableSortChangeDetail>} ui-sort-change - The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code.
  * @fires {CustomEvent<TableSelectionChangeDetail>} ui-selection-change - The user selected or cleared rows (a row's control or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
  */

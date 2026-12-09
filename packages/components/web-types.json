@@ -3087,7 +3087,7 @@
         },
         {
           "name": "ui-table",
-          "description": "A styled, semantic data table for up to a few hundred rows: rendered from `columns` and\n`rows`, with sortable headers, row selection, a header that stays in view while the table\nscrolls, and row height from the density tokens. Use `ui-data-grid` for large or editable\ndata.\n\n---\n\n\n### **Events:**\n - **ui-sort-change** - The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code.\n- **ui-selection-change** - The user selected or cleared rows (a row's control or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.\n\n### **Slots:**\n - **label** - A visible caption. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-table-max-height** - Block size after which the table scrolls under its header. Defaults to `none`. _(default: undefined)_\n- **--ui-table-header-bg** - Header background. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-table-row-selected-bg** - Background of selected rows. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The caption. Not rendered without the `label` slot.\n- **body** - The scroll container around the table.\n- **header** - The header row.",
+          "description": "A styled, semantic data table for up to a few hundred rows: rendered from `columns` and\n`rows`, with sortable headers, row selection, a header that stays in view while the table\nscrolls, and row height from the density tokens. Use `ui-data-grid` for large or editable\ndata.\n\n---\n\n\n### **Events:**\n - **ui-sort-change** - The user clicked a sortable header. Cancelable: `preventDefault()` keeps the current order. Not fired when `sortColumn` or `sortDirection` is set from code.\n- **ui-selection-change** - The user selected or cleared rows (a row's control or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.\n\n### **Slots:**\n - **label** - A visible caption. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-table-max-height** - Block size after which the table scrolls under its header. Defaults to `none`. _(default: undefined)_\n- **--ui-table-header-bg** - Header background. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-table-row-selected-bg** - Background of selected rows. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-table-row-selected-color** - Text colour of selected rows. Defaults to `--ui-color-selection-fg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The caption. Not rendered without the `label` slot.\n- **body** - The scroll container around the table.\n- **header** - The header row.",
           "doc-url": "",
           "attributes": [
             {
@@ -4471,6 +4471,10 @@
         {
           "name": "--ui-table-row-selected-bg",
           "description": "Background of selected rows. Defaults to `--ui-color-selection-bg`."
+        },
+        {
+          "name": "--ui-table-row-selected-color",
+          "description": "Text colour of selected rows. Defaults to `--ui-color-selection-fg`."
         },
         {
           "name": "--ui-tab-panel-padding",

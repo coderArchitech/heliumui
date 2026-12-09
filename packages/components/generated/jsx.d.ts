@@ -3142,6 +3142,7 @@ export type CustomElements = {
    * - `--ui-table-max-height`: Block size after which the table scrolls under its header. Defaults to `none`. (default: `undefined`)
    * - `--ui-table-header-bg`: Header background. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
    * - `--ui-table-row-selected-bg`: Background of selected rows. Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   * - `--ui-table-row-selected-color`: Text colour of selected rows. Defaults to `--ui-color-selection-fg`. (default: `undefined`)
    *
    * ## CSS Parts
    *
@@ -5143,6 +5144,7 @@ export type CustomElementsSolidJs = {
    * - `--ui-table-max-height`: Block size after which the table scrolls under its header. Defaults to `none`. (default: `undefined`)
    * - `--ui-table-header-bg`: Header background. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
    * - `--ui-table-row-selected-bg`: Background of selected rows. Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   * - `--ui-table-row-selected-color`: Text colour of selected rows. Defaults to `--ui-color-selection-fg`. (default: `undefined`)
    *
    * ## CSS Parts
    *
@@ -5822,6 +5824,8 @@ export type CustomCssProperties = {
   '--ui-table-header-bg'?: string | undefined;
   /** Background of selected rows. Defaults to `--ui-color-selection-bg`. */
   '--ui-table-row-selected-bg'?: string | undefined;
+  /** Text colour of selected rows. Defaults to `--ui-color-selection-fg`. */
+  '--ui-table-row-selected-color'?: string | undefined;
   /** Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis. */
   '--ui-tab-panel-padding'?: string | undefined;
   /** Colour of the line under the selected tab. Defaults to `--ui-color-action-primary-bg`. */
