@@ -7,10 +7,18 @@
  *
  * @module
  */
-export { DEFAULT_COLUMN_WIDTH, columnWidth, layoutColumns, moveColumn } from './columns.js';
+export {
+  DEFAULT_COLUMN_WIDTH,
+  columnWidth,
+  columnWindow,
+  layoutColumns,
+  moveColumn,
+  type ColumnWindow,
+} from './columns.js';
 export { compileFilter, filterRows } from './filter.js';
 export {
   GridModel,
+  autoKey,
   createGridModel,
   createGridState,
   type GridListener,

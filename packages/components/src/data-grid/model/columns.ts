@@ -69,3 +69,47 @@ export function moveColumn<Row>(
   full.splice(Math.max(0, Math.min(toIndex, full.length)), 0, id);
   return full;
 }
+
+/** Columns to render for a horizontal scroll position (column virtualisation, TDD §19). */
+export interface ColumnWindow {
+  /** First rendered column (overscan included). */
+  readonly start: number;
+  /** One past the last rendered column. */
+  readonly end: number;
+  /** Total width of the columns before `start`, in px. */
+  readonly before: number;
+  /** Total width of the columns from `end` on, in px. */
+  readonly after: number;
+}
+
+/**
+ * The scrolling (unpinned) columns to render. With `threshold` columns or fewer every column is
+ * rendered (TDD §19: column virtualisation turns on above 30 columns). Otherwise the columns that
+ * overlap `[scroll, scroll + viewport)` plus `overscan` on each side. `viewport` 0 (not measured
+ * yet) renders the first columns up to 1,000 px.
+ */
+export function columnWindow(
+  widths: readonly number[],
+  scroll: number,
+  viewport: number,
+  threshold = 30,
+  overscan = 2,
+): ColumnWindow {
+  const count = widths.length;
+  if (count <= threshold) return { start: 0, end: count, before: 0, after: 0 };
+  const from = Math.max(0, scroll);
+  const to = from + (viewport > 0 ? viewport : 1000);
+  let start = 0;
+  let x = 0;
+  while (start < count - 1 && x + widths[start]! <= from) x += widths[start++]!;
+  let end = start;
+  let right = x;
+  while (end < count && right < to) right += widths[end++]!;
+  start = Math.max(0, start - overscan);
+  end = Math.min(count, end + overscan);
+  let before = 0;
+  let after = 0;
+  for (let i = 0; i < start; i++) before += widths[i]!;
+  for (let i = end; i < count; i++) after += widths[i]!;
+  return { start, end, before, after };
+}

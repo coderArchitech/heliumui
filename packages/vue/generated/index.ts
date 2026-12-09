@@ -7,6 +7,10 @@ import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
 import type { UiCard as UiCardElement } from '@heliumui/ui/card';
 import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiCheckboxGroup as UiCheckboxGroupElement } from '@heliumui/ui/checkbox-group';
+import type {
+  UiDataGrid as UiDataGridElement,
+  DataGridViewportChangeDetail,
+} from '@heliumui/ui/data-grid';
 import type { UiDetails as UiDetailsElement } from '@heliumui/ui/details';
 import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
@@ -138,6 +142,16 @@ declare module 'vue' {
       {
         change: Event & { currentTarget: UiCheckboxGroupElement };
         input: Event & { currentTarget: UiCheckboxGroupElement };
+      }
+    >;
+    /** A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header stays in view, and row height follows the density tokens. Data comes from `columns` and `rows`. */
+    'ui-data-grid': UiElementType<
+      UiDataGridElement,
+      'columns' | 'rows' | 'rowKey' | 'label',
+      {
+        'ui-viewport-change': CustomEvent<DataGridViewportChangeDetail> & {
+          currentTarget: UiDataGridElement;
+        };
       }
     >;
     /** A disclosure: a summary line that shows or hides more content below it. Built on the native `<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`. */

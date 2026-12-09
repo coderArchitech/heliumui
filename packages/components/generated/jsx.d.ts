@@ -10,6 +10,21 @@ import type {
   UiCheckboxGroup,
 } from '../dist/checkbox-group/checkbox-group.js';
 import type { checkboxKeyboard, UiCheckbox } from '../dist/checkbox/checkbox.js';
+import type {
+  ColumnDef,
+  ColumnFilter,
+  DateFilter,
+  FilterModel,
+  NumberFilter,
+  SelectionMode,
+  SetFilter,
+  SortDirection,
+  SortItem,
+  SortModel,
+  TextFilter,
+  UiDataGrid,
+  DataGridViewportChangeDetail,
+} from '../dist/data-grid/data-grid.js';
 import type { UiDetails } from '../dist/details/details.js';
 import type { OverlayCloseDetail, dialogKeyboard, UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
@@ -415,6 +430,38 @@ native checkboxes. */
   'on:change'?: ((e: Event) => void) | undefined;
   /** Fires when the user toggles the box. Not fired when `checked` is set from code. */
   'on:input'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiDataGridProps = {
+  /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
+  label?: UiDataGrid['label'] | undefined;
+  /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. */
+  columns?: UiDataGrid['columns'] | undefined;
+  /** The data, one object per row. */
+  rows?: UiDataGrid['rows'] | undefined;
+  /** The key of a row, for selection. Default: its `id` property, else one key per row object. */
+  rowKey?: UiDataGrid['rowKey'] | undefined;
+
+  /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
+  'onui-viewport-change'?: ((e: CustomEvent<DataGridViewportChangeDetail>) => void) | undefined;
+};
+
+export type UiDataGridSolidJsProps = {
+  /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
+  'prop:label'?: UiDataGrid['label'] | undefined;
+  /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. */
+  'prop:columns'?: UiDataGrid['columns'] | undefined;
+  /** The data, one object per row. */
+  'prop:rows'?: UiDataGrid['rows'] | undefined;
+  /** The key of a row, for selection. Default: its `id` property, else one key per row object. */
+  'prop:rowKey'?: UiDataGrid['rowKey'] | undefined;
+  /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
+  'on:ui-viewport-change'?: ((e: CustomEvent<DataGridViewportChangeDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2039,6 +2086,58 @@ export type CustomElements = {
    * - `user-invalid`: The box is invalid (for example required and unchecked) and the user has left it or tried to submit.
    */
   'ui-checkbox': Partial<UiCheckboxProps & BaseProps<UiCheckbox> & BaseEvents>;
+
+  /**
+   * A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so
+   * 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header
+   * stays in view, and row height follows the density tokens. Data comes from `columns` and
+   * `rows`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the grid, not shown. The `label` slot shows a visible one instead.
+   * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. (property only)
+   * - `rows`: The data, one object per row. (property only)
+   * - `rowKey`: The key of a row, for selection. Default: its `id` property, else one key per row object. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: A visible label. Use the `label` attribute for a name that is not shown.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `scrollToIndex(index: number, align: 'start' | 'nearest' = 'nearest') => void`: Scrolls row `index` (in the sorted and filtered rows) into view.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-data-grid-height`: Block size of the grid. Defaults to `24rem`. (default: `undefined`)
+   * - `--ui-data-grid-header-bg`: Header background. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   * - `--ui-data-grid-row-selected-bg`: Background of selected rows. Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   * - `--ui-data-grid-row-selected-color`: Text colour of selected rows. Defaults to `--ui-color-selection-fg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The visible label. Not rendered without the `label` slot.
+   * - `body`: The scroll container, the element with `role="grid"`.
+   * - `header`: The header row group, sticky at the top.
+   */
+  'ui-data-grid': Partial<UiDataGridProps & BaseProps<UiDataGrid> & BaseEvents>;
 
   /**
    * A disclosure: a summary line that shows or hides more content below it. Built on the native
@@ -4029,6 +4128,60 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so
+   * 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header
+   * stays in view, and row height follows the density tokens. Data comes from `columns` and
+   * `rows`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the grid, not shown. The `label` slot shows a visible one instead.
+   * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `align`, `format`, `cell`, `renderCell`. (property only)
+   * - `rows`: The data, one object per row. (property only)
+   * - `rowKey`: The key of a row, for selection. Default: its `id` property, else one key per row object. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: A visible label. Use the `label` attribute for a name that is not shown.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `scrollToIndex(index: number, align: 'start' | 'nearest' = 'nearest') => void`: Scrolls row `index` (in the sorted and filtered rows) into view.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-data-grid-height`: Block size of the grid. Defaults to `24rem`. (default: `undefined`)
+   * - `--ui-data-grid-header-bg`: Header background. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   * - `--ui-data-grid-row-selected-bg`: Background of selected rows. Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   * - `--ui-data-grid-row-selected-color`: Text colour of selected rows. Defaults to `--ui-color-selection-fg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The visible label. Not rendered without the `label` slot.
+   * - `body`: The scroll container, the element with `role="grid"`.
+   * - `header`: The header row group, sticky at the top.
+   */
+  'ui-data-grid': Partial<
+    UiDataGridProps & UiDataGridSolidJsProps & BaseProps<UiDataGrid> & BaseEvents
+  >;
+
+  /**
    * A disclosure: a summary line that shows or hides more content below it. Built on the native
    * `<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`.
    *
@@ -5730,6 +5883,14 @@ export type CustomCssProperties = {
   '--ui-checkbox-radius'?: string | undefined;
   /** Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-checkbox-checked-bg'?: string | undefined;
+  /** Block size of the grid. Defaults to `24rem`. */
+  '--ui-data-grid-height'?: string | undefined;
+  /** Header background. Defaults to `--ui-color-surface-sunken`. */
+  '--ui-data-grid-header-bg'?: string | undefined;
+  /** Background of selected rows. Defaults to `--ui-color-selection-bg`. */
+  '--ui-data-grid-row-selected-bg'?: string | undefined;
+  /** Text colour of selected rows. Defaults to `--ui-color-selection-fg`. */
+  '--ui-data-grid-row-selected-color'?: string | undefined;
   /** Space inside the summary and the content. Defaults to `--ui-space-3`. */
   '--ui-details-padding'?: string | undefined;
   /** Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. */

@@ -1,0 +1,271 @@
+// Browser tests for ui-data-grid (TDD §19, §12, §21): virtualised rows and columns, pinned
+// columns, cell renderers and the framework bridge, the viewport event and lifecycle.
+import { html } from 'lit';
+import { fixture } from 'test-utils/fixture';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { page } from 'vitest/browser';
+
+import './define.js';
+import { UiDataGrid, type ColumnDef } from './data-grid.js';
+
+interface Person {
+  id: string;
+  name: string;
+  age: number;
+  team: string;
+}
+
+const people: Person[] = [
+  { id: 'a', name: 'Ada', age: 36, team: 'core' },
+  { id: 'b', name: 'Grace', age: 25, team: 'web' },
+  { id: 'c', name: 'Alan', age: 41, team: 'data' },
+];
+
+const columns: ColumnDef<Person>[] = [
+  { id: 'name', header: 'Name' },
+  { id: 'age', header: 'Age', align: 'end', format: (v) => `${v as number} y` },
+  { id: 'team', header: 'Team', field: 'team' },
+];
+
+const many = (count: number): Person[] =>
+  Array.from({ length: count }, (_, i) => ({
+    id: String(i),
+    name: `Person ${i}`,
+    age: i % 90,
+    team: ['core', 'web', 'data'][i % 3]!,
+  }));
+
+async function grid<Row = Person>(props: Partial<UiDataGrid<Row>> = {}, height = '300px') {
+  const el = await fixture<UiDataGrid<Row>>(
+    html`<ui-data-grid label="People" style="--ui-data-grid-height: ${height}"></ui-data-grid>`,
+  );
+  Object.assign(el, { columns, rows: people }, props);
+  await el.updateComplete;
+  return el;
+}
+
+const root = (el: HTMLElement) => el.shadowRoot!;
+const dataRows = (el: HTMLElement) => [
+  ...root(el).querySelectorAll<HTMLElement>('.rows [role="row"]'),
+];
+const rowText = (row: HTMLElement) =>
+  [...row.querySelectorAll('[role="gridcell"]')].map((c) => c.textContent!.trim());
+/** Waits for the next frame (the virtualiser and scroll handler are frame-batched). */
+const frame = () => new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+afterEach(() => vi.restoreAllMocks());
+
+describe('ui-data-grid rendering', () => {
+  test('defines the tag with the documented defaults', async () => {
+    const el = await fixture<UiDataGrid>(html`<ui-data-grid label="Empty"></ui-data-grid>`);
+    expect(customElements.get('ui-data-grid')).toBe(UiDataGrid);
+    expect(el.columns).toEqual([]);
+    expect(el.rows).toEqual([]);
+    expect(el.rowKey).toBeUndefined();
+    expect(root(el).querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(true);
+  });
+
+  test('renders a grid named by label, with column headers and cells', async () => {
+    const el = await grid();
+    await expect.element(page.getByRole('grid', { name: 'People' })).toBeVisible();
+    await expect.element(page.getByRole('columnheader', { name: 'Team' })).toBeVisible();
+    await expect.element(page.getByRole('gridcell', { name: 'Grace' })).toBeVisible();
+    expect(dataRows(el).map(rowText)).toEqual([
+      ['Ada', '36 y', 'core'],
+      ['Grace', '25 y', 'web'],
+      ['Alan', '41 y', 'data'],
+    ]);
+    expect(root(el).querySelector('[role="gridcell"][data-align="end"]')).not.toBeNull();
+  });
+
+  test('the label slot is a visible label that names the grid', async () => {
+    const el = await fixture<UiDataGrid>(
+      html`<ui-data-grid><span slot="label">Team</span></ui-data-grid>`,
+    );
+    expect(root(el).querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(false);
+    await expect.element(page.getByRole('grid', { name: 'Team' })).toBeVisible();
+  });
+
+  test('warns in development without a label', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await fixture(html`<ui-data-grid></ui-data-grid>`);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('<ui-data-grid> needs a label'));
+  });
+
+  test('aria-rowcount and aria-colcount give the full totals; rows and cells their index', async () => {
+    const el = await grid({ rows: many(10_000) });
+    const body = root(el).querySelector('[role="grid"]')!;
+    expect(body.getAttribute('aria-rowcount')).toBe('10001');
+    expect(body.getAttribute('aria-colcount')).toBe('3');
+    const first = dataRows(el)[0]!;
+    expect(first.getAttribute('aria-rowindex')).toBe('2');
+    expect(first.querySelectorAll('[role="gridcell"]')[2]!.getAttribute('aria-colindex')).toBe('3');
+  });
+
+  test('a cell template and null values', async () => {
+    const el = await grid({
+      columns: [
+        { id: 'name', header: 'Name', cell: (p: Person) => html`<strong>${p.name}</strong>` },
+        { id: 'missing', header: 'Missing' },
+      ],
+    });
+    expect(root(el).querySelector('[role="gridcell"] strong')!.textContent).toBe('Ada');
+    expect(rowText(dataRows(el)[0]!)).toEqual(['Ada', '']);
+  });
+});
+
+describe('ui-data-grid virtualisation', () => {
+  test('renders only the rows in view plus overscan, recycled while scrolling', async () => {
+    const el = await grid({ rows: many(100_000) });
+    await frame();
+    await frame();
+    await el.updateComplete;
+    const rendered = dataRows(el);
+    expect(rendered.length).toBeGreaterThan(5);
+    expect(rendered.length).toBeLessThan(30);
+    const firstNode = rendered[0];
+    el.scrollToIndex(50_000, 'start');
+    await frame();
+    await el.updateComplete;
+    const after = dataRows(el);
+    expect(after.some((row) => rowText(row)[0] === 'Person 50000')).toBe(true);
+    // The same nodes show other rows (recycling by position, not keys).
+    expect(after[0]).toBe(firstNode);
+    expect(after[0]!.getAttribute('aria-rowindex')).not.toBe('2');
+  });
+
+  test('fires ui-viewport-change when scrolling changes the rows in view', async () => {
+    const el = await grid({ rows: many(1000) });
+    const spy = vi.fn();
+    el.addEventListener('ui-viewport-change', spy);
+    await frame();
+    expect(spy).not.toHaveBeenCalled();
+    el.scrollToIndex(500, 'start');
+    await frame();
+    await frame();
+    expect(spy).toHaveBeenCalled();
+    const detail = spy.mock.lastCall![0].detail as { first: number; last: number };
+    expect(detail.first).toBeGreaterThanOrEqual(499);
+    expect(detail.first).toBeLessThanOrEqual(500);
+    expect(detail.last).toBeGreaterThan(detail.first);
+  });
+
+  test('virtualises columns above 30 and keeps pinned columns rendered', async () => {
+    const wide: ColumnDef<Record<string, string>>[] = Array.from({ length: 60 }, (_, c) => ({
+      id: `c${c}`,
+      header: `Column ${c}`,
+      width: 100,
+      pinned: c === 0 ? ('start' as const) : c === 59 ? ('end' as const) : undefined,
+    }));
+    const rows = Array.from({ length: 50 }, (_, r) =>
+      Object.fromEntries(wide.map((c) => [c.id, `${r}:${c.id}`])),
+    );
+    const el = await grid<Record<string, string>>({ columns: wide, rows }, '300px');
+    el.style.inlineSize = '600px';
+    await frame();
+    await frame();
+    await el.updateComplete;
+    const headers = () =>
+      [...root(el).querySelectorAll('[role="columnheader"]')].map((h) => h.textContent!.trim());
+    expect(headers().length).toBeLessThan(20);
+    expect(headers()[0]).toBe('Column 0');
+    expect(headers().at(-1)).toBe('Column 59');
+    expect(root(el).querySelector('[role="grid"]')!.getAttribute('aria-colcount')).toBe('60');
+    const body = root(el).querySelector<HTMLElement>('[part="body"]')!;
+    body.scrollLeft = 3000;
+    await frame();
+    await frame();
+    await el.updateComplete;
+    expect(headers()).toContain('Column 31');
+    expect(headers()).not.toContain('Column 2');
+    expect(headers()[0]).toBe('Column 0');
+    // Pinned cells stick to their edges.
+    const pinned = root(el).querySelector<HTMLElement>('[role="columnheader"][data-ps="0"]')!;
+    expect(getComputedStyle(pinned).position).toBe('sticky');
+    const gridBox = body.getBoundingClientRect();
+    expect(Math.abs(pinned.getBoundingClientRect().left - gridBox.left)).toBeLessThan(3);
+    const end = root(el).querySelector<HTMLElement>('[role="columnheader"][data-pe="0"]')!;
+    expect(
+      Math.abs(
+        end.getBoundingClientRect().right - body.getBoundingClientRect().left - body.clientWidth,
+      ),
+    ).toBeLessThan(3);
+  });
+
+  test('pinned start columns stick to the right edge in RTL', async () => {
+    document.documentElement.dir = 'rtl';
+    try {
+      const pinnedColumns = columns.map((c, i) =>
+        i === 0 ? { ...c, pinned: 'start' as const } : { ...c, width: 400 },
+      );
+      const el = await grid({ columns: pinnedColumns });
+      const body = root(el).querySelector<HTMLElement>('[part="body"]')!;
+      body.scrollLeft = -300;
+      await frame();
+      const pinned = root(el).querySelector<HTMLElement>('[role="columnheader"][data-ps="0"]')!;
+      const box = body.getBoundingClientRect();
+      expect(
+        Math.abs(
+          pinned.getBoundingClientRect().right - (box.left + body.clientLeft + body.clientWidth),
+        ),
+      ).toBeLessThan(3);
+    } finally {
+      document.documentElement.removeAttribute('dir');
+    }
+  });
+
+  test('the focused row stays rendered when it scrolls out of the window', async () => {
+    const el = await grid({ rows: many(10_000) });
+    await frame();
+    const cell = root(el).querySelector<HTMLElement>('.rows [role="gridcell"]')!;
+    cell.focus();
+    await el.updateComplete;
+    el.scrollToIndex(5000, 'start');
+    await frame();
+    await el.updateComplete;
+    const kept = root(el).querySelector('.rows [aria-rowindex="2"]');
+    expect(kept).not.toBeNull();
+    expect(dataRows(el).some((row) => row.getAttribute('aria-rowindex') === '5002')).toBe(true);
+    expect(root(el).activeElement).toBe(kept!.querySelector('[role="gridcell"]'));
+  });
+});
+
+describe('ui-data-grid framework bridge', () => {
+  test('renderCell mounts per recycled cell and cleans up when the row changes or the grid goes', async () => {
+    const cleanups: string[] = [];
+    const renderCell = vi.fn((cell: HTMLElement, row: Person) => {
+      cell.textContent = `mounted ${row.name}`;
+      return () => cleanups.push(row.name);
+    });
+    const el = await grid({ columns: [{ id: 'name', header: 'Name', renderCell }] });
+    expect(rowText(dataRows(el)[1]!)).toEqual(['mounted Grace']);
+    expect(renderCell).toHaveBeenCalledTimes(3);
+    el.requestUpdate();
+    await el.updateComplete;
+    expect(renderCell).toHaveBeenCalledTimes(3);
+    el.rows = [people[2]!];
+    await el.updateComplete;
+    expect(rowText(dataRows(el)[0]!)).toEqual(['mounted Alan']);
+    expect(cleanups).toEqual(['Ada', 'Grace', 'Alan']);
+    el.remove();
+    expect(cleanups).toEqual(['Ada', 'Grace', 'Alan', 'Alan']);
+  });
+});
+
+describe('ui-data-grid lifecycle', () => {
+  test('removes its scroll listener on disconnect', async () => {
+    const el = await grid();
+    const body = root(el).querySelector<HTMLElement>('[part="body"]')!;
+    const remove = vi.spyOn(body, 'removeEventListener');
+    el.remove();
+    expect(remove).toHaveBeenCalledWith('scroll', expect.any(Function));
+  });
+
+  test('uses the default row key: the id property, else the row object', async () => {
+    const el = await grid<{ name: string }>({
+      columns: [{ id: 'name', header: 'Name' }],
+      rows: [{ name: 'no id' }],
+    });
+    expect(rowText(dataRows(el)[0]!)).toEqual(['no id']);
+  });
+});

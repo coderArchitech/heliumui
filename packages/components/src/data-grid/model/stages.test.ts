@@ -3,7 +3,7 @@
  * and clamping, column helpers and CSV export.
  */
 import { describe, expect, test, vi } from 'vitest';
-import { columnWidth, moveColumn } from './columns.js';
+import { columnWidth, columnWindow, moveColumn } from './columns.js';
 import { defaultCsvText, exportCsv, guardFormula, quoteCsvField, toCsv } from './csv.js';
 import { personColumns, people, type Person } from './engine.contract.test.js';
 import { compileFilter } from './filter.js';
@@ -107,6 +107,34 @@ describe('column helpers', () => {
     expect(columnWidth({ id: 'a', header: '', minWidth: 90 }, { a: 10 })).toBe(90);
     expect(moveColumn(personColumns, [], 'nope', 0)).toEqual([]);
     expect(moveColumn(personColumns, [], 'name', 99).at(-1)).toBe('name');
+  });
+});
+
+describe('columnWindow', () => {
+  const widths = Array.from({ length: 40 }, () => 100);
+
+  test('renders every column up to the threshold', () => {
+    expect(columnWindow([100, 100], 500, 100)).toEqual({ start: 0, end: 2, before: 0, after: 0 });
+  });
+
+  test('windows the columns in view plus the overscan, with the widths around them', () => {
+    expect(columnWindow(widths, 1050, 300)).toEqual({
+      start: 8,
+      end: 16,
+      before: 800,
+      after: 2400,
+    });
+    expect(columnWindow(widths, 0, 250, 30, 0)).toEqual({
+      start: 0,
+      end: 3,
+      before: 0,
+      after: 3700,
+    });
+    expect(columnWindow(widths, 99_999, 300, 30, 0)).toMatchObject({ start: 39, end: 40 });
+  });
+
+  test('an unmeasured viewport renders the first 1,000 px', () => {
+    expect(columnWindow(widths, -5, 0, 30, 0)).toMatchObject({ start: 0, end: 10 });
   });
 });
 

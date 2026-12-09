@@ -95,7 +95,7 @@ let autoKeyCounter = 0;
 const autoKeys = new WeakMap<object, string>();
 
 /** Default `rowKey`: a stable key per row object; primitives use their string form. */
-function autoKey(row: unknown): string {
+export function autoKey(row: unknown): string {
   if (typeof row !== 'object' || row === null) return String(row);
   let key = autoKeys.get(row);
   if (key === undefined) {

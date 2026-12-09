@@ -8,6 +8,7 @@ import type { UiButton } from '../dist/button/button.js';
 import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiCheckboxGroup } from '../dist/checkbox-group/checkbox-group.js';
+import type { UiDataGrid } from '../dist/data-grid/data-grid.js';
 import type { UiDetails } from '../dist/details/details.js';
 import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
@@ -147,6 +148,14 @@ declare module 'svelte/elements' {
       oninput?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
       /** Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code. */
       onchange?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
+    };
+    'ui-data-grid': HTMLAttributes<UiDataGrid> & {
+      /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
+      label?: UiDataGrid['label'] | null;
+      /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
+      'onui-viewport-change'?: (
+        event: CustomEvent<DataGridViewportChangeDetail> & { currentTarget: UiDataGrid },
+      ) => void;
     };
     'ui-details': HTMLAttributes<UiDetails> & {
       /** The summary text, and the accessible name of the summary button. The `label` slot takes rich content. */

@@ -52,3 +52,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0030](0030-ui-pagination.md) | `ui-pagination` | accepted |
 | [RFC-0031](0031-ui-table.md) | `ui-table` | accepted |
 | [RFC-0032](0032-ui-virtual-list.md) | `ui-virtual-list`, `VirtualizerController` | accepted |
+| [RFC-0033](0033-ui-data-grid.md) | `ui-data-grid` | accepted |

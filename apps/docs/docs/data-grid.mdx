@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/data-grid/data-grid.stories';
+
+<Meta of={Stories} />
+
+# Data grid <StatusBadge tag="ui-data-grid" /> <SizeBadge tag="ui-data-grid" />
+
+A data grid for large data sets: virtualised rows and columns, pinned columns and a sticky header.
+
+## Overview
+
+Use `ui-data-grid` for data people scan, compare and act on in bulk: orders, users, audit logs, metrics. Only the rows in view (and, above 30 columns, the columns in view) are in the DOM, so 100,000 rows scroll like 100.
+
+- `import '@heliumui/ui/data-grid'` defines `ui-data-grid`.
+- `columns` (a property) describes the columns: `id`, `header`, how to read a cell (`field`, or `accessor(row)`; default `row[id]`), its `width` in px (default 150, clamped by `minWidth`/`maxWidth`), `align` (`end` for numbers) and `pinned` (`start` or `end`).
+- How a cell is shown: `format(value, row)` returns text (the fast path, use it when you can); `cell(row)` returns a Lit template; `renderCell(element, row)` lets a framework mount into an empty element inside the cell and returns a cleanup, which runs when the cell shows another row.
+- `rows` (a property) is the data. `rowKey(row)` gives each row a stable key (default `row.id`, else one per row object).
+- The grid has a fixed block size: `--ui-data-grid-height` (default `24rem`) or a block size on the host. Row height follows the density tokens (`--ui-row-height`).
+- `scrollToIndex(index)` scrolls a row into view. `ui-viewport-change` (`detail.first`, `detail.last`) fires when scrolling changes the rows in view, for analytics or prefetching.
+- Rendered rows are recycled: when the grid scrolls, the same elements show other rows. Keep `cell` templates stateless.
+- For a few hundred rows that read as a document table, use `ui-table`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.PinnedColumns} />
+
+<Canvas of={Stories.ManyColumns} />
+
+<Canvas of={Stories.CustomCells} />
+
+<Canvas of={Stories.WithLabel} />
+
+<Canvas of={Stories.Empty} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-data-grid" />
+
+`columns`, `rows` and `rowKey` are properties: React passes them as props on `DataGrid`, Angular binds `[columns]` and `[rows]`, Vue uses `.prop` bindings or the raw properties. Prefer `format` for cells; `renderCell` is the bridge for framework components in cells (the adapter mounts into the element it receives and returns a cleanup).
+
+## API
+
+<ApiTables tag="ui-data-grid" />
+
+## Accessibility
+
+- **Roles:** the scroll container is a `grid` named by `label` (`aria-label`) or the `label` slot (`aria-labelledby`); a missing label logs a development warning. Header cells are `columnheader`s, data cells `gridcell`s.
+- **Position:** `aria-rowcount` and `aria-colcount` give the full totals; rows carry `aria-rowindex` and cells `aria-colindex`, so screen readers announce a cell's position in the whole data set, not in the rendered window.
+- **Focus:** one cell is tabbable. The focused row stays rendered when it scrolls out of view, so focus is never lost.
+- **Limits:** rows outside the window are not in the accessibility tree, and the rendered rows are not in visual order in the DOM, so a screen reader's browse mode reads them out of order; navigate the grid with its keyboard model instead.
+
+## Do and don't
+
+- **Do** give numeric columns `align: 'end'` and a `format`.
+- **Do** pin the column that identifies a row when the grid scrolls sideways.
+- **Don't** put stateful content in `cell` templates: recycled cells show other rows.
+- **Don't** use the grid for a short, read-only list of records; `ui-table` reads better.
+
+## Related components
+
+- `ui-table`: a native table for up to a few hundred rows.
+- `ui-virtual-list`: a virtualised single-column list.
+- `ui-pagination`: page controls.
+
+## Changelog
+
+Added in 0.1.0 (experimental): virtualised rows and columns, sticky header, pinned columns, `format`/`cell`/`renderCell` cells, `scrollToIndex`, `ui-viewport-change`.

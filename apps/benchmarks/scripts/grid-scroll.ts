@@ -1,8 +1,7 @@
 /**
  * grid-100k-scroll (TDD §25): scrolls a 100,000 × 20 `ui-data-grid` for 5 s in Playwright's
  * Chromium, records every frame and a Chromium trace, and fails below 58 fps on average or on
- * any frame over 50 ms. Scaffold: it exits 0 with "skipped" until `@heliumui/ui/data-grid` is
- * built (P2-02); check the grid's data API against the component when it lands.
+ * any frame over 50 ms. It exits 0 with "skipped" when `@heliumui/ui/data-grid` is not built.
  *
  * Usage: `pnpm grid-scroll` (`PW_CHROMIUM_PATH` picks a local Chromium). The trace goes to
  * `dist/grid-100k-scroll.trace.json`.
@@ -36,7 +35,7 @@ await build({
       import '@heliumui/ui/data-grid';
       const grid = document.createElement('ui-data-grid');
       grid.style.blockSize = '100vh';
-      grid.columns = Array.from({ length: 20 }, (_, c) => ({ field: 'c' + c, header: 'Column ' + c }));
+      grid.columns = Array.from({ length: 20 }, (_, c) => ({ id: 'c' + c, header: 'Column ' + c, width: 120 }));
       grid.rows = Array.from({ length: 100000 }, (_, r) => {
         const row = { id: String(r) };
         for (let c = 0; c < 20; c++) row['c' + c] = r + ':' + c;
