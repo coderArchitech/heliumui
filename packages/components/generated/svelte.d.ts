@@ -40,6 +40,7 @@ import type { UiTheme } from '../dist/theme/theme.js';
 import type { UiToast } from '../dist/toast/toast.js';
 import type { UiToastRegion } from '../dist/toast/toast-region.js';
 import type { UiTooltip } from '../dist/tooltip/tooltip.js';
+import type { UiVirtualList } from '../dist/virtual-list/virtual-list.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
 declare module 'svelte/elements' {
@@ -600,6 +601,12 @@ declare module 'svelte/elements' {
       'onui-close'?: (
         event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiTooltip },
       ) => void;
+    };
+    'ui-virtual-list': HTMLAttributes<UiVirtualList> & {
+      /** Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`). */
+      'item-size'?: UiVirtualList['itemSize'] | null;
+      /** Accessible name of the list, not shown. The `label` slot shows a visible one instead. */
+      label?: UiVirtualList['label'] | null;
     };
     'ui-visually-hidden': HTMLAttributes<UiVisuallyHidden> & {};
   }

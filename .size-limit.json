@@ -59,6 +59,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "@heliumui/core/virtualizer (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-virtualizer.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "shared runtime (lit + all core used by components)",
     "path": "packages/components/generated/size/shared.js",
     "limit": "12 kB"
@@ -290,6 +296,12 @@
       "@heliumui/core",
       "../popover/aria-target.js"
     ],
+    "limit": "4 kB"
+  },
+  {
+    "name": "ui-virtual-list (incremental, medium)",
+    "path": "packages/components/dist/virtual-list/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "4 kB"
   },
   {

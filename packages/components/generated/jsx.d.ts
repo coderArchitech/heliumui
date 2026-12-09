@@ -70,6 +70,7 @@ import type { UiTheme } from '../dist/theme/theme.js';
 import type { toastRegionKeyboard, UiToastRegion } from '../dist/toast/toast-region.js';
 import type { toastKeyboard, UiToast, ToastCloseDetail } from '../dist/toast/toast.js';
 import type { OverlayCloseDetail, tooltipKeyboard, UiTooltip } from '../dist/tooltip/tooltip.js';
+import type { UiVirtualList } from '../dist/virtual-list/virtual-list.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
 /**
@@ -1633,6 +1634,37 @@ export type UiTooltipSolidJsProps = {
   'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
   /** The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code. */
   'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiVirtualListProps = {
+  /** Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`). */
+  'item-size'?: UiVirtualList['itemSize'] | undefined;
+  /** Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`). */
+  itemSize?: UiVirtualList['itemSize'] | undefined;
+  /** Accessible name of the list, not shown. The `label` slot shows a visible one instead. */
+  label?: UiVirtualList['label'] | undefined;
+  /** The data, one entry per item. */
+  items?: UiVirtualList['items'] | undefined;
+  /** Draws an item. Default: the item as text. */
+  renderItem?: UiVirtualList['renderItem'] | undefined;
+};
+
+export type UiVirtualListSolidJsProps = {
+  /** Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`). */
+  'attr:item-size'?: UiVirtualList['itemSize'] | undefined;
+  /** Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`). */
+  'prop:itemSize'?: UiVirtualList['itemSize'] | undefined;
+  /** Accessible name of the list, not shown. The `label` slot shows a visible one instead. */
+  'prop:label'?: UiVirtualList['label'] | undefined;
+  /** The data, one entry per item. */
+  'prop:items'?: UiVirtualList['items'] | undefined;
+  /** Draws an item. Default: the item as text. */
+  'prop:renderItem'?: UiVirtualList['renderItem'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -3570,6 +3602,48 @@ export type CustomElements = {
    * - `open`: The tooltip is shown.
    */
   'ui-tooltip': Partial<UiTooltipProps & BaseProps<UiTooltip> & BaseEvents>;
+
+  /**
+   * A scrolling list of any length that renders only the items in view (TDD §19): every item
+   * has the same block size, from `item-size` or the density's row height. Items come from the
+   * `items` property and are drawn by `renderItem`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `item-size`/`itemSize`: Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`).
+   * - `label`: Accessible name of the list, not shown. The `label` slot shows a visible one instead.
+   * - `items`: The data, one entry per item. (property only)
+   * - `renderItem`: Draws an item. Default: the item as text. (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: A visible label. Use the `label` attribute for a name that is not shown.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `scrollToIndex(index: number, align: 'start' | 'nearest' = 'nearest') => void`: Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`).
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-virtual-list-height`: Block size of the list. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-virtual-list-item-padding`: Inline padding of each item. Defaults to `--ui-space-3`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The visible label. Not rendered without the `label` slot.
+   * - `body`: The scroll container, the element with `role="list"`.
+   */
+  'ui-virtual-list': Partial<UiVirtualListProps & BaseProps<UiVirtualList> & BaseEvents>;
 
   /**
    * Hides its content visually but keeps it for screen readers: extra context such as
@@ -5537,6 +5611,50 @@ export type CustomElementsSolidJs = {
   'ui-tooltip': Partial<UiTooltipProps & UiTooltipSolidJsProps & BaseProps<UiTooltip> & BaseEvents>;
 
   /**
+   * A scrolling list of any length that renders only the items in view (TDD §19): every item
+   * has the same block size, from `item-size` or the density's row height. Items come from the
+   * `items` property and are drawn by `renderItem`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `item-size`/`itemSize`: Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`).
+   * - `label`: Accessible name of the list, not shown. The `label` slot shows a visible one instead.
+   * - `items`: The data, one entry per item. (property only)
+   * - `renderItem`: Draws an item. Default: the item as text. (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: A visible label. Use the `label` attribute for a name that is not shown.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `scrollToIndex(index: number, align: 'start' | 'nearest' = 'nearest') => void`: Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`).
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-virtual-list-height`: Block size of the list. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-virtual-list-item-padding`: Inline padding of each item. Defaults to `--ui-space-3`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The visible label. Not rendered without the `label` slot.
+   * - `body`: The scroll container, the element with `role="list"`.
+   */
+  'ui-virtual-list': Partial<
+    UiVirtualListProps & UiVirtualListSolidJsProps & BaseProps<UiVirtualList> & BaseEvents
+  >;
+
+  /**
    * Hides its content visually but keeps it for screen readers: extra context such as
    * "(opens in a new tab)", the name of an icon-only control, or a table caption that sighted
    * users get from the layout.
@@ -5740,6 +5858,10 @@ export type CustomCssProperties = {
   '--ui-tooltip-color'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-sm`. */
   '--ui-tooltip-radius'?: string | undefined;
+  /** Block size of the list. Defaults to `20rem`. */
+  '--ui-virtual-list-height'?: string | undefined;
+  /** Inline padding of each item. Defaults to `--ui-space-3`. */
+  '--ui-virtual-list-item-padding'?: string | undefined;
 };
 
 declare module 'react' {

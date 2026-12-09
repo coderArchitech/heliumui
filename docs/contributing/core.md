@@ -23,6 +23,7 @@ Every module is its own subpath, and the root entry re-exports all of them excep
 | `./resize` | `ResizeController` | Yes |
 | `./roving-tabindex` | `RovingTabindexController`, `rovingTabindexKeyboard` | Yes |
 | `./typeahead` | `TypeaheadController` | Yes |
+| `./virtualizer` | `VirtualizerController`, `computeRange`, `MAX_SIZE` | Yes |
 | `./env` | `DEV` | No |
 
 Components import from the subpaths (`@heliumui/core/overlay`), as TDD §8 does. `sideEffects: false` lets bundlers drop unused root re-exports either way.
@@ -156,3 +157,12 @@ Not covered here, left to `ui-dialog` and `ui-toast` (P1-24, P1-25): the referen
 - Space joins the search only when a search is under way, so it still activates or selects otherwise.
 - `onMatch(item, event)` is called and the event's default prevented only on a match. The component decides what a match does: focus the item through `RovingTabindexController.setActive(item, true)` (menu, tree), or change the value directly (a closed select, TDD §20).
 - Listens for `keydown` on the host while connected; `listen: false` with an explicit `handleKeydown(event)` call covers keys that arrive elsewhere or must run after other handlers. `reset()` clears the buffer (for example when a listbox closes).
+
+## `VirtualizerController` (TDD §7, §19, §25; ADR-011)
+
+- Shared controller with its own 1.5 kB entry (ADR-013), `@heliumui/core/virtualizer`; never part of the base runtime. It imports `ResizeController` (the shared observer) for the viewport size, so its entry counts both until a component that uses it also imports `resize`.
+- Fixed item size (v1). `computeRange({ scrollTop, viewport, count, itemSize, overscan = 5 })` is pure and tested in Node: the window starts at `floor(scrollTop / itemSize) - overscan`, the spacer is `count × itemSize` capped at `MAX_SIZE` (8,000,000 px), and past the cap the scroll position is scaled (TDD §19), with `offset` placing the first rendered item where the scroller shows it.
+- Layout is read only in the passive `scroll` listener (batched to one `requestAnimationFrame`) and in the `ResizeObserver` callback; both cache what they read and call `requestUpdate()` only when the window moved. `hostUpdate()` recomputes the window from the caches before each render, so a new count or item size needs no layout read and no second render.
+- The scroll listener lives on the scroller only while the host is connected; the pending frame is cancelled on disconnect.
+- `scrollToIndex(index, 'start' | 'nearest')` sets the scroller's position (scaled when capped).
+

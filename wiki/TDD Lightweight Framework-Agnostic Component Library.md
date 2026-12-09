@@ -1445,6 +1445,8 @@ export interface ServerDataSource<Row> {
 - Column virtualisation turns on above 30 columns. Pinned columns use `position: sticky` with `inset-inline-start` and `inset-inline-end`.
 - Scroll handling is passive and batched with `requestAnimationFrame`; the viewport has `contain: strict`.
 
+As built (P1-31, RFC-0032): `VirtualizerController` lives in `@heliumui/core/virtualizer` (its own 1.5 KB shared-controller entry, not the base runtime). Getters for the scroller, count and item size are read on each update; the window is computed in `hostUpdate` from cached scroll position and viewport size (from `ResizeController`), so render does no layout reads, and a scroll that keeps the same window renders nothing. The spacer is capped at 8,000,000 px with scaled scrolling; the pure `computeRange()` is tested in Node. `ui-virtual-list` is its first consumer (fixed item size from `item-size` or the measured `--ui-row-height`, `list`/`listitem` with `aria-posinset`/`aria-setsize`, offsets set through the CSSOM for strict CSP). Section 25 names no list benchmark; the controller is covered by `select-open-10k`/`grid-100k-scroll` once their components use it.
+
 **Accessibility and keyboard (APG grid pattern)**
 
 - `role="grid"` with `aria-rowcount` and `aria-colcount` set to full totals; rows carry `aria-rowindex`, cells `aria-colindex`, so screen readers announce position in the full data set, not the window.

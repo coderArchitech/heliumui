@@ -12336,7 +12336,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@371: {  }, __@dispose@1443: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@373: {  }, __@dispose@1450: {  } } | undefined"
               }
             },
             {
@@ -12933,6 +12933,209 @@
           "declaration": {
             "name": "UiTooltip",
             "module": "src/tooltip/tooltip.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/virtual-list/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/virtual-list/virtual-list.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-virtual-list",
+          "declaration": {
+            "name": "UiVirtualList",
+            "module": "src/virtual-list/virtual-list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/virtual-list/virtual-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A scrolling list of any length that renders only the items in view (TDD §19): every item\nhas the same block size, from `item-size` or the density's row height. Items come from the\n`items` property and are drawn by `renderItem`.",
+          "name": "UiVirtualList",
+          "cssProperties": [
+            {
+              "description": "Block size of the list. Defaults to `20rem`.",
+              "name": "--ui-virtual-list-height"
+            },
+            {
+              "description": "Inline padding of each item. Defaults to `--ui-space-3`.",
+              "name": "--ui-virtual-list-item-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The visible label. Not rendered without the `label` slot.",
+              "name": "label"
+            },
+            {
+              "description": "The scroll container, the element with `role=\"list\"`.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A visible label. Use the `label` attribute for a name that is not shown.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "items",
+              "privacy": "public",
+              "type": {
+                "text": "T[]"
+              },
+              "default": "[]",
+              "description": "The data, one entry per item."
+            },
+            {
+              "kind": "field",
+              "name": "renderItem",
+              "privacy": "public",
+              "type": {
+                "text": "VirtualListRenderItem<T>"
+              },
+              "description": "Draws an item. Default: the item as text.",
+              "parsedType": {
+                "text": "{  }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "itemSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`).",
+              "attribute": "item-size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#rowHeight",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "36",
+              "description": "The density's row height in px, measured from a probe element."
+            },
+            {
+              "kind": "field",
+              "name": "#virtual",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new VirtualizerController(this, { scroller: () => this.renderRoot.querySelector<HTMLElement>('[part=\"body\"]'), count: () => this.items.length, itemSize: () => this.#size, })"
+            },
+            {
+              "kind": "field",
+              "name": "#size",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "scrollToIndex",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "align",
+                  "default": "'nearest'",
+                  "type": {
+                    "text": "'start' | 'nearest'"
+                  }
+                }
+              ],
+              "description": "Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`)."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "item-size",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`).",
+              "fieldName": "itemSize"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-virtual-list",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: block; block-size: var(--ui-virtual-list-height, 20rem)"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiVirtualList",
+          "declaration": {
+            "name": "UiVirtualList",
+            "module": "src/virtual-list/virtual-list.ts"
           }
         }
       ]

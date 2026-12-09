@@ -38,4 +38,5 @@ export { Theme } from './theme.js';
 export { Toast } from './toast.js';
 export { ToastRegion } from './toast-region.js';
 export { Tooltip } from './tooltip.js';
+export { VirtualList } from './virtual-list.js';
 export { VisuallyHidden } from './visually-hidden.js';

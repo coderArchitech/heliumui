@@ -38,6 +38,7 @@ import { UiThemeComponent } from './theme';
 import { UiToastComponent } from './toast';
 import { UiToastRegionComponent } from './toast-region';
 import { UiTooltipComponent } from './tooltip';
+import { UiVirtualListComponent } from './virtual-list';
 import { UiVisuallyHiddenComponent } from './visually-hidden';
 import {
   UiBooleanValueAccessor,
@@ -85,6 +86,7 @@ export { UiThemeComponent } from './theme';
 export { UiToastComponent } from './toast';
 export { UiToastRegionComponent } from './toast-region';
 export { UiTooltipComponent } from './tooltip';
+export { UiVirtualListComponent } from './virtual-list';
 export { UiVisuallyHiddenComponent } from './visually-hidden';
 export {
   UiBooleanValueAccessor,
@@ -134,6 +136,7 @@ export const UI_COMPONENTS = [
   UiToastComponent,
   UiToastRegionComponent,
   UiTooltipComponent,
+  UiVirtualListComponent,
   UiVisuallyHiddenComponent,
 ] as const;
 

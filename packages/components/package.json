@@ -266,6 +266,14 @@
       "types": "./dist/tooltip/tooltip.d.ts",
       "default": "./dist/tooltip/tooltip.js"
     },
+    "./virtual-list": {
+      "types": "./dist/virtual-list/define.d.ts",
+      "default": "./dist/virtual-list/define.js"
+    },
+    "./virtual-list/class": {
+      "types": "./dist/virtual-list/virtual-list.d.ts",
+      "default": "./dist/virtual-list/virtual-list.js"
+    },
     "./visually-hidden": {
       "types": "./dist/visually-hidden/define.d.ts",
       "default": "./dist/visually-hidden/define.js"

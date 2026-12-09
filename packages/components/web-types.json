@@ -4093,6 +4093,65 @@
           }
         },
         {
+          "name": "ui-virtual-list",
+          "description": "A scrolling list of any length that renders only the items in view (TDD §19): every item\nhas the same block size, from `item-size` or the density's row height. Items come from the\n`items` property and are drawn by `renderItem`.\n\n---\n\n\n### **Methods:**\n - **scrollToIndex(index: _number_, align: _'start' | 'nearest'_): _void_** - Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`).\n\n### **Slots:**\n - **label** - A visible label. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-virtual-list-height** - Block size of the list. Defaults to `20rem`. _(default: undefined)_\n- **--ui-virtual-list-item-padding** - Inline padding of each item. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **body** - The scroll container, the element with `role=\"list\"`.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "item-size",
+              "description": "Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`).",
+              "value": {
+                "type": "number",
+                "default": "0"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "A visible label. Use the `label` attribute for a name that is not shown."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "items",
+                "description": "The data, one entry per item.",
+                "type": "T[]"
+              },
+              {
+                "name": "renderItem",
+                "description": "Draws an item. Default: the item as text.",
+                "type": "{  }"
+              },
+              {
+                "name": "itemSize",
+                "description": "Block size of every item, in px. `0` (the default) uses the density's row height (`--ui-row-height`).",
+                "type": "number"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+                "type": "string"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiVirtualList",
+            "module": "@heliumui/ui/virtual-list"
+          }
+        },
+        {
           "name": "ui-visually-hidden",
           "description": "Hides its content visually but keeps it for screen readers: extra context such as\n\"(opens in a new tab)\", the name of an icon-only control, or a table caption that sighted\nusers get from the layout.\n\nContent that receives focus, such as a skip link, becomes visible while it has focus, so\nkeyboard users can see where they are.\n\n---\n\n\n### **Slots:**\n - _default_ - The content for screen readers.",
           "doc-url": "",
@@ -4484,6 +4543,14 @@
         {
           "name": "--ui-tooltip-radius",
           "description": "Corner radius. Defaults to `--ui-radius-sm`."
+        },
+        {
+          "name": "--ui-virtual-list-height",
+          "description": "Block size of the list. Defaults to `20rem`."
+        },
+        {
+          "name": "--ui-virtual-list-item-padding",
+          "description": "Inline padding of each item. Defaults to `--ui-space-3`."
         }
       ],
       "pseudo-elements": [
@@ -4894,6 +4961,14 @@
         {
           "name": "part(panel)",
           "description": "The tooltip (role `tooltip`), a popover in the top layer."
+        },
+        {
+          "name": "part(label)",
+          "description": "The visible label. Not rendered without the `label` slot."
+        },
+        {
+          "name": "part(body)",
+          "description": "The scroll container, the element with `role=\"list\"`."
         }
       ]
     }

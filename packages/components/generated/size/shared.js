@@ -28,9 +28,10 @@ export { ResizeController as m9_ResizeController } from '@heliumui/core/resize';
 export { RovingTabindexController as m10_RovingTabindexController } from '@heliumui/core/roving-tabindex';
 export { focusRing as m11_focusRing } from '@heliumui/core/styles';
 export { TypeaheadController as m12_TypeaheadController } from '@heliumui/core/typeahead';
+export { VirtualizerController as m13_VirtualizerController } from '@heliumui/core/virtualizer';
 export {
-  css as m13_css,
-  html as m13_html,
-  isServer as m13_isServer,
-  nothing as m13_nothing,
+  css as m14_css,
+  html as m14_html,
+  isServer as m14_isServer,
+  nothing as m14_nothing,
 } from 'lit';

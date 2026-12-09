@@ -461,6 +461,16 @@
       "name": "--ui-tooltip-radius",
       "description": "Corner radius. Defaults to `--ui-radius-sm`.",
       "values": []
+    },
+    {
+      "name": "--ui-virtual-list-height",
+      "description": "Block size of the list. Defaults to `20rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-virtual-list-item-padding",
+      "description": "Inline padding of each item. Defaults to `--ui-space-3`.",
+      "values": []
     }
   ],
   "pseudoElements": [
@@ -871,6 +881,14 @@
     {
       "name": "::part(panel)",
       "description": "The tooltip (role `tooltip`), a popover in the top layer."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The visible label. Not rendered without the `label` slot."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The scroll container, the element with `role=\"list\"`."
     }
   ]
 }

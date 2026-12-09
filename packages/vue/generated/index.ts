@@ -46,6 +46,7 @@ import type { UiTheme as UiThemeElement } from '@heliumui/ui/theme';
 import type { UiToast as UiToastElement, ToastCloseDetail } from '@heliumui/ui/toast';
 import type { UiToastRegion as UiToastRegionElement } from '@heliumui/ui/toast';
 import type { UiTooltip as UiTooltipElement } from '@heliumui/ui/tooltip';
+import type { UiVirtualList as UiVirtualListElement } from '@heliumui/ui/virtual-list';
 import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/visually-hidden';
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiCheckboxGroup } from './UiCheckboxGroup.js';
@@ -377,6 +378,12 @@ declare module 'vue' {
         'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiTooltipElement };
         'ui-open': CustomEvent<void> & { currentTarget: UiTooltipElement };
       }
+    >;
+    /** A scrolling list of any length that renders only the items in view (TDD §19): every item has the same block size, from `item-size` or the density's row height. Items come from the `items` property and are drawn by `renderItem`. */
+    'ui-virtual-list': UiElementType<
+      UiVirtualListElement,
+      'items' | 'renderItem' | 'itemSize' | 'label',
+      {}
     >;
     /** Hides its content visually but keeps it for screen readers: extra context such as "(opens in a new tab)", the name of an icon-only control, or a table caption that sighted users get from the layout. Content that receives focus, such as a skip link, becomes visible while it has focus, so keyboard users can see where they are. */
     'ui-visually-hidden': UiElementType<UiVisuallyHiddenElement, never, {}>;
