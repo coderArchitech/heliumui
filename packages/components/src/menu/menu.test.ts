@@ -119,7 +119,7 @@ describe('ui-menu', () => {
       el.show();
       await settle(el);
       await expect.element(page.getByRole('menu', { name: 'Actions' })).toBeVisible();
-      await expect.element(page.getByRole('menuitem', { name: 'Copy' })).toBeVisible();
+      await expect.element(page.getByRole('menuitem', { name: 'Copy', exact: true })).toBeVisible();
       await expect
         .element(page.getByRole('menuitemcheckbox', { name: 'Ruler' }))
         .toHaveAttribute('aria-checked', 'true');
@@ -333,7 +333,7 @@ describe('ui-menu', () => {
       const onClose = vi.fn((event: Event) => (event as CustomEvent).detail.source);
       document.addEventListener('ui-select', onSelect);
       el.addEventListener('ui-close', onClose);
-      await page.getByRole('menuitem', { name: 'Copy' }).click();
+      await page.getByRole('menuitem', { name: 'Copy', exact: true }).click();
       document.removeEventListener('ui-select', onSelect);
       await settle(el);
       expect(onSelect).toHaveReturnedWith({
@@ -350,7 +350,7 @@ describe('ui-menu', () => {
       const el = await menu();
       await openMenu(el);
       el.addEventListener('ui-select', (event) => event.preventDefault());
-      await page.getByRole('menuitem', { name: 'Copy' }).click();
+      await page.getByRole('menuitem', { name: 'Copy', exact: true }).click();
       await settle(el);
       expect(el.open).toBe(true);
     });
@@ -359,7 +359,7 @@ describe('ui-menu', () => {
       const el = await menu();
       await openMenu(el);
       el.addEventListener('ui-close', (event) => event.preventDefault());
-      await page.getByRole('menuitem', { name: 'Copy' }).click();
+      await page.getByRole('menuitem', { name: 'Copy', exact: true }).click();
       await settle(el);
       expect(el.open).toBe(true);
     });
