@@ -194,6 +194,14 @@
       "types": "./dist/menu/menu.d.ts",
       "default": "./dist/menu/menu.js"
     },
+    "./multi-select": {
+      "types": "./dist/multi-select/define.d.ts",
+      "default": "./dist/multi-select/define.js"
+    },
+    "./multi-select/class": {
+      "types": "./dist/multi-select/multi-select.d.ts",
+      "default": "./dist/multi-select/multi-select.js"
+    },
     "./number-input": {
       "types": "./dist/number-input/define.d.ts",
       "default": "./dist/number-input/define.js"

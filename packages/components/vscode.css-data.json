@@ -388,6 +388,36 @@
       "values": []
     },
     {
+      "name": "--ui-multi-select-radius",
+      "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-multi-select-height",
+      "description": "Minimum block size of the field. Defaults to the size's `--ui-control-height-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-multi-select-bg",
+      "description": "Field background. Defaults to `--ui-color-control-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-multi-select-border-color",
+      "description": "Field border colour. Defaults to `--ui-color-border-default`.",
+      "values": []
+    },
+    {
+      "name": "--ui-multi-select-panel-max-height",
+      "description": "Maximum block size of the list before it scrolls. Defaults to `20rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-multi-select-chip-bg",
+      "description": "Chip background. Defaults to `--ui-color-surface-sunken`.",
+      "values": []
+    },
+    {
       "name": "--ui-number-input-radius",
       "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
       "values": []
@@ -1007,6 +1037,30 @@
     {
       "name": "::part(panel)",
       "description": "The menu (role `menu`), a popover in the top layer."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The `<label>`."
+    },
+    {
+      "name": "::part(field)",
+      "description": "The box around the chips, the text input and the chevron."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native text `<input>` (role `combobox`)."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The popover in the top layer that holds the list (role `listbox`, multi-selectable) and the loading or \"No results\" status."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
     },
     {
       "name": "::part(label)",

@@ -25,6 +25,7 @@ import type { UiLink } from '../dist/link/link.js';
 import type { UiMenu } from '../dist/menu/menu.js';
 import type { UiMenuGroup } from '../dist/menu/menu-group.js';
 import type { UiMenuItem } from '../dist/menu/menu-item.js';
+import type { UiMultiSelect } from '../dist/multi-select/multi-select.js';
 import type { UiNumberInput } from '../dist/number-input/number-input.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOptionGroup } from '../dist/select/option-group.js';
@@ -506,6 +507,39 @@ declare module 'svelte/elements' {
       /** Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
       setting it from code fires no events. */
       open?: UiMenuItem['open'] | null;
+    };
+    'ui-multi-select': HTMLAttributes<UiMultiSelect> & {
+      /** Visible label. Every combobox needs one, from this attribute or the `label` slot. */
+      label?: UiMultiSelect['label'] | null;
+      /** Help text under the field. The `hint` slot takes rich content. */
+      hint?: UiMultiSelect['hint'] | null;
+      /** Text shown while the field is empty. Not a substitute for a label. */
+      placeholder?: UiMultiSelect['placeholder'] | null;
+      /** Control size. */
+      size?: UiMultiSelect['size'] | null;
+      /** Whether the list is open. Setting it from code opens or closes the list without moving
+      focus or firing `ui-open`/`ui-close`. */
+      open?: UiMultiSelect['open'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiMultiSelect['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiMultiSelect['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiMultiSelect['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiMultiSelect['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiMultiSelect['readonly'] | null;
+      /** Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiMultiSelect }) => void;
+      /** Fires with `input`, for the same user actions. Not fired when `values` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiMultiSelect }) => void;
+      /** The user opened the list (typing, the arrow keys or a click). */
+      'onui-open'?: (event: Event & { currentTarget: UiMultiSelect }) => void;
+      /** The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open. */
+      'onui-close'?: (event: Event & { currentTarget: UiMultiSelect }) => void;
+      /**  */
+      ontype?: (event: Event & { currentTarget: UiMultiSelect }) => void;
     };
     'ui-number-input': HTMLAttributes<UiNumberInput> & {
       /** Visible label. Every number input needs one, from this attribute or the `label` slot. */

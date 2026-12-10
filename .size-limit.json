@@ -303,6 +303,20 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-multi-select (incremental, complex)",
+    "path": "packages/components/dist/multi-select/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../combobox/combobox-base.js",
+      "../combobox/combobox-base.styles.js"
+    ],
+    "limit": "8 kB"
+  },
+  {
     "name": "ui-number-input (incremental, medium)",
     "path": "packages/components/dist/number-input/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

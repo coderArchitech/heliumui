@@ -81,6 +81,15 @@ import type {
   UiMenu,
   MenuSelectDetail,
 } from '../dist/menu/menu.js';
+import type {
+  LOAD_DEBOUNCE,
+  VIRTUALIZE_AFTER,
+  ComboboxLoader,
+  ComboboxOption,
+  ComboboxSize,
+  multiSelectKeyboard,
+  UiMultiSelect,
+} from '../dist/multi-select/multi-select.js';
 import type { numberInputKeyboard, UiNumberInput } from '../dist/number-input/number-input.js';
 import type {
   pageItems,
@@ -1405,6 +1414,108 @@ firing `ui-open`/`ui-close`. */
   'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
   /** The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
   'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiMultiSelectProps = {
+  /** Visible label. Every combobox needs one, from this attribute or the `label` slot. */
+  label?: UiMultiSelect['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  hint?: UiMultiSelect['hint'] | undefined;
+  /** Text shown while the field is empty. Not a substitute for a label. */
+  placeholder?: UiMultiSelect['placeholder'] | undefined;
+  /** Control size. */
+  size?: UiMultiSelect['size'] | undefined;
+  /** Whether the list is open. Setting it from code opens or closes the list without moving
+focus or firing `ui-open`/`ui-close`. */
+  open?: UiMultiSelect['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiMultiSelect['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiMultiSelect['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiMultiSelect['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiMultiSelect['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiMultiSelect['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiMultiSelect['readonly'] | undefined;
+  /** The values `form.reset()` restores. Arrays are properties only; set it from script (or a
+framework binding) to start with a selection that a reset returns to. */
+  defaultValues?: UiMultiSelect['defaultValues'] | undefined;
+  /** The selected values, in the order they were picked. Setting it replaces the selection and
+fires no events; the array is copied, and the getter returns a new array after each change. */
+  values?: UiMultiSelect['values'] | undefined;
+  /** The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+`loadOptions`, they are shown until the first load finishes and name values set from code. */
+  options?: UiMultiSelect['options'] | undefined;
+  /** Loads options for the typed text instead of filtering `options`, for long or remote lists.
+Called on open and 150 ms after the last keystroke; a newer call aborts the older one. */
+  loadOptions?: UiMultiSelect['loadOptions'] | undefined;
+
+  /** Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires with `input`, for the same user actions. Not fired when `values` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+  /** The user opened the list (typing, the arrow keys or a click). */
+  'onui-open'?: ((e: Event) => void) | undefined;
+  /** The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open. */
+  'onui-close'?: ((e: Event) => void) | undefined;
+  /**  */
+  ontype?: ((e: Event) => void) | undefined;
+};
+
+export type UiMultiSelectSolidJsProps = {
+  /** Visible label. Every combobox needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiMultiSelect['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  'prop:hint'?: UiMultiSelect['hint'] | undefined;
+  /** Text shown while the field is empty. Not a substitute for a label. */
+  'prop:placeholder'?: UiMultiSelect['placeholder'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiMultiSelect['size'] | undefined;
+  /** Whether the list is open. Setting it from code opens or closes the list without moving
+focus or firing `ui-open`/`ui-close`. */
+  'prop:open'?: UiMultiSelect['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiMultiSelect['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiMultiSelect['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiMultiSelect['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiMultiSelect['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiMultiSelect['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiMultiSelect['readonly'] | undefined;
+  /** The values `form.reset()` restores. Arrays are properties only; set it from script (or a
+framework binding) to start with a selection that a reset returns to. */
+  'prop:defaultValues'?: UiMultiSelect['defaultValues'] | undefined;
+  /** The selected values, in the order they were picked. Setting it replaces the selection and
+fires no events; the array is copied, and the getter returns a new array after each change. */
+  'prop:values'?: UiMultiSelect['values'] | undefined;
+  /** The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+`loadOptions`, they are shown until the first load finishes and name values set from code. */
+  'prop:options'?: UiMultiSelect['options'] | undefined;
+  /** Loads options for the typed text instead of filtering `options`, for long or remote lists.
+Called on open and 150 ms after the last keystroke; a newer call aborts the older one. */
+  'prop:loadOptions'?: UiMultiSelect['loadOptions'] | undefined;
+  /** Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires with `input`, for the same user actions. Not fired when `values` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
+  /** The user opened the list (typing, the arrow keys or a click). */
+  'on:ui-open'?: ((e: Event) => void) | undefined;
+  /** The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open. */
+  'on:ui-close'?: ((e: Event) => void) | undefined;
+  /**  */
+  'on:type'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -3753,6 +3864,99 @@ export type CustomElements = {
    * - `open`: The menu is open.
    */
   'ui-menu': Partial<UiMenuProps & BaseProps<UiMenu> & BaseEvents>;
+
+  /**
+   * A text field for picking several values from a list: typing filters the options (or loads
+   * them with `loadOptions`), picking one adds it as a chip in the field, and the form gets one
+   * entry per selected value under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every combobox needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while the field is empty. Not a substitute for a label.
+   * - `size`: Control size.
+   * - `open`: Whether the list is open. Setting it from code opens or closes the list without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `defaultValues`: The values `form.reset()` restores. Arrays are properties only; set it from script (or a
+   * framework binding) to start with a selection that a reset returns to. (property only)
+   * - `values`: The selected values, in the order they were picked. Setting it replaces the selection and
+   * fires no events; the array is copied, and the getter returns a new array after each change. (property only)
+   * - `validationMessage`: The browser's message for the hidden input would ask to fill in a field, so a missing value
+   * reads `selectAtLeastOne` from the translations instead ("Select at least one option."). (property only) (readonly)
+   * - `options`: The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+   * `loadOptions`, they are shown until the first load finishes and name values set from code. (property only)
+   * - `loadOptions`: Loads options for the typed text instead of filtering `options`, for long or remote lists.
+   * Called on open and 150 ms after the last keystroke; a newer call aborts the older one. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code.
+   * - `change`: Fires with `input`, for the same user actions. Not fired when `values` is set from code.
+   * - `ui-open`: The user opened the list (typing, the arrow keys or a click).
+   * - `ui-close`: The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open.
+   * - `type`: undefined
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the list. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the list. Fires no event.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-multi-select-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-multi-select-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-multi-select-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-multi-select-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-multi-select-panel-max-height`: Maximum block size of the list before it scrolls. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-multi-select-chip-bg`: Chip background. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around the chips, the text input and the chevron.
+   * - `control`: The native text `<input>` (role `combobox`).
+   * - `panel`: The popover in the top layer that holds the list (role `listbox`, multi-selectable) and the loading or "No results" status.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The list is open.
+   * - `user-invalid`: The value is invalid (for example required and nothing selected) and the user has left the field or tried to submit.
+   */
+  'ui-multi-select': Partial<UiMultiSelectProps & BaseProps<UiMultiSelect> & BaseEvents>;
 
   /**
    * A field for a number, with stepper buttons and the APG spinbutton keys. The number shows in
@@ -6349,6 +6553,101 @@ export type CustomElementsSolidJs = {
   'ui-menu': Partial<UiMenuProps & UiMenuSolidJsProps & BaseProps<UiMenu> & BaseEvents>;
 
   /**
+   * A text field for picking several values from a list: typing filters the options (or loads
+   * them with `loadOptions`), picking one adds it as a chip in the field, and the form gets one
+   * entry per selected value under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every combobox needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while the field is empty. Not a substitute for a label.
+   * - `size`: Control size.
+   * - `open`: Whether the list is open. Setting it from code opens or closes the list without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `defaultValues`: The values `form.reset()` restores. Arrays are properties only; set it from script (or a
+   * framework binding) to start with a selection that a reset returns to. (property only)
+   * - `values`: The selected values, in the order they were picked. Setting it replaces the selection and
+   * fires no events; the array is copied, and the getter returns a new array after each change. (property only)
+   * - `validationMessage`: The browser's message for the hidden input would ask to fill in a field, so a missing value
+   * reads `selectAtLeastOne` from the translations instead ("Select at least one option."). (property only) (readonly)
+   * - `options`: The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+   * `loadOptions`, they are shown until the first load finishes and name values set from code. (property only)
+   * - `loadOptions`: Loads options for the typed text instead of filtering `options`, for long or remote lists.
+   * Called on open and 150 ms after the last keystroke; a newer call aborts the older one. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code.
+   * - `change`: Fires with `input`, for the same user actions. Not fired when `values` is set from code.
+   * - `ui-open`: The user opened the list (typing, the arrow keys or a click).
+   * - `ui-close`: The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open.
+   * - `type`: undefined
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the list. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the list. Fires no event.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-multi-select-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-multi-select-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-multi-select-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-multi-select-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-multi-select-panel-max-height`: Maximum block size of the list before it scrolls. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-multi-select-chip-bg`: Chip background. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around the chips, the text input and the chevron.
+   * - `control`: The native text `<input>` (role `combobox`).
+   * - `panel`: The popover in the top layer that holds the list (role `listbox`, multi-selectable) and the loading or "No results" status.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The list is open.
+   * - `user-invalid`: The value is invalid (for example required and nothing selected) and the user has left the field or tried to submit.
+   */
+  'ui-multi-select': Partial<
+    UiMultiSelectProps & UiMultiSelectSolidJsProps & BaseProps<UiMultiSelect> & BaseEvents
+  >;
+
+  /**
    * A field for a number, with stepper buttons and the APG spinbutton keys. The number shows in
    * the page language's format (`1,234.5`, `1.234,5`) and is typed the same way; the value is a
    * plain number string (`1234.5`) submitted under `name`.
@@ -7686,6 +7985,18 @@ export type CustomCssProperties = {
   '--ui-menu-panel-max-height'?: string | undefined;
   /** Minimum inline size of the menu. Defaults to `10rem`. */
   '--ui-menu-min-width'?: string | undefined;
+  /** Corner radius of the field. Defaults to `--ui-radius-control`. */
+  '--ui-multi-select-radius'?: string | undefined;
+  /** Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. */
+  '--ui-multi-select-height'?: string | undefined;
+  /** Field background. Defaults to `--ui-color-control-bg`. */
+  '--ui-multi-select-bg'?: string | undefined;
+  /** Field border colour. Defaults to `--ui-color-border-default`. */
+  '--ui-multi-select-border-color'?: string | undefined;
+  /** Maximum block size of the list before it scrolls. Defaults to `20rem`. */
+  '--ui-multi-select-panel-max-height'?: string | undefined;
+  /** Chip background. Defaults to `--ui-color-surface-sunken`. */
+  '--ui-multi-select-chip-bg'?: string | undefined;
   /** Corner radius of the field. Defaults to `--ui-radius-control`. */
   '--ui-number-input-radius'?: string | undefined;
   /** Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. */

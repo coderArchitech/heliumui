@@ -37,10 +37,10 @@ export class UiFileValueAccessor extends UiValueAccessor<File[]> {
   protected readonly empty: File[] = [];
 }
 
-/** Reactive Forms and `ngModel` for `<ui-checkbox-group>`: writes `values`, reads it on `change`. */
+/** Reactive Forms and `ngModel` for `<ui-checkbox-group>`, `<ui-multi-select>`: writes `values`, reads it on `change`. */
 @Directive({
   selector:
-    'ui-checkbox-group[formControlName],ui-checkbox-group[formControl],ui-checkbox-group[ngModel]',
+    'ui-checkbox-group[formControlName],ui-checkbox-group[formControl],ui-checkbox-group[ngModel],ui-multi-select[formControlName],ui-multi-select[formControl],ui-multi-select[ngModel]',
   standalone: true,
   providers: [
     {

@@ -232,7 +232,7 @@ export abstract class ComboboxBase extends FormAssociated(UiElement) {
     }
     if (!to) return;
     const selected = this.items.findIndex((o) => this.isSelected(o) && !this.unavailable(o));
-    this.#activate(
+    this.activate(
       to === 'last'
         ? this.#step(this.items.length, -1)
         : selected >= 0
@@ -242,7 +242,8 @@ export abstract class ComboboxBase extends FormAssociated(UiElement) {
     );
   }
 
-  #activate(index: number, reveal: 'start' | 'nearest' = 'nearest') {
+  /** Makes `items[index]` the active option and brings it into view after the next render. */
+  protected activate(index: number, reveal: 'start' | 'nearest' = 'nearest') {
     this.active = index;
     this.#reveal = reveal;
     this.requestUpdate();
@@ -319,7 +320,7 @@ export abstract class ComboboxBase extends FormAssociated(UiElement) {
           this.active < 0 && !down ? this.items.length : this.active,
           down ? 1 : -1,
         );
-        if (next >= 0) this.#activate(next);
+        if (next >= 0) this.activate(next);
       }
     } else if (key === 'Enter' && open && this.items[this.active]) {
       event.preventDefault(); // do not submit the form
@@ -500,7 +501,7 @@ export abstract class ComboboxBase extends FormAssociated(UiElement) {
           aria-controls="listbox"
           aria-expanded=${this.open ? 'true' : 'false'}
           aria-activedescendant=${active}
-          aria-describedby="hint error"
+          aria-describedby=${this.multiple ? 'count hint error' : 'hint error'}
           aria-invalid=${error ? 'true' : 'false'}
           aria-required=${this.required ? 'true' : nothing}
           placeholder=${this.placeholder ?? nothing}

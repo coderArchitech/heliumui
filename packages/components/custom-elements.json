@@ -1083,7 +1083,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@876: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@877: string } } & HTMLElement"
               }
             },
             {
@@ -3374,7 +3374,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@390: {  }, __@dispose@1102: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1103: {  } } | undefined"
               }
             },
             {
@@ -3662,8 +3662,8 @@
             },
             {
               "kind": "method",
-              "name": "#activate",
-              "privacy": "private",
+              "name": "activate",
+              "privacy": "protected",
               "parameters": [
                 {
                   "name": "index",
@@ -3678,7 +3678,8 @@
                     "text": "'start' | 'nearest'"
                   }
                 }
-              ]
+              ],
+              "description": "Makes `items[index]` the active option and brings it into view after the next render."
             },
             {
               "kind": "method",
@@ -4753,7 +4754,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@390: {  }, __@dispose@1102: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1103: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -4964,8 +4965,8 @@
             },
             {
               "kind": "method",
-              "name": "#activate",
-              "privacy": "private",
+              "name": "activate",
+              "privacy": "protected",
               "parameters": [
                 {
                   "name": "index",
@@ -4981,6 +4982,7 @@
                   }
                 }
               ],
+              "description": "Makes `items[index]` the active option and brings it into view after the next render.",
               "inheritedFrom": {
                 "name": "ComboboxBase",
                 "module": "src/combobox/combobox-base.ts"
@@ -5994,7 +5996,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@390: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@390: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@391: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@391: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -6247,7 +6249,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@390: {  }, __@dispose@1102: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1103: {  } } | undefined"
               }
             },
             {
@@ -6342,7 +6344,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@243: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@243: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@243: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@244: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@244: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@244: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -15444,6 +15446,1585 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/multi-select/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/multi-select/multi-select.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-multi-select",
+          "declaration": {
+            "name": "UiMultiSelect",
+            "module": "src/multi-select/multi-select.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/multi-select/multi-select.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "multiSelectKeyboard",
+          "default": "[ { keys: ['ArrowDown'], action: 'Closed: open the list on the first selected option, else the first. Open: activate the next option (stops at the last)', }, { keys: ['ArrowUp'], action: 'Closed: open the list on the last option. Open: activate the previous option (stops at the first)', }, { keys: ['Alt+ArrowDown'], action: 'Open the list without activating an option' }, { keys: ['Alt+ArrowUp'], action: 'Close the list' }, { keys: ['Enter'], action: 'Select or deselect the active option; the list stays open and the typed text clears', }, { keys: ['Escape'], action: 'Open: close the list. Closed: clear the typed text (the selection stays)', }, { keys: ['Backspace'], action: 'In an empty field: remove the last chip (deselect its value)' }, { keys: ['a'], action: 'Type to filter the options and open the list; the first match becomes active', }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support: the editable combobox's keys (APG combobox with a listbox popup), with\nEnter toggling the active option and leaving the list open, and Backspace in an empty field\nremoving the last chip. Focus stays in the text input; the chips' remove buttons are for\npointers and screen-reader browse mode (`tabindex=\"-1\"`), so the field is one tab stop. The\nlist is vertical, so RTL changes nothing."
+        },
+        {
+          "kind": "class",
+          "description": "A text field for picking several values from a list: typing filters the options (or loads\nthem with `loadOptions`), picking one adds it as a chip in the field, and the form gets one\nentry per selected value under `name`.",
+          "name": "UiMultiSelect",
+          "cssProperties": [
+            {
+              "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
+              "name": "--ui-multi-select-radius"
+            },
+            {
+              "description": "Minimum block size of the field. Defaults to the size's `--ui-control-height-*`.",
+              "name": "--ui-multi-select-height"
+            },
+            {
+              "description": "Field background. Defaults to `--ui-color-control-bg`.",
+              "name": "--ui-multi-select-bg"
+            },
+            {
+              "description": "Field border colour. Defaults to `--ui-color-border-default`.",
+              "name": "--ui-multi-select-border-color"
+            },
+            {
+              "description": "Maximum block size of the list before it scrolls. Defaults to `20rem`.",
+              "name": "--ui-multi-select-panel-max-height"
+            },
+            {
+              "description": "Chip background. Defaults to `--ui-color-surface-sunken`.",
+              "name": "--ui-multi-select-chip-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<label>`.",
+              "name": "label"
+            },
+            {
+              "description": "The box around the chips, the text input and the chevron.",
+              "name": "field"
+            },
+            {
+              "description": "The native text `<input>` (role `combobox`).",
+              "name": "control"
+            },
+            {
+              "description": "The popover in the top layer that holds the list (role `listbox`, multi-selectable) and the loading or \"No results\" status.",
+              "name": "panel"
+            },
+            {
+              "description": "The help text. Not rendered when there is none.",
+              "name": "hint"
+            },
+            {
+              "description": "The validation message, a polite live region.",
+              "name": "error"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Help text under the field. Use the `hint` attribute for plain text.",
+              "name": "hint"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "defaultValues",
+              "privacy": "public",
+              "type": {
+                "text": "readonly string[]"
+              },
+              "default": "[]",
+              "description": "The values `form.reset()` restores. Arrays are properties only; set it from script (or a\nframework binding) to start with a selection that a reset returns to."
+            },
+            {
+              "kind": "field",
+              "name": "validationTarget",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "protected",
+              "default": "null",
+              "description": "The hidden `<input>` whose `required` validity stands for the element's.",
+              "parsedType": {
+                "text": "null | HTMLInputElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#values",
+              "privacy": "private",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#selected",
+              "privacy": "private",
+              "default": "new Set<string>()"
+            },
+            {
+              "kind": "field",
+              "name": "#dirty",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The selection was set by a user action or `values`, so `defaultValues` no longer applies."
+            },
+            {
+              "kind": "field",
+              "name": "#keep",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "After a pick that cleared the typed text: the option to keep active in the full list."
+            },
+            {
+              "kind": "field",
+              "name": "values",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "The selected values, in the order they were picked. Setting it replaces the selection and\nfires no events; the array is copied, and the getter returns a new array after each change."
+            },
+            {
+              "kind": "method",
+              "name": "#set",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "values",
+                  "type": {
+                    "text": "readonly string[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The field's text while the user is not typing.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "`true` for a list where several options can be selected.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "isSelected",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "option",
+                  "type": {
+                    "text": "ComboboxOption"
+                  }
+                }
+              ],
+              "description": "Whether `option` is part of the value (drawn with a check mark, `aria-selected`).",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#user",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "values",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ],
+              "description": "Changes the selection from a user action and fires `input` and `change`."
+            },
+            {
+              "kind": "method",
+              "name": "pick",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "option",
+                  "type": {
+                    "text": "ComboboxOption"
+                  }
+                }
+              ],
+              "description": "Toggles `option`; the list stays open for the next pick.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#remove",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Removes `value` from a user action (Backspace or a chip's button)."
+            },
+            {
+              "kind": "method",
+              "name": "keydown",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ],
+              "description": "Handles keys the base does not (Enter without an active option, Backspace).",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "clear",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Escape on the closed list: clears the field. Returns `true` if something was cleared.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "FormValue"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formState",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "FormValue"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's message for the hidden input would ask to fill in a field, so a missing value\nreads `selectAtLeastOne` from the translations instead (\"Select at least one option.\").",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "updateValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderTokens",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "Content before the text input, inside the field (the multi-select's chips).",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderValidation",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "The hidden native control whose validity the element mirrors.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Every combobox needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the field. The `hint` slot takes rich content.",
+              "attribute": "hint",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown while the field is empty. Not a substitute for a label.",
+              "attribute": "placeholder",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "ComboboxSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the list is open. Setting it from code opens or closes the list without moving\nfocus or firing `ui-open`/`ui-close`.",
+              "attribute": "open",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "privacy": "public",
+              "type": {
+                "text": "ComboboxOption[]"
+              },
+              "default": "[]",
+              "description": "The options. Typing filters them by label (case-insensitive, anywhere in the label). With\n`loadOptions`, they are shown until the first load finishes and name values set from code.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loadOptions",
+              "privacy": "public",
+              "type": {
+                "text": "ComboboxLoader | undefined"
+              },
+              "description": "Loads options for the typed text instead of filtering `options`, for long or remote lists.\nCalled on open and 150 ms after the last keystroke; a newer call aborts the older one.",
+              "parsedType": {
+                "text": "{  } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slots",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'hint'])",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "overlay",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new OverlayController(this, { panel: () => this.#panel, anchor: () => this.renderRoot.querySelector('[part=\"field\"]'), internals: this.internals, })",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "ComboboxOption[]"
+              },
+              "privacy": "protected",
+              "default": "[]",
+              "description": "The options listed now: filtered, or the latest loaded ones. Set in `willUpdate`.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "query",
+              "type": {
+                "text": "string | undefined"
+              },
+              "privacy": "protected",
+              "description": "Text the user typed, which filters the list; `undefined` while the field shows the value.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "protected",
+              "default": "-1",
+              "description": "Index in `items` of the option the arrow keys are on (`aria-activedescendant`), or -1.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#virtual",
+              "privacy": "private",
+              "type": {
+                "text": "VirtualizerController | undefined"
+              },
+              "description": "Created when a list first grows past VIRTUALIZE_AFTER options.",
+              "parsedType": {
+                "text": "{ #private: any, range: { start: number, end: number, offset: number, size: number }, scrollToIndex: {  }, hostUpdate: {  }, hostUpdated: {  }, hostDisconnected: {  } } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#rowHeight",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "32",
+              "description": "Row block size in px, measured from a rendered row once the list is virtual.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#reveal",
+              "privacy": "private",
+              "type": {
+                "text": "'start' | 'nearest' | undefined"
+              },
+              "description": "Bring the active row into view after the next render: at the top, or as far as needed.",
+              "parsedType": {
+                "text": "'start' | 'nearest' | undefined"
+              },
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#filtered",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The query changed: activate the first match and scroll to the top after the next update.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#results",
+              "privacy": "private",
+              "type": {
+                "text": "ComboboxOption[] | undefined"
+              },
+              "parsedType": {
+                "text": "{ value: string, label: string, disabled?: false | true }[] | undefined"
+              },
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#loading",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#abort",
+              "privacy": "private",
+              "type": {
+                "text": "AbortController | undefined"
+              },
+              "parsedType": {
+                "text": "{ signal: { aborted: boolean, onabort: null | {  }, reason: any, throwIfAborted: {  }, addEventListener: {  }, removeEventListener: {  }, dispatchEvent: {  } }, abort: {  } } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "parsedType": {
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1103: {  } } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#labels",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<string, string>()",
+              "description": "Labels of every option seen, so a value keeps its text when the list changes.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#wasOpen",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The list was open when the pointer went down (light dismiss closes it first).",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#panel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              },
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#input",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLInputElement"
+              },
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "locked",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "autoActive",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether typing activates the first match, so Enter picks it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "unavailable",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "option",
+                  "type": {
+                    "text": "ComboboxOption"
+                  }
+                }
+              ],
+              "description": "An option the user cannot pick now.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "labelOf",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The label of the option whose value is `value`, if one was seen.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "typed",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "_event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "Called with each user edit of the text, after the list was updated.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "left",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "The user left the element (focus moved outside it).",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the list. Fires no event and does not move focus.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the list. Fires no event.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "fire",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "'input' | 'change'"
+                  }
+                }
+              ],
+              "description": "Dispatches `input` (composed, like the native one) and `change` from the host.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "openList",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "to",
+                  "optional": true,
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Opens the list from a user action and activates an option.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "activate",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "reveal",
+                  "default": "'nearest'",
+                  "type": {
+                    "text": "'start' | 'nearest'"
+                  }
+                }
+              ],
+              "description": "Makes `items[index]` the active option and brings it into view after the next render.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#step",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "dir",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ],
+              "description": "The next option that can be picked from `from` in direction `dir`, or -1.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#pickIndex",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#schedule",
+              "privacy": "private",
+              "description": "Calls `loadOptions` now (on open) or after a pause (typing); aborts any older call.",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#load",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "description": "Clicks, seen on the host: an option picks it; the field, the input or the chevron opens or\ncloses the list (chips handle their own clicks).",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#isVirtual",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#highlight",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "`label` with the typed text marked (the first match).",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#renderOption",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "option",
+                  "type": {
+                    "text": "ComboboxOption"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated `<form>`, or `null`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "The validity state.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the control takes part in constraint validation.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Returns `true` when valid; fires `invalid` otherwise.",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Like `checkValidity()`, and shows the error inline (no native bubble).",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Sets a custom validation error. An empty string clears it.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code.",
+              "name": "input"
+            },
+            {
+              "description": "Fires with `input`, for the same user actions. Not fired when `values` is set from code.",
+              "name": "change"
+            },
+            {
+              "description": "The user opened the list (typing, the arrow keys or a click).",
+              "name": "ui-open"
+            },
+            {
+              "description": "The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open.",
+              "name": "ui-close"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The list is open.",
+              "name": "open"
+            },
+            {
+              "description": "The value is invalid (for example required and nothing selected) and the user has left the field or tried to submit.",
+              "name": "user-invalid"
+            }
+          ],
+          "superclass": {
+            "name": "ComboboxBase",
+            "module": "src/combobox/combobox-base.ts"
+          },
+          "tagName": "ui-multi-select",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "complex",
+          "priority": "P1",
+          "reserve": "display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)",
+          "model": {
+            "property": "values",
+            "event": "change"
+          },
+          "keyboardMap": {
+            "name": "multiSelectKeyboard",
+            "entries": [
+              {
+                "keys": ["ArrowDown"],
+                "action": "Closed: open the list on the first selected option, else the first. Open: activate the next option (stops at the last)"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Closed: open the list on the last option. Open: activate the previous option (stops at the first)"
+              },
+              {
+                "keys": ["Alt+ArrowDown"],
+                "action": "Open the list without activating an option"
+              },
+              {
+                "keys": ["Alt+ArrowUp"],
+                "action": "Close the list"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "Select or deselect the active option; the list stays open and the typed text clears"
+              },
+              {
+                "keys": ["Escape"],
+                "action": "Open: close the list. Closed: clear the typed text (the selection stays)"
+              },
+              {
+                "keys": ["Backspace"],
+                "action": "In an empty field: remove the last chip (deselect its value)"
+              },
+              {
+                "keys": ["a"],
+                "action": "Type to filter the options and open the list; the first match becomes active"
+              }
+            ],
+            "module": "src/multi-select/multi-select.ts"
+          },
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Every combobox needs one, from this attribute or the `label` slot.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the field. The `hint` slot takes rich content.",
+              "fieldName": "hint",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown while the field is empty. Not a substitute for a label.",
+              "fieldName": "placeholder",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "ComboboxSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the list is open. Setting it from code opens or closes the list without moving\nfocus or firing `ui-open`/`ui-close`.",
+              "fieldName": "open",
+              "inheritedFrom": {
+                "name": "ComboboxBase",
+                "module": "src/combobox/combobox-base.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "fieldName": "name",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "fieldName": "defaultValue",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "fieldName": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "fieldName": "required",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "fieldName": "readonly",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LOAD_DEBOUNCE",
+          "declaration": {
+            "name": "LOAD_DEBOUNCE",
+            "module": "../combobox/combobox-base.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "VIRTUALIZE_AFTER",
+          "declaration": {
+            "name": "VIRTUALIZE_AFTER",
+            "module": "../combobox/combobox-base.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ComboboxLoader",
+          "declaration": {
+            "name": "ComboboxLoader",
+            "module": "../combobox/combobox-base.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ComboboxOption",
+          "declaration": {
+            "name": "ComboboxOption",
+            "module": "../combobox/combobox-base.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ComboboxSize",
+          "declaration": {
+            "name": "ComboboxSize",
+            "module": "../combobox/combobox-base.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "multiSelectKeyboard",
+          "declaration": {
+            "name": "multiSelectKeyboard",
+            "module": "src/multi-select/multi-select.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiMultiSelect",
+          "declaration": {
+            "name": "UiMultiSelect",
+            "module": "src/multi-select/multi-select.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/number-input/define.ts",
       "declarations": [],
       "exports": [
@@ -22519,7 +24100,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@390: {  }, __@dispose@1102: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1103: {  } } | undefined"
               }
             },
             {

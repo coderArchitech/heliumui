@@ -23,6 +23,7 @@ import { UiLinkComponent } from './link';
 import { UiMenuComponent } from './menu';
 import { UiMenuGroupComponent } from './menu-group';
 import { UiMenuItemComponent } from './menu-item';
+import { UiMultiSelectComponent } from './multi-select';
 import { UiNumberInputComponent } from './number-input';
 import { UiOptionComponent } from './option';
 import { UiOptionGroupComponent } from './option-group';
@@ -80,6 +81,7 @@ export { UiLinkComponent } from './link';
 export { UiMenuComponent } from './menu';
 export { UiMenuGroupComponent } from './menu-group';
 export { UiMenuItemComponent } from './menu-item';
+export { UiMultiSelectComponent } from './multi-select';
 export { UiNumberInputComponent } from './number-input';
 export { UiOptionComponent } from './option';
 export { UiOptionGroupComponent } from './option-group';
@@ -139,6 +141,7 @@ export const UI_COMPONENTS = [
   UiMenuComponent,
   UiMenuGroupComponent,
   UiMenuItemComponent,
+  UiMultiSelectComponent,
   UiNumberInputComponent,
   UiOptionComponent,
   UiOptionGroupComponent,
