@@ -93,6 +93,26 @@
       "values": []
     },
     {
+      "name": "--ui-calendar-day-size",
+      "description": "Size of a day cell, at least 24px. Defaults to `--ui-control-height-sm`.",
+      "values": []
+    },
+    {
+      "name": "--ui-calendar-day-radius",
+      "description": "Corner radius of a day. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-calendar-selected-bg",
+      "description": "Background of the selected day (text uses `--ui-color-action-primary-fg`). Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-calendar-range-bg",
+      "description": "Background of days inside a range (text uses `--ui-color-selection-fg`). Defaults to `--ui-color-selection-bg`.",
+      "values": []
+    },
+    {
       "name": "--ui-card-bg",
       "description": "Background. Defaults to `--ui-color-surface-raised`.",
       "values": []
@@ -155,6 +175,71 @@
     {
       "name": "--ui-data-grid-row-selected-color",
       "description": "Text colour of selected rows. Defaults to `--ui-color-selection-fg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-date-picker-radius",
+      "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-date-picker-height",
+      "description": "Minimum block size of the field. Defaults to the size's `--ui-control-height-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-date-picker-bg",
+      "description": "Field background. Defaults to `--ui-color-control-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-date-picker-border-color",
+      "description": "Field border colour. Defaults to `--ui-color-border-default`.",
+      "values": []
+    },
+    {
+      "name": "--ui-calendar-day-size",
+      "description": "Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`.",
+      "values": []
+    },
+    {
+      "name": "--ui-calendar-selected-bg",
+      "description": "Background of the chosen day. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-date-picker-radius",
+      "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-date-picker-height",
+      "description": "Minimum block size of the field. Defaults to the size's `--ui-control-height-*`.",
+      "values": []
+    },
+    {
+      "name": "--ui-date-picker-bg",
+      "description": "Field background. Defaults to `--ui-color-control-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-date-picker-border-color",
+      "description": "Field border colour. Defaults to `--ui-color-border-default`.",
+      "values": []
+    },
+    {
+      "name": "--ui-calendar-day-size",
+      "description": "Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`.",
+      "values": []
+    },
+    {
+      "name": "--ui-calendar-selected-bg",
+      "description": "Background of the first and last days. Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-calendar-range-bg",
+      "description": "Background of the days between them and of the hover preview. Defaults to `--ui-color-selection-bg`.",
       "values": []
     },
     {
@@ -536,6 +621,18 @@
       "description": "Wrapper around the suffix slot. Not rendered when the slot is empty."
     },
     {
+      "name": "::part(label)",
+      "description": "The label above the grid. Not rendered when there is none."
+    },
+    {
+      "name": "::part(header)",
+      "description": "The row with the month title and the previous and next month buttons."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The day grid (role `grid`)."
+    },
+    {
       "name": "::part(header)",
       "description": "Wrapper around the header. Hidden when empty."
     },
@@ -598,6 +695,86 @@
     {
       "name": "::part(header)",
       "description": "The header row group, sticky at the top."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The `<label>`."
+    },
+    {
+      "name": "::part(field)",
+      "description": "The box around the text input and the calendar button."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native text `<input>`."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The calendar glyph in the button that opens the calendar."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The calendar popover (role `dialog`), in the top layer."
+    },
+    {
+      "name": "::part(header)",
+      "description": "The month title row with the previous and next month buttons."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The day grid (role `grid`)."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The `<label>`."
+    },
+    {
+      "name": "::part(field)",
+      "description": "The box around the text input and the calendar button."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native text `<input>`."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The calendar glyph in the button that opens the calendar."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The calendar popover (role `dialog`), in the top layer."
+    },
+    {
+      "name": "::part(presets)",
+      "description": "The group of preset buttons. Not rendered without presets."
+    },
+    {
+      "name": "::part(preset)",
+      "description": "A preset button."
+    },
+    {
+      "name": "::part(header)",
+      "description": "A month title row, with the previous or next month button."
+    },
+    {
+      "name": "::part(body)",
+      "description": "A month's day grid (role `grid`)."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
     },
     {
       "name": "::part(header)",

@@ -11,6 +11,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "@heliumui/core/date (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-date.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "@heliumui/core/localize (shared controller, incremental)",
     "path": "packages/components/generated/size/core-localize.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
@@ -67,7 +73,7 @@
   {
     "name": "shared runtime (lit + all core used by components)",
     "path": "packages/components/generated/size/shared.js",
-    "limit": "12 kB"
+    "limit": "13 kB"
   },
   {
     "name": "ui-accordion (incremental, simple)",
@@ -100,6 +106,12 @@
     "path": "packages/components/dist/button/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-calendar (incremental, medium)",
+    "path": "packages/components/dist/calendar/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
   },
   {
     "name": "ui-card (incremental, simple)",
@@ -172,6 +184,36 @@
     "path": "packages/components/dist/data-grid/model/csv.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "3 kB"
+  },
+  {
+    "name": "ui-date-picker (incremental, complex)",
+    "path": "packages/components/dist/date-picker/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../calendar/calendar-view.js",
+      "../calendar/calendar-view.styles.js"
+    ],
+    "limit": "8 kB"
+  },
+  {
+    "name": "ui-date-range-picker (incremental, complex)",
+    "path": "packages/components/dist/date-range-picker/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../calendar/calendar-view.js",
+      "../calendar/calendar-view.styles.js",
+      "../date-picker/date-field.js",
+      "../date-picker/date-field.styles.js"
+    ],
+    "limit": "8 kB"
   },
   {
     "name": "ui-details (incremental, simple)",
@@ -365,7 +407,7 @@
     "limit": "1.5 kB"
   },
   {
-    "name": "all components together",
+    "name": "all P0 components together",
     "path": "packages/components/generated/size/all.js",
     "ignore": [
       "./column-menu.js",

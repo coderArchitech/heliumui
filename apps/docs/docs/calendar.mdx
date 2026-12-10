@@ -1,0 +1,70 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/calendar/calendar.stories';
+
+<Meta of={Stories} />
+
+# Calendar <StatusBadge tag="ui-calendar" /> <SizeBadge tag="ui-calendar" />
+
+A month grid for picking one day, with previous and next month buttons.
+
+## Overview
+
+Use `ui-calendar` when the calendar itself is the interface: a booking page, a schedule, a sidebar that filters by day. For a form field, use `ui-date-picker` (typed entry plus this grid in a popover) or `ui-date-range-picker`.
+
+- `import '@heliumui/ui/calendar'` defines `ui-calendar`.
+- Dates are ISO 8601 strings (`2026-11-26`) in and out: `value`, `min`, `max`. Internally they are plain `{ year, month, day }` dates, so time zones never shift a day.
+- The grid opens on the selected day, else today. Six weeks are always shown, so the height does not change between months.
+- `ui-change` (cancelable, `detail.value`) fires when the user picks a different day. Setting `value` from code fires nothing.
+- `min` and `max` limit what can be picked and where the keys go; `isDateDisabled(iso)` (a property) marks other days the user cannot pick, such as weekends or holidays.
+- Month and weekday names, digits and the first day of the week come from `Intl` and the nearest `lang`; `first-day-of-week` (0 Sunday to 6 Saturday) overrides the week start.
+- `disabled` turns the whole calendar off; `readonly` lets people move through it without picking.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Limits} />
+
+<Canvas of={Stories.Localized} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.Readonly} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-calendar" />
+
+Bind `value` and listen to `ui-change`: React `onUiChange` on `Calendar`, Angular `(uiChange)`, Vue `@ui-change`. `isDateDisabled` is a function, so pass it as a property (`.isDateDisabled` in Lit and plain HTML, `:is-date-disabled.prop` in Vue).
+
+## API
+
+<ApiTables tag="ui-calendar" />
+
+## Accessibility
+
+- **Roles:** each month is a `grid` (a native `<table>`) named by its month title; weekday column headers carry the full weekday name (`abbr`). Each day is a `gridcell` named by its full date ("Thursday, November 26, 2026"), with `aria-selected="true"` on the selected day, `aria-current="date"` on today and `aria-disabled="true"` on days that cannot be picked. With `label`, the calendar is a named `group`.
+- **Focus:** one day is in the tab order (APG grid). Tab moves from the previous and next month buttons (named "Previous month" and "Next month", translation keys `previousMonth`, `nextMonth`) to that day. Unavailable days stay focusable, so the keys never skip silently. Focus moves only on a key press in the grid or `focus()`; a re-render never takes focus from another control.
+- **Keyboard:** <KeyboardTable tag="ui-calendar" />
+- **Screen readers:** the month title is a polite live region, so the new month is announced when the buttons change it.
+
+## Do and don't
+
+- **Do** set `min` and `max` when only some dates make sense, rather than only validating afterwards.
+- **Do** explain why days are unavailable next to the calendar.
+- **Don't** use a calendar for dates far from today, such as a birth date: a typed field (`ui-date-picker`) is faster.
+- **Don't** rely on colour alone: unavailable days are also struck through and announced.
+
+## Related components
+
+- `ui-date-picker`: a form field with typed entry and this grid in a popover.
+- `ui-date-range-picker`: start and end dates in a two-month view.
+
+## Changelog
+
+Added in 0.1.0 (experimental): APG date grid, `min`, `max`, `isDateDisabled`, locale names and week start, `first-day-of-week`, RTL, cancelable `ui-change`.

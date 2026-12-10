@@ -5,5 +5,6 @@
     <li><a href="/scenarios/settings-form">Settings form</a></li>
     <li><a href="/scenarios/overlays">Overlays</a></li>
     <li><a href="/scenarios/data-grid">Data grid</a></li>
+    <li><a href="/scenarios/date-form">Date form</a></li>
   </ul>
 </template>

@@ -214,6 +214,48 @@
       "references": []
     },
     {
+      "name": "ui-calendar",
+      "description": "A month grid for picking one day, with previous and next month buttons. Dates are ISO 8601\nstrings; month and weekday names, digits and the first day of the week follow the locale.\nFor a form field with typed entry, use `ui-date-picker`.\n---\n\n\n### **Events:**\n - **ui-change** - The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code.\n\n### **Methods:**\n - **focus(): _void_** - Focuses the tabbable day (after the next update).\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-calendar-day-size** - Size of a day cell, at least 24px. Defaults to `--ui-control-height-sm`. _(default: undefined)_\n- **--ui-calendar-day-radius** - Corner radius of a day. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-calendar-selected-bg** - Background of the selected day (text uses `--ui-color-action-primary-fg`). Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n- **--ui-calendar-range-bg** - Background of days inside a range (text uses `--ui-color-selection-fg`). Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The label above the grid. Not rendered when there is none.\n- **header** - The row with the month title and the previous and next month buttons.\n- **body** - The day grid (role `grid`).",
+      "attributes": [
+        {
+          "name": "value",
+          "description": "The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event.",
+          "values": []
+        },
+        {
+          "name": "min",
+          "description": "The earliest day the user can pick and the keys can reach, as an ISO 8601 date.",
+          "values": []
+        },
+        {
+          "name": "max",
+          "description": "The latest day the user can pick and the keys can reach, as an ISO 8601 date.",
+          "values": []
+        },
+        {
+          "name": "first-day-of-week",
+          "description": "First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say).",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "Accessible name of the calendar, shown above it. The month title names each grid.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Nothing can be focused or picked.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "Days can be focused but not picked.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-card",
       "description": "A surface that groups related content: optional media at the top, a header, a body and a\nfooter. Empty sections are not rendered.\n\nWith `href` the whole card is a link (the \"block link\" pattern): the header content\nbecomes a native link that names it, and a click anywhere on the card follows the link.\nPut other controls in the footer, which stays clickable on its own.\n---\n\n\n### **Slots:**\n - _default_ - The body content.\n- **media** - An image or video shown edge to edge at the top.\n- **header** - The title, usually a heading. Names the link of a card with `href`.\n- **footer** - Actions and meta information at the bottom. Stays clickable in a card with `href`.\n\n### **CSS Properties:**\n - **--ui-card-bg** - Background. Defaults to `--ui-color-surface-raised`. _(default: undefined)_\n- **--ui-card-border-color** - Border colour. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-card-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n- **--ui-card-padding** - Space inside each section. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n- **--ui-card-shadow** - Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover. _(default: undefined)_\n\n### **CSS Parts:**\n - **header** - Wrapper around the header. Hidden when empty.\n- **body** - Wrapper around the body. Hidden when empty.\n- **footer** - Wrapper around the footer. Hidden when empty.\n- **control** - The native link of a card with `href`, around the header content.",
       "attributes": [
@@ -379,6 +421,170 @@
               "name": "multiple"
             }
           ]
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-date-picker",
+      "description": "A date field: type a date in the locale's order (`11/26/2026`, `26.11.2026`) or pick it from\na calendar that opens below the field. The value is an ISO 8601 date (`2026-11-26`),\nsubmitted under `name`.\n---\n\n\n### **Events:**\n - **input** - Fires when the user changes the value: a typed date is read (Enter or leaving the field) or a day is picked. Not fired when `value` is set from code.\n- **change** - Fires with `input`, when the user commits a different value. Not fired when `value` is set from code.\n- **ui-open** - The user opened the calendar.\n- **ui-close** - The calendar closed after a user action. `detail.source` is `select` (a day was picked), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.\n\n### **Methods:**\n \n\n\n- **show(): _void_** - Opens the calendar. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the calendar. Fires no event.\n\n\n\n\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-date-picker-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-date-picker-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-date-picker-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-date-picker-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-calendar-day-size** - Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`. _(default: undefined)_\n- **--ui-calendar-selected-bg** - Background of the chosen day. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around the text input and the calendar button.\n- **control** - The native text `<input>`.\n- **icon** - The calendar glyph in the button that opens the calendar.\n- **panel** - The calendar popover (role `dialog`), in the top layer.\n- **header** - The month title row with the previous and next month buttons.\n- **body** - The day grid (role `grid`).\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Visible label. Every date field needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the field. The `hint` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "placeholder",
+          "description": "Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "Control size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "description": "The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked.",
+          "values": []
+        },
+        {
+          "name": "max",
+          "description": "The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked.",
+          "values": []
+        },
+        {
+          "name": "first-day-of-week",
+          "description": "First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's.",
+          "values": []
+        },
+        {
+          "name": "open",
+          "description": "Whether the calendar is open. Setting it from code opens or closes it without moving\nfocus or firing `ui-open`/`ui-close`.",
+          "values": []
+        },
+        {
+          "name": "name",
+          "description": "Form field name. The value is submitted under it.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "The control must have a value to submit.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "The value cannot be edited. Read-only controls are not validated.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-date-range-picker",
+      "description": "A date range field: type two dates in the locale's order (`11/26/2026 – 12/3/2026`) or pick\nthem in a two-month calendar, or choose a preset. The value is an ISO 8601 interval\n(`2026-11-26/2026-12-03`); a form receives the two days as `<name>-start` and `<name>-end`.\n---\n\n\n### **Events:**\n - **input** - Fires when the user changes the value: a typed range is read (Enter or leaving the field), the second day is picked or a preset is chosen. Not fired when `value` is set from code.\n- **change** - Fires with `input`, when the user commits a different value. Not fired when `value` is set from code.\n- **ui-open** - The user opened the calendar.\n- **ui-close** - The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.\n\n### **Methods:**\n \n\n\n\n\n- **show(): _void_** - Opens the calendar. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the calendar. Fires no event.\n\n\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-date-picker-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-date-picker-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-date-picker-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-date-picker-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-calendar-day-size** - Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`. _(default: undefined)_\n- **--ui-calendar-selected-bg** - Background of the first and last days. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n- **--ui-calendar-range-bg** - Background of the days between them and of the hover preview. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around the text input and the calendar button.\n- **control** - The native text `<input>`.\n- **icon** - The calendar glyph in the button that opens the calendar.\n- **panel** - The calendar popover (role `dialog`), in the top layer.\n- **presets** - The group of preset buttons. Not rendered without presets.\n- **preset** - A preset button.\n- **header** - A month title row, with the previous or next month button.\n- **body** - A month's day grid (role `grid`).\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Visible label. Every date field needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the field. The `hint` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "placeholder",
+          "description": "Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "Control size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "min",
+          "description": "The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked.",
+          "values": []
+        },
+        {
+          "name": "max",
+          "description": "The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked.",
+          "values": []
+        },
+        {
+          "name": "first-day-of-week",
+          "description": "First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's.",
+          "values": []
+        },
+        {
+          "name": "open",
+          "description": "Whether the calendar is open. Setting it from code opens or closes it without moving\nfocus or firing `ui-open`/`ui-close`.",
+          "values": []
+        },
+        {
+          "name": "name",
+          "description": "Form field name. The value is submitted under it.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "The control must have a value to submit.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "The value cannot be edited. Read-only controls are not validated.",
+          "values": []
         }
       ],
       "references": []

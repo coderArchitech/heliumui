@@ -22,6 +22,12 @@ export interface Translation {
   characterCount: (count: number, max: number) => string;
   close: string;
   clearEntry: string;
+  /** Accessible name of the button that opens a date field's calendar, and of the calendar (`ui-date-picker`). */
+  chooseDate: string;
+  /** Error of a date field whose text is not a date (`ui-date-picker`, `ui-date-range-picker`). */
+  invalidDate: string;
+  /** Error of a date `isDateDisabled` rejects (`ui-date-picker`, `ui-date-range-picker`). */
+  dateUnavailable: string;
   /** Accessible name of a page button (`ui-pagination`): "Page 3". */
   goToPage: (page: string) => string;
   /** Items shown on this page, from a total (`ui-pagination`): "21–30 of 248". */
@@ -30,6 +36,8 @@ export interface Translation {
   nextMonth: string;
   nextPage: string;
   opensInNewTab: string;
+  /** Accessible name of the preset ranges next to the calendar (`ui-date-range-picker`). */
+  presets: string;
   /** Accessible name of the pagination landmark (`ui-pagination`). */
   pagination: string;
   previousMonth: string;
@@ -93,12 +101,16 @@ export const en: Translation = {
   characterCount: (count, max) => `${count} of ${max} characters`,
   close: 'Close',
   clearEntry: 'Clear entry',
+  chooseDate: 'Choose date',
+  invalidDate: 'Enter a valid date.',
+  dateUnavailable: 'This date is not available.',
   goToPage: (page) => `Page ${page}`,
   itemRange: (start, end, total) => `${start}–${end} of ${total}`,
   loading: 'Loading',
   nextMonth: 'Next month',
   nextPage: 'Next page',
   opensInNewTab: 'opens in a new tab',
+  presets: 'Presets',
   pagination: 'Pagination',
   previousMonth: 'Previous month',
   previousPage: 'Previous page',
@@ -164,8 +176,15 @@ export function getTranslation(lang: string): Translation {
 
 const formatters = new Map<string, unknown>();
 
-/** Returns a cached `Intl` formatter for the constructor, locale and options. */
-function cached<T>(
+/**
+ * Returns a cached `Intl` formatter for the constructor, locale and options. Shared with
+ * `@heliumui/core/date`, so a page creates each formatter once.
+ *
+ * @param Ctor - An `Intl` formatter constructor, for example `Intl.DateTimeFormat`.
+ * @param locale - A BCP 47 language tag.
+ * @param options - The constructor's options.
+ */
+export function cached<T>(
   Ctor: new (locale: string, options?: object) => T,
   locale: string,
   options?: object,

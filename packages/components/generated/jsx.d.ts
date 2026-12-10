@@ -4,6 +4,11 @@ import type { accordionKeyboard, UiAccordion } from '../dist/accordion/accordion
 import type { alertKeyboard, UiAlert } from '../dist/alert/alert.js';
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
+import type {
+  calendarKeyboard,
+  UiCalendar,
+  CalendarChangeDetail,
+} from '../dist/calendar/calendar.js';
 import type { UiCard } from '../dist/card/card.js';
 import type {
   checkboxGroupKeyboard,
@@ -36,6 +41,11 @@ import type {
   DataGridColumnMoveDetail,
   DataGridViewportChangeDetail,
 } from '../dist/data-grid/data-grid.js';
+import type { datePickerKeyboard, UiDatePicker } from '../dist/date-picker/date-picker.js';
+import type {
+  dateRangePickerKeyboard,
+  UiDateRangePicker,
+} from '../dist/date-range-picker/date-range-picker.js';
 import type { UiDetails } from '../dist/details/details.js';
 import type { OverlayCloseDetail, dialogKeyboard, UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
@@ -292,6 +302,60 @@ screen-reader users keep their place. */
   'prop:href'?: UiButton['href'] | undefined;
   /** Where to open `href`. `_blank` adds `rel="noopener noreferrer"`. */
   'prop:target'?: UiButton['target'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiCalendarProps = {
+  /** The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event. */
+  value?: UiCalendar['value'] | undefined;
+  /** The earliest day the user can pick and the keys can reach, as an ISO 8601 date. */
+  min?: UiCalendar['min'] | undefined;
+  /** The latest day the user can pick and the keys can reach, as an ISO 8601 date. */
+  max?: UiCalendar['max'] | undefined;
+  /** First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say). */
+  'first-day-of-week'?: UiCalendar['firstDayOfWeek'] | undefined;
+  /** First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say). */
+  firstDayOfWeek?: UiCalendar['firstDayOfWeek'] | undefined;
+  /** Accessible name of the calendar, shown above it. The month title names each grid. */
+  label?: UiCalendar['label'] | undefined;
+  /** Nothing can be focused or picked. */
+  disabled?: UiCalendar['disabled'] | undefined;
+  /** Days can be focused but not picked. */
+  readonly?: UiCalendar['readonly'] | undefined;
+  /** Returns `true` for days the user cannot pick, for example weekends or holidays. Called with
+an ISO 8601 date. Such days can still be focused and are announced as unavailable. */
+  isDateDisabled?: UiCalendar['isDateDisabled'] | undefined;
+
+  /** The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code. */
+  'onui-change'?: ((e: CustomEvent<CalendarChangeDetail>) => void) | undefined;
+};
+
+export type UiCalendarSolidJsProps = {
+  /** The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event. */
+  'prop:value'?: UiCalendar['value'] | undefined;
+  /** The earliest day the user can pick and the keys can reach, as an ISO 8601 date. */
+  'prop:min'?: UiCalendar['min'] | undefined;
+  /** The latest day the user can pick and the keys can reach, as an ISO 8601 date. */
+  'prop:max'?: UiCalendar['max'] | undefined;
+  /** First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say). */
+  'attr:first-day-of-week'?: UiCalendar['firstDayOfWeek'] | undefined;
+  /** First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say). */
+  'prop:firstDayOfWeek'?: UiCalendar['firstDayOfWeek'] | undefined;
+  /** Accessible name of the calendar, shown above it. The month title names each grid. */
+  'prop:label'?: UiCalendar['label'] | undefined;
+  /** Nothing can be focused or picked. */
+  'prop:disabled'?: UiCalendar['disabled'] | undefined;
+  /** Days can be focused but not picked. */
+  'prop:readonly'?: UiCalendar['readonly'] | undefined;
+  /** Returns `true` for days the user cannot pick, for example weekends or holidays. Called with
+an ISO 8601 date. Such days can still be focused and are announced as unavailable. */
+  'prop:isDateDisabled'?: UiCalendar['isDateDisabled'] | undefined;
+  /** The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code. */
+  'on:ui-change'?: ((e: CustomEvent<CalendarChangeDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -557,6 +621,202 @@ are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. */
   'on:ui-column-move'?: ((e: CustomEvent<DataGridColumnMoveDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
   'on:ui-viewport-change'?: ((e: CustomEvent<DataGridViewportChangeDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiDatePickerProps = {
+  /** Visible label. Every date field needs one, from this attribute or the `label` slot. */
+  label?: UiDatePicker['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  hint?: UiDatePicker['hint'] | undefined;
+  /** Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`. */
+  placeholder?: UiDatePicker['placeholder'] | undefined;
+  /** Control size. */
+  size?: UiDatePicker['size'] | undefined;
+  /** The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked. */
+  min?: UiDatePicker['min'] | undefined;
+  /** The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked. */
+  max?: UiDatePicker['max'] | undefined;
+  /** First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's. */
+  'first-day-of-week'?: UiDatePicker['firstDayOfWeek'] | undefined;
+  /** First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's. */
+  firstDayOfWeek?: UiDatePicker['firstDayOfWeek'] | undefined;
+  /** Whether the calendar is open. Setting it from code opens or closes it without moving
+focus or firing `ui-open`/`ui-close`. */
+  open?: UiDatePicker['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiDatePicker['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiDatePicker['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiDatePicker['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiDatePicker['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiDatePicker['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiDatePicker['readonly'] | undefined;
+  /** Returns `true` for dates that cannot be chosen, for example weekends or holidays. Called
+with an ISO 8601 date. Such dates cannot be picked in the calendar and are invalid when typed. */
+  isDateDisabled?: UiDatePicker['isDateDisabled'] | undefined;
+
+  /** Fires when the user changes the value: a typed date is read (Enter or leaving the field) or a day is picked. Not fired when `value` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires with `input`, when the user commits a different value. Not fired when `value` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+  /** The user opened the calendar. */
+  'onui-open'?: ((e: Event) => void) | undefined;
+  /** The calendar closed after a user action. `detail.source` is `select` (a day was picked), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
+  'onui-close'?: ((e: Event) => void) | undefined;
+};
+
+export type UiDatePickerSolidJsProps = {
+  /** Visible label. Every date field needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiDatePicker['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  'prop:hint'?: UiDatePicker['hint'] | undefined;
+  /** Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`. */
+  'prop:placeholder'?: UiDatePicker['placeholder'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiDatePicker['size'] | undefined;
+  /** The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked. */
+  'prop:min'?: UiDatePicker['min'] | undefined;
+  /** The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked. */
+  'prop:max'?: UiDatePicker['max'] | undefined;
+  /** First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's. */
+  'attr:first-day-of-week'?: UiDatePicker['firstDayOfWeek'] | undefined;
+  /** First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's. */
+  'prop:firstDayOfWeek'?: UiDatePicker['firstDayOfWeek'] | undefined;
+  /** Whether the calendar is open. Setting it from code opens or closes it without moving
+focus or firing `ui-open`/`ui-close`. */
+  'prop:open'?: UiDatePicker['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiDatePicker['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiDatePicker['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiDatePicker['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiDatePicker['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiDatePicker['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiDatePicker['readonly'] | undefined;
+  /** Returns `true` for dates that cannot be chosen, for example weekends or holidays. Called
+with an ISO 8601 date. Such dates cannot be picked in the calendar and are invalid when typed. */
+  'prop:isDateDisabled'?: UiDatePicker['isDateDisabled'] | undefined;
+  /** Fires when the user changes the value: a typed date is read (Enter or leaving the field) or a day is picked. Not fired when `value` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires with `input`, when the user commits a different value. Not fired when `value` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
+  /** The user opened the calendar. */
+  'on:ui-open'?: ((e: Event) => void) | undefined;
+  /** The calendar closed after a user action. `detail.source` is `select` (a day was picked), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
+  'on:ui-close'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiDateRangePickerProps = {
+  /** Visible label. Every date field needs one, from this attribute or the `label` slot. */
+  label?: UiDateRangePicker['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  hint?: UiDateRangePicker['hint'] | undefined;
+  /** Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`. */
+  placeholder?: UiDateRangePicker['placeholder'] | undefined;
+  /** Control size. */
+  size?: UiDateRangePicker['size'] | undefined;
+  /** The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked. */
+  min?: UiDateRangePicker['min'] | undefined;
+  /** The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked. */
+  max?: UiDateRangePicker['max'] | undefined;
+  /** First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's. */
+  'first-day-of-week'?: UiDateRangePicker['firstDayOfWeek'] | undefined;
+  /** First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's. */
+  firstDayOfWeek?: UiDateRangePicker['firstDayOfWeek'] | undefined;
+  /** Whether the calendar is open. Setting it from code opens or closes it without moving
+focus or firing `ui-open`/`ui-close`. */
+  open?: UiDateRangePicker['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiDateRangePicker['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiDateRangePicker['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiDateRangePicker['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiDateRangePicker['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiDateRangePicker['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiDateRangePicker['readonly'] | undefined;
+  /** Ready-made ranges shown as buttons next to the calendar. Choosing one commits it and closes. */
+  presets?: UiDateRangePicker['presets'] | undefined;
+  /** Returns `true` for dates that cannot be chosen, for example weekends or holidays. Called
+with an ISO 8601 date. Such dates cannot be picked in the calendar and are invalid when typed. */
+  isDateDisabled?: UiDateRangePicker['isDateDisabled'] | undefined;
+
+  /** Fires when the user changes the value: a typed range is read (Enter or leaving the field), the second day is picked or a preset is chosen. Not fired when `value` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires with `input`, when the user commits a different value. Not fired when `value` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+  /** The user opened the calendar. */
+  'onui-open'?: ((e: Event) => void) | undefined;
+  /** The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
+  'onui-close'?: ((e: Event) => void) | undefined;
+};
+
+export type UiDateRangePickerSolidJsProps = {
+  /** Visible label. Every date field needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiDateRangePicker['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  'prop:hint'?: UiDateRangePicker['hint'] | undefined;
+  /** Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`. */
+  'prop:placeholder'?: UiDateRangePicker['placeholder'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiDateRangePicker['size'] | undefined;
+  /** The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked. */
+  'prop:min'?: UiDateRangePicker['min'] | undefined;
+  /** The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked. */
+  'prop:max'?: UiDateRangePicker['max'] | undefined;
+  /** First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's. */
+  'attr:first-day-of-week'?: UiDateRangePicker['firstDayOfWeek'] | undefined;
+  /** First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's. */
+  'prop:firstDayOfWeek'?: UiDateRangePicker['firstDayOfWeek'] | undefined;
+  /** Whether the calendar is open. Setting it from code opens or closes it without moving
+focus or firing `ui-open`/`ui-close`. */
+  'prop:open'?: UiDateRangePicker['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiDateRangePicker['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiDateRangePicker['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiDateRangePicker['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiDateRangePicker['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiDateRangePicker['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiDateRangePicker['readonly'] | undefined;
+  /** Ready-made ranges shown as buttons next to the calendar. Choosing one commits it and closes. */
+  'prop:presets'?: UiDateRangePicker['presets'] | undefined;
+  /** Returns `true` for dates that cannot be chosen, for example weekends or holidays. Called
+with an ISO 8601 date. Such dates cannot be picked in the calendar and are invalid when typed. */
+  'prop:isDateDisabled'?: UiDateRangePicker['isDateDisabled'] | undefined;
+  /** Fires when the user changes the value: a typed range is read (Enter or leaving the field), the second day is picked or a preset is chosen. Not fired when `value` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires with `input`, when the user commits a different value. Not fired when `value` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
+  /** The user opened the calendar. */
+  'on:ui-open'?: ((e: Event) => void) | undefined;
+  /** The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
+  'on:ui-close'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1990,6 +2250,62 @@ export type CustomElements = {
   'ui-button': Partial<UiButtonProps & BaseProps<UiButton> & BaseEvents>;
 
   /**
+   * A month grid for picking one day, with previous and next month buttons. Dates are ISO 8601
+   * strings; month and weekday names, digits and the first day of the week follow the locale.
+   * For a form field with typed entry, use `ui-date-picker`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event.
+   * - `min`: The earliest day the user can pick and the keys can reach, as an ISO 8601 date.
+   * - `max`: The latest day the user can pick and the keys can reach, as an ISO 8601 date.
+   * - `first-day-of-week`/`firstDayOfWeek`: First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say).
+   * - `label`: Accessible name of the calendar, shown above it. The month title names each grid.
+   * - `disabled`: Nothing can be focused or picked.
+   * - `readonly`: Days can be focused but not picked.
+   * - `isDateDisabled`: Returns `true` for days the user cannot pick, for example weekends or holidays. Called with
+   * an ISO 8601 date. Such days can still be focused and are announced as unavailable. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-change`: The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus() => void`: Focuses the tabbable day (after the next update).
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-calendar-day-size`: Size of a day cell, at least 24px. Defaults to `--ui-control-height-sm`. (default: `undefined`)
+   * - `--ui-calendar-day-radius`: Corner radius of a day. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-calendar-selected-bg`: Background of the selected day (text uses `--ui-color-action-primary-fg`). Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   * - `--ui-calendar-range-bg`: Background of days inside a range (text uses `--ui-color-selection-fg`). Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The label above the grid. Not rendered when there is none.
+   * - `header`: The row with the month title and the previous and next month buttons.
+   * - `body`: The day grid (role `grid`).
+   */
+  'ui-calendar': Partial<UiCalendarProps & BaseProps<UiCalendar> & BaseEvents>;
+
+  /**
    * A surface that groups related content: optional media at the top, a header, a body and a
    * footer. Empty sections are not rendered.
    *
@@ -2262,6 +2578,198 @@ export type CustomElements = {
    * - `header`: The header row group, sticky at the top.
    */
   'ui-data-grid': Partial<UiDataGridProps & BaseProps<UiDataGrid> & BaseEvents>;
+
+  /**
+   * A date field: type a date in the locale's order (`11/26/2026`, `26.11.2026`) or pick it from
+   * a calendar that opens below the field. The value is an ISO 8601 date (`2026-11-26`),
+   * submitted under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every date field needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`.
+   * - `size`: Control size.
+   * - `min`: The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked.
+   * - `max`: The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked.
+   * - `first-day-of-week`/`firstDayOfWeek`: First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's.
+   * - `open`: Whether the calendar is open. Setting it from code opens or closes it without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `isDateDisabled`: Returns `true` for dates that cannot be chosen, for example weekends or holidays. Called
+   * with an ISO 8601 date. Such dates cannot be picked in the calendar and are invalid when typed. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user changes the value: a typed date is read (Enter or leaving the field) or a day is picked. Not fired when `value` is set from code.
+   * - `change`: Fires with `input`, when the user commits a different value. Not fired when `value` is set from code.
+   * - `ui-open`: The user opened the calendar.
+   * - `ui-close`: The calendar closed after a user action. `detail.source` is `select` (a day was picked), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the calendar. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the calendar. Fires no event.
+   * - `formResetCallback() => void`: undefined
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-date-picker-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-date-picker-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-date-picker-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-date-picker-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-calendar-day-size`: Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`. (default: `undefined`)
+   * - `--ui-calendar-selected-bg`: Background of the chosen day. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around the text input and the calendar button.
+   * - `control`: The native text `<input>`.
+   * - `icon`: The calendar glyph in the button that opens the calendar.
+   * - `panel`: The calendar popover (role `dialog`), in the top layer.
+   * - `header`: The month title row with the previous and next month buttons.
+   * - `body`: The day grid (role `grid`).
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The calendar is open.
+   * - `user-invalid`: The value is invalid (required and empty, not a date, out of range or unavailable) and the user has left the field or tried to submit.
+   */
+  'ui-date-picker': Partial<UiDatePickerProps & BaseProps<UiDatePicker> & BaseEvents>;
+
+  /**
+   * A date range field: type two dates in the locale's order (`11/26/2026 – 12/3/2026`) or pick
+   * them in a two-month calendar, or choose a preset. The value is an ISO 8601 interval
+   * (`2026-11-26/2026-12-03`); a form receives the two days as `<name>-start` and `<name>-end`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every date field needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`.
+   * - `size`: Control size.
+   * - `min`: The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked.
+   * - `max`: The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked.
+   * - `first-day-of-week`/`firstDayOfWeek`: First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's.
+   * - `open`: Whether the calendar is open. Setting it from code opens or closes it without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `presets`: Ready-made ranges shown as buttons next to the calendar. Choosing one commits it and closes. (property only)
+   * - `start`: The first day of the range, as an ISO 8601 date, or `''`. (property only) (readonly)
+   * - `end`: The last day of the range, as an ISO 8601 date, or `''`. (property only) (readonly)
+   * - `isDateDisabled`: Returns `true` for dates that cannot be chosen, for example weekends or holidays. Called
+   * with an ISO 8601 date. Such dates cannot be picked in the calendar and are invalid when typed. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user changes the value: a typed range is read (Enter or leaving the field), the second day is picked or a preset is chosen. Not fired when `value` is set from code.
+   * - `change`: Fires with `input`, when the user commits a different value. Not fired when `value` is set from code.
+   * - `ui-open`: The user opened the calendar.
+   * - `ui-close`: The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the calendar. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the calendar. Fires no event.
+   * - `formResetCallback() => void`: undefined
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-date-picker-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-date-picker-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-date-picker-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-date-picker-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-calendar-day-size`: Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`. (default: `undefined`)
+   * - `--ui-calendar-selected-bg`: Background of the first and last days. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   * - `--ui-calendar-range-bg`: Background of the days between them and of the hover preview. Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around the text input and the calendar button.
+   * - `control`: The native text `<input>`.
+   * - `icon`: The calendar glyph in the button that opens the calendar.
+   * - `panel`: The calendar popover (role `dialog`), in the top layer.
+   * - `presets`: The group of preset buttons. Not rendered without presets.
+   * - `preset`: A preset button.
+   * - `header`: A month title row, with the previous or next month button.
+   * - `body`: A month's day grid (role `grid`).
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The calendar is open.
+   * - `user-invalid`: The value is invalid (required and empty, not a range, out of range or unavailable) and the user has left the field or tried to submit.
+   */
+  'ui-date-range-picker': Partial<
+    UiDateRangePickerProps & BaseProps<UiDateRangePicker> & BaseEvents
+  >;
 
   /**
    * A disclosure: a summary line that shows or hides more content below it. Built on the native
@@ -4055,6 +4563,64 @@ export type CustomElementsSolidJs = {
   'ui-button': Partial<UiButtonProps & UiButtonSolidJsProps & BaseProps<UiButton> & BaseEvents>;
 
   /**
+   * A month grid for picking one day, with previous and next month buttons. Dates are ISO 8601
+   * strings; month and weekday names, digits and the first day of the week follow the locale.
+   * For a form field with typed entry, use `ui-date-picker`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event.
+   * - `min`: The earliest day the user can pick and the keys can reach, as an ISO 8601 date.
+   * - `max`: The latest day the user can pick and the keys can reach, as an ISO 8601 date.
+   * - `first-day-of-week`/`firstDayOfWeek`: First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say).
+   * - `label`: Accessible name of the calendar, shown above it. The month title names each grid.
+   * - `disabled`: Nothing can be focused or picked.
+   * - `readonly`: Days can be focused but not picked.
+   * - `isDateDisabled`: Returns `true` for days the user cannot pick, for example weekends or holidays. Called with
+   * an ISO 8601 date. Such days can still be focused and are announced as unavailable. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-change`: The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus() => void`: Focuses the tabbable day (after the next update).
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-calendar-day-size`: Size of a day cell, at least 24px. Defaults to `--ui-control-height-sm`. (default: `undefined`)
+   * - `--ui-calendar-day-radius`: Corner radius of a day. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-calendar-selected-bg`: Background of the selected day (text uses `--ui-color-action-primary-fg`). Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   * - `--ui-calendar-range-bg`: Background of days inside a range (text uses `--ui-color-selection-fg`). Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The label above the grid. Not rendered when there is none.
+   * - `header`: The row with the month title and the previous and next month buttons.
+   * - `body`: The day grid (role `grid`).
+   */
+  'ui-calendar': Partial<
+    UiCalendarProps & UiCalendarSolidJsProps & BaseProps<UiCalendar> & BaseEvents
+  >;
+
+  /**
    * A surface that groups related content: optional media at the top, a header, a body and a
    * footer. Empty sections are not rendered.
    *
@@ -4332,6 +4898,203 @@ export type CustomElementsSolidJs = {
    */
   'ui-data-grid': Partial<
     UiDataGridProps & UiDataGridSolidJsProps & BaseProps<UiDataGrid> & BaseEvents
+  >;
+
+  /**
+   * A date field: type a date in the locale's order (`11/26/2026`, `26.11.2026`) or pick it from
+   * a calendar that opens below the field. The value is an ISO 8601 date (`2026-11-26`),
+   * submitted under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every date field needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`.
+   * - `size`: Control size.
+   * - `min`: The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked.
+   * - `max`: The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked.
+   * - `first-day-of-week`/`firstDayOfWeek`: First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's.
+   * - `open`: Whether the calendar is open. Setting it from code opens or closes it without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `isDateDisabled`: Returns `true` for dates that cannot be chosen, for example weekends or holidays. Called
+   * with an ISO 8601 date. Such dates cannot be picked in the calendar and are invalid when typed. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user changes the value: a typed date is read (Enter or leaving the field) or a day is picked. Not fired when `value` is set from code.
+   * - `change`: Fires with `input`, when the user commits a different value. Not fired when `value` is set from code.
+   * - `ui-open`: The user opened the calendar.
+   * - `ui-close`: The calendar closed after a user action. `detail.source` is `select` (a day was picked), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the calendar. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the calendar. Fires no event.
+   * - `formResetCallback() => void`: undefined
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-date-picker-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-date-picker-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-date-picker-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-date-picker-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-calendar-day-size`: Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`. (default: `undefined`)
+   * - `--ui-calendar-selected-bg`: Background of the chosen day. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around the text input and the calendar button.
+   * - `control`: The native text `<input>`.
+   * - `icon`: The calendar glyph in the button that opens the calendar.
+   * - `panel`: The calendar popover (role `dialog`), in the top layer.
+   * - `header`: The month title row with the previous and next month buttons.
+   * - `body`: The day grid (role `grid`).
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The calendar is open.
+   * - `user-invalid`: The value is invalid (required and empty, not a date, out of range or unavailable) and the user has left the field or tried to submit.
+   */
+  'ui-date-picker': Partial<
+    UiDatePickerProps & UiDatePickerSolidJsProps & BaseProps<UiDatePicker> & BaseEvents
+  >;
+
+  /**
+   * A date range field: type two dates in the locale's order (`11/26/2026 – 12/3/2026`) or pick
+   * them in a two-month calendar, or choose a preset. The value is an ISO 8601 interval
+   * (`2026-11-26/2026-12-03`); a form receives the two days as `<name>-start` and `<name>-end`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every date field needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`.
+   * - `size`: Control size.
+   * - `min`: The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked.
+   * - `max`: The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked.
+   * - `first-day-of-week`/`firstDayOfWeek`: First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's.
+   * - `open`: Whether the calendar is open. Setting it from code opens or closes it without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `presets`: Ready-made ranges shown as buttons next to the calendar. Choosing one commits it and closes. (property only)
+   * - `start`: The first day of the range, as an ISO 8601 date, or `''`. (property only) (readonly)
+   * - `end`: The last day of the range, as an ISO 8601 date, or `''`. (property only) (readonly)
+   * - `isDateDisabled`: Returns `true` for dates that cannot be chosen, for example weekends or holidays. Called
+   * with an ISO 8601 date. Such dates cannot be picked in the calendar and are invalid when typed. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user changes the value: a typed range is read (Enter or leaving the field), the second day is picked or a preset is chosen. Not fired when `value` is set from code.
+   * - `change`: Fires with `input`, when the user commits a different value. Not fired when `value` is set from code.
+   * - `ui-open`: The user opened the calendar.
+   * - `ui-close`: The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the calendar. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the calendar. Fires no event.
+   * - `formResetCallback() => void`: undefined
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-date-picker-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-date-picker-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-date-picker-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-date-picker-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-calendar-day-size`: Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`. (default: `undefined`)
+   * - `--ui-calendar-selected-bg`: Background of the first and last days. Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   * - `--ui-calendar-range-bg`: Background of the days between them and of the hover preview. Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around the text input and the calendar button.
+   * - `control`: The native text `<input>`.
+   * - `icon`: The calendar glyph in the button that opens the calendar.
+   * - `panel`: The calendar popover (role `dialog`), in the top layer.
+   * - `presets`: The group of preset buttons. Not rendered without presets.
+   * - `preset`: A preset button.
+   * - `header`: A month title row, with the previous or next month button.
+   * - `body`: A month's day grid (role `grid`).
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The calendar is open.
+   * - `user-invalid`: The value is invalid (required and empty, not a range, out of range or unavailable) and the user has left the field or tried to submit.
+   */
+  'ui-date-range-picker': Partial<
+    UiDateRangePickerProps &
+      UiDateRangePickerSolidJsProps &
+      BaseProps<UiDateRangePicker> &
+      BaseEvents
   >;
 
   /**
@@ -6018,6 +6781,14 @@ export type CustomCssProperties = {
   '--ui-button-danger-bg'?: string | undefined;
   /** Danger text colour. Defaults to `--ui-color-action-danger-fg`. */
   '--ui-button-danger-fg'?: string | undefined;
+  /** Size of a day cell, at least 24px. Defaults to `--ui-control-height-sm`. */
+  '--ui-calendar-day-size'?: string | undefined;
+  /** Corner radius of a day. Defaults to `--ui-radius-control`. */
+  '--ui-calendar-day-radius'?: string | undefined;
+  /** Background of the selected day (text uses `--ui-color-action-primary-fg`). Defaults to `--ui-color-action-primary-bg`. */
+  '--ui-calendar-selected-bg'?: string | undefined;
+  /** Background of days inside a range (text uses `--ui-color-selection-fg`). Defaults to `--ui-color-selection-bg`. */
+  '--ui-calendar-range-bg'?: string | undefined;
   /** Background. Defaults to `--ui-color-surface-raised`. */
   '--ui-card-bg'?: string | undefined;
   /** Border colour. Defaults to `--ui-color-border-subtle`. */
@@ -6044,6 +6815,14 @@ export type CustomCssProperties = {
   '--ui-data-grid-row-selected-bg'?: string | undefined;
   /** Text colour of selected rows. Defaults to `--ui-color-selection-fg`. */
   '--ui-data-grid-row-selected-color'?: string | undefined;
+  /** Corner radius of the field. Defaults to `--ui-radius-control`. */
+  '--ui-date-picker-radius'?: string | undefined;
+  /** Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. */
+  '--ui-date-picker-height'?: string | undefined;
+  /** Field background. Defaults to `--ui-color-control-bg`. */
+  '--ui-date-picker-bg'?: string | undefined;
+  /** Field border colour. Defaults to `--ui-color-border-default`. */
+  '--ui-date-picker-border-color'?: string | undefined;
   /** Space inside the summary and the content. Defaults to `--ui-space-3`. */
   '--ui-details-padding'?: string | undefined;
   /** Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. */

@@ -386,14 +386,17 @@ export function coreModules(packageDir: string): string[] {
 /** `@heliumui/core/overlay` → `core-overlay`. */
 const controllerStem = (spec: string) => spec.replace(/^@heliumui\//, '').replace(/\//g, '-');
 
+/** A directory counts as P0 when one of its elements is P0 (no `@priority`, or `P0`). */
+const isP0 = (list: ComponentInfo[]) => list.some((c) => (c.declaration.priority ?? 'P0') === 'P0');
+
 export function sizeAllModule(components: ComponentInfo[]): string {
-  const dirs = [...entryPointsOf(components).keys()];
+  const dirs = [...entryPointsOf(components)].filter(([, list]) => isP0(list)).map(([dir]) => dir);
   // Built without a literal `import '…'` so check-deps does not read it as an import of this file.
   const imports = dirs
     .map((dir) => ['import', `'../../dist/${dir}/define.js';`].join(' '))
     .join('\n');
   return (
-    `${comment('js')}// size-limit entry: every component plus the runtime (TDD §25).\n` +
+    `${comment('js')}// size-limit entry: every P0 component plus the shared runtime (TDD §25).\n` +
     `export * from './shared.js';\n${imports ? `${imports}\n` : ''}`
   );
 }
@@ -426,7 +429,7 @@ export function sizeLimitEntries(
   entries.push({
     name: 'shared runtime (lit + all core used by components)',
     path: posix.join(packagePath, 'generated/size/shared.js'),
-    limit: options.shared ?? '12 kB',
+    limit: options.shared ?? '13 kB',
   });
   for (const [dir, list] of entryPointsOf(components)) {
     const tier = list
@@ -451,7 +454,7 @@ export function sizeLimitEntries(
   }
   const allLazy = [...new Set([...lazy.values()].flatMap((set) => [...set]))].sort();
   entries.push({
-    name: 'all components together',
+    name: 'all P0 components together',
     path: posix.join(packagePath, 'generated/size/all.js'),
     ...(allLazy.length > 0 ? { ignore: allLazy } : {}),
     limit: options.all ?? '45 kB',

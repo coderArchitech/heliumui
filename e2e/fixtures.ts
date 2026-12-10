@@ -1,6 +1,7 @@
 /**
  * Shared test fixture: fails a test on any console error or uncaught page error (hydration
- * mismatches, CSP violations, Lit errors), and opens the pilot form and settings form scenarios.
+ * mismatches, CSP violations, Lit errors), and opens the pilot form, settings form and date form
+ * scenarios.
  */
 import { expect, test as base } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
@@ -45,10 +46,33 @@ export interface SettingsForm {
   ) => Locator;
 }
 
+export interface DateForm {
+  page: Page;
+  /** The date picker's text input. */
+  start: Locator;
+  /** The button that opens the calendar. */
+  toggle: Locator;
+  /** The calendar popup. */
+  dialog: Locator;
+  /** A day in the open calendar, by its full accessible name (`Thursday, November 26, 2026`). */
+  day: (name: string) => Locator;
+  /** The range picker's text input, calendar button and popup. */
+  stay: Locator;
+  stayToggle: Locator;
+  stayDialog: Locator;
+  /** A day in the range picker's open calendar, by its full accessible name. */
+  stayDay: (name: string) => Locator;
+  submit: Locator;
+  reset: Locator;
+  fill: Locator;
+  out: (id: 'start-value' | 'stay-value' | 'event-log' | 'form-result') => Locator;
+}
+
 export const test = base.extend<{
   consoleErrors: string[];
   pilot: PilotForm;
   settings: SettingsForm;
+  dates: DateForm;
 }>({
   consoleErrors: [
     async ({ page }, use) => {
@@ -100,5 +124,31 @@ export const test = base.extend<{
     await expect(settings.alerts).toBeChecked();
     await expect(page.getByTestId('framework')).toBeVisible();
     await use(settings);
+  },
+  dates: async ({ page }, use) => {
+    await page.goto('/scenarios/date-form');
+    // Both pickers name their button and popup "Choose date": scope by element.
+    const single = page.locator('ui-date-picker');
+    const range = page.locator('ui-date-range-picker');
+    const dialog = single.getByRole('dialog', { name: 'Choose date' });
+    const stayDialog = range.getByRole('dialog', { name: 'Choose date' });
+    const dates: DateForm = {
+      page,
+      start: page.getByRole('textbox', { name: 'Start date' }),
+      toggle: single.getByRole('button', { name: 'Choose date' }),
+      dialog,
+      day: (name) => dialog.getByRole('gridcell', { name, exact: true }),
+      stay: page.getByRole('textbox', { name: 'Stay' }),
+      stayToggle: range.getByRole('button', { name: 'Choose date' }),
+      stayDialog,
+      stayDay: (name) => stayDialog.getByRole('gridcell', { name, exact: true }),
+      submit: page.getByRole('button', { name: 'Submit' }),
+      reset: page.getByRole('button', { name: 'Reset' }),
+      fill: page.getByRole('button', { name: 'Fill from code' }),
+      out: (id) => page.getByTestId(id),
+    };
+    await expect(dates.start).toBeVisible();
+    await expect(page.getByTestId('framework')).toBeVisible();
+    await use(dates);
   },
 });

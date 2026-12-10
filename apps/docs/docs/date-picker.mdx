@@ -1,0 +1,77 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/date-picker/date-picker.stories';
+
+<Meta of={Stories} />
+
+# Date picker <StatusBadge tag="ui-date-picker" /> <SizeBadge tag="ui-date-picker" />
+
+A date field: type a date in the locale's order or pick it from a calendar that opens below the field.
+
+## Overview
+
+Use `ui-date-picker` for one date in a form: a start date, a due date, a delivery day. People who know the date type it; people who need to look at a month open the calendar. For a start and an end, use `ui-date-range-picker`; for a calendar that is always visible, `ui-calendar`.
+
+- `import '@heliumui/ui/date-picker'` defines `ui-date-picker`.
+- `value` is an ISO 8601 date (`2026-11-26`), submitted under `name`. The `value` attribute is the initial value, which `form.reset()` restores. Setting `value` from code fires no events and replaces any typed text.
+- Typing works without opening the calendar. The text is read when the user presses Enter or leaves the field, in the locale's order (`11/26/2026` in US English, `26.11.2026` in German, `2026/11/26` in Japanese), with any of `. , / -` between the numbers; ISO 8601 is accepted everywhere and a two-digit year means 2000–2099. The field then shows the date in the locale's pattern, which is also the default placeholder (`MM/DD/YYYY`).
+- `input` and `change` fire together when the user commits a different value: a typed date is read, or a day is picked. `ui-open` and `ui-close` fire when the user opens and closes the calendar.
+- `min`, `max` and `isDateDisabled(iso)` (a property) limit what can be picked; a typed date outside them is kept as the value and marked invalid.
+- Validation: `required`, `min` and `max` use the browser's messages; text that is not a date ("Enter a valid date.") and dates `isDateDisabled` rejects ("This date is not available.") are translated strings. Errors show after the user leaves the field or tries to submit.
+- The calendar's language, digits and first day of the week follow the nearest `lang`; `first-day-of-week` overrides the week start.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.WithHint} />
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.Open} />
+
+<Canvas of={Stories.Localized} />
+
+<Canvas of={Stories.DisabledAndReadonly} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.InForm} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-date-picker" />
+
+Bind `value` with the framework's form binding: React `value` and `onChange` on `DatePicker`, Angular `[formControl]` or `[(ngModel)]` (the generated `UiSelectValueAccessor`, shared by `value`/`change` controls), Vue `v-model` on `UiDatePicker`. `isDateDisabled` is a function, so pass it as a property.
+
+## API
+
+<ApiTables tag="ui-date-picker" />
+
+## Accessibility
+
+- **Roles:** the field is a native text input named by the label and described by the hint and the error (a polite live region). The button is named "Choose date" (translation key `chooseDate`) with `aria-haspopup="dialog"` and `aria-expanded`. The calendar is a non-modal `dialog` popover named "Choose date", holding the APG date grid of `ui-calendar` (cells named by the full date, `aria-selected`, `aria-current="date"`, `aria-disabled`).
+- **Focus:** opening from the button or with ArrowDown moves focus to the chosen day (else today); picking a day or pressing Escape closes the calendar and returns focus to where it was. Tabbing out of the calendar closes it. A re-render never moves focus into the calendar, so typing in the field is never interrupted.
+- **Keyboard:** <KeyboardTable tag="ui-date-picker" />
+- **Screen readers:** the month title is a polite live region in the calendar. The placeholder shows the expected pattern; put it in the hint too when the field matters, because placeholders disappear once typing starts.
+
+## Do and don't
+
+- **Do** let people type: it is faster than any calendar for known dates.
+- **Do** set `min` and `max` rather than only validating on submit.
+- **Don't** use a date picker for a birth date far in the past without typing; never force the calendar.
+- **Don't** rely on the placeholder alone to explain the format.
+
+## Related components
+
+- `ui-calendar`: the same grid, always visible.
+- `ui-date-range-picker`: a start and an end date.
+- `ui-input`: free text.
+
+## Changelog
+
+Added in 0.1.0 (experimental): typed entry in the locale's order, calendar popover with the APG grid, `min`, `max`, `isDateDisabled`, `first-day-of-week`, form association with `required` and range validation, RTL.

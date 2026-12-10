@@ -4,6 +4,7 @@ import type { UiAccordion as UiAccordionElement } from '@heliumui/ui/accordion';
 import type { UiAlert as UiAlertElement } from '@heliumui/ui/alert';
 import type { UiBadge as UiBadgeElement } from '@heliumui/ui/badge';
 import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
+import type { UiCalendar as UiCalendarElement, CalendarChangeDetail } from '@heliumui/ui/calendar';
 import type { UiCard as UiCardElement } from '@heliumui/ui/card';
 import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiCheckboxGroup as UiCheckboxGroupElement } from '@heliumui/ui/checkbox-group';
@@ -18,6 +19,8 @@ import type {
   DataGridSortChangeDetail,
   DataGridViewportChangeDetail,
 } from '@heliumui/ui/data-grid';
+import type { UiDatePicker as UiDatePickerElement } from '@heliumui/ui/date-picker';
+import type { UiDateRangePicker as UiDateRangePickerElement } from '@heliumui/ui/date-range-picker';
 import type { UiDetails as UiDetailsElement } from '@heliumui/ui/details';
 import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
@@ -61,6 +64,8 @@ import type { UiVirtualList as UiVirtualListElement } from '@heliumui/ui/virtual
 import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/visually-hidden';
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiCheckboxGroup } from './UiCheckboxGroup.js';
+import { UiDatePicker } from './UiDatePicker.js';
+import { UiDateRangePicker } from './UiDateRangePicker.js';
 import { UiInput } from './UiInput.js';
 import { UiRadioGroup } from './UiRadioGroup.js';
 import { UiSelect } from './UiSelect.js';
@@ -69,6 +74,8 @@ import { UiTextarea } from './UiTextarea.js';
 
 export { UiCheckbox };
 export { UiCheckboxGroup };
+export { UiDatePicker };
+export { UiDateRangePicker };
 export { UiInput };
 export { UiRadioGroup };
 export { UiSelect };
@@ -81,6 +88,10 @@ declare module 'vue' {
     UiCheckbox: typeof UiCheckbox;
     /** `v-model` wrapper for `<ui-checkbox-group>`. */
     UiCheckboxGroup: typeof UiCheckboxGroup;
+    /** `v-model` wrapper for `<ui-date-picker>`. */
+    UiDatePicker: typeof UiDatePicker;
+    /** `v-model` wrapper for `<ui-date-range-picker>`. */
+    UiDateRangePicker: typeof UiDateRangePicker;
     /** `v-model` wrapper for `<ui-input>`. */
     UiInput: typeof UiInput;
     /** `v-model` wrapper for `<ui-radio-group>`. */
@@ -110,6 +121,19 @@ declare module 'vue' {
       UiButtonElement,
       'variant' | 'size' | 'disabled' | 'loading' | 'type' | 'name' | 'value' | 'href' | 'target',
       {}
+    >;
+    /** A month grid for picking one day, with previous and next month buttons. Dates are ISO 8601 strings; month and weekday names, digits and the first day of the week follow the locale. For a form field with typed entry, use `ui-date-picker`. */
+    'ui-calendar': UiElementType<
+      UiCalendarElement,
+      | 'value'
+      | 'min'
+      | 'max'
+      | 'firstDayOfWeek'
+      | 'isDateDisabled'
+      | 'label'
+      | 'disabled'
+      | 'readonly',
+      { 'ui-change': CustomEvent<CalendarChangeDetail> & { currentTarget: UiCalendarElement } }
     >;
     /** A surface that groups related content: optional media at the top, a header, a body and a footer. Empty sections are not rendered. With `href` the whole card is a link (the "block link" pattern): the header content becomes a native link that names it, and a click anywhere on the card follows the link. Put other controls in the footer, which stays clickable on its own. */
     'ui-card': UiElementType<UiCardElement, 'href', {}>;
@@ -193,6 +217,57 @@ declare module 'vue' {
         'ui-viewport-change': CustomEvent<DataGridViewportChangeDetail> & {
           currentTarget: UiDataGridElement;
         };
+      }
+    >;
+    /** A date field: type a date in the locale's order (`11/26/2026`, `26.11.2026`) or pick it from a calendar that opens below the field. The value is an ISO 8601 date (`2026-11-26`), submitted under `name`. */
+    'ui-date-picker': UiElementType<
+      UiDatePickerElement,
+      | 'label'
+      | 'hint'
+      | 'placeholder'
+      | 'size'
+      | 'min'
+      | 'max'
+      | 'firstDayOfWeek'
+      | 'isDateDisabled'
+      | 'open'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiDatePickerElement };
+        input: Event & { currentTarget: UiDatePickerElement };
+        'ui-close': Event & { currentTarget: UiDatePickerElement };
+        'ui-open': Event & { currentTarget: UiDatePickerElement };
+      }
+    >;
+    /** A date range field: type two dates in the locale's order (`11/26/2026 – 12/3/2026`) or pick them in a two-month calendar, or choose a preset. The value is an ISO 8601 interval (`2026-11-26/2026-12-03`); a form receives the two days as `<name>-start` and `<name>-end`. */
+    'ui-date-range-picker': UiElementType<
+      UiDateRangePickerElement,
+      | 'presets'
+      | 'label'
+      | 'hint'
+      | 'placeholder'
+      | 'size'
+      | 'min'
+      | 'max'
+      | 'firstDayOfWeek'
+      | 'isDateDisabled'
+      | 'open'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiDateRangePickerElement };
+        input: Event & { currentTarget: UiDateRangePickerElement };
+        'ui-close': Event & { currentTarget: UiDateRangePickerElement };
+        'ui-open': Event & { currentTarget: UiDateRangePickerElement };
       }
     >;
     /** A disclosure: a summary line that shows or hides more content below it. Built on the native `<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`. */

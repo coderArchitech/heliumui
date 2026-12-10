@@ -5,7 +5,7 @@
  *
  * @module
  */
-import { SIZE_TIERS, STATUSES } from './types.ts';
+import { PRIORITIES, SIZE_TIERS, STATUSES } from './types.ts';
 import type { ElementDoc, Manifest } from './types.ts';
 
 export interface Problem {
@@ -88,6 +88,9 @@ export function checkCompleteness(
     }
     if (blank(el.since)) report('missing @since <version>.');
     else if (!SEMVER.test(el.since!)) report(`@since "${el.since}" is not a version.`);
+    if (el.priority !== undefined && !(PRIORITIES as readonly string[]).includes(el.priority)) {
+      report(`@priority "${el.priority}" must be one of ${PRIORITIES.join(', ')}.`);
+    }
     if (blank(el.size)) report(`missing @size (${SIZE_TIERS.join(' | ')}).`);
     else if (!(SIZE_TIERS as readonly string[]).includes(el.size!)) {
       report(`@size "${el.size}" must be one of ${SIZE_TIERS.join(', ')}.`);

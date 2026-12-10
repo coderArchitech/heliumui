@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Date form · HTML playground</title>
+    <!-- The CDN setup from TDD §15, as in pilot-form.html. -->
+    <link rel="stylesheet" href="/cdn/tokens/all.css" />
+    <link rel="stylesheet" href="/cdn/ui/dist/styles/global.css" />
+    <link rel="stylesheet" href="/playground.css" />
+    <script type="module" src="/cdn/ui/cdn/autoloader.js"></script>
+    <script type="module" src="/scenarios/date-form.js"></script>
+  </head>
+  <body>
+    <h1>Date form</h1>
+    <p data-testid="framework">HTML (CDN autoloader)</p>
+    <form data-testid="date-form" lang="en-US">
+      <ui-date-picker
+        label="Start date"
+        name="start"
+        hint="From January 2026"
+        min="2026-01-01"
+        required
+      ></ui-date-picker>
+      <ui-date-range-picker label="Stay" name="stay"></ui-date-range-picker>
+      <div class="actions">
+        <ui-button type="submit" variant="primary">Submit</ui-button>
+        <ui-button type="reset">Reset</ui-button>
+        <ui-button type="button" data-action="fill">Fill from code</ui-button>
+      </div>
+    </form>
+    <dl>
+      <dt>Start date (bound)</dt>
+      <dd><output data-testid="start-value"></output></dd>
+      <dt>Stay (bound)</dt>
+      <dd><output data-testid="stay-value"></output></dd>
+      <dt>Events</dt>
+      <dd><output data-testid="event-log"></output></dd>
+      <dt>Submitted FormData</dt>
+      <dd><output data-testid="form-result"></output></dd>
+    </dl>
+  </body>
+</html>

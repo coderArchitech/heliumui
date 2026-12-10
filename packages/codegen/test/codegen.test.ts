@@ -9,10 +9,12 @@ import {
   checkCompleteness,
   componentsOf,
   heliumuiTagsPlugin,
+  inheritThroughLocalClasses,
   packageJsonFields,
   run,
   siblingImports,
   lazyImports,
+  sizeAllModule,
   sizeLimitEntries,
   splitRuntime,
   typeParserPlugin,
@@ -294,10 +296,10 @@ describe('generators', () => {
     }[];
     expect(entries.map((e) => [e.name, e.path, e.limit])).toEqual([
       ['runtime (lit + base core used by components)', 'generated/size/runtime.js', '7 kB'],
-      ['shared runtime (lit + all core used by components)', 'generated/size/shared.js', '12 kB'],
+      ['shared runtime (lit + all core used by components)', 'generated/size/shared.js', '13 kB'],
       ['ui-fixture-badge (incremental, simple)', 'dist/fixture-badge/define.js', '1.5 kB'],
       ['ui-fixture-input (incremental, medium)', 'dist/fixture-input/define.js', '4 kB'],
-      ['all components together', 'generated/size/all.js', '45 kB'],
+      ['all P0 components together', 'generated/size/all.js', '45 kB'],
       ['tokens: light theme', 'packages/tokens/dist/light.css', '6 kB'],
     ]);
     expect(entries[2]!.ignore).toEqual(expect.arrayContaining(['lit', '@heliumui/core']));
@@ -348,9 +350,9 @@ describe('generators', () => {
       [
         'shared runtime (lit + all core used by components)',
         'packages/components/generated/size/shared.js',
-        '12 kB',
+        '13 kB',
       ],
-      ['all components together', 'packages/components/generated/size/all.js', '45 kB'],
+      ['all P0 components together', 'packages/components/generated/size/all.js', '45 kB'],
     ]);
     expect(entries[1]!.ignore).toEqual(['lit', 'lit-html', 'lit-element', '@lit/reactive-element']);
     expect(() =>
@@ -518,7 +520,7 @@ describe('with zero components', () => {
     expect(sizes.map((s) => s.name)).toEqual([
       'runtime (lit + base core used by components)',
       'shared runtime (lit + all core used by components)',
-      'all components together',
+      'all P0 components together',
       'tokens: light theme',
     ]);
   });
@@ -612,5 +614,78 @@ describe('package.json exports for a directory with several elements', () => {
       types: './dist/radio-group/radio-group.d.ts',
       default: './dist/radio-group/radio-group.js',
     });
+  });
+});
+
+describe('inheritThroughLocalClasses', () => {
+  test('copies what a local superclass inherited from its mixins, keeping inheritedFrom', () => {
+    const manifest = {
+      schemaVersion: '2.1.0',
+      modules: [
+        {
+          kind: 'javascript-module',
+          path: 'src/base.ts',
+          declarations: [
+            {
+              kind: 'class',
+              name: 'Base',
+              members: [
+                { kind: 'field', name: 'label' },
+                { kind: 'field', name: 'value', inheritedFrom: { name: 'Mixin', package: 'x' } },
+              ],
+              attributes: [{ name: 'value', inheritedFrom: { name: 'Mixin', package: 'x' } }],
+            },
+          ],
+        },
+        {
+          kind: 'javascript-module',
+          path: 'src/leaf.ts',
+          declarations: [
+            {
+              kind: 'class',
+              name: 'Leaf',
+              superclass: { name: 'Base', module: 'src/base.ts' },
+              members: [
+                {
+                  kind: 'field',
+                  name: 'label',
+                  inheritedFrom: { name: 'Base', module: 'src/base.ts' },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    } as unknown as Manifest;
+    const leaf = inheritThroughLocalClasses(manifest).modules[1]!.declarations![0] as unknown as {
+      members: { name: string; inheritedFrom?: { name: string } }[];
+      attributes: { name: string; inheritedFrom?: { name: string } }[];
+    };
+    expect(leaf.members.map((m) => [m.name, m.inheritedFrom?.name])).toEqual([
+      ['label', 'Base'],
+      ['value', 'Mixin'],
+    ]);
+    expect(leaf.attributes.map((a) => [a.name, a.inheritedFrom?.name])).toEqual([
+      ['value', 'Mixin'],
+    ]);
+  });
+});
+
+describe('sizeAllModule', () => {
+  test('imports only directories with a P0 element (no @priority, or P0)', () => {
+    const c = (dir: string, priority?: string) =>
+      ({ tag: `ui-${dir}`, dir, declaration: { priority } }) as unknown as Parameters<
+        typeof sizeAllModule
+      >[0][number];
+    const out = sizeAllModule([
+      c('badge'),
+      c('calendar', 'P1'),
+      c('select', 'P0'),
+      c('grid', 'P2'),
+    ]);
+    expect(out).toContain("'../../dist/badge/define.js'");
+    expect(out).toContain("'../../dist/select/define.js'");
+    expect(out).not.toContain('calendar');
+    expect(out).not.toContain('grid');
   });
 });

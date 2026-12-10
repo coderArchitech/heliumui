@@ -1,0 +1,88 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/date-range-picker/date-range-picker.stories';
+
+<Meta of={Stories} />
+
+# Date range picker <StatusBadge tag="ui-date-range-picker" /> <SizeBadge tag="ui-date-range-picker" />
+
+A date range field: type two dates in the locale's order, pick them in a two-month calendar, or choose a preset.
+
+## Overview
+
+Use `ui-date-range-picker` for a period in a form or a filter: a stay, a report period, a contract term. For one date, use `ui-date-picker`.
+
+- `import '@heliumui/ui/date-range-picker'` defines `ui-date-range-picker`.
+- `value` is an ISO 8601 interval (`2026-11-26/2026-12-03`), or `''`. The read-only `start` and `end` properties give the two days. A form receives them as two entries, `<name>-start` and `<name>-end` (both empty when there is no range, as native date inputs submit). The `value` attribute is the initial value, which `form.reset()` restores.
+- Typing works without opening the calendar: two dates in the locale's order with a dash, en dash or `~` between them (`11/26/2026 - 12/3/2026`), or an ISO interval, read on Enter or when the user leaves the field. Dates typed in reverse order are swapped.
+- In the calendar, the first pick starts the range and the second ends it; while the end is open, the days up to the pointer or the focused day show as a preview. Escape clears a started range (the calendar stays open); a second Escape closes the calendar.
+- `presets` (a property) is a list of `{ label, start, end }` with ISO dates, shown as buttons beside the calendar. Presets are data: compute "Last 7 days" or "This quarter" from today in the app. The current preset is marked pressed.
+- `input` and `change` fire together when the user commits a different range: a typed range is read, the second day is picked or a preset is chosen. Setting `value` from code fires nothing.
+- `min`, `max` and `isDateDisabled(iso)` limit what can be picked. Days inside a range may be unavailable (a stay over a closed day is still a stay); a first or last day that is unavailable is invalid.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.WithHint} />
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.WithPresets} />
+
+<Canvas of={Stories.Localized} />
+
+<Canvas of={Stories.DisabledAndReadonly} />
+
+<Canvas of={Stories.PickRange} />
+
+<Canvas of={Stories.InForm} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-date-range-picker" />
+
+Bind `value` (the ISO interval) with the framework's form binding: React `value` and `onChange` on `DateRangePicker`, Angular `[formControl]` or `[(ngModel)]` (the generated `UiSelectValueAccessor`), Vue `v-model` on `UiDateRangePicker`. `presets` and `isDateDisabled` are properties.
+
+```ts
+const day = (offset: number) => {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return d.toLocaleDateString('sv'); // YYYY-MM-DD in local time
+};
+picker.presets = [
+  { label: 'Last 7 days', start: day(-6), end: day(0) },
+  { label: 'Last 30 days', start: day(-29), end: day(0) },
+];
+```
+
+## API
+
+<ApiTables tag="ui-date-range-picker" />
+
+## Accessibility
+
+- **Roles:** as `ui-date-picker`: a native text input named by the label, a "Choose date" button with `aria-haspopup="dialog"` and `aria-expanded`, and a non-modal `dialog` popover. It holds two APG date grids, one per month, each named by its month title; one day across both is tabbable. Days in the range have `aria-selected="true"`. The presets are a `group` named "Presets" (translation key `presets`) of toggle buttons (`aria-pressed`).
+- **Focus:** opening moves focus to the first day of the range (else today); the arrow keys move across both months; choosing the second day or a preset, or pressing Escape with no started range, closes the calendar and returns focus to where it was. Re-renders never move focus into the calendar.
+- **Keyboard:** <KeyboardTable tag="ui-date-range-picker" />
+- **Screen readers:** the started range is announced through the first day's selected state; the preview is visual only. The hint should say what the two dates mean (check-in and check-out).
+
+## Do and don't
+
+- **Do** offer presets for reports and filters; they save most clicks.
+- **Do** say in the label or hint whether the end day is included.
+- **Don't** use two `ui-date-picker` fields for one period when the dates depend on each other.
+- **Don't** hard-code preset dates; compute them from today.
+
+## Related components
+
+- `ui-date-picker`: one date.
+- `ui-calendar`: an always-visible month.
+
+## Changelog
+
+Added in 0.1.0 (experimental): typed ranges in the locale's order, a two-month calendar with hover preview, presets, `min`, `max`, `isDateDisabled`, form association as `<name>-start` and `<name>-end`, RTL.

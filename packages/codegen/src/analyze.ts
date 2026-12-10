@@ -74,7 +74,7 @@ export function analyze(packageDir: string, config: AnalyzerConfig): Manifest {
       ...((config.plugins ?? []).filter(Boolean) as Plugin[]),
     ];
     const manifest = create({ modules, plugins, context: { dev: false } });
-    return normalizePaths(manifest, dir);
+    return inheritThroughLocalClasses(normalizePaths(manifest, dir));
   } finally {
     process.chdir(previous);
   }
@@ -110,5 +110,63 @@ export function normalizePaths(manifest: Manifest, packageDir: string): Manifest
     }
   };
   walk(manifest.modules);
+  return manifest;
+}
+
+type Inheritable = {
+  name: string;
+  static?: boolean;
+  inheritedFrom?: { name: string; module?: string };
+};
+type ClassLike = {
+  kind?: string;
+  name: string;
+  superclass?: { name: string; module?: string };
+  members?: Inheritable[];
+  attributes?: Inheritable[];
+  events?: Inheritable[];
+};
+
+/**
+ * Completes inheritance through classes of the same package. The analyzer copies a local
+ * superclass's own members to the subclass, but not what that superclass inherited from its
+ * mixins (`class UiDatePicker extends DateField`, where `DateField extends
+ * FormAssociated(UiElement)`, lost `value`, `name` and the other form members). Members,
+ * attributes and events the subclass does not declare are copied from the superclass, which
+ * is completed first, keeping their original `inheritedFrom`.
+ */
+export function inheritThroughLocalClasses(manifest: Manifest): Manifest {
+  const classes = new Map<string, ClassLike>();
+  for (const mod of manifest.modules) {
+    for (const decl of (mod.declarations ?? []) as ClassLike[]) {
+      if (decl.kind === 'class') classes.set(`${mod.path}#${decl.name}`, decl);
+    }
+  }
+  const done = new Set<ClassLike>();
+  const complete = (decl: ClassLike): void => {
+    if (done.has(decl)) return;
+    done.add(decl);
+    const ref = decl.superclass;
+    const parent = ref?.module ? classes.get(`${ref.module}#${ref.name}`) : undefined;
+    if (!parent) return;
+    complete(parent);
+    for (const key of ['members', 'attributes', 'events'] as const) {
+      const own = (decl[key] ??= []);
+      const has = new Set(own.map((m) => `${m.static ? 'static ' : ''}${m.name}`));
+      for (const item of parent[key] ?? []) {
+        if (has.has(`${item.static ? 'static ' : ''}${item.name}`)) continue;
+        own.push({
+          ...item,
+          inheritedFrom: item.inheritedFrom ?? { name: parent.name, module: ref!.module },
+        });
+      }
+      if (own.length === 0) delete decl[key];
+    }
+  };
+  for (const mod of manifest.modules) {
+    for (const decl of (mod.declarations ?? []) as ClassLike[]) {
+      if (decl.kind === 'class') complete(decl);
+    }
+  }
   return manifest;
 }

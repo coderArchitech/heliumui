@@ -1,7 +1,7 @@
 {
   "name": "@heliumui/core",
   "version": "0.0.0",
-  "description": "Shared runtime for @heliumui/ui: the UiElement base class, form association, overlay, modal, presence, localisation, slot, resize, roving-tabindex, typeahead, virtualizer and live-region controllers, and safe registration.",
+  "description": "Shared runtime for @heliumui/ui: the UiElement base class, form association, overlay, modal, presence, localisation, plain-date, slot, resize, roving-tabindex, typeahead, virtualizer and live-region controllers, and safe registration.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -18,6 +18,10 @@
     "./announce": {
       "types": "./dist/announce.d.ts",
       "default": "./dist/announce.js"
+    },
+    "./date": {
+      "types": "./dist/date.d.ts",
+      "default": "./dist/date.js"
     },
     "./define": {
       "types": "./dist/define.d.ts",
