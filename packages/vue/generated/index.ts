@@ -151,11 +151,12 @@ declare module 'vue' {
         input: Event & { currentTarget: UiCheckboxGroupElement };
       }
     >;
-    /** A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header stays in view, and row height follows the density tokens. Data comes from `columns` and `rows`. */
+    /** A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header stays in view, and row height follows the density tokens. Data comes from `columns` and `rows`, or from a server through `dataSource`. */
     'ui-data-grid': UiElementType<
       UiDataGridElement,
       | 'columns'
       | 'rows'
+      | 'dataSource'
       | 'rowKey'
       | 'label'
       | 'selection'

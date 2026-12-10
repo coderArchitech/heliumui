@@ -7,7 +7,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import './define.js';
 import '../button/define.js';
-import type { ColumnDef, UiDataGrid } from './data-grid.js';
+import type { ColumnDef, ServerDataSource, UiDataGrid } from './data-grid.js';
 
 const { args, argTypes } = getStorybookHelpers('ui-data-grid');
 
@@ -407,6 +407,65 @@ export const CsvExport: Story = {
     const output = canvasElement.querySelector('output')!;
     await waitFor(() => expect(output.textContent).toContain('Name,Team,Role,Salary'));
     await expect(output.textContent!.trim().split('\n')).toHaveLength(3);
+  },
+};
+
+/**
+ * A stand-in for an API: sorts and filters 1,000,000 generated rows and answers after 150 ms,
+ * honouring the abort signal.
+ */
+const fakeServer: ServerDataSource<Employee> = {
+  getRows: ({ start, end, sort, filters, signal }) =>
+    new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        const total = 1_000_000;
+        const name = filters.find((f) => f.id === 'name' && f.type === 'text');
+        const desc = sort[0]?.id === 'name' && sort[0].direction === 'desc';
+        // Only rows `start` to `end` are built: the server does the work, the grid gets a slice.
+        const match = name?.type === 'text' ? name.value.replace(/\D/g, '') : '';
+        const count = match ? Math.min(total, 1) : total;
+        const rows = Array.from({ length: Math.max(0, Math.min(end, count) - start) }, (_, i) => {
+          const n = match ? Number(match) : desc ? total - (start + i) : start + i + 1;
+          return { ...employees(1)[0]!, id: `e${n}`, name: `Employee ${n}` };
+        });
+        resolve({ rows, total: count });
+      }, 150);
+      signal.addEventListener('abort', () => {
+        clearTimeout(timer);
+        reject(new DOMException('Aborted', 'AbortError'));
+      });
+    }),
+};
+
+/**
+ * `dataSource`: rows come from a server, a page around the view at a time. Rows still loading
+ * show placeholders and the grid is `aria-busy`; sorting and filtering are sent to the server.
+ */
+export const ServerDataSourceStory: Story = {
+  name: 'Server data source',
+  render: () => html`
+    <ui-data-grid
+      label="Employees"
+      selection="multiple"
+      .columns=${columns.map((c) => (c.id === 'name' ? { ...c, filter: 'text' as const } : c))}
+      .dataSource=${fakeServer}
+    ></ui-data-grid>
+  `,
+  play: async ({ canvasElement }) => {
+    const grid = host(canvasElement);
+    const canvas = inGrid(canvasElement);
+    const body = () => grid.shadowRoot!.querySelector('[role="grid"]')!;
+    await waitFor(() => expect(body()).toHaveAttribute('aria-rowcount', '1000002'), {
+      timeout: 3000,
+    });
+    await waitFor(() => expect(canvas.getByRole('gridcell', { name: 'Employee 1' })).toBeVisible());
+    await userEvent.click(canvas.getByRole('button', { name: 'Name' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Name' }));
+    await waitFor(
+      () => expect(canvas.getByRole('gridcell', { name: 'Employee 1000000' })).toBeVisible(),
+      { timeout: 3000 },
+    );
+    await waitFor(() => expect(body()).not.toHaveAttribute('aria-busy'));
   },
 };
 

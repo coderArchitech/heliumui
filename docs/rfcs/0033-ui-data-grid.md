@@ -4,7 +4,7 @@ date: 2026-12-09
 tag: ui-data-grid
 class: UiDataGrid
 priority: P1
-task: P2-01, P2-02, P2-03, P2-04, P2-05, P2-06, P2-07, P2-08, P2-09
+task: P2-01, P2-02, P2-03, P2-04, P2-05, P2-06, P2-07, P2-08, P2-09, P2-10
 size-tier: grid
 ---
 
@@ -27,7 +27,7 @@ is in the branch.
 | P2-07 | Column reorder and pinning UI: `reorderable`, `columnOrder`, `columnPinning`, header drag, column menu, Alt+Shift+arrow keys | Done |
 | P2-08 | Inline editing: `editable` columns, editor loaded on demand, cancelable `ui-cell-edit-commit` | Done |
 | P2-09 | CSV export: `exportCsv(options)`, CSV code loaded on the first call, optional download | Done |
-| P2-10 | Server data source | Later wave |
+| P2-10 | Server data source: `dataSource`, requests for the window plus one view, loading placeholders, `aria-busy` | Done |
 
 ## Problem and use cases
 
@@ -55,7 +55,10 @@ table for up to a few hundred rows; above that, or when cells need grid navigati
 | `columnOrder` | – | `string[]` | `[]` | no | Column ids in display order as the user arranged them; ids not listed follow in `columns` order (P2-07). |
 | `columnPinning` | – | `Record<string, 'start' \| 'end' \| false>` | `{}` | no | Pinning set by the user; wins over `ColumnDef.pinned` (`false` unpins) (P2-07). |
 
-`dataSource`, `features` and the other TDD §19 options arrive with their tasks (P2-10).
+| `dataSource` | – | `ServerDataSource<Row>` | `undefined` | no | Server mode: rows from `getRows({ start, end, sort, filters, signal })`, which resolves to `{ rows, total }`; `rows` is ignored (P2-10). |
+
+TDD §19's `features: GridFeature[]` is not a property: every feature loads from the property or method that turns it on
+(see TDD §19, as built).
 
 ## Events
 
@@ -257,6 +260,27 @@ Rendering, as built (P2-02):
 - `filename` also downloads it: a `text/csv;charset=utf-8` Blob URL on a temporary `<a download>`, revoked after the
   click. `bom: true` helps Excel read UTF-8. No event fires.
 
+## Server data source (P2-10)
+
+- `dataSource` switches the grid to the model's server mode (P2-01 `ServerRowSource`). Client and server mode are
+  different models, so setting or clearing `dataSource` creates a new model and carries the state (sort, filters,
+  selection, columns) over. A new `dataSource` object reloads.
+- Requests: before the view is known, the first 100 rows; then the rendered window (5 rows of overscan each way) plus
+  one window more after it, debounced 100 ms (TDD §19). The window is reported to the model in `update()`, after the
+  virtualiser computed it and before render, so reporting it does not cause another update. A new sort or filter drops
+  the loaded rows and aborts the request in flight; late responses for an older query or range are dropped even when the
+  data source ignores the signal.
+- Rendering: rows not loaded yet render with empty cells and a placeholder bar (`data-loading`), keeping their
+  `aria-rowindex`; the grid has `aria-busy="true"` while a request is pending and `aria-rowcount="-1"` until the first
+  total arrives. Sorting and filtering are not done on the client: `sort` and `filters` go to the server as plain data,
+  and the events fire as in client mode.
+- Selection is by key (`selected`). "Select all" and Ctrl+A are client-only: `selected` is a key list, and the model's
+  `{ mode: 'all', except }` (TDD §19) has no property yet (open question). A `set` filter lists only values from `rows`,
+  which are empty in server mode.
+- `exportCsv()` sends one request for the whole result (`start: 0, end: total`) and serialises that.
+- Disconnecting destroys the model (aborts the request and timers); connecting again creates a new one from the same
+  state. Errors from `getRows` are the data source's to show; setting `dataSource` again retries.
+
 ## Built-in strings and formatting
 
 New keys in `@heliumui/core/localize`: `sortedAscending(column)`, `sortedDescending(column)`, `sortCleared` (P2-04);
@@ -289,3 +313,8 @@ New keys in `@heliumui/core/localize`: `sortedAscending(column)`, `sortedDescend
   editors (select, date, checkbox) and parsing or validation hooks. Today the editor is text or number and validation
   is the app's `preventDefault()` on `ui-cell-edit-commit`. Writing into the row object mutates app data; apps that
   keep rows immutable cancel the event and pass new `rows`.
+- **Select all in server mode.** The model stores `{ mode: 'all', except }` without row data, but the public API is
+  `selected: string[]`. A `selectionState` property (or an "all" flag in `ui-selection-change`) would expose it; until
+  then server-mode grids offer row selection only.
+- **Server errors.** The grid shows no error state; the data source handles rejections. A `ui-load-error` event or an
+  error slot would need design.

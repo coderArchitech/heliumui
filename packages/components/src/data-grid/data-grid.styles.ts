@@ -128,6 +128,16 @@ export default css`
     background-image: none;
   }
 
+  /* Server mode: a row whose data is still loading shows a placeholder bar per cell. */
+  .r[data-loading] > [role='gridcell']:not(.sel)::after {
+    content: '';
+    display: block;
+    inline-size: 60%;
+    block-size: 0.75em;
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-color-surface-sunken);
+  }
+
   .sel {
     display: flex;
     align-items: center;
@@ -363,6 +373,10 @@ export default css`
     [part='body'],
     .r > * {
       border-color: CanvasText;
+    }
+
+    .r[data-loading] > [role='gridcell']::after {
+      background: GrayText;
     }
 
     .r[data-selected] > * {

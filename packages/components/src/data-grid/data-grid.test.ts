@@ -7,7 +7,13 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
 import './define.js';
-import { UiDataGrid, dataGridKeyboard, type ColumnDef } from './data-grid.js';
+import {
+  UiDataGrid,
+  dataGridKeyboard,
+  type ColumnDef,
+  type ServerDataSource,
+  type ServerRowRequest,
+} from './data-grid.js';
 
 interface Person {
   id: string;
@@ -1266,5 +1272,153 @@ describe('ui-data-grid CSV export', () => {
     expect(blob.type).toBe('text/csv;charset=utf-8');
     expect(await blob.text()).toContain('Name,Age,Team');
     expect(events).not.toHaveBeenCalled();
+  });
+});
+
+/** A fake server over `count` rows: sorts by `sort[0]`, filters names by a text filter. */
+function server(count = 1000) {
+  const all = many(count);
+  const requests: ServerRowRequest[] = [];
+  const pending: (() => void)[] = [];
+  let hold = false;
+  const source: ServerDataSource<Person> = {
+    getRows: vi.fn((req: ServerRowRequest) => {
+      requests.push(req);
+      let rows = all;
+      const text = req.filters.find((f) => f.type === 'text');
+      if (text?.type === 'text') rows = rows.filter((r) => r.name.includes(text.value));
+      const sort = req.sort[0];
+      if (sort) {
+        const key = sort.id as keyof Person;
+        rows = [...rows].sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0));
+        if (sort.direction === 'desc') rows.reverse();
+      }
+      const result = { rows: rows.slice(req.start, req.end), total: rows.length };
+      if (!hold) return Promise.resolve(result);
+      return new Promise<typeof result>((resolve) => pending.push(() => resolve(result)));
+    }),
+  };
+  return {
+    source,
+    requests,
+    /** Holds responses until `release()`. */
+    hold: () => (hold = true),
+    release: () => {
+      hold = false;
+      pending.splice(0).forEach((resolve) => resolve());
+    },
+  };
+}
+/** Each rendered row's first non-empty cell, in row order. */
+const firstTexts = (el: HTMLElement) =>
+  dataRows(el)
+    .sort((a, b) => Number(a.dataset.r) - Number(b.dataset.r))
+    .map((row) => rowText(row).find((t) => t !== ''));
+const bodyOf = (el: HTMLElement) => root(el).querySelector('[role="grid"]')!;
+
+describe('ui-data-grid server data source', () => {
+  test('rows come from dataSource.getRows for the rows in view; the total sets aria-rowcount', async () => {
+    const fake = server();
+    const el = await grid({ rows: [], dataSource: fake.source });
+    await expect.poll(() => firstTexts(el)[0]).toBe('Person 0');
+    expect(bodyOf(el)).toHaveAttribute('aria-rowcount', '1001');
+    // Before the view is known: the first 100 rows.
+    expect(fake.requests).toHaveLength(1);
+    expect(fake.requests[0]).toMatchObject({ start: 0, end: 100, sort: [], filters: [] });
+    expect(fake.requests[0]!.signal).toBeInstanceOf(AbortSignal);
+    // Then the rows in view (with overscan) plus one view more, not all 1,000.
+    el.scrollToIndex(600, 'start');
+    await expect.poll(() => firstTexts(el)).toContain('Person 600');
+    const { start, end } = fake.requests.at(-1)!;
+    expect(start).toBeLessThanOrEqual(600);
+    expect(start).toBeGreaterThan(580);
+    expect(end - start).toBeGreaterThan(dataRows(el).length);
+    expect(end - start).toBeLessThan(2 * dataRows(el).length + 2);
+  });
+
+  test('while loading the grid is busy, the total is unknown and rows are placeholders', async () => {
+    const fake = server();
+    fake.hold();
+    const el = await grid({ rows: [], dataSource: fake.source });
+    await expect.poll(() => bodyOf(el).getAttribute('aria-busy')).toBe('true');
+    expect(bodyOf(el)).toHaveAttribute('aria-rowcount', '-1');
+    fake.release();
+    await expect.poll(() => bodyOf(el).hasAttribute('aria-busy')).toBe(false);
+    // Scrolling far shows placeholders until the rows arrive.
+    fake.hold();
+    el.scrollToIndex(500, 'start');
+    await expect.poll(() => root(el).querySelector('.r[data-loading]')).not.toBeNull();
+    expect(bodyOf(el)).toHaveAttribute('aria-busy', 'true');
+    fake.release();
+    await expect.poll(() => firstTexts(el)).toContain('Person 500');
+    expect(root(el).querySelector('.r[data-loading]')).toBeNull();
+  });
+
+  test('sorting and filtering go to the server; superseded requests are aborted', async () => {
+    const fake = server();
+    const el = await grid({ rows: [], dataSource: fake.source });
+    await expect.poll(() => firstTexts(el)[0]).toBe('Person 0');
+    const sort = vi.fn();
+    el.addEventListener('ui-sort-change', sort);
+    fake.hold();
+    await userEvent.click(page.getByRole('button', { name: 'Name', exact: true }));
+    await userEvent.click(page.getByRole('button', { name: 'Name', exact: true }));
+    expect(sort).toHaveBeenCalledTimes(2);
+    await expect
+      .poll(() => fake.requests.at(-1)!.sort)
+      .toEqual([{ id: 'name', direction: 'desc' }]);
+    el.filters = [{ id: 'name', type: 'text', value: 'Person 99' }];
+    await expect.poll(() => fake.requests.at(-1)!.filters).toEqual(el.filters);
+    // The request for the sort alone was aborted.
+    expect(fake.requests.at(-2)!.signal.aborted).toBe(true);
+    fake.release();
+    await expect.poll(() => bodyOf(el).getAttribute('aria-rowcount')).toBe('12');
+    expect(firstTexts(el)[0]).toBe('Person 999');
+  });
+
+  test('rows select by key; "select all" and Ctrl+A are client-only', async () => {
+    const fake = server();
+    const el = await grid({ rows: [], dataSource: fake.source, selection: 'multiple' });
+    await expect.poll(() => firstTexts(el)[0]).toBe('Person 0');
+    expect(root(el).querySelector('[role="columnheader"] input')).toBeNull();
+    await userEvent.click(page.getByRole('checkbox', { name: 'Select Person 1', exact: true }));
+    expect(el.selected).toEqual(['1']);
+    await userEvent.keyboard('{Control>}a{/Control}');
+    expect(el.selected).toEqual(['1']);
+  });
+
+  test('exportCsv() asks the data source for the whole result', async () => {
+    const fake = server(30);
+    const el = await grid({
+      rows: [],
+      dataSource: fake.source,
+      selection: 'multiple',
+      selected: ['2'],
+      columns: [{ id: 'name', header: 'Name' }],
+    });
+    await expect.poll(() => firstTexts(el)[0]).toBe('Person 0');
+    const csv = await el.exportCsv();
+    expect(fake.requests.at(-1)).toMatchObject({ start: 0, end: 30 });
+    expect(csv.split('\r\n')).toHaveLength(32);
+    expect(await el.exportCsv({ rows: 'selected', header: false })).toBe('Person 2\r\n');
+  });
+
+  test('removing dataSource goes back to the rows; disconnecting aborts the request in flight', async () => {
+    const fake = server();
+    const el = await grid({ dataSource: fake.source });
+    await expect.poll(() => firstTexts(el)[0]).toBe('Person 0');
+    el.dataSource = undefined;
+    await el.updateComplete;
+    expect(firstTexts(el)).toEqual(['Ada', 'Grace', 'Alan']);
+    fake.hold();
+    el.dataSource = fake.source;
+    await expect.poll(() => fake.requests.length).toBeGreaterThan(1);
+    const inflight = fake.requests.at(-1)!;
+    el.remove();
+    expect(inflight.signal.aborted).toBe(true);
+    // Connecting again loads again.
+    document.body.append(el);
+    fake.release();
+    await expect.poll(() => fake.requests.at(-1)).not.toBe(inflight);
   });
 });

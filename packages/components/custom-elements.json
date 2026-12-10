@@ -2672,7 +2672,7 @@
         },
         {
           "kind": "class",
-          "description": "A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so\n100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header\nstays in view, and row height follows the density tokens. Data comes from `columns` and\n`rows`.",
+          "description": "A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so\n100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header\nstays in view, and row height follows the density tokens. Data comes from `columns` and\n`rows`, or from a server through `dataSource`.",
           "name": "UiDataGrid",
           "cssProperties": [
             {
@@ -2732,6 +2732,19 @@
               },
               "default": "[]",
               "description": "The data, one object per row."
+            },
+            {
+              "kind": "field",
+              "name": "dataSource",
+              "privacy": "public",
+              "type": {
+                "text": "ServerDataSource<Row> | undefined"
+              },
+              "default": "undefined",
+              "description": "Server mode: rows come from `dataSource.getRows({ start, end, sort, filters, signal })`,\nwhich resolves to `{ rows, total }`. The grid asks for the rows in view plus one view more,\n100 ms after scrolling, sorting or filtering stops, and aborts requests it no longer needs.\nSorting and filtering are the server's job; `rows` is ignored. Set a new object to reload.",
+              "parsedType": {
+                "text": "{ getRows: {  } } | undefined"
+              }
             },
             {
               "kind": "field",
@@ -2889,8 +2902,44 @@
               "privacy": "private",
               "type": {
                 "text": "GridModel<Row>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#stale",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
               },
-              "readonly": true
+              "default": "false",
+              "description": "A server-mode model destroyed on disconnect, to be created again on connect."
+            },
+            {
+              "kind": "method",
+              "name": "#createModel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "GridModel<Row>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "dataSource",
+                  "optional": true,
+                  "type": {
+                    "text": "ServerDataSource<Row>"
+                  }
+                },
+                {
+                  "name": "state",
+                  "optional": true,
+                  "type": {
+                    "text": "GridState"
+                  }
+                }
+              ],
+              "description": "A model in client mode, or in server mode over `dataSource`, starting from `state`. A\nserver-mode model renders again whenever rows or the loading state change."
             },
             {
               "kind": "field",
@@ -3023,7 +3072,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@375: {  }, __@dispose@1014: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@375: {  }, __@dispose@1022: {  } } | undefined"
               }
             },
             {
@@ -4246,6 +4295,22 @@
           "name": "SelectionMode",
           "declaration": {
             "name": "SelectionMode",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ServerDataSource",
+          "declaration": {
+            "name": "ServerDataSource",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ServerRowRequest",
+          "declaration": {
+            "name": "ServerRowRequest",
             "module": "model/types.js"
           }
         },
@@ -14466,7 +14531,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@375: {  }, __@dispose@1014: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@375: {  }, __@dispose@1022: {  } } | undefined"
               }
             },
             {

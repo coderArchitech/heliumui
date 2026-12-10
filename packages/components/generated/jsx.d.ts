@@ -17,6 +17,8 @@ import type {
   FilterModel,
   NumberFilter,
   SelectionMode,
+  ServerDataSource,
+  ServerRowRequest,
   SetFilter,
   SortDirection,
   SortItem,
@@ -461,6 +463,11 @@ Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+A
   columns?: UiDataGrid['columns'] | undefined;
   /** The data, one object per row. */
   rows?: UiDataGrid['rows'] | undefined;
+  /** Server mode: rows come from `dataSource.getRows({ start, end, sort, filters, signal })`,
+which resolves to `{ rows, total }`. The grid asks for the rows in view plus one view more,
+100 ms after scrolling, sorting or filtering stops, and aborts requests it no longer needs.
+Sorting and filtering are the server's job; `rows` is ignored. Set a new object to reload. */
+  dataSource?: UiDataGrid['dataSource'] | undefined;
   /** The key of a row, for selection. Default: its `id` property, else one key per row object. */
   rowKey?: UiDataGrid['rowKey'] | undefined;
   /** The keys (`rowKey`) of the selected rows. */
@@ -512,6 +519,11 @@ Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+A
   'prop:columns'?: UiDataGrid['columns'] | undefined;
   /** The data, one object per row. */
   'prop:rows'?: UiDataGrid['rows'] | undefined;
+  /** Server mode: rows come from `dataSource.getRows({ start, end, sort, filters, signal })`,
+which resolves to `{ rows, total }`. The grid asks for the rows in view plus one view more,
+100 ms after scrolling, sorting or filtering stops, and aborts requests it no longer needs.
+Sorting and filtering are the server's job; `rows` is ignored. Set a new object to reload. */
+  'prop:dataSource'?: UiDataGrid['dataSource'] | undefined;
   /** The key of a row, for selection. Default: its `id` property, else one key per row object. */
   'prop:rowKey'?: UiDataGrid['rowKey'] | undefined;
   /** The keys (`rowKey`) of the selected rows. */
@@ -2174,7 +2186,7 @@ export type CustomElements = {
    * A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so
    * 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header
    * stays in view, and row height follows the density tokens. Data comes from `columns` and
-   * `rows`.
+   * `rows`, or from a server through `dataSource`.
    *
    * ## Attributes & Properties
    *
@@ -2188,6 +2200,10 @@ export type CustomElements = {
    * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
    * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. (property only)
    * - `rows`: The data, one object per row. (property only)
+   * - `dataSource`: Server mode: rows come from `dataSource.getRows({ start, end, sort, filters, signal })`,
+   * which resolves to `{ rows, total }`. The grid asks for the rows in view plus one view more,
+   * 100 ms after scrolling, sorting or filtering stops, and aborts requests it no longer needs.
+   * Sorting and filtering are the server's job; `rows` is ignored. Set a new object to reload. (property only)
    * - `rowKey`: The key of a row, for selection. Default: its `id` property, else one key per row object. (property only)
    * - `selected`: The keys (`rowKey`) of the selected rows. (property only)
    * - `sort`: The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
@@ -4239,7 +4255,7 @@ export type CustomElementsSolidJs = {
    * A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so
    * 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header
    * stays in view, and row height follows the density tokens. Data comes from `columns` and
-   * `rows`.
+   * `rows`, or from a server through `dataSource`.
    *
    * ## Attributes & Properties
    *
@@ -4253,6 +4269,10 @@ export type CustomElementsSolidJs = {
    * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
    * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. (property only)
    * - `rows`: The data, one object per row. (property only)
+   * - `dataSource`: Server mode: rows come from `dataSource.getRows({ start, end, sort, filters, signal })`,
+   * which resolves to `{ rows, total }`. The grid asks for the rows in view plus one view more,
+   * 100 ms after scrolling, sorting or filtering stops, and aborts requests it no longer needs.
+   * Sorting and filtering are the server's job; `rows` is ignored. Set a new object to reload. (property only)
    * - `rowKey`: The key of a row, for selection. Default: its `id` property, else one key per row object. (property only)
    * - `selected`: The keys (`rowKey`) of the selected rows. (property only)
    * - `sort`: The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it

@@ -26,7 +26,9 @@ import {
   type ColumnFilter,
   type FilterModel,
   type GridModel,
+  type GridState,
   type SelectionMode,
+  type ServerDataSource,
   type SortDirection,
   type SortModel,
 } from './model/index.js';
@@ -38,6 +40,8 @@ export type {
   FilterModel,
   NumberFilter,
   SelectionMode,
+  ServerDataSource,
+  ServerRowRequest,
   SetFilter,
   SortDirection,
   SortItem,
@@ -227,7 +231,7 @@ const defaultKey = (row: unknown) => {
  * A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so
  * 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header
  * stays in view, and row height follows the density tokens. Data comes from `columns` and
- * `rows`.
+ * `rows`, or from a server through `dataSource`.
  *
  * @tag ui-data-grid
  * @status experimental
@@ -258,6 +262,7 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   static override properties: PropertyDeclarations = {
     columns: { attribute: false },
     rows: { attribute: false },
+    dataSource: { attribute: false },
     rowKey: { attribute: false },
     selected: { attribute: false },
     sort: { attribute: false },
@@ -276,6 +281,14 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
 
   /** The data, one object per row. */
   rows: Row[] = [];
+
+  /**
+   * Server mode: rows come from `dataSource.getRows({ start, end, sort, filters, signal })`,
+   * which resolves to `{ rows, total }`. The grid asks for the rows in view plus one view more,
+   * 100 ms after scrolling, sorting or filtering stops, and aborts requests it no longer needs.
+   * Sorting and filtering are the server's job; `rows` is ignored. Set a new object to reload.
+   */
+  dataSource: ServerDataSource<Row> | undefined = undefined;
 
   /** The key of a row, for selection. Default: its `id` property, else one key per row object. */
   rowKey: ((row: Row) => string) | undefined = undefined;
@@ -327,10 +340,26 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
 
   readonly #slots = new HasSlotController(this, ['label']);
   readonly #localize = new LocalizeController(this);
-  readonly #model: GridModel<Row> = createGridModel<Row>({
-    columns: [],
-    rowKey: (row) => (this.rowKey ?? defaultKey)(row),
-  });
+  #model: GridModel<Row> = this.#createModel();
+  /** A server-mode model destroyed on disconnect, to be created again on connect. */
+  #stale = false;
+
+  /**
+   * A model in client mode, or in server mode over `dataSource`, starting from `state`. A
+   * server-mode model renders again whenever rows or the loading state change.
+   */
+  #createModel(dataSource?: ServerDataSource<Row>, state?: GridState): GridModel<Row> {
+    const model = createGridModel<Row>({
+      columns: this.columns ?? [],
+      rows: this.rows ?? [],
+      dataSource,
+      rowKey: (row) => (this.rowKey ?? defaultKey)(row),
+      selection: this.selection ?? 'none',
+      initialState: state && { ...state, viewport: null },
+    });
+    if (dataSource) model.subscribe(() => this.requestUpdate());
+    return model;
+  }
 
   /** The density's row height in px, measured from a probe element. */
   #rowHeight = 36;
@@ -416,6 +445,11 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
+    if (this.#stale) {
+      this.#stale = false;
+      this.#model = this.#createModel(this.dataSource, this.#model.getState());
+      this.requestUpdate();
+    }
     if (!this.label && !this.#slots.has('label') && !this.hasAttribute('aria-label')) {
       this.warn('needs a label: set the `label` attribute or fill the `label` slot.');
     }
@@ -423,6 +457,11 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    // Server mode: abort requests and timers; connecting again creates a new model.
+    if (this.#model.mode === 'server') {
+      this.#model.destroy();
+      this.#stale = true;
+    }
     this.#scroller?.removeEventListener('scroll', this.#onScroll);
     this.#scroller = undefined;
     cancelAnimationFrame(this.#frame);
@@ -448,8 +487,25 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
    *   `delimiter`, `header`, `bom`, `formatters`, `useColumnFormat`, `formulaGuard`, `filename`.
    */
   async exportCsv(options: DataGridCsvOptions<Row> = {}): Promise<string> {
-    const { exportCsv } = await import('./model/csv.js');
-    const csv = exportCsv(this.#model, options);
+    const { exportCsv, toCsv } = await import('./model/csv.js');
+    const model = this.#model;
+    let csv: string;
+    if (this.dataSource && model.mode === 'server') {
+      // Server mode holds only the rows in view: ask the data source for the whole result.
+      const { rows } = await this.dataSource.getRows({
+        start: 0,
+        end: model.getTotalRowCount(),
+        sort: this.sort,
+        filters: this.filters,
+        signal: new AbortController().signal,
+      });
+      const columns = options.columns === 'all' ? model.getColumns() : model.getColumnLayout().all;
+      const chosen =
+        options.rows === 'selected'
+          ? rows.filter((row) => model.isSelected(model.getRowKey(row)))
+          : rows;
+      csv = toCsv(chosen, columns, options);
+    } else csv = exportCsv(model, options);
     if (options.filename) {
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -505,6 +561,12 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
 
   /** Brings the model in line with the properties set since the last update. */
   #sync(changed: PropertyValues) {
+    if (changed.has('dataSource')) {
+      // Client and server mode are different models; the state carries over.
+      const old = this.#model;
+      this.#model = this.#createModel(this.dataSource, old.getState());
+      old.destroy();
+    }
     const model = this.#model;
     if (changed.has('columns')) model.setColumns(this.columns);
     if (changed.has('rows')) model.setRows(this.rows);
@@ -541,6 +603,18 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
       this.#f[key] = m;
       this.requestUpdate();
     });
+  }
+
+  /**
+   * Server mode: reports the rendered window to the model before rendering, so it requests the
+   * rows in view (the window is computed in the virtualiser's `hostUpdate`, after `willUpdate`).
+   */
+  protected override update(changed: PropertyValues): void {
+    if (this.#model.mode === 'server') {
+      const { start, end } = this.#virtual.range;
+      this.#model.setViewport(end > start ? { start, end } : null);
+    }
+    super.update(changed);
   }
 
   /** A cell had focus when the update started. */
@@ -784,7 +858,11 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
       event.preventDefault();
       const row = r >= this.#headerRows ? this.#model.getRow(r - this.#headerRows) : undefined;
       if (row !== undefined && this.selection !== 'none') this.#toggle(this.#model.getRowKey(row));
-    } else if (key === 'Control+a' && this.selection === 'multiple') {
+    } else if (
+      key === 'Control+a' &&
+      this.selection === 'multiple' &&
+      this.#model.mode === 'client'
+    ) {
       event.preventDefault();
       this.#selectAll(true);
     } else if (key.startsWith('Alt+Shift+Arrow') && r === 0 && def && this.reorderable) {
@@ -1270,16 +1348,18 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     if (!def) {
       const t = this.#localize;
       const state = this.#model.getSelectAllState();
+      // "Select all" needs every row's key: client mode only (see RFC-0033).
+      const all = this.selection === 'multiple' && this.#model.mode === 'client';
       return html`<div
         role="columnheader"
         aria-colindex=${c + 1}
         data-c=${c}
         data-ps=${ps}
-        tabindex=${this.selection === 'multiple' ? nothing : tab}
+        tabindex=${all ? nothing : tab}
         class="sel"
       >
         ${
-          this.selection === 'multiple'
+          all
             ? html`<input
                 type="checkbox"
                 tabindex=${tab}
@@ -1468,6 +1548,7 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
       aria-rowindex=${r + 1}
       aria-selected=${selectable ? String(on) : nothing}
       ?data-selected=${on}
+      ?data-loading=${row === undefined}
       data-r=${r}
     >
       ${this.#rendered.map((col) => (col ? this.#cell(col, row, r, key, on) : this.#gap()))}
@@ -1476,6 +1557,8 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
 
   override render() {
     const count = this.#model.getRowCount();
+    // Server mode: unknown total until the first response; busy while a request is pending.
+    const status = this.#model.getServerStatus();
     const { start, end } = this.#virtual.range;
     const hasLabel = this.#slots.has('label');
     const focused = this.#focus.r - this.#headerRows;
@@ -1497,7 +1580,8 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
         tabindex="-1"
         aria-label=${hasLabel ? nothing : this.label || nothing}
         aria-labelledby=${hasLabel ? 'label' : nothing}
-        aria-rowcount=${this.#headerRows + count}
+        aria-rowcount=${status && !status.totalKnown ? -1 : this.#headerRows + count}
+        aria-busy=${status?.loading ? 'true' : nothing}
         aria-colcount=${this.#cols.length}
         aria-multiselectable=${this.selection === 'multiple' ? 'true' : nothing}
         @focusin=${this.#onFocusIn}
