@@ -4,7 +4,7 @@ date: 2026-12-09
 tag: ui-data-grid
 class: UiDataGrid
 priority: P1
-task: P2-01, P2-02, P2-03, P2-04, P2-05
+task: P2-01, P2-02, P2-03, P2-04, P2-05, P2-06
 size-tier: grid
 ---
 
@@ -23,7 +23,8 @@ is in the branch.
 | P2-03 | APG grid keyboard, `aria-rowcount`/`aria-colcount`, `ui-row-activate` | Done |
 | P2-04 | Sorting (multi-sort) and single or multiple selection, with announcements | Done |
 | P2-05 | Filtering: a filter row loaded on demand (text, number and date ranges, set), with announcements | Done |
-| P2-06 to P2-10 | Resize, reorder and pinning UI, editing, CSV export, server data source | Later wave |
+| P2-06 | Column resize: `resizable`, `columnWidths`, drag handle (loaded on demand) and Alt+arrow keys | Done |
+| P2-07 to P2-10 | Reorder and pinning UI, editing, CSV export, server data source | Later wave |
 
 ## Problem and use cases
 
@@ -44,7 +45,10 @@ table for up to a few hundred rows; above that, or when cells need grid navigati
 | `sort` | – | `SortModel` | `[]` | no | `[{ id, direction }]`, first entry is the primary sort (P2-04). |
 | `filters` | – | `FilterModel` | `[]` | no | Active column filters, plain serialisable data: `{ id, type: 'text', value, op? }`, `{ id, type: 'number', min?, max? }`, `{ id, type: 'date', from?, to? }`, `{ id, type: 'set', values }`. A row must match all. |
 
-`dataSource`, `features` and the other TDD §19 options arrive with their tasks (P2-06 to P2-10).
+| `resizable` | `resizable` | `boolean` | `false` | yes | Adds a resize handle to every header and the Alt+arrow keys (P2-06). |
+| `columnWidths` | – | `Record<string, number>` | `{}` | no | Widths set by the user in px, by column id; they win over `width` and are clamped to `minWidth`/`maxWidth` (P2-06). |
+
+`dataSource`, `features` and the other TDD §19 options arrive with their tasks (P2-07 to P2-10).
 
 ## Events
 
@@ -54,6 +58,7 @@ table for up to a few hundred rows; above that, or when cells need grid navigati
 | `ui-sort-change` | The user activated a sortable header (click, Enter, Space; Shift adds a column) | `{ sort, column, direction }` | yes |
 | `ui-selection-change` | The user selected or cleared rows (checkbox, Space, select all) | `{ selected }` | yes |
 | `ui-filter-change` | The user changed a filter in the filter row | `{ filters, column }` | yes |
+| `ui-column-resize` | The user resized a column (end of a drag, or each Alt+arrow press) | `{ column, width, columnWidths }` | yes |
 | `ui-row-activate` | The user pressed Enter on a data cell or double-clicked a row | `{ row, key, index }` | no |
 
 None fires when the matching property is set from code. Cancelling keeps the current state (the UI is put back).
@@ -97,6 +102,7 @@ first header cell.
 | Escape | While editing a filter: back to the filter cell |
 | Space | Toggle the row's selection (on a header: sort) |
 | Ctrl+A | Select every row (`multiple`) |
+| Alt+ArrowRight / Alt+ArrowLeft | On a header of a `resizable` grid: widen / narrow the column by 16 px (swapped in RTL) |
 
 Moving to a row or column outside the view scrolls it clear of the sticky header and pinned columns (computed from cached
 sizes; no layout read), renders, then focuses with `preventScroll`. Keys typed into a text field inside a cell stay with
@@ -162,10 +168,25 @@ Rendering, as built (P2-02):
 - Deviation: a `set` filter chosen in the row is one value; several values come from `filters` (shown as one extra
   option). A multi-select set picker would need a popup, which the filter row does not have yet.
 
+## Column resize (P2-06)
+
+- TDD §19 feature module: `data-grid/resize.ts` is imported when `resizable` is set (its own chunk). It follows one drag;
+  the grid keeps the widths, the event and the keyboard.
+- Every data header gets an 8 px handle at its inline end (`aria-hidden`, `cursor: col-resize`). A drag captures the
+  pointer, so its listeners live only while the button is down; the width follows the pointer (mirrored in RTL) and is
+  clamped to the column's `minWidth` (40 px when it has none) and `maxWidth`. `ui-column-resize` fires once, when the
+  drag ends; cancelling it puts the width from before the drag back.
+- Keyboard equivalent (WCAG 2.5.7): Alt+ArrowRight and Alt+ArrowLeft on a header change the width by 16 px (swapped in
+  RTL), each press a cancelable `ui-column-resize`; the width is announced. A press at a bound changes nothing and fires
+  nothing.
+- `columnWidths` is the model's `GridState.columnWidths`: the user's widths win over `ColumnDef.width`. Setting it from
+  code fires nothing.
+
 ## Built-in strings and formatting
 
 New keys in `@heliumui/core/localize`: `sortedAscending(column)`, `sortedDescending(column)`, `sortCleared` (P2-04);
-`filterColumn(column)` ("Filter Name"), `filterFrom`, `filterTo`, `filterAll`, `rowCount(count)` (P2-05). Reused:
+`filterColumn(column)` ("Filter Name"), `filterFrom`, `filterTo`, `filterAll`, `rowCount(count)` (P2-05);
+`columnResized(column, width)` ("Name, 180 pixels", P2-06). Reused:
 `selectAllRows`, `selectRow(name)` (the row's first column text), `selectedCount(count)`. Cell text comes from `format`
 (the documented fast path).
 

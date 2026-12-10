@@ -56,6 +56,8 @@ export interface Translation {
   filterAll: string;
   /** Announced when the user filters (`ui-data-grid`): "248 rows". */
   rowCount: (count: number) => string;
+  /** Announced when the user resizes a column (`ui-data-grid`): "Name, 180 pixels". */
+  columnResized: (column: string, width: number) => string;
   /** Error of a required group with nothing checked (`ui-checkbox-group`). */
   selectAtLeastOne: string;
   /** Error of a required single choice with nothing chosen (`ui-radio-group`). */
@@ -101,6 +103,7 @@ export const en: Translation = {
   filterTo: 'To',
   filterAll: 'All',
   rowCount: (count) => (count === 1 ? '1 row' : `${count} rows`),
+  columnResized: (column, width) => `${column}, ${width} pixels`,
   selectAtLeastOne: 'Select at least one option.',
   selectOne: 'Select an option.',
 };

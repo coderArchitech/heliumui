@@ -4,6 +4,7 @@ import * as React from 'react';
 import { createComponent, type EventName } from '@lit/react';
 import {
   UiDataGrid,
+  type DataGridColumnResizeDetail,
   type DataGridFilterChangeDetail,
   type DataGridRowActivateDetail,
   type DataGridSelectionChangeDetail,
@@ -18,6 +19,10 @@ export const DataGrid = createComponent({
   react: React,
   displayName: 'DataGrid',
   events: {
+    /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
+    onUiColumnResize: 'ui-column-resize' as EventName<
+      CustomEvent<DataGridColumnResizeDetail> & { currentTarget: UiDataGrid }
+    >,
     /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
     onUiFilterChange: 'ui-filter-change' as EventName<
       CustomEvent<DataGridFilterChangeDetail> & { currentTarget: UiDataGrid }

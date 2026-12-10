@@ -152,6 +152,9 @@ declare module 'svelte/elements' {
     'ui-data-grid': HTMLAttributes<UiDataGrid> & {
       /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
       label?: UiDataGrid['label'] | null;
+      /** Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
+      Alt+ArrowRight on it. */
+      resizable?: UiDataGrid['resizable'] | null;
       /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
       selection?: UiDataGrid['selection'] | null;
       /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
@@ -169,6 +172,10 @@ declare module 'svelte/elements' {
       /** The user pressed Enter on a data cell or double-clicked a row. */
       'onui-row-activate'?: (
         event: CustomEvent<DataGridRowActivateDetail> & { currentTarget: UiDataGrid },
+      ) => void;
+      /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
+      'onui-column-resize'?: (
+        event: CustomEvent<DataGridColumnResizeDetail> & { currentTarget: UiDataGrid },
       ) => void;
       /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
       'onui-viewport-change'?: (

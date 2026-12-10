@@ -301,15 +301,28 @@ describe('ui-data-grid keyboard', () => {
 
   test('every key in the map does what it says', async () => {
     const filtered = columns.map((c) => (c.id === 'team' ? { ...c, filter: 'text' as const } : c));
-    const el = await grid({ rows: many(200), selection: 'multiple', columns: filtered });
+    const el = await grid({
+      rows: many(200),
+      selection: 'multiple',
+      columns: filtered,
+      resizable: true,
+    });
     await filterRow(el);
     await frame();
     await testKeyboardMap(el, dataGridKeyboard, {
       events: ['ui-row-activate'],
       setup: async ({ key }) => {
         // Start in the middle so every move has room; F2 and Escape start in the filter row.
-        const start = key === 'Enter' ? [2, 2] : key === 'F2' || key === 'Escape' ? [1, 3] : [4, 2];
+        const start =
+          key === 'Enter'
+            ? [2, 2]
+            : key === 'F2' || key === 'Escape'
+              ? [1, 3]
+              : key.startsWith('Alt+')
+                ? [0, 2]
+                : [4, 2];
         el.selected = [];
+        el.columnWidths = {};
         el.scrollToIndex(0, 'start');
         await frame();
         await frame();
@@ -317,7 +330,7 @@ describe('ui-data-grid keyboard', () => {
         const cell = root(el).querySelector<HTMLElement>(
           `[data-r="${start[0]}"] > [data-c="${start[1]}"]`,
         )!;
-        cell.focus();
+        (cell.querySelector<HTMLElement>('button') ?? cell).focus();
         if (key === 'Escape') cell.querySelector<HTMLElement>('.f')!.focus();
         await el.updateComplete;
       },
@@ -337,6 +350,8 @@ describe('ui-data-grid keyboard', () => {
         Escape: () => expect(active(el)!.matches('[data-c="3"].filter')).toBe(true),
         ' ': () => expect(el.selected).toHaveLength(1),
         'Control+a': () => expect(el.selected).toHaveLength(200),
+        'Alt+ArrowRight': () => expect(el.columnWidths).toEqual({ age: 166 }),
+        'Alt+ArrowLeft': () => expect(el.columnWidths).toEqual({ age: 134 }),
       },
     });
   });
@@ -752,5 +767,122 @@ describe('ui-data-grid filtering', () => {
     el.columns = columns;
     await el.updateComplete;
     expect(root(el).querySelector('.filters')).toBeNull();
+  });
+});
+
+/** Waits until the lazily loaded feature has rendered `selector`. */
+const loaded = async (el: UiDataGrid<Person>, selector: string) => {
+  await expect.poll(() => el.shadowRoot!.querySelector(selector)).not.toBeNull();
+  await el.updateComplete;
+};
+const headerCell = (el: HTMLElement, name: string) =>
+  [...root(el).querySelectorAll<HTMLElement>('[role="columnheader"]')].find(
+    (h) => h.textContent!.trim() === name,
+  )!;
+const width = (el: HTMLElement, name: string) => headerCell(el, name).getBoundingClientRect().width;
+
+describe('ui-data-grid column resize', () => {
+  test('without resizable there is no resize handle', async () => {
+    const el = await grid();
+    await frame();
+    expect(root(el).querySelector('.rz')).toBeNull();
+    expect(el.resizable).toBe(false);
+  });
+
+  test('resizable adds a hidden resize handle to every data header', async () => {
+    const el = await grid({ resizable: true, selection: 'multiple' });
+    await loaded(el, '.rz');
+    expect(el).toHaveAttribute('resizable');
+    const handles = root(el).querySelectorAll('.rz');
+    expect(handles).toHaveLength(3);
+    for (const handle of handles) expect(handle).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('dragging a header edge resizes the column and fires ui-column-resize once', async () => {
+    const el = await grid({ resizable: true });
+    await loaded(el, '.rz');
+    const spy = vi.fn();
+    el.addEventListener('ui-column-resize', spy);
+    const handle = headerCell(el, 'Name').querySelector<HTMLElement>('.rz')!;
+    // From the handle to 60 px past it, inside the next column.
+    await userEvent.dragAndDrop(handle, headerCell(el, 'Age'), {
+      sourcePosition: { x: 4, y: 10 },
+      targetPosition: { x: 64, y: 10 },
+    } as never);
+    await el.updateComplete;
+    expect(spy).toHaveBeenCalledTimes(1);
+    const { detail } = spy.mock.lastCall![0] as CustomEvent;
+    expect(detail.column).toBe('name');
+    // The pointer starts 4 px into the 8 px handle at the column's end: 150 - 4 + 4 + 64.
+    expect(detail.width).toBeGreaterThanOrEqual(214);
+    expect(detail.width).toBeLessThanOrEqual(222);
+    expect(el.columnWidths).toEqual({ name: detail.width });
+    expect(width(el, 'Name')).toBe(detail.width);
+  });
+
+  test('Alt+ArrowRight and Alt+ArrowLeft resize the focused header, within minWidth and maxWidth', async () => {
+    const el = await grid({
+      resizable: true,
+      columns: [{ id: 'name', header: 'Name', width: 100, minWidth: 80, maxWidth: 130 }],
+    });
+    await loaded(el, '.rz');
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}');
+    await el.updateComplete;
+    expect(el.columnWidths).toEqual({ name: 116 });
+    expect(width(el, 'Name')).toBe(116);
+    await userEvent.keyboard('{Alt>}{ArrowRight}{ArrowRight}{/Alt}');
+    expect(el.columnWidths).toEqual({ name: 130 });
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{ArrowLeft}{ArrowLeft}{/Alt}');
+    expect(el.columnWidths).toEqual({ name: 82 });
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}');
+    expect(el.columnWidths).toEqual({ name: 80 });
+    // Focus stays on the header, and the width is announced.
+    expect(at(el)).toEqual([0, 0]);
+    await expect
+      .poll(() => document.querySelector('[data-ui-announcer="polite"]')?.textContent)
+      .toContain('Name, 80 pixels');
+  });
+
+  test('Alt+ArrowLeft widens in RTL', async () => {
+    const el = await fixture<UiDataGrid<Person>>(
+      html`<div dir="rtl"><ui-data-grid label="People" resizable></ui-data-grid></div>`,
+    ).then((d) => d.querySelector<UiDataGrid<Person>>('ui-data-grid')!);
+    Object.assign(el, { columns, rows: people });
+    await loaded(el, '.rz');
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}');
+    expect(el.columnWidths).toEqual({ name: 166 });
+  });
+
+  test('cancelling ui-column-resize puts the width back; at a bound nothing fires', async () => {
+    const el = await grid({
+      resizable: true,
+      columns: [{ id: 'name', header: 'Name', width: 40 }],
+    });
+    await loaded(el, '.rz');
+    const spy = vi.fn((e: Event) => e.preventDefault());
+    el.addEventListener('ui-column-resize', spy);
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}');
+    await el.updateComplete;
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(el.columnWidths).toEqual({});
+    expect(width(el, 'Name')).toBe(40);
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}');
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  test('setting columnWidths from code resizes without an event; Alt+arrows do nothing unless resizable', async () => {
+    const el = await grid();
+    const spy = vi.fn();
+    el.addEventListener('ui-column-resize', spy);
+    el.columnWidths = { age: 90 };
+    await el.updateComplete;
+    expect(width(el, 'Age')).toBe(90);
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}');
+    expect(el.columnWidths).toEqual({ age: 90 });
+    expect(spy).not.toHaveBeenCalled();
   });
 });

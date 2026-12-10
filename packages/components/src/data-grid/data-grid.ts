@@ -7,10 +7,12 @@ import { ResizeController } from '@heliumui/core/resize';
 import { MAX_SIZE, VirtualizerController, computeRange } from '@heliumui/core/virtualizer';
 
 import styles from './data-grid.styles.js';
-// Types only: the module itself is imported on demand.
+// Types only: feature modules are imported on demand.
 import type * as Filtering from './filtering.js';
+import type * as Resize from './resize.js';
 import {
   autoKey,
+  columnWidth,
   columnWindow,
   createGridModel,
   getCellValue,
@@ -67,6 +69,16 @@ export interface DataGridFilterChangeDetail {
   column: string;
 }
 
+/** `detail` of `ui-column-resize`. */
+export interface DataGridColumnResizeDetail {
+  /** Id of the resized column. */
+  column: string;
+  /** Its new width in px. */
+  width: number;
+  /** Every width the user has set, by column id (the new `columnWidths`). */
+  columnWidths: Record<string, number>;
+}
+
 /** `detail` of `ui-selection-change`. */
 export interface DataGridSelectionChangeDetail {
   /** The keys of the selected rows after the change. */
@@ -108,7 +120,24 @@ export const dataGridKeyboard = [
   { keys: ['Escape'], action: 'While editing a filter: back to the filter cell' },
   { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' },
   { keys: ['Control+a'], action: 'Select every row (`selection="multiple"`)' },
+  {
+    keys: ['Alt+ArrowRight'],
+    action: 'On a header (`resizable`): widen the column by 16 px (narrow it in RTL)',
+  },
+  {
+    keys: ['Alt+ArrowLeft'],
+    action: 'On a header (`resizable`): narrow the column by 16 px (widen it in RTL)',
+  },
 ] as const satisfies KeyboardMap;
+
+/** Feature modules (TDD §19), each imported on demand when the grid needs it. */
+interface Features {
+  filtering: typeof Filtering;
+  resize: typeof Resize;
+}
+
+/** Narrowest width a user can resize a column to, unless its `minWidth` says otherwise. */
+const MIN_WIDTH = 40;
 
 /** A rendered column: a data column, or the selection column (no `def`). */
 interface GridColumn<Row> {
@@ -152,6 +181,7 @@ const defaultKey = (row: unknown) => {
  * @fires {CustomEvent<DataGridSortChangeDetail>} ui-sort-change - The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.
  * @fires {CustomEvent<DataGridSelectionChangeDetail>} ui-selection-change - The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
  * @fires {CustomEvent<DataGridRowActivateDetail>} ui-row-activate - The user pressed Enter on a data cell or double-clicked a row.
+ * @fires {CustomEvent<DataGridColumnResizeDetail>} ui-column-resize - The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.
  * @fires {CustomEvent<DataGridViewportChangeDetail>} ui-viewport-change - The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
  */
 export class UiDataGrid<Row = DataGridRow> extends UiElement {
@@ -165,7 +195,9 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     selected: { attribute: false },
     sort: { attribute: false },
     filters: { attribute: false },
+    columnWidths: { attribute: false },
     label: { reflect: true, useDefault: true },
+    resizable: { type: Boolean, reflect: true, useDefault: true },
     selection: { reflect: true, useDefault: true },
   };
 
@@ -199,6 +231,18 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
    */
   filters: FilterModel = [];
 
+  /**
+   * Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
+   * Alt+ArrowRight on it.
+   */
+  resizable = false;
+
+  /**
+   * Column widths set by the user, in px by column id. They win over the columns' `width` and
+   * are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout.
+   */
+  columnWidths: Record<string, number> = {};
+
   readonly #slots = new HasSlotController(this, ['label']);
   readonly #localize = new LocalizeController(this);
   readonly #model: GridModel<Row> = createGridModel<Row>({
@@ -220,9 +264,9 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
 
   /** Header rows above the data: the header, and the filter row once filtering has loaded. */
   #headerRows = 1;
-  /** The filtering feature, loaded when a column has `filter`. */
-  #filtering: typeof Filtering | undefined;
-  #loadingFilters = false;
+  /** Feature modules loaded so far. */
+  readonly #f: Partial<Features> = {};
+  readonly #loading = new Set<keyof Features>();
   /** Column of the filter cell being edited (its controls are tabbable), or -1. */
   #editing = -1;
   #announceTimer: ReturnType<typeof setTimeout> | undefined;
@@ -361,18 +405,28 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     if (changed.has('rows')) model.setRows(this.rows);
     if (changed.has('sort')) model.setSort(this.sort);
     if (changed.has('filters')) model.setFilters(this.filters);
-    if (!this.#filtering && !this.#loadingFilters && this.columns.some((c) => c.filter)) {
-      this.#loadingFilters = true;
-      void import('./filtering.js').then((m) => {
-        this.#filtering = m;
-        this.requestUpdate();
-      });
-    }
+    if (changed.has('columnWidths')) model.setState({ columnWidths: this.columnWidths });
+    this.#load(
+      'filtering',
+      this.columns.some((c) => c.filter),
+      () => import('./filtering.js'),
+    );
+    this.#load('resize', this.resizable, () => import('./resize.js'));
     if (changed.has('selection')) model.setSelectionMode(this.selection);
     if (changed.has('selected') || changed.has('selection')) {
       const keys = this.selection === 'single' ? this.selected.slice(0, 1) : this.selected;
       model.setState({ selection: { mode: 'some', keys: new Set(keys) } });
     }
+  }
+
+  /** Imports a feature module the first time it is `needed`, then renders again. */
+  #load<K extends keyof Features>(key: K, needed: boolean, load: () => Promise<Features[K]>) {
+    if (!needed || this.#f[key] || this.#loading.has(key)) return;
+    this.#loading.add(key);
+    void load().then((m) => {
+      this.#f[key] = m;
+      this.requestUpdate();
+    });
   }
 
   /** A cell had focus when the update started. */
@@ -389,7 +443,7 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   /** Columns, their widths, pinning and the column window (no layout reads). */
   #layout() {
     const model = this.#model;
-    const headerRows = this.#filtering && this.columns.some((c) => c.filter) ? 2 : 1;
+    const headerRows = this.#f.filtering && this.columns.some((c) => c.filter) ? 2 : 1;
     if (headerRows !== this.#headerRows) {
       if (this.#focus.r > 0)
         this.#focus = { ...this.#focus, r: this.#focus.r + headerRows - this.#headerRows };
@@ -561,7 +615,14 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
       1,
       Math.floor((this.#viewportHeight - this.#headHeight) / this.#rowHeight),
     );
-    const key = (event.ctrlKey || event.metaKey ? 'Control+' : '') + event.key;
+    const key =
+      (event.ctrlKey || event.metaKey ? 'Control+' : '') +
+      (event.altKey ? (event.shiftKey ? 'Alt+Shift+' : 'Alt+') : '') +
+      event.key;
+    const def = this.#cols[c]?.def;
+    const wider = ({ 'Alt+ArrowRight': step, 'Alt+ArrowLeft': -step } as Record<string, number>)[
+      key
+    ];
     const moves: Record<string, [number, number]> = {
       ArrowRight: [r, c + step],
       ArrowLeft: [r, c - step],
@@ -601,7 +662,52 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     } else if (key === 'Control+a' && this.selection === 'multiple') {
       event.preventDefault();
       this.#selectAll(true);
+    } else if (wider && r === 0 && def && this.resizable) {
+      event.preventDefault();
+      const prev = this.columnWidths;
+      this.#setWidth(def, columnWidth(def, prev) + wider * 16);
+      this.#resized(def, prev);
     }
+  }
+
+  /** Sets the user width of `def`, clamped to its `minWidth` (at least 40 px) and `maxWidth`. */
+  #setWidth(def: ColumnDef<Row>, width: number) {
+    const min = def.minWidth ?? MIN_WIDTH;
+    const clamped = Math.round(Math.min(def.maxWidth ?? Infinity, Math.max(min, width)));
+    this.columnWidths = { ...this.columnWidths, [def.id]: clamped };
+  }
+
+  /**
+   * After a resize: fires the cancelable `ui-column-resize` (cancelling puts `prev` back) and
+   * announces the width. Nothing happens when the width did not change.
+   */
+  #resized(def: ColumnDef<Row>, prev: Record<string, number>) {
+    const width = columnWidth(def, this.columnWidths);
+    if (width === columnWidth(def, prev)) {
+      this.columnWidths = prev;
+      return;
+    }
+    const detail = { column: def.id, width, columnWidths: this.columnWidths };
+    if (
+      this.emit<DataGridColumnResizeDetail>('ui-column-resize', detail, { cancelable: true })
+        .defaultPrevented
+    ) {
+      this.columnWidths = prev;
+    } else void announce(this.#localize.term('columnResized', def.header, width));
+  }
+
+  /** A drag of a header's resize handle (the resize feature follows the pointer). */
+  #startResize(event: PointerEvent, def: ColumnDef<Row>) {
+    if (event.button !== 0 || !this.#f.resize) return;
+    const prev = this.columnWidths;
+    this.#f.resize.dragResize(event, {
+      width: columnWidth(def, prev),
+      min: def.minWidth ?? MIN_WIDTH,
+      max: def.maxWidth ?? Infinity,
+      rtl: this.#localize.dir === 'rtl',
+      move: (width) => this.#setWidth(def, width),
+      end: () => this.#resized(def, prev),
+    });
   }
 
   /** Header activation: the next sort for the column, through a cancelable event. */
@@ -674,11 +780,12 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   /** A filter control changed: the new filters, through a cancelable event. */
   #onInput(event: Event) {
     const control = event.target as HTMLElement;
-    if (!this.#filtering || !control.matches('.f')) return;
+    const filtering = this.#f.filtering;
+    if (!filtering || !control.matches('.f')) return;
     const cell = control.closest<HTMLElement>('[data-c]')!;
     const def = this.#cols[Number(cell.dataset.c)]!.def!;
     const current = this.filters.find((f) => f.id === def.id);
-    const next = this.#filtering.readFilter(def, cell, this.rows, current);
+    const next = filtering.readFilter(def, cell, this.rows, current);
     if (JSON.stringify(next) === JSON.stringify(current)) return;
     const filters: ColumnFilter[] = this.filters.filter((f) => f.id !== def.id);
     if (next) filters.push(next);
@@ -687,7 +794,7 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
       this.emit<DataGridFilterChangeDetail>('ui-filter-change', detail, { cancelable: true })
         .defaultPrevented
     ) {
-      this.#filtering.writeFilter(def, cell, current, this.rows);
+      filtering.writeFilter(def, cell, current, this.rows);
       return;
     }
     this.filters = filters;
@@ -868,6 +975,15 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
             </button>`
           : def.header
       }
+      ${
+        this.resizable && this.#f.resize
+          ? html`<span
+              class="rz"
+              aria-hidden="true"
+              @pointerdown=${(e: PointerEvent) => this.#startResize(e, def)}
+            ></span>`
+          : nothing
+      }
     </div>`;
   }
 
@@ -886,7 +1002,7 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     >
       ${
         def?.filter
-          ? this.#filtering!.filterControls({
+          ? this.#f.filtering!.filterControls({
               def,
               filter: this.filters.find((f) => f.id === def.id),
               rows: this.rows,

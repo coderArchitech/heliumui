@@ -241,6 +241,36 @@ export const Filtering: Story = {
   },
 };
 
+/**
+ * `resizable`: drag the edge of a header, or press Alt+ArrowLeft or Alt+ArrowRight on it. The
+ * widths are in `columnWidths`; `ui-column-resize` reports each change.
+ */
+export const ResizableColumns: Story = {
+  render: () => html`
+    <ui-data-grid
+      label="Employees"
+      resizable
+      .columns=${columns.map((c) => (c.id === 'name' ? { ...c, minWidth: 120, maxWidth: 320 } : c))}
+      .rows=${rows.slice(0, 1000)}
+    ></ui-data-grid>
+  `,
+  play: async ({ canvasElement }) => {
+    const grid = host(canvasElement);
+    const onResize = fn();
+    grid.addEventListener('ui-column-resize', onResize);
+    const name = await inGrid(canvasElement).findByRole('button', { name: 'Name' });
+    await waitFor(() => expect(grid.shadowRoot!.querySelector('.rz')).not.toBeNull());
+    name.focus();
+    await userEvent.keyboard('{Alt>}{ArrowRight}{ArrowRight}{/Alt}');
+    await expect(onResize).toHaveBeenCalledTimes(2);
+    await expect(grid.columnWidths).toEqual({ name: 212 });
+    // Setting the widths from code fires nothing.
+    grid.columnWidths = {};
+    await grid.updateComplete;
+    await expect(onResize).toHaveBeenCalledTimes(2);
+  },
+};
+
 /** Columns pinned to the start and the end stay in view while the grid scrolls sideways. */
 export const PinnedColumns: Story = {
   render: () => html`

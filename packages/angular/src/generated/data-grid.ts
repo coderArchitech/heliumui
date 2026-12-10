@@ -3,6 +3,7 @@ import { Directive, ElementRef, EventEmitter, NgZone, Output, inject } from '@an
 import '@heliumui/ui/data-grid';
 import type {
   UiDataGrid as UiDataGridElement,
+  DataGridColumnResizeDetail,
   DataGridFilterChangeDetail,
   DataGridRowActivateDetail,
   DataGridSelectionChangeDetail,
@@ -13,7 +14,18 @@ import type {
 import { proxyInputs } from '../proxy';
 import type { ProxyInputs } from '../proxy';
 
-const inputs = ['columns', 'rows', 'rowKey', 'label', 'selection', 'selected', 'sort', 'filters'];
+const inputs = [
+  'columns',
+  'rows',
+  'rowKey',
+  'label',
+  'selection',
+  'selected',
+  'sort',
+  'filters',
+  'resizable',
+  'columnWidths',
+];
 
 /** A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header stays in view, and row height follows the density tokens. Data comes from `columns` and `rows`. Proxy for `<ui-data-grid>`: inputs set the element's properties. */
 @Directive({
@@ -23,6 +35,9 @@ const inputs = ['columns', 'rows', 'rowKey', 'label', 'selection', 'selected', '
 })
 export class UiDataGridComponent {
   protected readonly el = inject<ElementRef<UiDataGridElement>>(ElementRef).nativeElement;
+
+  /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
+  @Output() readonly uiColumnResize = new EventEmitter<CustomEvent<DataGridColumnResizeDetail>>();
 
   /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
   @Output() readonly uiFilterChange = new EventEmitter<CustomEvent<DataGridFilterChangeDetail>>();
@@ -45,6 +60,9 @@ export class UiDataGridComponent {
 
   constructor() {
     const zone = inject(NgZone);
+    this.el.addEventListener('ui-column-resize', (event) =>
+      zone.run(() => this.uiColumnResize.emit(event as CustomEvent<DataGridColumnResizeDetail>)),
+    );
     this.el.addEventListener('ui-filter-change', (event) =>
       zone.run(() => this.uiFilterChange.emit(event as CustomEvent<DataGridFilterChangeDetail>)),
     );
@@ -74,7 +92,15 @@ export class UiDataGridComponent {
 /** Inputs: each sets the element property of the same name. Boolean and number inputs also take attribute strings. */
 export interface UiDataGridComponent extends ProxyInputs<
   UiDataGridElement,
-  'columns' | 'rows' | 'rowKey' | 'label' | 'selection' | 'selected' | 'sort' | 'filters',
-  never,
+  | 'columns'
+  | 'rows'
+  | 'rowKey'
+  | 'label'
+  | 'selection'
+  | 'selected'
+  | 'sort'
+  | 'filters'
+  | 'columnWidths',
+  'resizable',
   never
 > {}

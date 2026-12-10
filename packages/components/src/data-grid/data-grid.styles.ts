@@ -209,6 +209,23 @@ export default css`
     font-size: 0.75em;
   }
 
+  /* Resize handle at the inline end of a header (resizable grids). Header cells are
+     contained, so they are its containing block. */
+  .rz {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    box-sizing: border-box;
+    inline-size: 8px;
+    cursor: col-resize;
+    touch-action: none;
+  }
+
+  .rz:hover,
+  .rz:active {
+    border-inline-end: var(--ui-focus-ring-width) solid var(--ui-color-border-strong);
+  }
+
   .hidden {
     position: absolute;
     inline-size: 1px;
@@ -251,6 +268,11 @@ export default css`
     .r input:focus-visible,
     .r select:focus-visible {
       outline-color: Highlight;
+    }
+
+    .rz:hover,
+    .rz:active {
+      border-color: Highlight;
     }
 
     .f {

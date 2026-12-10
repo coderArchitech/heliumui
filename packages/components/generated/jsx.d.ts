@@ -28,6 +28,7 @@ import type {
   DataGridSortChangeDetail,
   DataGridSelectionChangeDetail,
   DataGridRowActivateDetail,
+  DataGridColumnResizeDetail,
   DataGridViewportChangeDetail,
 } from '../dist/data-grid/data-grid.js';
 import type { UiDetails } from '../dist/details/details.js';
@@ -445,6 +446,9 @@ native checkboxes. */
 export type UiDataGridProps = {
   /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
   label?: UiDataGrid['label'] | undefined;
+  /** Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
+Alt+ArrowRight on it. */
+  resizable?: UiDataGrid['resizable'] | undefined;
   /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
   selection?: UiDataGrid['selection'] | undefined;
   /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. */
@@ -461,6 +465,9 @@ export type UiDataGridProps = {
   /** The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
 A column with `filter` gets a control in the filter row below the header. */
   filters?: UiDataGrid['filters'] | undefined;
+  /** Column widths set by the user, in px by column id. They win over the columns' `width` and
+are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. */
+  columnWidths?: UiDataGrid['columnWidths'] | undefined;
 
   /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
   'onui-filter-change'?: ((e: CustomEvent<DataGridFilterChangeDetail>) => void) | undefined;
@@ -470,6 +477,8 @@ A column with `filter` gets a control in the filter row below the header. */
   'onui-selection-change'?: ((e: CustomEvent<DataGridSelectionChangeDetail>) => void) | undefined;
   /** The user pressed Enter on a data cell or double-clicked a row. */
   'onui-row-activate'?: ((e: CustomEvent<DataGridRowActivateDetail>) => void) | undefined;
+  /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
+  'onui-column-resize'?: ((e: CustomEvent<DataGridColumnResizeDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
   'onui-viewport-change'?: ((e: CustomEvent<DataGridViewportChangeDetail>) => void) | undefined;
 };
@@ -477,6 +486,9 @@ A column with `filter` gets a control in the filter row below the header. */
 export type UiDataGridSolidJsProps = {
   /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
   'prop:label'?: UiDataGrid['label'] | undefined;
+  /** Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
+Alt+ArrowRight on it. */
+  'prop:resizable'?: UiDataGrid['resizable'] | undefined;
   /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
   'prop:selection'?: UiDataGrid['selection'] | undefined;
   /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. */
@@ -493,6 +505,9 @@ export type UiDataGridSolidJsProps = {
   /** The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
 A column with `filter` gets a control in the filter row below the header. */
   'prop:filters'?: UiDataGrid['filters'] | undefined;
+  /** Column widths set by the user, in px by column id. They win over the columns' `width` and
+are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. */
+  'prop:columnWidths'?: UiDataGrid['columnWidths'] | undefined;
   /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
   'on:ui-filter-change'?: ((e: CustomEvent<DataGridFilterChangeDetail>) => void) | undefined;
   /** The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code. */
@@ -501,6 +516,8 @@ A column with `filter` gets a control in the filter row below the header. */
   'on:ui-selection-change'?: ((e: CustomEvent<DataGridSelectionChangeDetail>) => void) | undefined;
   /** The user pressed Enter on a data cell or double-clicked a row. */
   'on:ui-row-activate'?: ((e: CustomEvent<DataGridRowActivateDetail>) => void) | undefined;
+  /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
+  'on:ui-column-resize'?: ((e: CustomEvent<DataGridColumnResizeDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
   'on:ui-viewport-change'?: ((e: CustomEvent<DataGridViewportChangeDetail>) => void) | undefined;
 
@@ -2139,6 +2156,8 @@ export type CustomElements = {
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
    * - `label`: Accessible name of the grid, not shown. The `label` slot shows a visible one instead.
+   * - `resizable`: Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
+   * Alt+ArrowRight on it.
    * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
    * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. (property only)
    * - `rows`: The data, one object per row. (property only)
@@ -2148,6 +2167,8 @@ export type CustomElements = {
    * (numbers by value, text with the page language). Every column sorts unless `sortable: false`. (property only)
    * - `filters`: The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
    * A column with `filter` gets a control in the filter row below the header. (property only)
+   * - `columnWidths`: Column widths set by the user, in px by column id. They win over the columns' `width` and
+   * are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. (property only)
    *
    * ## Events
    *
@@ -2157,6 +2178,7 @@ export type CustomElements = {
    * - `ui-sort-change`: The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.
    * - `ui-selection-change`: The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
    * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
+   * - `ui-column-resize`: The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.
    * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
    *
    * ## Slots
@@ -4189,6 +4211,8 @@ export type CustomElementsSolidJs = {
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
    * - `label`: Accessible name of the grid, not shown. The `label` slot shows a visible one instead.
+   * - `resizable`: Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
+   * Alt+ArrowRight on it.
    * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
    * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. (property only)
    * - `rows`: The data, one object per row. (property only)
@@ -4198,6 +4222,8 @@ export type CustomElementsSolidJs = {
    * (numbers by value, text with the page language). Every column sorts unless `sortable: false`. (property only)
    * - `filters`: The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
    * A column with `filter` gets a control in the filter row below the header. (property only)
+   * - `columnWidths`: Column widths set by the user, in px by column id. They win over the columns' `width` and
+   * are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. (property only)
    *
    * ## Events
    *
@@ -4207,6 +4233,7 @@ export type CustomElementsSolidJs = {
    * - `ui-sort-change`: The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.
    * - `ui-selection-change`: The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
    * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
+   * - `ui-column-resize`: The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.
    * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
    *
    * ## Slots

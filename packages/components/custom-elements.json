@@ -2483,7 +2483,7 @@
         {
           "kind": "variable",
           "name": "dataGridKeyboard",
-          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the cell below' }, { keys: ['ArrowUp'], action: 'Focus the cell above' }, { keys: ['Home'], action: 'Focus the first cell in the row' }, { keys: ['End'], action: 'Focus the last cell in the row' }, { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' }, { keys: ['Control+End'], action: 'Focus the last cell of the last row' }, { keys: ['PageDown'], action: 'Move focus down by the rows in view' }, { keys: ['PageUp'], action: 'Move focus up by the rows in view' }, { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter', }, { keys: ['F2'], action: 'On a filter cell: edit the filter' }, { keys: ['Escape'], action: 'While editing a filter: back to the filter cell' }, { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' }, { keys: ['Control+a'], action: 'Select every row (`selection=\"multiple\"`)' }, ] as const satisfies KeyboardMap",
+          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the cell below' }, { keys: ['ArrowUp'], action: 'Focus the cell above' }, { keys: ['Home'], action: 'Focus the first cell in the row' }, { keys: ['End'], action: 'Focus the last cell in the row' }, { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' }, { keys: ['Control+End'], action: 'Focus the last cell of the last row' }, { keys: ['PageDown'], action: 'Move focus down by the rows in view' }, { keys: ['PageUp'], action: 'Move focus up by the rows in view' }, { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter', }, { keys: ['F2'], action: 'On a filter cell: edit the filter' }, { keys: ['Escape'], action: 'While editing a filter: back to the filter cell' }, { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' }, { keys: ['Control+a'], action: 'Select every row (`selection=\"multiple\"`)' }, { keys: ['Alt+ArrowRight'], action: 'On a header (`resizable`): widen the column by 16 px (narrow it in RTL)', }, { keys: ['Alt+ArrowLeft'], action: 'On a header (`resizable`): narrow the column by 16 px (widen it in RTL)', }, ] as const satisfies KeyboardMap",
           "description": "Keyboard support (APG grid pattern): the grid is one tab stop; the arrow keys move between\ncells, including the header row. ArrowLeft and ArrowRight swap in right-to-left text. A\ncell holding a control (a sort button, a checkbox) focuses the control."
         },
         {
@@ -2627,6 +2627,31 @@
             },
             {
               "kind": "field",
+              "name": "resizable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or\nAlt+ArrowRight on it.",
+              "attribute": "resizable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "columnWidths",
+              "privacy": "public",
+              "type": {
+                "text": "Record<string, number>"
+              },
+              "default": "{}",
+              "description": "Column widths set by the user, in px by column id. They win over the columns' `width` and\nare clamped to `minWidth`/`maxWidth`. Keep it to restore a layout.",
+              "parsedType": {
+                "text": "{  }"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#slots",
               "privacy": "private",
               "readonly": true,
@@ -2742,24 +2767,24 @@
             },
             {
               "kind": "field",
-              "name": "#filtering",
+              "name": "#f",
               "privacy": "private",
               "type": {
-                "text": "typeof Filtering | undefined"
+                "text": "Partial<Features>"
               },
-              "description": "The filtering feature, loaded when a column has `filter`.",
+              "readonly": true,
+              "default": "{}",
+              "description": "Feature modules loaded so far.",
               "parsedType": {
-                "text": "{ setValues: {  }, filterControls: {  }, writeFilter: {  }, readFilter: {  } } | undefined"
+                "text": "{ filtering?: { setValues: {  }, filterControls: {  }, writeFilter: {  }, readFilter: {  } }, resize?: { dragResize: {  } } }"
               }
             },
             {
               "kind": "field",
-              "name": "#loadingFilters",
+              "name": "#loading",
               "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
+              "readonly": true,
+              "default": "new Set<keyof Features>()"
             },
             {
               "kind": "field",
@@ -2779,7 +2804,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@985: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@992: {  } } | undefined"
               }
             },
             {
@@ -2977,6 +3002,32 @@
               "description": "Brings the model in line with the properties set since the last update."
             },
             {
+              "kind": "method",
+              "name": "#load",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "K"
+                  }
+                },
+                {
+                  "name": "needed",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "load",
+                  "type": {
+                    "text": "() => Promise<Features[K]>"
+                  }
+                }
+              ],
+              "description": "Imports a feature module the first time it is `needed`, then renders again."
+            },
+            {
               "kind": "field",
               "name": "#hadFocus",
               "privacy": "private",
@@ -3043,6 +3094,66 @@
                 }
               ],
               "description": "Grid navigation (see dataGridKeyboard)."
+            },
+            {
+              "kind": "method",
+              "name": "#setWidth",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                },
+                {
+                  "name": "width",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Sets the user width of `def`, clamped to its `minWidth` (at least 40 px) and `maxWidth`."
+            },
+            {
+              "kind": "method",
+              "name": "#resized",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                },
+                {
+                  "name": "prev",
+                  "type": {
+                    "text": "Record<string, number>"
+                  }
+                }
+              ],
+              "description": "After a resize: fires the cancelable `ui-column-resize` (cancelling puts `prev` back) and\nannounces the width. Nothing happens when the width did not change."
+            },
+            {
+              "kind": "method",
+              "name": "#startResize",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                },
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                }
+              ],
+              "description": "A drag of a header's resize handle (the resize feature follows the pointer)."
             },
             {
               "kind": "method",
@@ -3400,6 +3511,13 @@
             },
             {
               "type": {
+                "text": "CustomEvent<DataGridColumnResizeDetail>"
+              },
+              "description": "The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.",
+              "name": "ui-column-resize"
+            },
+            {
+              "type": {
                 "text": "CustomEvent<DataGridViewportChangeDetail>"
               },
               "description": "The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.",
@@ -3415,6 +3533,15 @@
               "default": "''",
               "description": "Accessible name of the grid, not shown. The `label` slot shows a visible one instead.",
               "fieldName": "label"
+            },
+            {
+              "name": "resizable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or\nAlt+ArrowRight on it.",
+              "fieldName": "resizable"
             },
             {
               "name": "selection",
@@ -3501,6 +3628,14 @@
               {
                 "keys": ["Control+a"],
                 "action": "Select every row (`selection=\"multiple\"`)"
+              },
+              {
+                "keys": ["Alt+ArrowRight"],
+                "action": "On a header (`resizable`): widen the column by 16 px (narrow it in RTL)"
+              },
+              {
+                "keys": ["Alt+ArrowLeft"],
+                "action": "On a header (`resizable`): narrow the column by 16 px (widen it in RTL)"
               }
             ],
             "module": "src/data-grid/data-grid.ts"
@@ -3508,11 +3643,7 @@
         },
         {
           "kind": "variable",
-          "name": "sort"
-        },
-        {
-          "kind": "variable",
-          "name": "direction"
+          "name": "width"
         }
       ],
       "exports": [
@@ -3795,6 +3926,46 @@
           "declaration": {
             "name": "readFilter",
             "module": "src/data-grid/filtering.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/resize.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "dragResize",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "event",
+              "type": {
+                "text": "PointerEvent"
+              }
+            },
+            {
+              "name": "o",
+              "type": {
+                "text": "ResizeDrag"
+              }
+            }
+          ],
+          "description": "Starts a resize drag from a `pointerdown` on the handle. The handle captures the pointer, so\nits listeners see every move until the button is released; they are removed when it is."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "dragResize",
+          "declaration": {
+            "name": "dragResize",
+            "module": "src/data-grid/resize.ts"
           }
         }
       ]
@@ -13663,7 +13834,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@985: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@992: {  } } | undefined"
               }
             },
             {
