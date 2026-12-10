@@ -313,7 +313,7 @@ export abstract class ComboboxBase extends FormAssociated(UiElement) {
       if (altKey) {
         if (down) this.openList();
         else this.overlay.requestClose('trigger');
-      } else if (!open) this.openList(down ? 'first' : 'last');
+      } else if (!open || this.active < 0) this.openList(down ? 'first' : 'last');
       else {
         const next = this.#step(
           this.active < 0 && !down ? this.items.length : this.active,
