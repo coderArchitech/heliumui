@@ -1350,6 +1350,8 @@ export class LocalizeController implements ReactiveController {
 
 As built (P2-11): the helpers are `@heliumui/core/date` (pure functions, no controller; docs/contributing/core.md). The numeric display and parsing format forces Latin digits and the Gregorian calendar, so a locale whose default is another numbering system or calendar (`ar-EG`, `fa`, `th`) still round-trips; typed non-Latin digits are not read yet. A two-digit year means 2000–2099, and ISO 8601 typed in any locale is accepted.
 
+As built (P2-17, RFC-0038): `LocalizeController#parseNumber(text, options)` reads numbers typed in the language's format (digits of its numbering system or Latin digits, its decimal separator, group separators and the currency or unit text of `options` skipped), the inverse of `number()`. `ui-number-input` shows its value with `number()` and reads typed text with it.
+
 **Pseudo-localisation:** a Storybook global swaps translations for padded, accented strings (`[Ĉĺöşé ····]`), roughly 40% longer, to catch clipping \[FR-I18N-5\].
 
 ## 18. SSR and hydration

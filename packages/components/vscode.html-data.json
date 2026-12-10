@@ -1100,6 +1100,87 @@
       "references": []
     },
     {
+      "name": "ui-number-input",
+      "description": "A field for a number, with stepper buttons and the APG spinbutton keys. The number shows in\nthe page language's format (`1,234.5`, `1.234,5`) and is typed the same way; the value is a\nplain number string (`1234.5`) submitted under `name`.\n---\n\n\n### **Events:**\n - **change** - Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code.\n- **input** - Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n- **prefix** - Content before the number, for example a currency symbol.\n- **suffix** - Content after the number, for example a unit.\n\n### **CSS Properties:**\n - **--ui-number-input-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-number-input-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-number-input-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-number-input-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around prefix, control, suffix and the stepper buttons.\n- **control** - The native text `<input>` (role `spinbutton`).\n- **prefix** - Wrapper around the prefix slot. Not rendered when the slot is empty.\n- **suffix** - Wrapper around the suffix slot. Not rendered when the slot is empty.\n- **icon** - The minus and plus glyphs (`<svg>`) in the stepper buttons.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Visible label. Every number input needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the field. The `hint` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "Control size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "placeholder",
+          "description": "Example of the expected value. Not a substitute for a label.",
+          "values": []
+        },
+        {
+          "name": "min",
+          "description": "The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`).",
+          "values": []
+        },
+        {
+          "name": "max",
+          "description": "The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`).",
+          "values": []
+        },
+        {
+          "name": "step",
+          "description": "The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off\nthe step are invalid (`stepMismatch`). `any` allows any value and steps by 1.",
+          "values": [
+            {
+              "name": "any"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "description": "Form field name. The value is submitted under it.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "The control must have a value to submit.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "The value cannot be edited. Read-only controls are not validated.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-pagination",
       "description": "Moves through a list or table split into pages: previous and next buttons, page numbers,\nthe range of items shown out of the total, and an optional page-size select. The app loads\nthe page; the component only asks for it with `ui-change`.\n---\n\n\n### **Events:**\n - **ui-change** - The user asked for another page (a page, previous or next button) or page size (the select; `page` then keeps the first item of the current page in view). Cancelable: `preventDefault()` keeps the current page and size. Not fired when `page` or `pageSize` is set from code.\n\n### **CSS Properties:**\n - **--ui-pagination-current-bg** - Background of the current page button. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The range of items shown (\"21–30 of 248\"). Not rendered while `total` is 0.\n- **body** - The list of page buttons.\n- **field** - The page-size label and select. Rendered only with `pageSizes`.\n- **control** - The native page-size `<select>`.",
       "attributes": [

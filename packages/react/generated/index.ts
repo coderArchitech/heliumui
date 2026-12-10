@@ -22,6 +22,7 @@ export { Link } from './link.js';
 export { Menu } from './menu.js';
 export { MenuGroup } from './menu-group.js';
 export { MenuItem } from './menu-item.js';
+export { NumberInput } from './number-input.js';
 export { Option } from './option.js';
 export { OptionGroup } from './option-group.js';
 export { Pagination } from './pagination.js';

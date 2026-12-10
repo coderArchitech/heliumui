@@ -277,7 +277,7 @@
                 "text": "LocalizeController | undefined"
               },
               "parsedType": {
-                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
               }
             },
             {
@@ -1083,7 +1083,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@860: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@870: string } } & HTMLElement"
               }
             },
             {
@@ -1966,7 +1966,7 @@
               },
               "description": "Created once the group is required, for its translated error.",
               "parsedType": {
-                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
               }
             },
             {
@@ -3374,7 +3374,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@388: {  }, __@dispose@1086: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@389: {  }, __@dispose@1096: {  } } | undefined"
               }
             },
             {
@@ -4753,7 +4753,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@388: {  }, __@dispose@1086: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@389: {  }, __@dispose@1096: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -5994,7 +5994,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@388: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@388: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@389: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@389: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -6247,7 +6247,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@388: {  }, __@dispose@1086: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@389: {  }, __@dispose@1096: {  } } | undefined"
               }
             },
             {
@@ -6342,7 +6342,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@241: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@241: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@241: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@242: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@242: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@242: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -11482,7 +11482,7 @@
                 "text": "LocalizeController | undefined"
               },
               "parsedType": {
-                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
               }
             },
             {
@@ -13712,7 +13712,7 @@
                 "text": "LocalizeController | undefined"
               },
               "parsedType": {
-                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
               }
             },
             {
@@ -14700,6 +14700,865 @@
           "declaration": {
             "name": "UiMenu",
             "module": "src/menu/menu.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/number-input/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/number-input/number-input.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-number-input",
+          "declaration": {
+            "name": "UiNumberInput",
+            "module": "src/number-input/number-input.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/number-input/number-input.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "numberInputKeyboard",
+          "default": "[ { keys: ['ArrowUp'], action: 'Increase by one step' }, { keys: ['ArrowDown'], action: 'Decrease by one step' }, { keys: ['PageUp'], action: 'Increase by ten steps' }, { keys: ['PageDown'], action: 'Decrease by ten steps' }, { keys: ['Home'], action: 'Set the minimum, when there is one' }, { keys: ['End'], action: 'Set the maximum, when there is one' }, { keys: ['Enter'], action: 'Show the typed number in the locale format, then submit the form' }, ] as const satisfies KeyboardMap",
+          "description": "APG spinbutton keys, plus Enter. Up and down do not depend on the direction."
+        },
+        {
+          "kind": "class",
+          "description": "A field for a number, with stepper buttons and the APG spinbutton keys. The number shows in\nthe page language's format (`1,234.5`, `1.234,5`) and is typed the same way; the value is a\nplain number string (`1234.5`) submitted under `name`.",
+          "name": "UiNumberInput",
+          "cssProperties": [
+            {
+              "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
+              "name": "--ui-number-input-radius"
+            },
+            {
+              "description": "Minimum block size of the field. Defaults to the size's `--ui-control-height-*`.",
+              "name": "--ui-number-input-height"
+            },
+            {
+              "description": "Field background. Defaults to `--ui-color-control-bg`.",
+              "name": "--ui-number-input-bg"
+            },
+            {
+              "description": "Field border colour. Defaults to `--ui-color-border-default`.",
+              "name": "--ui-number-input-border-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<label>`.",
+              "name": "label"
+            },
+            {
+              "description": "The box around prefix, control, suffix and the stepper buttons.",
+              "name": "field"
+            },
+            {
+              "description": "The native text `<input>` (role `spinbutton`).",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the prefix slot. Not rendered when the slot is empty.",
+              "name": "prefix"
+            },
+            {
+              "description": "Wrapper around the suffix slot. Not rendered when the slot is empty.",
+              "name": "suffix"
+            },
+            {
+              "description": "The minus and plus glyphs (`<svg>`) in the stepper buttons.",
+              "name": "icon"
+            },
+            {
+              "description": "The help text. Not rendered when there is none.",
+              "name": "hint"
+            },
+            {
+              "description": "The validation message, a polite live region.",
+              "name": "error"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Help text under the field. Use the `hint` attribute for plain text.",
+              "name": "hint"
+            },
+            {
+              "description": "Content before the number, for example a currency symbol.",
+              "name": "prefix"
+            },
+            {
+              "description": "Content after the number, for example a unit.",
+              "name": "suffix"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Every number input needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the field. The `hint` slot takes rich content.",
+              "attribute": "hint",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "NumberInputSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Example of the expected value. Not a substitute for a label.",
+              "attribute": "placeholder",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`).",
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`).",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "privacy": "public",
+              "type": {
+                "text": "number | 'any'"
+              },
+              "default": "1",
+              "description": "The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off\nthe step are invalid (`stepMismatch`). `any` allows any value and steps by 1.",
+              "attribute": "step",
+              "reflects": true,
+              "parsedType": {
+                "text": "number | 'any'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formatOptions",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.NumberFormatOptions | undefined"
+              },
+              "description": "`Intl.NumberFormat` options for the shown number, for example\n`{ style: 'currency', currency: 'EUR' }` or `{ useGrouping: false }`. The value keeps its\nprecision: fraction digits are never cut. `style: 'percent'` is not supported.",
+              "parsedType": {
+                "text": "{ localeMatcher?: string, style?: string, currency?: string, currencySign?: string, useGrouping?: false | true, minimumIntegerDigits?: number, minimumFractionDigits?: number, maximumFractionDigits?: number, minimumSignificantDigits?: number, maximumSignificantDigits?: number, compactDisplay?: 'short' | 'long', notation?: 'compact' | 'standard' | 'scientific' | 'engineering', signDisplay?: 'auto' | 'never' | 'always' | 'exceptZero', unit?: string, unitDisplay?: 'short' | 'long' | 'narrow', currencyDisplay?: string } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationTarget",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "protected",
+              "default": "null",
+              "description": "The hidden native number input whose `required`, `min`, `max` and `step` validity the element mirrors.",
+              "parsedType": {
+                "text": "null | HTMLInputElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'hint', 'prefix', 'suffix'])"
+            },
+            {
+              "kind": "field",
+              "name": "#draft",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text typed since the last commit (Enter, blur, a step), or `undefined` to show the value."
+            },
+            {
+              "kind": "field",
+              "name": "#typed",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The pending value change comes from typing."
+            },
+            {
+              "kind": "field",
+              "name": "#edited",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The user edited the value since the last `change`."
+            },
+            {
+              "kind": "field",
+              "name": "valueAsNumber",
+              "type": {
+                "text": "number"
+              },
+              "description": "The value as a number: `NaN` when empty. Setting it sets `value` (`NaN` empties it)."
+            },
+            {
+              "kind": "field",
+              "name": "#control",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLInputElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#locked",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#read",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Reads text: a number string, `''` when empty, `undefined` when it is not a number."
+            },
+            {
+              "kind": "method",
+              "name": "#format",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The value in the language's format, with all its fraction digits."
+            },
+            {
+              "kind": "method",
+              "name": "#onInput",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "description": "Enter or blur: show the typed number formatted (unless unreadable) and fire `change`."
+            },
+            {
+              "kind": "method",
+              "name": "#onBlur",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#set",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "n",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Sets a value from a step and fires `input` and `change` when it changed."
+            },
+            {
+              "kind": "method",
+              "name": "#step",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "count",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Steps `count` steps from the current value, as the native `stepUp()`: an off-step value\nmoves to the next step in the direction, the result stays within `min` and `max`, and an\nempty field starts at 0 (or the nearest bound)."
+            },
+            {
+              "kind": "method",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#submit",
+              "privacy": "private",
+              "description": "Implicit submission: the inner `<input>` is in a shadow root, outside the form (as `ui-input`)."
+            },
+            {
+              "kind": "method",
+              "name": "#button",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "count",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "'increment' | 'decrement'"
+                  }
+                },
+                {
+                  "name": "atBound",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "path",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "A stepper button. Pointer only for sighted users (`tabindex=\"-1\"`, the keys do the same);\nnamed for screen-reader users who reach it in browse mode. Keeps focus where it is."
+            },
+            {
+              "kind": "method",
+              "name": "#slot",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "'prefix' | 'suffix'"
+                  }
+                }
+              ],
+              "description": "A named slot, wrapped in its part only when it has content."
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated `<form>`, or `null`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "The validity state.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's (or the custom) validation message. Empty when valid.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the control takes part in constraint validation.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Returns `true` when valid; fires `invalid` otherwise.",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Like `checkValidity()`, and shows the error inline (no native bubble).",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Sets a custom validation error. An empty string clears it.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code."
+            },
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Every number input needs one, from this attribute or the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the field. The `hint` slot takes rich content.",
+              "fieldName": "hint"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "NumberInputSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Example of the expected value. Not a substitute for a label.",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`).",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`).",
+              "fieldName": "max"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number | 'any'"
+              },
+              "default": "1",
+              "description": "The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off\nthe step are invalid (`stepMismatch`). `any` allows any value and steps by 1.",
+              "fieldName": "step",
+              "parsedType": {
+                "text": "number | 'any'"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "fieldName": "name",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "fieldName": "defaultValue",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "fieldName": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "fieldName": "required",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "fieldName": "readonly",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The value is invalid (required and empty, not a number, out of range or off step) and the user has left the field or tried to submit.",
+              "name": "user-invalid"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "FormAssociated",
+              "package": "@heliumui/core/form-associated"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-number-input",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)",
+          "model": {
+            "property": "valueAsNumber",
+            "event": "input"
+          },
+          "keyboardMap": {
+            "name": "numberInputKeyboard",
+            "entries": [
+              {
+                "keys": ["ArrowUp"],
+                "action": "Increase by one step"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Decrease by one step"
+              },
+              {
+                "keys": ["PageUp"],
+                "action": "Increase by ten steps"
+              },
+              {
+                "keys": ["PageDown"],
+                "action": "Decrease by ten steps"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Set the minimum, when there is one"
+              },
+              {
+                "keys": ["End"],
+                "action": "Set the maximum, when there is one"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "Show the typed number in the locale format, then submit the form"
+              }
+            ],
+            "module": "src/number-input/number-input.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "numberInputKeyboard",
+          "declaration": {
+            "name": "numberInputKeyboard",
+            "module": "src/number-input/number-input.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiNumberInput",
+          "declaration": {
+            "name": "UiNumberInput",
+            "module": "src/number-input/number-input.ts"
           }
         }
       ]
@@ -15757,7 +16616,7 @@
               },
               "description": "Created once the group is required, for its translated error.",
               "parsedType": {
-                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
               }
             },
             {
@@ -17514,7 +18373,7 @@
                 "text": "LocalizeController | undefined"
               },
               "parsedType": {
-                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
               }
             }
           ],
@@ -19556,7 +20415,7 @@
                 "text": "LocalizeController | undefined"
               },
               "parsedType": {
-                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
               }
             },
             {
@@ -19915,7 +20774,7 @@
                 "text": "LocalizeController | undefined"
               },
               "parsedType": {
-                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
               }
             },
             {
@@ -20922,7 +21781,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@388: {  }, __@dispose@1086: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@389: {  }, __@dispose@1096: {  } } | undefined"
               }
             },
             {

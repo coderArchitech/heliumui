@@ -24,6 +24,7 @@ import type { UiLink } from '../dist/link/link.js';
 import type { UiMenu } from '../dist/menu/menu.js';
 import type { UiMenuGroup } from '../dist/menu/menu-group.js';
 import type { UiMenuItem } from '../dist/menu/menu-item.js';
+import type { UiNumberInput } from '../dist/number-input/number-input.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOptionGroup } from '../dist/select/option-group.js';
 import type { UiPagination } from '../dist/pagination/pagination.js';
@@ -477,6 +478,37 @@ declare module 'svelte/elements' {
       /** Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
       setting it from code fires no events. */
       open?: UiMenuItem['open'] | null;
+    };
+    'ui-number-input': HTMLAttributes<UiNumberInput> & {
+      /** Visible label. Every number input needs one, from this attribute or the `label` slot. */
+      label?: UiNumberInput['label'] | null;
+      /** Help text under the field. The `hint` slot takes rich content. */
+      hint?: UiNumberInput['hint'] | null;
+      /** Control size. */
+      size?: UiNumberInput['size'] | null;
+      /** Example of the expected value. Not a substitute for a label. */
+      placeholder?: UiNumberInput['placeholder'] | null;
+      /** The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`). */
+      min?: UiNumberInput['min'] | null;
+      /** The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`). */
+      max?: UiNumberInput['max'] | null;
+      /** The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off
+      the step are invalid (`stepMismatch`). `any` allows any value and steps by 1. */
+      step?: UiNumberInput['step'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiNumberInput['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiNumberInput['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiNumberInput['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiNumberInput['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiNumberInput['readonly'] | null;
+      /** Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code. */
+      onchange?: (event: Event & { currentTarget: UiNumberInput }) => void;
+      /** Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiNumberInput }) => void;
     };
     'ui-option': HTMLAttributes<UiOption> & {
       /** The select's value, and what it submits, when this option is chosen. */

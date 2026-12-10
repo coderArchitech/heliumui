@@ -22,6 +22,7 @@ import { UiLinkComponent } from './link';
 import { UiMenuComponent } from './menu';
 import { UiMenuGroupComponent } from './menu-group';
 import { UiMenuItemComponent } from './menu-item';
+import { UiNumberInputComponent } from './number-input';
 import { UiOptionComponent } from './option';
 import { UiOptionGroupComponent } from './option-group';
 import { UiPaginationComponent } from './pagination';
@@ -48,6 +49,7 @@ import { UiVisuallyHiddenComponent } from './visually-hidden';
 import {
   UiBooleanValueAccessor,
   UiMultiValueAccessor,
+  UiNumberValueAccessor,
   UiSelectValueAccessor,
   UiTextValueAccessor,
 } from './value-accessors';
@@ -75,6 +77,7 @@ export { UiLinkComponent } from './link';
 export { UiMenuComponent } from './menu';
 export { UiMenuGroupComponent } from './menu-group';
 export { UiMenuItemComponent } from './menu-item';
+export { UiNumberInputComponent } from './number-input';
 export { UiOptionComponent } from './option';
 export { UiOptionGroupComponent } from './option-group';
 export { UiPaginationComponent } from './pagination';
@@ -101,6 +104,7 @@ export { UiVisuallyHiddenComponent } from './visually-hidden';
 export {
   UiBooleanValueAccessor,
   UiMultiValueAccessor,
+  UiNumberValueAccessor,
   UiSelectValueAccessor,
   UiTextValueAccessor,
 } from './value-accessors';
@@ -130,6 +134,7 @@ export const UI_COMPONENTS = [
   UiMenuComponent,
   UiMenuGroupComponent,
   UiMenuItemComponent,
+  UiNumberInputComponent,
   UiOptionComponent,
   UiOptionGroupComponent,
   UiPaginationComponent,
@@ -159,6 +164,7 @@ export const UI_COMPONENTS = [
 export const UI_VALUE_ACCESSORS = [
   UiBooleanValueAccessor,
   UiMultiValueAccessor,
+  UiNumberValueAccessor,
   UiSelectValueAccessor,
   UiTextValueAccessor,
 ] as const;

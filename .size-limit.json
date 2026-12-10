@@ -297,6 +297,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-number-input (incremental, medium)",
+    "path": "packages/components/dist/number-input/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-pagination (incremental, medium)",
     "path": "packages/components/dist/pagination/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

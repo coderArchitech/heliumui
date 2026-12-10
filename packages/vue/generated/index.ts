@@ -33,6 +33,7 @@ import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
 import type { UiMenu as UiMenuElement, MenuSelectDetail } from '@heliumui/ui/menu';
 import type { UiMenuGroup as UiMenuGroupElement } from '@heliumui/ui/menu';
 import type { UiMenuItem as UiMenuItemElement } from '@heliumui/ui/menu';
+import type { UiNumberInput as UiNumberInputElement } from '@heliumui/ui/number-input';
 import type { UiOption as UiOptionElement } from '@heliumui/ui/select';
 import type { UiOptionGroup as UiOptionGroupElement } from '@heliumui/ui/select';
 import type {
@@ -69,6 +70,7 @@ import { UiCombobox } from './UiCombobox.js';
 import { UiDatePicker } from './UiDatePicker.js';
 import { UiDateRangePicker } from './UiDateRangePicker.js';
 import { UiInput } from './UiInput.js';
+import { UiNumberInput } from './UiNumberInput.js';
 import { UiRadioGroup } from './UiRadioGroup.js';
 import { UiSelect } from './UiSelect.js';
 import { UiSwitch } from './UiSwitch.js';
@@ -80,6 +82,7 @@ export { UiCombobox };
 export { UiDatePicker };
 export { UiDateRangePicker };
 export { UiInput };
+export { UiNumberInput };
 export { UiRadioGroup };
 export { UiSelect };
 export { UiSwitch };
@@ -99,6 +102,8 @@ declare module 'vue' {
     UiDateRangePicker: typeof UiDateRangePicker;
     /** `v-model` wrapper for `<ui-input>`. */
     UiInput: typeof UiInput;
+    /** `v-model` wrapper for `<ui-number-input>`. */
+    UiNumberInput: typeof UiNumberInput;
     /** `v-model` wrapper for `<ui-radio-group>`. */
     UiRadioGroup: typeof UiRadioGroup;
     /** `v-model` wrapper for `<ui-select>`. */
@@ -370,6 +375,29 @@ declare module 'vue' {
       UiMenuItemElement,
       'type' | 'value' | 'checked' | 'disabled' | 'open',
       {}
+    >;
+    /** A field for a number, with stepper buttons and the APG spinbutton keys. The number shows in the page language's format (`1,234.5`, `1.234,5`) and is typed the same way; the value is a plain number string (`1234.5`) submitted under `name`. */
+    'ui-number-input': UiElementType<
+      UiNumberInputElement,
+      | 'label'
+      | 'hint'
+      | 'size'
+      | 'placeholder'
+      | 'min'
+      | 'max'
+      | 'step'
+      | 'formatOptions'
+      | 'valueAsNumber'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiNumberInputElement };
+        input: Event & { currentTarget: UiNumberInputElement };
+      }
     >;
     /** One choice in a `ui-select`. The select marks it selected, moves focus to it while its list is open and takes its `value`; the option fires no events and is not a form control. */
     'ui-option': UiElementType<UiOptionElement, 'value' | 'label' | 'disabled' | 'selected', {}>;

@@ -42,6 +42,25 @@ export class UiMultiValueAccessor extends UiValueAccessor<string[]> {
   protected readonly empty: string[] = [];
 }
 
+/** Reactive Forms and `ngModel` for `<ui-number-input>`: writes `valueAsNumber`, reads it on `input`. */
+@Directive({
+  selector:
+    'ui-number-input[formControlName],ui-number-input[formControl],ui-number-input[ngModel]',
+  standalone: true,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => UiNumberValueAccessor),
+      multi: true,
+    },
+  ],
+  host: { '(input)': 'handleEvent($event)', '(focusout)': 'onTouched()' },
+})
+export class UiNumberValueAccessor extends UiValueAccessor<number> {
+  protected readonly property = 'valueAsNumber';
+  protected readonly empty: number = NaN;
+}
+
 /** Reactive Forms and `ngModel` for `<ui-date-picker>`, `<ui-date-range-picker>`, `<ui-radio-group>`, `<ui-select>`: writes `value`, reads it on `change`. */
 @Directive({
   selector:

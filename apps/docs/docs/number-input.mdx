@@ -1,0 +1,83 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/number-input/number-input.stories';
+
+<Meta of={Stories} />
+
+# Number input <StatusBadge tag="ui-number-input" /> <SizeBadge tag="ui-number-input" />
+
+A field for a number, with stepper buttons and arrow-key stepping, shown in the user's number format.
+
+## Overview
+
+Use `ui-number-input` for quantities, amounts, percentages and counts that users type or nudge up and down. For values that are digits but not numbers (postcodes, phone numbers, card numbers, IDs) use `ui-input`, because those must not be grouped, rounded or stepped.
+
+- `import '@heliumui/ui/number-input'` defines `ui-number-input`.
+- `value` is a plain number string (`1234.5`), submitted under `name`; `valueAsNumber` is the same as a number (`NaN` when empty). The `value` attribute is the initial value, which `form.reset()` restores. Setting either from code fires no events.
+- The number shows in the page language's format (`1,234.5` in English, `1.234,5` in German) and is typed that way. `formatOptions` takes `Intl.NumberFormat` options, for example a currency or a unit; fraction digits of the value are never cut off. `style: 'percent'` is not supported: show a `%` suffix instead.
+- `min`, `max` and `step` work as on `<input type="number">`: they bound the stepper and the keys, and values outside them are invalid with the browser's message. `step="any"` allows any value.
+- `input` fires on each edit, step key and stepper click; `change` fires when the user commits a different value (a step, Enter, or leaving the field after typing).
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.WithHintPrefixAndSuffix} />
+
+<Canvas of={Stories.Stepping} />
+
+<Canvas of={Stories.LocaleFormatting} />
+
+<Canvas of={Stories.FormatOptions} />
+
+<Canvas of={Stories.DisabledAndReadonly} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.InForm} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-number-input" />
+
+The form bindings use the number: Angular `[formControl]` or `[(ngModel)]` (the generated `UiNumberValueAccessor` writes `valueAsNumber` and reads it on `input`), Vue `v-model` on `UiNumberInput`, React `valueAsNumber` and `onInput` on `NumberInput`. An empty field is `NaN`; map it to `null` in your model if you prefer. `formatOptions` is a property: React and the Angular proxy set it as a property; in Vue use `:formatOptions.prop`.
+
+```ts
+price.formatOptions = { style: 'currency', currency: 'EUR' };
+price.valueAsNumber = 1499; // shows "€1,499.00" in English
+```
+
+## API
+
+<ApiTables tag="ui-number-input" />
+
+## Accessibility
+
+- **Role:** the text input is a `spinbutton` named by the label and described by the hint and the error (a polite live region). It carries `aria-valuenow`, `aria-valuetext` (the formatted number), `aria-valuemin` and `aria-valuemax`, and `aria-invalid` once the error shows.
+- **Stepper buttons:** "Increase" and "Decrease" (translation keys `increment`, `decrement`) are out of the tab order, because the arrow keys do the same; screen-reader users can still reach them in browse mode. They are disabled at `min` and `max`. Clicking them keeps focus where it is.
+- **Keyboard:** <KeyboardTable tag="ui-number-input" />
+- **Errors:** text that is not a number keeps the typed text so it can be corrected and shows "Enter a number." (translation key `invalidNumber`); range and step errors are the browser's messages.
+- **Mobile:** the on-screen keyboard is the decimal pad when `min` is 0 or more, otherwise the text keyboard, so a minus sign can be typed.
+
+## Do and don't
+
+- **Do** set `min` and `max` when the range is known: Home and End then jump to them, and the stepper stops there.
+- **Do** put units in the `suffix` slot or in `formatOptions`, not in the label alone.
+- **Don't** use a number input for identifiers such as postcodes or account numbers.
+- **Don't** rely on stepping for large ranges; users type most values.
+
+## Related components
+
+- `ui-input`: free text and digit strings that are not numbers.
+- `ui-slider`: an approximate value in a small range.
+- `ui-select`: a few fixed amounts.
+
+## Changelog
+
+Added in 0.1.0 (experimental): locale formatting and parsing, `formatOptions`, `min`, `max` and `step` with the APG spinbutton keys and stepper buttons, form association with the browser's validation messages, RTL.

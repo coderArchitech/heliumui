@@ -80,6 +80,7 @@ import type {
   UiMenu,
   MenuSelectDetail,
 } from '../dist/menu/menu.js';
+import type { numberInputKeyboard, UiNumberInput } from '../dist/number-input/number-input.js';
 import type {
   pageItems,
   UiPagination,
@@ -1319,6 +1320,92 @@ firing `ui-open`/`ui-close`. */
   'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
   /** The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
   'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiNumberInputProps = {
+  /** Visible label. Every number input needs one, from this attribute or the `label` slot. */
+  label?: UiNumberInput['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  hint?: UiNumberInput['hint'] | undefined;
+  /** Control size. */
+  size?: UiNumberInput['size'] | undefined;
+  /** Example of the expected value. Not a substitute for a label. */
+  placeholder?: UiNumberInput['placeholder'] | undefined;
+  /** The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`). */
+  min?: UiNumberInput['min'] | undefined;
+  /** The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`). */
+  max?: UiNumberInput['max'] | undefined;
+  /** The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off
+the step are invalid (`stepMismatch`). `any` allows any value and steps by 1. */
+  step?: UiNumberInput['step'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiNumberInput['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiNumberInput['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiNumberInput['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiNumberInput['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiNumberInput['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiNumberInput['readonly'] | undefined;
+  /** `Intl.NumberFormat` options for the shown number, for example
+`{ style: 'currency', currency: 'EUR' }` or `{ useGrouping: false }`. The value keeps its
+precision: fraction digits are never cut. `style: 'percent'` is not supported. */
+  formatOptions?: UiNumberInput['formatOptions'] | undefined;
+  /** The value as a number: `NaN` when empty. Setting it sets `value` (`NaN` empties it). */
+  valueAsNumber?: UiNumberInput['valueAsNumber'] | undefined;
+
+  /** Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+  /** Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+};
+
+export type UiNumberInputSolidJsProps = {
+  /** Visible label. Every number input needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiNumberInput['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  'prop:hint'?: UiNumberInput['hint'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiNumberInput['size'] | undefined;
+  /** Example of the expected value. Not a substitute for a label. */
+  'prop:placeholder'?: UiNumberInput['placeholder'] | undefined;
+  /** The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`). */
+  'prop:min'?: UiNumberInput['min'] | undefined;
+  /** The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`). */
+  'prop:max'?: UiNumberInput['max'] | undefined;
+  /** The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off
+the step are invalid (`stepMismatch`). `any` allows any value and steps by 1. */
+  'prop:step'?: UiNumberInput['step'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiNumberInput['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiNumberInput['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiNumberInput['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiNumberInput['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiNumberInput['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiNumberInput['readonly'] | undefined;
+  /** `Intl.NumberFormat` options for the shown number, for example
+`{ style: 'currency', currency: 'EUR' }` or `{ useGrouping: false }`. The value keeps its
+precision: fraction digits are never cut. `style: 'percent'` is not supported. */
+  'prop:formatOptions'?: UiNumberInput['formatOptions'] | undefined;
+  /** The value as a number: `NaN` when empty. Setting it sets `value` (`NaN` empties it). */
+  'prop:valueAsNumber'?: UiNumberInput['valueAsNumber'] | undefined;
+  /** Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
+  /** Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -3498,6 +3585,92 @@ export type CustomElements = {
    * - `open`: The menu is open.
    */
   'ui-menu': Partial<UiMenuProps & BaseProps<UiMenu> & BaseEvents>;
+
+  /**
+   * A field for a number, with stepper buttons and the APG spinbutton keys. The number shows in
+   * the page language's format (`1,234.5`, `1.234,5`) and is typed the same way; the value is a
+   * plain number string (`1234.5`) submitted under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every number input needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `size`: Control size.
+   * - `placeholder`: Example of the expected value. Not a substitute for a label.
+   * - `min`: The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`).
+   * - `max`: The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`).
+   * - `step`: The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off
+   * the step are invalid (`stepMismatch`). `any` allows any value and steps by 1.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `formatOptions`: `Intl.NumberFormat` options for the shown number, for example
+   * `{ style: 'currency', currency: 'EUR' }` or `{ useGrouping: false }`. The value keeps its
+   * precision: fraction digits are never cut. `style: 'percent'` is not supported. (property only)
+   * - `valueAsNumber`: The value as a number: `NaN` when empty. Setting it sets `value` (`NaN` empties it). (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code.
+   * - `input`: Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   * - `prefix`: Content before the number, for example a currency symbol.
+   * - `suffix`: Content after the number, for example a unit.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-number-input-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-number-input-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-number-input-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-number-input-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around prefix, control, suffix and the stepper buttons.
+   * - `control`: The native text `<input>` (role `spinbutton`).
+   * - `prefix`: Wrapper around the prefix slot. Not rendered when the slot is empty.
+   * - `suffix`: Wrapper around the suffix slot. Not rendered when the slot is empty.
+   * - `icon`: The minus and plus glyphs (`<svg>`) in the stepper buttons.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: The value is invalid (required and empty, not a number, out of range or off step) and the user has left the field or tried to submit.
+   */
+  'ui-number-input': Partial<UiNumberInputProps & BaseProps<UiNumberInput> & BaseEvents>;
 
   /**
    * Moves through a list or table split into pages: previous and next buttons, page numbers,
@@ -5923,6 +6096,94 @@ export type CustomElementsSolidJs = {
   'ui-menu': Partial<UiMenuProps & UiMenuSolidJsProps & BaseProps<UiMenu> & BaseEvents>;
 
   /**
+   * A field for a number, with stepper buttons and the APG spinbutton keys. The number shows in
+   * the page language's format (`1,234.5`, `1.234,5`) and is typed the same way; the value is a
+   * plain number string (`1234.5`) submitted under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every number input needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `size`: Control size.
+   * - `placeholder`: Example of the expected value. Not a substitute for a label.
+   * - `min`: The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`).
+   * - `max`: The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`).
+   * - `step`: The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off
+   * the step are invalid (`stepMismatch`). `any` allows any value and steps by 1.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `formatOptions`: `Intl.NumberFormat` options for the shown number, for example
+   * `{ style: 'currency', currency: 'EUR' }` or `{ useGrouping: false }`. The value keeps its
+   * precision: fraction digits are never cut. `style: 'percent'` is not supported. (property only)
+   * - `valueAsNumber`: The value as a number: `NaN` when empty. Setting it sets `value` (`NaN` empties it). (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code.
+   * - `input`: Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   * - `prefix`: Content before the number, for example a currency symbol.
+   * - `suffix`: Content after the number, for example a unit.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-number-input-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-number-input-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-number-input-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-number-input-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around prefix, control, suffix and the stepper buttons.
+   * - `control`: The native text `<input>` (role `spinbutton`).
+   * - `prefix`: Wrapper around the prefix slot. Not rendered when the slot is empty.
+   * - `suffix`: Wrapper around the suffix slot. Not rendered when the slot is empty.
+   * - `icon`: The minus and plus glyphs (`<svg>`) in the stepper buttons.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: The value is invalid (required and empty, not a number, out of range or off step) and the user has left the field or tried to submit.
+   */
+  'ui-number-input': Partial<
+    UiNumberInputProps & UiNumberInputSolidJsProps & BaseProps<UiNumberInput> & BaseEvents
+  >;
+
+  /**
    * Moves through a list or table split into pages: previous and next buttons, page numbers,
    * the range of items shown out of the total, and an optional page-size select. The app loads
    * the page; the component only asks for it with `ui-change`.
@@ -7166,6 +7427,14 @@ export type CustomCssProperties = {
   '--ui-menu-panel-max-height'?: string | undefined;
   /** Minimum inline size of the menu. Defaults to `10rem`. */
   '--ui-menu-min-width'?: string | undefined;
+  /** Corner radius of the field. Defaults to `--ui-radius-control`. */
+  '--ui-number-input-radius'?: string | undefined;
+  /** Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. */
+  '--ui-number-input-height'?: string | undefined;
+  /** Field background. Defaults to `--ui-color-control-bg`. */
+  '--ui-number-input-bg'?: string | undefined;
+  /** Field border colour. Defaults to `--ui-color-border-default`. */
+  '--ui-number-input-border-color'?: string | undefined;
   /** Background of the current page button. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-pagination-current-bg'?: string | undefined;
   /** Maximum inline size of the panel. Defaults to `24rem`. */

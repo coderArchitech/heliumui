@@ -214,7 +214,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | --- | --- | --- | --- | --- | --- |
 | P2-15 | `ui-combobox` (data-driven `options`, async search, virtualised) | §20 | P1-31, P0-11 | IN-PROGRESS | Critical path. Branch `feat/phase2-wave4`. RFC-0037. Code done: editable APG combobox, options as data in the shadow root (`aria-activedescendant`), label filter with `<mark>`, `free-text`, `loadOptions(query, signal)` (150 ms debounce, abort, newest wins, `aria-busy`, "Loading"/"No results" live status; new core key `noResults`), virtualised past 100 options (`VirtualizerController` created lazily, row height measured). Shared `ComboboxBase` for the multi-select. 4.74/8 kB `complex`; base runtime 6.98/7 kB (inline chevron: the `chevronDown` glyph put it at 7.01), shared 12.1/13 kB. Chromium: 53 unit tests (combobox-base 99% lines), e2e `/scenarios/order-form` in all 8 playgrounds (6 tests each, SSR in Next/Nuxt). **Blocked:** stories LongList and RTL fail axe `scrollable-region-focusable` in all three themes (the open list scrolls via `aria-activedescendant`, focus stays in the input); a scoped rule exception needs a person's decision (RFC-0037 open question). Left for people: that decision, design and accessibility sign-off, NVDA/VoiceOver pass, Firefox/WebKit runs |
 | P2-16 | `ui-multi-select` | §20 | P2-15 | TODO | |
-| P2-17 | `ui-number-input` | §10 | P0-28 | TODO | |
+| P2-17 | `ui-number-input` | §10 | P0-28 | IN-PROGRESS | |
 | P2-18 | `ui-file-upload` | §10 | P0-28, P0-32 | TODO | |
 
 ### Other P1 components

@@ -28,6 +28,12 @@ export interface Translation {
   invalidDate: string;
   /** Error of a date `isDateDisabled` rejects (`ui-date-picker`, `ui-date-range-picker`). */
   dateUnavailable: string;
+  /** Accessible name of the button that lowers a number by one step (`ui-number-input`). */
+  decrement: string;
+  /** Accessible name of the button that raises a number by one step (`ui-number-input`). */
+  increment: string;
+  /** Error of a number field whose text is not a number (`ui-number-input`). */
+  invalidNumber: string;
   /** Accessible name of a page button (`ui-pagination`): "Page 3". */
   goToPage: (page: string) => string;
   /** Items shown on this page, from a total (`ui-pagination`): "21–30 of 248". */
@@ -106,6 +112,9 @@ export const en: Translation = {
   chooseDate: 'Choose date',
   invalidDate: 'Enter a valid date.',
   dateUnavailable: 'This date is not available.',
+  decrement: 'Decrease',
+  increment: 'Increase',
+  invalidNumber: 'Enter a number.',
   goToPage: (page) => `Page ${page}`,
   itemRange: (start, end, total) => `${start}–${end} of ${total}`,
   loading: 'Loading',
@@ -293,6 +302,50 @@ export class LocalizeController implements ReactiveController {
    */
   number(value: number, options?: Intl.NumberFormatOptions): string {
     return cached(Intl.NumberFormat, this.lang, options).format(value);
+  }
+
+  /**
+   * Reads a number typed in the language's format: its digits, decimal separator and minus
+   * sign; group separators, spaces and the characters of the currency, unit and literal text
+   * that `options` adds are skipped. A `.` or `,` that is not a group separator is read as the decimal
+   * separator. Percent values are not divided by 100.
+   *
+   * ```ts
+   * localize.parseNumber('1.234,5'); // 1234.5 with lang="de"
+   * ```
+   *
+   * @param text - The typed text.
+   * @param options - The `Intl.NumberFormat` options the text was formatted with.
+   * @returns The number, or `NaN` when the text is empty or not a number.
+   */
+  parseNumber(text: string, options?: Intl.NumberFormatOptions): number {
+    // The language's digits from 9 to 0 (unscaled, unlike a percent format).
+    const digits = cached(Intl.NumberFormat, this.lang, {
+      numberingSystem: options?.numberingSystem,
+      useGrouping: false,
+    }).format(9876543210);
+    let decimal = '.';
+    let skip = '';
+    let number = '';
+    for (const { type, value } of cached(Intl.NumberFormat, this.lang, {
+      ...options,
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).formatToParts(-9876543210.5)) {
+      if (type === 'decimal') decimal = value;
+      // Group separators, currency, unit, percent and literal text.
+      else if (!/^(integer|fraction|minusSign)$/.test(type)) skip += value;
+    }
+    // Spaces (no-break and narrow ones group digits in some languages) and bidi marks.
+    for (const ch of text.replace(/[\s\u200e\u200f\u061c]/g, '')) {
+      const digit = digits.indexOf(ch);
+      if (digit >= 0) number += 9 - digit;
+      else if (/\d/.test(ch)) number += ch;
+      else if (ch === decimal || (/[.,]/.test(ch) && !skip.includes(ch))) number += '.';
+      else if (/[-\u2212]/.test(ch)) number += '-';
+      else if (!skip.includes(ch)) return NaN;
+    }
+    return /^-?(\d+\.?\d*|\.\d+)$/.test(number) ? +number : NaN;
   }
 
   /**

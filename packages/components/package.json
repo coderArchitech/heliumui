@@ -186,6 +186,14 @@
       "types": "./dist/menu/menu.d.ts",
       "default": "./dist/menu/menu.js"
     },
+    "./number-input": {
+      "types": "./dist/number-input/define.d.ts",
+      "default": "./dist/number-input/define.js"
+    },
+    "./number-input/class": {
+      "types": "./dist/number-input/number-input.d.ts",
+      "default": "./dist/number-input/number-input.js"
+    },
     "./pagination": {
       "types": "./dist/pagination/define.d.ts",
       "default": "./dist/pagination/define.js"

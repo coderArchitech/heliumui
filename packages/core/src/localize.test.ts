@@ -141,6 +141,45 @@ describe('LocalizeController', () => {
       expect(el.localize.number(0.5, { style: 'percent' })).toMatch(/^50\s%$/);
     });
 
+    test('parses numbers typed in the format of the language', async () => {
+      const de = await fixture<TestLocalized>(html`<test-localized lang="de"></test-localized>`);
+      expect(de.localize.parseNumber('1.234,5')).toBe(1234.5);
+      expect(de.localize.parseNumber('-0,25')).toBe(-0.25);
+      expect(de.localize.parseNumber('1234.5')).toBe(12345); // `.` groups in German
+      const en = await fixture<TestLocalized>(html`<test-localized lang="en"></test-localized>`);
+      expect(en.localize.parseNumber(' 1,234.5 ')).toBe(1234.5);
+      expect(en.localize.parseNumber('\u22127')).toBe(-7);
+      expect(en.localize.parseNumber('.5')).toBe(0.5);
+      expect(en.localize.parseNumber('3.')).toBe(3);
+      const fr = await fixture<TestLocalized>(html`<test-localized lang="fr"></test-localized>`);
+      expect(fr.localize.parseNumber(fr.localize.number(-1234567.89))).toBe(-1234567.89);
+      expect(fr.localize.parseNumber('2.5')).toBe(2.5); // `.` is not a group separator in French
+    });
+
+    test('reads the digits of other numbering systems and Latin digits', async () => {
+      const ar = await fixture<TestLocalized>(html`<test-localized lang="ar-EG"></test-localized>`);
+      const text = ar.localize.number(-1234.5);
+      expect(text).not.toMatch(/\d/);
+      expect(ar.localize.parseNumber(text)).toBe(-1234.5);
+      expect(ar.localize.parseNumber('42')).toBe(42);
+    });
+
+    test('skips currency and unit text from the format options', async () => {
+      const el = await fixture<TestLocalized>(html`<test-localized lang="de"></test-localized>`);
+      const eur = { style: 'currency', currency: 'EUR' } as const;
+      expect(el.localize.parseNumber(el.localize.number(1234.5, eur), eur)).toBe(1234.5);
+      expect(el.localize.parseNumber('12 €', eur)).toBe(12);
+      const kg = { style: 'unit', unit: 'kilogram' } as const;
+      expect(el.localize.parseNumber(el.localize.number(2.5, kg), kg)).toBe(2.5);
+    });
+
+    test('returns NaN for empty text and text that is not a number', async () => {
+      const el = await fixture<TestLocalized>(html`<test-localized lang="en"></test-localized>`);
+      for (const text of ['', ' ', '-', '.', 'abc', '12abc', '1.2.3', '1-2', '€5']) {
+        expect(el.localize.parseNumber(text), text).toBeNaN();
+      }
+    });
+
     test('formats plain ISO dates as local dates, without a time-zone shift', async () => {
       const el = await fixture<TestLocalized>(html`<test-localized lang="en-US"></test-localized>`);
       const options = { year: 'numeric', month: 'long', day: 'numeric' } as const;
