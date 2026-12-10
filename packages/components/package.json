@@ -74,6 +74,14 @@
       "types": "./dist/checkbox-group/checkbox-group.d.ts",
       "default": "./dist/checkbox-group/checkbox-group.js"
     },
+    "./data-grid": {
+      "types": "./dist/data-grid/define.d.ts",
+      "default": "./dist/data-grid/define.js"
+    },
+    "./data-grid/class": {
+      "types": "./dist/data-grid/data-grid.d.ts",
+      "default": "./dist/data-grid/data-grid.js"
+    },
     "./details": {
       "types": "./dist/details/define.d.ts",
       "default": "./dist/details/define.js"

@@ -85,3 +85,14 @@ Outputs: `framework`; `popover-open` (the bound state, `true`/`false`); `grid-sh
 | `csp.spec.ts` | `html-cdn`: autoloader requests each used component once; the CSP header is sent and no violation is reported; CDN icons render through the `heliumui-icons` policy, one request per name |
 
 The shared fixture (`fixtures.ts`) fails any test that logs a console error or throws, which catches hydration mismatches and CSP violations in every project.
+
+### `/scenarios/data-grid`
+
+A `ui-data-grid` (`label="Orders"`, `selection="multiple"`) over 12 orders (`id` `o1`…`o12`, customer "Ada 1", "Grace 2", "Alan 3", "Linus 4", "Barbara 5", "Ken 6", …, a total), with columns "Customer" (`filter: 'text'`) and "Total" (`align: 'end'`). `columns` and `rows` are set once.
+
+| Element | Name | Binding |
+| --- | --- | --- |
+| `ui-data-grid` | grid "Orders" | React `DataGrid` (`selected`, `sort`, `filters` from state, set from `onUiSelectionChange`, `onUiSortChange`, `onUiFilterChange`), Angular `[selected]`/`[sort]`/`[filters]` with `(uiSelectionChange)`/`(uiSortChange)`/`(uiFilterChange)`, Vue `:selected.prop`/`:sort.prop`/`:filters.prop` with `@ui-selection-change`/`@ui-sort-change`/`@ui-filter-change` on the raw tag (shallow refs), HTML listeners; `ui-row-activate` is logged |
+| `ui-button type="button"` | button "Select from code" | sets the selection to `o2` from code (no event expected) |
+
+Outputs: `framework`; `selected-value` (selected keys, comma-separated), `sort-value` (`id:direction`, comma-separated); `event-log` (`selection-change`, `sort-change:<column>`, `filter-change:<column>`, `row-activate:<key>`, from user interaction only).

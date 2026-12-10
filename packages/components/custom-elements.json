@@ -2478,6 +2478,1329 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/data-grid/data-grid.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "dataGridKeyboard",
+          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the cell below' }, { keys: ['ArrowUp'], action: 'Focus the cell above' }, { keys: ['Home'], action: 'Focus the first cell in the row' }, { keys: ['End'], action: 'Focus the last cell in the row' }, { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' }, { keys: ['Control+End'], action: 'Focus the last cell of the last row' }, { keys: ['PageDown'], action: 'Move focus down by the rows in view' }, { keys: ['PageUp'], action: 'Move focus up by the rows in view' }, { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter', }, { keys: ['F2'], action: 'On a filter cell: edit the filter' }, { keys: ['Escape'], action: 'While editing a filter: back to the filter cell' }, { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' }, { keys: ['Control+a'], action: 'Select every row (`selection=\"multiple\"`)' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support (APG grid pattern): the grid is one tab stop; the arrow keys move between\ncells, including the header row. ArrowLeft and ArrowRight swap in right-to-left text. A\ncell holding a control (a sort button, a checkbox) focuses the control."
+        },
+        {
+          "kind": "class",
+          "description": "A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so\n100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header\nstays in view, and row height follows the density tokens. Data comes from `columns` and\n`rows`.",
+          "name": "UiDataGrid",
+          "cssProperties": [
+            {
+              "description": "Block size of the grid. Defaults to `24rem`.",
+              "name": "--ui-data-grid-height"
+            },
+            {
+              "description": "Header background. Defaults to `--ui-color-surface-sunken`.",
+              "name": "--ui-data-grid-header-bg"
+            },
+            {
+              "description": "Background of selected rows. Defaults to `--ui-color-selection-bg`.",
+              "name": "--ui-data-grid-row-selected-bg"
+            },
+            {
+              "description": "Text colour of selected rows. Defaults to `--ui-color-selection-fg`.",
+              "name": "--ui-data-grid-row-selected-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The visible label. Not rendered without the `label` slot.",
+              "name": "label"
+            },
+            {
+              "description": "The scroll container, the element with `role=\"grid\"`.",
+              "name": "body"
+            },
+            {
+              "description": "The header row group, sticky at the top.",
+              "name": "header"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A visible label. Use the `label` attribute for a name that is not shown.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "ColumnDef<Row>[]"
+              },
+              "default": "[]",
+              "description": "The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`."
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "Row[]"
+              },
+              "default": "[]",
+              "description": "The data, one object per row."
+            },
+            {
+              "kind": "field",
+              "name": "rowKey",
+              "privacy": "public",
+              "type": {
+                "text": "((row: Row) => string) | undefined"
+              },
+              "default": "undefined",
+              "description": "The key of a row, for selection. Default: its `id` property, else one key per row object.",
+              "parsedType": {
+                "text": "{  } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the grid, not shown. The `label` slot shows a visible one instead.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selection",
+              "privacy": "public",
+              "type": {
+                "text": "SelectionMode"
+              },
+              "default": "'none'",
+              "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+              "attribute": "selection",
+              "reflects": true,
+              "parsedType": {
+                "text": "'none' | 'single' | 'multiple'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "The keys (`rowKey`) of the selected rows."
+            },
+            {
+              "kind": "field",
+              "name": "sort",
+              "privacy": "public",
+              "type": {
+                "text": "SortModel"
+              },
+              "default": "[]",
+              "description": "The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it\n(numbers by value, text with the page language). Every column sorts unless `sortable: false`.",
+              "parsedType": {
+                "text": "{ id: string, direction: 'asc' | 'desc' }[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "filters",
+              "privacy": "public",
+              "type": {
+                "text": "FilterModel"
+              },
+              "default": "[]",
+              "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
+              "parsedType": {
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@374: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@374: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#model",
+              "privacy": "private",
+              "type": {
+                "text": "GridModel<Row>"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#rowHeight",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "36",
+              "description": "The density's row height in px, measured from a probe element."
+            },
+            {
+              "kind": "field",
+              "name": "#headHeight",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "36",
+              "description": "Header block size, measured."
+            },
+            {
+              "kind": "field",
+              "name": "#viewportWidth",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#viewportHeight",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#scrollX",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#frame",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#scroller",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#first",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "#last",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1"
+            },
+            {
+              "kind": "field",
+              "name": "#headerRows",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Header rows above the data: the header, and the filter row once filtering has loaded."
+            },
+            {
+              "kind": "field",
+              "name": "#filtering",
+              "privacy": "private",
+              "type": {
+                "text": "typeof Filtering | undefined"
+              },
+              "description": "The filtering feature, loaded when a column has `filter`.",
+              "parsedType": {
+                "text": "{ setValues: {  }, filterControls: {  }, writeFilter: {  }, readFilter: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#loadingFilters",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#editing",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1",
+              "description": "Column of the filter cell being edited (its controls are tabbable), or -1."
+            },
+            {
+              "kind": "field",
+              "name": "#announceTimer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "parsedType": {
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@985: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#cols",
+              "privacy": "private",
+              "type": {
+                "text": "GridColumn<Row>[]"
+              },
+              "default": "[]",
+              "description": "Every visible column, in display order."
+            },
+            {
+              "kind": "field",
+              "name": "#rendered",
+              "privacy": "private",
+              "type": {
+                "text": "(GridColumn<Row> | null)[]"
+              },
+              "default": "[]",
+              "description": "Rendered columns; `null` is a gap standing in for scrolled-out columns."
+            },
+            {
+              "kind": "field",
+              "name": "#width",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#centerFrom",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Index of the first unpinned column and the inline offset of every unpinned column."
+            },
+            {
+              "kind": "field",
+              "name": "#centerOffsets",
+              "privacy": "private",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#pinStart",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#pinEnd",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#layoutCss",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#lastCss",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#sheet",
+              "privacy": "private",
+              "type": {
+                "text": "CSSStyleSheet | undefined"
+              },
+              "parsedType": {
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@235: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@235: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@235: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#mounts",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map< HTMLElement, { row: Row | undefined; def: ColumnDef<Row>; cleanup: (() => void) | void } >()",
+              "description": "Mounted `renderCell` bridges by mount element."
+            },
+            {
+              "kind": "field",
+              "name": "#focus",
+              "privacy": "private",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ r: 0, c: 0 }",
+              "description": "The tabbable cell: grid row (0 is the header) and column index."
+            },
+            {
+              "kind": "field",
+              "name": "#virtual",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new VirtualizerController(this, { scroller: () => this.#body(), count: () => this.#model.getRowCount(), itemSize: () => this.#rowHeight, })"
+            },
+            {
+              "kind": "method",
+              "name": "#body",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "scrollToIndex",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "align",
+                  "default": "'nearest'",
+                  "type": {
+                    "text": "'start' | 'nearest'"
+                  }
+                }
+              ],
+              "description": "Scrolls row `index` (in the sorted and filtered rows) into view."
+            },
+            {
+              "kind": "field",
+              "name": "#onScroll",
+              "privacy": "private",
+              "description": "Reads the scroll position in the scroll event, where layout is clean; the frame callback\nthen reads nothing, because by then the virtualiser's update may have changed the DOM."
+            },
+            {
+              "kind": "field",
+              "name": "#scrollTop",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#scrollLeft",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "#scrolled",
+              "privacy": "private",
+              "description": "Once per frame after scrolling: the column window and `ui-viewport-change`."
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "changed",
+                  "type": {
+                    "text": "PropertyValues"
+                  }
+                }
+              ],
+              "description": "Brings the model in line with the properties set since the last update."
+            },
+            {
+              "kind": "field",
+              "name": "#hadFocus",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A cell had focus when the update started."
+            },
+            {
+              "kind": "method",
+              "name": "#layout",
+              "privacy": "private",
+              "description": "Columns, their widths, pinning and the column window (no layout reads)."
+            },
+            {
+              "kind": "method",
+              "name": "#set",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "el",
+                  "type": {
+                    "text": "HTMLElement | null"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "px",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Sets a px length (or a translation) on `el` when it differs from the current value."
+            },
+            {
+              "kind": "method",
+              "name": "#focusTarget",
+              "privacy": "private",
+              "description": "The element that takes focus for the focused cell: its widget, else the cell."
+            },
+            {
+              "kind": "method",
+              "name": "#bridge",
+              "privacy": "private",
+              "description": "Runs `renderCell` for bridge cells whose row or column changed, and cleans up the rest."
+            },
+            {
+              "kind": "method",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ],
+              "description": "Grid navigation (see dataGridKeyboard)."
+            },
+            {
+              "kind": "method",
+              "name": "#sortBy",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                },
+                {
+                  "name": "multi",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Header activation: the next sort for the column, through a cancelable event."
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "selected",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ],
+              "description": "Asks to change the selection with a cancelable event; if cancelled, puts the controls back."
+            },
+            {
+              "kind": "method",
+              "name": "#toggle",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "default": "!this.#model.isSelected(key)"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#selectAll",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "\"Select all\": adds (or removes) every row in the result, keeping selected rows filtered out."
+            },
+            {
+              "kind": "method",
+              "name": "#onChange",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "Selection controls: a row's checkbox or radio button, or \"select all\"."
+            },
+            {
+              "kind": "method",
+              "name": "#onInput",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "A filter control changed: the new filters, through a cancelable event."
+            },
+            {
+              "kind": "method",
+              "name": "#onFocusOut",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ],
+              "description": "Leaving the edited filter cell ends editing."
+            },
+            {
+              "kind": "method",
+              "name": "#onDblClick",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Fires `ui-row-activate` for the row at `index`."
+            },
+            {
+              "kind": "method",
+              "name": "#moveTo",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "col",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Moves focus to cell (r, c), clamped to the grid: scrolls the row clear of the sticky header\nand the column clear of the pinned columns, renders, then focuses the cell or its control."
+            },
+            {
+              "kind": "method",
+              "name": "#onFocusIn",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ],
+              "description": "Moves the tab stop to the cell the user clicked or tabbed to."
+            },
+            {
+              "kind": "method",
+              "name": "#tabIndex",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "r",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "c",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "`tabindex` of cell (r, c): one cell in the grid is tabbable."
+            },
+            {
+              "kind": "method",
+              "name": "#pinAttrs",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "col",
+                  "type": {
+                    "text": "GridColumn<Row>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#align",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#headerCell",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "col",
+                  "type": {
+                    "text": "GridColumn<Row>"
+                  }
+                }
+              ],
+              "description": "A header cell: \"select all\", a sort button, or the header text."
+            },
+            {
+              "kind": "method",
+              "name": "#filterCell",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "col",
+                  "type": {
+                    "text": "GridColumn<Row>"
+                  }
+                }
+              ],
+              "description": "A filter row cell: the column's filter controls, or empty."
+            },
+            {
+              "kind": "method",
+              "name": "#cell",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "col",
+                  "type": {
+                    "text": "GridColumn<Row>"
+                  }
+                },
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "Row | undefined"
+                  }
+                },
+                {
+                  "name": "r",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "A data cell: `cell` template, `renderCell` bridge, or text (`format`)."
+            },
+            {
+              "kind": "method",
+              "name": "#text",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                },
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "Row"
+                  }
+                }
+              ],
+              "description": "Text of a cell: `format`, else the value as text."
+            },
+            {
+              "kind": "method",
+              "name": "#gap",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#row",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "One data row; `index` is the position in the sorted and filtered rows."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<DataGridFilterChangeDetail>"
+              },
+              "description": "The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code.",
+              "name": "ui-filter-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<DataGridSortChangeDetail>"
+              },
+              "description": "The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.",
+              "name": "ui-sort-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<DataGridSelectionChangeDetail>"
+              },
+              "description": "The user selected or cleared rows (a row's control, Space, Ctrl+A or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.",
+              "name": "ui-selection-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<DataGridRowActivateDetail>"
+              },
+              "description": "The user pressed Enter on a data cell or double-clicked a row.",
+              "name": "ui-row-activate"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<DataGridViewportChangeDetail>"
+              },
+              "description": "The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.",
+              "name": "ui-viewport-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the grid, not shown. The `label` slot shows a visible one instead.",
+              "fieldName": "label"
+            },
+            {
+              "name": "selection",
+              "type": {
+                "text": "SelectionMode"
+              },
+              "default": "'none'",
+              "description": "`single` adds a radio button to each row, `multiple` a checkbox and a \"select all\" checkbox.",
+              "fieldName": "selection",
+              "parsedType": {
+                "text": "'none' | 'single' | 'multiple'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-data-grid",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "grid",
+          "reserve": "display: block; block-size: var(--ui-data-grid-height, 24rem)",
+          "keyboardMap": {
+            "name": "dataGridKeyboard",
+            "entries": [
+              {
+                "keys": ["ArrowRight"],
+                "action": "Focus the next cell in the row (previous in RTL)"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "Focus the previous cell in the row (next in RTL)"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the cell below"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the cell above"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first cell in the row"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last cell in the row"
+              },
+              {
+                "keys": ["Control+Home"],
+                "action": "Focus the first cell of the grid (the first header)"
+              },
+              {
+                "keys": ["Control+End"],
+                "action": "Focus the last cell of the last row"
+              },
+              {
+                "keys": ["PageDown"],
+                "action": "Move focus down by the rows in view"
+              },
+              {
+                "keys": ["PageUp"],
+                "action": "Move focus up by the rows in view"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter"
+              },
+              {
+                "keys": ["F2"],
+                "action": "On a filter cell: edit the filter"
+              },
+              {
+                "keys": ["Escape"],
+                "action": "While editing a filter: back to the filter cell"
+              },
+              {
+                "keys": [" "],
+                "action": "Select or deselect the row (`selection` single or multiple)"
+              },
+              {
+                "keys": ["Control+a"],
+                "action": "Select every row (`selection=\"multiple\"`)"
+              }
+            ],
+            "module": "src/data-grid/data-grid.ts"
+          }
+        },
+        {
+          "kind": "variable",
+          "name": "sort"
+        },
+        {
+          "kind": "variable",
+          "name": "direction"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ColumnDef",
+          "declaration": {
+            "name": "ColumnDef",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ColumnFilter",
+          "declaration": {
+            "name": "ColumnFilter",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DateFilter",
+          "declaration": {
+            "name": "DateFilter",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FilterModel",
+          "declaration": {
+            "name": "FilterModel",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "NumberFilter",
+          "declaration": {
+            "name": "NumberFilter",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SelectionMode",
+          "declaration": {
+            "name": "SelectionMode",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SetFilter",
+          "declaration": {
+            "name": "SetFilter",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SortDirection",
+          "declaration": {
+            "name": "SortDirection",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SortItem",
+          "declaration": {
+            "name": "SortItem",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SortModel",
+          "declaration": {
+            "name": "SortModel",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TextFilter",
+          "declaration": {
+            "name": "TextFilter",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "dataGridKeyboard",
+          "declaration": {
+            "name": "dataGridKeyboard",
+            "module": "src/data-grid/data-grid.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiDataGrid",
+          "declaration": {
+            "name": "UiDataGrid",
+            "module": "src/data-grid/data-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/data-grid/data-grid.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-data-grid",
+          "declaration": {
+            "name": "UiDataGrid",
+            "module": "src/data-grid/data-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/filtering.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "setValues",
+          "return": {
+            "type": {
+              "text": "unknown[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "def",
+              "type": {
+                "text": "ColumnDef<Row>"
+              }
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "readonly Row[]"
+              }
+            }
+          ],
+          "description": "The values a set filter offers for `def`: the column's distinct values, sorted, at most 200."
+        },
+        {
+          "kind": "function",
+          "name": "filterControls",
+          "return": {
+            "type": {
+              "text": "TemplateResult | typeof nothing"
+            }
+          },
+          "parameters": [
+            {
+              "name": "o",
+              "type": {
+                "text": "FilterCellOptions<Row>"
+              }
+            }
+          ],
+          "description": "The controls of one filter cell. Every control has the class `f`."
+        },
+        {
+          "kind": "function",
+          "name": "writeFilter",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "def",
+              "type": {
+                "text": "ColumnDef<Row>"
+              }
+            },
+            {
+              "name": "cell",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "filter",
+              "type": {
+                "text": "ColumnFilter | undefined"
+              }
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "readonly Row[]"
+              }
+            }
+          ],
+          "description": "Puts the controls in `cell` back to `filter` (after a cancelled `ui-filter-change`)."
+        },
+        {
+          "kind": "function",
+          "name": "readFilter",
+          "return": {
+            "type": {
+              "text": "ColumnFilter | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "def",
+              "type": {
+                "text": "ColumnDef<Row>"
+              }
+            },
+            {
+              "name": "cell",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "readonly Row[]"
+              }
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "ColumnFilter | undefined"
+              }
+            }
+          ],
+          "description": "The filter the controls in `cell` describe, or `undefined` when they keep every row."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "setValues",
+          "declaration": {
+            "name": "setValues",
+            "module": "src/data-grid/filtering.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "filterControls",
+          "declaration": {
+            "name": "filterControls",
+            "module": "src/data-grid/filtering.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "writeFilter",
+          "declaration": {
+            "name": "writeFilter",
+            "module": "src/data-grid/filtering.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "readFilter",
+          "declaration": {
+            "name": "readFilter",
+            "module": "src/data-grid/filtering.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/details/define.ts",
       "declarations": [],
       "exports": [
@@ -12340,7 +13663,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@373: {  }, __@dispose@1450: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@985: {  } } | undefined"
               }
             },
             {

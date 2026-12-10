@@ -138,6 +138,26 @@
       "values": []
     },
     {
+      "name": "--ui-data-grid-height",
+      "description": "Block size of the grid. Defaults to `24rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-data-grid-header-bg",
+      "description": "Header background. Defaults to `--ui-color-surface-sunken`.",
+      "values": []
+    },
+    {
+      "name": "--ui-data-grid-row-selected-bg",
+      "description": "Background of selected rows. Defaults to `--ui-color-selection-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-data-grid-row-selected-color",
+      "description": "Text colour of selected rows. Defaults to `--ui-color-selection-fg`.",
+      "values": []
+    },
+    {
       "name": "--ui-details-padding",
       "description": "Space inside the summary and the content. Defaults to `--ui-space-3`.",
       "values": []
@@ -566,6 +586,18 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The visible label. Not rendered without the `label` slot."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The scroll container, the element with `role=\"grid\"`."
+    },
+    {
+      "name": "::part(header)",
+      "description": "The header row group, sticky at the top."
     },
     {
       "name": "::part(header)",

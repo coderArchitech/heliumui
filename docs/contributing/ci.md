@@ -19,7 +19,7 @@ Skipped jobs count as passing (the `features` outputs of `verify` switch `storie
 
 ### Known gaps
 
-- **Coverage is not blocking yet** (`continue-on-error`): merged node + Chromium coverage is about 82% lines / 69% branches today, mostly the data-grid model (`server.ts`, `csv.ts`; P2-01) and the codegen CLI. Remove `continue-on-error` once P0-45 and P2-01 land. The coverage merge (`vitest --merge-reports`) has not been run on GitHub yet; it worked locally with Chromium blobs.
+- **Coverage is not blocking yet** (`continue-on-error`): merged node + Chromium coverage is about 82% lines / 69% branches today, then mostly the data-grid model (`server.ts`, `csv.ts`) and the codegen CLI. P0-45 and P2-01 have landed (the grid model is now at 100% lines in the node project); remove `continue-on-error` once a CI run confirms the merged numbers pass. The coverage merge (`vitest --merge-reports`) has not been run on GitHub yet; it worked locally with Chromium blobs.
 - **No size-limit PR comment.** TDD §23 mentions a size action that comments the diff; the job writes the size-limit table to the job summary instead. The competitor comparison comment (R-13) carries heliumui's per-component sizes and their change against the base. `quality-gates` is the only job with `pull-requests: write` (for that comment).
 - **`attw`** (Are the Types Wrong) from TDD §23 is not installed. `publint --strict` runs in each package's `lint`.
 - `verify` runs `build codegen` across all packages (not `--affected`) because `codegen:check` compares every package and needs built types; with remote cache this is mostly cache hits.

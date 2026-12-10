@@ -8,6 +8,7 @@ import type { UiButton } from '../dist/button/button.js';
 import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiCheckboxGroup } from '../dist/checkbox-group/checkbox-group.js';
+import type { UiDataGrid } from '../dist/data-grid/data-grid.js';
 import type { UiDetails } from '../dist/details/details.js';
 import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
@@ -147,6 +148,32 @@ declare module 'svelte/elements' {
       oninput?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
       /** Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code. */
       onchange?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
+    };
+    'ui-data-grid': HTMLAttributes<UiDataGrid> & {
+      /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
+      label?: UiDataGrid['label'] | null;
+      /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
+      selection?: UiDataGrid['selection'] | null;
+      /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
+      'onui-filter-change'?: (
+        event: CustomEvent<DataGridFilterChangeDetail> & { currentTarget: UiDataGrid },
+      ) => void;
+      /** The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code. */
+      'onui-sort-change'?: (
+        event: CustomEvent<DataGridSortChangeDetail> & { currentTarget: UiDataGrid },
+      ) => void;
+      /** The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+      'onui-selection-change'?: (
+        event: CustomEvent<DataGridSelectionChangeDetail> & { currentTarget: UiDataGrid },
+      ) => void;
+      /** The user pressed Enter on a data cell or double-clicked a row. */
+      'onui-row-activate'?: (
+        event: CustomEvent<DataGridRowActivateDetail> & { currentTarget: UiDataGrid },
+      ) => void;
+      /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
+      'onui-viewport-change'?: (
+        event: CustomEvent<DataGridViewportChangeDetail> & { currentTarget: UiDataGrid },
+      ) => void;
     };
     'ui-details': HTMLAttributes<UiDetails> & {
       /** The summary text, and the accessible name of the summary button. The `label` slot takes rich content. */

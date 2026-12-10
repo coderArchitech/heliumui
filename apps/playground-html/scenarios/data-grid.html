@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Data grid · HTML playground</title>
+    <!-- The CDN setup from TDD §15, as in pilot-form.html. -->
+    <link rel="stylesheet" href="/cdn/tokens/all.css" />
+    <link rel="stylesheet" href="/cdn/ui/dist/styles/global.css" />
+    <link rel="stylesheet" href="/playground.css" />
+    <script type="module" src="/cdn/ui/cdn/autoloader.js"></script>
+    <script type="module" src="/scenarios/data-grid.js"></script>
+  </head>
+  <body>
+    <h1>Data grid</h1>
+    <p data-testid="framework">HTML (CDN autoloader)</p>
+    <ui-data-grid label="Orders" selection="multiple"></ui-data-grid>
+    <section class="actions">
+      <ui-button type="button" data-action="select">Select from code</ui-button>
+    </section>
+    <dl>
+      <dt>Selected</dt>
+      <dd><output data-testid="selected-value"></output></dd>
+      <dt>Sort</dt>
+      <dd><output data-testid="sort-value"></output></dd>
+      <dt>Events</dt>
+      <dd><output data-testid="event-log"></output></dd>
+    </dl>
+  </body>
+</html>

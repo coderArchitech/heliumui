@@ -5,6 +5,7 @@ import './styles.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { DataGridScenario } from './DataGridScenario';
 import { Overlays } from './Overlays';
 import { PilotForm } from './PilotForm';
 import { SettingsForm } from './SettingsForm';
@@ -14,6 +15,7 @@ const routes: Record<string, () => React.JSX.Element> = {
   '/scenarios/pilot-form': PilotForm,
   '/scenarios/settings-form': SettingsForm,
   '/scenarios/overlays': Overlays,
+  '/scenarios/data-grid': DataGridScenario,
 };
 
 function Index() {
@@ -29,6 +31,9 @@ function Index() {
         </li>
         <li>
           <a href="/scenarios/overlays">Overlays</a>
+        </li>
+        <li>
+          <a href="/scenarios/data-grid">Data grid</a>
         </li>
       </ul>
     </>

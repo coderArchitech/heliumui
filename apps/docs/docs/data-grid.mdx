@@ -1,0 +1,94 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/data-grid/data-grid.stories';
+
+<Meta of={Stories} />
+
+# Data grid <StatusBadge tag="ui-data-grid" /> <SizeBadge tag="ui-data-grid" />
+
+A data grid for large data sets: virtualised rows and columns, pinned columns and a sticky header.
+
+## Overview
+
+Use `ui-data-grid` for data people scan, compare and act on in bulk: orders, users, audit logs, metrics. Only the rows in view (and, above 30 columns, the columns in view) are in the DOM, so 100,000 rows scroll like 100.
+
+- `import '@heliumui/ui/data-grid'` defines `ui-data-grid`.
+- `columns` (a property) describes the columns: `id`, `header`, how to read a cell (`field`, or `accessor(row)`; default `row[id]`), its `width` in px (default 150, clamped by `minWidth`/`maxWidth`), `align` (`end` for numbers) and `pinned` (`start` or `end`).
+- How a cell is shown: `format(value, row)` returns text (the fast path, use it when you can); `cell(row)` returns a Lit template; `renderCell(element, row)` lets a framework mount into an empty element inside the cell and returns a cleanup, which runs when the cell shows another row.
+- `rows` (a property) is the data. `rowKey(row)` gives each row a stable key (default `row.id`, else one per row object).
+- The grid has a fixed block size: `--ui-data-grid-height` (default `24rem`) or a block size on the host. Row height follows the density tokens (`--ui-row-height`).
+- **Sorting:** every column sorts unless `sortable: false`. A header click (or Enter or Space on it) cycles ascending, descending and unsorted; Shift+click adds the column to the sort. The grid sorts `rows` itself (numbers, dates and booleans by value, text with the page language and numeric collation, empty values last); `sortFn(a, b)` on a column replaces the comparison. `sort` (`[{ id, direction }]`) sets it from code; `ui-sort-change` (cancelable, `detail.sort`, `column`, `direction`) fires on user changes only.
+- **Selection:** `selection="multiple"` adds a checkbox per row and a "select all" checkbox (it selects the rows in the result); `single` a radio button per row. Space toggles the focused row, Ctrl+A selects every row. `selected` holds the keys; `ui-selection-change` (cancelable, `detail.selected`) fires on user changes only.
+- **Filtering:** `filter: 'text' | 'number' | 'date' | 'set'` on a column adds a filter row under the header (its code loads on demand, so grids without filters don't pay for it). Text matches anywhere in the cell, number and date take from and to bounds (inclusive), set picks one of the column's values. Filters combine: a row must match all. `filters` (plain data, e.g. `[{ id: 'team', type: 'set', values: ['Data'] }]`) sets them from code; `ui-filter-change` (cancelable, `detail.filters`, `column`) fires on user changes only.
+- `ui-row-activate` (`detail.row`, `key`, `index`) fires when the user presses Enter on a data cell or double-clicks a row: open a detail view from it.
+- `scrollToIndex(index)` scrolls a row into view. `ui-viewport-change` (`detail.first`, `detail.last`) fires when scrolling changes the rows in view, for analytics or prefetching.
+- Rendered rows are recycled: when the grid scrolls, the same elements show other rows. Keep `cell` templates stateless.
+- For a few hundred rows that read as a document table, use `ui-table`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.KeyboardNavigation} />
+
+<Canvas of={Stories.Sorting} />
+
+<Canvas of={Stories.Selection} />
+
+<Canvas of={Stories.SingleSelection} />
+
+<Canvas of={Stories.Filtering} />
+
+<Canvas of={Stories.PinnedColumns} />
+
+<Canvas of={Stories.ManyColumns} />
+
+<Canvas of={Stories.CustomCells} />
+
+<Canvas of={Stories.WithLabel} />
+
+<Canvas of={Stories.Empty} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-data-grid" />
+
+`columns`, `rows`, `rowKey`, `sort`, `selected` and `filters` are properties: React passes them as props on `DataGrid` (with `onUiSortChange` and `onUiSelectionChange`), Angular binds `[columns]`, `[rows]`, `[selected]` with `(uiSelectionChange)`, Vue uses `:selected` with `@ui-selection-change`. Keep `selected`, `sort` and `filters` in your state and update them from the events' `detail`. Prefer `format` for cells; `renderCell` is the bridge for framework components in cells (the adapter mounts into the element it receives and returns a cleanup).
+
+## API
+
+<ApiTables tag="ui-data-grid" />
+
+## Accessibility
+
+- **Roles:** the scroll container is a `grid` named by `label` (`aria-label`) or the `label` slot (`aria-labelledby`); a missing label logs a development warning. Header cells are `columnheader`s, data cells `gridcell`s.
+- **Sorting and selection:** the sorted column's header has `aria-sort` (only the primary column, as the APG asks); selected rows have `aria-selected="true"` and the grid `aria-multiselectable` in `multiple` mode. Sort changes ("Sorted by Name, ascending") and the selection count ("3 items selected") are announced through a polite live region (`announce()`); the strings are translatable (`sortedAscending`, `sortedDescending`, `sortCleared`, `selectedCount`, `selectAllRows`, `selectRow`).
+- **Filtering:** the filter row is the second header row. Its cells are grid cells: Enter or F2 moves into the controls (Tab then moves between a range's two bounds), Escape goes back to the grid. Each control is named "Filter Name" (ranges add "From" or "To"). After a filter change the number of rows is announced ("248 rows") once typing pauses.
+- **Position:** `aria-rowcount` and `aria-colcount` give the full totals; rows carry `aria-rowindex` and cells `aria-colindex`, so screen readers announce a cell's position in the whole data set, not in the rendered window.
+- **Focus:** the grid is one tab stop; one cell (or the control inside it) is tabbable, starting with the first header. The focused row stays rendered when it scrolls out of view, so focus is never lost. Moving to a row or column out of view scrolls it clear of the sticky header and pinned columns.
+- **Keyboard** (APG grid pattern):
+
+<KeyboardTable tag="ui-data-grid" />
+
+- **Limits:** rows outside the window are not in the accessibility tree, and the rendered rows are not in visual order in the DOM, so a screen reader's browse mode reads them out of order; navigate the grid with its keyboard model instead.
+
+## Do and don't
+
+- **Do** give numeric columns `align: 'end'` and a `format`.
+- **Do** pin the column that identifies a row when the grid scrolls sideways.
+- **Don't** put stateful content in `cell` templates: recycled cells show other rows.
+- **Don't** use the grid for a short, read-only list of records; `ui-table` reads better.
+
+## Related components
+
+- `ui-table`: a native table for up to a few hundred rows.
+- `ui-virtual-list`: a virtualised single-column list.
+- `ui-pagination`: page controls.
+
+## Changelog
+
+Added in 0.1.0 (experimental): virtualised rows and columns, sticky header, pinned columns, `format`/`cell`/`renderCell` cells, `scrollToIndex`, `ui-viewport-change`; APG grid keyboard and `ui-row-activate`; sorting (multi-sort), single or multiple selection, and filtering.

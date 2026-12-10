@@ -75,6 +75,5 @@ export const BENCHMARKS: Benchmark[] = [
     components: ['data-grid'],
     kind: 'trace',
     rule: {},
-    skip: 'needs the `ui-data-grid` renderer (P2-02)',
   },
 ];

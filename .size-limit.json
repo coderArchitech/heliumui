@@ -120,6 +120,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-data-grid (incremental, grid)",
+    "path": "packages/components/dist/data-grid/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "20 kB"
+  },
+  {
     "name": "ui-details (incremental, simple)",
     "path": "packages/components/dist/details/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

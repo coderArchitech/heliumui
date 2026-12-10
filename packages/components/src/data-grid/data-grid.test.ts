@@ -1,0 +1,756 @@
+// Browser tests for ui-data-grid (TDD §19, §12, §21): virtualised rows and columns, pinned
+// columns, cell renderers and the framework bridge, the viewport event and lifecycle.
+import { html } from 'lit';
+import { fixture } from 'test-utils/fixture';
+import { testKeyboardMap } from 'test-utils/keyboard';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+
+import './define.js';
+import { UiDataGrid, dataGridKeyboard, type ColumnDef } from './data-grid.js';
+
+interface Person {
+  id: string;
+  name: string;
+  age: number;
+  team: string;
+}
+
+const people: Person[] = [
+  { id: 'a', name: 'Ada', age: 36, team: 'core' },
+  { id: 'b', name: 'Grace', age: 25, team: 'web' },
+  { id: 'c', name: 'Alan', age: 41, team: 'data' },
+];
+
+const columns: ColumnDef<Person>[] = [
+  { id: 'name', header: 'Name' },
+  { id: 'age', header: 'Age', align: 'end', format: (v) => `${v as number} y` },
+  { id: 'team', header: 'Team', field: 'team' },
+];
+
+const many = (count: number): Person[] =>
+  Array.from({ length: count }, (_, i) => ({
+    id: String(i),
+    name: `Person ${i}`,
+    age: i % 90,
+    team: ['core', 'web', 'data'][i % 3]!,
+  }));
+
+async function grid<Row = Person>(props: Partial<UiDataGrid<Row>> = {}, height = '300px') {
+  const el = await fixture<UiDataGrid<Row>>(
+    html`<ui-data-grid label="People" style="--ui-data-grid-height: ${height}"></ui-data-grid>`,
+  );
+  Object.assign(el, { columns, rows: people }, props);
+  await el.updateComplete;
+  return el;
+}
+
+const root = (el: HTMLElement) => el.shadowRoot!;
+const dataRows = (el: HTMLElement) => [
+  ...root(el).querySelectorAll<HTMLElement>('.rows [role="row"]'),
+];
+const rowText = (row: HTMLElement) =>
+  [...row.querySelectorAll('[role="gridcell"]')].map((c) => c.textContent!.trim());
+/** Waits for the next frame (the virtualiser and scroll handler are frame-batched). */
+const frame = () => new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+afterEach(() => vi.restoreAllMocks());
+
+describe('ui-data-grid rendering', () => {
+  test('defines the tag with the documented defaults', async () => {
+    const el = await fixture<UiDataGrid>(html`<ui-data-grid label="Empty"></ui-data-grid>`);
+    expect(customElements.get('ui-data-grid')).toBe(UiDataGrid);
+    expect(el.columns).toEqual([]);
+    expect(el.rows).toEqual([]);
+    expect(el.rowKey).toBeUndefined();
+    expect(root(el).querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(true);
+  });
+
+  test('renders a grid named by label, with column headers and cells', async () => {
+    const el = await grid();
+    await expect.element(page.getByRole('grid', { name: 'People' })).toBeVisible();
+    await expect.element(page.getByRole('columnheader', { name: 'Team' })).toBeVisible();
+    await expect.element(page.getByRole('gridcell', { name: 'Grace' })).toBeVisible();
+    expect(dataRows(el).map(rowText)).toEqual([
+      ['Ada', '36 y', 'core'],
+      ['Grace', '25 y', 'web'],
+      ['Alan', '41 y', 'data'],
+    ]);
+    expect(root(el).querySelector('[role="gridcell"][data-align="end"]')).not.toBeNull();
+  });
+
+  test('the label slot is a visible label that names the grid', async () => {
+    const el = await fixture<UiDataGrid>(
+      html`<ui-data-grid><span slot="label">Team</span></ui-data-grid>`,
+    );
+    expect(root(el).querySelector('[part="label"]')!.hasAttribute('hidden')).toBe(false);
+    await expect.element(page.getByRole('grid', { name: 'Team' })).toBeVisible();
+  });
+
+  test('warns in development without a label', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await fixture(html`<ui-data-grid></ui-data-grid>`);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('<ui-data-grid> needs a label'));
+  });
+
+  test('aria-rowcount and aria-colcount give the full totals; rows and cells their index', async () => {
+    const el = await grid({ rows: many(10_000) });
+    const body = root(el).querySelector('[role="grid"]')!;
+    expect(body.getAttribute('aria-rowcount')).toBe('10001');
+    expect(body.getAttribute('aria-colcount')).toBe('3');
+    const first = dataRows(el)[0]!;
+    expect(first.getAttribute('aria-rowindex')).toBe('2');
+    expect(first.querySelectorAll('[role="gridcell"]')[2]!.getAttribute('aria-colindex')).toBe('3');
+  });
+
+  test('a cell template and null values', async () => {
+    const el = await grid({
+      columns: [
+        { id: 'name', header: 'Name', cell: (p: Person) => html`<strong>${p.name}</strong>` },
+        { id: 'missing', header: 'Missing' },
+      ],
+    });
+    expect(root(el).querySelector('[role="gridcell"] strong')!.textContent).toBe('Ada');
+    expect(rowText(dataRows(el)[0]!)).toEqual(['Ada', '']);
+  });
+});
+
+describe('ui-data-grid virtualisation', () => {
+  test('renders only the rows in view plus overscan, recycled while scrolling', async () => {
+    const el = await grid({ rows: many(100_000) });
+    await frame();
+    await frame();
+    await el.updateComplete;
+    const rendered = dataRows(el);
+    expect(rendered.length).toBeGreaterThan(5);
+    expect(rendered.length).toBeLessThan(30);
+    const firstNode = rendered[0];
+    el.scrollToIndex(50_000, 'start');
+    await frame();
+    await el.updateComplete;
+    const after = dataRows(el);
+    expect(after.some((row) => rowText(row)[0] === 'Person 50000')).toBe(true);
+    // The same nodes show other rows (recycling by position, not keys).
+    expect(after[0]).toBe(firstNode);
+    expect(after[0]!.getAttribute('aria-rowindex')).not.toBe('2');
+  });
+
+  test('fires ui-viewport-change when scrolling changes the rows in view', async () => {
+    const el = await grid({ rows: many(1000) });
+    const spy = vi.fn();
+    el.addEventListener('ui-viewport-change', spy);
+    await frame();
+    expect(spy).not.toHaveBeenCalled();
+    el.scrollToIndex(500, 'start');
+    await frame();
+    await frame();
+    expect(spy).toHaveBeenCalled();
+    const detail = spy.mock.lastCall![0].detail as { first: number; last: number };
+    expect(detail.first).toBeGreaterThanOrEqual(499);
+    expect(detail.first).toBeLessThanOrEqual(500);
+    expect(detail.last).toBeGreaterThan(detail.first);
+  });
+
+  test('virtualises columns above 30 and keeps pinned columns rendered', async () => {
+    const wide: ColumnDef<Record<string, string>>[] = Array.from({ length: 60 }, (_, c) => ({
+      id: `c${c}`,
+      header: `Column ${c}`,
+      width: 100,
+      pinned: c === 0 ? ('start' as const) : c === 59 ? ('end' as const) : undefined,
+    }));
+    const rows = Array.from({ length: 50 }, (_, r) =>
+      Object.fromEntries(wide.map((c) => [c.id, `${r}:${c.id}`])),
+    );
+    const el = await grid<Record<string, string>>({ columns: wide, rows }, '300px');
+    el.style.inlineSize = '600px';
+    await frame();
+    await frame();
+    await el.updateComplete;
+    const headers = () =>
+      [...root(el).querySelectorAll('[role="columnheader"]')].map((h) => h.textContent!.trim());
+    expect(headers().length).toBeLessThan(20);
+    expect(headers()[0]).toBe('Column 0');
+    expect(headers().at(-1)).toBe('Column 59');
+    expect(root(el).querySelector('[role="grid"]')!.getAttribute('aria-colcount')).toBe('60');
+    const body = root(el).querySelector<HTMLElement>('[part="body"]')!;
+    body.scrollLeft = 3000;
+    await frame();
+    await frame();
+    await el.updateComplete;
+    expect(headers()).toContain('Column 31');
+    expect(headers()).not.toContain('Column 2');
+    expect(headers()[0]).toBe('Column 0');
+    // Pinned cells stick to their edges.
+    const pinned = root(el).querySelector<HTMLElement>('[role="columnheader"][data-ps="0"]')!;
+    expect(getComputedStyle(pinned).position).toBe('sticky');
+    const gridBox = body.getBoundingClientRect();
+    expect(Math.abs(pinned.getBoundingClientRect().left - gridBox.left)).toBeLessThan(3);
+    const end = root(el).querySelector<HTMLElement>('[role="columnheader"][data-pe="0"]')!;
+    expect(
+      Math.abs(
+        end.getBoundingClientRect().right - body.getBoundingClientRect().left - body.clientWidth,
+      ),
+    ).toBeLessThan(3);
+  });
+
+  test('pinned start columns stick to the right edge in RTL', async () => {
+    document.documentElement.dir = 'rtl';
+    try {
+      const pinnedColumns = columns.map((c, i) =>
+        i === 0 ? { ...c, pinned: 'start' as const } : { ...c, width: 400 },
+      );
+      const el = await grid({ columns: pinnedColumns });
+      const body = root(el).querySelector<HTMLElement>('[part="body"]')!;
+      body.scrollLeft = -300;
+      await frame();
+      const pinned = root(el).querySelector<HTMLElement>('[role="columnheader"][data-ps="0"]')!;
+      const box = body.getBoundingClientRect();
+      expect(
+        Math.abs(
+          pinned.getBoundingClientRect().right - (box.left + body.clientLeft + body.clientWidth),
+        ),
+      ).toBeLessThan(3);
+    } finally {
+      document.documentElement.removeAttribute('dir');
+    }
+  });
+
+  test('the focused row stays rendered when it scrolls out of the window', async () => {
+    const el = await grid({ rows: many(10_000) });
+    await frame();
+    const cell = root(el).querySelector<HTMLElement>('.rows [role="gridcell"]')!;
+    cell.focus();
+    await el.updateComplete;
+    el.scrollToIndex(5000, 'start');
+    await frame();
+    await el.updateComplete;
+    const kept = root(el).querySelector('.rows [aria-rowindex="2"]');
+    expect(kept).not.toBeNull();
+    expect(dataRows(el).some((row) => row.getAttribute('aria-rowindex') === '5002')).toBe(true);
+    expect(root(el).activeElement).toBe(kept!.querySelector('[role="gridcell"]'));
+  });
+});
+
+describe('ui-data-grid framework bridge', () => {
+  test('renderCell mounts per recycled cell and cleans up when the row changes or the grid goes', async () => {
+    const cleanups: string[] = [];
+    const renderCell = vi.fn((cell: HTMLElement, row: Person) => {
+      cell.textContent = `mounted ${row.name}`;
+      return () => cleanups.push(row.name);
+    });
+    const el = await grid({ columns: [{ id: 'name', header: 'Name', renderCell }] });
+    expect(rowText(dataRows(el)[1]!)).toEqual(['mounted Grace']);
+    expect(renderCell).toHaveBeenCalledTimes(3);
+    el.requestUpdate();
+    await el.updateComplete;
+    expect(renderCell).toHaveBeenCalledTimes(3);
+    el.rows = [people[2]!];
+    await el.updateComplete;
+    expect(rowText(dataRows(el)[0]!)).toEqual(['mounted Alan']);
+    expect(cleanups).toEqual(['Ada', 'Grace', 'Alan']);
+    el.remove();
+    expect(cleanups).toEqual(['Ada', 'Grace', 'Alan', 'Alan']);
+  });
+});
+
+describe('ui-data-grid lifecycle', () => {
+  test('removes its scroll listener on disconnect', async () => {
+    const el = await grid();
+    const body = root(el).querySelector<HTMLElement>('[part="body"]')!;
+    const remove = vi.spyOn(body, 'removeEventListener');
+    el.remove();
+    expect(remove).toHaveBeenCalledWith('scroll', expect.any(Function));
+  });
+
+  test('uses the default row key: the id property, else the row object', async () => {
+    const el = await grid<{ name: string }>({
+      columns: [{ id: 'name', header: 'Name' }],
+      rows: [{ name: 'no id' }],
+    });
+    expect(rowText(dataRows(el)[0]!)).toEqual(['no id']);
+  });
+});
+
+/** The focused element inside the grid's shadow root. */
+const active = (el: HTMLElement) => el.shadowRoot!.activeElement as HTMLElement | null;
+/** Grid row (`data-r`) and column (`data-c`) of the focused cell. */
+const at = (el: HTMLElement) => {
+  const cell = active(el)!.closest<HTMLElement>('[data-c]')!;
+  return [Number(cell.parentElement!.dataset.r), Number(cell.dataset.c)];
+};
+/** Waits for the lazily loaded filter row. */
+const filterRow = async (el: HTMLElement & { updateComplete: Promise<unknown> }) => {
+  await expect.poll(() => el.shadowRoot!.querySelector('.filters')).not.toBeNull();
+  await el.updateComplete;
+};
+/** Focuses the grid's tab stop (the first header cell's control) the way Tab would. */
+const focusFirst = async (el: HTMLElement & { updateComplete: Promise<unknown> }) => {
+  el.shadowRoot!.querySelector<HTMLElement>('[tabindex="0"]')!.focus();
+  await el.updateComplete;
+};
+
+describe('ui-data-grid keyboard', () => {
+  test('one cell is tabbable: the first header cell to start with', async () => {
+    const el = await grid();
+    const tabbable = [...root(el).querySelectorAll('[tabindex="0"]')];
+    expect(tabbable).toHaveLength(1);
+    expect(tabbable[0]!.textContent!.trim()).toBe('Name');
+    await userEvent.tab();
+    expect(active(el)!.textContent!.trim()).toBe('Name');
+  });
+
+  test('every key in the map does what it says', async () => {
+    const filtered = columns.map((c) => (c.id === 'team' ? { ...c, filter: 'text' as const } : c));
+    const el = await grid({ rows: many(200), selection: 'multiple', columns: filtered });
+    await filterRow(el);
+    await frame();
+    await testKeyboardMap(el, dataGridKeyboard, {
+      events: ['ui-row-activate'],
+      setup: async ({ key }) => {
+        // Start in the middle so every move has room; F2 and Escape start in the filter row.
+        const start = key === 'Enter' ? [2, 2] : key === 'F2' || key === 'Escape' ? [1, 3] : [4, 2];
+        el.selected = [];
+        el.scrollToIndex(0, 'start');
+        await frame();
+        await frame();
+        await el.updateComplete;
+        const cell = root(el).querySelector<HTMLElement>(
+          `[data-r="${start[0]}"] > [data-c="${start[1]}"]`,
+        )!;
+        cell.focus();
+        if (key === 'Escape') cell.querySelector<HTMLElement>('.f')!.focus();
+        await el.updateComplete;
+      },
+      expect: {
+        ArrowRight: () => expect(at(el)).toEqual([4, 3]),
+        ArrowLeft: () => expect(at(el)).toEqual([4, 1]),
+        ArrowDown: () => expect(at(el)).toEqual([5, 2]),
+        ArrowUp: () => expect(at(el)).toEqual([3, 2]),
+        Home: () => expect(at(el)).toEqual([4, 0]),
+        End: () => expect(at(el)).toEqual([4, 3]),
+        'Control+Home': () => expect(at(el)).toEqual([0, 0]),
+        'Control+End': () => expect(at(el)).toEqual([201, 3]),
+        PageDown: () => expect(at(el)[0]).toBeGreaterThan(6),
+        PageUp: () => expect(at(el)).toEqual([2, 2]),
+        Enter: ({ effects }) => expect(effects.events).toContain('ui-row-activate'),
+        F2: () => expect(active(el)!.matches('input.f[tabindex="0"]')).toBe(true),
+        Escape: () => expect(active(el)!.matches('[data-c="3"].filter')).toBe(true),
+        ' ': () => expect(el.selected).toHaveLength(1),
+        'Control+a': () => expect(el.selected).toHaveLength(200),
+      },
+    });
+  });
+
+  test('moves stop at the edges and the header row is part of the grid', async () => {
+    const el = await grid();
+    await focusFirst(el);
+    await userEvent.keyboard('{ArrowUp}{ArrowLeft}');
+    expect(at(el)).toEqual([0, 0]);
+    await userEvent.keyboard('{ArrowDown}');
+    expect(at(el)).toEqual([1, 0]);
+    expect(active(el)!.textContent!.trim()).toBe('Ada');
+    await userEvent.keyboard('{End}{ArrowRight}{Control>}{End}{/Control}{ArrowDown}');
+    expect(at(el)).toEqual([3, 2]);
+    expect([...root(el).querySelectorAll('[tabindex="0"]')]).toHaveLength(1);
+  });
+
+  test('ArrowRight moves to the previous column in RTL', async () => {
+    const el = await grid();
+    el.setAttribute('dir', 'rtl');
+    await focusFirst(el);
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(at(el)).toEqual([0, 1]);
+    await userEvent.keyboard('{ArrowRight}');
+    expect(at(el)).toEqual([0, 0]);
+  });
+
+  test('moving down past the rows in view scrolls the row into view under the header', async () => {
+    const el = await grid({ rows: many(1000) });
+    await frame();
+    await focusFirst(el);
+    for (let i = 0; i < 15; i++) await userEvent.keyboard('{ArrowDown}');
+    expect(at(el)).toEqual([15, 0]);
+    const body = root(el).querySelector<HTMLElement>('[part="body"]')!;
+    const head = root(el).querySelector<HTMLElement>('.head')!.getBoundingClientRect();
+    const cell = active(el)!.getBoundingClientRect();
+    const box = body.getBoundingClientRect();
+    expect(cell.top).toBeGreaterThanOrEqual(head.bottom - 1);
+    expect(cell.bottom).toBeLessThanOrEqual(box.bottom + 1);
+    await userEvent.keyboard('{Control>}{End}{/Control}');
+    expect(at(el)).toEqual([1000, 2]);
+    await frame();
+    await el.updateComplete;
+    expect(active(el)!.textContent!.trim()).toBe('core');
+    await userEvent.keyboard('{Control>}{Home}{/Control}{ArrowDown}');
+    expect(active(el)!.textContent!.trim()).toBe('Person 0');
+  });
+
+  test('moving to a scrolled-out column scrolls it into view (column virtualisation)', async () => {
+    const wide: ColumnDef<Record<string, string>>[] = Array.from({ length: 40 }, (_, c) => ({
+      id: `c${c}`,
+      header: `Column ${c}`,
+      width: 100,
+    }));
+    const el = await grid<Record<string, string>>({ columns: wide, rows: [{ c0: 'x' }] });
+    el.style.inlineSize = '500px';
+    await frame();
+    await frame();
+    await el.updateComplete;
+    await focusFirst(el);
+    await userEvent.keyboard('{End}');
+    expect(active(el)!.textContent!.trim()).toBe('Column 39');
+    await userEvent.keyboard('{Home}');
+    expect(active(el)!.textContent!.trim()).toBe('Column 0');
+  });
+
+  test('Enter on a data cell and a double click fire ui-row-activate', async () => {
+    const el = await grid();
+    const spy = vi.fn();
+    document.addEventListener('ui-row-activate', spy);
+    try {
+      await focusFirst(el);
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+      expect(spy).toHaveBeenCalledTimes(1);
+      expect(spy.mock.lastCall![0].detail).toEqual({ row: people[1], key: 'b', index: 1 });
+      await userEvent.dblClick(page.getByRole('gridcell', { name: 'Alan' }));
+      expect(spy.mock.lastCall![0].detail.key).toBe('c');
+      await userEvent.keyboard('{Control>}{Home}{/Control}{Enter}');
+      expect(spy).toHaveBeenCalledTimes(2);
+    } finally {
+      document.removeEventListener('ui-row-activate', spy);
+    }
+  });
+});
+
+const names = (el: HTMLElement) => dataRows(el).map((row) => rowText(row)[0]);
+/** Data rows in visual order (the DOM holds them in slot order). */
+const ordered = (el: HTMLElement) =>
+  dataRows(el)
+    .sort((a, b) => Number(a.dataset.r) - Number(b.dataset.r))
+    .map((row) => rowText(row).filter((t) => t !== '')[0]);
+const header = (name: string) => page.getByRole('button', { name });
+const announced = async () => {
+  await frame();
+  return document.querySelector('[data-ui-announcer="polite"]')?.textContent;
+};
+
+describe('ui-data-grid sorting', () => {
+  test('a header click cycles ascending, descending and unsorted, with aria-sort', async () => {
+    const el = await grid();
+    const spy = vi.fn();
+    el.addEventListener('ui-sort-change', spy);
+    await userEvent.click(header('Name'));
+    expect(el.sort).toEqual([{ id: 'name', direction: 'asc' }]);
+    expect(ordered(el)).toEqual(['Ada', 'Alan', 'Grace']);
+    const th = root(el).querySelector('[role="columnheader"]')!;
+    expect(th.getAttribute('aria-sort')).toBe('ascending');
+    expect(await announced()).toBe('Sorted by Name, ascending');
+    await userEvent.click(header('Name'));
+    expect(ordered(el)).toEqual(['Grace', 'Alan', 'Ada']);
+    expect(th.getAttribute('aria-sort')).toBe('descending');
+    expect(await announced()).toBe('Sorted by Name, descending');
+    await userEvent.click(header('Name'));
+    expect(el.sort).toEqual([]);
+    expect(th.hasAttribute('aria-sort')).toBe(false);
+    expect(await announced()).toBe('Not sorted');
+    expect(spy).toHaveBeenCalledTimes(3);
+    expect(spy.mock.calls[0]![0].detail).toEqual({
+      sort: [{ id: 'name', direction: 'asc' }],
+      column: 'name',
+      direction: 'asc',
+    });
+    expect(spy.mock.calls[2]![0].detail.direction).toBeNull();
+  });
+
+  test('Shift+click adds a column; only the primary column has aria-sort', async () => {
+    const el = await grid({ rows: [...people, { id: 'd', name: 'Bea', age: 25, team: 'web' }] });
+    await userEvent.click(header('Age'));
+    await userEvent.keyboard('{Shift>}');
+    await userEvent.click(header('Name'));
+    await userEvent.keyboard('{/Shift}');
+    expect(el.sort).toEqual([
+      { id: 'age', direction: 'asc' },
+      { id: 'name', direction: 'asc' },
+    ]);
+    expect(ordered(el)).toEqual(['Bea', 'Grace', 'Ada', 'Alan']);
+    expect(root(el).querySelectorAll('[aria-sort]')).toHaveLength(1);
+    expect([...root(el).querySelectorAll('.order')].map((o) => o.textContent)).toEqual(['2', '1']);
+  });
+
+  test('Enter on a header sorts; unsortable columns have no button', async () => {
+    const el = await grid({
+      columns: columns.map((c) => (c.id === 'team' ? { ...c, sortable: false } : c)),
+    });
+    await focusFirst(el);
+    await userEvent.keyboard('{Enter}');
+    expect(el.sort).toEqual([{ id: 'name', direction: 'asc' }]);
+    expect(root(el).querySelectorAll('.sort')).toHaveLength(2);
+    await userEvent.keyboard('{End}');
+    expect(active(el)!.getAttribute('role')).toBe('columnheader');
+  });
+
+  test('preventDefault keeps the order; setting sort from code fires nothing', async () => {
+    const el = await grid();
+    const spy = vi.fn((e: Event) => e.preventDefault());
+    el.addEventListener('ui-sort-change', spy);
+    await userEvent.click(header('Age'));
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(el.sort).toEqual([]);
+    expect(names(el)).toEqual(['Ada', 'Grace', 'Alan']);
+    el.sort = [{ id: 'age', direction: 'desc' }];
+    await el.updateComplete;
+    expect(ordered(el)).toEqual(['Alan', 'Ada', 'Grace']);
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  test('sorts 100,000 rows', async () => {
+    const el = await grid({ rows: many(100_000) });
+    el.sort = [{ id: 'age', direction: 'desc' }];
+    await el.updateComplete;
+    expect(rowText(dataRows(el).find((r) => r.dataset.r === '1')!)[1]).toBe('89 y');
+  });
+});
+
+describe('ui-data-grid selection', () => {
+  test('multiple: row checkboxes, select all and aria-selected', async () => {
+    const el = await grid({ selection: 'multiple' });
+    const spy = vi.fn();
+    el.addEventListener('ui-selection-change', spy);
+    expect(root(el).querySelector('[role="grid"]')!.getAttribute('aria-multiselectable')).toBe(
+      'true',
+    );
+    await userEvent.click(page.getByRole('checkbox', { name: 'Select Grace' }));
+    expect(el.selected).toEqual(['b']);
+    expect(spy.mock.lastCall![0].detail).toEqual({ selected: ['b'] });
+    expect(await announced()).toBe('1 item selected');
+    const row = root(el).querySelector('[data-r="2"]')!;
+    expect(row.getAttribute('aria-selected')).toBe('true');
+    expect(row.hasAttribute('data-selected')).toBe(true);
+    const all = root(el).querySelector<HTMLInputElement>('[role="columnheader"] input')!;
+    expect(all.indeterminate).toBe(true);
+    await userEvent.click(page.getByRole('checkbox', { name: 'Select all rows' }));
+    expect(el.selected.sort()).toEqual(['a', 'b', 'c']);
+    expect(all.checked).toBe(true);
+    expect(await announced()).toBe('3 items selected');
+    await userEvent.click(page.getByRole('checkbox', { name: 'Select all rows' }));
+    expect(el.selected).toEqual([]);
+  });
+
+  test('single: radio buttons replace the selection; Space toggles the focused row', async () => {
+    const el = await grid({ selection: 'single' });
+    await userEvent.click(page.getByRole('radio', { name: 'Select Ada' }));
+    await userEvent.click(page.getByRole('radio', { name: 'Select Alan' }));
+    expect(el.selected).toEqual(['c']);
+    // Focus a text cell in Grace's row and press Space.
+    root(el).querySelector<HTMLElement>('[data-r="2"] > [data-c="1"]')!.focus();
+    await userEvent.keyboard(' ');
+    expect(el.selected).toEqual(['b']);
+    await userEvent.keyboard(' ');
+    expect(el.selected).toEqual([]);
+    expect(root(el).querySelector('[role="columnheader"].sel')!.textContent!.trim()).toBe(
+      'Select all rows',
+    );
+  });
+
+  test('Ctrl+A selects every row in multiple mode', async () => {
+    const el = await grid({ selection: 'multiple' });
+    root(el).querySelector<HTMLElement>('[data-r="1"] > [data-c="1"]')!.focus();
+    await userEvent.keyboard('{Control>}a{/Control}');
+    expect(el.selected).toHaveLength(3);
+  });
+
+  test('preventDefault keeps the selection and puts the control back', async () => {
+    const el = await grid({ selection: 'multiple', selected: ['a'] });
+    el.addEventListener('ui-selection-change', (e) => e.preventDefault());
+    const box = page.getByRole('checkbox', { name: 'Select Ada' });
+    await userEvent.click(box);
+    expect(el.selected).toEqual(['a']);
+    await expect.element(box).toBeChecked();
+    await userEvent.click(page.getByRole('checkbox', { name: 'Select all rows' }));
+    await expect.element(page.getByRole('checkbox', { name: 'Select all rows' })).not.toBeChecked();
+  });
+
+  test('setting selected or selection from code fires nothing; single keeps one key', async () => {
+    const el = await grid({ selection: 'multiple' });
+    const spy = vi.fn();
+    el.addEventListener('ui-selection-change', spy);
+    el.selected = ['a', 'c'];
+    await el.updateComplete;
+    expect(root(el).querySelectorAll('[aria-selected="true"]')).toHaveLength(2);
+    el.selection = 'single';
+    await el.updateComplete;
+    expect(root(el).querySelectorAll('[aria-selected="true"]')).toHaveLength(1);
+    el.selection = 'none';
+    await el.updateComplete;
+    expect(root(el).querySelector('.sel')).toBeNull();
+    expect(root(el).querySelector('[aria-selected]')).toBeNull();
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  test('a custom rowKey', async () => {
+    const el = await grid({ selection: 'multiple', rowKey: (p: Person) => `k-${p.name}` });
+    await userEvent.click(page.getByRole('checkbox', { name: 'Select Alan' }));
+    expect(el.selected).toEqual(['k-Alan']);
+  });
+});
+
+const filterColumns: ColumnDef<Person>[] = [
+  { id: 'name', header: 'Name', filter: 'text' },
+  { id: 'age', header: 'Age', filter: 'number' },
+  { id: 'team', header: 'Team', filter: 'set' },
+];
+
+describe('ui-data-grid filtering', () => {
+  test('without a `filter` column there is no filter row', async () => {
+    const el = await grid();
+    await frame();
+    expect(root(el).querySelector('.filters')).toBeNull();
+    expect(root(el).querySelector('[role="grid"]')).toHaveAttribute('aria-rowcount', '4');
+  });
+
+  test('a filter row below the header, counted in aria-rowcount', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    const row = root(el).querySelector('.filters')!;
+    expect(row).toHaveAttribute('aria-rowindex', '2');
+    expect(root(el).querySelector('[role="grid"]')).toHaveAttribute('aria-rowcount', '5');
+    expect(dataRows(el)[0]).toHaveAttribute('aria-rowindex', '3');
+    await expect.element(page.getByRole('searchbox', { name: 'Filter Name' })).toBeInTheDocument();
+    await expect
+      .element(page.getByRole('spinbutton', { name: 'Filter Age (From)' }))
+      .toBeInTheDocument();
+    await expect.element(page.getByRole('combobox', { name: 'Filter Team' })).toBeInTheDocument();
+    // Controls are not tab stops until their cell is edited.
+    expect(row.querySelectorAll('[tabindex="0"]')).toHaveLength(0);
+  });
+
+  test('a filter control keeps focus once its cell starts editing', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    const input = root(el).querySelector<HTMLInputElement>('input.f[type="search"]')!;
+    // Focus first, as a click or a typing user does; the edit-mode update must not move it.
+    input.focus();
+    await el.updateComplete;
+    await frame();
+    expect(root(el).activeElement).toBe(input);
+  });
+
+  test('typing in a text filter fires ui-filter-change and filters the rows, then announces the count', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    const spy = vi.fn();
+    el.addEventListener('ui-filter-change', spy);
+    await userEvent.fill(page.getByRole('searchbox', { name: 'Filter Name' }), 'al');
+    expect(spy).toHaveBeenCalled();
+    const { detail } = spy.mock.lastCall![0] as CustomEvent;
+    expect(detail).toEqual({
+      filters: [{ id: 'name', type: 'text', value: 'al' }],
+      column: 'name',
+    });
+    expect(el.filters).toEqual([{ id: 'name', type: 'text', value: 'al' }]);
+    await el.updateComplete;
+    expect(names(el)).toEqual(['Alan']);
+    await expect
+      .poll(() => document.querySelector('[data-ui-announcer="polite"]')?.textContent, {
+        timeout: 2000,
+      })
+      .toContain('1 row');
+  });
+
+  test('number bounds and the set filter combine (AND)', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    await userEvent.fill(page.getByRole('spinbutton', { name: 'Filter Age (From)' }), '30');
+    await el.updateComplete;
+    expect(names(el).sort()).toEqual(['Ada', 'Alan']);
+    await userEvent.selectOptions(page.getByRole('combobox', { name: 'Filter Team' }), 'data');
+    await el.updateComplete;
+    expect(names(el)).toEqual(['Alan']);
+    expect(el.filters).toEqual([
+      { id: 'age', type: 'number', min: 30, max: undefined },
+      { id: 'team', type: 'set', values: ['data'] },
+    ]);
+    await userEvent.selectOptions(page.getByRole('combobox', { name: 'Filter Team' }), 'All');
+    expect(el.filters).toEqual([{ id: 'age', type: 'number', min: 30, max: undefined }]);
+  });
+
+  test('a date filter keeps rows between the bounds', async () => {
+    const rows = [
+      { id: '1', name: 'Old', on: '2020-05-01' },
+      { id: '2', name: 'New', on: '2024-05-01' },
+    ];
+    const el = await grid<(typeof rows)[number]>({
+      rows,
+      columns: [
+        { id: 'name', header: 'Name' },
+        { id: 'on', header: 'On', filter: 'date' },
+      ],
+    });
+    await filterRow(el);
+    await userEvent.fill(page.getByRole('textbox', { name: 'Filter On (From)' }), '2023-01-01');
+    await el.updateComplete;
+    expect(names(el)).toEqual(['New']);
+    expect(el.filters).toEqual([{ id: 'on', type: 'date', from: '2023-01-01', to: undefined }]);
+  });
+
+  test('cancelling ui-filter-change keeps the filters and puts the control back', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    el.addEventListener('ui-filter-change', (e) => e.preventDefault());
+    const input = page.getByRole('searchbox', { name: 'Filter Name' });
+    await userEvent.fill(input, 'x');
+    await el.updateComplete;
+    expect(el.filters).toEqual([]);
+    expect(dataRows(el)).toHaveLength(3);
+    await expect.element(input).toHaveValue('');
+  });
+
+  test('setting filters from code filters and shows them, without an event', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    const spy = vi.fn();
+    el.addEventListener('ui-filter-change', spy);
+    el.filters = [
+      { id: 'name', type: 'text', value: 'gr' },
+      { id: 'team', type: 'set', values: ['web'] },
+    ];
+    await el.updateComplete;
+    expect(names(el)).toEqual(['Grace']);
+    await expect.element(page.getByRole('searchbox', { name: 'Filter Name' })).toHaveValue('gr');
+    await expect
+      .element(page.getByRole('combobox', { name: 'Filter Team' }))
+      .toHaveDisplayValue('web');
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  test('Enter edits a filter cell, Escape returns to it, leaving ends editing', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    root(el).querySelector<HTMLElement>('[tabindex="0"]')!.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await el.updateComplete;
+    expect(at(el)).toEqual([1, 0]);
+    await userEvent.keyboard('{ArrowRight}{Enter}');
+    await el.updateComplete;
+    expect(active(el)).toHaveAttribute('data-b', 'low');
+    // While editing, Tab moves between the cell's controls and arrow keys stay in them.
+    await userEvent.tab();
+    expect(active(el)).toHaveAttribute('data-b', 'high');
+    await userEvent.keyboard('{ArrowLeft}{Escape}');
+    await el.updateComplete;
+    expect(at(el)).toEqual([1, 1]);
+    expect(active(el)!.classList.contains('filter')).toBe(true);
+    expect(root(el).querySelectorAll('.f[tabindex="0"]')).toHaveLength(0);
+    await userEvent.keyboard('{ArrowDown}');
+    expect(at(el)).toEqual([2, 1]);
+  });
+
+  test('removing every column `filter` removes the filter row', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    // Columns change to have no filter: the filter row goes away.
+    el.columns = columns;
+    await el.updateComplete;
+    expect(root(el).querySelector('.filters')).toBeNull();
+  });
+});

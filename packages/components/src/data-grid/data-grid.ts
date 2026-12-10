@@ -1,0 +1,1034 @@
+import { html, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
+import { UiElement, type KeyboardMap } from '@heliumui/core';
+import { announce } from '@heliumui/core/announce';
+import { HasSlotController } from '@heliumui/core/has-slot';
+import { LocalizeController } from '@heliumui/core/localize';
+import { ResizeController } from '@heliumui/core/resize';
+import { MAX_SIZE, VirtualizerController, computeRange } from '@heliumui/core/virtualizer';
+
+import styles from './data-grid.styles.js';
+// Types only: the module itself is imported on demand.
+import type * as Filtering from './filtering.js';
+import {
+  autoKey,
+  columnWindow,
+  createGridModel,
+  getCellValue,
+  nextSortModel,
+  type ColumnDef,
+  type ColumnFilter,
+  type FilterModel,
+  type GridModel,
+  type SelectionMode,
+  type SortDirection,
+  type SortModel,
+} from './model/index.js';
+
+export type {
+  ColumnDef,
+  ColumnFilter,
+  DateFilter,
+  FilterModel,
+  NumberFilter,
+  SelectionMode,
+  SetFilter,
+  SortDirection,
+  SortItem,
+  SortModel,
+  TextFilter,
+} from './model/types.js';
+
+/** A row of data: any object. */
+export type DataGridRow = Record<string, unknown>;
+
+/** `detail` of `ui-viewport-change`. */
+export interface DataGridViewportChangeDetail {
+  /** Index of the first row in view (in the sorted and filtered rows). */
+  first: number;
+  /** Index of the last row in view. */
+  last: number;
+}
+
+/** `detail` of `ui-sort-change`. */
+export interface DataGridSortChangeDetail {
+  /** The new sort model. */
+  sort: SortModel;
+  /** The column the user sorted by. */
+  column: string;
+  /** Its new direction, or `null` when the user removed it from the sort. */
+  direction: SortDirection | null;
+}
+
+/** `detail` of `ui-filter-change`. */
+export interface DataGridFilterChangeDetail {
+  /** The filters after the change. */
+  filters: FilterModel;
+  /** Id of the column whose filter changed. */
+  column: string;
+}
+
+/** `detail` of `ui-selection-change`. */
+export interface DataGridSelectionChangeDetail {
+  /** The keys of the selected rows after the change. */
+  selected: string[];
+}
+
+/** `detail` of `ui-row-activate`. */
+export interface DataGridRowActivateDetail<Row = DataGridRow> {
+  /** The row's data. */
+  row: Row;
+  /** The row's key (`rowKey`). */
+  key: string;
+  /** Index of the row in the sorted and filtered rows. */
+  index: number;
+}
+
+/**
+ * Keyboard support (APG grid pattern): the grid is one tab stop; the arrow keys move between
+ * cells, including the header row. ArrowLeft and ArrowRight swap in right-to-left text. A
+ * cell holding a control (a sort button, a checkbox) focuses the control.
+ */
+export const dataGridKeyboard = [
+  { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' },
+  { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' },
+  { keys: ['ArrowDown'], action: 'Focus the cell below' },
+  { keys: ['ArrowUp'], action: 'Focus the cell above' },
+  { keys: ['Home'], action: 'Focus the first cell in the row' },
+  { keys: ['End'], action: 'Focus the last cell in the row' },
+  { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' },
+  { keys: ['Control+End'], action: 'Focus the last cell of the last row' },
+  { keys: ['PageDown'], action: 'Move focus down by the rows in view' },
+  { keys: ['PageUp'], action: 'Move focus up by the rows in view' },
+  {
+    keys: ['Enter'],
+    action:
+      'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter',
+  },
+  { keys: ['F2'], action: 'On a filter cell: edit the filter' },
+  { keys: ['Escape'], action: 'While editing a filter: back to the filter cell' },
+  { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' },
+  { keys: ['Control+a'], action: 'Select every row (`selection="multiple"`)' },
+] as const satisfies KeyboardMap;
+
+/** A rendered column: a data column, or the selection column (no `def`). */
+interface GridColumn<Row> {
+  def?: ColumnDef<Row>;
+  /** Zero-based position among all visible columns (`aria-colindex` − 1). */
+  index: number;
+  width: number;
+  /** `start` or `end` pinned, and its offset from that edge in px. */
+  pin?: 's' | 'e';
+  offset: number;
+  /** Position among the columns pinned to the same edge, for the sticky offset rules. */
+  k: number;
+}
+
+/** Fallback row key: `row.id` when present, else one per row object. */
+const defaultKey = (row: unknown) => {
+  const id = (row as { id?: unknown } | null)?.id;
+  return id == null ? autoKey(row) : String(id);
+};
+
+/**
+ * A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so
+ * 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header
+ * stays in view, and row height follows the density tokens. Data comes from `columns` and
+ * `rows`.
+ *
+ * @tag ui-data-grid
+ * @status experimental
+ * @since 0.1.0
+ * @size grid
+ * @reserve display: block; block-size: var(--ui-data-grid-height, 24rem)
+ * @slot label - A visible label. Use the `label` attribute for a name that is not shown.
+ * @csspart label - The visible label. Not rendered without the `label` slot.
+ * @csspart body - The scroll container, the element with `role="grid"`.
+ * @csspart header - The header row group, sticky at the top.
+ * @cssprop --ui-data-grid-height - Block size of the grid. Defaults to `24rem`.
+ * @cssprop --ui-data-grid-header-bg - Header background. Defaults to `--ui-color-surface-sunken`.
+ * @cssprop --ui-data-grid-row-selected-bg - Background of selected rows. Defaults to `--ui-color-selection-bg`.
+ * @cssprop --ui-data-grid-row-selected-color - Text colour of selected rows. Defaults to `--ui-color-selection-fg`.
+ * @fires {CustomEvent<DataGridFilterChangeDetail>} ui-filter-change - The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code.
+ * @fires {CustomEvent<DataGridSortChangeDetail>} ui-sort-change - The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.
+ * @fires {CustomEvent<DataGridSelectionChangeDetail>} ui-selection-change - The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
+ * @fires {CustomEvent<DataGridRowActivateDetail>} ui-row-activate - The user pressed Enter on a data cell or double-clicked a row.
+ * @fires {CustomEvent<DataGridViewportChangeDetail>} ui-viewport-change - The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
+ */
+export class UiDataGrid<Row = DataGridRow> extends UiElement {
+  static override styles = [UiElement.baseStyles, styles];
+
+  // `static properties` rather than decorators (size budgets; docs/contributing/reference-components.md).
+  static override properties: PropertyDeclarations = {
+    columns: { attribute: false },
+    rows: { attribute: false },
+    rowKey: { attribute: false },
+    selected: { attribute: false },
+    sort: { attribute: false },
+    filters: { attribute: false },
+    label: { reflect: true, useDefault: true },
+    selection: { reflect: true, useDefault: true },
+  };
+
+  /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. */
+  columns: ColumnDef<Row>[] = [];
+
+  /** The data, one object per row. */
+  rows: Row[] = [];
+
+  /** The key of a row, for selection. Default: its `id` property, else one key per row object. */
+  rowKey: ((row: Row) => string) | undefined = undefined;
+
+  /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
+  label = '';
+
+  /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
+  selection: SelectionMode = 'none';
+
+  /** The keys (`rowKey`) of the selected rows. */
+  selected: string[] = [];
+
+  /**
+   * The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
+   * (numbers by value, text with the page language). Every column sorts unless `sortable: false`.
+   */
+  sort: SortModel = [];
+
+  /**
+   * The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
+   * A column with `filter` gets a control in the filter row below the header.
+   */
+  filters: FilterModel = [];
+
+  readonly #slots = new HasSlotController(this, ['label']);
+  readonly #localize = new LocalizeController(this);
+  readonly #model: GridModel<Row> = createGridModel<Row>({
+    columns: [],
+    rowKey: (row) => (this.rowKey ?? defaultKey)(row),
+  });
+
+  /** The density's row height in px, measured from a probe element. */
+  #rowHeight = 36;
+  /** Header block size, measured. */
+  #headHeight = 36;
+  #viewportWidth = 0;
+  #viewportHeight = 0;
+  #scrollX = 0;
+  #frame = 0;
+  #scroller: HTMLElement | undefined;
+  #first = -1;
+  #last = -1;
+
+  /** Header rows above the data: the header, and the filter row once filtering has loaded. */
+  #headerRows = 1;
+  /** The filtering feature, loaded when a column has `filter`. */
+  #filtering: typeof Filtering | undefined;
+  #loadingFilters = false;
+  /** Column of the filter cell being edited (its controls are tabbable), or -1. */
+  #editing = -1;
+  #announceTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Every visible column, in display order. */
+  #cols: GridColumn<Row>[] = [];
+  /** Rendered columns; `null` is a gap standing in for scrolled-out columns. */
+  #rendered: (GridColumn<Row> | null)[] = [];
+  #width = 0;
+  /** Index of the first unpinned column and the inline offset of every unpinned column. */
+  #centerFrom = 0;
+  #centerOffsets: number[] = [];
+  #pinStart = 0;
+  #pinEnd = 0;
+  #layoutCss = '';
+  #lastCss = '';
+  #sheet: CSSStyleSheet | undefined;
+  /** Mounted `renderCell` bridges by mount element. */
+  readonly #mounts = new Map<
+    HTMLElement,
+    { row: Row | undefined; def: ColumnDef<Row>; cleanup: (() => void) | void }
+  >();
+
+  /** The tabbable cell: grid row (0 is the header) and column index. */
+  #focus = { r: 0, c: 0 };
+
+  readonly #virtual = new VirtualizerController(this, {
+    scroller: () => this.#body(),
+    count: () => this.#model.getRowCount(),
+    itemSize: () => this.#rowHeight,
+  });
+
+  constructor() {
+    super();
+    // The probe follows `--ui-row-height`, so a density change resizes it.
+    new ResizeController(this, {
+      target: () => this.renderRoot.querySelector('.probe'),
+      callback: (entry) => {
+        const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+        if (height && height !== this.#rowHeight) {
+          this.#rowHeight = height;
+          this.requestUpdate();
+        }
+      },
+    });
+    new ResizeController(this, {
+      target: () => this.renderRoot.querySelector('.head'),
+      callback: (entry) => {
+        this.#headHeight = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+        this.#set(this.#body(), 'scroll-padding-block-start', this.#headHeight);
+      },
+    });
+    new ResizeController(this, {
+      target: () => this.#body(),
+      callback: (entry) => {
+        this.#viewportWidth = entry.contentRect.width;
+        this.#viewportHeight = entry.contentRect.height;
+        if (this.#cols.length > 30) this.requestUpdate();
+      },
+    });
+  }
+
+  #body() {
+    return this.renderRoot.querySelector<HTMLElement>('[part="body"]');
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    if (!this.label && !this.#slots.has('label') && !this.hasAttribute('aria-label')) {
+      this.warn('needs a label: set the `label` attribute or fill the `label` slot.');
+    }
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#scroller?.removeEventListener('scroll', this.#onScroll);
+    this.#scroller = undefined;
+    cancelAnimationFrame(this.#frame);
+    this.#frame = 0;
+    clearTimeout(this.#announceTimer);
+    for (const { cleanup } of this.#mounts.values()) cleanup?.();
+    this.#mounts.clear();
+  }
+
+  /** Scrolls row `index` (in the sorted and filtered rows) into view. */
+  scrollToIndex(index: number, align: 'start' | 'nearest' = 'nearest'): void {
+    this.#virtual.scrollToIndex(index, align);
+  }
+
+  /**
+   * Reads the scroll position in the scroll event, where layout is clean; the frame callback
+   * then reads nothing, because by then the virtualiser's update may have changed the DOM.
+   */
+  #onScroll = () => {
+    const body = this.#scroller!;
+    this.#scrollTop = body.scrollTop;
+    this.#scrollLeft = Math.abs(body.scrollLeft);
+    if (this.#frame) return;
+    this.#frame = requestAnimationFrame(() => {
+      this.#frame = 0;
+      this.#scrolled();
+    });
+  };
+
+  #scrollTop = 0;
+  #scrollLeft = 0;
+
+  /** Once per frame after scrolling: the column window and `ui-viewport-change`. */
+  #scrolled() {
+    const x = this.#scrollLeft;
+    if (x !== this.#scrollX) {
+      this.#scrollX = x;
+      if (this.#cols.length > 30) this.requestUpdate();
+    }
+    const count = this.#model.getRowCount();
+    const { start, end } = computeRange({
+      scrollTop: this.#scrollTop,
+      viewport: Math.max(0, this.#viewportHeight - this.#headHeight),
+      count,
+      itemSize: this.#rowHeight,
+      overscan: 0,
+    });
+    if (count && (start !== this.#first || end - 1 !== this.#last)) {
+      this.#first = start;
+      this.#last = end - 1;
+      this.emit<DataGridViewportChangeDetail>('ui-viewport-change', {
+        first: start,
+        last: end - 1,
+      });
+    }
+  }
+
+  /** Brings the model in line with the properties set since the last update. */
+  #sync(changed: PropertyValues) {
+    const model = this.#model;
+    if (changed.has('columns')) model.setColumns(this.columns);
+    if (changed.has('rows')) model.setRows(this.rows);
+    if (changed.has('sort')) model.setSort(this.sort);
+    if (changed.has('filters')) model.setFilters(this.filters);
+    if (!this.#filtering && !this.#loadingFilters && this.columns.some((c) => c.filter)) {
+      this.#loadingFilters = true;
+      void import('./filtering.js').then((m) => {
+        this.#filtering = m;
+        this.requestUpdate();
+      });
+    }
+    if (changed.has('selection')) model.setSelectionMode(this.selection);
+    if (changed.has('selected') || changed.has('selection')) {
+      const keys = this.selection === 'single' ? this.selected.slice(0, 1) : this.selected;
+      model.setState({ selection: { mode: 'some', keys: new Set(keys) } });
+    }
+  }
+
+  /** A cell had focus when the update started. */
+  #hadFocus = false;
+
+  protected override willUpdate(changed: PropertyValues): void {
+    super.willUpdate(changed);
+    const active = this.shadowRoot?.activeElement as HTMLElement | null | undefined;
+    this.#hadFocus = !!active?.closest('[data-r]');
+    this.#sync(changed);
+    this.#layout();
+  }
+
+  /** Columns, their widths, pinning and the column window (no layout reads). */
+  #layout() {
+    const model = this.#model;
+    const headerRows = this.#filtering && this.columns.some((c) => c.filter) ? 2 : 1;
+    if (headerRows !== this.#headerRows) {
+      if (this.#focus.r > 0)
+        this.#focus = { ...this.#focus, r: this.#focus.r + headerRows - this.#headerRows };
+      this.#headerRows = headerRows;
+    }
+    const layout = model.getColumnLayout();
+    const cols: GridColumn<Row>[] = [];
+    const add = (def: ColumnDef<Row> | undefined, width: number, pin?: 's' | 'e') =>
+      cols.push({ def, index: cols.length, width, pin, offset: 0, k: 0 });
+    if (this.selection !== 'none') add(undefined, Math.max(40, this.#rowHeight), 's');
+    for (const def of layout.start) add(def, model.getColumnWidth(def.id)!, 's');
+    const from = cols.length;
+    for (const def of layout.center) add(def, model.getColumnWidth(def.id)!);
+    const to = cols.length;
+    for (const def of layout.end) add(def, model.getColumnWidth(def.id)!, 'e');
+
+    let start = 0;
+    cols.slice(0, from).forEach((col, k) => {
+      col.offset = start;
+      col.k = k;
+      start += col.width;
+    });
+    let end = 0;
+    cols
+      .slice(to)
+      .reverse()
+      .forEach((col, k) => {
+        col.offset = end;
+        col.k = k;
+        end += col.width;
+      });
+    const center = cols.slice(from, to);
+    let x = 0;
+    this.#centerFrom = from;
+    this.#centerOffsets = center.map((col) => (x += col.width) - col.width);
+    const win = columnWindow(
+      center.map((c) => c.width),
+      this.#scrollX,
+      this.#viewportWidth - start - end,
+    );
+    const rendered: (GridColumn<Row> | null)[] = [...cols.slice(0, from)];
+    if (win.before) rendered.push(null);
+    rendered.push(...center.slice(win.start, win.end));
+    if (win.after) rendered.push(null);
+    rendered.push(...cols.slice(to));
+
+    const tracks = rendered.map((col) => `${col ? col.width : 0}px`);
+    if (win.before) tracks[from] = `${win.before}px`;
+    if (win.after) tracks[tracks.length - (cols.length - to) - 1] = `${win.after}px`;
+    this.#layoutCss =
+      `.r{grid-template-columns:${tracks.join(' ')}}` +
+      cols
+        .filter((c) => c.pin)
+        .map(
+          (c) =>
+            `[data-p${c.pin}="${c.k}"]{inset-inline-${c.pin === 's' ? 'start' : 'end'}:${c.offset}px}`,
+        )
+        .join('');
+    this.#cols = cols;
+    this.#rendered = rendered;
+    this.#width = cols.reduce((sum, c) => sum + c.width, 0);
+    this.#pinStart = start;
+    this.#pinEnd = end;
+    if (this.#focus.c >= cols.length)
+      this.#focus = { ...this.#focus, c: Math.max(0, cols.length - 1) };
+    const last = this.#headerRows + model.getRowCount() - 1;
+    if (this.#focus.r > last) this.#focus = { ...this.#focus, r: last };
+  }
+
+  protected override firstUpdated(): void {
+    this.#sheet = new CSSStyleSheet();
+    const root = this.shadowRoot!;
+    root.adoptedStyleSheets = [...root.adoptedStyleSheets, this.#sheet];
+  }
+
+  protected override updated(): void {
+    const body = this.#body()!;
+    if (body !== this.#scroller) {
+      body.addEventListener('scroll', this.#onScroll, { passive: true });
+      this.#scroller = body;
+    }
+    // Sizes and offsets through the CSSOM (style attributes are blocked by a strict CSP), on
+    // the elements that use them and only when they change: an inherited custom property on
+    // the body would restyle every cell on every scroll step.
+    const { size, offset, start } = this.#virtual.range;
+    const q = (selector: string) => body.querySelector<HTMLElement>(selector);
+    this.#set(q('.rows'), 'block-size', size);
+    for (const row of body.querySelectorAll<HTMLElement>('.rows > .r')) {
+      const index = Number(row.dataset.r) - this.#headerRows;
+      this.#set(row, 'transform', offset + (index - start) * this.#rowHeight);
+    }
+    this.#set(q('.head'), 'inline-size', this.#width);
+    this.#set(q('.rows'), 'inline-size', this.#width);
+    this.#set(body, 'scroll-padding-inline-start', this.#pinStart);
+    this.#set(body, 'scroll-padding-inline-end', this.#pinEnd);
+    if (this.#sheet && this.#lastCss !== this.#layoutCss) {
+      this.#sheet.replaceSync(this.#layoutCss);
+      this.#lastCss = this.#layoutCss;
+    }
+    this.#bridge();
+    // The update may have moved the focused cell to another node (recycling, or the focused
+    // row joining the window): keep focus on the focused cell.
+    // Focus already in the edited filter cell stays on its control.
+    const target = this.#focusTarget();
+    const active = this.shadowRoot!.activeElement;
+    const editing = active?.matches('.f') && target?.contains(active);
+    if (this.#hadFocus && target && active !== target && !editing) {
+      target.focus({ preventScroll: true });
+    }
+  }
+
+  /** Sets a px length (or a translation) on `el` when it differs from the current value. */
+  #set(el: HTMLElement | null, name: string, px: number) {
+    const value = name === 'transform' ? `translateY(${px}px)` : `${px}px`;
+    if (el && el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
+  }
+
+  /** The element that takes focus for the focused cell: its widget, else the cell. */
+  #focusTarget() {
+    const { r, c } = this.#focus;
+    const cell = this.renderRoot.querySelector<HTMLElement>(`[data-r="${r}"] > [data-c="${c}"]`);
+    return cell?.querySelector<HTMLElement>('button,input:not(.f)') ?? cell;
+  }
+
+  /** Runs `renderCell` for bridge cells whose row or column changed, and cleans up the rest. */
+  #bridge() {
+    const seen = new Set<HTMLElement>();
+    for (const mount of this.renderRoot.querySelectorAll<HTMLElement>('.mount')) {
+      const cell = mount.parentElement!;
+      const def = this.#cols[Number(cell.dataset.c)]!.def!;
+      const row = this.#model.getRow(Number(cell.parentElement!.dataset.r) - this.#headerRows);
+      seen.add(mount);
+      const entry = this.#mounts.get(mount);
+      if (entry && entry.row === row && entry.def === def) continue;
+      entry?.cleanup?.();
+      mount.replaceChildren();
+      const cleanup = row === undefined ? undefined : def.renderCell!(mount, row);
+      this.#mounts.set(mount, { row, def, cleanup });
+    }
+    for (const [mount, { cleanup }] of this.#mounts) {
+      if (!seen.has(mount)) {
+        cleanup?.();
+        this.#mounts.delete(mount);
+      }
+    }
+  }
+
+  /** Grid navigation (see {@link dataGridKeyboard}). */
+  #onKeydown(event: KeyboardEvent) {
+    const target = event.target as HTMLElement;
+    const { r, c } = this.#focus;
+    if (target.matches('.f')) {
+      // A filter control keeps its keys; Escape goes back to the cell.
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        this.#editing = -1;
+        this.requestUpdate();
+        target.closest<HTMLElement>('[data-c]')!.focus();
+      }
+      return;
+    }
+    // Text entry inside a cell keeps its keys.
+    if (target.matches('input:not([type="checkbox"],[type="radio"]),select,textarea')) return;
+    const count = this.#model.getRowCount();
+    const lastRow = this.#headerRows + count - 1;
+    const lastCol = this.#cols.length - 1;
+    const step = this.#localize.dir === 'rtl' ? -1 : 1;
+    const page = Math.max(
+      1,
+      Math.floor((this.#viewportHeight - this.#headHeight) / this.#rowHeight),
+    );
+    const key = (event.ctrlKey || event.metaKey ? 'Control+' : '') + event.key;
+    const moves: Record<string, [number, number]> = {
+      ArrowRight: [r, c + step],
+      ArrowLeft: [r, c - step],
+      ArrowDown: [r + 1, c],
+      ArrowUp: [r - 1, c],
+      Home: [r, 0],
+      End: [r, lastCol],
+      'Control+Home': [0, 0],
+      'Control+End': [lastRow, lastCol],
+      PageDown: [r + page, c],
+      PageUp: [Math.max(r < this.#headerRows ? 0 : this.#headerRows, r - page), c],
+    };
+    const move = moves[key];
+    if (move) {
+      event.preventDefault();
+      void this.#moveTo(move[0], move[1]);
+    } else if ((key === 'Enter' || key === 'F2') && r === 1 && this.#headerRows === 2) {
+      const control = target.querySelector<HTMLElement>('.f');
+      if (control) {
+        event.preventDefault();
+        this.#editing = c;
+        this.requestUpdate();
+        void this.updateComplete.then(() => control.focus());
+      }
+    } else if (
+      key === 'Enter' &&
+      r >= this.#headerRows &&
+      target.getAttribute('role') === 'gridcell'
+    ) {
+      event.preventDefault();
+      this.#activate(r - this.#headerRows);
+    } else if (key === ' ' && !target.matches('button,input')) {
+      // Controls toggle themselves (their `change` or `click` does the work).
+      event.preventDefault();
+      const row = r >= this.#headerRows ? this.#model.getRow(r - this.#headerRows) : undefined;
+      if (row !== undefined && this.selection !== 'none') this.#toggle(this.#model.getRowKey(row));
+    } else if (key === 'Control+a' && this.selection === 'multiple') {
+      event.preventDefault();
+      this.#selectAll(true);
+    }
+  }
+
+  /** Header activation: the next sort for the column, through a cancelable event. */
+  #sortBy(def: ColumnDef<Row>, multi: boolean) {
+    const sort = nextSortModel(this.sort, def, multi);
+    const direction = sort.find((s) => s.id === def.id)?.direction ?? null;
+    const detail = { sort, column: def.id, direction };
+    if (
+      !this.emit<DataGridSortChangeDetail>('ui-sort-change', detail, { cancelable: true })
+        .defaultPrevented
+    ) {
+      this.sort = [...sort];
+      const t = this.#localize;
+      const primary = sort[0];
+      const name = primary && this.#model.getColumn(primary.id)?.header;
+      void announce(
+        !primary || !name
+          ? t.term('sortCleared')
+          : primary.direction === 'asc'
+            ? t.term('sortedAscending', name)
+            : t.term('sortedDescending', name),
+      );
+    }
+  }
+
+  /** Asks to change the selection with a cancelable event; if cancelled, puts the controls back. */
+  #select(selected: string[]) {
+    const event = this.emit<DataGridSelectionChangeDetail>(
+      'ui-selection-change',
+      { selected },
+      { cancelable: true },
+    );
+    if (!event.defaultPrevented) {
+      this.selected = selected;
+      void announce(this.#localize.term('selectedCount', selected.length));
+      return;
+    }
+    for (const input of this.renderRoot.querySelectorAll<HTMLInputElement>('.r input')) {
+      const key = input.dataset.key;
+      input.checked =
+        key === undefined ? this.#model.getSelectAllState() === 'all' : this.#model.isSelected(key);
+    }
+  }
+
+  #toggle(key: string, on = !this.#model.isSelected(key)) {
+    const others = this.selected.filter((k) => k !== key);
+    this.#select(on ? (this.selection === 'single' ? [key] : [...others, key]) : others);
+  }
+
+  /** "Select all": adds (or removes) every row in the result, keeping selected rows filtered out. */
+  #selectAll(on: boolean) {
+    const keys = new Set(this.selected);
+    for (const row of this.#model.getSortedRows()) {
+      const key = this.#model.getRowKey(row);
+      if (on) keys.add(key);
+      else keys.delete(key);
+    }
+    this.#select([...keys]);
+  }
+
+  /** Selection controls: a row's checkbox or radio button, or "select all". */
+  #onChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (!input.matches('.r input[type="checkbox"],.r input[type="radio"]')) return;
+    const key = input.dataset.key;
+    if (key === undefined) this.#selectAll(input.checked);
+    else this.#toggle(key, input.checked);
+  }
+
+  /** A filter control changed: the new filters, through a cancelable event. */
+  #onInput(event: Event) {
+    const control = event.target as HTMLElement;
+    if (!this.#filtering || !control.matches('.f')) return;
+    const cell = control.closest<HTMLElement>('[data-c]')!;
+    const def = this.#cols[Number(cell.dataset.c)]!.def!;
+    const current = this.filters.find((f) => f.id === def.id);
+    const next = this.#filtering.readFilter(def, cell, this.rows, current);
+    if (JSON.stringify(next) === JSON.stringify(current)) return;
+    const filters: ColumnFilter[] = this.filters.filter((f) => f.id !== def.id);
+    if (next) filters.push(next);
+    const detail = { filters, column: def.id };
+    if (
+      this.emit<DataGridFilterChangeDetail>('ui-filter-change', detail, { cancelable: true })
+        .defaultPrevented
+    ) {
+      this.#filtering.writeFilter(def, cell, current, this.rows);
+      return;
+    }
+    this.filters = filters;
+    // The row count, once typing pauses.
+    clearTimeout(this.#announceTimer);
+    this.#announceTimer = setTimeout(() => {
+      void announce(this.#localize.term('rowCount', this.#model.getRowCount()));
+    }, 500);
+  }
+
+  /** Leaving the edited filter cell ends editing. */
+  #onFocusOut(event: FocusEvent) {
+    if (this.#editing < 0) return;
+    const cell = (event.target as HTMLElement).closest('[data-c]');
+    if (!cell?.contains(event.relatedTarget as Node | null)) {
+      this.#editing = -1;
+      this.requestUpdate();
+    }
+  }
+
+  #onDblClick(event: MouseEvent) {
+    const r = Number((event.target as HTMLElement).closest<HTMLElement>('.rows > .r')?.dataset.r);
+    if (!Number.isNaN(r)) this.#activate(r - this.#headerRows);
+  }
+
+  /** Fires `ui-row-activate` for the row at `index`. */
+  #activate(index: number) {
+    const row = this.#model.getRow(index);
+    if (row !== undefined) {
+      this.emit<DataGridRowActivateDetail<Row>>('ui-row-activate', {
+        row,
+        key: this.#model.getRowKey(row),
+        index,
+      });
+    }
+  }
+
+  /**
+   * Moves focus to cell (r, c), clamped to the grid: scrolls the row clear of the sticky header
+   * and the column clear of the pinned columns, renders, then focuses the cell or its control.
+   */
+  async #moveTo(row: number, col: number) {
+    const lastRow = this.#headerRows + this.#model.getRowCount() - 1;
+    const r = Math.max(0, Math.min(row, lastRow));
+    const c = Math.max(0, Math.min(col, this.#cols.length - 1));
+    this.#focus = { r, c };
+    const body = this.#scroller ?? this.#body()!;
+    const index = r - this.#headerRows;
+    if (index >= 0) {
+      const size = this.#rowHeight;
+      const visible = this.#viewportHeight - this.#headHeight;
+      const top = this.#scrollTop;
+      let y = top;
+      if (index * size < top) y = index * size;
+      else if ((index + 1) * size > top + visible) y = (index + 1) * size - visible;
+      if (this.#model.getRowCount() * size > MAX_SIZE) this.#virtual.scrollToIndex(index);
+      else if (y !== top) body.scrollTop = this.#scrollTop = y;
+    }
+    const center = c - this.#centerFrom;
+    const offset = this.#centerOffsets[center];
+    if (offset !== undefined) {
+      const width = this.#cols[c]!.width;
+      const visible = this.#viewportWidth - this.#pinStart - this.#pinEnd;
+      let x = this.#scrollLeft;
+      if (offset < x) x = offset;
+      else if (offset + width > x + visible) x = offset + width - visible;
+      if (x !== this.#scrollLeft) {
+        // Known before the next render, so the column window already includes the column.
+        this.#scrollLeft = this.#scrollX = x;
+        body.scrollLeft = this.#localize.dir === 'rtl' ? -x : x;
+      }
+    }
+    this.requestUpdate();
+    await this.updateComplete;
+    this.#focusTarget()?.focus({ preventScroll: true });
+  }
+
+  /** Moves the tab stop to the cell the user clicked or tabbed to. */
+  #onFocusIn(event: FocusEvent) {
+    const cell = (event.target as HTMLElement).closest<HTMLElement>('[data-c]');
+    const r = Number(cell?.parentElement?.dataset.r);
+    if (!cell || Number.isNaN(r)) return;
+    const c = Number(cell.dataset.c);
+    // Clicking or tabbing into a filter control edits its cell.
+    if ((event.target as HTMLElement).matches('.f') && this.#editing !== c) {
+      this.#editing = c;
+      this.requestUpdate();
+    }
+    if (r !== this.#focus.r || c !== this.#focus.c) {
+      this.#focus = { r, c };
+      this.requestUpdate();
+    }
+  }
+
+  /** `tabindex` of cell (r, c): one cell in the grid is tabbable. */
+  #tabIndex(r: number, c: number): number {
+    return r === this.#focus.r && c === this.#focus.c ? 0 : -1;
+  }
+
+  #pinAttrs(col: GridColumn<Row>) {
+    return {
+      ps: col.pin === 's' ? col.k : nothing,
+      pe: col.pin === 'e' ? col.k : nothing,
+    };
+  }
+
+  #align(def: ColumnDef<Row>) {
+    return def.align && def.align !== 'start' ? def.align : nothing;
+  }
+
+  /** A header cell: "select all", a sort button, or the header text. */
+  #headerCell(col: GridColumn<Row>) {
+    const { def, index: c } = col;
+    const { ps, pe } = this.#pinAttrs(col);
+    const tab = this.#tabIndex(0, c);
+    if (!def) {
+      const t = this.#localize;
+      const state = this.#model.getSelectAllState();
+      return html`<div
+        role="columnheader"
+        aria-colindex=${c + 1}
+        data-c=${c}
+        data-ps=${ps}
+        tabindex=${this.selection === 'multiple' ? nothing : tab}
+        class="sel"
+      >
+        ${
+          this.selection === 'multiple'
+            ? html`<input
+                type="checkbox"
+                tabindex=${tab}
+                aria-label=${t.term('selectAllRows')}
+                .checked=${state === 'all'}
+                .indeterminate=${state === 'some'}
+              />`
+            : html`<span class="hidden">${t.term('selectAllRows')}</span>`
+        }
+      </div>`;
+    }
+    const sortable = def.sortable !== false;
+    const index = this.sort.findIndex((s) => s.id === def.id);
+    const item = this.sort[index];
+    const ariaSort =
+      index === 0 ? (item!.direction === 'asc' ? 'ascending' : 'descending') : nothing;
+    return html`<div
+      role="columnheader"
+      aria-colindex=${c + 1}
+      aria-sort=${ariaSort}
+      data-c=${c}
+      data-ps=${ps}
+      data-pe=${pe}
+      data-align=${this.#align(def)}
+      tabindex=${sortable ? nothing : tab}
+    >
+      ${
+        sortable
+          ? html`<button
+              type="button"
+              class="sort"
+              tabindex=${tab}
+              @click=${(e: MouseEvent) => this.#sortBy(def, e.shiftKey)}
+            >
+              <span class="text">${def.header}</span>
+              <svg
+                aria-hidden="true"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d=${!item ? 'm7 9 5-5 5 5M7 15l5 5 5-5' : item.direction === 'asc' ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'}
+                />
+              </svg>
+              ${this.sort.length > 1 && item ? html`<span class="order" aria-hidden="true">${index + 1}</span>` : nothing}
+            </button>`
+          : def.header
+      }
+    </div>`;
+  }
+
+  /** A filter row cell: the column's filter controls, or empty. */
+  #filterCell(col: GridColumn<Row>) {
+    const { def, index: c } = col;
+    const { ps, pe } = this.#pinAttrs(col);
+    return html`<div
+      role="gridcell"
+      class="filter"
+      aria-colindex=${c + 1}
+      data-c=${c}
+      data-ps=${ps}
+      data-pe=${pe}
+      tabindex=${this.#tabIndex(1, c)}
+    >
+      ${
+        def?.filter
+          ? this.#filtering!.filterControls({
+              def,
+              filter: this.filters.find((f) => f.id === def.id),
+              rows: this.rows,
+              localize: this.#localize,
+              tab: this.#editing === c ? 0 : -1,
+            })
+          : nothing
+      }
+    </div>`;
+  }
+
+  /** A data cell: `cell` template, `renderCell` bridge, or text (`format`). */
+  #cell(col: GridColumn<Row>, row: Row | undefined, r: number, key: string, on: boolean) {
+    const { ps, pe } = this.#pinAttrs(col);
+    const def = col.def;
+    if (!def) {
+      const first = this.#cols.find((c) => c.def)?.def;
+      const name = first && row !== undefined ? this.#text(first, row) : key;
+      return html`<div
+        role="gridcell"
+        aria-colindex=${col.index + 1}
+        data-c=${col.index}
+        data-ps=${ps}
+        class="sel"
+      >
+        ${
+          row === undefined
+            ? nothing
+            : html`<input
+                type=${this.selection === 'single' ? 'radio' : 'checkbox'}
+                tabindex=${this.#tabIndex(r, col.index)}
+                data-key=${key}
+                aria-label=${this.#localize.term('selectRow', name)}
+                .checked=${on}
+              />`
+        }
+      </div>`;
+    }
+    let content: unknown = nothing;
+    if (row !== undefined) {
+      if (def.cell) content = def.cell(row);
+      else if (def.renderCell) content = html`<div class="mount"></div>`;
+      else content = this.#text(def, row);
+    }
+    return html`<div
+      role="gridcell"
+      aria-colindex=${col.index + 1}
+      data-c=${col.index}
+      data-ps=${ps}
+      data-pe=${pe}
+      data-align=${this.#align(def)}
+      tabindex=${this.#tabIndex(r, col.index)}
+    >
+      ${content}
+    </div>`;
+  }
+
+  /** Text of a cell: `format`, else the value as text. */
+  #text(def: ColumnDef<Row>, row: Row) {
+    const value = getCellValue(row, def);
+    return def.format ? def.format(value, row) : value == null ? '' : String(value);
+  }
+
+  #gap() {
+    return html`<div class="gap" role="none"></div>`;
+  }
+
+  /** One data row; `index` is the position in the sorted and filtered rows. */
+  #row(index: number) {
+    const model = this.#model;
+    const row = model.getRow(index);
+    const r = index + this.#headerRows;
+    const key = row === undefined ? '' : model.getRowKey(row);
+    const selectable = this.selection !== 'none';
+    const on = selectable && row !== undefined && model.isSelected(key);
+    return html`<div
+      role="row"
+      class="r"
+      aria-rowindex=${r + 1}
+      aria-selected=${selectable ? String(on) : nothing}
+      ?data-selected=${on}
+      data-r=${r}
+    >
+      ${this.#rendered.map((col) => (col ? this.#cell(col, row, r, key, on) : this.#gap()))}
+    </div>`;
+  }
+
+  override render() {
+    const count = this.#model.getRowCount();
+    const { start, end } = this.#virtual.range;
+    const hasLabel = this.#slots.has('label');
+    const focused = this.#focus.r - this.#headerRows;
+    // Rows are recycled by slot (no keys, TDD §19): row `i` always renders in slot
+    // `i % size`, so scrolling by one row re-renders one row, not all of them. Each row is
+    // placed with its own transform. The focused row stays rendered when it scrolls out of the
+    // window, so focus is kept.
+    const size = end - start;
+    const slots = new Array<number>(size);
+    for (let i = start; i < end; i++) slots[i % size] = i;
+    const rows = slots.map((i) => this.#row(i));
+    // The grid (the scroll container) gets tabindex="-1": Firefox otherwise makes a scroll
+    // container a tab stop of its own, before the grid's single tabbable cell.
+    return html`
+      <div part="label" id="label" ?hidden=${!hasLabel}><slot name="label"></slot></div>
+      <div
+        part="body"
+        role="grid"
+        tabindex="-1"
+        aria-label=${hasLabel ? nothing : this.label || nothing}
+        aria-labelledby=${hasLabel ? 'label' : nothing}
+        aria-rowcount=${this.#headerRows + count}
+        aria-colcount=${this.#cols.length}
+        aria-multiselectable=${this.selection === 'multiple' ? 'true' : nothing}
+        @focusin=${this.#onFocusIn}
+        @keydown=${this.#onKeydown}
+        @dblclick=${this.#onDblClick}
+        @change=${this.#onChange}
+        @input=${this.#onInput}
+        @focusout=${this.#onFocusOut}
+      >
+        <div part="header" class="head" role="rowgroup">
+          <div role="row" class="r" aria-rowindex="1" data-r="0">
+            ${this.#rendered.map((col) => (col ? this.#headerCell(col) : this.#gap()))}
+          </div>
+          ${
+            this.#headerRows === 2
+              ? html`<div role="row" class="r filters" aria-rowindex="2" data-r="1">
+                  ${this.#rendered.map((col) => (col ? this.#filterCell(col) : this.#gap()))}
+                </div>`
+              : nothing
+          }
+        </div>
+        <div class="rows" role="rowgroup">
+          ${rows}
+          ${
+            focused >= 0 && focused < count && (focused < start || focused >= end)
+              ? this.#row(focused)
+              : nothing
+          }
+        </div>
+      </div>
+      <div class="probe" aria-hidden="true"></div>
+    `;
+  }
+}

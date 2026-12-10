@@ -95,7 +95,7 @@ let autoKeyCounter = 0;
 const autoKeys = new WeakMap<object, string>();
 
 /** Default `rowKey`: a stable key per row object; primitives use their string form. */
-function autoKey(row: unknown): string {
+export function autoKey(row: unknown): string {
   if (typeof row !== 'object' || row === null) return String(row);
   let key = autoKeys.get(row);
   if (key === undefined) {
@@ -114,8 +114,7 @@ export function createGridModel<Row>(options: GridModelOptions<Row>): GridModel<
 export class GridModel<Row> {
   /** `client` runs the pipeline over `rows`; `server` reads from `dataSource`. */
   readonly mode: 'client' | 'server';
-  /** Selection behaviour. */
-  readonly selectionMode: SelectionMode;
+  #selectionMode: SelectionMode;
   readonly #rowKey: (row: Row) => string;
   readonly #autoResetPage: boolean;
   readonly #pipeline: RowPipeline<Row>;
@@ -131,7 +130,7 @@ export class GridModel<Row> {
 
   constructor(options: GridModelOptions<Row>) {
     this.mode = options.dataSource ? 'server' : 'client';
-    this.selectionMode = options.selection ?? 'none';
+    this.#selectionMode = options.selection ?? 'none';
     this.#rowKey = options.rowKey ?? autoKey;
     this.#autoResetPage = options.autoResetPage ?? true;
     this.#pipeline = createRowPipeline(options.engine ?? inHouseEngine, options.locale);
@@ -325,6 +324,28 @@ export class GridModel<Row> {
   }
 
   // ---------------------------------------------------------------- selection
+
+  /** Selection behaviour: `none`, `single` or `multiple`. */
+  get selectionMode(): SelectionMode {
+    return this.#selectionMode;
+  }
+
+  /**
+   * Changes the selection behaviour. `none` clears the selection; `single` keeps at most the
+   * first selected key (client mode, in result order).
+   */
+  setSelectionMode(mode: SelectionMode): void {
+    if (mode === this.#selectionMode) return;
+    this.#selectionMode = mode;
+    const { selection } = this.#state;
+    if (mode === 'none') this.clearSelection();
+    else if (mode === 'single' && selectedCount(selection, this.getTotalRowCount()) > 1) {
+      const first = this.#server ? undefined : this.getSelectedRows()[0];
+      this.setState({
+        selection: first ? { mode: 'some', keys: new Set([this.#rowKey(first)]) } : NO_SELECTION,
+      });
+    } else this.#notify();
+  }
 
   /** `true` when the row with `key` is selected. */
   isSelected(key: string): boolean {
