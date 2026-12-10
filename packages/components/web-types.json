@@ -952,7 +952,7 @@
         },
         {
           "name": "ui-combobox",
-          "description": "A text field with a list of suggestions: typing filters the options (or loads them with\n`loadOptions`), and the user picks one, submitted as one value under `name`. With\n`free-text`, any typed text is a value too. Long lists render only the rows in view.\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code.\n- **change** - Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code.\n- **ui-open** - The user opened the list (typing, the arrow keys or a click).\n- **ui-close** - The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`.\n- **type**\n\n### **Methods:**\n \n\n\n\n\n\n\n\n\n\n- **show(): _void_** - Opens the list. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the list. Fires no event.\n\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-combobox-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-combobox-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-combobox-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-combobox-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-combobox-panel-max-height** - Maximum block size of the list before it scrolls. Defaults to `20rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around the text input and the chevron.\n- **control** - The native text `<input>` (role `combobox`).\n- **panel** - The popover in the top layer that holds the list (role `listbox`) and the loading or \"No results\" status.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+          "description": "A text field with a list of suggestions: typing filters the options (or loads them with\n`loadOptions`), and the user picks one, submitted as one value under `name`. With\n`free-text`, any typed text is a value too. Long lists render only the rows in view.\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code.\n- **change** - Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code.\n- **ui-open** - The user opened the list (typing, the arrow keys or a click).\n- **ui-close** - The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`.\n- **type**\n\n### **Methods:**\n \n\n\n\n\n\n\n\n\n\n- **show(): _void_** - Opens the list. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the list. Fires no event.\n\n\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-combobox-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-combobox-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-combobox-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-combobox-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-combobox-panel-max-height** - Maximum block size of the list before it scrolls. Defaults to `20rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around the text input and the chevron.\n- **control** - The native text `<input>` (role `combobox`).\n- **panel** - The popover in the top layer that holds the list (role `listbox`) and the loading or \"No results\" status.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
           "doc-url": "",
           "attributes": [
             {
@@ -1327,7 +1327,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@390: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@390: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@391: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@391: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -3241,6 +3241,249 @@
           "source": {
             "symbol": "UiMenu",
             "module": "@heliumui/ui/menu"
+          }
+        },
+        {
+          "name": "ui-multi-select",
+          "description": "A text field for picking several values from a list: typing filters the options (or loads\nthem with `loadOptions`), picking one adds it as a chip in the field, and the form gets one\nentry per selected value under `name`.\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code.\n- **change** - Fires with `input`, for the same user actions. Not fired when `values` is set from code.\n- **ui-open** - The user opened the list (typing, the arrow keys or a click).\n- **ui-close** - The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open.\n- **type**\n\n### **Methods:**\n \n\n\n\n\n\n\n\n\n\n- **show(): _void_** - Opens the list. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the list. Fires no event.\n\n\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-multi-select-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-multi-select-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-multi-select-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-multi-select-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-multi-select-panel-max-height** - Maximum block size of the list before it scrolls. Defaults to `20rem`. _(default: undefined)_\n- **--ui-multi-select-chip-bg** - Chip background. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around the chips, the text input and the chevron.\n- **control** - The native text `<input>` (role `combobox`).\n- **panel** - The popover in the top layer that holds the list (role `listbox`, multi-selectable) and the loading or \"No results\" status.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label. Every combobox needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the field. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "placeholder",
+              "description": "Text shown while the field is empty. Not a substitute for a label.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Control size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Whether the list is open. Setting it from code opens or closes the list without moving\nfocus or firing `ui-open`/`ui-close`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the field. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "description": "Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code."
+            },
+            {
+              "name": "change",
+              "description": "Fires with `input`, for the same user actions. Not fired when `values` is set from code."
+            },
+            {
+              "name": "ui-open",
+              "description": "The user opened the list (typing, the arrow keys or a click)."
+            },
+            {
+              "name": "ui-close",
+              "description": "The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open."
+            },
+            {
+              "name": "type",
+              "type": "Event"
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "defaultValues",
+                "description": "The values `form.reset()` restores. Arrays are properties only; set it from script (or a\nframework binding) to start with a selection that a reset returns to.",
+                "type": "readonly string[]"
+              },
+              {
+                "name": "values",
+                "description": "The selected values, in the order they were picked. Setting it replaces the selection and\nfires no events; the array is copied, and the getter returns a new array after each change.",
+                "type": "string[]"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's message for the hidden input would ask to fill in a field, so a missing value\nreads `selectAtLeastOne` from the translations instead (\"Select at least one option.\").",
+                "type": "string"
+              },
+              {
+                "name": "label",
+                "description": "Visible label. Every combobox needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the field. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "placeholder",
+                "description": "Text shown while the field is empty. Not a substitute for a label.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "size",
+                "description": "Control size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "open",
+                "description": "Whether the list is open. Setting it from code opens or closes the list without moving\nfocus or firing `ui-open`/`ui-close`.",
+                "type": "boolean"
+              },
+              {
+                "name": "options",
+                "description": "The options. Typing filters them by label (case-insensitive, anywhere in the label). With\n`loadOptions`, they are shown until the first load finishes and name values set from code.",
+                "type": "ComboboxOption[]"
+              },
+              {
+                "name": "loadOptions",
+                "description": "Loads options for the typed text instead of filtering `options`, for long or remote lists.\nCalled on open and 150 ms after the last keystroke; a newer call aborts the older one.",
+                "type": "{  } | undefined"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "input",
+                "description": "Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code."
+              },
+              {
+                "name": "change",
+                "description": "Fires with `input`, for the same user actions. Not fired when `values` is set from code."
+              },
+              {
+                "name": "ui-open",
+                "description": "The user opened the list (typing, the arrow keys or a click)."
+              },
+              {
+                "name": "ui-close",
+                "description": "The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open."
+              },
+              {
+                "name": "type",
+                "type": "Event"
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiMultiSelect",
+            "module": "@heliumui/ui/multi-select"
           }
         },
         {
@@ -6058,6 +6301,30 @@
           "description": "Minimum inline size of the menu. Defaults to `10rem`."
         },
         {
+          "name": "--ui-multi-select-radius",
+          "description": "Corner radius of the field. Defaults to `--ui-radius-control`."
+        },
+        {
+          "name": "--ui-multi-select-height",
+          "description": "Minimum block size of the field. Defaults to the size's `--ui-control-height-*`."
+        },
+        {
+          "name": "--ui-multi-select-bg",
+          "description": "Field background. Defaults to `--ui-color-control-bg`."
+        },
+        {
+          "name": "--ui-multi-select-border-color",
+          "description": "Field border colour. Defaults to `--ui-color-border-default`."
+        },
+        {
+          "name": "--ui-multi-select-panel-max-height",
+          "description": "Maximum block size of the list before it scrolls. Defaults to `20rem`."
+        },
+        {
+          "name": "--ui-multi-select-chip-bg",
+          "description": "Chip background. Defaults to `--ui-color-surface-sunken`."
+        },
+        {
           "name": "--ui-number-input-radius",
           "description": "Corner radius of the field. Defaults to `--ui-radius-control`."
         },
@@ -6626,6 +6893,30 @@
         {
           "name": "part(panel)",
           "description": "The menu (role `menu`), a popover in the top layer."
+        },
+        {
+          "name": "part(label)",
+          "description": "The `<label>`."
+        },
+        {
+          "name": "part(field)",
+          "description": "The box around the chips, the text input and the chevron."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native text `<input>` (role `combobox`)."
+        },
+        {
+          "name": "part(panel)",
+          "description": "The popover in the top layer that holds the list (role `listbox`, multi-selectable) and the loading or \"No results\" status."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
         },
         {
           "name": "part(label)",

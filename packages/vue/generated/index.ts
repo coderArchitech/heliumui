@@ -34,6 +34,7 @@ import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
 import type { UiMenu as UiMenuElement, MenuSelectDetail } from '@heliumui/ui/menu';
 import type { UiMenuGroup as UiMenuGroupElement } from '@heliumui/ui/menu';
 import type { UiMenuItem as UiMenuItemElement } from '@heliumui/ui/menu';
+import type { UiMultiSelect as UiMultiSelectElement } from '@heliumui/ui/multi-select';
 import type { UiNumberInput as UiNumberInputElement } from '@heliumui/ui/number-input';
 import type { UiOption as UiOptionElement } from '@heliumui/ui/select';
 import type { UiOptionGroup as UiOptionGroupElement } from '@heliumui/ui/select';
@@ -72,6 +73,7 @@ import { UiDatePicker } from './UiDatePicker.js';
 import { UiDateRangePicker } from './UiDateRangePicker.js';
 import { UiFileUpload } from './UiFileUpload.js';
 import { UiInput } from './UiInput.js';
+import { UiMultiSelect } from './UiMultiSelect.js';
 import { UiNumberInput } from './UiNumberInput.js';
 import { UiRadioGroup } from './UiRadioGroup.js';
 import { UiSelect } from './UiSelect.js';
@@ -85,6 +87,7 @@ export { UiDatePicker };
 export { UiDateRangePicker };
 export { UiFileUpload };
 export { UiInput };
+export { UiMultiSelect };
 export { UiNumberInput };
 export { UiRadioGroup };
 export { UiSelect };
@@ -107,6 +110,8 @@ declare module 'vue' {
     UiFileUpload: typeof UiFileUpload;
     /** `v-model` wrapper for `<ui-input>`. */
     UiInput: typeof UiInput;
+    /** `v-model` wrapper for `<ui-multi-select>`. */
+    UiMultiSelect: typeof UiMultiSelect;
     /** `v-model` wrapper for `<ui-number-input>`. */
     UiNumberInput: typeof UiNumberInput;
     /** `v-model` wrapper for `<ui-radio-group>`. */
@@ -401,6 +406,32 @@ declare module 'vue' {
       UiMenuItemElement,
       'type' | 'value' | 'checked' | 'disabled' | 'open',
       {}
+    >;
+    /** A text field for picking several values from a list: typing filters the options (or loads them with `loadOptions`), picking one adds it as a chip in the field, and the form gets one entry per selected value under `name`. */
+    'ui-multi-select': UiElementType<
+      UiMultiSelectElement,
+      | 'defaultValues'
+      | 'values'
+      | 'label'
+      | 'hint'
+      | 'placeholder'
+      | 'size'
+      | 'open'
+      | 'options'
+      | 'loadOptions'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiMultiSelectElement };
+        input: Event & { currentTarget: UiMultiSelectElement };
+        type: Event & { currentTarget: UiMultiSelectElement };
+        'ui-close': Event & { currentTarget: UiMultiSelectElement };
+        'ui-open': Event & { currentTarget: UiMultiSelectElement };
+      }
     >;
     /** A field for a number, with stepper buttons and the APG spinbutton keys. The number shows in the page language's format (`1,234.5`, `1.234,5`) and is typed the same way; the value is a plain number string (`1234.5`) submitted under `name`. */
     'ui-number-input': UiElementType<
