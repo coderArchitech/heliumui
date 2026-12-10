@@ -272,6 +272,21 @@ describe('ui-number-input', () => {
       expect(el.value).toBe('5');
     });
 
+    test('reads min, max and step set as strings, as Vue sets attributes', async () => {
+      const el = await fixture<UiNumberInput>(
+        html`<ui-number-input label="Quantity" value="4"></ui-number-input>`,
+      );
+      Object.assign(el, { min: '1', max: '9', step: '2' });
+      await el.updateComplete;
+      expect([el.min, el.max, el.step]).toEqual([1, 9, 2]);
+      control(el).focus();
+      await userEvent.keyboard('{ArrowUp}');
+      expect(el.value).toBe('5');
+      Object.assign(el, { min: '', step: 'any' });
+      await el.updateComplete;
+      expect([el.min, el.step]).toEqual([undefined, 'any']);
+    });
+
     test('read-only and disabled fields do not step', async () => {
       const el = await fixture<UiNumberInput>(
         html`<ui-number-input label="Quantity" value="5" readonly></ui-number-input>`,

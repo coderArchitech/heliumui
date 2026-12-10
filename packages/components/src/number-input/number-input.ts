@@ -184,6 +184,11 @@ export class UiNumberInput extends FormAssociated(UiElement) {
 
   protected override willUpdate(changed: PropertyValues): void {
     super.willUpdate(changed);
+    // Frameworks that set attribute strings as properties (Vue) get numbers here.
+    const num = (v: unknown) => (v === '' || v == null ? undefined : Number(v));
+    if (typeof this.min === 'string') this.min = num(this.min);
+    if (typeof this.max === 'string') this.max = num(this.max);
+    if (typeof this.step === 'string' && this.step !== 'any') this.step = num(this.step) ?? 1;
     // A different value set from code replaces the typed text.
     if (changed.has('value') && !this.#typed) this.#draft = undefined;
     this.#typed = false;

@@ -48,10 +48,13 @@ test('server-renders the order form and hydrates it', async ({ page, request }, 
   test.skip(!['next', 'nuxt'].includes(testInfo.project.name), 'client-rendered playground');
   const html = await (await request.get('/scenarios/order-form')).text();
   expect(html).toContain('<ui-combobox');
+  expect(html).toContain('<ui-number-input');
   await page.goto('/scenarios/order-form');
   await page.getByRole('combobox', { name: 'Country' }).fill('gre');
   await page.getByRole('combobox', { name: 'Country' }).press('Enter');
   await expect(page.getByTestId('country-value')).toHaveText('gr');
+  await page.getByRole('spinbutton', { name: 'Quantity' }).press('ArrowUp');
+  await expect(page.getByTestId('quantity-value')).toHaveText('1');
 });
 
 test('server-renders the overlays scenario and hydrates it', async ({

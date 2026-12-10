@@ -91,8 +91,8 @@ for correction. Errors show after blur or a submit attempt.
 ## Size, core modules and SSR
 
 `medium` (3 kB of 4). `FormAssociated`, `HasSlotController`, `LocalizeController` (new `parseNumber()`, see below).
-Stepper glyphs are inline SVG, not `@heliumui/core/icons`, to keep the base runtime under 7 kB. SSR: renders on the
-server; formatting uses `Intl` only after connection.
+Stepper glyphs are inline SVG, not `@heliumui/core/icons`, to keep the base runtime under 7 kB. SSR: server-rendered in the Next and Nuxt playgrounds and hydrated (`e2e/ssr.spec.ts`). Cross-framework e2e:
+`/scenarios/order-form`.
 
 ## Built-in strings and formatting
 
@@ -118,5 +118,6 @@ buttons sit at the inline end.
 - Press-and-hold auto-repeat on the stepper buttons and wheel stepping are not built (pointer users can type or press
   repeatedly). Add on request.
 - `formatOptions.style: 'percent'` is not supported (the value would need scaling by 100); use a `%` suffix.
+- Frameworks that set attribute strings as properties (Vue) get `min`, `max` and `step` converted to numbers.
 - A value set from code equal to the current value keeps typed text (frameworks re-set the bound value on each render);
   a different value replaces it.

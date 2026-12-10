@@ -1,7 +1,7 @@
 'use client';
 import { useState, version } from 'react';
 import type { FormEvent } from 'react';
-import { Button, Combobox } from '@heliumui/react';
+import { Button, Combobox, NumberInput } from '@heliumui/react';
 
 /** Fixed options, at module scope so the reference is stable across renders. */
 const countries = [
@@ -11,14 +11,18 @@ const countries = [
   { value: 'gr', label: 'Greece' },
 ];
 
+/** The bound number as text: empty for `NaN` (an empty field). */
+const show = (n: number) => (Number.isNaN(n) ? '' : String(n));
+
 /**
  * Scenario `/scenarios/order-form` (e2e/README.md): a controlled `Combobox` (value set on
- * every render, state from `onInput`), a native submit whose FormData is shown as a query
+ * every render, state from `onInput`), a controlled `NumberInput` (`valueAsNumber`), a native submit whose FormData is shown as a query
  * string, and a native reset that the form's `onReset` mirrors into the state. Shared by the
  * Vite (React 18 and 19) and Next.js builds.
  */
 export function OrderForm() {
   const [country, setCountry] = useState('');
+  const [quantity, setQuantity] = useState(NaN);
   const [events, setEvents] = useState<string[]>([]);
   const [result, setResult] = useState('');
   const log = (event: string) => setEvents((list) => [...list, event]);
@@ -35,9 +39,11 @@ export function OrderForm() {
       <p data-testid="framework">React {version}</p>
       <form
         data-testid="order-form"
+        lang="en-US"
         onSubmit={submit}
         onReset={() => {
           setCountry('');
+          setQuantity(NaN);
           setResult('');
         }}
       >
@@ -53,12 +59,30 @@ export function OrderForm() {
           }}
           onChange={() => log('change:country')}
         />
+        <NumberInput
+          label="Quantity"
+          name="quantity"
+          min={1}
+          max={99}
+          valueAsNumber={quantity}
+          onInput={(e) => {
+            setQuantity(e.currentTarget.valueAsNumber);
+            log('input:quantity');
+          }}
+          onChange={() => log('change:quantity')}
+        />
         <div className="actions">
           <Button type="submit" variant="primary">
             Submit
           </Button>
           <Button type="reset">Reset</Button>
-          <Button type="button" onClick={() => setCountry('gr')}>
+          <Button
+            type="button"
+            onClick={() => {
+              setCountry('gr');
+              setQuantity(5);
+            }}
+          >
             Fill from code
           </Button>
         </div>
@@ -67,6 +91,10 @@ export function OrderForm() {
         <dt>Country (bound)</dt>
         <dd>
           <output data-testid="country-value">{country}</output>
+        </dd>
+        <dt>Quantity (bound)</dt>
+        <dd>
+          <output data-testid="quantity-value">{show(quantity)}</output>
         </dd>
         <dt>Events</dt>
         <dd>

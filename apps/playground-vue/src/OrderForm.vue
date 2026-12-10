@@ -3,7 +3,7 @@
 // native submit whose FormData is shown as a query string, and a native reset mirrored into
 // the ref. Shared by the Vite and Nuxt builds.
 import { ref, version } from 'vue';
-import { UiCombobox } from '@heliumui/vue';
+import { UiCombobox, UiNumberInput } from '@heliumui/vue';
 // Elements without a wrapper are used natively; import them to define them.
 import '@heliumui/ui/button';
 
@@ -14,6 +14,9 @@ const countries = [
   { value: 'gr', label: 'Greece' },
 ];
 const country = ref('');
+// `v-model` on UiNumberInput is `valueAsNumber`: `NaN` for an empty field.
+const quantity = ref(NaN);
+const show = (n: number) => (Number.isNaN(n) ? '' : String(n));
 const events = ref<string[]>([]);
 const result = ref('');
 const log = (event: string) => events.value.push(event);
@@ -21,7 +24,13 @@ const log = (event: string) => events.value.push(event);
 // The controls reset themselves (formResetCallback) without events; reset the refs too.
 function reset() {
   country.value = '';
+  quantity.value = NaN;
   result.value = '';
+}
+
+function fill() {
+  country.value = 'gr';
+  quantity.value = 5;
 }
 
 function submit(event: Event) {
@@ -34,7 +43,7 @@ function submit(event: Event) {
 <template>
   <h1>Order form</h1>
   <p data-testid="framework">Vue {{ version }}</p>
-  <form data-testid="order-form" @submit="submit" @reset="reset">
+  <form data-testid="order-form" lang="en-US" @submit="submit" @reset="reset">
     <UiCombobox
       v-model="country"
       label="Country"
@@ -44,16 +53,29 @@ function submit(event: Event) {
       @input="log('input:country')"
       @change="log('change:country')"
     />
+    <UiNumberInput
+      v-model="quantity"
+      label="Quantity"
+      name="quantity"
+      min="1"
+      max="99"
+      @input="log('input:quantity')"
+      @change="log('change:quantity')"
+    />
     <div class="actions">
       <ui-button type="submit" variant="primary">Submit</ui-button>
       <ui-button type="reset">Reset</ui-button>
-      <ui-button type="button" @click="country = 'gr'">Fill from code</ui-button>
+      <ui-button type="button" @click="fill">Fill from code</ui-button>
     </div>
   </form>
   <dl>
     <dt>Country (bound)</dt>
     <dd>
       <output data-testid="country-value">{{ country }}</output>
+    </dd>
+    <dt>Quantity (bound)</dt>
+    <dd>
+      <output data-testid="quantity-value">{{ show(quantity) }}</output>
     </dd>
     <dt>Events</dt>
     <dd>

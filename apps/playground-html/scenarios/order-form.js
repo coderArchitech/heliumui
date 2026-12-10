@@ -5,6 +5,7 @@ const $ = (selector) => document.querySelector(selector);
 const out = (id) => $(`[data-testid="${id}"]`);
 const form = $('form');
 const country = $('ui-combobox');
+const quantity = $('ui-number-input');
 country.options = [
   { value: 'at', label: 'Austria' },
   { value: 'de', label: 'Germany' },
@@ -19,6 +20,7 @@ const log = (event) => {
 };
 const sync = () => {
   out('country-value').textContent = country.value;
+  out('quantity-value').textContent = quantity.value;
 };
 
 country.addEventListener('input', () => {
@@ -26,9 +28,15 @@ country.addEventListener('input', () => {
   log('input:country');
 });
 country.addEventListener('change', () => log('change:country'));
+quantity.addEventListener('input', () => {
+  sync();
+  log('input:quantity');
+});
+quantity.addEventListener('change', () => log('change:quantity'));
 $('[data-action="fill"]').addEventListener('click', () => {
   // Setting properties from code fires no events, so update the outputs here.
   country.value = 'gr';
+  quantity.valueAsNumber = 5;
   sync();
 });
 form.addEventListener('submit', (event) => {

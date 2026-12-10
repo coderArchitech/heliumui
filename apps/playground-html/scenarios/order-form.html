@@ -15,8 +15,9 @@
   <body>
     <h1>Order form</h1>
     <p data-testid="framework">HTML (CDN autoloader)</p>
-    <form data-testid="order-form">
+    <form data-testid="order-form" lang="en-US">
       <ui-combobox label="Country" name="country" required></ui-combobox>
+      <ui-number-input label="Quantity" name="quantity" min="1" max="99"></ui-number-input>
       <div class="actions">
         <ui-button type="submit" variant="primary">Submit</ui-button>
         <ui-button type="reset">Reset</ui-button>
@@ -26,6 +27,8 @@
     <dl>
       <dt>Country (bound)</dt>
       <dd><output data-testid="country-value"></output></dd>
+      <dt>Quantity (bound)</dt>
+      <dd><output data-testid="quantity-value"></output></dd>
       <dt>Events</dt>
       <dd><output data-testid="event-log"></output></dd>
       <dt>Submitted FormData</dt>
