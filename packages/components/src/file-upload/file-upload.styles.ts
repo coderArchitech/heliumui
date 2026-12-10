@@ -1,4 +1,5 @@
 import { css } from 'lit';
+import { focusRing } from '@heliumui/core/styles';
 
 // The drop zone is a dashed box holding one full-size native button, so the whole zone is the
 // pointer and keyboard target. The file list sits below it; each row is name, status, an
@@ -54,10 +55,7 @@ export default css`
     cursor: pointer;
   }
 
-  [part='control']:focus-visible {
-    outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring);
-    outline-offset: var(--ui-focus-ring-offset);
-  }
+  ${focusRing('[part="control"]')}
 
   [part='control']:disabled {
     color: var(--ui-color-text-disabled);
@@ -189,10 +187,7 @@ export default css`
     color: var(--ui-color-text-default);
   }
 
-  .actions button:focus-visible {
-    outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring);
-    outline-offset: 0;
-  }
+  ${focusRing('.actions button')}
 
   .actions button:disabled {
     color: var(--ui-color-text-disabled);
@@ -220,11 +215,6 @@ export default css`
     [part='control'],
     .actions button {
       color: ButtonText;
-    }
-
-    [part='control']:focus-visible,
-    .actions button:focus-visible {
-      outline-color: Highlight;
     }
 
     [part='control']:disabled,

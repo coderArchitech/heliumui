@@ -3,7 +3,7 @@
 // native submit whose FormData is shown as a query string, and a native reset mirrored into
 // the ref. Shared by the Vite and Nuxt builds.
 import { ref, version } from 'vue';
-import { UiCombobox, UiNumberInput } from '@heliumui/vue';
+import { UiCombobox, UiFileUpload, UiNumberInput } from '@heliumui/vue';
 // Elements without a wrapper are used natively; import them to define them.
 import '@heliumui/ui/button';
 
@@ -17,6 +17,8 @@ const country = ref('');
 // `v-model` on UiNumberInput is `valueAsNumber`: `NaN` for an empty field.
 const quantity = ref(NaN);
 const show = (n: number) => (Number.isNaN(n) ? '' : String(n));
+// `v-model` on UiFileUpload is `files`.
+const files = ref<File[]>([]);
 const events = ref<string[]>([]);
 const result = ref('');
 const log = (event: string) => events.value.push(event);
@@ -25,18 +27,25 @@ const log = (event: string) => events.value.push(event);
 function reset() {
   country.value = '';
   quantity.value = NaN;
+  files.value = [];
   result.value = '';
 }
 
 function fill() {
   country.value = 'gr';
   quantity.value = 5;
+  files.value = [new File(['%PDF-1.7'], 'order.pdf', { type: 'application/pdf' })];
 }
 
 function submit(event: Event) {
   event.preventDefault();
   const data = new FormData(event.target as HTMLFormElement);
-  result.value = new URLSearchParams(data as unknown as Record<string, string>).toString();
+  // Files show their names.
+  const entries = [...data].map(([key, value]) => [
+    key,
+    typeof value === 'string' ? value : value.name,
+  ]);
+  result.value = new URLSearchParams(entries).toString();
 }
 </script>
 
@@ -62,6 +71,16 @@ function submit(event: Event) {
       @input="log('input:quantity')"
       @change="log('change:quantity')"
     />
+    <UiFileUpload
+      v-model="files"
+      label="Attachments"
+      name="attachments"
+      accept=".pdf,.txt"
+      max-size="1000000"
+      multiple
+      @input="log('input:attachments')"
+      @change="log('change:attachments')"
+    />
     <div class="actions">
       <ui-button type="submit" variant="primary">Submit</ui-button>
       <ui-button type="reset">Reset</ui-button>
@@ -76,6 +95,10 @@ function submit(event: Event) {
     <dt>Quantity (bound)</dt>
     <dd>
       <output data-testid="quantity-value">{{ show(quantity) }}</output>
+    </dd>
+    <dt>Attachments (bound)</dt>
+    <dd>
+      <output data-testid="attachments-value">{{ files.map((f) => f.name).join(',') }}</output>
     </dd>
     <dt>Events</dt>
     <dd>

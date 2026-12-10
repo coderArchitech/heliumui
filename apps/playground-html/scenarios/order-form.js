@@ -6,6 +6,7 @@ const out = (id) => $(`[data-testid="${id}"]`);
 const form = $('form');
 const country = $('ui-combobox');
 const quantity = $('ui-number-input');
+const attachments = $('ui-file-upload');
 country.options = [
   { value: 'at', label: 'Austria' },
   { value: 'de', label: 'Germany' },
@@ -21,6 +22,7 @@ const log = (event) => {
 const sync = () => {
   out('country-value').textContent = country.value;
   out('quantity-value').textContent = quantity.value;
+  out('attachments-value').textContent = attachments.files.map((f) => f.name).join(',');
 };
 
 country.addEventListener('input', () => {
@@ -33,15 +35,26 @@ quantity.addEventListener('input', () => {
   log('input:quantity');
 });
 quantity.addEventListener('change', () => log('change:quantity'));
+attachments.addEventListener('input', () => log('input:attachments'));
+attachments.addEventListener('change', () => {
+  sync();
+  log('change:attachments');
+});
 $('[data-action="fill"]').addEventListener('click', () => {
   // Setting properties from code fires no events, so update the outputs here.
   country.value = 'gr';
   quantity.valueAsNumber = 5;
+  attachments.files = [new File(['%PDF-1.7'], 'order.pdf', { type: 'application/pdf' })];
   sync();
 });
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  out('form-result').textContent = new URLSearchParams(new FormData(form)).toString();
+  // Files show their names.
+  const entries = [...new FormData(form)].map(([key, value]) => [
+    key,
+    typeof value === 'string' ? value : value.name,
+  ]);
+  out('form-result').textContent = new URLSearchParams(entries).toString();
 });
 // The `reset` event comes before the controls reset themselves; read them afterwards.
 form.addEventListener('reset', () => {

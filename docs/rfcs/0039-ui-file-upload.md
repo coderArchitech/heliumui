@@ -92,8 +92,8 @@ Validity mirrors the hidden native file input, whose `files` are set to the acce
 ## Size, core modules and SSR
 
 `medium` (3.5 kB of 4). `FormAssociated`, `HasSlotController`, `LocalizeController`, `announce()`, the `check` and `close`
-glyphs (already in the base runtime); the upload glyph is inline SVG. SSR: renders the empty drop zone on the server;
-`DataTransfer` is only used after the first update.
+glyphs (already in the base runtime); the upload glyph is inline SVG. SSR: server-rendered in the Next and Nuxt playgrounds and hydrated (`e2e/ssr.spec.ts`); `DataTransfer` is only used
+after the first update. Cross-framework e2e: `/scenarios/order-form` (the real file chooser and a drop).
 
 ## Built-in strings and formatting
 

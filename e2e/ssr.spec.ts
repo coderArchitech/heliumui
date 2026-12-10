@@ -49,6 +49,7 @@ test('server-renders the order form and hydrates it', async ({ page, request }, 
   const html = await (await request.get('/scenarios/order-form')).text();
   expect(html).toContain('<ui-combobox');
   expect(html).toContain('<ui-number-input');
+  expect(html).toContain('<ui-file-upload');
   await page.goto('/scenarios/order-form');
   await page.getByRole('combobox', { name: 'Country' }).fill('gre');
   await page.getByRole('combobox', { name: 'Country' }).press('Enter');

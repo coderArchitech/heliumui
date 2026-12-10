@@ -1,7 +1,7 @@
 'use client';
 import { useState, version } from 'react';
 import type { FormEvent } from 'react';
-import { Button, Combobox, NumberInput } from '@heliumui/react';
+import { Button, Combobox, FileUpload, NumberInput } from '@heliumui/react';
 
 /** Fixed options, at module scope so the reference is stable across renders. */
 const countries = [
@@ -11,18 +11,26 @@ const countries = [
   { value: 'gr', label: 'Greece' },
 ];
 
+/** FormData as a query string; files show their names. */
+const query = (data: FormData) =>
+  new URLSearchParams(
+    [...data].map(([key, value]) => [key, typeof value === 'string' ? value : value.name]),
+  ).toString();
+
 /** The bound number as text: empty for `NaN` (an empty field). */
 const show = (n: number) => (Number.isNaN(n) ? '' : String(n));
 
 /**
  * Scenario `/scenarios/order-form` (e2e/README.md): a controlled `Combobox` (value set on
- * every render, state from `onInput`), a controlled `NumberInput` (`valueAsNumber`), a native submit whose FormData is shown as a query
+ * every render, state from `onInput`), a controlled `NumberInput` (`valueAsNumber`), a
+ * controlled `FileUpload` (`files` + `onChange`), a native submit whose FormData is shown as a query
  * string, and a native reset that the form's `onReset` mirrors into the state. Shared by the
  * Vite (React 18 and 19) and Next.js builds.
  */
 export function OrderForm() {
   const [country, setCountry] = useState('');
   const [quantity, setQuantity] = useState(NaN);
+  const [files, setFiles] = useState<File[]>([]);
   const [events, setEvents] = useState<string[]>([]);
   const [result, setResult] = useState('');
   const log = (event: string) => setEvents((list) => [...list, event]);
@@ -30,7 +38,7 @@ export function OrderForm() {
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    setResult(new URLSearchParams(data as unknown as Record<string, string>).toString());
+    setResult(query(data));
   };
 
   return (
@@ -44,6 +52,7 @@ export function OrderForm() {
         onReset={() => {
           setCountry('');
           setQuantity(NaN);
+          setFiles([]);
           setResult('');
         }}
       >
@@ -71,6 +80,19 @@ export function OrderForm() {
           }}
           onChange={() => log('change:quantity')}
         />
+        <FileUpload
+          label="Attachments"
+          name="attachments"
+          accept=".pdf,.txt"
+          maxSize={1000000}
+          multiple
+          files={files}
+          onInput={() => log('input:attachments')}
+          onChange={(e) => {
+            setFiles(e.currentTarget.files);
+            log('change:attachments');
+          }}
+        />
         <div className="actions">
           <Button type="submit" variant="primary">
             Submit
@@ -81,6 +103,7 @@ export function OrderForm() {
             onClick={() => {
               setCountry('gr');
               setQuantity(5);
+              setFiles([new File(['%PDF-1.7'], 'order.pdf', { type: 'application/pdf' })]);
             }}
           >
             Fill from code
@@ -95,6 +118,10 @@ export function OrderForm() {
         <dt>Quantity (bound)</dt>
         <dd>
           <output data-testid="quantity-value">{show(quantity)}</output>
+        </dd>
+        <dt>Attachments (bound)</dt>
+        <dd>
+          <output data-testid="attachments-value">{files.map((f) => f.name).join(',')}</output>
         </dd>
         <dt>Events</dt>
         <dd>

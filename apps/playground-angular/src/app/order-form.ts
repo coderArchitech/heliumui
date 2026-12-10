@@ -5,7 +5,7 @@ import { UiModule } from '@heliumui/angular';
 /**
  * Scenario `/scenarios/order-form` (e2e/README.md): `ui-combobox` with Reactive Forms
  * (`UiTextValueAccessor`: writes `value`, reads it on `input`), `ui-number-input` with
- * `UiNumberValueAccessor` (`valueAsNumber`), a native submit whose FormData
+ * `UiNumberValueAccessor` (`valueAsNumber`), `ui-file-upload` with `UiFileValueAccessor` (`files`), a native submit whose FormData
  * is shown as a query string, and a native reset mirrored into the form model. `ngNoForm`
  * keeps the browser's own reset and validation. OnPush, zoneless and with Zone.js.
  */
@@ -41,6 +41,16 @@ import { UiModule } from '@heliumui/angular';
         (input)="log('input:quantity')"
         (change)="log('change:quantity')"
       ></ui-number-input>
+      <ui-file-upload
+        label="Attachments"
+        name="attachments"
+        accept=".pdf,.txt"
+        max-size="1000000"
+        multiple
+        [formControl]="attachments"
+        (input)="log('input:attachments')"
+        (change)="log('change:attachments')"
+      ></ui-file-upload>
       <div class="actions">
         <ui-button type="submit" variant="primary">Submit</ui-button>
         <ui-button type="reset">Reset</ui-button>
@@ -55,6 +65,10 @@ import { UiModule } from '@heliumui/angular';
       <dt>Quantity (bound)</dt>
       <dd>
         <output data-testid="quantity-value">{{ quantityValue() }}</output>
+      </dd>
+      <dt>Attachments (bound)</dt>
+      <dd>
+        <output data-testid="attachments-value">{{ attachmentsValue() }}</output>
       </dd>
       <dt>Events</dt>
       <dd>
@@ -81,6 +95,9 @@ export class OrderFormComponent {
   /** `UiNumberValueAccessor` reports `valueAsNumber`: `NaN` for an empty field. */
   readonly quantity = new FormControl<number>(NaN, { nonNullable: true });
   readonly quantityValue = signal('');
+  /** `UiFileValueAccessor` writes and reports `files`. */
+  readonly attachments = new FormControl<File[]>([], { nonNullable: true });
+  readonly attachmentsValue = signal('');
   readonly events = signal<string[]>([]);
   readonly result = signal('');
 
@@ -88,6 +105,9 @@ export class OrderFormComponent {
     this.country.valueChanges.subscribe((value) => this.countryValue.set(value));
     this.quantity.valueChanges.subscribe((n) =>
       this.quantityValue.set(Number.isNaN(n) ? '' : String(n)),
+    );
+    this.attachments.valueChanges.subscribe((files) =>
+      this.attachmentsValue.set(files.map((f) => f.name).join(',')),
     );
   }
 
@@ -98,18 +118,25 @@ export class OrderFormComponent {
   fill(): void {
     this.country.setValue('gr');
     this.quantity.setValue(5);
+    this.attachments.setValue([new File(['%PDF-1.7'], 'order.pdf', { type: 'application/pdf' })]);
   }
 
   /** The controls reset themselves (formResetCallback) without events; reset the model too. */
   reset(): void {
     this.country.reset();
     this.quantity.reset();
+    this.attachments.reset();
     this.result.set('');
   }
 
   submit(event: SubmitEvent): void {
     event.preventDefault();
     const data = new FormData(event.target as HTMLFormElement);
-    this.result.set(new URLSearchParams(data as unknown as Record<string, string>).toString());
+    // Files show their names.
+    const entries = [...data].map(([key, value]) => [
+      key,
+      typeof value === 'string' ? value : value.name,
+    ]);
+    this.result.set(new URLSearchParams(entries).toString());
   }
 }

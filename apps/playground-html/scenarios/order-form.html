@@ -18,6 +18,13 @@
     <form data-testid="order-form" lang="en-US">
       <ui-combobox label="Country" name="country" required></ui-combobox>
       <ui-number-input label="Quantity" name="quantity" min="1" max="99"></ui-number-input>
+      <ui-file-upload
+        label="Attachments"
+        name="attachments"
+        accept=".pdf,.txt"
+        max-size="1000000"
+        multiple
+      ></ui-file-upload>
       <div class="actions">
         <ui-button type="submit" variant="primary">Submit</ui-button>
         <ui-button type="reset">Reset</ui-button>
@@ -29,6 +36,8 @@
       <dd><output data-testid="country-value"></output></dd>
       <dt>Quantity (bound)</dt>
       <dd><output data-testid="quantity-value"></output></dd>
+      <dt>Attachments (bound)</dt>
+      <dd><output data-testid="attachments-value"></output></dd>
       <dt>Events</dt>
       <dd><output data-testid="event-log"></output></dd>
       <dt>Submitted FormData</dt>
