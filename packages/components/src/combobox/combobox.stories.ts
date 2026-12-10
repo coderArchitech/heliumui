@@ -37,6 +37,19 @@ const meta: Meta = {
   argTypes,
   render: (a) =>
     html`<div style="max-inline-size: 20rem; min-block-size: 24rem">${template(a)}</div>`,
+  parameters: {
+    a11y: {
+      config: {
+        rules: [
+          // Accepted exception (RFC-0037, TDD §20): the open list scrolls by moving
+          // aria-activedescendant while focus stays in the input, as the APG combobox
+          // pattern specifies. Making the list focusable would add a tab stop. Only
+          // this one rule is off, and only for the combobox stories.
+          { id: 'scrollable-region-focusable', enabled: false },
+        ],
+      },
+    },
+  },
 };
 export default meta;
 

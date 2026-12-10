@@ -109,11 +109,16 @@ attributes render on the server; the shadow root renders on the client.
 - Roving focus into the list: typing would need focus back in the input after every arrow key.
 - `popover="manual"` with own outside-click handling: more code; `auto` gives light dismiss for free.
 
+## Decisions
+
+- **axe `scrollable-region-focusable` exception (accepted by the maintainer).** The open, scrolling list is
+  scrolled by moving `aria-activedescendant` from the input, not by focusing it (APG combobox pattern), so axe flags
+  it. Making the list focusable would add a tab stop and depart from APG, so the combobox stories (and the
+  multi-select's, which share the list) turn off that one rule only. The NVDA/VoiceOver pass must confirm the active
+  option is announced and scrolled into view.
+
 ## Open questions
 
 - Tab does not pick the active option ("manual selection" for Tab, Enter picks). Revisit after the screen-reader pass.
 - A pointer press on the input while the list is open closes it (light dismiss sees the input as outside the popover).
-- axe's `scrollable-region-focusable` flags the open, scrolling list: it is scrolled by moving `aria-activedescendant`
-  from the input, not by focusing it. Needs an accessibility decision (a scoped exception, or a focusable panel that adds
-  a tab stop) before the LongList and RTL stories can pass axe.
 - The `select-open-10k` benchmark (TDD §25) is still written for `ui-select`; point it at `ui-combobox`.
