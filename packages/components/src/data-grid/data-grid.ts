@@ -8,13 +8,16 @@ import { MAX_SIZE, VirtualizerController, computeRange } from '@heliumui/core/vi
 
 import styles from './data-grid.styles.js';
 // Types only: feature modules are imported on demand.
+import type * as ColumnMenu from './column-menu.js';
 import type * as Filtering from './filtering.js';
-import type * as Resize from './resize.js';
+import type * as Reorder from './column-reorder.js';
+import type * as Resize from './column-resize.js';
 import {
   autoKey,
   columnWidth,
   columnWindow,
   createGridModel,
+  moveColumnTo,
   getCellValue,
   nextSortModel,
   type ColumnDef,
@@ -79,6 +82,16 @@ export interface DataGridColumnResizeDetail {
   columnWidths: Record<string, number>;
 }
 
+/** `detail` of `ui-column-move`. */
+export interface DataGridColumnMoveDetail {
+  /** Id of the moved or pinned column. */
+  column: string;
+  /** The column order after the change (the new `columnOrder`). */
+  columnOrder: string[];
+  /** The pinning after the change (the new `columnPinning`). */
+  columnPinning: Record<string, 'start' | 'end' | false>;
+}
+
 /** `detail` of `ui-selection-change`. */
 export interface DataGridSelectionChangeDetail {
   /** The keys of the selected rows after the change. */
@@ -128,13 +141,31 @@ export const dataGridKeyboard = [
     keys: ['Alt+ArrowLeft'],
     action: 'On a header (`resizable`): narrow the column by 16 px (widen it in RTL)',
   },
+  {
+    keys: ['Alt+Shift+ArrowRight'],
+    action: 'On a header (`reorderable`): move the column one place right, within its pinned group',
+  },
+  {
+    keys: ['Alt+Shift+ArrowLeft'],
+    action: 'On a header (`reorderable`): move the column one place left, within its pinned group',
+  },
+  {
+    keys: ['Alt+ArrowDown'],
+    action:
+      'On a header (`reorderable` or `resizable`): open the column menu (move, pin, resize). In the menu, ArrowDown, ArrowUp, Home and End move between items and Escape closes it',
+  },
 ] as const satisfies KeyboardMap;
 
 /** Feature modules (TDD §19), each imported on demand when the grid needs it. */
 interface Features {
   filtering: typeof Filtering;
   resize: typeof Resize;
+  reorder: typeof Reorder;
+  menu: typeof ColumnMenu;
 }
+
+/** Column pinning by column id. */
+type Pinning = Record<string, 'start' | 'end' | false>;
 
 /** Narrowest width a user can resize a column to, unless its `minWidth` says otherwise. */
 const MIN_WIDTH = 40;
@@ -182,6 +213,7 @@ const defaultKey = (row: unknown) => {
  * @fires {CustomEvent<DataGridSelectionChangeDetail>} ui-selection-change - The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
  * @fires {CustomEvent<DataGridRowActivateDetail>} ui-row-activate - The user pressed Enter on a data cell or double-clicked a row.
  * @fires {CustomEvent<DataGridColumnResizeDetail>} ui-column-resize - The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.
+ * @fires {CustomEvent<DataGridColumnMoveDetail>} ui-column-move - The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code.
  * @fires {CustomEvent<DataGridViewportChangeDetail>} ui-viewport-change - The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
  */
 export class UiDataGrid<Row = DataGridRow> extends UiElement {
@@ -196,8 +228,11 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     sort: { attribute: false },
     filters: { attribute: false },
     columnWidths: { attribute: false },
+    columnOrder: { attribute: false },
+    columnPinning: { attribute: false },
     label: { reflect: true, useDefault: true },
     resizable: { type: Boolean, reflect: true, useDefault: true },
+    reorderable: { type: Boolean, reflect: true, useDefault: true },
     selection: { reflect: true, useDefault: true },
   };
 
@@ -242,6 +277,18 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
    * are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout.
    */
   columnWidths: Record<string, number> = {};
+
+  /**
+   * Lets the user move and pin columns: drag a header within its pinned group, press
+   * Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown).
+   */
+  reorderable = false;
+
+  /** Column ids in display order, as the user arranged them. Columns not listed follow in `columns` order. */
+  columnOrder: string[] = [];
+
+  /** Pinning set by the user, by column id: `start`, `end` or `false` (unpinned). Wins over the columns' `pinned`. */
+  columnPinning: Pinning = {};
 
   readonly #slots = new HasSlotController(this, ['label']);
   readonly #localize = new LocalizeController(this);
@@ -346,6 +393,7 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     cancelAnimationFrame(this.#frame);
     this.#frame = 0;
     clearTimeout(this.#announceTimer);
+    this.#menuCleanup?.();
     for (const { cleanup } of this.#mounts.values()) cleanup?.();
     this.#mounts.clear();
   }
@@ -406,12 +454,16 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     if (changed.has('sort')) model.setSort(this.sort);
     if (changed.has('filters')) model.setFilters(this.filters);
     if (changed.has('columnWidths')) model.setState({ columnWidths: this.columnWidths });
+    if (changed.has('columnOrder')) model.setState({ columnOrder: this.columnOrder });
+    if (changed.has('columnPinning')) model.setState({ columnPinning: this.columnPinning });
     this.#load(
       'filtering',
       this.columns.some((c) => c.filter),
       () => import('./filtering.js'),
     );
-    this.#load('resize', this.resizable, () => import('./resize.js'));
+    this.#load('resize', this.resizable, () => import('./column-resize.js'));
+    this.#load('reorder', this.reorderable, () => import('./column-reorder.js'));
+    this.#load('menu', this.reorderable || this.resizable, () => import('./column-menu.js'));
     if (changed.has('selection')) model.setSelectionMode(this.selection);
     if (changed.has('selected') || changed.has('selection')) {
       const keys = this.selection === 'single' ? this.selected.slice(0, 1) : this.selected;
@@ -662,6 +714,15 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     } else if (key === 'Control+a' && this.selection === 'multiple') {
       event.preventDefault();
       this.#selectAll(true);
+    } else if (key.startsWith('Alt+Shift+Arrow') && r === 0 && def && this.reorderable) {
+      event.preventDefault();
+      const group = this.#group(def);
+      const delta = key.endsWith('Right') ? step : key.endsWith('Left') ? -step : 0;
+      const target = delta && group[group.indexOf(def) + delta];
+      if (target) void this.#move(def, { columnOrder: this.#orderWith(def, target) });
+    } else if (key === 'Alt+ArrowDown' && r === 0 && def && this.#menu()) {
+      event.preventDefault();
+      void this.#openMenu(def);
     } else if (wider && r === 0 && def && this.resizable) {
       event.preventDefault();
       const prev = this.columnWidths;
@@ -694,6 +755,156 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     ) {
       this.columnWidths = prev;
     } else void announce(this.#localize.term('columnResized', def.header, width));
+  }
+
+  /** The column menu feature, when the grid offers the menu and it has loaded. */
+  #menu() {
+    return this.reorderable || this.resizable ? this.#f.menu : undefined;
+  }
+
+  /** The columns of `def`'s pinned group, in display order. */
+  #group(def: ColumnDef<Row>) {
+    const { start, center, end } = this.#model.getColumnLayout();
+    return start.includes(def) ? start : end.includes(def) ? end : center;
+  }
+
+  /** The column order with `def` moved to the place of `target`. */
+  #orderWith(def: ColumnDef<Row>, target: ColumnDef<Row>) {
+    return [...moveColumnTo(this.columns, this.columnOrder, def.id, target.id)];
+  }
+
+  /**
+   * Moves or pins `def` through the cancelable `ui-column-move`; then announces the column's new
+   * position and moves focus to its header.
+   */
+  async #move(def: ColumnDef<Row>, next: { columnOrder?: string[]; columnPinning?: Pinning }) {
+    const detail = {
+      column: def.id,
+      columnOrder: next.columnOrder ?? this.columnOrder,
+      columnPinning: next.columnPinning ?? this.columnPinning,
+    };
+    if (
+      this.emit<DataGridColumnMoveDetail>('ui-column-move', detail, { cancelable: true })
+        .defaultPrevented
+    ) {
+      return;
+    }
+    this.columnOrder = detail.columnOrder;
+    this.columnPinning = detail.columnPinning;
+    await this.updateComplete;
+    const c = this.#cols.findIndex((col) => col.def === def);
+    void announce(this.#localize.term('columnMoved', def.header, c + 1));
+    await this.#moveTo(0, c);
+  }
+
+  /** Pins `def` to an edge, or unpins it (`false`). */
+  #pin(def: ColumnDef<Row>, pin: 'start' | 'end' | false) {
+    return this.#move(def, { columnPinning: { ...this.columnPinning, [def.id]: pin } });
+  }
+
+  /** A press on a header of a reorderable grid: the reorder feature follows a drag. */
+  #startDrag(event: PointerEvent, def: ColumnDef<Row>) {
+    if (event.button !== 0 || (event.target as HTMLElement).closest('.rz,.cm')) return;
+    const defs: ColumnDef<Row>[] = [];
+    const cells: HTMLElement[] = [];
+    for (const d of this.#group(def)) {
+      const c = this.#cols.findIndex((col) => col.def === d);
+      const cell = this.renderRoot.querySelector<HTMLElement>(`[data-r="0"] > [data-c="${c}"]`);
+      if (cell) {
+        defs.push(d);
+        cells.push(cell);
+      }
+    }
+    this.#f.reorder?.dragColumn(event, {
+      cells,
+      from: defs.indexOf(def),
+      drop: (to) => void this.#move(def, { columnOrder: this.#orderWith(def, defs[to]!) }),
+    });
+  }
+
+  /** Column the menu is for. */
+  #menuFor: string | undefined;
+  #menuOpen = false;
+  #menuCleanup: (() => void) | undefined;
+
+  /** Opens the column menu from the keyboard. */
+  async #openMenu(def: ColumnDef<Row>) {
+    this.#menuFor = def.id;
+    this.requestUpdate();
+    await this.updateComplete;
+    const panel = this.renderRoot.querySelector<HTMLElement>('.menu')!;
+    if (!panel.matches(':popover-open')) panel.showPopover();
+  }
+
+  /** The menu opened (focus its first item) or closed (focus goes back to its header). */
+  async #menuToggled(event: ToggleEvent) {
+    const panel = event.target as HTMLElement;
+    const def = this.#model.getColumn(this.#menuFor ?? '');
+    if (event.newState === 'open') {
+      this.#menuOpen = true;
+      this.requestUpdate();
+      await this.updateComplete;
+      panel.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+      const anchor = this.renderRoot.querySelector<HTMLElement>('.cm[aria-expanded="true"]');
+      if (anchor) this.#menuCleanup = await this.#f.menu?.placeMenu(anchor, panel);
+      return;
+    }
+    this.#menuCleanup?.();
+    this.#menuCleanup = undefined;
+    this.#menuOpen = false;
+    this.requestUpdate();
+    // Escape (focus is lost or left in the menu): back to the header. Not when the user
+    // clicked or tabbed somewhere else.
+    const active = document.activeElement;
+    const inner = this.shadowRoot!.activeElement;
+    const lost = !active || active === document.body;
+    if (def && (lost || (active === this && (!inner || inner.closest('.menu,.cm'))))) {
+      const c = this.#cols.findIndex((col) => col.def === def);
+      if (c >= 0) await this.#moveTo(0, c);
+    }
+  }
+
+  /** A column menu item. */
+  #menuAction(def: ColumnDef<Row>, action: ColumnMenu.MenuAction) {
+    this.renderRoot.querySelector<HTMLElement>('.menu')?.hidePopover();
+    const rtl = this.#localize.dir === 'rtl';
+    const group = this.#group(def);
+    if (action === 'left' || action === 'right') {
+      const target = group[group.indexOf(def) + ((action === 'left') !== rtl ? -1 : 1)];
+      if (target) void this.#move(def, { columnOrder: this.#orderWith(def, target) });
+    } else if (action === 'pin-left') void this.#pin(def, rtl ? 'end' : 'start');
+    else if (action === 'pin-right') void this.#pin(def, rtl ? 'start' : 'end');
+    else if (action === 'unpin') void this.#pin(def, false);
+    else {
+      const prev = this.columnWidths;
+      this.#setWidth(def, columnWidth(def, prev) + (action === 'wider' ? 16 : -16));
+      this.#resized(def, prev);
+    }
+  }
+
+  /** What the column menu offers for the column it is for. */
+  #menuOptions(): ColumnMenu.MenuOptions | undefined {
+    const def = this.#model.getColumn(this.#menuFor ?? '');
+    if (!def) return undefined;
+    const t = this.#localize;
+    const rtl = t.dir === 'rtl';
+    const { start, end } = this.#model.getColumnLayout();
+    const group = this.#group(def);
+    const i = group.indexOf(def);
+    const prev = i > 0;
+    const next = i < group.length - 1;
+    const pin = start.includes(def) ? 'start' : end.includes(def) ? 'end' : undefined;
+    return {
+      label: t.term('columnOptions', def.header),
+      localize: t,
+      reorderable: this.reorderable,
+      resizable: this.resizable,
+      pinned: pin && ((pin === 'start') !== rtl ? 'left' : 'right'),
+      canLeft: rtl ? next : prev,
+      canRight: rtl ? prev : next,
+      act: (action) => this.#menuAction(def, action),
+      toggle: (event) => void this.#menuToggled(event),
+    };
   }
 
   /** A drag of a header's resize handle (the resize feature follows the pointer). */
@@ -935,6 +1146,9 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
       </div>`;
     }
     const sortable = def.sortable !== false;
+    const menu = this.#menu();
+    const keys = menu ? 'Alt+ArrowDown' : nothing;
+    const drag = this.reorderable && this.#f.reorder;
     const index = this.sort.findIndex((s) => s.id === def.id);
     const item = this.sort[index];
     const ariaSort =
@@ -947,7 +1161,10 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
       data-ps=${ps}
       data-pe=${pe}
       data-align=${this.#align(def)}
+      class=${menu ? 'hm' : nothing}
       tabindex=${sortable ? nothing : tab}
+      aria-keyshortcuts=${sortable ? nothing : keys}
+      @pointerdown=${drag ? (e: PointerEvent) => this.#startDrag(e, def) : nothing}
     >
       ${
         sortable
@@ -955,6 +1172,7 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
               type="button"
               class="sort"
               tabindex=${tab}
+              aria-keyshortcuts=${keys}
               @click=${(e: MouseEvent) => this.#sortBy(def, e.shiftKey)}
             >
               <span class="text">${def.header}</span>
@@ -973,7 +1191,21 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
               </svg>
               ${this.sort.length > 1 && item ? html`<span class="order" aria-hidden="true">${index + 1}</span>` : nothing}
             </button>`
-          : def.header
+          : menu
+            ? html`<span class="text">${def.header}</span>`
+            : def.header
+      }
+      ${
+        menu
+          ? menu.menuButton(
+              this.#localize.term('columnOptions', def.header),
+              this.#menuOpen && this.#menuFor === def.id,
+              () => {
+                this.#menuFor = def.id;
+                this.requestUpdate();
+              },
+            )
+          : nothing
       }
       ${
         this.resizable && this.#f.resize
@@ -1145,6 +1377,7 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
         </div>
       </div>
       <div class="probe" aria-hidden="true"></div>
+      ${this.#menu()?.menuPanel(this.#menuOptions()) ?? nothing}
     `;
   }
 }

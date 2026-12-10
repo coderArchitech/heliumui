@@ -306,6 +306,7 @@ describe('ui-data-grid keyboard', () => {
       selection: 'multiple',
       columns: filtered,
       resizable: true,
+      reorderable: true,
     });
     await filterRow(el);
     await frame();
@@ -323,6 +324,7 @@ describe('ui-data-grid keyboard', () => {
                 : [4, 2];
         el.selected = [];
         el.columnWidths = {};
+        el.columnOrder = [];
         el.scrollToIndex(0, 'start');
         await frame();
         await frame();
@@ -352,6 +354,10 @@ describe('ui-data-grid keyboard', () => {
         'Control+a': () => expect(el.selected).toHaveLength(200),
         'Alt+ArrowRight': () => expect(el.columnWidths).toEqual({ age: 166 }),
         'Alt+ArrowLeft': () => expect(el.columnWidths).toEqual({ age: 134 }),
+        'Alt+Shift+ArrowRight': () => expect(el.columnOrder).toEqual(['name', 'team', 'age']),
+        'Alt+Shift+ArrowLeft': () => expect(el.columnOrder).toEqual(['age', 'name', 'team']),
+        'Alt+ArrowDown': () =>
+          expect.poll(() => root(el).querySelector('.menu')!.matches(':popover-open')).toBe(true),
       },
     });
   });
@@ -884,5 +890,191 @@ describe('ui-data-grid column resize', () => {
     await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}');
     expect(el.columnWidths).toEqual({ age: 90 });
     expect(spy).not.toHaveBeenCalled();
+  });
+});
+
+const headerNames = (el: HTMLElement) =>
+  [...root(el).querySelectorAll<HTMLElement>('[role="columnheader"]')].map((h) =>
+    h.textContent!.trim(),
+  );
+const menuPanel = (el: HTMLElement) => root(el).querySelector<HTMLElement>('.menu')!;
+const menuItems = (el: HTMLElement) =>
+  [...menuPanel(el).querySelectorAll<HTMLElement>('[role="menuitem"]')].map((i) =>
+    i.textContent!.trim(),
+  );
+
+describe('ui-data-grid column reorder and pinning', () => {
+  test('reorderable adds a column menu button per header: not a tab stop, with the Alt+ArrowDown shortcut', async () => {
+    const el = await grid({ reorderable: true });
+    await loaded(el, '.cm');
+    expect(el).toHaveAttribute('reorderable');
+    const button = page.getByRole('button', { name: 'Name column options' });
+    await expect.element(button).toHaveAttribute('aria-haspopup', 'menu');
+    await expect.element(button).toHaveAttribute('aria-expanded', 'false');
+    await expect.element(button).toHaveAttribute('tabindex', '-1');
+    await expect
+      .element(page.getByRole('button', { name: 'Name', exact: true }))
+      .toHaveAttribute('aria-keyshortcuts', 'Alt+ArrowDown');
+  });
+
+  test('Alt+Shift+ArrowRight moves the column, fires ui-column-move and focus follows it', async () => {
+    const el = await grid({ reorderable: true });
+    await loaded(el, '.cm');
+    const spy = vi.fn();
+    el.addEventListener('ui-column-move', spy);
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowRight}{/Shift}{/Alt}');
+    await el.updateComplete;
+    expect(headerNames(el)).toEqual(['Age', 'Name', 'Team']);
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect((spy.mock.lastCall![0] as CustomEvent).detail).toEqual({
+      column: 'name',
+      columnOrder: ['age', 'name', 'team'],
+      columnPinning: {},
+    });
+    expect(el.columnOrder).toEqual(['age', 'name', 'team']);
+    expect(rowText(dataRows(el)[0]!)).toEqual(['36 y', 'Ada', 'core']);
+    await expect.poll(() => at(el)).toEqual([0, 1]);
+    expect(active(el)!.textContent!.trim()).toBe('Name');
+    await expect
+      .poll(() => document.querySelector('[data-ui-announcer="polite"]')?.textContent)
+      .toBe('Name, column 2');
+    // Back again, then nothing past the first place.
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowLeft}{ArrowLeft}{/Shift}{/Alt}');
+    await el.updateComplete;
+    expect(headerNames(el)).toEqual(['Name', 'Age', 'Team']);
+    expect(spy).toHaveBeenCalledTimes(2);
+  });
+
+  test('moves stay within the pinned group; Alt+Shift+ArrowLeft moves right in RTL', async () => {
+    const el = await fixture<UiDataGrid<Person>>(
+      html`<div dir="rtl"><ui-data-grid label="People" reorderable></ui-data-grid></div>`,
+    ).then((d) => d.querySelector<UiDataGrid<Person>>('ui-data-grid')!);
+    Object.assign(el, {
+      columns: columns.map((c) => (c.id === 'name' ? { ...c, pinned: 'start' as const } : c)),
+      rows: people,
+    });
+    await loaded(el, '.cm');
+    await focusFirst(el);
+    // Name is alone in its pinned group: it cannot move.
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowLeft}{/Shift}{/Alt}');
+    expect(el.columnOrder).toEqual([]);
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(active(el)!.textContent!.trim()).toBe('Age');
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowLeft}{/Shift}{/Alt}');
+    await el.updateComplete;
+    expect(headerNames(el)).toEqual(['Name', 'Team', 'Age']);
+  });
+
+  test('dragging a header onto another moves the column without sorting', async () => {
+    const el = await grid({ reorderable: true });
+    await loaded(el, '.cm');
+    const move = vi.fn();
+    const sort = vi.fn();
+    el.addEventListener('ui-column-move', move);
+    el.addEventListener('ui-sort-change', sort);
+    await userEvent.dragAndDrop(headerCell(el, 'Name'), headerCell(el, 'Team'));
+    await el.updateComplete;
+    expect(move).toHaveBeenCalledTimes(1);
+    expect(headerNames(el)).toEqual(['Age', 'Team', 'Name']);
+    expect(sort).not.toHaveBeenCalled();
+    expect(root(el).querySelector('[data-drag],[data-drop]')).toBeNull();
+    // A plain click still sorts.
+    await userEvent.click(page.getByRole('button', { name: 'Age', exact: true }));
+    expect(sort).toHaveBeenCalledTimes(1);
+  });
+
+  test('Alt+ArrowDown opens the column menu; its items move, pin and unpin; Escape returns to the header', async () => {
+    const el = await grid({ reorderable: true });
+    await loaded(el, '.cm');
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    await expect.element(page.getByRole('menu', { name: 'Name column options' })).toBeVisible();
+    expect(menuItems(el)).toEqual(['Move right', 'Pin to the left', 'Pin to the right']);
+    await expect.poll(() => active(el)?.textContent!.trim()).toBe('Move right');
+    await expect
+      .element(page.getByRole('button', { name: 'Name column options' }))
+      .toHaveAttribute('aria-expanded', 'true');
+    await userEvent.keyboard('{ArrowDown}');
+    expect(active(el)!.textContent!.trim()).toBe('Pin to the left');
+    await userEvent.keyboard('{End}{Home}{ArrowUp}');
+    expect(active(el)!.textContent!.trim()).toBe('Pin to the right');
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => menuPanel(el).matches(':popover-open')).toBe(false);
+    await expect.poll(() => active(el)?.textContent!.trim()).toBe('Name');
+
+    // Pin Team to the right edge from its menu, then unpin it.
+    const spy = vi.fn();
+    el.addEventListener('ui-column-move', spy);
+    await userEvent.click(page.getByRole('button', { name: 'Age column options' }));
+    await userEvent.click(page.getByRole('menuitem', { name: 'Pin to the left' }));
+    await el.updateComplete;
+    expect(el.columnPinning).toEqual({ age: 'start' });
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(headerCell(el, 'Age')).toHaveAttribute('data-ps', '0');
+    await expect.poll(() => active(el)?.textContent!.trim()).toBe('Age');
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    await expect.poll(() => menuItems(el)).toEqual(['Pin to the right', 'Unpin']);
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await el.updateComplete;
+    expect(el.columnPinning).toEqual({ age: false });
+    expect(headerCell(el, 'Age').hasAttribute('data-ps')).toBe(false);
+  });
+
+  test('the menu opens next to its button, in LTR and RTL', async () => {
+    for (const dir of ['ltr', 'rtl']) {
+      const el = await fixture<UiDataGrid<Person>>(
+        html`<div dir=${dir} style="padding: 40px">
+          <ui-data-grid label="People" reorderable></ui-data-grid>
+        </div>`,
+      ).then((d) => d.querySelector<UiDataGrid<Person>>('ui-data-grid')!);
+      Object.assign(el, { columns, rows: people });
+      await loaded(el, '.cm');
+      const button = root(el).querySelector<HTMLElement>('[data-c="1"] .cm')!;
+      await userEvent.click(button);
+      await expect.poll(() => menuPanel(el).matches(':popover-open')).toBe(true);
+      await frame();
+      const b = button.getBoundingClientRect();
+      const m = menuPanel(el).getBoundingClientRect();
+      expect(Math.abs(m.top - b.bottom)).toBeLessThan(8);
+      if (dir === 'ltr') expect(Math.abs(m.right - b.right)).toBeLessThan(2);
+      else expect(Math.abs(m.left - b.left)).toBeLessThan(2);
+      await userEvent.keyboard('{Escape}');
+    }
+  });
+
+  test('a resizable grid without reorderable offers Wider and Narrower in the menu', async () => {
+    const el = await grid({ resizable: true });
+    await loaded(el, '.cm');
+    await userEvent.click(page.getByRole('button', { name: 'Age column options' }));
+    await expect.poll(() => menuItems(el)).toEqual(['Wider', 'Narrower']);
+    await userEvent.click(page.getByRole('menuitem', { name: 'Wider' }));
+    expect(el.columnWidths).toEqual({ age: 166 });
+  });
+
+  test('cancelling ui-column-move keeps the columns; setting the order from code fires nothing', async () => {
+    const el = await grid({ reorderable: true });
+    await loaded(el, '.cm');
+    const spy = vi.fn((e: Event) => e.preventDefault());
+    el.addEventListener('ui-column-move', spy);
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowRight}{/Shift}{/Alt}');
+    await el.updateComplete;
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(headerNames(el)).toEqual(['Name', 'Age', 'Team']);
+    el.columnOrder = ['team'];
+    el.columnPinning = { age: 'end' };
+    await el.updateComplete;
+    expect(headerNames(el)).toEqual(['Team', 'Name', 'Age']);
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  test('without reorderable, Alt+Shift+arrows and Alt+ArrowDown do nothing', async () => {
+    const el = await grid();
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowRight}{/Shift}{ArrowDown}{/Alt}');
+    await el.updateComplete;
+    expect(el.columnOrder).toEqual([]);
+    expect(root(el).querySelector('.menu')).toBeNull();
   });
 });

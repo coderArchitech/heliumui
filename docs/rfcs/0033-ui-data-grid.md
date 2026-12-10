@@ -4,7 +4,7 @@ date: 2026-12-09
 tag: ui-data-grid
 class: UiDataGrid
 priority: P1
-task: P2-01, P2-02, P2-03, P2-04, P2-05, P2-06
+task: P2-01, P2-02, P2-03, P2-04, P2-05, P2-06, P2-07
 size-tier: grid
 ---
 
@@ -24,7 +24,8 @@ is in the branch.
 | P2-04 | Sorting (multi-sort) and single or multiple selection, with announcements | Done |
 | P2-05 | Filtering: a filter row loaded on demand (text, number and date ranges, set), with announcements | Done |
 | P2-06 | Column resize: `resizable`, `columnWidths`, drag handle (loaded on demand) and Alt+arrow keys | Done |
-| P2-07 to P2-10 | Reorder and pinning UI, editing, CSV export, server data source | Later wave |
+| P2-07 | Column reorder and pinning UI: `reorderable`, `columnOrder`, `columnPinning`, header drag, column menu, Alt+Shift+arrow keys | Done |
+| P2-08 to P2-10 | Editing, CSV export, server data source | Later wave |
 
 ## Problem and use cases
 
@@ -48,7 +49,11 @@ table for up to a few hundred rows; above that, or when cells need grid navigati
 | `resizable` | `resizable` | `boolean` | `false` | yes | Adds a resize handle to every header and the Alt+arrow keys (P2-06). |
 | `columnWidths` | – | `Record<string, number>` | `{}` | no | Widths set by the user in px, by column id; they win over `width` and are clamped to `minWidth`/`maxWidth` (P2-06). |
 
-`dataSource`, `features` and the other TDD §19 options arrive with their tasks (P2-07 to P2-10).
+| `reorderable` | `reorderable` | `boolean` | `false` | yes | Header drag, Alt+Shift+arrow keys and a column menu to move and pin columns (P2-07). |
+| `columnOrder` | – | `string[]` | `[]` | no | Column ids in display order as the user arranged them; ids not listed follow in `columns` order (P2-07). |
+| `columnPinning` | – | `Record<string, 'start' \| 'end' \| false>` | `{}` | no | Pinning set by the user; wins over `ColumnDef.pinned` (`false` unpins) (P2-07). |
+
+`dataSource`, `features` and the other TDD §19 options arrive with their tasks (P2-08 to P2-10).
 
 ## Events
 
@@ -59,6 +64,7 @@ table for up to a few hundred rows; above that, or when cells need grid navigati
 | `ui-selection-change` | The user selected or cleared rows (checkbox, Space, select all) | `{ selected }` | yes |
 | `ui-filter-change` | The user changed a filter in the filter row | `{ filters, column }` | yes |
 | `ui-column-resize` | The user resized a column (end of a drag, or each Alt+arrow press) | `{ column, width, columnWidths }` | yes |
+| `ui-column-move` | The user moved or pinned a column (header drag, Alt+Shift+arrow, column menu) | `{ column, columnOrder, columnPinning }` | yes |
 | `ui-row-activate` | The user pressed Enter on a data cell or double-clicked a row | `{ row, key, index }` | no |
 
 None fires when the matching property is set from code. Cancelling keeps the current state (the UI is put back).
@@ -103,6 +109,11 @@ first header cell.
 | Space | Toggle the row's selection (on a header: sort) |
 | Ctrl+A | Select every row (`multiple`) |
 | Alt+ArrowRight / Alt+ArrowLeft | On a header of a `resizable` grid: widen / narrow the column by 16 px (swapped in RTL) |
+| Alt+Shift+ArrowRight / Alt+Shift+ArrowLeft | On a header of a `reorderable` grid: move the column one place right / left within its pinned group (swapped in RTL) |
+| Alt+ArrowDown | On a header of a `reorderable` or `resizable` grid: open the column menu |
+
+In the column menu: ArrowDown / ArrowUp next / previous item (wrapping), Home / End first / last item, Enter or Space
+runs the item, Escape closes the menu (focus back to the header), Tab closes it and moves on.
 
 Moving to a row or column outside the view scrolls it clear of the sticky header and pinned columns (computed from cached
 sizes; no layout read), renders, then focuses with `preventScroll`. Keys typed into a text field inside a cell stay with
@@ -170,7 +181,7 @@ Rendering, as built (P2-02):
 
 ## Column resize (P2-06)
 
-- TDD §19 feature module: `data-grid/resize.ts` is imported when `resizable` is set (its own chunk). It follows one drag;
+- TDD §19 feature module: `data-grid/column-resize.ts` is imported when `resizable` is set (its own chunk). It follows one drag;
   the grid keeps the widths, the event and the keyboard.
 - Every data header gets an 8 px handle at its inline end (`aria-hidden`, `cursor: col-resize`). A drag captures the
   pointer, so its listeners live only while the button is down; the width follows the pointer (mirrored in RTL) and is
@@ -182,11 +193,36 @@ Rendering, as built (P2-02):
 - `columnWidths` is the model's `GridState.columnWidths`: the user's widths win over `ColumnDef.width`. Setting it from
   code fires nothing.
 
+## Column reorder and pinning (P2-07)
+
+- TDD §19 feature "Column reorder and pinning UI", in two modules imported on demand: `data-grid/column-reorder.ts` (header
+  drag, when `reorderable`) and `data-grid/column-menu.ts` (the column menu, when `reorderable` or `resizable`).
+- **Drag:** a press on a header becomes a drag after 5 px; the header then captures the pointer, the header under it
+  shows the edge the column goes to (`data-drop`), and the release moves the column to that header's place. The click
+  the release would cause (a sort) is swallowed; a press without movement still sorts. Columns move within their
+  pinned group (start, unpinned, end); header rectangles are read once, when the drag starts.
+- **Keyboard:** Alt+Shift+ArrowLeft/ArrowRight on a header moves the column one place within its group (visual
+  direction, swapped in RTL); focus stays on the column's header and the new position is announced.
+- **Column menu:** each header gets a 24 px menu button (`aria-haspopup="menu"`, not a tab stop; the header's control has
+  `aria-keyshortcuts="Alt+ArrowDown"`). One `popover="auto"` panel with `role="menu"` serves every column; the buttons
+  are its `popovertarget` (same shadow root), so the browser toggles it and light-dismisses it. Items, by state: Move
+  left, Move right (when there is room in the group), Pin to the left, Pin to the right, Unpin; plus Wider and
+  Narrower in a `resizable` grid, the single-pointer alternative to the resize drag (WCAG 2.5.7). "Left" and "right" are
+  visual and map to `start`/`end` by direction. The panel is placed with CSS anchor positioning, two physical insets per
+  direction (below the button, aligned with its inline end), and `@heliumui/core/position-fallback` where anchor
+  positioning is missing. Deviation: not `OverlayController`, which drives a host `open` property and `ui-open`/
+  `ui-close`; the grid's menu is internal state with no events, so it uses the Popover API directly and returns focus
+  to the header on Escape itself.
+- `columnOrder` and `columnPinning` are the model's `GridState` entries. Every change goes through a cancelable
+  `ui-column-move` `{ column, columnOrder, columnPinning }` (one event for moves and pins, since pinning moves the column
+  too); setting either property from code fires nothing.
+
 ## Built-in strings and formatting
 
 New keys in `@heliumui/core/localize`: `sortedAscending(column)`, `sortedDescending(column)`, `sortCleared` (P2-04);
 `filterColumn(column)` ("Filter Name"), `filterFrom`, `filterTo`, `filterAll`, `rowCount(count)` (P2-05);
-`columnResized(column, width)` ("Name, 180 pixels", P2-06). Reused:
+`columnResized(column, width)` ("Name, 180 pixels", P2-06); `columnOptions(column)`, `moveColumnLeft`, `moveColumnRight`,
+`pinColumnLeft`, `pinColumnRight`, `unpinColumn`, `widenColumn`, `narrowColumn`, `columnMoved(column, position)` (P2-07). Reused:
 `selectAllRows`, `selectRow(name)` (the row's first column text), `selectedCount(count)`. Cell text comes from `format`
 (the documented fast path).
 

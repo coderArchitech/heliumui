@@ -271,6 +271,48 @@ export const ResizableColumns: Story = {
   },
 };
 
+/**
+ * `reorderable`: drag a header within its pinned group, press Alt+Shift+ArrowLeft or
+ * Alt+Shift+ArrowRight on it, or open its column menu (the dots, or Alt+ArrowDown) to move it or
+ * pin it to an edge. `columnOrder` and `columnPinning` hold the result; `ui-column-move` reports
+ * each change. The play function ends with the menu open.
+ */
+export const ReorderableColumns: Story = {
+  render: () => html`
+    <ui-data-grid
+      label="Employees"
+      reorderable
+      resizable
+      style="max-inline-size: 48rem"
+      .columns=${columns}
+      .rows=${rows.slice(0, 1000)}
+    ></ui-data-grid>
+  `,
+  play: async ({ canvasElement }) => {
+    const grid = host(canvasElement);
+    const canvas = inGrid(canvasElement);
+    const onMove = fn();
+    grid.addEventListener('ui-column-move', onMove);
+    await canvas.findByRole('button', { name: 'Name column options' });
+    const name = canvas.getByRole('button', { name: 'Name' });
+    name.focus();
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowRight}{/Shift}{/Alt}');
+    await waitFor(() => expect(grid.columnOrder.slice(0, 2)).toEqual(['team', 'name']));
+    await expect(onMove).toHaveBeenCalledTimes(1);
+    // Pin Name to the left from its menu.
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    await userEvent.click(await canvas.findByRole('menuitem', { name: 'Pin to the left' }));
+    await waitFor(() => expect(grid.columnPinning).toEqual({ name: 'start' }));
+    await expect(onMove).toHaveBeenCalledTimes(2);
+    // Setting the order from code fires nothing.
+    grid.columnOrder = [];
+    await grid.updateComplete;
+    await expect(onMove).toHaveBeenCalledTimes(2);
+    await userEvent.click(canvas.getByRole('button', { name: 'Salary column options' }));
+    await expect(await canvas.findByRole('menu', { name: 'Salary column options' })).toBeVisible();
+  },
+};
+
 /** Columns pinned to the start and the end stay in view while the grid scrolls sideways. */
 export const PinnedColumns: Story = {
   render: () => html`

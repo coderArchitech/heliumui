@@ -824,7 +824,7 @@
         },
         {
           "name": "ui-data-grid",
-          "description": "A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so\n100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header\nstays in view, and row height follows the density tokens. Data comes from `columns` and\n`rows`.\n\n---\n\n\n### **Events:**\n - **ui-filter-change** - The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code.\n- **ui-sort-change** - The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.\n- **ui-selection-change** - The user selected or cleared rows (a row's control, Space, Ctrl+A or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.\n- **ui-row-activate** - The user pressed Enter on a data cell or double-clicked a row.\n- **ui-column-resize** - The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.\n- **ui-viewport-change** - The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.\n\n### **Methods:**\n - **scrollToIndex(index: _number_, align: _'start' | 'nearest'_): _void_** - Scrolls row `index` (in the sorted and filtered rows) into view.\n\n### **Slots:**\n - **label** - A visible label. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-data-grid-height** - Block size of the grid. Defaults to `24rem`. _(default: undefined)_\n- **--ui-data-grid-header-bg** - Header background. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-data-grid-row-selected-bg** - Background of selected rows. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-data-grid-row-selected-color** - Text colour of selected rows. Defaults to `--ui-color-selection-fg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **body** - The scroll container, the element with `role=\"grid\"`.\n- **header** - The header row group, sticky at the top.",
+          "description": "A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so\n100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header\nstays in view, and row height follows the density tokens. Data comes from `columns` and\n`rows`.\n\n---\n\n\n### **Events:**\n - **ui-filter-change** - The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code.\n- **ui-sort-change** - The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.\n- **ui-selection-change** - The user selected or cleared rows (a row's control, Space, Ctrl+A or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.\n- **ui-row-activate** - The user pressed Enter on a data cell or double-clicked a row.\n- **ui-column-resize** - The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.\n- **ui-column-move** - The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code.\n- **ui-viewport-change** - The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.\n\n### **Methods:**\n - **scrollToIndex(index: _number_, align: _'start' | 'nearest'_): _void_** - Scrolls row `index` (in the sorted and filtered rows) into view.\n\n### **Slots:**\n - **label** - A visible label. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-data-grid-height** - Block size of the grid. Defaults to `24rem`. _(default: undefined)_\n- **--ui-data-grid-header-bg** - Header background. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-data-grid-row-selected-bg** - Background of selected rows. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-data-grid-row-selected-color** - Text colour of selected rows. Defaults to `--ui-color-selection-fg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **body** - The scroll container, the element with `role=\"grid\"`.\n- **header** - The header row group, sticky at the top.",
           "doc-url": "",
           "attributes": [
             {
@@ -838,6 +838,14 @@
             {
               "name": "resizable",
               "description": "Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or\nAlt+ArrowRight on it.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "reorderable",
+              "description": "Lets the user move and pin columns: drag a header within its pinned group, press\nAlt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown).",
               "value": {
                 "type": "boolean",
                 "default": "false"
@@ -885,6 +893,11 @@
               "description": "The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code."
             },
             {
+              "name": "ui-column-move",
+              "type": "CustomEvent<DataGridColumnMoveDetail>",
+              "description": "The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code."
+            },
+            {
               "name": "ui-viewport-change",
               "type": "CustomEvent<DataGridViewportChangeDetail>",
               "description": "The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render."
@@ -930,7 +943,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@374: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@374: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@375: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@375: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -940,6 +953,21 @@
               {
                 "name": "columnWidths",
                 "description": "Column widths set by the user, in px by column id. They win over the columns' `width` and\nare clamped to `minWidth`/`maxWidth`. Keep it to restore a layout.",
+                "type": "{  }"
+              },
+              {
+                "name": "reorderable",
+                "description": "Lets the user move and pin columns: drag a header within its pinned group, press\nAlt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown).",
+                "type": "boolean"
+              },
+              {
+                "name": "columnOrder",
+                "description": "Column ids in display order, as the user arranged them. Columns not listed follow in `columns` order.",
+                "type": "string[]"
+              },
+              {
+                "name": "columnPinning",
+                "description": "Pinning set by the user, by column id: `start`, `end` or `false` (unpinned). Wins over the columns' `pinned`.",
                 "type": "{  }"
               }
             ],
@@ -968,6 +996,11 @@
                 "name": "ui-column-resize",
                 "type": "CustomEvent<DataGridColumnResizeDetail>",
                 "description": "The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code."
+              },
+              {
+                "name": "ui-column-move",
+                "type": "CustomEvent<DataGridColumnMoveDetail>",
+                "description": "The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code."
               },
               {
                 "name": "ui-viewport-change",

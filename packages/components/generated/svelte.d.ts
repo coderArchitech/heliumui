@@ -155,6 +155,9 @@ declare module 'svelte/elements' {
       /** Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
       Alt+ArrowRight on it. */
       resizable?: UiDataGrid['resizable'] | null;
+      /** Lets the user move and pin columns: drag a header within its pinned group, press
+      Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown). */
+      reorderable?: UiDataGrid['reorderable'] | null;
       /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
       selection?: UiDataGrid['selection'] | null;
       /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
@@ -176,6 +179,10 @@ declare module 'svelte/elements' {
       /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
       'onui-column-resize'?: (
         event: CustomEvent<DataGridColumnResizeDetail> & { currentTarget: UiDataGrid },
+      ) => void;
+      /** The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code. */
+      'onui-column-move'?: (
+        event: CustomEvent<DataGridColumnMoveDetail> & { currentTarget: UiDataGrid },
       ) => void;
       /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
       'onui-viewport-change'?: (

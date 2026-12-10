@@ -9,6 +9,7 @@ import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiCheckboxGroup as UiCheckboxGroupElement } from '@heliumui/ui/checkbox-group';
 import type {
   UiDataGrid as UiDataGridElement,
+  DataGridColumnMoveDetail,
   DataGridColumnResizeDetail,
   DataGridFilterChangeDetail,
   DataGridRowActivateDetail,
@@ -161,8 +162,14 @@ declare module 'vue' {
       | 'sort'
       | 'filters'
       | 'resizable'
-      | 'columnWidths',
+      | 'columnWidths'
+      | 'reorderable'
+      | 'columnOrder'
+      | 'columnPinning',
       {
+        'ui-column-move': CustomEvent<DataGridColumnMoveDetail> & {
+          currentTarget: UiDataGridElement;
+        };
         'ui-column-resize': CustomEvent<DataGridColumnResizeDetail> & {
           currentTarget: UiDataGridElement;
         };

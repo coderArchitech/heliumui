@@ -12,6 +12,7 @@ import {
   packageJsonFields,
   run,
   siblingImports,
+  lazyImports,
   sizeLimitEntries,
   splitRuntime,
   typeParserPlugin,
@@ -391,6 +392,38 @@ describe('generators', () => {
       const ignoreOf = (path: string) => entries.find((e) => e.path === path)!.ignore;
       expect(ignoreOf('pkg/dist/icon-button/define.js')).toContain('../icon/registry.js');
       expect(ignoreOf('pkg/dist/icon/define.js')).not.toContain('../icon/registry.js');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test('modules loaded on demand get their own entry and leave the component and all entries', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'codegen-lazy-'));
+    try {
+      mkdirSync(join(dir, 'src/grid'), { recursive: true });
+      writeFileSync(
+        join(dir, 'src/grid/grid.ts'),
+        "const f = () => import('./filtering.js');\nimport('./resize.js');\nimport('lit');\n",
+      );
+      const lazy = lazyImports(dir, ['src/grid/grid.ts']);
+      expect([...lazy]).toEqual([['grid', new Set(['./filtering.js', './resize.js'])]]);
+      const entries = sizeLimitEntries(
+        [{ tag: 'ui-grid', dir: 'grid', declaration: { size: 'grid' } } as never],
+        'pkg',
+        { lazy: '2 kB' },
+        undefined,
+        new Map(),
+        lazy,
+      );
+      const byPath = (path: string) => entries.find((e) => e.path === path)!;
+      expect(byPath('pkg/dist/grid/define.js').ignore).toEqual(
+        expect.arrayContaining(['./filtering.js', './resize.js']),
+      );
+      expect(byPath('pkg/dist/grid/filtering.js')).toMatchObject({
+        name: 'ui-grid filtering (loaded on demand)',
+        limit: '2 kB',
+      });
+      expect(byPath('pkg/generated/size/all.js').ignore).toEqual(['./filtering.js', './resize.js']);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

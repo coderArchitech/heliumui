@@ -29,6 +29,7 @@ import type {
   DataGridSelectionChangeDetail,
   DataGridRowActivateDetail,
   DataGridColumnResizeDetail,
+  DataGridColumnMoveDetail,
   DataGridViewportChangeDetail,
 } from '../dist/data-grid/data-grid.js';
 import type { UiDetails } from '../dist/details/details.js';
@@ -449,6 +450,9 @@ export type UiDataGridProps = {
   /** Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
 Alt+ArrowRight on it. */
   resizable?: UiDataGrid['resizable'] | undefined;
+  /** Lets the user move and pin columns: drag a header within its pinned group, press
+Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown). */
+  reorderable?: UiDataGrid['reorderable'] | undefined;
   /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
   selection?: UiDataGrid['selection'] | undefined;
   /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. */
@@ -468,6 +472,10 @@ A column with `filter` gets a control in the filter row below the header. */
   /** Column widths set by the user, in px by column id. They win over the columns' `width` and
 are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. */
   columnWidths?: UiDataGrid['columnWidths'] | undefined;
+  /** Column ids in display order, as the user arranged them. Columns not listed follow in `columns` order. */
+  columnOrder?: UiDataGrid['columnOrder'] | undefined;
+  /** Pinning set by the user, by column id: `start`, `end` or `false` (unpinned). Wins over the columns' `pinned`. */
+  columnPinning?: UiDataGrid['columnPinning'] | undefined;
 
   /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
   'onui-filter-change'?: ((e: CustomEvent<DataGridFilterChangeDetail>) => void) | undefined;
@@ -479,6 +487,8 @@ are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. */
   'onui-row-activate'?: ((e: CustomEvent<DataGridRowActivateDetail>) => void) | undefined;
   /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
   'onui-column-resize'?: ((e: CustomEvent<DataGridColumnResizeDetail>) => void) | undefined;
+  /** The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code. */
+  'onui-column-move'?: ((e: CustomEvent<DataGridColumnMoveDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
   'onui-viewport-change'?: ((e: CustomEvent<DataGridViewportChangeDetail>) => void) | undefined;
 };
@@ -489,6 +499,9 @@ export type UiDataGridSolidJsProps = {
   /** Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
 Alt+ArrowRight on it. */
   'prop:resizable'?: UiDataGrid['resizable'] | undefined;
+  /** Lets the user move and pin columns: drag a header within its pinned group, press
+Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown). */
+  'prop:reorderable'?: UiDataGrid['reorderable'] | undefined;
   /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
   'prop:selection'?: UiDataGrid['selection'] | undefined;
   /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. */
@@ -508,6 +521,10 @@ A column with `filter` gets a control in the filter row below the header. */
   /** Column widths set by the user, in px by column id. They win over the columns' `width` and
 are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. */
   'prop:columnWidths'?: UiDataGrid['columnWidths'] | undefined;
+  /** Column ids in display order, as the user arranged them. Columns not listed follow in `columns` order. */
+  'prop:columnOrder'?: UiDataGrid['columnOrder'] | undefined;
+  /** Pinning set by the user, by column id: `start`, `end` or `false` (unpinned). Wins over the columns' `pinned`. */
+  'prop:columnPinning'?: UiDataGrid['columnPinning'] | undefined;
   /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
   'on:ui-filter-change'?: ((e: CustomEvent<DataGridFilterChangeDetail>) => void) | undefined;
   /** The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code. */
@@ -518,6 +535,8 @@ are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. */
   'on:ui-row-activate'?: ((e: CustomEvent<DataGridRowActivateDetail>) => void) | undefined;
   /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
   'on:ui-column-resize'?: ((e: CustomEvent<DataGridColumnResizeDetail>) => void) | undefined;
+  /** The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code. */
+  'on:ui-column-move'?: ((e: CustomEvent<DataGridColumnMoveDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
   'on:ui-viewport-change'?: ((e: CustomEvent<DataGridViewportChangeDetail>) => void) | undefined;
 
@@ -2158,6 +2177,8 @@ export type CustomElements = {
    * - `label`: Accessible name of the grid, not shown. The `label` slot shows a visible one instead.
    * - `resizable`: Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
    * Alt+ArrowRight on it.
+   * - `reorderable`: Lets the user move and pin columns: drag a header within its pinned group, press
+   * Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown).
    * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
    * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. (property only)
    * - `rows`: The data, one object per row. (property only)
@@ -2169,6 +2190,8 @@ export type CustomElements = {
    * A column with `filter` gets a control in the filter row below the header. (property only)
    * - `columnWidths`: Column widths set by the user, in px by column id. They win over the columns' `width` and
    * are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. (property only)
+   * - `columnOrder`: Column ids in display order, as the user arranged them. Columns not listed follow in `columns` order. (property only)
+   * - `columnPinning`: Pinning set by the user, by column id: `start`, `end` or `false` (unpinned). Wins over the columns' `pinned`. (property only)
    *
    * ## Events
    *
@@ -2179,6 +2202,7 @@ export type CustomElements = {
    * - `ui-selection-change`: The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
    * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
    * - `ui-column-resize`: The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.
+   * - `ui-column-move`: The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code.
    * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
    *
    * ## Slots
@@ -4213,6 +4237,8 @@ export type CustomElementsSolidJs = {
    * - `label`: Accessible name of the grid, not shown. The `label` slot shows a visible one instead.
    * - `resizable`: Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
    * Alt+ArrowRight on it.
+   * - `reorderable`: Lets the user move and pin columns: drag a header within its pinned group, press
+   * Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown).
    * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
    * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. (property only)
    * - `rows`: The data, one object per row. (property only)
@@ -4224,6 +4250,8 @@ export type CustomElementsSolidJs = {
    * A column with `filter` gets a control in the filter row below the header. (property only)
    * - `columnWidths`: Column widths set by the user, in px by column id. They win over the columns' `width` and
    * are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. (property only)
+   * - `columnOrder`: Column ids in display order, as the user arranged them. Columns not listed follow in `columns` order. (property only)
+   * - `columnPinning`: Pinning set by the user, by column id: `start`, `end` or `false` (unpinned). Wins over the columns' `pinned`. (property only)
    *
    * ## Events
    *
@@ -4234,6 +4262,7 @@ export type CustomElementsSolidJs = {
    * - `ui-selection-change`: The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
    * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
    * - `ui-column-resize`: The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.
+   * - `ui-column-move`: The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code.
    * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
    *
    * ## Slots

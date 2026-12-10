@@ -3,6 +3,7 @@ import { Directive, ElementRef, EventEmitter, NgZone, Output, inject } from '@an
 import '@heliumui/ui/data-grid';
 import type {
   UiDataGrid as UiDataGridElement,
+  DataGridColumnMoveDetail,
   DataGridColumnResizeDetail,
   DataGridFilterChangeDetail,
   DataGridRowActivateDetail,
@@ -25,6 +26,9 @@ const inputs = [
   'filters',
   'resizable',
   'columnWidths',
+  'reorderable',
+  'columnOrder',
+  'columnPinning',
 ];
 
 /** A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header stays in view, and row height follows the density tokens. Data comes from `columns` and `rows`. Proxy for `<ui-data-grid>`: inputs set the element's properties. */
@@ -35,6 +39,9 @@ const inputs = [
 })
 export class UiDataGridComponent {
   protected readonly el = inject<ElementRef<UiDataGridElement>>(ElementRef).nativeElement;
+
+  /** The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code. */
+  @Output() readonly uiColumnMove = new EventEmitter<CustomEvent<DataGridColumnMoveDetail>>();
 
   /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
   @Output() readonly uiColumnResize = new EventEmitter<CustomEvent<DataGridColumnResizeDetail>>();
@@ -60,6 +67,9 @@ export class UiDataGridComponent {
 
   constructor() {
     const zone = inject(NgZone);
+    this.el.addEventListener('ui-column-move', (event) =>
+      zone.run(() => this.uiColumnMove.emit(event as CustomEvent<DataGridColumnMoveDetail>)),
+    );
     this.el.addEventListener('ui-column-resize', (event) =>
       zone.run(() => this.uiColumnResize.emit(event as CustomEvent<DataGridColumnResizeDetail>)),
     );
@@ -100,7 +110,9 @@ export interface UiDataGridComponent extends ProxyInputs<
   | 'selected'
   | 'sort'
   | 'filters'
-  | 'columnWidths',
-  'resizable',
+  | 'columnWidths'
+  | 'columnOrder'
+  | 'columnPinning',
+  'resizable' | 'reorderable',
   never
 > {}
