@@ -4,7 +4,7 @@ date: 2026-12-09
 tag: ui-data-grid
 class: UiDataGrid
 priority: P1
-task: P2-01, P2-02, P2-03, P2-04, P2-05, P2-06, P2-07, P2-08
+task: P2-01, P2-02, P2-03, P2-04, P2-05, P2-06, P2-07, P2-08, P2-09
 size-tier: grid
 ---
 
@@ -26,7 +26,8 @@ is in the branch.
 | P2-06 | Column resize: `resizable`, `columnWidths`, drag handle (loaded on demand) and Alt+arrow keys | Done |
 | P2-07 | Column reorder and pinning UI: `reorderable`, `columnOrder`, `columnPinning`, header drag, column menu, Alt+Shift+arrow keys | Done |
 | P2-08 | Inline editing: `editable` columns, editor loaded on demand, cancelable `ui-cell-edit-commit` | Done |
-| P2-09, P2-10 | CSV export, server data source | Later wave |
+| P2-09 | CSV export: `exportCsv(options)`, CSV code loaded on the first call, optional download | Done |
+| P2-10 | Server data source | Later wave |
 
 ## Problem and use cases
 
@@ -54,7 +55,7 @@ table for up to a few hundred rows; above that, or when cells need grid navigati
 | `columnOrder` | – | `string[]` | `[]` | no | Column ids in display order as the user arranged them; ids not listed follow in `columns` order (P2-07). |
 | `columnPinning` | – | `Record<string, 'start' \| 'end' \| false>` | `{}` | no | Pinning set by the user; wins over `ColumnDef.pinned` (`false` unpins) (P2-07). |
 
-`dataSource`, `features` and the other TDD §19 options arrive with their tasks (P2-09, P2-10).
+`dataSource`, `features` and the other TDD §19 options arrive with their tasks (P2-10).
 
 ## Events
 
@@ -91,6 +92,11 @@ Row height follows the density token `--ui-row-height` (measured, so density cha
 ## Methods
 
 `scrollToIndex(index, align = 'nearest')`: scrolls a row (index in the sorted and filtered rows) into view.
+
+`exportCsv(options?)`: `Promise<string>`, the data as CSV (P2-09). Options (`DataGridCsvOptions`): `columns`
+(`visible` in display order, default, or `all` in definition order), `rows` (`all` rows in the result, default; `page`;
+`selected`), `delimiter` (`,`), `header` (`true`), `bom` (`false`), `formatters` (by column id), `useColumnFormat`
+(`true`), `formulaGuard` (`true`), `filename` (also download).
 
 ## Keyboard map
 
@@ -237,6 +243,19 @@ Rendering, as built (P2-02):
   pipeline runs again, so sorting and filters apply to the new value. A column with only an `accessor` is not written:
   the app stores the value and passes new `rows`. Cancelling keeps the old value (validation). No event fires for an
   unchanged value, for Escape, or when `rows` is set from code.
+
+## CSV export (P2-09)
+
+- TDD §19: "CSV export, loaded when `exportCsv()` is called". The method imports `data-grid/model/csv.js` (written and
+  Node-tested in P2-01) on its first call, so a grid that never exports never loads it.
+- It serialises the model, not the DOM: every row in the result across pages (virtualised rows included), the visible
+  columns in display order (pinning and `columnOrder` applied; the selection column is not data), the header from
+  `header`, cells through the column's `format` unless `useColumnFormat: false`, or a per-column formatter.
+- RFC 4180 output (CRLF, quoting of fields with the delimiter, quotes or line breaks). Formula guard (OWASP CSV
+  injection): text starting with `=`, `+`, `-`, `@`, tab or CR gets a `'` prefix; plain numbers such as `-12.5` stay
+  numeric.
+- `filename` also downloads it: a `text/csv;charset=utf-8` Blob URL on a temporary `<a download>`, revoked after the
+  click. `bom: true` helps Excel read UTF-8. No event fires.
 
 ## Built-in strings and formatting
 

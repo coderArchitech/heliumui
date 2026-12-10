@@ -1478,6 +1478,8 @@ As built (P2-07, RFC-0033): reorder and pinning are two on-demand modules, `data
 
 As built (P2-08, RFC-0033): inline editing is `data-grid/editing.ts`, imported when a column is `editable`. Enter, F2 or a double click on an editable cell opens a native input (number or text, by the value's type); Enter commits, Escape cancels, focus leaving commits. `ui-cell-edit-commit` (`{ row, key, column, index, value, oldValue }`) fires only for a changed value; unless cancelled the grid writes `row[field ?? id]` (not for accessor-only columns) and re-runs the client pipeline. In editable columns Enter and the double click edit rather than fire `ui-row-activate`; cells that cannot be edited carry `aria-readonly`.
 
+As built (P2-09, RFC-0033): `exportCsv(options?)` is a grid method returning `Promise<string>`; it imports the model's `csv.js` on the first call and serialises the model's result (all rows across pages, the visible columns in display order, `format` applied, RFC 4180, formula guard on). `filename` also downloads the file through a Blob URL. Codegen's lazy-module size entries also cover `import()` of a subdirectory module (`./model/csv.js`).
+
 **Framework cell renderers:** `renderCell(cellEl, row)` lets adapters mount framework components into cells. The React adapter uses `createRoot` with a pooled root per recycled cell, the Angular adapter uses `ViewContainerRef.createEmbeddedView` with a template, and Vue uses `render()`. Each returns a cleanup that runs when the slot is recycled. Plain `format` is preferred for speed and is the documented default.
 
 **Selection in server mode:** stored as `{ mode: 'some', keys }` or `{ mode: 'all', except }`, so "select all 2 million rows" needs no row data.

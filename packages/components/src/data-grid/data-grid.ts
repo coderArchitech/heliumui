@@ -10,6 +10,7 @@ import styles from './data-grid.styles.js';
 // Types only: feature modules are imported on demand.
 import type * as ColumnMenu from './column-menu.js';
 import type * as Editing from './editing.js';
+import type { GridCsvOptions } from './model/csv.js';
 import type * as Filtering from './filtering.js';
 import type * as Reorder from './column-reorder.js';
 import type * as Resize from './column-resize.js';
@@ -43,6 +44,17 @@ export type {
   SortModel,
   TextFilter,
 } from './model/types.js';
+
+export type { CsvFormatter } from './model/csv.js';
+
+/**
+ * Options of `exportCsv()`: which columns and rows, the delimiter, the header, a byte order
+ * mark, per-column formatters and the formula guard, plus `filename` to download the file.
+ */
+export interface DataGridCsvOptions<Row = DataGridRow> extends GridCsvOptions<Row> {
+  /** Also download the CSV as a file with this name. */
+  filename?: string;
+}
 
 /** A row of data: any object. */
 export type DataGridRow = Record<string, unknown>;
@@ -424,6 +436,28 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   /** Scrolls row `index` (in the sorted and filtered rows) into view. */
   scrollToIndex(index: number, align: 'start' | 'nearest' = 'nearest'): void {
     this.#virtual.scrollToIndex(index, align);
+  }
+
+  /**
+   * The grid's data as CSV (RFC 4180): by default every row in the result (sorted and filtered)
+   * and the visible columns in display order, with a header row. Cells use the column's
+   * `format`, and text that a spreadsheet would run as a formula is prefixed with `'`. The CSV
+   * code loads on the first call. With `filename`, the file is also downloaded.
+   *
+   * @param options - `columns` (`visible` or `all`), `rows` (`all`, `page` or `selected`),
+   *   `delimiter`, `header`, `bom`, `formatters`, `useColumnFormat`, `formulaGuard`, `filename`.
+   */
+  async exportCsv(options: DataGridCsvOptions<Row> = {}): Promise<string> {
+    const { exportCsv } = await import('./model/csv.js');
+    const csv = exportCsv(this.#model, options);
+    if (options.filename) {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      link.download = options.filename;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href));
+    }
+    return csv;
   }
 
   /**

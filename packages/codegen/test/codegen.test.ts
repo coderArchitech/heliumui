@@ -403,10 +403,12 @@ describe('generators', () => {
       mkdirSync(join(dir, 'src/grid'), { recursive: true });
       writeFileSync(
         join(dir, 'src/grid/grid.ts'),
-        "const f = () => import('./filtering.js');\nimport('./resize.js');\nimport('lit');\n",
+        "const f = () => import('./filtering.js');\nimport('./resize.js');\nimport('./model/csv.js');\nimport('lit');\n",
       );
       const lazy = lazyImports(dir, ['src/grid/grid.ts']);
-      expect([...lazy]).toEqual([['grid', new Set(['./filtering.js', './resize.js'])]]);
+      expect([...lazy]).toEqual([
+        ['grid', new Set(['./filtering.js', './resize.js', './model/csv.js'])],
+      ]);
       const entries = sizeLimitEntries(
         [{ tag: 'ui-grid', dir: 'grid', declaration: { size: 'grid' } } as never],
         'pkg',
@@ -423,7 +425,14 @@ describe('generators', () => {
         name: 'ui-grid filtering (loaded on demand)',
         limit: '2 kB',
       });
-      expect(byPath('pkg/generated/size/all.js').ignore).toEqual(['./filtering.js', './resize.js']);
+      expect(byPath('pkg/dist/grid/model/csv.js').name).toBe(
+        'ui-grid model/csv (loaded on demand)',
+      );
+      expect(byPath('pkg/generated/size/all.js').ignore).toEqual([
+        './filtering.js',
+        './model/csv.js',
+        './resize.js',
+      ]);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

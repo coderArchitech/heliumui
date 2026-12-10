@@ -3177,6 +3177,26 @@
               "description": "Scrolls row `index` (in the sorted and filtered rows) into view."
             },
             {
+              "kind": "method",
+              "name": "exportCsv",
+              "return": {
+                "type": {
+                  "text": "Promise<string>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "default": "{}",
+                  "type": {
+                    "text": "DataGridCsvOptions<Row>"
+                  },
+                  "description": "`columns` (`visible` or `all`), `rows` (`all`, `page` or `selected`),\n`delimiter`, `header`, `bom`, `formatters`, `useColumnFormat`, `formulaGuard`, `filename`."
+                }
+              ],
+              "description": "The grid's data as CSV (RFC 4180): by default every row in the result (sorted and filtered)\nand the visible columns in display order, with a header row. Cells use the column's\n`format`, and text that a spreadsheet would run as a formula is prefixed with `'`. The CSV\ncode loads on the first call. With `filename`, the file is also downloaded."
+            },
+            {
               "kind": "field",
               "name": "#onScroll",
               "privacy": "private",
@@ -4267,6 +4287,14 @@
           "declaration": {
             "name": "TextFilter",
             "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CsvFormatter",
+          "declaration": {
+            "name": "CsvFormatter",
+            "module": "model/csv.js"
           }
         },
         {

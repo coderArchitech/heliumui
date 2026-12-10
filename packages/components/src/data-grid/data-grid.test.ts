@@ -1222,3 +1222,49 @@ describe('ui-data-grid inline editing', () => {
     expect(spy).not.toHaveBeenCalled();
   });
 });
+
+describe('ui-data-grid CSV export', () => {
+  test('exportCsv() gives the sorted and filtered rows and the visible columns in display order', async () => {
+    const el = await grid({
+      selection: 'multiple',
+      sort: [{ id: 'age', direction: 'desc' }],
+      filters: [{ id: 'team', type: 'set', values: ['core', 'data'] }],
+      columnOrder: ['team'],
+    });
+    const csv = await el.exportCsv();
+    // `format` is used; the selection column is not data.
+    expect(csv).toBe('Team,Name,Age\r\ndata,Alan,41 y\r\ncore,Ada,36 y\r\n');
+  });
+
+  test('options: selected rows, every column, a delimiter, formatters and the formula guard', async () => {
+    const el = await grid({
+      selection: 'multiple',
+      selected: ['b'],
+      rows: [...people, { id: 'd', name: '=SUM(A1)', age: -3, team: 'web' }],
+    });
+    expect(await el.exportCsv({ rows: 'selected', header: false })).toBe('Grace,25 y,web\r\n');
+    const all = await el.exportCsv({
+      delimiter: ';',
+      useColumnFormat: false,
+      formatters: { team: (v) => String(v).toUpperCase() },
+    });
+    expect(all.split('\r\n').at(-2)).toBe("'=SUM(A1);-3;WEB");
+  });
+
+  test('filename downloads the CSV; exporting fires no event', async () => {
+    const el = await grid();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const url = vi.spyOn(URL, 'createObjectURL');
+    const events = vi.fn();
+    for (const type of ['ui-sort-change', 'ui-filter-change', 'ui-selection-change'])
+      el.addEventListener(type, events);
+    await el.exportCsv({ filename: 'people.csv' });
+    expect(click).toHaveBeenCalledTimes(1);
+    const link = click.mock.contexts[0] as HTMLAnchorElement;
+    expect(link.download).toBe('people.csv');
+    const blob = url.mock.calls[0]![0] as Blob;
+    expect(blob.type).toBe('text/csv;charset=utf-8');
+    expect(await blob.text()).toContain('Name,Age,Team');
+    expect(events).not.toHaveBeenCalled();
+  });
+});

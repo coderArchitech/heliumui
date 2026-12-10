@@ -22,6 +22,7 @@ import type {
   SortItem,
   SortModel,
   TextFilter,
+  CsvFormatter,
   dataGridKeyboard,
   UiDataGrid,
   DataGridFilterChangeDetail,
@@ -2222,6 +2223,10 @@ export type CustomElements = {
    * Methods that can be called to access component functionality.
    *
    * - `scrollToIndex(index: number, align: 'start' | 'nearest' = 'nearest') => void`: Scrolls row `index` (in the sorted and filtered rows) into view.
+   * - `exportCsv(options: DataGridCsvOptions<Row> = {}) => Promise<string>`: The grid's data as CSV (RFC 4180): by default every row in the result (sorted and filtered)
+   * and the visible columns in display order, with a header row. Cells use the column's
+   * `format`, and text that a spreadsheet would run as a formula is prefixed with `'`. The CSV
+   * code loads on the first call. With `filename`, the file is also downloaded.
    *
    * ## CSS Custom Properties
    *
@@ -4283,6 +4288,10 @@ export type CustomElementsSolidJs = {
    * Methods that can be called to access component functionality.
    *
    * - `scrollToIndex(index: number, align: 'start' | 'nearest' = 'nearest') => void`: Scrolls row `index` (in the sorted and filtered rows) into view.
+   * - `exportCsv(options: DataGridCsvOptions<Row> = {}) => Promise<string>`: The grid's data as CSV (RFC 4180): by default every row in the result (sorted and filtered)
+   * and the visible columns in display order, with a header row. Cells use the column's
+   * `format`, and text that a spreadsheet would run as a formula is prefixed with `'`. The CSV
+   * code loads on the first call. With `filename`, the file is also downloaded.
    *
    * ## CSS Custom Properties
    *

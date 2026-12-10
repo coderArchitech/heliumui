@@ -6,6 +6,7 @@ import { html } from 'lit';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import './define.js';
+import '../button/define.js';
 import type { ColumnDef, UiDataGrid } from './data-grid.js';
 
 const { args, argTypes } = getStorybookHelpers('ui-data-grid');
@@ -359,6 +360,53 @@ export const InlineEditing: Story = {
     await expect(grid.rows[0]!.salary).not.toBe(999_999);
     await userEvent.keyboard('{ArrowRight}{ArrowRight}{Enter}');
     await waitFor(() => expect(canvas.getByRole('textbox', { name: 'City' })).toBe(focused()));
+  },
+};
+
+/**
+ * `exportCsv()` returns the sorted and filtered rows as CSV (the visible columns, with `format`);
+ * `exportCsv({ filename })` also downloads it. The CSV code loads on the first call.
+ */
+export const CsvExport: Story = {
+  render: () => {
+    const preview = async (e: Event) => {
+      const root = (e.target as HTMLElement).closest('div')!;
+      const grid = root.querySelector<UiDataGrid<Employee>>('ui-data-grid')!;
+      root.querySelector('output')!.textContent = await grid.exportCsv({ rows: 'selected' });
+    };
+    return html`
+      <div style="display: grid; gap: var(--ui-space-3)">
+        <ui-data-grid
+          label="Employees"
+          selection="multiple"
+          style="--ui-data-grid-height: 16rem"
+          .columns=${columns}
+          .rows=${rows.slice(0, 50)}
+          .selected=${['e1', 'e2']}
+          .sort=${[{ id: 'salary', direction: 'desc' }]}
+        ></ui-data-grid>
+        <span>
+          <ui-button @click=${preview}>Preview selected rows as CSV</ui-button>
+          <ui-button
+            variant="secondary"
+            @click=${(e: Event) =>
+              (e.target as HTMLElement)
+                .closest('div')!
+                .querySelector<UiDataGrid<Employee>>('ui-data-grid')!
+                .exportCsv({ filename: 'employees.csv', bom: true })}
+            >Download CSV</ui-button
+          >
+        </span>
+        <output style="white-space: pre; font: var(--ui-font-code-md)"></output>
+      </div>
+    `;
+  },
+  play: async ({ canvasElement }) => {
+    await waitFor(() => expect(dataRows(canvasElement).length).toBeGreaterThan(0));
+    await userEvent.click(canvasElement.querySelector('ui-button')!);
+    const output = canvasElement.querySelector('output')!;
+    await waitFor(() => expect(output.textContent).toContain('Name,Team,Role,Salary'));
+    await expect(output.textContent!.trim().split('\n')).toHaveLength(3);
   },
 };
 

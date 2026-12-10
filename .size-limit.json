@@ -132,7 +132,8 @@
       "./column-reorder.js",
       "./column-resize.js",
       "./editing.js",
-      "./filtering.js"
+      "./filtering.js",
+      "./model/csv.js"
     ],
     "limit": "20 kB"
   },
@@ -163,6 +164,12 @@
   {
     "name": "ui-data-grid filtering (loaded on demand)",
     "path": "packages/components/dist/data-grid/filtering.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "ui-data-grid model/csv (loaded on demand)",
+    "path": "packages/components/dist/data-grid/model/csv.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "3 kB"
   },
@@ -365,7 +372,8 @@
       "./column-reorder.js",
       "./column-resize.js",
       "./editing.js",
-      "./filtering.js"
+      "./filtering.js",
+      "./model/csv.js"
     ],
     "limit": "45 kB"
   },

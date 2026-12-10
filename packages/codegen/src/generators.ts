@@ -283,8 +283,8 @@ export function siblingImports(
   return found;
 }
 
-/** `import('./filtering.js')`: a module of the same directory, loaded on demand. */
-const LAZY_IMPORT = /\bimport\(\s*['"](\.\/[\w.-]+\.js)['"]\s*\)/g;
+/** `import('./filtering.js')`: a module of the same directory (or below it), loaded on demand. */
+const LAZY_IMPORT = /\bimport\(\s*['"](\.\/[\w./-]+\.js)['"]\s*\)/g;
 
 /**
  * Per component directory, the modules of that directory it imports on demand with `import()`
