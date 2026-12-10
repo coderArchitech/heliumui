@@ -82,6 +82,14 @@
       "types": "./dist/checkbox-group/checkbox-group.d.ts",
       "default": "./dist/checkbox-group/checkbox-group.js"
     },
+    "./combobox": {
+      "types": "./dist/combobox/define.d.ts",
+      "default": "./dist/combobox/define.js"
+    },
+    "./combobox/class": {
+      "types": "./dist/combobox/combobox.d.ts",
+      "default": "./dist/combobox/combobox.js"
+    },
     "./data-grid": {
       "types": "./dist/data-grid/define.d.ts",
       "default": "./dist/data-grid/define.js"

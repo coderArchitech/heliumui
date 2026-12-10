@@ -212,7 +212,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| P2-15 | `ui-combobox` (data-driven `options`, async search, virtualised) | §20 | P1-31, P0-11 | TODO | Critical path |
+| P2-15 | `ui-combobox` (data-driven `options`, async search, virtualised) | §20 | P1-31, P0-11 | IN-PROGRESS | Critical path. Branch `feat/phase2-wave4` |
 | P2-16 | `ui-multi-select` | §20 | P2-15 | TODO | |
 | P2-17 | `ui-number-input` | §10 | P0-28 | TODO | |
 | P2-18 | `ui-file-upload` | §10 | P0-28, P0-32 | TODO | |

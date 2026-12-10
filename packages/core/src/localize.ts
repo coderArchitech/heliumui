@@ -34,6 +34,8 @@ export interface Translation {
   itemRange: (start: string, end: string, total: string) => string;
   loading: string;
   nextMonth: string;
+  /** Shown in an open list that has no matching options (`ui-combobox`, `ui-multi-select`). */
+  noResults: string;
   nextPage: string;
   opensInNewTab: string;
   /** Accessible name of the preset ranges next to the calendar (`ui-date-range-picker`). */
@@ -108,6 +110,7 @@ export const en: Translation = {
   itemRange: (start, end, total) => `${start}–${end} of ${total}`,
   loading: 'Loading',
   nextMonth: 'Next month',
+  noResults: 'No results',
   nextPage: 'Next page',
   opensInNewTab: 'opens in a new tab',
   presets: 'Presets',

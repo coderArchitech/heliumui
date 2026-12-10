@@ -132,6 +132,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-combobox (incremental, complex)",
+    "path": "packages/components/dist/combobox/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "8 kB"
+  },
+  {
     "name": "ui-data-grid (incremental, grid)",
     "path": "packages/components/dist/data-grid/define.js",
     "ignore": [

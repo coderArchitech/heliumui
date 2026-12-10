@@ -9,6 +9,7 @@ import type { UiCalendar } from '../dist/calendar/calendar.js';
 import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiCheckboxGroup } from '../dist/checkbox-group/checkbox-group.js';
+import type { UiCombobox } from '../dist/combobox/combobox.js';
 import type { UiDataGrid } from '../dist/data-grid/data-grid.js';
 import type { UiDatePicker } from '../dist/date-picker/date-picker.js';
 import type { UiDateRangePicker } from '../dist/date-range-picker/date-range-picker.js';
@@ -171,6 +172,42 @@ declare module 'svelte/elements' {
       oninput?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
       /** Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code. */
       onchange?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
+    };
+    'ui-combobox': HTMLAttributes<UiCombobox> & {
+      /** Accepts typed text that matches no option as the value. Without it, the value is always an
+      option's value, and leaving the field restores the picked option's label. */
+      'free-text'?: UiCombobox['freeText'] | null;
+      /** Visible label. Every combobox needs one, from this attribute or the `label` slot. */
+      label?: UiCombobox['label'] | null;
+      /** Help text under the field. The `hint` slot takes rich content. */
+      hint?: UiCombobox['hint'] | null;
+      /** Text shown while the field is empty. Not a substitute for a label. */
+      placeholder?: UiCombobox['placeholder'] | null;
+      /** Control size. */
+      size?: UiCombobox['size'] | null;
+      /** Whether the list is open. Setting it from code opens or closes the list without moving
+      focus or firing `ui-open`/`ui-close`. */
+      open?: UiCombobox['open'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiCombobox['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiCombobox['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiCombobox['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiCombobox['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiCombobox['readonly'] | null;
+      /** Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiCombobox }) => void;
+      /** Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiCombobox }) => void;
+      /** The user opened the list (typing, the arrow keys or a click). */
+      'onui-open'?: (event: Event & { currentTarget: UiCombobox }) => void;
+      /** The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. */
+      'onui-close'?: (event: Event & { currentTarget: UiCombobox }) => void;
+      /**  */
+      ontype?: (event: Event & { currentTarget: UiCombobox }) => void;
     };
     'ui-data-grid': HTMLAttributes<UiDataGrid> & {
       /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */

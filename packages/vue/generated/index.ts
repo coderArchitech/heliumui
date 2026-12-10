@@ -8,6 +8,7 @@ import type { UiCalendar as UiCalendarElement, CalendarChangeDetail } from '@hel
 import type { UiCard as UiCardElement } from '@heliumui/ui/card';
 import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiCheckboxGroup as UiCheckboxGroupElement } from '@heliumui/ui/checkbox-group';
+import type { UiCombobox as UiComboboxElement } from '@heliumui/ui/combobox';
 import type {
   UiDataGrid as UiDataGridElement,
   DataGridCellEditCommitDetail,
@@ -64,6 +65,7 @@ import type { UiVirtualList as UiVirtualListElement } from '@heliumui/ui/virtual
 import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/visually-hidden';
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiCheckboxGroup } from './UiCheckboxGroup.js';
+import { UiCombobox } from './UiCombobox.js';
 import { UiDatePicker } from './UiDatePicker.js';
 import { UiDateRangePicker } from './UiDateRangePicker.js';
 import { UiInput } from './UiInput.js';
@@ -74,6 +76,7 @@ import { UiTextarea } from './UiTextarea.js';
 
 export { UiCheckbox };
 export { UiCheckboxGroup };
+export { UiCombobox };
 export { UiDatePicker };
 export { UiDateRangePicker };
 export { UiInput };
@@ -88,6 +91,8 @@ declare module 'vue' {
     UiCheckbox: typeof UiCheckbox;
     /** `v-model` wrapper for `<ui-checkbox-group>`. */
     UiCheckboxGroup: typeof UiCheckboxGroup;
+    /** `v-model` wrapper for `<ui-combobox>`. */
+    UiCombobox: typeof UiCombobox;
     /** `v-model` wrapper for `<ui-date-picker>`. */
     UiDatePicker: typeof UiDatePicker;
     /** `v-model` wrapper for `<ui-date-range-picker>`. */
@@ -173,6 +178,31 @@ declare module 'vue' {
       {
         change: Event & { currentTarget: UiCheckboxGroupElement };
         input: Event & { currentTarget: UiCheckboxGroupElement };
+      }
+    >;
+    /** A text field with a list of suggestions: typing filters the options (or loads them with `loadOptions`), and the user picks one, submitted as one value under `name`. With `free-text`, any typed text is a value too. Long lists render only the rows in view. */
+    'ui-combobox': UiElementType<
+      UiComboboxElement,
+      | 'freeText'
+      | 'label'
+      | 'hint'
+      | 'placeholder'
+      | 'size'
+      | 'open'
+      | 'options'
+      | 'loadOptions'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiComboboxElement };
+        input: Event & { currentTarget: UiComboboxElement };
+        type: Event & { currentTarget: UiComboboxElement };
+        'ui-close': Event & { currentTarget: UiComboboxElement };
+        'ui-open': Event & { currentTarget: UiComboboxElement };
       }
     >;
     /** A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header stays in view, and row height follows the density tokens. Data comes from `columns` and `rows`, or from a server through `dataSource`. */

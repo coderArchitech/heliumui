@@ -16,6 +16,15 @@ import type {
 } from '../dist/checkbox-group/checkbox-group.js';
 import type { checkboxKeyboard, UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type {
+  LOAD_DEBOUNCE,
+  VIRTUALIZE_AFTER,
+  ComboboxLoader,
+  ComboboxOption,
+  ComboboxSize,
+  comboboxKeyboard,
+  UiCombobox,
+} from '../dist/combobox/combobox.js';
+import type {
   ColumnDef,
   ColumnFilter,
   DateFilter,
@@ -505,6 +514,108 @@ native checkboxes. */
   'on:change'?: ((e: Event) => void) | undefined;
   /** Fires when the user toggles the box. Not fired when `checked` is set from code. */
   'on:input'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiComboboxProps = {
+  /** Accepts typed text that matches no option as the value. Without it, the value is always an
+option's value, and leaving the field restores the picked option's label. */
+  'free-text'?: UiCombobox['freeText'] | undefined;
+  /** Accepts typed text that matches no option as the value. Without it, the value is always an
+option's value, and leaving the field restores the picked option's label. */
+  freeText?: UiCombobox['freeText'] | undefined;
+  /** Visible label. Every combobox needs one, from this attribute or the `label` slot. */
+  label?: UiCombobox['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  hint?: UiCombobox['hint'] | undefined;
+  /** Text shown while the field is empty. Not a substitute for a label. */
+  placeholder?: UiCombobox['placeholder'] | undefined;
+  /** Control size. */
+  size?: UiCombobox['size'] | undefined;
+  /** Whether the list is open. Setting it from code opens or closes the list without moving
+focus or firing `ui-open`/`ui-close`. */
+  open?: UiCombobox['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiCombobox['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiCombobox['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiCombobox['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiCombobox['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiCombobox['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiCombobox['readonly'] | undefined;
+  /** The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+`loadOptions`, they are shown until the first load finishes and name values set from code. */
+  options?: UiCombobox['options'] | undefined;
+  /** Loads options for the typed text instead of filtering `options`, for long or remote lists.
+Called on open and 150 ms after the last keystroke; a newer call aborts the older one. */
+  loadOptions?: UiCombobox['loadOptions'] | undefined;
+
+  /** Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+  /** The user opened the list (typing, the arrow keys or a click). */
+  'onui-open'?: ((e: Event) => void) | undefined;
+  /** The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. */
+  'onui-close'?: ((e: Event) => void) | undefined;
+  /**  */
+  ontype?: ((e: Event) => void) | undefined;
+};
+
+export type UiComboboxSolidJsProps = {
+  /** Accepts typed text that matches no option as the value. Without it, the value is always an
+option's value, and leaving the field restores the picked option's label. */
+  'bool:free-text'?: UiCombobox['freeText'] | undefined;
+  /** Accepts typed text that matches no option as the value. Without it, the value is always an
+option's value, and leaving the field restores the picked option's label. */
+  'prop:freeText'?: UiCombobox['freeText'] | undefined;
+  /** Visible label. Every combobox needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiCombobox['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  'prop:hint'?: UiCombobox['hint'] | undefined;
+  /** Text shown while the field is empty. Not a substitute for a label. */
+  'prop:placeholder'?: UiCombobox['placeholder'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiCombobox['size'] | undefined;
+  /** Whether the list is open. Setting it from code opens or closes the list without moving
+focus or firing `ui-open`/`ui-close`. */
+  'prop:open'?: UiCombobox['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiCombobox['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiCombobox['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiCombobox['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiCombobox['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiCombobox['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiCombobox['readonly'] | undefined;
+  /** The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+`loadOptions`, they are shown until the first load finishes and name values set from code. */
+  'prop:options'?: UiCombobox['options'] | undefined;
+  /** Loads options for the typed text instead of filtering `options`, for long or remote lists.
+Called on open and 150 ms after the last keystroke; a newer call aborts the older one. */
+  'prop:loadOptions'?: UiCombobox['loadOptions'] | undefined;
+  /** Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
+  /** The user opened the list (typing, the arrow keys or a click). */
+  'on:ui-open'?: ((e: Event) => void) | undefined;
+  /** The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. */
+  'on:ui-close'?: ((e: Event) => void) | undefined;
+  /**  */
+  'on:type'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2497,6 +2608,95 @@ export type CustomElements = {
    * - `user-invalid`: The box is invalid (for example required and unchecked) and the user has left it or tried to submit.
    */
   'ui-checkbox': Partial<UiCheckboxProps & BaseProps<UiCheckbox> & BaseEvents>;
+
+  /**
+   * A text field with a list of suggestions: typing filters the options (or loads them with
+   * `loadOptions`), and the user picks one, submitted as one value under `name`. With
+   * `free-text`, any typed text is a value too. Long lists render only the rows in view.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `free-text`/`freeText`: Accepts typed text that matches no option as the value. Without it, the value is always an
+   * option's value, and leaving the field restores the picked option's label.
+   * - `label`: Visible label. Every combobox needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while the field is empty. Not a substitute for a label.
+   * - `size`: Control size.
+   * - `open`: Whether the list is open. Setting it from code opens or closes the list without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `options`: The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+   * `loadOptions`, they are shown until the first load finishes and name values set from code. (property only)
+   * - `loadOptions`: Loads options for the typed text instead of filtering `options`, for long or remote lists.
+   * Called on open and 150 ms after the last keystroke; a newer call aborts the older one. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code.
+   * - `change`: Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code.
+   * - `ui-open`: The user opened the list (typing, the arrow keys or a click).
+   * - `ui-close`: The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`.
+   * - `type`: undefined
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the list. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the list. Fires no event.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-combobox-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-combobox-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-combobox-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-combobox-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-combobox-panel-max-height`: Maximum block size of the list before it scrolls. Defaults to `20rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around the text input and the chevron.
+   * - `control`: The native text `<input>` (role `combobox`).
+   * - `panel`: The popover in the top layer that holds the list (role `listbox`) and the loading or "No results" status.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The list is open.
+   * - `user-invalid`: The value is invalid (for example required and empty) and the user has left the field or tried to submit.
+   */
+  'ui-combobox': Partial<UiComboboxProps & BaseProps<UiCombobox> & BaseEvents>;
 
   /**
    * A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so
@@ -4818,6 +5018,97 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * A text field with a list of suggestions: typing filters the options (or loads them with
+   * `loadOptions`), and the user picks one, submitted as one value under `name`. With
+   * `free-text`, any typed text is a value too. Long lists render only the rows in view.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `free-text`/`freeText`: Accepts typed text that matches no option as the value. Without it, the value is always an
+   * option's value, and leaving the field restores the picked option's label.
+   * - `label`: Visible label. Every combobox needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while the field is empty. Not a substitute for a label.
+   * - `size`: Control size.
+   * - `open`: Whether the list is open. Setting it from code opens or closes the list without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `options`: The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+   * `loadOptions`, they are shown until the first load finishes and name values set from code. (property only)
+   * - `loadOptions`: Loads options for the typed text instead of filtering `options`, for long or remote lists.
+   * Called on open and 150 ms after the last keystroke; a newer call aborts the older one. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code.
+   * - `change`: Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code.
+   * - `ui-open`: The user opened the list (typing, the arrow keys or a click).
+   * - `ui-close`: The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`.
+   * - `type`: undefined
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the list. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the list. Fires no event.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-combobox-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-combobox-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-combobox-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-combobox-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-combobox-panel-max-height`: Maximum block size of the list before it scrolls. Defaults to `20rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around the text input and the chevron.
+   * - `control`: The native text `<input>` (role `combobox`).
+   * - `panel`: The popover in the top layer that holds the list (role `listbox`) and the loading or "No results" status.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The list is open.
+   * - `user-invalid`: The value is invalid (for example required and empty) and the user has left the field or tried to submit.
+   */
+  'ui-combobox': Partial<
+    UiComboboxProps & UiComboboxSolidJsProps & BaseProps<UiCombobox> & BaseEvents
+  >;
+
+  /**
    * A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so
    * 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header
    * stays in view, and row height follows the density tokens. Data comes from `columns` and
@@ -6807,6 +7098,16 @@ export type CustomCssProperties = {
   '--ui-checkbox-radius'?: string | undefined;
   /** Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-checkbox-checked-bg'?: string | undefined;
+  /** Corner radius of the field. Defaults to `--ui-radius-control`. */
+  '--ui-combobox-radius'?: string | undefined;
+  /** Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. */
+  '--ui-combobox-height'?: string | undefined;
+  /** Field background. Defaults to `--ui-color-control-bg`. */
+  '--ui-combobox-bg'?: string | undefined;
+  /** Field border colour. Defaults to `--ui-color-border-default`. */
+  '--ui-combobox-border-color'?: string | undefined;
+  /** Maximum block size of the list before it scrolls. Defaults to `20rem`. */
+  '--ui-combobox-panel-max-height'?: string | undefined;
   /** Block size of the grid. Defaults to `24rem`. */
   '--ui-data-grid-height'?: string | undefined;
   /** Header background. Defaults to `--ui-color-surface-sunken`. */
