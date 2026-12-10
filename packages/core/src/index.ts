@@ -51,6 +51,27 @@ export {
   type TranslationArgs,
   type TranslationKey,
 } from './localize.js';
+export {
+  addDays,
+  addMonths,
+  clampDate,
+  compareDates,
+  dateFieldOrder,
+  dayOfWeek,
+  daysInMonth,
+  firstDayOfWeek,
+  formatDate,
+  parseDate,
+  parseDateRange,
+  parseISODate,
+  plainDate,
+  startOfWeek,
+  toISODate,
+  today,
+  type DateField,
+  type PlainDate,
+  type Weekday,
+} from './date.js';
 export { announce, type AnnounceOptions, type Politeness } from './announce.js';
 export { modalOpened, modalClosed, onModalChange, placeInModal, topModal } from './modal.js';
 export { ResizeController, type ResizeCallback, type ResizeControllerOptions } from './resize.js';

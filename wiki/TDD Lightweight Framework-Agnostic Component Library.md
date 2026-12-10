@@ -1347,6 +1347,8 @@ export class LocalizeController implements ReactiveController {
 - First day of the week comes from `Intl.Locale` week info where available, with a `first-day-of-week` attribute override and a fallback to Monday.
 - The Temporal API is not used until it is Baseline; the internal date helpers are written so they can be swapped for it later.
 
+As built (P2-11): the helpers are `@heliumui/core/date` (pure functions, no controller; docs/contributing/core.md). The numeric display and parsing format forces Latin digits and the Gregorian calendar, so a locale whose default is another numbering system or calendar (`ar-EG`, `fa`, `th`) still round-trips; typed non-Latin digits are not read yet. A two-digit year means 2000–2099, and ISO 8601 typed in any locale is accepted.
+
 **Pseudo-localisation:** a Storybook global swaps translations for padded, accented strings (`[Ĉĺöşé ····]`), roughly 40% longer, to catch clipping \[FR-I18N-5\].
 
 ## 18. SSR and hydration

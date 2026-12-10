@@ -11,6 +11,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "@heliumui/core/date (shared controller, incremental)",
+    "path": "packages/components/generated/size/core-date.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "@heliumui/core/localize (shared controller, incremental)",
     "path": "packages/components/generated/size/core-localize.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element"],
