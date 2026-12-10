@@ -13,6 +13,7 @@ export {
   columnWindow,
   layoutColumns,
   moveColumn,
+  moveColumnTo,
   type ColumnWindow,
 } from './columns.js';
 export { compileFilter, filterRows } from './filter.js';

@@ -56,6 +56,20 @@ export interface Translation {
   filterAll: string;
   /** Announced when the user filters (`ui-data-grid`): "248 rows". */
   rowCount: (count: number) => string;
+  /** Announced when the user resizes a column (`ui-data-grid`): "Name, 180 pixels". */
+  columnResized: (column: string, width: number) => string;
+  /** Accessible name of a column's menu button and menu (`ui-data-grid`): "Name column options". */
+  columnOptions: (column: string) => string;
+  /** Column menu items (`ui-data-grid`). Left and right are visual: they swap meaning in RTL. */
+  moveColumnLeft: string;
+  moveColumnRight: string;
+  pinColumnLeft: string;
+  pinColumnRight: string;
+  unpinColumn: string;
+  widenColumn: string;
+  narrowColumn: string;
+  /** Announced when the user moves or pins a column (`ui-data-grid`): "Name, column 3". */
+  columnMoved: (column: string, position: number) => string;
   /** Error of a required group with nothing checked (`ui-checkbox-group`). */
   selectAtLeastOne: string;
   /** Error of a required single choice with nothing chosen (`ui-radio-group`). */
@@ -101,6 +115,16 @@ export const en: Translation = {
   filterTo: 'To',
   filterAll: 'All',
   rowCount: (count) => (count === 1 ? '1 row' : `${count} rows`),
+  columnResized: (column, width) => `${column}, ${width} pixels`,
+  columnOptions: (column) => `${column} column options`,
+  moveColumnLeft: 'Move left',
+  moveColumnRight: 'Move right',
+  pinColumnLeft: 'Pin to the left',
+  pinColumnRight: 'Pin to the right',
+  unpinColumn: 'Unpin',
+  widenColumn: 'Wider',
+  narrowColumn: 'Narrower',
+  columnMoved: (column, position) => `${column}, column ${position}`,
   selectAtLeastOne: 'Select at least one option.',
   selectOne: 'Select an option.',
 };

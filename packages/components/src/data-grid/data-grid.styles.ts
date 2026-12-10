@@ -128,6 +128,16 @@ export default css`
     background-image: none;
   }
 
+  /* Server mode: a row whose data is still loading shows a placeholder bar per cell. */
+  .r[data-loading] > [role='gridcell']:not(.sel)::after {
+    content: '';
+    display: block;
+    inline-size: 60%;
+    block-size: 0.75em;
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-color-surface-sunken);
+  }
+
   .sel {
     display: flex;
     align-items: center;
@@ -149,7 +159,15 @@ export default css`
     padding-inline: var(--ui-space-1);
   }
 
-  .f {
+  /* A cell being edited holds a native input (the editing feature). */
+  [data-edit] {
+    display: flex;
+    align-items: center;
+    padding-inline: var(--ui-space-1);
+  }
+
+  .f,
+  .e {
     flex: 1 1 0;
     min-inline-size: 0;
     block-size: max(24px, calc(100% - 2 * var(--ui-space-1)));
@@ -209,6 +227,122 @@ export default css`
     font-size: 0.75em;
   }
 
+  /* Headers with a column menu button lay out in a row. */
+  .hm {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-1);
+  }
+
+  .hm > .sort {
+    flex: 1;
+    min-inline-size: 0;
+    inline-size: auto;
+  }
+
+  .hm > .text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cm {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-radius-sm);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .cm:hover,
+  .cm[aria-expanded='true'] {
+    background: var(--ui-color-action-ghost-bg-hover);
+    color: var(--ui-color-text-default);
+  }
+
+  .cm[aria-expanded='true'] {
+    anchor-name: --ui-data-grid-menu;
+  }
+
+  /* Header drag (reorderable): the dragged header, and the edge the column goes to. */
+  [data-drag] {
+    cursor: grabbing;
+  }
+
+  [data-drop='s'] {
+    border-inline-start: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring);
+  }
+
+  [data-drop='e'] {
+    border-inline-end: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring);
+  }
+
+  /* The column menu: a popover in the top layer below its button, aligned with the button's
+     inline end. Two physical insets per direction (not position-area, see ui-menu). */
+  .menu {
+    position-anchor: --ui-data-grid-menu;
+    inset: anchor(bottom) anchor(right) auto auto;
+    position-try-fallbacks: flip-block, flip-inline;
+    box-sizing: border-box;
+    min-inline-size: 10rem;
+    margin: 0;
+    margin-block: var(--ui-space-1);
+    padding: var(--ui-space-1);
+    border: var(--ui-border-width) solid var(--ui-color-border-subtle);
+    border-radius: var(--ui-radius-surface);
+    background: var(--ui-color-surface-overlay);
+    box-shadow: var(--ui-elevation-overlay);
+    color: var(--ui-color-text-default);
+    font: var(--ui-font-body-md);
+  }
+
+  :host(:dir(rtl)) .menu {
+    inset: anchor(bottom) auto auto anchor(left);
+  }
+
+  .menu [role='menuitem'] {
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 32px;
+    padding-inline: var(--ui-space-3);
+    border: 0;
+    border-radius: var(--ui-radius-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .menu [role='menuitem']:hover,
+  .menu [role='menuitem']:focus-visible {
+    background: var(--ui-color-action-ghost-bg-hover);
+  }
+
+  /* Resize handle at the inline end of a header (resizable grids). Header cells are
+     contained, so they are its containing block. */
+  .rz {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    box-sizing: border-box;
+    inline-size: 8px;
+    cursor: col-resize;
+    touch-action: none;
+  }
+
+  .rz:hover,
+  .rz:active {
+    border-inline-end: var(--ui-focus-ring-width) solid var(--ui-color-border-strong);
+  }
+
   .hidden {
     position: absolute;
     inline-size: 1px;
@@ -222,7 +356,8 @@ export default css`
   [role='columnheader']:focus-visible,
   .r button:focus-visible,
   .r input:focus-visible,
-  .r select:focus-visible {
+  .r select:focus-visible,
+  .menu [role='menuitem']:focus-visible {
     outline: var(--ui-focus-ring-width) solid var(--ui-color-focus-ring);
     outline-offset: calc(-1 * var(--ui-focus-ring-width));
   }
@@ -240,6 +375,10 @@ export default css`
       border-color: CanvasText;
     }
 
+    .r[data-loading] > [role='gridcell']::after {
+      background: GrayText;
+    }
+
     .r[data-selected] > * {
       background: Highlight;
       color: HighlightText;
@@ -253,7 +392,22 @@ export default css`
       outline-color: Highlight;
     }
 
-    .f {
+    .rz:hover,
+    .rz:active,
+    [data-drop] {
+      border-color: Highlight;
+    }
+
+    .menu {
+      border-color: CanvasText;
+    }
+
+    .menu [role='menuitem']:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .f,
+    .e {
       border-color: FieldText;
       background: Field;
       color: FieldText;

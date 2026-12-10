@@ -70,6 +70,26 @@ export function moveColumn<Row>(
   return full;
 }
 
+/**
+ * Moves column `id` to the place of column `target` in the full display order: before it when
+ * `id` comes after it, after it when `id` comes before it (one step of a drag or a keyboard
+ * move). Returns `order` unchanged when either id is unknown.
+ */
+export function moveColumnTo<Row>(
+  columns: readonly ColumnDef<Row>[],
+  order: readonly string[],
+  id: string,
+  target: string,
+): readonly string[] {
+  const full = layoutColumns(columns, {
+    columnOrder: order,
+    columnVisibility: {},
+    columnPinning: Object.fromEntries(columns.map((c) => [c.id, false as const])),
+  }).all.map((c) => c.id);
+  const to = full.indexOf(target);
+  return to === -1 || !full.includes(id) ? order : moveColumn(columns, order, id, to);
+}
+
 /** Columns to render for a horizontal scroll position (column virtualisation, TDD §19). */
 export interface ColumnWindow {
   /** First rendered column (overscan included). */

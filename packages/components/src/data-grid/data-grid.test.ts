@@ -7,7 +7,13 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
 import './define.js';
-import { UiDataGrid, dataGridKeyboard, type ColumnDef } from './data-grid.js';
+import {
+  UiDataGrid,
+  dataGridKeyboard,
+  type ColumnDef,
+  type ServerDataSource,
+  type ServerRowRequest,
+} from './data-grid.js';
 
 interface Person {
   id: string;
@@ -301,15 +307,30 @@ describe('ui-data-grid keyboard', () => {
 
   test('every key in the map does what it says', async () => {
     const filtered = columns.map((c) => (c.id === 'team' ? { ...c, filter: 'text' as const } : c));
-    const el = await grid({ rows: many(200), selection: 'multiple', columns: filtered });
+    const el = await grid({
+      rows: many(200),
+      selection: 'multiple',
+      columns: filtered,
+      resizable: true,
+      reorderable: true,
+    });
     await filterRow(el);
     await frame();
     await testKeyboardMap(el, dataGridKeyboard, {
       events: ['ui-row-activate'],
       setup: async ({ key }) => {
         // Start in the middle so every move has room; F2 and Escape start in the filter row.
-        const start = key === 'Enter' ? [2, 2] : key === 'F2' || key === 'Escape' ? [1, 3] : [4, 2];
+        const start =
+          key === 'Enter'
+            ? [2, 2]
+            : key === 'F2' || key === 'Escape'
+              ? [1, 3]
+              : key.startsWith('Alt+')
+                ? [0, 2]
+                : [4, 2];
         el.selected = [];
+        el.columnWidths = {};
+        el.columnOrder = [];
         el.scrollToIndex(0, 'start');
         await frame();
         await frame();
@@ -317,7 +338,7 @@ describe('ui-data-grid keyboard', () => {
         const cell = root(el).querySelector<HTMLElement>(
           `[data-r="${start[0]}"] > [data-c="${start[1]}"]`,
         )!;
-        cell.focus();
+        (cell.querySelector<HTMLElement>('button') ?? cell).focus();
         if (key === 'Escape') cell.querySelector<HTMLElement>('.f')!.focus();
         await el.updateComplete;
       },
@@ -337,6 +358,12 @@ describe('ui-data-grid keyboard', () => {
         Escape: () => expect(active(el)!.matches('[data-c="3"].filter')).toBe(true),
         ' ': () => expect(el.selected).toHaveLength(1),
         'Control+a': () => expect(el.selected).toHaveLength(200),
+        'Alt+ArrowRight': () => expect(el.columnWidths).toEqual({ age: 166 }),
+        'Alt+ArrowLeft': () => expect(el.columnWidths).toEqual({ age: 134 }),
+        'Alt+Shift+ArrowRight': () => expect(el.columnOrder).toEqual(['name', 'team', 'age']),
+        'Alt+Shift+ArrowLeft': () => expect(el.columnOrder).toEqual(['age', 'name', 'team']),
+        'Alt+ArrowDown': () =>
+          expect.poll(() => root(el).querySelector('.menu')!.matches(':popover-open')).toBe(true),
       },
     });
   });
@@ -752,5 +779,646 @@ describe('ui-data-grid filtering', () => {
     el.columns = columns;
     await el.updateComplete;
     expect(root(el).querySelector('.filters')).toBeNull();
+  });
+});
+
+/** Waits until the lazily loaded feature has rendered `selector`. */
+const loaded = async (el: UiDataGrid<Person>, selector: string) => {
+  await expect.poll(() => el.shadowRoot!.querySelector(selector)).not.toBeNull();
+  await el.updateComplete;
+};
+const headerCell = (el: HTMLElement, name: string) =>
+  [...root(el).querySelectorAll<HTMLElement>('[role="columnheader"]')].find(
+    (h) => h.textContent!.trim() === name,
+  )!;
+const width = (el: HTMLElement, name: string) => headerCell(el, name).getBoundingClientRect().width;
+
+describe('ui-data-grid column resize', () => {
+  test('without resizable there is no resize handle', async () => {
+    const el = await grid();
+    await frame();
+    expect(root(el).querySelector('.rz')).toBeNull();
+    expect(el.resizable).toBe(false);
+  });
+
+  test('resizable adds a hidden resize handle to every data header', async () => {
+    const el = await grid({ resizable: true, selection: 'multiple' });
+    await loaded(el, '.rz');
+    expect(el).toHaveAttribute('resizable');
+    const handles = root(el).querySelectorAll('.rz');
+    expect(handles).toHaveLength(3);
+    for (const handle of handles) expect(handle).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('dragging a header edge resizes the column and fires ui-column-resize once', async () => {
+    const el = await grid({ resizable: true });
+    await loaded(el, '.rz');
+    const spy = vi.fn();
+    el.addEventListener('ui-column-resize', spy);
+    const handle = headerCell(el, 'Name').querySelector<HTMLElement>('.rz')!;
+    // From the handle to 60 px past it, inside the next column.
+    await userEvent.dragAndDrop(handle, headerCell(el, 'Age'), {
+      sourcePosition: { x: 4, y: 10 },
+      targetPosition: { x: 64, y: 10 },
+    } as never);
+    await el.updateComplete;
+    expect(spy).toHaveBeenCalledTimes(1);
+    const { detail } = spy.mock.lastCall![0] as CustomEvent;
+    expect(detail.column).toBe('name');
+    // The pointer starts 4 px into the 8 px handle at the column's end: 150 - 4 + 4 + 64.
+    expect(detail.width).toBeGreaterThanOrEqual(214);
+    expect(detail.width).toBeLessThanOrEqual(222);
+    expect(el.columnWidths).toEqual({ name: detail.width });
+    expect(width(el, 'Name')).toBe(detail.width);
+  });
+
+  test('Alt+ArrowRight and Alt+ArrowLeft resize the focused header, within minWidth and maxWidth', async () => {
+    const el = await grid({
+      resizable: true,
+      columns: [{ id: 'name', header: 'Name', width: 100, minWidth: 80, maxWidth: 130 }],
+    });
+    await loaded(el, '.rz');
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}');
+    await el.updateComplete;
+    expect(el.columnWidths).toEqual({ name: 116 });
+    expect(width(el, 'Name')).toBe(116);
+    await userEvent.keyboard('{Alt>}{ArrowRight}{ArrowRight}{/Alt}');
+    expect(el.columnWidths).toEqual({ name: 130 });
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{ArrowLeft}{ArrowLeft}{/Alt}');
+    expect(el.columnWidths).toEqual({ name: 82 });
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}');
+    expect(el.columnWidths).toEqual({ name: 80 });
+    // Focus stays on the header, and the width is announced.
+    expect(at(el)).toEqual([0, 0]);
+    await expect
+      .poll(() => document.querySelector('[data-ui-announcer="polite"]')?.textContent)
+      .toContain('Name, 80 pixels');
+  });
+
+  test('Alt+ArrowLeft widens in RTL', async () => {
+    const el = await fixture<UiDataGrid<Person>>(
+      html`<div dir="rtl"><ui-data-grid label="People" resizable></ui-data-grid></div>`,
+    ).then((d) => d.querySelector<UiDataGrid<Person>>('ui-data-grid')!);
+    Object.assign(el, { columns, rows: people });
+    await loaded(el, '.rz');
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}');
+    expect(el.columnWidths).toEqual({ name: 166 });
+  });
+
+  test('cancelling ui-column-resize puts the width back; at a bound nothing fires', async () => {
+    const el = await grid({
+      resizable: true,
+      columns: [{ id: 'name', header: 'Name', width: 40 }],
+    });
+    await loaded(el, '.rz');
+    const spy = vi.fn((e: Event) => e.preventDefault());
+    el.addEventListener('ui-column-resize', spy);
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}');
+    await el.updateComplete;
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(el.columnWidths).toEqual({});
+    expect(width(el, 'Name')).toBe(40);
+    await userEvent.keyboard('{Alt>}{ArrowLeft}{/Alt}');
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  test('setting columnWidths from code resizes without an event; Alt+arrows do nothing unless resizable', async () => {
+    const el = await grid();
+    const spy = vi.fn();
+    el.addEventListener('ui-column-resize', spy);
+    el.columnWidths = { age: 90 };
+    await el.updateComplete;
+    expect(width(el, 'Age')).toBe(90);
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{ArrowRight}{/Alt}');
+    expect(el.columnWidths).toEqual({ age: 90 });
+    expect(spy).not.toHaveBeenCalled();
+  });
+});
+
+const headerNames = (el: HTMLElement) =>
+  [...root(el).querySelectorAll<HTMLElement>('[role="columnheader"]')].map((h) =>
+    h.textContent!.trim(),
+  );
+const menuPanel = (el: HTMLElement) => root(el).querySelector<HTMLElement>('.menu')!;
+const menuItems = (el: HTMLElement) =>
+  [...menuPanel(el).querySelectorAll<HTMLElement>('[role="menuitem"]')].map((i) =>
+    i.textContent!.trim(),
+  );
+
+describe('ui-data-grid column reorder and pinning', () => {
+  test('reorderable adds a column menu button per header: not a tab stop, with the Alt+ArrowDown shortcut', async () => {
+    const el = await grid({ reorderable: true });
+    await loaded(el, '.cm');
+    expect(el).toHaveAttribute('reorderable');
+    const button = page.getByRole('button', { name: 'Name column options' });
+    await expect.element(button).toHaveAttribute('aria-haspopup', 'menu');
+    await expect.element(button).toHaveAttribute('aria-expanded', 'false');
+    await expect.element(button).toHaveAttribute('tabindex', '-1');
+    await expect
+      .element(page.getByRole('button', { name: 'Name', exact: true }))
+      .toHaveAttribute('aria-keyshortcuts', 'Alt+ArrowDown');
+  });
+
+  test('Alt+Shift+ArrowRight moves the column, fires ui-column-move and focus follows it', async () => {
+    const el = await grid({ reorderable: true });
+    await loaded(el, '.cm');
+    const spy = vi.fn();
+    el.addEventListener('ui-column-move', spy);
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowRight}{/Shift}{/Alt}');
+    await el.updateComplete;
+    expect(headerNames(el)).toEqual(['Age', 'Name', 'Team']);
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect((spy.mock.lastCall![0] as CustomEvent).detail).toEqual({
+      column: 'name',
+      columnOrder: ['age', 'name', 'team'],
+      columnPinning: {},
+    });
+    expect(el.columnOrder).toEqual(['age', 'name', 'team']);
+    expect(rowText(dataRows(el)[0]!)).toEqual(['36 y', 'Ada', 'core']);
+    await expect.poll(() => at(el)).toEqual([0, 1]);
+    expect(active(el)!.textContent!.trim()).toBe('Name');
+    await expect
+      .poll(() => document.querySelector('[data-ui-announcer="polite"]')?.textContent)
+      .toBe('Name, column 2');
+    // Back again, then nothing past the first place.
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowLeft}{ArrowLeft}{/Shift}{/Alt}');
+    await el.updateComplete;
+    expect(headerNames(el)).toEqual(['Name', 'Age', 'Team']);
+    expect(spy).toHaveBeenCalledTimes(2);
+  });
+
+  test('moves stay within the pinned group; Alt+Shift+ArrowLeft moves right in RTL', async () => {
+    const el = await fixture<UiDataGrid<Person>>(
+      html`<div dir="rtl"><ui-data-grid label="People" reorderable></ui-data-grid></div>`,
+    ).then((d) => d.querySelector<UiDataGrid<Person>>('ui-data-grid')!);
+    Object.assign(el, {
+      columns: columns.map((c) => (c.id === 'name' ? { ...c, pinned: 'start' as const } : c)),
+      rows: people,
+    });
+    await loaded(el, '.cm');
+    await focusFirst(el);
+    // Name is alone in its pinned group: it cannot move.
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowLeft}{/Shift}{/Alt}');
+    expect(el.columnOrder).toEqual([]);
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(active(el)!.textContent!.trim()).toBe('Age');
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowLeft}{/Shift}{/Alt}');
+    await el.updateComplete;
+    expect(headerNames(el)).toEqual(['Name', 'Team', 'Age']);
+  });
+
+  test('dragging a header onto another moves the column without sorting', async () => {
+    const el = await grid({ reorderable: true });
+    await loaded(el, '.cm');
+    const move = vi.fn();
+    const sort = vi.fn();
+    el.addEventListener('ui-column-move', move);
+    el.addEventListener('ui-sort-change', sort);
+    await userEvent.dragAndDrop(headerCell(el, 'Name'), headerCell(el, 'Team'));
+    await el.updateComplete;
+    expect(move).toHaveBeenCalledTimes(1);
+    expect(headerNames(el)).toEqual(['Age', 'Team', 'Name']);
+    expect(sort).not.toHaveBeenCalled();
+    expect(root(el).querySelector('[data-drag],[data-drop]')).toBeNull();
+    // A plain click still sorts.
+    await userEvent.click(page.getByRole('button', { name: 'Age', exact: true }));
+    expect(sort).toHaveBeenCalledTimes(1);
+  });
+
+  test('Alt+ArrowDown opens the column menu; its items move, pin and unpin; Escape returns to the header', async () => {
+    const el = await grid({ reorderable: true });
+    await loaded(el, '.cm');
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    await expect.element(page.getByRole('menu', { name: 'Name column options' })).toBeVisible();
+    expect(menuItems(el)).toEqual(['Move right', 'Pin to the left', 'Pin to the right']);
+    await expect.poll(() => active(el)?.textContent!.trim()).toBe('Move right');
+    await expect
+      .element(page.getByRole('button', { name: 'Name column options' }))
+      .toHaveAttribute('aria-expanded', 'true');
+    await userEvent.keyboard('{ArrowDown}');
+    expect(active(el)!.textContent!.trim()).toBe('Pin to the left');
+    await userEvent.keyboard('{End}{Home}{ArrowUp}');
+    expect(active(el)!.textContent!.trim()).toBe('Pin to the right');
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => menuPanel(el).matches(':popover-open')).toBe(false);
+    await expect.poll(() => active(el)?.textContent!.trim()).toBe('Name');
+
+    // Pin Team to the right edge from its menu, then unpin it.
+    const spy = vi.fn();
+    el.addEventListener('ui-column-move', spy);
+    await userEvent.click(page.getByRole('button', { name: 'Age column options' }));
+    await userEvent.click(page.getByRole('menuitem', { name: 'Pin to the left' }));
+    await el.updateComplete;
+    expect(el.columnPinning).toEqual({ age: 'start' });
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(headerCell(el, 'Age')).toHaveAttribute('data-ps', '0');
+    await expect.poll(() => active(el)?.textContent!.trim()).toBe('Age');
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    await expect.poll(() => menuItems(el)).toEqual(['Pin to the right', 'Unpin']);
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    await el.updateComplete;
+    expect(el.columnPinning).toEqual({ age: false });
+    expect(headerCell(el, 'Age').hasAttribute('data-ps')).toBe(false);
+  });
+
+  test('the menu opens next to its button, in LTR and RTL', async () => {
+    for (const dir of ['ltr', 'rtl']) {
+      const el = await fixture<UiDataGrid<Person>>(
+        html`<div dir=${dir} style="padding: 40px">
+          <ui-data-grid label="People" reorderable></ui-data-grid>
+        </div>`,
+      ).then((d) => d.querySelector<UiDataGrid<Person>>('ui-data-grid')!);
+      Object.assign(el, { columns, rows: people });
+      await loaded(el, '.cm');
+      const button = root(el).querySelector<HTMLElement>('[data-c="1"] .cm')!;
+      await userEvent.click(button);
+      await expect.poll(() => menuPanel(el).matches(':popover-open')).toBe(true);
+      await frame();
+      const b = button.getBoundingClientRect();
+      const m = menuPanel(el).getBoundingClientRect();
+      expect(Math.abs(m.top - b.bottom)).toBeLessThan(8);
+      if (dir === 'ltr') expect(Math.abs(m.right - b.right)).toBeLessThan(2);
+      else expect(Math.abs(m.left - b.left)).toBeLessThan(2);
+      await userEvent.keyboard('{Escape}');
+    }
+  });
+
+  test('a resizable grid without reorderable offers Wider and Narrower in the menu', async () => {
+    const el = await grid({ resizable: true });
+    await loaded(el, '.cm');
+    await userEvent.click(page.getByRole('button', { name: 'Age column options' }));
+    await expect.poll(() => menuItems(el)).toEqual(['Wider', 'Narrower']);
+    await userEvent.click(page.getByRole('menuitem', { name: 'Wider' }));
+    expect(el.columnWidths).toEqual({ age: 166 });
+  });
+
+  test('cancelling ui-column-move keeps the columns; setting the order from code fires nothing', async () => {
+    const el = await grid({ reorderable: true });
+    await loaded(el, '.cm');
+    const spy = vi.fn((e: Event) => e.preventDefault());
+    el.addEventListener('ui-column-move', spy);
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowRight}{/Shift}{/Alt}');
+    await el.updateComplete;
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(headerNames(el)).toEqual(['Name', 'Age', 'Team']);
+    el.columnOrder = ['team'];
+    el.columnPinning = { age: 'end' };
+    await el.updateComplete;
+    expect(headerNames(el)).toEqual(['Team', 'Name', 'Age']);
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  test('without reorderable, Alt+Shift+arrows and Alt+ArrowDown do nothing', async () => {
+    const el = await grid();
+    await focusFirst(el);
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowRight}{/Shift}{ArrowDown}{/Alt}');
+    await el.updateComplete;
+    expect(el.columnOrder).toEqual([]);
+    expect(root(el).querySelector('.menu')).toBeNull();
+  });
+});
+
+const editColumns: ColumnDef<Person>[] = [
+  { id: 'name', header: 'Name', editable: true },
+  { id: 'age', header: 'Age', field: 'age', editable: (p) => p.id !== 'c' },
+  { id: 'team', header: 'Team' },
+];
+const fresh = () => people.map((p) => ({ ...p }));
+const editor = (el: HTMLElement) => root(el).querySelector<HTMLInputElement>('input.e');
+/** Focuses data cell (row index, column) and waits for the update. */
+const focusCell = async (el: UiDataGrid<Person>, index: number, c: number) => {
+  root(el)
+    .querySelector<HTMLElement>(`[data-r="${index + 1}"] > [data-c="${c}"]`)!
+    .focus();
+  await el.updateComplete;
+};
+
+describe('ui-data-grid inline editing', () => {
+  test('Enter edits an editable cell; typing and Enter commits through ui-cell-edit-commit', async () => {
+    const rows = fresh();
+    const el = await grid({ columns: editColumns, rows });
+    await loaded(el, '[aria-readonly]');
+    const spy = vi.fn();
+    el.addEventListener('ui-cell-edit-commit', spy);
+    await focusCell(el, 1, 0);
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => active(el)).toBe(editor(el));
+    await expect.element(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Grace');
+    // The text is selected, so typing replaces it.
+    await userEvent.keyboard('Hopper{Enter}');
+    await el.updateComplete;
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect((spy.mock.lastCall![0] as CustomEvent).detail).toEqual({
+      row: rows[1],
+      key: 'b',
+      column: 'name',
+      index: 1,
+      value: 'Hopper',
+      oldValue: 'Grace',
+    });
+    expect(rows[1]!.name).toBe('Hopper');
+    expect(editor(el)).toBeNull();
+    expect(rowText(dataRows(el)[1]!)[0]).toBe('Hopper');
+    expect(at(el)).toEqual([2, 0]);
+    expect(active(el)!.getAttribute('role')).toBe('gridcell');
+  });
+
+  test('F2 edits too; Escape cancels without an event', async () => {
+    const rows = fresh();
+    const el = await grid({ columns: editColumns, rows });
+    await loaded(el, '[aria-readonly]');
+    const spy = vi.fn();
+    el.addEventListener('ui-cell-edit-commit', spy);
+    await focusCell(el, 0, 0);
+    await userEvent.keyboard('{F2}');
+    await expect.poll(() => editor(el)).not.toBeNull();
+    await userEvent.keyboard('Lovelace{Escape}');
+    await el.updateComplete;
+    expect(spy).not.toHaveBeenCalled();
+    expect(rows[0]!.name).toBe('Ada');
+    expect(editor(el)).toBeNull();
+    expect(at(el)).toEqual([1, 0]);
+  });
+
+  test('cancelling ui-cell-edit-commit keeps the old value', async () => {
+    const rows = fresh();
+    const el = await grid({ columns: editColumns, rows });
+    await loaded(el, '[aria-readonly]');
+    el.addEventListener('ui-cell-edit-commit', (e) => e.preventDefault());
+    await focusCell(el, 0, 0);
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => editor(el)).not.toBeNull();
+    await userEvent.keyboard('Nope{Enter}');
+    await el.updateComplete;
+    expect(rows[0]!.name).toBe('Ada');
+    expect(rowText(dataRows(el)[0]!)[0]).toBe('Ada');
+  });
+
+  test('a number value gets a number editor and commits a number; leaving the editor commits', async () => {
+    const rows = fresh();
+    const el = await grid({ columns: editColumns, rows });
+    await loaded(el, '[aria-readonly]');
+    const spy = vi.fn();
+    el.addEventListener('ui-cell-edit-commit', spy);
+    await focusCell(el, 0, 1);
+    await userEvent.keyboard('{Enter}');
+    await expect.element(page.getByRole('spinbutton', { name: 'Age' })).toHaveValue(36);
+    await userEvent.keyboard('37');
+    // Clicking another cell commits and moves focus there.
+    await userEvent.click(page.getByRole('gridcell', { name: 'web' }));
+    await el.updateComplete;
+    expect((spy.mock.lastCall![0] as CustomEvent).detail).toMatchObject({
+      value: 37,
+      oldValue: 36,
+    });
+    expect(rows[0]!.age).toBe(37);
+    expect(at(el)).toEqual([2, 2]);
+  });
+
+  test('the editor keeps focus across an update', async () => {
+    const el = await grid({ columns: editColumns, rows: fresh() });
+    await loaded(el, '[aria-readonly]');
+    await focusCell(el, 0, 0);
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => editor(el)).not.toBeNull();
+    const input = editor(el)!;
+    el.requestUpdate();
+    await el.updateComplete;
+    await frame();
+    expect(active(el)).toBe(input);
+  });
+
+  test('non-editable cells are aria-readonly and Enter activates their row; a double click edits', async () => {
+    const el = await grid({ columns: editColumns, rows: fresh() });
+    await loaded(el, '[aria-readonly]');
+    const cell = (index: number, c: number) =>
+      root(el).querySelector<HTMLElement>(`[data-r="${index + 1}"] > [data-c="${c}"]`)!;
+    expect(cell(0, 0).hasAttribute('aria-readonly')).toBe(false);
+    expect(cell(2, 1)).toHaveAttribute('aria-readonly', 'true');
+    expect(cell(0, 2)).toHaveAttribute('aria-readonly', 'true');
+    const activate = vi.fn();
+    el.addEventListener('ui-row-activate', activate);
+    await focusCell(el, 2, 1);
+    await userEvent.keyboard('{Enter}');
+    expect(activate).toHaveBeenCalledTimes(1);
+    expect(editor(el)).toBeNull();
+    await userEvent.dblClick(cell(1, 1));
+    await expect.poll(() => active(el)).toBe(editor(el));
+    expect(activate).toHaveBeenCalledTimes(1);
+  });
+
+  test('committing an unchanged value or setting rows from code fires nothing', async () => {
+    const el = await grid({ columns: editColumns, rows: fresh() });
+    await loaded(el, '[aria-readonly]');
+    const spy = vi.fn();
+    el.addEventListener('ui-cell-edit-commit', spy);
+    await focusCell(el, 0, 0);
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => editor(el)).not.toBeNull();
+    await userEvent.keyboard('{Enter}');
+    el.rows = fresh().reverse();
+    await el.updateComplete;
+    expect(spy).not.toHaveBeenCalled();
+  });
+});
+
+describe('ui-data-grid CSV export', () => {
+  test('exportCsv() gives the sorted and filtered rows and the visible columns in display order', async () => {
+    const el = await grid({
+      selection: 'multiple',
+      sort: [{ id: 'age', direction: 'desc' }],
+      filters: [{ id: 'team', type: 'set', values: ['core', 'data'] }],
+      columnOrder: ['team'],
+    });
+    const csv = await el.exportCsv();
+    // `format` is used; the selection column is not data.
+    expect(csv).toBe('Team,Name,Age\r\ndata,Alan,41 y\r\ncore,Ada,36 y\r\n');
+  });
+
+  test('options: selected rows, every column, a delimiter, formatters and the formula guard', async () => {
+    const el = await grid({
+      selection: 'multiple',
+      selected: ['b'],
+      rows: [...people, { id: 'd', name: '=SUM(A1)', age: -3, team: 'web' }],
+    });
+    expect(await el.exportCsv({ rows: 'selected', header: false })).toBe('Grace,25 y,web\r\n');
+    const all = await el.exportCsv({
+      delimiter: ';',
+      useColumnFormat: false,
+      formatters: { team: (v) => String(v).toUpperCase() },
+    });
+    expect(all.split('\r\n').at(-2)).toBe("'=SUM(A1);-3;WEB");
+  });
+
+  test('filename downloads the CSV; exporting fires no event', async () => {
+    const el = await grid();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const url = vi.spyOn(URL, 'createObjectURL');
+    const events = vi.fn();
+    for (const type of ['ui-sort-change', 'ui-filter-change', 'ui-selection-change'])
+      el.addEventListener(type, events);
+    await el.exportCsv({ filename: 'people.csv' });
+    expect(click).toHaveBeenCalledTimes(1);
+    const link = click.mock.contexts[0] as HTMLAnchorElement;
+    expect(link.download).toBe('people.csv');
+    const blob = url.mock.calls[0]![0] as Blob;
+    expect(blob.type).toBe('text/csv;charset=utf-8');
+    expect(await blob.text()).toContain('Name,Age,Team');
+    expect(events).not.toHaveBeenCalled();
+  });
+});
+
+/** A fake server over `count` rows: sorts by `sort[0]`, filters names by a text filter. */
+function server(count = 1000) {
+  const all = many(count);
+  const requests: ServerRowRequest[] = [];
+  const pending: (() => void)[] = [];
+  let hold = false;
+  const source: ServerDataSource<Person> = {
+    getRows: vi.fn((req: ServerRowRequest) => {
+      requests.push(req);
+      let rows = all;
+      const text = req.filters.find((f) => f.type === 'text');
+      if (text?.type === 'text') rows = rows.filter((r) => r.name.includes(text.value));
+      const sort = req.sort[0];
+      if (sort) {
+        const key = sort.id as keyof Person;
+        rows = [...rows].sort((a, b) => (a[key] < b[key] ? -1 : a[key] > b[key] ? 1 : 0));
+        if (sort.direction === 'desc') rows.reverse();
+      }
+      const result = { rows: rows.slice(req.start, req.end), total: rows.length };
+      if (!hold) return Promise.resolve(result);
+      return new Promise<typeof result>((resolve) => pending.push(() => resolve(result)));
+    }),
+  };
+  return {
+    source,
+    requests,
+    /** Holds responses until `release()`. */
+    hold: () => (hold = true),
+    release: () => {
+      hold = false;
+      pending.splice(0).forEach((resolve) => resolve());
+    },
+  };
+}
+/** Each rendered row's first non-empty cell, in row order. */
+const firstTexts = (el: HTMLElement) =>
+  dataRows(el)
+    .sort((a, b) => Number(a.dataset.r) - Number(b.dataset.r))
+    .map((row) => rowText(row).find((t) => t !== ''));
+const bodyOf = (el: HTMLElement) => root(el).querySelector('[role="grid"]')!;
+
+describe('ui-data-grid server data source', () => {
+  test('rows come from dataSource.getRows for the rows in view; the total sets aria-rowcount', async () => {
+    const fake = server();
+    const el = await grid({ rows: [], dataSource: fake.source });
+    await expect.poll(() => firstTexts(el)[0]).toBe('Person 0');
+    expect(bodyOf(el)).toHaveAttribute('aria-rowcount', '1001');
+    // Before the view is known: the first 100 rows.
+    expect(fake.requests).toHaveLength(1);
+    expect(fake.requests[0]).toMatchObject({ start: 0, end: 100, sort: [], filters: [] });
+    expect(fake.requests[0]!.signal).toBeInstanceOf(AbortSignal);
+    // Then the rows in view (with overscan) plus one view more, not all 1,000.
+    el.scrollToIndex(600, 'start');
+    await expect.poll(() => firstTexts(el)).toContain('Person 600');
+    const { start, end } = fake.requests.at(-1)!;
+    expect(start).toBeLessThanOrEqual(600);
+    expect(start).toBeGreaterThan(580);
+    expect(end - start).toBeGreaterThan(dataRows(el).length);
+    expect(end - start).toBeLessThan(2 * dataRows(el).length + 2);
+  });
+
+  test('while loading the grid is busy, the total is unknown and rows are placeholders', async () => {
+    const fake = server();
+    fake.hold();
+    const el = await grid({ rows: [], dataSource: fake.source });
+    await expect.poll(() => bodyOf(el).getAttribute('aria-busy')).toBe('true');
+    expect(bodyOf(el)).toHaveAttribute('aria-rowcount', '-1');
+    fake.release();
+    await expect.poll(() => bodyOf(el).hasAttribute('aria-busy')).toBe(false);
+    // Scrolling far shows placeholders until the rows arrive.
+    fake.hold();
+    el.scrollToIndex(500, 'start');
+    await expect.poll(() => root(el).querySelector('.r[data-loading]')).not.toBeNull();
+    expect(bodyOf(el)).toHaveAttribute('aria-busy', 'true');
+    fake.release();
+    await expect.poll(() => firstTexts(el)).toContain('Person 500');
+    expect(root(el).querySelector('.r[data-loading]')).toBeNull();
+  });
+
+  test('sorting and filtering go to the server; superseded requests are aborted', async () => {
+    const fake = server();
+    const el = await grid({ rows: [], dataSource: fake.source });
+    await expect.poll(() => firstTexts(el)[0]).toBe('Person 0');
+    const sort = vi.fn();
+    el.addEventListener('ui-sort-change', sort);
+    fake.hold();
+    await userEvent.click(page.getByRole('button', { name: 'Name', exact: true }));
+    await userEvent.click(page.getByRole('button', { name: 'Name', exact: true }));
+    expect(sort).toHaveBeenCalledTimes(2);
+    await expect
+      .poll(() => fake.requests.at(-1)!.sort)
+      .toEqual([{ id: 'name', direction: 'desc' }]);
+    el.filters = [{ id: 'name', type: 'text', value: 'Person 99' }];
+    await expect.poll(() => fake.requests.at(-1)!.filters).toEqual(el.filters);
+    // The request for the sort alone was aborted.
+    expect(fake.requests.at(-2)!.signal.aborted).toBe(true);
+    fake.release();
+    await expect.poll(() => bodyOf(el).getAttribute('aria-rowcount')).toBe('12');
+    expect(firstTexts(el)[0]).toBe('Person 999');
+  });
+
+  test('rows select by key; "select all" and Ctrl+A are client-only', async () => {
+    const fake = server();
+    const el = await grid({ rows: [], dataSource: fake.source, selection: 'multiple' });
+    await expect.poll(() => firstTexts(el)[0]).toBe('Person 0');
+    expect(root(el).querySelector('[role="columnheader"] input')).toBeNull();
+    await userEvent.click(page.getByRole('checkbox', { name: 'Select Person 1', exact: true }));
+    expect(el.selected).toEqual(['1']);
+    await userEvent.keyboard('{Control>}a{/Control}');
+    expect(el.selected).toEqual(['1']);
+  });
+
+  test('exportCsv() asks the data source for the whole result', async () => {
+    const fake = server(30);
+    const el = await grid({
+      rows: [],
+      dataSource: fake.source,
+      selection: 'multiple',
+      selected: ['2'],
+      columns: [{ id: 'name', header: 'Name' }],
+    });
+    await expect.poll(() => firstTexts(el)[0]).toBe('Person 0');
+    const csv = await el.exportCsv();
+    expect(fake.requests.at(-1)).toMatchObject({ start: 0, end: 30 });
+    expect(csv.split('\r\n')).toHaveLength(32);
+    expect(await el.exportCsv({ rows: 'selected', header: false })).toBe('Person 2\r\n');
+  });
+
+  test('removing dataSource goes back to the rows; disconnecting aborts the request in flight', async () => {
+    const fake = server();
+    const el = await grid({ dataSource: fake.source });
+    await expect.poll(() => firstTexts(el)[0]).toBe('Person 0');
+    el.dataSource = undefined;
+    await el.updateComplete;
+    expect(firstTexts(el)).toEqual(['Ada', 'Grace', 'Alan']);
+    fake.hold();
+    el.dataSource = fake.source;
+    await expect.poll(() => fake.requests.length).toBeGreaterThan(1);
+    const inflight = fake.requests.at(-1)!;
+    el.remove();
+    expect(inflight.signal.aborted).toBe(true);
+    // Connecting again loads again.
+    document.body.append(el);
+    fake.release();
+    await expect.poll(() => fake.requests.at(-1)).not.toBe(inflight);
   });
 });

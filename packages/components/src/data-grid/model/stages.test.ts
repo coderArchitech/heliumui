@@ -3,7 +3,7 @@
  * and clamping, column helpers and CSV export.
  */
 import { describe, expect, test, vi } from 'vitest';
-import { columnWidth, columnWindow, moveColumn } from './columns.js';
+import { columnWidth, columnWindow, moveColumn, moveColumnTo } from './columns.js';
 import { defaultCsvText, exportCsv, guardFormula, quoteCsvField, toCsv } from './csv.js';
 import { personColumns, people, type Person } from './engine.contract.test.js';
 import { compileFilter } from './filter.js';
@@ -107,6 +107,18 @@ describe('column helpers', () => {
     expect(columnWidth({ id: 'a', header: '', minWidth: 90 }, { a: 10 })).toBe(90);
     expect(moveColumn(personColumns, [], 'nope', 0)).toEqual([]);
     expect(moveColumn(personColumns, [], 'name', 99).at(-1)).toBe('name');
+  });
+
+  test('moveColumnTo takes the place of the target, in either direction', () => {
+    const ids = personColumns.map((c) => c.id);
+    const [a, b, c] = ids;
+    const forward = moveColumnTo(personColumns, [], a!, b!);
+    expect(forward.slice(0, 2)).toEqual([b, a]);
+    const back = moveColumnTo(personColumns, [], c!, a!);
+    expect(back.slice(0, 3)).toEqual([c, a, b]);
+    const order = [b!];
+    expect(moveColumnTo(personColumns, order, 'nope', a!)).toBe(order);
+    expect(moveColumnTo(personColumns, order, a!, 'nope')).toBe(order);
   });
 });
 

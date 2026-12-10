@@ -17,17 +17,23 @@ import type {
   FilterModel,
   NumberFilter,
   SelectionMode,
+  ServerDataSource,
+  ServerRowRequest,
   SetFilter,
   SortDirection,
   SortItem,
   SortModel,
   TextFilter,
+  CsvFormatter,
   dataGridKeyboard,
   UiDataGrid,
   DataGridFilterChangeDetail,
   DataGridSortChangeDetail,
   DataGridSelectionChangeDetail,
   DataGridRowActivateDetail,
+  DataGridColumnResizeDetail,
+  DataGridCellEditCommitDetail,
+  DataGridColumnMoveDetail,
   DataGridViewportChangeDetail,
 } from '../dist/data-grid/data-grid.js';
 import type { UiDetails } from '../dist/details/details.js';
@@ -445,12 +451,23 @@ native checkboxes. */
 export type UiDataGridProps = {
   /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
   label?: UiDataGrid['label'] | undefined;
+  /** Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
+Alt+ArrowRight on it. */
+  resizable?: UiDataGrid['resizable'] | undefined;
+  /** Lets the user move and pin columns: drag a header within its pinned group, press
+Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown). */
+  reorderable?: UiDataGrid['reorderable'] | undefined;
   /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
   selection?: UiDataGrid['selection'] | undefined;
   /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. */
   columns?: UiDataGrid['columns'] | undefined;
   /** The data, one object per row. */
   rows?: UiDataGrid['rows'] | undefined;
+  /** Server mode: rows come from `dataSource.getRows({ start, end, sort, filters, signal })`,
+which resolves to `{ rows, total }`. The grid asks for the rows in view plus one view more,
+100 ms after scrolling, sorting or filtering stops, and aborts requests it no longer needs.
+Sorting and filtering are the server's job; `rows` is ignored. Set a new object to reload. */
+  dataSource?: UiDataGrid['dataSource'] | undefined;
   /** The key of a row, for selection. Default: its `id` property, else one key per row object. */
   rowKey?: UiDataGrid['rowKey'] | undefined;
   /** The keys (`rowKey`) of the selected rows. */
@@ -461,6 +478,13 @@ export type UiDataGridProps = {
   /** The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
 A column with `filter` gets a control in the filter row below the header. */
   filters?: UiDataGrid['filters'] | undefined;
+  /** Column widths set by the user, in px by column id. They win over the columns' `width` and
+are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. */
+  columnWidths?: UiDataGrid['columnWidths'] | undefined;
+  /** Column ids in display order, as the user arranged them. Columns not listed follow in `columns` order. */
+  columnOrder?: UiDataGrid['columnOrder'] | undefined;
+  /** Pinning set by the user, by column id: `start`, `end` or `false` (unpinned). Wins over the columns' `pinned`. */
+  columnPinning?: UiDataGrid['columnPinning'] | undefined;
 
   /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
   'onui-filter-change'?: ((e: CustomEvent<DataGridFilterChangeDetail>) => void) | undefined;
@@ -470,6 +494,12 @@ A column with `filter` gets a control in the filter row below the header. */
   'onui-selection-change'?: ((e: CustomEvent<DataGridSelectionChangeDetail>) => void) | undefined;
   /** The user pressed Enter on a data cell or double-clicked a row. */
   'onui-row-activate'?: ((e: CustomEvent<DataGridRowActivateDetail>) => void) | undefined;
+  /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
+  'onui-column-resize'?: ((e: CustomEvent<DataGridColumnResizeDetail>) => void) | undefined;
+  /** The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`). */
+  'onui-cell-edit-commit'?: ((e: CustomEvent<DataGridCellEditCommitDetail>) => void) | undefined;
+  /** The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code. */
+  'onui-column-move'?: ((e: CustomEvent<DataGridColumnMoveDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
   'onui-viewport-change'?: ((e: CustomEvent<DataGridViewportChangeDetail>) => void) | undefined;
 };
@@ -477,12 +507,23 @@ A column with `filter` gets a control in the filter row below the header. */
 export type UiDataGridSolidJsProps = {
   /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
   'prop:label'?: UiDataGrid['label'] | undefined;
+  /** Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
+Alt+ArrowRight on it. */
+  'prop:resizable'?: UiDataGrid['resizable'] | undefined;
+  /** Lets the user move and pin columns: drag a header within its pinned group, press
+Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown). */
+  'prop:reorderable'?: UiDataGrid['reorderable'] | undefined;
   /** `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox. */
   'prop:selection'?: UiDataGrid['selection'] | undefined;
   /** The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. */
   'prop:columns'?: UiDataGrid['columns'] | undefined;
   /** The data, one object per row. */
   'prop:rows'?: UiDataGrid['rows'] | undefined;
+  /** Server mode: rows come from `dataSource.getRows({ start, end, sort, filters, signal })`,
+which resolves to `{ rows, total }`. The grid asks for the rows in view plus one view more,
+100 ms after scrolling, sorting or filtering stops, and aborts requests it no longer needs.
+Sorting and filtering are the server's job; `rows` is ignored. Set a new object to reload. */
+  'prop:dataSource'?: UiDataGrid['dataSource'] | undefined;
   /** The key of a row, for selection. Default: its `id` property, else one key per row object. */
   'prop:rowKey'?: UiDataGrid['rowKey'] | undefined;
   /** The keys (`rowKey`) of the selected rows. */
@@ -493,6 +534,13 @@ export type UiDataGridSolidJsProps = {
   /** The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
 A column with `filter` gets a control in the filter row below the header. */
   'prop:filters'?: UiDataGrid['filters'] | undefined;
+  /** Column widths set by the user, in px by column id. They win over the columns' `width` and
+are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. */
+  'prop:columnWidths'?: UiDataGrid['columnWidths'] | undefined;
+  /** Column ids in display order, as the user arranged them. Columns not listed follow in `columns` order. */
+  'prop:columnOrder'?: UiDataGrid['columnOrder'] | undefined;
+  /** Pinning set by the user, by column id: `start`, `end` or `false` (unpinned). Wins over the columns' `pinned`. */
+  'prop:columnPinning'?: UiDataGrid['columnPinning'] | undefined;
   /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
   'on:ui-filter-change'?: ((e: CustomEvent<DataGridFilterChangeDetail>) => void) | undefined;
   /** The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code. */
@@ -501,6 +549,12 @@ A column with `filter` gets a control in the filter row below the header. */
   'on:ui-selection-change'?: ((e: CustomEvent<DataGridSelectionChangeDetail>) => void) | undefined;
   /** The user pressed Enter on a data cell or double-clicked a row. */
   'on:ui-row-activate'?: ((e: CustomEvent<DataGridRowActivateDetail>) => void) | undefined;
+  /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
+  'on:ui-column-resize'?: ((e: CustomEvent<DataGridColumnResizeDetail>) => void) | undefined;
+  /** The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`). */
+  'on:ui-cell-edit-commit'?: ((e: CustomEvent<DataGridCellEditCommitDetail>) => void) | undefined;
+  /** The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code. */
+  'on:ui-column-move'?: ((e: CustomEvent<DataGridColumnMoveDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
   'on:ui-viewport-change'?: ((e: CustomEvent<DataGridViewportChangeDetail>) => void) | undefined;
 
@@ -2132,22 +2186,34 @@ export type CustomElements = {
    * A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so
    * 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header
    * stays in view, and row height follows the density tokens. Data comes from `columns` and
-   * `rows`.
+   * `rows`, or from a server through `dataSource`.
    *
    * ## Attributes & Properties
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
    * - `label`: Accessible name of the grid, not shown. The `label` slot shows a visible one instead.
+   * - `resizable`: Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
+   * Alt+ArrowRight on it.
+   * - `reorderable`: Lets the user move and pin columns: drag a header within its pinned group, press
+   * Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown).
    * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
    * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. (property only)
    * - `rows`: The data, one object per row. (property only)
+   * - `dataSource`: Server mode: rows come from `dataSource.getRows({ start, end, sort, filters, signal })`,
+   * which resolves to `{ rows, total }`. The grid asks for the rows in view plus one view more,
+   * 100 ms after scrolling, sorting or filtering stops, and aborts requests it no longer needs.
+   * Sorting and filtering are the server's job; `rows` is ignored. Set a new object to reload. (property only)
    * - `rowKey`: The key of a row, for selection. Default: its `id` property, else one key per row object. (property only)
    * - `selected`: The keys (`rowKey`) of the selected rows. (property only)
    * - `sort`: The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
    * (numbers by value, text with the page language). Every column sorts unless `sortable: false`. (property only)
    * - `filters`: The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
    * A column with `filter` gets a control in the filter row below the header. (property only)
+   * - `columnWidths`: Column widths set by the user, in px by column id. They win over the columns' `width` and
+   * are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. (property only)
+   * - `columnOrder`: Column ids in display order, as the user arranged them. Columns not listed follow in `columns` order. (property only)
+   * - `columnPinning`: Pinning set by the user, by column id: `start`, `end` or `false` (unpinned). Wins over the columns' `pinned`. (property only)
    *
    * ## Events
    *
@@ -2157,6 +2223,9 @@ export type CustomElements = {
    * - `ui-sort-change`: The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.
    * - `ui-selection-change`: The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
    * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
+   * - `ui-column-resize`: The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.
+   * - `ui-cell-edit-commit`: The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`).
+   * - `ui-column-move`: The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code.
    * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
    *
    * ## Slots
@@ -2170,6 +2239,10 @@ export type CustomElements = {
    * Methods that can be called to access component functionality.
    *
    * - `scrollToIndex(index: number, align: 'start' | 'nearest' = 'nearest') => void`: Scrolls row `index` (in the sorted and filtered rows) into view.
+   * - `exportCsv(options: DataGridCsvOptions<Row> = {}) => Promise<string>`: The grid's data as CSV (RFC 4180): by default every row in the result (sorted and filtered)
+   * and the visible columns in display order, with a header row. Cells use the column's
+   * `format`, and text that a spreadsheet would run as a formula is prefixed with `'`. The CSV
+   * code loads on the first call. With `filename`, the file is also downloaded.
    *
    * ## CSS Custom Properties
    *
@@ -4182,22 +4255,34 @@ export type CustomElementsSolidJs = {
    * A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so
    * 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header
    * stays in view, and row height follows the density tokens. Data comes from `columns` and
-   * `rows`.
+   * `rows`, or from a server through `dataSource`.
    *
    * ## Attributes & Properties
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
    * - `label`: Accessible name of the grid, not shown. The `label` slot shows a visible one instead.
+   * - `resizable`: Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or
+   * Alt+ArrowRight on it.
+   * - `reorderable`: Lets the user move and pin columns: drag a header within its pinned group, press
+   * Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown).
    * - `selection`: `single` adds a radio button to each row, `multiple` a checkbox and a "select all" checkbox.
    * - `columns`: The columns (TDD §19 `ColumnDef`): `id`, `header`, `field` or `accessor`, `width`, `pinned`, `sortable`, `filter` (`text`, `number`, `date` or `set`), `align`, `format`, `cell`, `renderCell`. (property only)
    * - `rows`: The data, one object per row. (property only)
+   * - `dataSource`: Server mode: rows come from `dataSource.getRows({ start, end, sort, filters, signal })`,
+   * which resolves to `{ rows, total }`. The grid asks for the rows in view plus one view more,
+   * 100 ms after scrolling, sorting or filtering stops, and aborts requests it no longer needs.
+   * Sorting and filtering are the server's job; `rows` is ignored. Set a new object to reload. (property only)
    * - `rowKey`: The key of a row, for selection. Default: its `id` property, else one key per row object. (property only)
    * - `selected`: The keys (`rowKey`) of the selected rows. (property only)
    * - `sort`: The sort: `[{ id, direction }]`, the first entry first. The grid sorts `rows` by it
    * (numbers by value, text with the page language). Every column sorts unless `sortable: false`. (property only)
    * - `filters`: The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).
    * A column with `filter` gets a control in the filter row below the header. (property only)
+   * - `columnWidths`: Column widths set by the user, in px by column id. They win over the columns' `width` and
+   * are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. (property only)
+   * - `columnOrder`: Column ids in display order, as the user arranged them. Columns not listed follow in `columns` order. (property only)
+   * - `columnPinning`: Pinning set by the user, by column id: `start`, `end` or `false` (unpinned). Wins over the columns' `pinned`. (property only)
    *
    * ## Events
    *
@@ -4207,6 +4292,9 @@ export type CustomElementsSolidJs = {
    * - `ui-sort-change`: The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.
    * - `ui-selection-change`: The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
    * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
+   * - `ui-column-resize`: The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.
+   * - `ui-cell-edit-commit`: The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`).
+   * - `ui-column-move`: The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code.
    * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
    *
    * ## Slots
@@ -4220,6 +4308,10 @@ export type CustomElementsSolidJs = {
    * Methods that can be called to access component functionality.
    *
    * - `scrollToIndex(index: number, align: 'start' | 'nearest' = 'nearest') => void`: Scrolls row `index` (in the sorted and filtered rows) into view.
+   * - `exportCsv(options: DataGridCsvOptions<Row> = {}) => Promise<string>`: The grid's data as CSV (RFC 4180): by default every row in the result (sorted and filtered)
+   * and the visible columns in display order, with a header row. Cells use the column's
+   * `format`, and text that a spreadsheet would run as a formula is prefixed with `'`. The CSV
+   * code loads on the first call. With `filename`, the file is also downloaded.
    *
    * ## CSS Custom Properties
    *

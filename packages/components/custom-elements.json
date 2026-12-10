@@ -2478,17 +2478,201 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/data-grid/column-menu.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "menuButton",
+          "return": {
+            "type": {
+              "text": "TemplateResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "() => void"
+              }
+            }
+          ],
+          "description": "A header's menu button: opens the menu for its column. Not a tab stop (Alt+ArrowDown opens it)."
+        },
+        {
+          "kind": "function",
+          "name": "menuPanel",
+          "return": {
+            "type": {
+              "text": "TemplateResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "o",
+              "type": {
+                "text": "MenuOptions | undefined"
+              }
+            }
+          ],
+          "description": "The menu panel: a `popover=\"auto\"` with `role=\"menu\"`, empty until a column is chosen."
+        },
+        {
+          "kind": "function",
+          "name": "placeMenu",
+          "return": {
+            "type": {
+              "text": "Promise<(() => void) | undefined>"
+            }
+          },
+          "parameters": [
+            {
+              "name": "anchor",
+              "type": {
+                "text": "HTMLElement"
+              }
+            },
+            {
+              "name": "panel",
+              "type": {
+                "text": "HTMLElement"
+              }
+            }
+          ],
+          "description": "Places the open panel against `anchor` in engines without CSS anchor positioning (the core\nfallback positioner, imported only there). Returns the cleanup."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "menuButton",
+          "declaration": {
+            "name": "menuButton",
+            "module": "src/data-grid/column-menu.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "menuPanel",
+          "declaration": {
+            "name": "menuPanel",
+            "module": "src/data-grid/column-menu.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "placeMenu",
+          "declaration": {
+            "name": "placeMenu",
+            "module": "src/data-grid/column-menu.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/column-reorder.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "dragColumn",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "event",
+              "type": {
+                "text": "PointerEvent"
+              }
+            },
+            {
+              "name": "o",
+              "type": {
+                "text": "ColumnDrag"
+              }
+            }
+          ],
+          "description": "Follows a press on a header. Once the pointer has moved THRESHOLD px the header\ncaptures it and the press is a drag: the header under the pointer gets `data-drop` (`s` or\n`e`, the edge the column goes to) and the dragged header `data-drag`. Releasing drops the\ncolumn there, and the click that the release would cause (a sort) is swallowed. The header\nrectangles are read once, when the drag starts."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "dragColumn",
+          "declaration": {
+            "name": "dragColumn",
+            "module": "src/data-grid/column-reorder.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/column-resize.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "dragResize",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "event",
+              "type": {
+                "text": "PointerEvent"
+              }
+            },
+            {
+              "name": "o",
+              "type": {
+                "text": "ResizeDrag"
+              }
+            }
+          ],
+          "description": "Starts a resize drag from a `pointerdown` on the handle. The handle captures the pointer, so\nits listeners see every move until the button is released; they are removed when it is."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "dragResize",
+          "declaration": {
+            "name": "dragResize",
+            "module": "src/data-grid/column-resize.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/data-grid/data-grid.ts",
       "declarations": [
         {
           "kind": "variable",
           "name": "dataGridKeyboard",
-          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the cell below' }, { keys: ['ArrowUp'], action: 'Focus the cell above' }, { keys: ['Home'], action: 'Focus the first cell in the row' }, { keys: ['End'], action: 'Focus the last cell in the row' }, { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' }, { keys: ['Control+End'], action: 'Focus the last cell of the last row' }, { keys: ['PageDown'], action: 'Move focus down by the rows in view' }, { keys: ['PageUp'], action: 'Move focus up by the rows in view' }, { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter', }, { keys: ['F2'], action: 'On a filter cell: edit the filter' }, { keys: ['Escape'], action: 'While editing a filter: back to the filter cell' }, { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' }, { keys: ['Control+a'], action: 'Select every row (`selection=\"multiple\"`)' }, ] as const satisfies KeyboardMap",
+          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the cell below' }, { keys: ['ArrowUp'], action: 'Focus the cell above' }, { keys: ['Home'], action: 'Focus the first cell in the row' }, { keys: ['End'], action: 'Focus the last cell in the row' }, { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' }, { keys: ['Control+End'], action: 'Focus the last cell of the last row' }, { keys: ['PageDown'], action: 'Move focus down by the rows in view' }, { keys: ['PageUp'], action: 'Move focus up by the rows in view' }, { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`), or edit the cell when its column is `editable`. While editing a cell: commit the value. On a header: sort by the column. On a filter cell: edit the filter', }, { keys: ['F2'], action: 'On an editable cell or a filter cell: edit it' }, { keys: ['Escape'], action: 'While editing a cell: cancel the edit. While editing a filter: back to the filter cell', }, { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' }, { keys: ['Control+a'], action: 'Select every row (`selection=\"multiple\"`)' }, { keys: ['Alt+ArrowRight'], action: 'On a header (`resizable`): widen the column by 16 px (narrow it in RTL)', }, { keys: ['Alt+ArrowLeft'], action: 'On a header (`resizable`): narrow the column by 16 px (widen it in RTL)', }, { keys: ['Alt+Shift+ArrowRight'], action: 'On a header (`reorderable`): move the column one place right, within its pinned group', }, { keys: ['Alt+Shift+ArrowLeft'], action: 'On a header (`reorderable`): move the column one place left, within its pinned group', }, { keys: ['Alt+ArrowDown'], action: 'On a header (`reorderable` or `resizable`): open the column menu (move, pin, resize). In the menu, ArrowDown, ArrowUp, Home and End move between items and Escape closes it', }, ] as const satisfies KeyboardMap",
           "description": "Keyboard support (APG grid pattern): the grid is one tab stop; the arrow keys move between\ncells, including the header row. ArrowLeft and ArrowRight swap in right-to-left text. A\ncell holding a control (a sort button, a checkbox) focuses the control."
         },
         {
           "kind": "class",
-          "description": "A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so\n100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header\nstays in view, and row height follows the density tokens. Data comes from `columns` and\n`rows`.",
+          "description": "A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so\n100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header\nstays in view, and row height follows the density tokens. Data comes from `columns` and\n`rows`, or from a server through `dataSource`.",
           "name": "UiDataGrid",
           "cssProperties": [
             {
@@ -2548,6 +2732,19 @@
               },
               "default": "[]",
               "description": "The data, one object per row."
+            },
+            {
+              "kind": "field",
+              "name": "dataSource",
+              "privacy": "public",
+              "type": {
+                "text": "ServerDataSource<Row> | undefined"
+              },
+              "default": "undefined",
+              "description": "Server mode: rows come from `dataSource.getRows({ start, end, sort, filters, signal })`,\nwhich resolves to `{ rows, total }`. The grid asks for the rows in view plus one view more,\n100 ms after scrolling, sorting or filtering stops, and aborts requests it no longer needs.\nSorting and filtering are the server's job; `rows` is ignored. Set a new object to reload.",
+              "parsedType": {
+                "text": "{ getRows: {  } } | undefined"
+              }
             },
             {
               "kind": "field",
@@ -2622,7 +2819,67 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@374: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@374: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@375: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@375: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "resizable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or\nAlt+ArrowRight on it.",
+              "attribute": "resizable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "columnWidths",
+              "privacy": "public",
+              "type": {
+                "text": "Record<string, number>"
+              },
+              "default": "{}",
+              "description": "Column widths set by the user, in px by column id. They win over the columns' `width` and\nare clamped to `minWidth`/`maxWidth`. Keep it to restore a layout.",
+              "parsedType": {
+                "text": "{  }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "reorderable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lets the user move and pin columns: drag a header within its pinned group, press\nAlt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown).",
+              "attribute": "reorderable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "columnOrder",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "Column ids in display order, as the user arranged them. Columns not listed follow in `columns` order."
+            },
+            {
+              "kind": "field",
+              "name": "columnPinning",
+              "privacy": "public",
+              "type": {
+                "text": "Pinning"
+              },
+              "default": "{}",
+              "description": "Pinning set by the user, by column id: `start`, `end` or `false` (unpinned). Wins over the columns' `pinned`.",
+              "parsedType": {
+                "text": "{  }"
               }
             },
             {
@@ -2645,8 +2902,44 @@
               "privacy": "private",
               "type": {
                 "text": "GridModel<Row>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#stale",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
               },
-              "readonly": true
+              "default": "false",
+              "description": "A server-mode model destroyed on disconnect, to be created again on connect."
+            },
+            {
+              "kind": "method",
+              "name": "#createModel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "GridModel<Row>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "dataSource",
+                  "optional": true,
+                  "type": {
+                    "text": "ServerDataSource<Row>"
+                  }
+                },
+                {
+                  "name": "state",
+                  "optional": true,
+                  "type": {
+                    "text": "GridState"
+                  }
+                }
+              ],
+              "description": "A model in client mode, or in server mode over `dataSource`, starting from `state`. A\nserver-mode model renders again whenever rows or the loading state change."
             },
             {
               "kind": "field",
@@ -2742,24 +3035,24 @@
             },
             {
               "kind": "field",
-              "name": "#filtering",
+              "name": "#f",
               "privacy": "private",
               "type": {
-                "text": "typeof Filtering | undefined"
+                "text": "Partial<Features>"
               },
-              "description": "The filtering feature, loaded when a column has `filter`.",
+              "readonly": true,
+              "default": "{}",
+              "description": "Feature modules loaded so far.",
               "parsedType": {
-                "text": "{ setValues: {  }, filterControls: {  }, writeFilter: {  }, readFilter: {  } } | undefined"
+                "text": "{ editing?: { editor: {  }, readValue: {  }, writeValue: {  } }, filtering?: { setValues: {  }, filterControls: {  }, writeFilter: {  }, readFilter: {  } }, resize?: { dragResize: {  } }, reorder?: { dragColumn: {  } }, menu?: { menuButton: {  }, menuPanel: {  }, placeMenu: {  } } }"
               }
             },
             {
               "kind": "field",
-              "name": "#loadingFilters",
+              "name": "#loading",
               "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
+              "readonly": true,
+              "default": "new Set<keyof Features>()"
             },
             {
               "kind": "field",
@@ -2779,7 +3072,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@985: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@375: {  }, __@dispose@1022: {  } } | undefined"
               }
             },
             {
@@ -2933,6 +3226,26 @@
               "description": "Scrolls row `index` (in the sorted and filtered rows) into view."
             },
             {
+              "kind": "method",
+              "name": "exportCsv",
+              "return": {
+                "type": {
+                  "text": "Promise<string>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "default": "{}",
+                  "type": {
+                    "text": "DataGridCsvOptions<Row>"
+                  },
+                  "description": "`columns` (`visible` or `all`), `rows` (`all`, `page` or `selected`),\n`delimiter`, `header`, `bom`, `formatters`, `useColumnFormat`, `formulaGuard`, `filename`."
+                }
+              ],
+              "description": "The grid's data as CSV (RFC 4180): by default every row in the result (sorted and filtered)\nand the visible columns in display order, with a header row. Cells use the column's\n`format`, and text that a spreadsheet would run as a formula is prefixed with `'`. The CSV\ncode loads on the first call. With `filename`, the file is also downloaded."
+            },
+            {
               "kind": "field",
               "name": "#onScroll",
               "privacy": "private",
@@ -2975,6 +3288,32 @@
                 }
               ],
               "description": "Brings the model in line with the properties set since the last update."
+            },
+            {
+              "kind": "method",
+              "name": "#load",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "K"
+                  }
+                },
+                {
+                  "name": "needed",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "load",
+                  "type": {
+                    "text": "() => Promise<Features[K]>"
+                  }
+                }
+              ],
+              "description": "Imports a feature module the first time it is `needed`, then renders again."
             },
             {
               "kind": "field",
@@ -3043,6 +3382,254 @@
                 }
               ],
               "description": "Grid navigation (see dataGridKeyboard)."
+            },
+            {
+              "kind": "method",
+              "name": "#setWidth",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                },
+                {
+                  "name": "width",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Sets the user width of `def`, clamped to its `minWidth` (at least 40 px) and `maxWidth`."
+            },
+            {
+              "kind": "method",
+              "name": "#resized",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                },
+                {
+                  "name": "prev",
+                  "type": {
+                    "text": "Record<string, number>"
+                  }
+                }
+              ],
+              "description": "After a resize: fires the cancelable `ui-column-resize` (cancelling puts `prev` back) and\nannounces the width. Nothing happens when the width did not change."
+            },
+            {
+              "kind": "method",
+              "name": "#menu",
+              "privacy": "private",
+              "description": "The column menu feature, when the grid offers the menu and it has loaded."
+            },
+            {
+              "kind": "method",
+              "name": "#group",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                }
+              ],
+              "description": "The columns of `def`'s pinned group, in display order."
+            },
+            {
+              "kind": "method",
+              "name": "#orderWith",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                },
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                }
+              ],
+              "description": "The column order with `def` moved to the place of `target`."
+            },
+            {
+              "kind": "method",
+              "name": "#move",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                },
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "{ columnOrder?: string[]; columnPinning?: Pinning }"
+                  }
+                }
+              ],
+              "description": "Moves or pins `def` through the cancelable `ui-column-move`; then announces the column's new\nposition and moves focus to its header."
+            },
+            {
+              "kind": "method",
+              "name": "#pin",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                },
+                {
+                  "name": "pin",
+                  "type": {
+                    "text": "'start' | 'end' | false"
+                  }
+                }
+              ],
+              "description": "Pins `def` to an edge, or unpins it (`false`)."
+            },
+            {
+              "kind": "method",
+              "name": "#startDrag",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                },
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                }
+              ],
+              "description": "A press on a header of a reorderable grid: the reorder feature follows a drag."
+            },
+            {
+              "kind": "field",
+              "name": "#menuFor",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Column the menu is for."
+            },
+            {
+              "kind": "field",
+              "name": "#menuOpen",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#menuCleanup",
+              "privacy": "private",
+              "type": {
+                "text": "(() => void) | undefined"
+              },
+              "parsedType": {
+                "text": "{  } | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#openMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                }
+              ],
+              "description": "Opens the column menu from the keyboard."
+            },
+            {
+              "kind": "method",
+              "name": "#menuToggled",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "ToggleEvent"
+                  }
+                }
+              ],
+              "description": "The menu opened (focus its first item) or closed (focus goes back to its header)."
+            },
+            {
+              "kind": "method",
+              "name": "#menuAction",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                },
+                {
+                  "name": "action",
+                  "type": {
+                    "text": "ColumnMenu.MenuAction"
+                  }
+                }
+              ],
+              "description": "A column menu item."
+            },
+            {
+              "kind": "method",
+              "name": "#menuOptions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ColumnMenu.MenuOptions | undefined"
+                }
+              },
+              "description": "What the column menu offers for the column it is for."
+            },
+            {
+              "kind": "method",
+              "name": "#startResize",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "PointerEvent"
+                  }
+                },
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row>"
+                  }
+                }
+              ],
+              "description": "A drag of a header's resize handle (the resize feature follows the pointer)."
             },
             {
               "kind": "method",
@@ -3163,6 +3750,98 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "field",
+              "name": "#edit",
+              "privacy": "private",
+              "type": {
+                "text": "{ r: number; c: number; def: ColumnDef<Row>; row: Row; index: number } | undefined"
+              },
+              "description": "The cell being edited: grid row and column, and what the edit is about.",
+              "parsedType": {
+                "text": "{ r: number, c: number, def: { id: string, header: string, field?: field, accessor?: {  }, width?: number, minWidth?: number, maxWidth?: number, pinned?: 'start' | 'end', sortable?: false | true, filter?: 'number' | 'text' | 'date' | 'set', align?: 'start' | 'end' | 'center', format?: {  }, cell?: {  }, renderCell?: {  }, editable?: false | true | {  }, sortFn?: {  }, filterFn?: {  } }, row: Row, index: number } | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#editable",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row> | undefined"
+                  }
+                },
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "Row | undefined"
+                  }
+                }
+              ],
+              "description": "`true` when the column of `def` is editable for `row`."
+            },
+            {
+              "kind": "method",
+              "name": "#canEdit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "r",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "c",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "`true` when cell (r, c) is a data cell that can be edited now."
+            },
+            {
+              "kind": "method",
+              "name": "#startEdit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "r",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "c",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Puts an editor in cell (r, c), focused with its text selected."
+            },
+            {
+              "kind": "method",
+              "name": "#endEdit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "commit",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "refocus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Ends the edit. `commit` reads the editor and, when the value changed, fires the cancelable\n`ui-cell-edit-commit`; unless it is cancelled the value is written into the row. `refocus`\n(Enter, Escape) puts focus back on the cell; focus leaving the editor goes where it went."
             },
             {
               "kind": "method",
@@ -3400,6 +4079,27 @@
             },
             {
               "type": {
+                "text": "CustomEvent<DataGridColumnResizeDetail>"
+              },
+              "description": "The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.",
+              "name": "ui-column-resize"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<DataGridCellEditCommitDetail>"
+              },
+              "description": "The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`).",
+              "name": "ui-cell-edit-commit"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<DataGridColumnMoveDetail>"
+              },
+              "description": "The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code.",
+              "name": "ui-column-move"
+            },
+            {
+              "type": {
                 "text": "CustomEvent<DataGridViewportChangeDetail>"
               },
               "description": "The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.",
@@ -3415,6 +4115,24 @@
               "default": "''",
               "description": "Accessible name of the grid, not shown. The `label` slot shows a visible one instead.",
               "fieldName": "label"
+            },
+            {
+              "name": "resizable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lets the user resize columns: drag the edge of a header, or press Alt+ArrowLeft or\nAlt+ArrowRight on it.",
+              "fieldName": "resizable"
+            },
+            {
+              "name": "reorderable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lets the user move and pin columns: drag a header within its pinned group, press\nAlt+Shift+ArrowLeft or Alt+Shift+ArrowRight on it, or use its column menu (Alt+ArrowDown).",
+              "fieldName": "reorderable"
             },
             {
               "name": "selection",
@@ -3484,15 +4202,15 @@
               },
               {
                 "keys": ["Enter"],
-                "action": "On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter"
+                "action": "On a data cell: activate the row (`ui-row-activate`), or edit the cell when its column is `editable`. While editing a cell: commit the value. On a header: sort by the column. On a filter cell: edit the filter"
               },
               {
                 "keys": ["F2"],
-                "action": "On a filter cell: edit the filter"
+                "action": "On an editable cell or a filter cell: edit it"
               },
               {
                 "keys": ["Escape"],
-                "action": "While editing a filter: back to the filter cell"
+                "action": "While editing a cell: cancel the edit. While editing a filter: back to the filter cell"
               },
               {
                 "keys": [" "],
@@ -3501,6 +4219,26 @@
               {
                 "keys": ["Control+a"],
                 "action": "Select every row (`selection=\"multiple\"`)"
+              },
+              {
+                "keys": ["Alt+ArrowRight"],
+                "action": "On a header (`resizable`): widen the column by 16 px (narrow it in RTL)"
+              },
+              {
+                "keys": ["Alt+ArrowLeft"],
+                "action": "On a header (`resizable`): narrow the column by 16 px (widen it in RTL)"
+              },
+              {
+                "keys": ["Alt+Shift+ArrowRight"],
+                "action": "On a header (`reorderable`): move the column one place right, within its pinned group"
+              },
+              {
+                "keys": ["Alt+Shift+ArrowLeft"],
+                "action": "On a header (`reorderable`): move the column one place left, within its pinned group"
+              },
+              {
+                "keys": ["Alt+ArrowDown"],
+                "action": "On a header (`reorderable` or `resizable`): open the column menu (move, pin, resize). In the menu, ArrowDown, ArrowUp, Home and End move between items and Escape closes it"
               }
             ],
             "module": "src/data-grid/data-grid.ts"
@@ -3508,11 +4246,7 @@
         },
         {
           "kind": "variable",
-          "name": "sort"
-        },
-        {
-          "kind": "variable",
-          "name": "direction"
+          "name": "width"
         }
       ],
       "exports": [
@@ -3566,6 +4300,22 @@
         },
         {
           "kind": "js",
+          "name": "ServerDataSource",
+          "declaration": {
+            "name": "ServerDataSource",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ServerRowRequest",
+          "declaration": {
+            "name": "ServerRowRequest",
+            "module": "model/types.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "SetFilter",
           "declaration": {
             "name": "SetFilter",
@@ -3606,6 +4356,14 @@
         },
         {
           "kind": "js",
+          "name": "CsvFormatter",
+          "declaration": {
+            "name": "CsvFormatter",
+            "module": "model/csv.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "dataGridKeyboard",
           "declaration": {
             "name": "dataGridKeyboard",
@@ -3641,6 +4399,116 @@
           "declaration": {
             "name": "UiDataGrid",
             "module": "src/data-grid/data-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/editing.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "editor",
+          "return": {
+            "type": {
+              "text": "TemplateResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "The editor of a cell: a native text input, or a number input when the value is a number.\nIt has the class `e`; `label` is its accessible name (the column header)."
+        },
+        {
+          "kind": "function",
+          "name": "readValue",
+          "return": {
+            "type": {
+              "text": "unknown"
+            }
+          },
+          "parameters": [
+            {
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement"
+              }
+            },
+            {
+              "name": "old",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "The editor's value: a number (or `null` when empty) when the old value was a number, else text."
+        },
+        {
+          "kind": "function",
+          "name": "writeValue",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "row",
+              "type": {
+                "text": "Row"
+              }
+            },
+            {
+              "name": "def",
+              "type": {
+                "text": "ColumnDef<Row>"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "Writes a committed value into `row` (`row[field]`, else `row[id]`). A column with only an\n`accessor` has nowhere to write: it returns `false` and the app stores the value from the\nevent."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "editor",
+          "declaration": {
+            "name": "editor",
+            "module": "src/data-grid/editing.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "readValue",
+          "declaration": {
+            "name": "readValue",
+            "module": "src/data-grid/editing.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "writeValue",
+          "declaration": {
+            "name": "writeValue",
+            "module": "src/data-grid/editing.ts"
           }
         }
       ]
@@ -13663,7 +14531,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@374: {  }, __@dispose@985: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@375: {  }, __@dispose@1022: {  } } | undefined"
               }
             },
             {

@@ -6,7 +6,8 @@ import { html } from 'lit';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import './define.js';
-import type { ColumnDef, UiDataGrid } from './data-grid.js';
+import '../button/define.js';
+import type { ColumnDef, ServerDataSource, UiDataGrid } from './data-grid.js';
 
 const { args, argTypes } = getStorybookHelpers('ui-data-grid');
 
@@ -238,6 +239,233 @@ export const Filtering: Story = {
         (grid.shadowRoot!.activeElement as HTMLElement).closest('[role="row"]'),
       ).toHaveAttribute('aria-rowindex', '3'),
     );
+  },
+};
+
+/**
+ * `resizable`: drag the edge of a header, or press Alt+ArrowLeft or Alt+ArrowRight on it. The
+ * widths are in `columnWidths`; `ui-column-resize` reports each change.
+ */
+export const ResizableColumns: Story = {
+  render: () => html`
+    <ui-data-grid
+      label="Employees"
+      resizable
+      .columns=${columns.map((c) => (c.id === 'name' ? { ...c, minWidth: 120, maxWidth: 320 } : c))}
+      .rows=${rows.slice(0, 1000)}
+    ></ui-data-grid>
+  `,
+  play: async ({ canvasElement }) => {
+    const grid = host(canvasElement);
+    const onResize = fn();
+    grid.addEventListener('ui-column-resize', onResize);
+    const name = await inGrid(canvasElement).findByRole('button', { name: 'Name' });
+    await waitFor(() => expect(grid.shadowRoot!.querySelector('.rz')).not.toBeNull());
+    name.focus();
+    await userEvent.keyboard('{Alt>}{ArrowRight}{ArrowRight}{/Alt}');
+    await expect(onResize).toHaveBeenCalledTimes(2);
+    await expect(grid.columnWidths).toEqual({ name: 212 });
+    // Setting the widths from code fires nothing.
+    grid.columnWidths = {};
+    await grid.updateComplete;
+    await expect(onResize).toHaveBeenCalledTimes(2);
+  },
+};
+
+/**
+ * `reorderable`: drag a header within its pinned group, press Alt+Shift+ArrowLeft or
+ * Alt+Shift+ArrowRight on it, or open its column menu (the dots, or Alt+ArrowDown) to move it or
+ * pin it to an edge. `columnOrder` and `columnPinning` hold the result; `ui-column-move` reports
+ * each change. The play function ends with the menu open.
+ */
+export const ReorderableColumns: Story = {
+  render: () => html`
+    <ui-data-grid
+      label="Employees"
+      reorderable
+      resizable
+      style="max-inline-size: 48rem"
+      .columns=${columns}
+      .rows=${rows.slice(0, 1000)}
+    ></ui-data-grid>
+  `,
+  play: async ({ canvasElement }) => {
+    const grid = host(canvasElement);
+    const canvas = inGrid(canvasElement);
+    const onMove = fn();
+    grid.addEventListener('ui-column-move', onMove);
+    await canvas.findByRole('button', { name: 'Name column options' });
+    const name = canvas.getByRole('button', { name: 'Name' });
+    name.focus();
+    await userEvent.keyboard('{Alt>}{Shift>}{ArrowRight}{/Shift}{/Alt}');
+    await waitFor(() => expect(grid.columnOrder.slice(0, 2)).toEqual(['team', 'name']));
+    await expect(onMove).toHaveBeenCalledTimes(1);
+    // Pin Name to the left from its menu.
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    await userEvent.click(await canvas.findByRole('menuitem', { name: 'Pin to the left' }));
+    await waitFor(() => expect(grid.columnPinning).toEqual({ name: 'start' }));
+    await expect(onMove).toHaveBeenCalledTimes(2);
+    // Setting the order from code fires nothing.
+    grid.columnOrder = [];
+    await grid.updateComplete;
+    await expect(onMove).toHaveBeenCalledTimes(2);
+    await userEvent.click(canvas.getByRole('button', { name: 'Salary column options' }));
+    await expect(await canvas.findByRole('menu', { name: 'Salary column options' })).toBeVisible();
+  },
+};
+
+/**
+ * `editable` on a column: Enter, F2 or a double click edits a cell; Enter commits, Escape
+ * cancels, and leaving the editor commits. `ui-cell-edit-commit` is cancelable; here salaries
+ * above 200,000 are refused. The play function ends with an editor open.
+ */
+export const InlineEditing: Story = {
+  render: () => {
+    const data = employees(200);
+    return html`
+      <ui-data-grid
+        label="Employees"
+        .columns=${columns.map((c) =>
+          c.id === 'name' || c.id === 'salary' || c.id === 'city' ? { ...c, editable: true } : c,
+        )}
+        .rows=${data}
+        @ui-cell-edit-commit=${(e: CustomEvent<{ column: string; value: unknown }>) => {
+          if (e.detail.column === 'salary' && Number(e.detail.value) > 200_000) e.preventDefault();
+        }}
+      ></ui-data-grid>
+    `;
+  },
+  play: async ({ canvasElement }) => {
+    const grid = host(canvasElement);
+    const canvas = inGrid(canvasElement);
+    const onCommit = fn();
+    grid.addEventListener('ui-cell-edit-commit', onCommit);
+    // Waits use getBy: findBy cannot observe a shadow root once it has to wait.
+    const focused = () => grid.shadowRoot!.activeElement;
+    await waitFor(() => expect(canvas.getByRole('gridcell', { name: 'Employee 1' })).toBeVisible());
+    // The editing feature loads on demand; read-only cells are marked once it has.
+    await waitFor(() => expect(grid.shadowRoot!.querySelector('[aria-readonly]')).not.toBeNull());
+    canvas.getByRole('gridcell', { name: 'Employee 1' }).focus();
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(canvas.getByRole('textbox', { name: 'Name' })).toBe(focused()));
+    await userEvent.keyboard('Ada Lovelace{Enter}');
+    await expect(onCommit).toHaveBeenCalledTimes(1);
+    await waitFor(() =>
+      expect(canvas.getByRole('gridcell', { name: 'Ada Lovelace' })).toBeVisible(),
+    );
+    // A refused value stays as it was.
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}{F2}');
+    await userEvent.keyboard('999999{Enter}');
+    await expect(onCommit).toHaveBeenCalledTimes(2);
+    await expect(grid.rows[0]!.salary).not.toBe(999_999);
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{Enter}');
+    await waitFor(() => expect(canvas.getByRole('textbox', { name: 'City' })).toBe(focused()));
+  },
+};
+
+/**
+ * `exportCsv()` returns the sorted and filtered rows as CSV (the visible columns, with `format`);
+ * `exportCsv({ filename })` also downloads it. The CSV code loads on the first call.
+ */
+export const CsvExport: Story = {
+  render: () => {
+    const preview = async (e: Event) => {
+      const root = (e.target as HTMLElement).closest('div')!;
+      const grid = root.querySelector<UiDataGrid<Employee>>('ui-data-grid')!;
+      root.querySelector('output')!.textContent = await grid.exportCsv({ rows: 'selected' });
+    };
+    return html`
+      <div style="display: grid; gap: var(--ui-space-3)">
+        <ui-data-grid
+          label="Employees"
+          selection="multiple"
+          style="--ui-data-grid-height: 16rem"
+          .columns=${columns}
+          .rows=${rows.slice(0, 50)}
+          .selected=${['e1', 'e2']}
+          .sort=${[{ id: 'salary', direction: 'desc' }]}
+        ></ui-data-grid>
+        <span>
+          <ui-button @click=${preview}>Preview selected rows as CSV</ui-button>
+          <ui-button
+            variant="secondary"
+            @click=${(e: Event) =>
+              (e.target as HTMLElement)
+                .closest('div')!
+                .querySelector<UiDataGrid<Employee>>('ui-data-grid')!
+                .exportCsv({ filename: 'employees.csv', bom: true })}
+            >Download CSV</ui-button
+          >
+        </span>
+        <output style="white-space: pre; font: var(--ui-font-code-md)"></output>
+      </div>
+    `;
+  },
+  play: async ({ canvasElement }) => {
+    await waitFor(() => expect(dataRows(canvasElement).length).toBeGreaterThan(0));
+    await userEvent.click(canvasElement.querySelector('ui-button')!);
+    const output = canvasElement.querySelector('output')!;
+    await waitFor(() => expect(output.textContent).toContain('Name,Team,Role,Salary'));
+    await expect(output.textContent!.trim().split('\n')).toHaveLength(3);
+  },
+};
+
+/**
+ * A stand-in for an API: sorts and filters 1,000,000 generated rows and answers after 150 ms,
+ * honouring the abort signal.
+ */
+const fakeServer: ServerDataSource<Employee> = {
+  getRows: ({ start, end, sort, filters, signal }) =>
+    new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        const total = 1_000_000;
+        const name = filters.find((f) => f.id === 'name' && f.type === 'text');
+        const desc = sort[0]?.id === 'name' && sort[0].direction === 'desc';
+        // Only rows `start` to `end` are built: the server does the work, the grid gets a slice.
+        const match = name?.type === 'text' ? name.value.replace(/\D/g, '') : '';
+        const count = match ? Math.min(total, 1) : total;
+        const rows = Array.from({ length: Math.max(0, Math.min(end, count) - start) }, (_, i) => {
+          const n = match ? Number(match) : desc ? total - (start + i) : start + i + 1;
+          return { ...employees(1)[0]!, id: `e${n}`, name: `Employee ${n}` };
+        });
+        resolve({ rows, total: count });
+      }, 150);
+      signal.addEventListener('abort', () => {
+        clearTimeout(timer);
+        reject(new DOMException('Aborted', 'AbortError'));
+      });
+    }),
+};
+
+/**
+ * `dataSource`: rows come from a server, a page around the view at a time. Rows still loading
+ * show placeholders and the grid is `aria-busy`; sorting and filtering are sent to the server.
+ */
+export const ServerDataSourceStory: Story = {
+  name: 'Server data source',
+  render: () => html`
+    <ui-data-grid
+      label="Employees"
+      selection="multiple"
+      .columns=${columns.map((c) => (c.id === 'name' ? { ...c, filter: 'text' as const } : c))}
+      .dataSource=${fakeServer}
+    ></ui-data-grid>
+  `,
+  play: async ({ canvasElement }) => {
+    const grid = host(canvasElement);
+    const canvas = inGrid(canvasElement);
+    const body = () => grid.shadowRoot!.querySelector('[role="grid"]')!;
+    await waitFor(() => expect(body()).toHaveAttribute('aria-rowcount', '1000002'), {
+      timeout: 3000,
+    });
+    await waitFor(() => expect(canvas.getByRole('gridcell', { name: 'Employee 1' })).toBeVisible());
+    await userEvent.click(canvas.getByRole('button', { name: 'Name' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Name' }));
+    await waitFor(
+      () => expect(canvas.getByRole('gridcell', { name: 'Employee 1000000' })).toBeVisible(),
+      { timeout: 3000 },
+    );
+    await waitFor(() => expect(body()).not.toHaveAttribute('aria-busy'));
   },
 };
 

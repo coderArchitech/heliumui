@@ -4,6 +4,9 @@ import * as React from 'react';
 import { createComponent, type EventName } from '@lit/react';
 import {
   UiDataGrid,
+  type DataGridCellEditCommitDetail,
+  type DataGridColumnMoveDetail,
+  type DataGridColumnResizeDetail,
   type DataGridFilterChangeDetail,
   type DataGridRowActivateDetail,
   type DataGridSelectionChangeDetail,
@@ -11,13 +14,25 @@ import {
   type DataGridViewportChangeDetail,
 } from '@heliumui/ui/data-grid';
 
-/** A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header stays in view, and row height follows the density tokens. Data comes from `columns` and `rows`. Wraps `<ui-data-grid>`. */
+/** A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header stays in view, and row height follows the density tokens. Data comes from `columns` and `rows`, or from a server through `dataSource`. Wraps `<ui-data-grid>`. */
 export const DataGrid = createComponent({
   tagName: 'ui-data-grid',
   elementClass: UiDataGrid,
   react: React,
   displayName: 'DataGrid',
   events: {
+    /** The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`). */
+    onUiCellEditCommit: 'ui-cell-edit-commit' as EventName<
+      CustomEvent<DataGridCellEditCommitDetail> & { currentTarget: UiDataGrid }
+    >,
+    /** The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code. */
+    onUiColumnMove: 'ui-column-move' as EventName<
+      CustomEvent<DataGridColumnMoveDetail> & { currentTarget: UiDataGrid }
+    >,
+    /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
+    onUiColumnResize: 'ui-column-resize' as EventName<
+      CustomEvent<DataGridColumnResizeDetail> & { currentTarget: UiDataGrid }
+    >,
     /** The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code. */
     onUiFilterChange: 'ui-filter-change' as EventName<
       CustomEvent<DataGridFilterChangeDetail> & { currentTarget: UiDataGrid }

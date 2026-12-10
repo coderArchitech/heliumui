@@ -122,8 +122,56 @@
   {
     "name": "ui-data-grid (incremental, grid)",
     "path": "packages/components/dist/data-grid/define.js",
-    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "./column-menu.js",
+      "./column-reorder.js",
+      "./column-resize.js",
+      "./editing.js",
+      "./filtering.js",
+      "./model/csv.js"
+    ],
     "limit": "20 kB"
+  },
+  {
+    "name": "ui-data-grid column-menu (loaded on demand)",
+    "path": "packages/components/dist/data-grid/column-menu.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "ui-data-grid column-reorder (loaded on demand)",
+    "path": "packages/components/dist/data-grid/column-reorder.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "ui-data-grid column-resize (loaded on demand)",
+    "path": "packages/components/dist/data-grid/column-resize.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "ui-data-grid editing (loaded on demand)",
+    "path": "packages/components/dist/data-grid/editing.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "ui-data-grid filtering (loaded on demand)",
+    "path": "packages/components/dist/data-grid/filtering.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "3 kB"
+  },
+  {
+    "name": "ui-data-grid model/csv (loaded on demand)",
+    "path": "packages/components/dist/data-grid/model/csv.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "3 kB"
   },
   {
     "name": "ui-details (incremental, simple)",
@@ -319,6 +367,14 @@
   {
     "name": "all components together",
     "path": "packages/components/generated/size/all.js",
+    "ignore": [
+      "./column-menu.js",
+      "./column-reorder.js",
+      "./column-resize.js",
+      "./editing.js",
+      "./filtering.js",
+      "./model/csv.js"
+    ],
     "limit": "45 kB"
   },
   {

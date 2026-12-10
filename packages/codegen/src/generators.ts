@@ -50,6 +50,8 @@ export interface GeneratorOptions {
     shared?: string;
     /** Every component plus the runtime. */
     all?: string;
+    /** Budget for each module a component loads on demand (`import('./x.js')`). Default 3 kB. */
+    lazy?: string;
     /** Packages left out of the per-component entries. */
     ignore?: string[];
     /** Entries that do not come from the manifest, such as the tokens theme CSS. */
@@ -281,6 +283,29 @@ export function siblingImports(
   return found;
 }
 
+/** `import('./filtering.js')`: a module of the same directory (or below it), loaded on demand. */
+const LAZY_IMPORT = /\bimport\(\s*['"](\.\/[\w./-]+\.js)['"]\s*\)/g;
+
+/**
+ * Per component directory, the modules of that directory it imports on demand with `import()`
+ * (TDD §19 feature modules such as the data grid's filtering). A page loads them only when the
+ * feature is used, so they are measured in entries of their own and left out of the
+ * component's entry and of "all components together" (TDD §19: lazily loaded features keep the
+ * grid core under its budget).
+ */
+export function lazyImports(packageDir: string, sourceFiles: string[]): Map<string, Set<string>> {
+  const found = new Map<string, Set<string>>();
+  for (const file of sourceFiles) {
+    const dir = /^src\/([\w-]+)\//.exec(file)?.[1];
+    if (!dir || file.endsWith('/cdn.ts')) continue;
+    const text = readFileSync(resolve(packageDir, file), 'utf8');
+    for (const [, spec] of text.matchAll(LAZY_IMPORT)) {
+      found.set(dir, (found.get(dir) ?? new Set()).add(spec!));
+    }
+  }
+  return found;
+}
+
 /**
  * Re-exports exactly the bindings the components import, so the bundler keeps what a real page
  * loads and tree-shakes the rest (TDD §25 `p0-runtime.js`).
@@ -379,6 +404,7 @@ export function sizeLimitEntries(
   options: GeneratorOptions['sizeLimit'] = {},
   split?: RuntimeSplit,
   siblings: Map<string, Set<string>> = new Map(),
+  lazy: Map<string, Set<string>> = new Map(),
 ): SizeLimitEntry[] {
   const tiers = { ...DEFAULT_TIERS, ...options.tiers };
   const ignore = options.ignore ?? DEFAULT_IGNORE;
@@ -406,16 +432,28 @@ export function sizeLimitEntries(
     const tier = list
       .map((c) => c.declaration.size as SizeTier)
       .sort((a, b) => Object.keys(tiers).indexOf(b) - Object.keys(tiers).indexOf(a))[0]!;
+    const tags = list.map((c) => c.tag).join(' + ');
+    const onDemand = [...(lazy.get(dir) ?? [])].sort();
     entries.push({
-      name: `${list.map((c) => c.tag).join(' + ')} (incremental, ${tier})`,
+      name: `${tags} (incremental, ${tier})`,
       path: posix.join(packagePath, `dist/${dir}/define.js`),
-      ignore: [...ignore, ...[...(siblings.get(dir) ?? [])].sort()],
+      ignore: [...ignore, ...[...(siblings.get(dir) ?? [])].sort(), ...onDemand],
       limit: tiers[tier],
     });
+    for (const spec of onDemand) {
+      entries.push({
+        name: `${tags} ${spec.slice(2, -3)} (loaded on demand)`,
+        path: posix.join(packagePath, `dist/${dir}/${spec.slice(2)}`),
+        ignore: [...ignore],
+        limit: options.lazy ?? '3 kB',
+      });
+    }
   }
+  const allLazy = [...new Set([...lazy.values()].flatMap((set) => [...set]))].sort();
   entries.push({
     name: 'all components together',
     path: posix.join(packagePath, 'generated/size/all.js'),
+    ...(allLazy.length > 0 ? { ignore: allLazy } : {}),
     limit: options.all ?? '45 kB',
   });
   return [...entries, ...(options.extra ?? [])];
@@ -575,6 +613,7 @@ export async function generateAll(ctx: GeneratorContext): Promise<GeneratedFile[
           options.sizeLimit,
           split,
           siblingImports(packageDir, ctx.sourceFiles),
+          lazyImports(packageDir, ctx.sourceFiles),
         ),
       ),
       committed: true,
