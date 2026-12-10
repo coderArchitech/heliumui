@@ -55,3 +55,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0033](0033-ui-data-grid.md) | `ui-data-grid` | accepted |
 | [RFC-0034](0034-ui-calendar.md) | `ui-calendar`, `CalendarView` | accepted |
 | [RFC-0035](0035-ui-date-picker.md) | `ui-date-picker` | accepted |
+| [RFC-0036](0036-ui-date-range-picker.md) | `ui-date-range-picker` | accepted |

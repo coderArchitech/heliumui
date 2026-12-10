@@ -37,6 +37,7 @@ test('server-renders the date form and hydrates it', async ({ page, request }, t
   test.skip(!['next', 'nuxt'].includes(testInfo.project.name), 'client-rendered playground');
   const html = await (await request.get('/scenarios/date-form')).text();
   expect(html).toContain('<ui-date-picker');
+  expect(html).toContain('<ui-date-range-picker');
   await page.goto('/scenarios/date-form');
   await page.getByRole('textbox', { name: 'Start date' }).fill('11/26/2026');
   await page.getByRole('textbox', { name: 'Start date' }).press('Enter');

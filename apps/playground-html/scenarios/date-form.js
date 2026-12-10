@@ -5,6 +5,9 @@ const $ = (selector) => document.querySelector(selector);
 const out = (id) => $(`[data-testid="${id}"]`);
 const form = $('form');
 const start = $('ui-date-picker');
+const stay = $('ui-date-range-picker');
+// A fixed preset, so the scenario does not depend on today.
+stay.presets = [{ label: 'Christmas week', start: '2026-12-21', end: '2026-12-27' }];
 const events = [];
 
 const log = (event) => {
@@ -13,6 +16,7 @@ const log = (event) => {
 };
 const sync = () => {
   out('start-value').textContent = start.value;
+  out('stay-value').textContent = stay.value;
 };
 
 start.addEventListener('input', () => log('input:start'));
@@ -20,9 +24,15 @@ start.addEventListener('change', () => {
   sync();
   log('change:start');
 });
+stay.addEventListener('input', () => log('input:stay'));
+stay.addEventListener('change', () => {
+  sync();
+  log('change:stay');
+});
 $('[data-action="fill"]').addEventListener('click', () => {
   // Setting properties from code fires no events, so update the outputs here.
   start.value = '2026-11-26';
+  stay.value = '2026-12-01/2026-12-05';
   sync();
 });
 form.addEventListener('submit', (event) => {

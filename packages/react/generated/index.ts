@@ -9,6 +9,7 @@ export { Checkbox } from './checkbox.js';
 export { CheckboxGroup } from './checkbox-group.js';
 export { DataGrid } from './data-grid.js';
 export { DatePicker } from './date-picker.js';
+export { DateRangePicker } from './date-range-picker.js';
 export { Details } from './details.js';
 export { Dialog } from './dialog.js';
 export { Divider } from './divider.js';

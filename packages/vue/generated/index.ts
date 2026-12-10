@@ -20,6 +20,7 @@ import type {
   DataGridViewportChangeDetail,
 } from '@heliumui/ui/data-grid';
 import type { UiDatePicker as UiDatePickerElement } from '@heliumui/ui/date-picker';
+import type { UiDateRangePicker as UiDateRangePickerElement } from '@heliumui/ui/date-range-picker';
 import type { UiDetails as UiDetailsElement } from '@heliumui/ui/details';
 import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
@@ -64,6 +65,7 @@ import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/v
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiCheckboxGroup } from './UiCheckboxGroup.js';
 import { UiDatePicker } from './UiDatePicker.js';
+import { UiDateRangePicker } from './UiDateRangePicker.js';
 import { UiInput } from './UiInput.js';
 import { UiRadioGroup } from './UiRadioGroup.js';
 import { UiSelect } from './UiSelect.js';
@@ -73,6 +75,7 @@ import { UiTextarea } from './UiTextarea.js';
 export { UiCheckbox };
 export { UiCheckboxGroup };
 export { UiDatePicker };
+export { UiDateRangePicker };
 export { UiInput };
 export { UiRadioGroup };
 export { UiSelect };
@@ -87,6 +90,8 @@ declare module 'vue' {
     UiCheckboxGroup: typeof UiCheckboxGroup;
     /** `v-model` wrapper for `<ui-date-picker>`. */
     UiDatePicker: typeof UiDatePicker;
+    /** `v-model` wrapper for `<ui-date-range-picker>`. */
+    UiDateRangePicker: typeof UiDateRangePicker;
     /** `v-model` wrapper for `<ui-input>`. */
     UiInput: typeof UiInput;
     /** `v-model` wrapper for `<ui-radio-group>`. */
@@ -237,6 +242,32 @@ declare module 'vue' {
         input: Event & { currentTarget: UiDatePickerElement };
         'ui-close': Event & { currentTarget: UiDatePickerElement };
         'ui-open': Event & { currentTarget: UiDatePickerElement };
+      }
+    >;
+    /** A date range field: type two dates in the locale's order (`11/26/2026 – 12/3/2026`) or pick them in a two-month calendar, or choose a preset. The value is an ISO 8601 interval (`2026-11-26/2026-12-03`); a form receives the two days as `<name>-start` and `<name>-end`. */
+    'ui-date-range-picker': UiElementType<
+      UiDateRangePickerElement,
+      | 'presets'
+      | 'label'
+      | 'hint'
+      | 'placeholder'
+      | 'size'
+      | 'min'
+      | 'max'
+      | 'firstDayOfWeek'
+      | 'isDateDisabled'
+      | 'open'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiDateRangePickerElement };
+        input: Event & { currentTarget: UiDateRangePickerElement };
+        'ui-close': Event & { currentTarget: UiDateRangePickerElement };
+        'ui-open': Event & { currentTarget: UiDateRangePickerElement };
       }
     >;
     /** A disclosure: a summary line that shows or hides more content below it. Built on the native `<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`. */

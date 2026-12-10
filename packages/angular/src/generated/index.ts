@@ -9,6 +9,7 @@ import { UiCheckboxComponent } from './checkbox';
 import { UiCheckboxGroupComponent } from './checkbox-group';
 import { UiDataGridComponent } from './data-grid';
 import { UiDatePickerComponent } from './date-picker';
+import { UiDateRangePickerComponent } from './date-range-picker';
 import { UiDetailsComponent } from './details';
 import { UiDialogComponent } from './dialog';
 import { UiDividerComponent } from './divider';
@@ -60,6 +61,7 @@ export { UiCheckboxComponent } from './checkbox';
 export { UiCheckboxGroupComponent } from './checkbox-group';
 export { UiDataGridComponent } from './data-grid';
 export { UiDatePickerComponent } from './date-picker';
+export { UiDateRangePickerComponent } from './date-range-picker';
 export { UiDetailsComponent } from './details';
 export { UiDialogComponent } from './dialog';
 export { UiDividerComponent } from './divider';
@@ -113,6 +115,7 @@ export const UI_COMPONENTS = [
   UiCheckboxGroupComponent,
   UiDataGridComponent,
   UiDatePickerComponent,
+  UiDateRangePickerComponent,
   UiDetailsComponent,
   UiDialogComponent,
   UiDividerComponent,

@@ -56,10 +56,16 @@ export interface DateForm {
   dialog: Locator;
   /** A day in the open calendar, by its full accessible name (`Thursday, November 26, 2026`). */
   day: (name: string) => Locator;
+  /** The range picker's text input, calendar button and popup. */
+  stay: Locator;
+  stayToggle: Locator;
+  stayDialog: Locator;
+  /** A day in the range picker's open calendar, by its full accessible name. */
+  stayDay: (name: string) => Locator;
   submit: Locator;
   reset: Locator;
   fill: Locator;
-  out: (id: 'start-value' | 'event-log' | 'form-result') => Locator;
+  out: (id: 'start-value' | 'stay-value' | 'event-log' | 'form-result') => Locator;
 }
 
 export const test = base.extend<{
@@ -121,13 +127,21 @@ export const test = base.extend<{
   },
   dates: async ({ page }, use) => {
     await page.goto('/scenarios/date-form');
-    const dialog = page.getByRole('dialog', { name: 'Choose date' });
+    // Both pickers name their button and popup "Choose date": scope by element.
+    const single = page.locator('ui-date-picker');
+    const range = page.locator('ui-date-range-picker');
+    const dialog = single.getByRole('dialog', { name: 'Choose date' });
+    const stayDialog = range.getByRole('dialog', { name: 'Choose date' });
     const dates: DateForm = {
       page,
       start: page.getByRole('textbox', { name: 'Start date' }),
-      toggle: page.getByRole('button', { name: 'Choose date' }),
+      toggle: single.getByRole('button', { name: 'Choose date' }),
       dialog,
       day: (name) => dialog.getByRole('gridcell', { name, exact: true }),
+      stay: page.getByRole('textbox', { name: 'Stay' }),
+      stayToggle: range.getByRole('button', { name: 'Choose date' }),
+      stayDialog,
+      stayDay: (name) => stayDialog.getByRole('gridcell', { name, exact: true }),
       submit: page.getByRole('button', { name: 'Submit' }),
       reset: page.getByRole('button', { name: 'Reset' }),
       fill: page.getByRole('button', { name: 'Fill from code' }),

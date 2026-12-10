@@ -98,6 +98,14 @@
       "types": "./dist/date-picker/date-picker.d.ts",
       "default": "./dist/date-picker/date-picker.js"
     },
+    "./date-range-picker": {
+      "types": "./dist/date-range-picker/define.d.ts",
+      "default": "./dist/date-range-picker/define.js"
+    },
+    "./date-range-picker/class": {
+      "types": "./dist/date-range-picker/date-range-picker.d.ts",
+      "default": "./dist/date-range-picker/date-range-picker.js"
+    },
     "./details": {
       "types": "./dist/details/define.d.ts",
       "default": "./dist/details/define.js"

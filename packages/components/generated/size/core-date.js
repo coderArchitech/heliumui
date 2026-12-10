@@ -8,6 +8,7 @@ export {
   firstDayOfWeek as m0_firstDayOfWeek,
   formatDate as m0_formatDate,
   parseDate as m0_parseDate,
+  parseDateRange as m0_parseDateRange,
   parseISODate as m0_parseISODate,
   startOfWeek as m0_startOfWeek,
   toISODate as m0_toISODate,

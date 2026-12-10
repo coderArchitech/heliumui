@@ -1083,7 +1083,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@848: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@853: string } } & HTMLElement"
               }
             },
             {
@@ -3464,7 +3464,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@380: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@380: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@381: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@381: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -3717,7 +3717,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@380: {  }, __@dispose@1090: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@381: {  }, __@dispose@1095: {  } } | undefined"
               }
             },
             {
@@ -3812,7 +3812,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@238: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@238: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@238: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@239: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@239: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@239: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -5582,10 +5582,10 @@
               "privacy": "protected",
               "return": {
                 "type": {
-                  "text": "TemplateResult"
+                  "text": "unknown"
                 }
               },
-              "description": "The native inputs the element mirrors validity from, and their validity messages."
+              "description": "The hidden native inputs the element mirrors validity from."
             },
             {
               "kind": "field",
@@ -5713,6 +5713,17 @@
                 }
               },
               "description": "The panel's content: the calendar, plus anything a subclass adds."
+            },
+            {
+              "kind": "method",
+              "name": "pattern",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "The default placeholder: the locale's pattern, for example `MM/DD/YYYY`."
             },
             {
               "kind": "method",
@@ -6272,10 +6283,10 @@
               "privacy": "protected",
               "return": {
                 "type": {
-                  "text": "TemplateResult"
+                  "text": "unknown"
                 }
               },
-              "description": "The native inputs the element mirrors validity from, and their validity messages.",
+              "description": "The hidden native inputs the element mirrors validity from.",
               "inheritedFrom": {
                 "name": "DateField",
                 "module": "src/date-picker/date-field.ts"
@@ -6714,6 +6725,21 @@
                 }
               },
               "description": "The panel's content: the calendar, plus anything a subclass adds.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "pattern",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "The default placeholder: the locale's pattern, for example `MM/DD/YYYY`.",
               "inheritedFrom": {
                 "name": "DateField",
                 "module": "src/date-picker/date-field.ts"
@@ -7241,6 +7267,1263 @@
           "declaration": {
             "name": "UiDatePicker",
             "module": "src/date-picker/date-picker.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/date-range-picker/date-range-picker.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "dateRangePickerKeyboard",
+          "default": "[ { keys: ['Enter'], action: 'Field: read the typed range' }, { keys: ['ArrowDown'], action: 'Field: open the calendar on the first day of the range, else today', }, { keys: ['ArrowRight'], action: 'Calendar: focus the next day (the previous day in RTL)' }, { keys: ['ArrowLeft'], action: 'Calendar: focus the previous day (the next day in RTL)' }, { keys: ['ArrowDown'], action: 'Calendar: focus the same day next week' }, { keys: ['ArrowUp'], action: 'Calendar: focus the same day last week' }, { keys: ['Home'], action: 'Calendar: focus the first day of the week' }, { keys: ['End'], action: 'Calendar: focus the last day of the week' }, { keys: ['PageDown'], action: 'Calendar: focus the same day next month' }, { keys: ['PageUp'], action: 'Calendar: focus the same day last month' }, { keys: ['Shift+PageDown'], action: 'Calendar: focus the same day next year' }, { keys: ['Shift+PageUp'], action: 'Calendar: focus the same day last year' }, { keys: ['Enter', ' '], action: 'Calendar: the first press starts the range, the second ends it, closes and returns focus', }, { keys: ['Escape'], action: 'Calendar: clear a started range; otherwise close without changing the value and return focus', }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support. In the field, typing works without opening the calendar; in the calendar,\nthe APG date grid keys apply (ArrowLeft and ArrowRight swap in RTL) across both months."
+        },
+        {
+          "kind": "class",
+          "description": "A date range field: type two dates in the locale's order (`11/26/2026 – 12/3/2026`) or pick\nthem in a two-month calendar, or choose a preset. The value is an ISO 8601 interval\n(`2026-11-26/2026-12-03`); a form receives the two days as `<name>-start` and `<name>-end`.",
+          "name": "UiDateRangePicker",
+          "cssProperties": [
+            {
+              "description": "Corner radius of the field. Defaults to `--ui-radius-control`.",
+              "name": "--ui-date-picker-radius"
+            },
+            {
+              "description": "Minimum block size of the field. Defaults to the size's `--ui-control-height-*`.",
+              "name": "--ui-date-picker-height"
+            },
+            {
+              "description": "Field background. Defaults to `--ui-color-control-bg`.",
+              "name": "--ui-date-picker-bg"
+            },
+            {
+              "description": "Field border colour. Defaults to `--ui-color-border-default`.",
+              "name": "--ui-date-picker-border-color"
+            },
+            {
+              "description": "Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`.",
+              "name": "--ui-calendar-day-size"
+            },
+            {
+              "description": "Background of the first and last days. Defaults to `--ui-color-action-primary-bg`.",
+              "name": "--ui-calendar-selected-bg"
+            },
+            {
+              "description": "Background of the days between them and of the hover preview. Defaults to `--ui-color-selection-bg`.",
+              "name": "--ui-calendar-range-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<label>`.",
+              "name": "label"
+            },
+            {
+              "description": "The box around the text input and the calendar button.",
+              "name": "field"
+            },
+            {
+              "description": "The native text `<input>`.",
+              "name": "control"
+            },
+            {
+              "description": "The calendar glyph in the button that opens the calendar.",
+              "name": "icon"
+            },
+            {
+              "description": "The calendar popover (role `dialog`), in the top layer.",
+              "name": "panel"
+            },
+            {
+              "description": "The group of preset buttons. Not rendered without presets.",
+              "name": "presets"
+            },
+            {
+              "description": "A preset button.",
+              "name": "preset"
+            },
+            {
+              "description": "A month title row, with the previous or next month button.",
+              "name": "header"
+            },
+            {
+              "description": "A month's day grid (role `grid`).",
+              "name": "body"
+            },
+            {
+              "description": "The help text. Not rendered when there is none.",
+              "name": "hint"
+            },
+            {
+              "description": "The validation message, a polite live region.",
+              "name": "error"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Help text under the field. Use the `hint` attribute for plain text.",
+              "name": "hint"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "presets",
+              "privacy": "public",
+              "type": {
+                "text": "DateRangePreset[]"
+              },
+              "default": "[]",
+              "description": "Ready-made ranges shown as buttons next to the calendar. Choosing one commits it and closes."
+            },
+            {
+              "kind": "field",
+              "name": "validationTarget",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "protected",
+              "default": "null",
+              "description": "The hidden native date inputs for the first and last day, whose validity the element mirrors.",
+              "parsedType": {
+                "text": "null | HTMLInputElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#anchor",
+              "privacy": "private",
+              "type": {
+                "text": "PlainDate | undefined"
+              },
+              "description": "The first day picked in the calendar, while the user has not picked the last.",
+              "parsedType": {
+                "text": "{ year: number, month: number, day: number } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hover",
+              "privacy": "private",
+              "type": {
+                "text": "PlainDate | undefined"
+              },
+              "description": "The day under the pointer or keyboard focus, for the preview of a started range.",
+              "parsedType": {
+                "text": "{ year: number, month: number, day: number } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "view",
+              "type": {
+                "text": "CalendarView"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "description": "The calendar in the panel.",
+              "default": "new CalendarView(this, { localize: this.localize, months: 2, firstDay: () => this.firstDayOfWeek, min: () => this.minDate, max: () => this.maxDate, unavailable: this.unavailable, marks: (date) => { const days = this.#anchor ? undefined : daysOf(this.value); if (days) { const start = compareDates(date, days[0]) === 0; const end = compareDates(date, days[1]) === 0; const inside = compareDates(date, days[0]) >= 0 && compareDates(date, days[1]) <= 0; return { selected: inside, start, end, range: inside && !start && !end }; } const anchor = this.#anchor; if (!anchor) return {}; const hover = this.#hover ?? anchor; const [a, b] = compareDates(anchor, hover) > 0 ? [hover, anchor] : [anchor, hover]; const start = compareDates(date, anchor) === 0; const preview = compareDates(date, a) >= 0 && compareDates(date, b) <= 0; return { selected: start, start, preview: preview && !start }; }, pick: (date) => { if (!this.#anchor) { this.#anchor = this.#hover = date; return this.requestUpdate(); } const value = interval(this.#anchor, date); this.#anchor = undefined; this.badInput = false; this.commit(value); this.overlay.requestClose('select'); }, hover: (date) => { if (!this.#anchor || !date) return; this.#hover = date; this.requestUpdate(); }, })",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "start",
+              "type": {
+                "text": "string"
+              },
+              "description": "The first day of the range, as an ISO 8601 date, or `''`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "end",
+              "type": {
+                "text": "string"
+              },
+              "description": "The last day of the range, as an ISO 8601 date, or `''`.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "startDay",
+              "type": {
+                "text": "PlainDate | undefined"
+              },
+              "privacy": "protected",
+              "description": "The day the calendar opens on (the value's, else today), as a plain date.",
+              "readonly": true,
+              "parsedType": {
+                "text": "{ year: number, month: number, day: number } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "textOf",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The text shown for the current value.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "read",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Reads `text` and returns the new value: an ISO string, `''` for empty text, or `undefined`\nwhen the text is not a valid date.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "pattern",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "The default placeholder: the locale's pattern, for example `MM/DD/YYYY`.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPanelKeydown",
+              "privacy": "private",
+              "description": "Escape while a range is started clears it and keeps the calendar open."
+            },
+            {
+              "kind": "method",
+              "name": "#choose",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "preset",
+                  "type": {
+                    "text": "DateRangePreset"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderPanel",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "The panel's content: the calendar, plus anything a subclass adds.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderValidation",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "description": "The hidden native inputs the element mirrors validity from.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Every date field needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the field. The `hint` slot takes rich content.",
+              "attribute": "hint",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`.",
+              "attribute": "placeholder",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "DateFieldSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked.",
+              "attribute": "min",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked.",
+              "attribute": "max",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "firstDayOfWeek",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's.",
+              "attribute": "first-day-of-week",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "(date: string) => boolean | undefined"
+              },
+              "description": "Returns `true` for dates that cannot be chosen, for example weekends or holidays. Called\nwith an ISO 8601 date. Such dates cannot be picked in the calendar and are invalid when typed.",
+              "parsedType": {
+                "text": "{  } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the calendar is open. Setting it from code opens or closes it without moving\nfocus or firing `ui-open`/`ui-close`.",
+              "attribute": "open",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new LocalizeController(this)",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slots",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'hint'])",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "overlay",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new OverlayController(this, { panel: () => this.renderRoot.querySelector<HTMLElement>('[part=\"panel\"]'), anchor: () => this.renderRoot.querySelector('[part=\"field\"]'), internals: this.internals, })",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "draft",
+              "type": {
+                "text": "string | undefined"
+              },
+              "privacy": "protected",
+              "description": "Text typed but not read yet (until Enter or blur), or `undefined` to show the value.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "badInput",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "The last commit could not read the text as a date.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#wasOpen",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The calendar was open when the pointer went down on the button (light dismiss closes it first).",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#committed",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The value the user last committed, to tell it apart from a value set from code.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "minDate",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "maxDate",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "unavailable",
+              "privacy": "protected",
+              "description": "Is `date` outside `min`/`max` or rejected by `isDateDisabled`?",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#input",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLInputElement"
+              },
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#locked",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the calendar. Fires no event and does not move focus.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the calendar. Fires no event.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "commit",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Sets the value from a user action and fires `input` and `change` if it changed.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#commitText",
+              "privacy": "private",
+              "description": "Reads the typed text (Enter or blur after an edit).",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "openCalendar",
+              "privacy": "protected",
+              "description": "Opens the calendar from a user action and focuses its day.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onTriggerPointerDown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onTriggerClick",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "format",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "date",
+                  "type": {
+                    "text": "PlainDate"
+                  }
+                }
+              ],
+              "description": "`date` formatted for the field, in the locale's numeric pattern.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated `<form>`, or `null`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "The validity state.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's (or the custom) validation message. Empty when valid.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the control takes part in constraint validation.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Returns `true` when valid; fires `invalid` otherwise.",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Like `checkValidity()`, and shows the error inline (no native bubble).",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Sets a custom validation error. An empty string clears it.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the user changes the value: a typed range is read (Enter or leaving the field), the second day is picked or a preset is chosen. Not fired when `value` is set from code.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires with `input`, when the user commits a different value. Not fired when `value` is set from code.",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "description": "The user opened the calendar.",
+              "name": "ui-open"
+            },
+            {
+              "description": "The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.",
+              "name": "ui-close"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The calendar is open.",
+              "name": "open"
+            },
+            {
+              "description": "The value is invalid (required and empty, not a range, out of range or unavailable) and the user has left the field or tried to submit.",
+              "name": "user-invalid"
+            }
+          ],
+          "superclass": {
+            "name": "DateField",
+            "module": "src/date-picker/date-field.ts"
+          },
+          "tagName": "ui-date-range-picker",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "complex",
+          "priority": "P1",
+          "reserve": "display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)",
+          "model": {
+            "property": "value",
+            "event": "change"
+          },
+          "keyboardMap": {
+            "name": "dateRangePickerKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter"],
+                "action": "Field: read the typed range"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Field: open the calendar on the first day of the range, else today"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "Calendar: focus the next day (the previous day in RTL)"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "Calendar: focus the previous day (the next day in RTL)"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Calendar: focus the same day next week"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Calendar: focus the same day last week"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Calendar: focus the first day of the week"
+              },
+              {
+                "keys": ["End"],
+                "action": "Calendar: focus the last day of the week"
+              },
+              {
+                "keys": ["PageDown"],
+                "action": "Calendar: focus the same day next month"
+              },
+              {
+                "keys": ["PageUp"],
+                "action": "Calendar: focus the same day last month"
+              },
+              {
+                "keys": ["Shift+PageDown"],
+                "action": "Calendar: focus the same day next year"
+              },
+              {
+                "keys": ["Shift+PageUp"],
+                "action": "Calendar: focus the same day last year"
+              },
+              {
+                "keys": ["Enter", " "],
+                "action": "Calendar: the first press starts the range, the second ends it, closes and returns focus"
+              },
+              {
+                "keys": ["Escape"],
+                "action": "Calendar: clear a started range; otherwise close without changing the value and return focus"
+              }
+            ],
+            "module": "src/date-range-picker/date-range-picker.ts"
+          },
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label. Every date field needs one, from this attribute or the `label` slot.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the field. The `hint` slot takes rich content.",
+              "fieldName": "hint",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`.",
+              "fieldName": "placeholder",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "DateFieldSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked.",
+              "fieldName": "min",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked.",
+              "fieldName": "max",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "name": "first-day-of-week",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's.",
+              "fieldName": "firstDayOfWeek",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the calendar is open. Setting it from code opens or closes it without moving\nfocus or firing `ui-open`/`ui-close`.",
+              "fieldName": "open",
+              "inheritedFrom": {
+                "name": "DateField",
+                "module": "src/date-picker/date-field.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "fieldName": "name",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "fieldName": "defaultValue",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "fieldName": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "fieldName": "required",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "fieldName": "readonly",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "dateRangePickerKeyboard",
+          "declaration": {
+            "name": "dateRangePickerKeyboard",
+            "module": "src/date-range-picker/date-range-picker.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiDateRangePicker",
+          "declaration": {
+            "name": "UiDateRangePicker",
+            "module": "src/date-range-picker/date-range-picker.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/date-range-picker/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/date-range-picker/date-range-picker.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-date-range-picker",
+          "declaration": {
+            "name": "UiDateRangePicker",
+            "module": "src/date-range-picker/date-range-picker.ts"
           }
         }
       ]
@@ -17109,7 +18392,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@380: {  }, __@dispose@1090: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@381: {  }, __@dispose@1095: {  } } | undefined"
               }
             },
             {

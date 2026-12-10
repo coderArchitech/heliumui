@@ -200,6 +200,22 @@
     "limit": "8 kB"
   },
   {
+    "name": "ui-date-range-picker (incremental, complex)",
+    "path": "packages/components/dist/date-range-picker/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../calendar/calendar-view.js",
+      "../calendar/calendar-view.styles.js",
+      "../date-picker/date-field.js",
+      "../date-picker/date-field.styles.js"
+    ],
+    "limit": "8 kB"
+  },
+  {
     "name": "ui-details (incremental, simple)",
     "path": "packages/components/dist/details/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

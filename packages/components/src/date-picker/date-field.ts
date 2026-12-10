@@ -7,13 +7,7 @@
  *
  * @module
  */
-import {
-  html,
-  nothing,
-  type PropertyDeclarations,
-  type PropertyValues,
-  type TemplateResult,
-} from 'lit';
+import { html, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
 import { UiElement } from '@heliumui/core';
 import { formatDate, parseISODate, toISODate, today, type PlainDate } from '@heliumui/core/date';
 import { FormAssociated } from '@heliumui/core/form-associated';
@@ -126,8 +120,8 @@ export abstract class DateField extends FormAssociated(UiElement) {
   /** The day the calendar opens on (the value's, else today), as a plain date. */
   protected abstract get startDay(): PlainDate | undefined;
 
-  /** The native inputs the element mirrors validity from, and their validity messages. */
-  protected abstract renderValidation(): TemplateResult;
+  /** The hidden native inputs the element mirrors validity from. */
+  protected abstract renderValidation(): unknown;
 
   protected get minDate() {
     return parseISODate(this.min);
@@ -293,7 +287,7 @@ export abstract class DateField extends FormAssociated(UiElement) {
           type="text"
           autocomplete="off"
           spellcheck="false"
-          placeholder=${this.placeholder ?? datePattern(this.localize.lang)}
+          placeholder=${this.placeholder ?? this.pattern()}
           aria-describedby="hint error"
           aria-invalid=${error ? 'true' : 'false'}
           aria-required=${this.required ? 'true' : nothing}
@@ -339,6 +333,11 @@ export abstract class DateField extends FormAssociated(UiElement) {
       </div>
       ${this.renderValidation()}
     `;
+  }
+
+  /** The default placeholder: the locale's pattern, for example `MM/DD/YYYY`. */
+  protected pattern(): string {
+    return datePattern(this.localize.lang);
   }
 
   /** `date` formatted for the field, in the locale's numeric pattern. */

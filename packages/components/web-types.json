@@ -1081,7 +1081,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@380: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@380: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@381: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@381: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -1159,7 +1159,7 @@
         },
         {
           "name": "ui-date-picker",
-          "description": "A date field: type a date in the locale's order (`11/26/2026`, `26.11.2026`) or pick it from\na calendar that opens below the field. The value is an ISO 8601 date (`2026-11-26`),\nsubmitted under `name`.\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user changes the value: a typed date is read (Enter or leaving the field) or a day is picked. Not fired when `value` is set from code.\n- **change** - Fires with `input`, when the user commits a different value. Not fired when `value` is set from code.\n- **ui-open** - The user opened the calendar.\n- **ui-close** - The calendar closed after a user action. `detail.source` is `select` (a day was picked), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.\n\n### **Methods:**\n \n\n\n- **show(): _void_** - Opens the calendar. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the calendar. Fires no event.\n\n\n\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-date-picker-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-date-picker-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-date-picker-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-date-picker-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-calendar-day-size** - Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`. _(default: undefined)_\n- **--ui-calendar-selected-bg** - Background of the chosen day. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around the text input and the calendar button.\n- **control** - The native text `<input>`.\n- **icon** - The calendar glyph in the button that opens the calendar.\n- **panel** - The calendar popover (role `dialog`), in the top layer.\n- **header** - The month title row with the previous and next month buttons.\n- **body** - The day grid (role `grid`).\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+          "description": "A date field: type a date in the locale's order (`11/26/2026`, `26.11.2026`) or pick it from\na calendar that opens below the field. The value is an ISO 8601 date (`2026-11-26`),\nsubmitted under `name`.\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user changes the value: a typed date is read (Enter or leaving the field) or a day is picked. Not fired when `value` is set from code.\n- **change** - Fires with `input`, when the user commits a different value. Not fired when `value` is set from code.\n- **ui-open** - The user opened the calendar.\n- **ui-close** - The calendar closed after a user action. `detail.source` is `select` (a day was picked), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.\n\n### **Methods:**\n \n\n\n- **show(): _void_** - Opens the calendar. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the calendar. Fires no event.\n\n\n\n\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-date-picker-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-date-picker-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-date-picker-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-date-picker-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-calendar-day-size** - Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`. _(default: undefined)_\n- **--ui-calendar-selected-bg** - Background of the chosen day. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around the text input and the calendar button.\n- **control** - The native text `<input>`.\n- **icon** - The calendar glyph in the button that opens the calendar.\n- **panel** - The calendar popover (role `dialog`), in the top layer.\n- **header** - The month title row with the previous and next month buttons.\n- **body** - The day grid (role `grid`).\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
           "doc-url": "",
           "attributes": [
             {
@@ -1415,6 +1415,281 @@
           "source": {
             "symbol": "UiDatePicker",
             "module": "@heliumui/ui/date-picker"
+          }
+        },
+        {
+          "name": "ui-date-range-picker",
+          "description": "A date range field: type two dates in the locale's order (`11/26/2026 – 12/3/2026`) or pick\nthem in a two-month calendar, or choose a preset. The value is an ISO 8601 interval\n(`2026-11-26/2026-12-03`); a form receives the two days as `<name>-start` and `<name>-end`.\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user changes the value: a typed range is read (Enter or leaving the field), the second day is picked or a preset is chosen. Not fired when `value` is set from code.\n- **change** - Fires with `input`, when the user commits a different value. Not fired when `value` is set from code.\n- **ui-open** - The user opened the calendar.\n- **ui-close** - The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`.\n\n### **Methods:**\n \n\n\n\n\n- **show(): _void_** - Opens the calendar. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the calendar. Fires no event.\n\n\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-date-picker-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-date-picker-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-date-picker-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-date-picker-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-calendar-day-size** - Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`. _(default: undefined)_\n- **--ui-calendar-selected-bg** - Background of the first and last days. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n- **--ui-calendar-range-bg** - Background of the days between them and of the hover preview. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around the text input and the calendar button.\n- **control** - The native text `<input>`.\n- **icon** - The calendar glyph in the button that opens the calendar.\n- **panel** - The calendar popover (role `dialog`), in the top layer.\n- **presets** - The group of preset buttons. Not rendered without presets.\n- **preset** - A preset button.\n- **header** - A month title row, with the previous or next month button.\n- **body** - A month's day grid (role `grid`).\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label. Every date field needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the field. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "placeholder",
+              "description": "Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Control size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "min",
+              "description": "The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "max",
+              "description": "The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "first-day-of-week",
+              "description": "First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Whether the calendar is open. Setting it from code opens or closes it without moving\nfocus or firing `ui-open`/`ui-close`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the field. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": "Event",
+              "description": "Fires when the user changes the value: a typed range is read (Enter or leaving the field), the second day is picked or a preset is chosen. Not fired when `value` is set from code."
+            },
+            {
+              "name": "change",
+              "type": "Event",
+              "description": "Fires with `input`, when the user commits a different value. Not fired when `value` is set from code."
+            },
+            {
+              "name": "ui-open",
+              "description": "The user opened the calendar."
+            },
+            {
+              "name": "ui-close",
+              "description": "The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "presets",
+                "description": "Ready-made ranges shown as buttons next to the calendar. Choosing one commits it and closes.",
+                "type": "DateRangePreset[]"
+              },
+              {
+                "name": "start",
+                "description": "The first day of the range, as an ISO 8601 date, or `''`.",
+                "type": "string"
+              },
+              {
+                "name": "end",
+                "description": "The last day of the range, as an ISO 8601 date, or `''`.",
+                "type": "string"
+              },
+              {
+                "name": "label",
+                "description": "Visible label. Every date field needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the field. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "placeholder",
+                "description": "Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "size",
+                "description": "Control size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "min",
+                "description": "The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "max",
+                "description": "The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "firstDayOfWeek",
+                "description": "First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "isDateDisabled",
+                "description": "Returns `true` for dates that cannot be chosen, for example weekends or holidays. Called\nwith an ISO 8601 date. Such dates cannot be picked in the calendar and are invalid when typed.",
+                "type": "{  } | undefined"
+              },
+              {
+                "name": "open",
+                "description": "Whether the calendar is open. Setting it from code opens or closes it without moving\nfocus or firing `ui-open`/`ui-close`.",
+                "type": "boolean"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's (or the custom) validation message. Empty when valid.",
+                "type": "string"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "input",
+                "type": "Event",
+                "description": "Fires when the user changes the value: a typed range is read (Enter or leaving the field), the second day is picked or a preset is chosen. Not fired when `value` is set from code."
+              },
+              {
+                "name": "change",
+                "type": "Event",
+                "description": "Fires with `input`, when the user commits a different value. Not fired when `value` is set from code."
+              },
+              {
+                "name": "ui-open",
+                "description": "The user opened the calendar."
+              },
+              {
+                "name": "ui-close",
+                "description": "The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiDateRangePicker",
+            "module": "@heliumui/ui/date-range-picker"
           }
         },
         {
@@ -4936,6 +5211,34 @@
           "description": "Background of the chosen day. Defaults to `--ui-color-action-primary-bg`."
         },
         {
+          "name": "--ui-date-picker-radius",
+          "description": "Corner radius of the field. Defaults to `--ui-radius-control`."
+        },
+        {
+          "name": "--ui-date-picker-height",
+          "description": "Minimum block size of the field. Defaults to the size's `--ui-control-height-*`."
+        },
+        {
+          "name": "--ui-date-picker-bg",
+          "description": "Field background. Defaults to `--ui-color-control-bg`."
+        },
+        {
+          "name": "--ui-date-picker-border-color",
+          "description": "Field border colour. Defaults to `--ui-color-border-default`."
+        },
+        {
+          "name": "--ui-calendar-day-size",
+          "description": "Size of a day cell in the calendar, at least 24px. Defaults to `--ui-control-height-sm`."
+        },
+        {
+          "name": "--ui-calendar-selected-bg",
+          "description": "Background of the first and last days. Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
+          "name": "--ui-calendar-range-bg",
+          "description": "Background of the days between them and of the hover preview. Defaults to `--ui-color-selection-bg`."
+        },
+        {
           "name": "--ui-details-padding",
           "description": "Space inside the summary and the content. Defaults to `--ui-space-3`."
         },
@@ -5348,6 +5651,50 @@
         {
           "name": "part(body)",
           "description": "The day grid (role `grid`)."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(label)",
+          "description": "The `<label>`."
+        },
+        {
+          "name": "part(field)",
+          "description": "The box around the text input and the calendar button."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native text `<input>`."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The calendar glyph in the button that opens the calendar."
+        },
+        {
+          "name": "part(panel)",
+          "description": "The calendar popover (role `dialog`), in the top layer."
+        },
+        {
+          "name": "part(presets)",
+          "description": "The group of preset buttons. Not rendered without presets."
+        },
+        {
+          "name": "part(preset)",
+          "description": "A preset button."
+        },
+        {
+          "name": "part(header)",
+          "description": "A month title row, with the previous or next month button."
+        },
+        {
+          "name": "part(body)",
+          "description": "A month's day grid (role `grid`)."
         },
         {
           "name": "part(hint)",

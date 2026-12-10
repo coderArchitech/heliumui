@@ -11,6 +11,7 @@ import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiCheckboxGroup } from '../dist/checkbox-group/checkbox-group.js';
 import type { UiDataGrid } from '../dist/data-grid/data-grid.js';
 import type { UiDatePicker } from '../dist/date-picker/date-picker.js';
+import type { UiDateRangePicker } from '../dist/date-range-picker/date-range-picker.js';
 import type { UiDetails } from '../dist/details/details.js';
 import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
@@ -251,6 +252,43 @@ declare module 'svelte/elements' {
       'onui-open'?: (event: Event & { currentTarget: UiDatePicker }) => void;
       /** The calendar closed after a user action. `detail.source` is `select` (a day was picked), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
       'onui-close'?: (event: Event & { currentTarget: UiDatePicker }) => void;
+    };
+    'ui-date-range-picker': HTMLAttributes<UiDateRangePicker> & {
+      /** Visible label. Every date field needs one, from this attribute or the `label` slot. */
+      label?: UiDateRangePicker['label'] | null;
+      /** Help text under the field. The `hint` slot takes rich content. */
+      hint?: UiDateRangePicker['hint'] | null;
+      /** Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`. */
+      placeholder?: UiDateRangePicker['placeholder'] | null;
+      /** Control size. */
+      size?: UiDateRangePicker['size'] | null;
+      /** The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked. */
+      min?: UiDateRangePicker['min'] | null;
+      /** The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked. */
+      max?: UiDateRangePicker['max'] | null;
+      /** First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's. */
+      'first-day-of-week'?: UiDateRangePicker['firstDayOfWeek'] | null;
+      /** Whether the calendar is open. Setting it from code opens or closes it without moving
+      focus or firing `ui-open`/`ui-close`. */
+      open?: UiDateRangePicker['open'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiDateRangePicker['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiDateRangePicker['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiDateRangePicker['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiDateRangePicker['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiDateRangePicker['readonly'] | null;
+      /** Fires when the user changes the value: a typed range is read (Enter or leaving the field), the second day is picked or a preset is chosen. Not fired when `value` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiDateRangePicker }) => void;
+      /** Fires with `input`, when the user commits a different value. Not fired when `value` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiDateRangePicker }) => void;
+      /** The user opened the calendar. */
+      'onui-open'?: (event: Event & { currentTarget: UiDateRangePicker }) => void;
+      /** The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
+      'onui-close'?: (event: Event & { currentTarget: UiDateRangePicker }) => void;
     };
     'ui-details': HTMLAttributes<UiDetails> & {
       /** The summary text, and the accessible name of the summary button. The `label` slot takes rich content. */

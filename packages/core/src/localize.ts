@@ -24,7 +24,7 @@ export interface Translation {
   clearEntry: string;
   /** Accessible name of the button that opens a date field's calendar, and of the calendar (`ui-date-picker`). */
   chooseDate: string;
-  /** Error of a date field whose text is not a date (`ui-date-picker`). */
+  /** Error of a date field whose text is not a date (`ui-date-picker`, `ui-date-range-picker`). */
   invalidDate: string;
   /** Error of a date `isDateDisabled` rejects (`ui-date-picker`, `ui-date-range-picker`). */
   dateUnavailable: string;
@@ -36,6 +36,8 @@ export interface Translation {
   nextMonth: string;
   nextPage: string;
   opensInNewTab: string;
+  /** Accessible name of the preset ranges next to the calendar (`ui-date-range-picker`). */
+  presets: string;
   /** Accessible name of the pagination landmark (`ui-pagination`). */
   pagination: string;
   previousMonth: string;
@@ -108,6 +110,7 @@ export const en: Translation = {
   nextMonth: 'Next month',
   nextPage: 'Next page',
   opensInNewTab: 'opens in a new tab',
+  presets: 'Presets',
   pagination: 'Pagination',
   previousMonth: 'Previous month',
   previousPage: 'Previous page',
