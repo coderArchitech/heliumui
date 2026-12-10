@@ -53,3 +53,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0031](0031-ui-table.md) | `ui-table` | accepted |
 | [RFC-0032](0032-ui-virtual-list.md) | `ui-virtual-list`, `VirtualizerController` | accepted |
 | [RFC-0033](0033-ui-data-grid.md) | `ui-data-grid` | accepted |
+| [RFC-0034](0034-ui-calendar.md) | `ui-calendar`, `CalendarView` | accepted |

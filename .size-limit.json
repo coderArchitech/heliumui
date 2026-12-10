@@ -108,6 +108,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-calendar (incremental, medium)",
+    "path": "packages/components/dist/calendar/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-card (incremental, simple)",
     "path": "packages/components/dist/card/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

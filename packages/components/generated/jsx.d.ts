@@ -4,6 +4,11 @@ import type { accordionKeyboard, UiAccordion } from '../dist/accordion/accordion
 import type { alertKeyboard, UiAlert } from '../dist/alert/alert.js';
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
+import type {
+  calendarKeyboard,
+  UiCalendar,
+  CalendarChangeDetail,
+} from '../dist/calendar/calendar.js';
 import type { UiCard } from '../dist/card/card.js';
 import type {
   checkboxGroupKeyboard,
@@ -292,6 +297,60 @@ screen-reader users keep their place. */
   'prop:href'?: UiButton['href'] | undefined;
   /** Where to open `href`. `_blank` adds `rel="noopener noreferrer"`. */
   'prop:target'?: UiButton['target'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiCalendarProps = {
+  /** The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event. */
+  value?: UiCalendar['value'] | undefined;
+  /** The earliest day the user can pick and the keys can reach, as an ISO 8601 date. */
+  min?: UiCalendar['min'] | undefined;
+  /** The latest day the user can pick and the keys can reach, as an ISO 8601 date. */
+  max?: UiCalendar['max'] | undefined;
+  /** First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say). */
+  'first-day-of-week'?: UiCalendar['firstDayOfWeek'] | undefined;
+  /** First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say). */
+  firstDayOfWeek?: UiCalendar['firstDayOfWeek'] | undefined;
+  /** Accessible name of the calendar, shown above it. The month title names each grid. */
+  label?: UiCalendar['label'] | undefined;
+  /** Nothing can be focused or picked. */
+  disabled?: UiCalendar['disabled'] | undefined;
+  /** Days can be focused but not picked. */
+  readonly?: UiCalendar['readonly'] | undefined;
+  /** Returns `true` for days the user cannot pick, for example weekends or holidays. Called with
+an ISO 8601 date. Such days can still be focused and are announced as unavailable. */
+  isDateDisabled?: UiCalendar['isDateDisabled'] | undefined;
+
+  /** The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code. */
+  'onui-change'?: ((e: CustomEvent<CalendarChangeDetail>) => void) | undefined;
+};
+
+export type UiCalendarSolidJsProps = {
+  /** The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event. */
+  'prop:value'?: UiCalendar['value'] | undefined;
+  /** The earliest day the user can pick and the keys can reach, as an ISO 8601 date. */
+  'prop:min'?: UiCalendar['min'] | undefined;
+  /** The latest day the user can pick and the keys can reach, as an ISO 8601 date. */
+  'prop:max'?: UiCalendar['max'] | undefined;
+  /** First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say). */
+  'attr:first-day-of-week'?: UiCalendar['firstDayOfWeek'] | undefined;
+  /** First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say). */
+  'prop:firstDayOfWeek'?: UiCalendar['firstDayOfWeek'] | undefined;
+  /** Accessible name of the calendar, shown above it. The month title names each grid. */
+  'prop:label'?: UiCalendar['label'] | undefined;
+  /** Nothing can be focused or picked. */
+  'prop:disabled'?: UiCalendar['disabled'] | undefined;
+  /** Days can be focused but not picked. */
+  'prop:readonly'?: UiCalendar['readonly'] | undefined;
+  /** Returns `true` for days the user cannot pick, for example weekends or holidays. Called with
+an ISO 8601 date. Such days can still be focused and are announced as unavailable. */
+  'prop:isDateDisabled'?: UiCalendar['isDateDisabled'] | undefined;
+  /** The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code. */
+  'on:ui-change'?: ((e: CustomEvent<CalendarChangeDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1988,6 +2047,62 @@ export type CustomElements = {
    * - `suffix`: Wrapper around the suffix slot. Not rendered when the slot is empty.
    */
   'ui-button': Partial<UiButtonProps & BaseProps<UiButton> & BaseEvents>;
+
+  /**
+   * A month grid for picking one day, with previous and next month buttons. Dates are ISO 8601
+   * strings; month and weekday names, digits and the first day of the week follow the locale.
+   * For a form field with typed entry, use `ui-date-picker`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event.
+   * - `min`: The earliest day the user can pick and the keys can reach, as an ISO 8601 date.
+   * - `max`: The latest day the user can pick and the keys can reach, as an ISO 8601 date.
+   * - `first-day-of-week`/`firstDayOfWeek`: First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say).
+   * - `label`: Accessible name of the calendar, shown above it. The month title names each grid.
+   * - `disabled`: Nothing can be focused or picked.
+   * - `readonly`: Days can be focused but not picked.
+   * - `isDateDisabled`: Returns `true` for days the user cannot pick, for example weekends or holidays. Called with
+   * an ISO 8601 date. Such days can still be focused and are announced as unavailable. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-change`: The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus() => void`: Focuses the tabbable day (after the next update).
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-calendar-day-size`: Size of a day cell, at least 24px. Defaults to `--ui-control-height-sm`. (default: `undefined`)
+   * - `--ui-calendar-day-radius`: Corner radius of a day. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-calendar-selected-bg`: Background of the selected day (text uses `--ui-color-action-primary-fg`). Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   * - `--ui-calendar-range-bg`: Background of days inside a range (text uses `--ui-color-selection-fg`). Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The label above the grid. Not rendered when there is none.
+   * - `header`: The row with the month title and the previous and next month buttons.
+   * - `body`: The day grid (role `grid`).
+   */
+  'ui-calendar': Partial<UiCalendarProps & BaseProps<UiCalendar> & BaseEvents>;
 
   /**
    * A surface that groups related content: optional media at the top, a header, a body and a
@@ -4055,6 +4170,64 @@ export type CustomElementsSolidJs = {
   'ui-button': Partial<UiButtonProps & UiButtonSolidJsProps & BaseProps<UiButton> & BaseEvents>;
 
   /**
+   * A month grid for picking one day, with previous and next month buttons. Dates are ISO 8601
+   * strings; month and weekday names, digits and the first day of the week follow the locale.
+   * For a form field with typed entry, use `ui-date-picker`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event.
+   * - `min`: The earliest day the user can pick and the keys can reach, as an ISO 8601 date.
+   * - `max`: The latest day the user can pick and the keys can reach, as an ISO 8601 date.
+   * - `first-day-of-week`/`firstDayOfWeek`: First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say).
+   * - `label`: Accessible name of the calendar, shown above it. The month title names each grid.
+   * - `disabled`: Nothing can be focused or picked.
+   * - `readonly`: Days can be focused but not picked.
+   * - `isDateDisabled`: Returns `true` for days the user cannot pick, for example weekends or holidays. Called with
+   * an ISO 8601 date. Such days can still be focused and are announced as unavailable. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-change`: The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus() => void`: Focuses the tabbable day (after the next update).
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-calendar-day-size`: Size of a day cell, at least 24px. Defaults to `--ui-control-height-sm`. (default: `undefined`)
+   * - `--ui-calendar-day-radius`: Corner radius of a day. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-calendar-selected-bg`: Background of the selected day (text uses `--ui-color-action-primary-fg`). Defaults to `--ui-color-action-primary-bg`. (default: `undefined`)
+   * - `--ui-calendar-range-bg`: Background of days inside a range (text uses `--ui-color-selection-fg`). Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The label above the grid. Not rendered when there is none.
+   * - `header`: The row with the month title and the previous and next month buttons.
+   * - `body`: The day grid (role `grid`).
+   */
+  'ui-calendar': Partial<
+    UiCalendarProps & UiCalendarSolidJsProps & BaseProps<UiCalendar> & BaseEvents
+  >;
+
+  /**
    * A surface that groups related content: optional media at the top, a header, a body and a
    * footer. Empty sections are not rendered.
    *
@@ -6018,6 +6191,14 @@ export type CustomCssProperties = {
   '--ui-button-danger-bg'?: string | undefined;
   /** Danger text colour. Defaults to `--ui-color-action-danger-fg`. */
   '--ui-button-danger-fg'?: string | undefined;
+  /** Size of a day cell, at least 24px. Defaults to `--ui-control-height-sm`. */
+  '--ui-calendar-day-size'?: string | undefined;
+  /** Corner radius of a day. Defaults to `--ui-radius-control`. */
+  '--ui-calendar-day-radius'?: string | undefined;
+  /** Background of the selected day (text uses `--ui-color-action-primary-fg`). Defaults to `--ui-color-action-primary-bg`. */
+  '--ui-calendar-selected-bg'?: string | undefined;
+  /** Background of days inside a range (text uses `--ui-color-selection-fg`). Defaults to `--ui-color-selection-bg`. */
+  '--ui-calendar-range-bg'?: string | undefined;
   /** Background. Defaults to `--ui-color-surface-raised`. */
   '--ui-card-bg'?: string | undefined;
   /** Border colour. Defaults to `--ui-color-border-subtle`. */

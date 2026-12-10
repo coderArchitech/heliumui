@@ -26,7 +26,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
 | Phase 1 – P0 components | 32 | 31 |
-| Phase 2 – P1 components and data grid | 39 | 11 |
+| Phase 2 – P1 components and data grid | 39 | 12 |
 | Release – v1.0 GA | 14 | 3 |
 
 ---
@@ -204,7 +204,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | P2-11 | Date helpers (`{ year, month, day }`, locale parsing via `formatToParts`, week info) | §17 | P0-31 | DONE | New `@heliumui/core/date` (pure functions, no controller): `PlainDate`, ISO read/write, `addDays`/`addMonths`/`daysInMonth`/`compareDates`/`clampDate`/`dayOfWeek`/`startOfWeek`/`today`, `firstDayOfWeek` (`Intl.Locale` week info, Monday fallback where missing, e.g. Firefox), `dateFieldOrder`/`formatDate`/`parseDate`/`parseDateRange` from `formatToParts`. The numeric format forces Latin digits and the Gregorian calendar so `ar-EG`, `fa`, `th` round-trip (TDD §17 as-built note; typed non-Latin digits not read yet); two-digit years mean 2000–2099; ISO accepted in every locale. 1.12/1.5 kB whole module (size entry generated). 27 Chromium tests (10 locales round-trip). Left: Firefox/WebKit runs (CI) |
-| P2-12 | `ui-calendar` (APG grid keyboard) | §17, §20 | P2-11 | TODO | |
+| P2-12 | `ui-calendar` (APG grid keyboard) | §17, §20 | P2-11 | DONE | RFC-0034. `packages/components/src/calendar/`: native `<table role="grid">` per month in the shadow root, cells named by the full date with `aria-selected`/`aria-current="date"`/`aria-disabled`, one tabbable cell (APG roving tabindex), six rows, adjacent-month days empty; month buttons (`previousMonth`/`nextMonth`), month title as polite live region; `label` attribute + slot name a `group`. ISO `value`/`min`/`max`, `isDateDisabled(iso)`, `first-day-of-week` override, `disabled`, `readonly`; cancelable `ui-change` (`detail.value`) on user picks only; no `@model` (not a form control, as `ui-tabs`). `calendarKeyboard` (arrows mirrored in RTL, Home/End, PageUp/PageDown, Shift for years, Enter/Space), keys clamped to min/max. The grid is a controller, `CalendarView` (`calendar-view.ts` + styles), that the pickers render in their own shadow roots (no nested elements); it is in the components package, budgeted with `ui-calendar`, because the shared runtime has no room (TDD §20 as-built note). Focus moves into the grid only on a grid key or `focus()`, never on re-render (test). 3.0/4 kB `medium`; shared runtime 11.75/12 kB, base 6.98/7 kB. Chromium: 24 unit tests (calendar-view 97.8% lines, 92.6% branches), 7 stories pass axe in light, dark and high contrast. e2e not added: not a form control and no adapter binding beyond generated props/events (the pickers add the playground scenario). Left for people: design and accessibility sign-off, NVDA/VoiceOver pass (grid navigation, month announcements), Firefox/WebKit runs (CI; Firefox falls back to Monday-first weeks), visual baselines |
 | P2-13 | `ui-date-picker` | §17 | P2-12, P0-30 | TODO | |
 | P2-14 | `ui-date-range-picker` (presets, two months) | §17 | P2-13 | TODO | |
 

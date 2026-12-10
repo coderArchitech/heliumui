@@ -50,6 +50,14 @@
       "types": "./dist/button/button.d.ts",
       "default": "./dist/button/button.js"
     },
+    "./calendar": {
+      "types": "./dist/calendar/define.d.ts",
+      "default": "./dist/calendar/define.js"
+    },
+    "./calendar/class": {
+      "types": "./dist/calendar/calendar.d.ts",
+      "default": "./dist/calendar/calendar.js"
+    },
     "./card": {
       "types": "./dist/card/define.d.ts",
       "default": "./dist/card/define.js"

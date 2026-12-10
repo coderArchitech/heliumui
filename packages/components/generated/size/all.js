@@ -5,6 +5,7 @@ import '../../dist/accordion/define.js';
 import '../../dist/alert/define.js';
 import '../../dist/badge/define.js';
 import '../../dist/button/define.js';
+import '../../dist/calendar/define.js';
 import '../../dist/card/define.js';
 import '../../dist/checkbox/define.js';
 import '../../dist/checkbox-group/define.js';

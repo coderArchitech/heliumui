@@ -4,6 +4,7 @@ import type { UiAccordion as UiAccordionElement } from '@heliumui/ui/accordion';
 import type { UiAlert as UiAlertElement } from '@heliumui/ui/alert';
 import type { UiBadge as UiBadgeElement } from '@heliumui/ui/badge';
 import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
+import type { UiCalendar as UiCalendarElement, CalendarChangeDetail } from '@heliumui/ui/calendar';
 import type { UiCard as UiCardElement } from '@heliumui/ui/card';
 import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiCheckboxGroup as UiCheckboxGroupElement } from '@heliumui/ui/checkbox-group';
@@ -110,6 +111,19 @@ declare module 'vue' {
       UiButtonElement,
       'variant' | 'size' | 'disabled' | 'loading' | 'type' | 'name' | 'value' | 'href' | 'target',
       {}
+    >;
+    /** A month grid for picking one day, with previous and next month buttons. Dates are ISO 8601 strings; month and weekday names, digits and the first day of the week follow the locale. For a form field with typed entry, use `ui-date-picker`. */
+    'ui-calendar': UiElementType<
+      UiCalendarElement,
+      | 'value'
+      | 'min'
+      | 'max'
+      | 'firstDayOfWeek'
+      | 'isDateDisabled'
+      | 'label'
+      | 'disabled'
+      | 'readonly',
+      { 'ui-change': CustomEvent<CalendarChangeDetail> & { currentTarget: UiCalendarElement } }
     >;
     /** A surface that groups related content: optional media at the top, a header, a body and a footer. Empty sections are not rendered. With `href` the whole card is a link (the "block link" pattern): the header content becomes a native link that names it, and a click anywhere on the card follows the link. Put other controls in the footer, which stays clickable on its own. */
     'ui-card': UiElementType<UiCardElement, 'href', {}>;

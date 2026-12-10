@@ -93,6 +93,26 @@
       "values": []
     },
     {
+      "name": "--ui-calendar-day-size",
+      "description": "Size of a day cell, at least 24px. Defaults to `--ui-control-height-sm`.",
+      "values": []
+    },
+    {
+      "name": "--ui-calendar-day-radius",
+      "description": "Corner radius of a day. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-calendar-selected-bg",
+      "description": "Background of the selected day (text uses `--ui-color-action-primary-fg`). Defaults to `--ui-color-action-primary-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-calendar-range-bg",
+      "description": "Background of days inside a range (text uses `--ui-color-selection-fg`). Defaults to `--ui-color-selection-bg`.",
+      "values": []
+    },
+    {
       "name": "--ui-card-bg",
       "description": "Background. Defaults to `--ui-color-surface-raised`.",
       "values": []
@@ -534,6 +554,18 @@
     {
       "name": "::part(suffix)",
       "description": "Wrapper around the suffix slot. Not rendered when the slot is empty."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The label above the grid. Not rendered when there is none."
+    },
+    {
+      "name": "::part(header)",
+      "description": "The row with the month title and the previous and next month buttons."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The day grid (role `grid`)."
     },
     {
       "name": "::part(header)",

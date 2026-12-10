@@ -2,40 +2,51 @@
 // size-limit entry: every Lit and core binding @heliumui/ui imports (TDD §25, ADR-013).
 export { UiElement as m0_UiElement } from '@heliumui/core';
 export { announce as m1_announce } from '@heliumui/core/announce';
-export { define as m2_define } from '@heliumui/core/define';
 export {
-  FormAssociated as m3_FormAssociated,
-  focusFirstInvalid as m3_focusFirstInvalid,
+  addDays as m2_addDays,
+  addMonths as m2_addMonths,
+  clampDate as m2_clampDate,
+  compareDates as m2_compareDates,
+  firstDayOfWeek as m2_firstDayOfWeek,
+  parseISODate as m2_parseISODate,
+  startOfWeek as m2_startOfWeek,
+  toISODate as m2_toISODate,
+  today as m2_today,
+} from '@heliumui/core/date';
+export { define as m3_define } from '@heliumui/core/define';
+export {
+  FormAssociated as m4_FormAssociated,
+  focusFirstInvalid as m4_focusFirstInvalid,
 } from '@heliumui/core/form-associated';
-export { HasSlotController as m4_HasSlotController } from '@heliumui/core/has-slot';
+export { HasSlotController as m5_HasSlotController } from '@heliumui/core/has-slot';
 export {
-  check as m5_check,
-  close as m5_close,
-  externalLink as m5_externalLink,
-  glyphStyles as m5_glyphStyles,
-  minus as m5_minus,
-  spinner as m5_spinner,
+  check as m6_check,
+  close as m6_close,
+  externalLink as m6_externalLink,
+  glyphStyles as m6_glyphStyles,
+  minus as m6_minus,
+  spinner as m6_spinner,
 } from '@heliumui/core/icons';
-export { LocalizeController as m6_LocalizeController, en as m6_en } from '@heliumui/core/localize';
+export { LocalizeController as m7_LocalizeController, en as m7_en } from '@heliumui/core/localize';
 export {
-  modalClosed as m7_modalClosed,
-  modalOpened as m7_modalOpened,
-  onModalChange as m7_onModalChange,
-  placeInModal as m7_placeInModal,
+  modalClosed as m8_modalClosed,
+  modalOpened as m8_modalOpened,
+  onModalChange as m8_onModalChange,
+  placeInModal as m8_placeInModal,
 } from '@heliumui/core/modal';
-export { OverlayController as m8_OverlayController } from '@heliumui/core/overlay';
-export { ResizeController as m9_ResizeController } from '@heliumui/core/resize';
-export { RovingTabindexController as m10_RovingTabindexController } from '@heliumui/core/roving-tabindex';
-export { focusRing as m11_focusRing } from '@heliumui/core/styles';
-export { TypeaheadController as m12_TypeaheadController } from '@heliumui/core/typeahead';
+export { OverlayController as m9_OverlayController } from '@heliumui/core/overlay';
+export { ResizeController as m10_ResizeController } from '@heliumui/core/resize';
+export { RovingTabindexController as m11_RovingTabindexController } from '@heliumui/core/roving-tabindex';
+export { focusRing as m12_focusRing } from '@heliumui/core/styles';
+export { TypeaheadController as m13_TypeaheadController } from '@heliumui/core/typeahead';
 export {
-  MAX_SIZE as m13_MAX_SIZE,
-  VirtualizerController as m13_VirtualizerController,
-  computeRange as m13_computeRange,
+  MAX_SIZE as m14_MAX_SIZE,
+  VirtualizerController as m14_VirtualizerController,
+  computeRange as m14_computeRange,
 } from '@heliumui/core/virtualizer';
 export {
-  css as m14_css,
-  html as m14_html,
-  isServer as m14_isServer,
-  nothing as m14_nothing,
+  css as m15_css,
+  html as m15_html,
+  isServer as m15_isServer,
+  nothing as m15_nothing,
 } from 'lit';

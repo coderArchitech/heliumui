@@ -5,6 +5,7 @@ import type { UiAccordion } from '../dist/accordion/accordion.js';
 import type { UiAlert } from '../dist/alert/alert.js';
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { UiButton } from '../dist/button/button.js';
+import type { UiCalendar } from '../dist/calendar/calendar.js';
 import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiCheckboxGroup } from '../dist/checkbox-group/checkbox-group.js';
@@ -95,6 +96,26 @@ declare module 'svelte/elements' {
       href?: UiButton['href'] | null;
       /** Where to open `href`. `_blank` adds `rel="noopener noreferrer"`. */
       target?: UiButton['target'] | null;
+    };
+    'ui-calendar': HTMLAttributes<UiCalendar> & {
+      /** The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event. */
+      value?: UiCalendar['value'] | null;
+      /** The earliest day the user can pick and the keys can reach, as an ISO 8601 date. */
+      min?: UiCalendar['min'] | null;
+      /** The latest day the user can pick and the keys can reach, as an ISO 8601 date. */
+      max?: UiCalendar['max'] | null;
+      /** First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say). */
+      'first-day-of-week'?: UiCalendar['firstDayOfWeek'] | null;
+      /** Accessible name of the calendar, shown above it. The month title names each grid. */
+      label?: UiCalendar['label'] | null;
+      /** Nothing can be focused or picked. */
+      disabled?: UiCalendar['disabled'] | null;
+      /** Days can be focused but not picked. */
+      readonly?: UiCalendar['readonly'] | null;
+      /** The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code. */
+      'onui-change'?: (
+        event: CustomEvent<CalendarChangeDetail> & { currentTarget: UiCalendar },
+      ) => void;
     };
     'ui-card': HTMLAttributes<UiCard> & {
       /** Makes the whole card a link to this URL, named by the header content. */

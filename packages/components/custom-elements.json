@@ -1060,6 +1060,650 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/calendar/calendar-view.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "calendarKeyboard",
+          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next day (the previous day in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous day (the next day in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the same day next week' }, { keys: ['ArrowUp'], action: 'Focus the same day last week' }, { keys: ['Home'], action: 'Focus the first day of the week' }, { keys: ['End'], action: 'Focus the last day of the week' }, { keys: ['PageDown'], action: 'Focus the same day next month' }, { keys: ['PageUp'], action: 'Focus the same day last month' }, { keys: ['Shift+PageDown'], action: 'Focus the same day next year' }, { keys: ['Shift+PageUp'], action: 'Focus the same day last year' }, { keys: ['Enter', ' '], action: 'Select the focused day' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support in the day grid (APG date picker dialog grid). ArrowLeft and ArrowRight\nswap in RTL. Keys never move outside `min` and `max`."
+        },
+        {
+          "kind": "class",
+          "description": "Renders one or more months as APG date grids (`<table role=\"grid\">`, one tabbable day,\n`aria-selected`, `aria-current=\"date\"` on today, the full date as each day's name) with\nprevious and next month buttons, and moves the focused day from the keyboard.\n\nFocus moves into the grid only after a key press in it or CalendarView.focus, never\non a plain re-render, so a text field or another control keeps focus (TDD §20).",
+          "name": "CalendarView",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#host",
+              "privacy": "private",
+              "type": {
+                "text": "ReactiveControllerHost & HTMLElement"
+              },
+              "readonly": true,
+              "default": "host",
+              "parsedType": {
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@841: string } } & HTMLElement"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#o",
+              "privacy": "private",
+              "type": {
+                "text": "CalendarViewOptions"
+              },
+              "readonly": true,
+              "default": "options"
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "type": {
+                "text": "PlainDate"
+              },
+              "description": "The tabbable day."
+            },
+            {
+              "kind": "field",
+              "name": "#month",
+              "privacy": "private",
+              "type": {
+                "text": "PlainDate"
+              },
+              "default": "{ ...this.#active, day: 1 }",
+              "description": "The first visible month (its first day)."
+            },
+            {
+              "kind": "field",
+              "name": "#focus",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Move focus to the active day after the next update."
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "PlainDate"
+              },
+              "description": "The tabbable (focused) day.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "goTo",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "date",
+                  "type": {
+                    "text": "PlainDate"
+                  },
+                  "description": "The day."
+                },
+                {
+                  "name": "focus",
+                  "default": "false",
+                  "description": "Also move focus to it after the update."
+                }
+              ],
+              "description": "Makes `date` the tabbable day (limited to `min` and `max`) and shows its month."
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Moves focus to the tabbable day after the next update."
+            },
+            {
+              "kind": "method",
+              "name": "hostUpdated",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#pick",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "date",
+                  "type": {
+                    "text": "PlainDate"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onPointer",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#step",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "months",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Steps the visible months (the previous and next buttons); focus stays on the button."
+            },
+            {
+              "kind": "field",
+              "name": "#firstDay",
+              "privacy": "private",
+              "type": {
+                "text": "Weekday"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "0 | 4 | 1 | 2 | 3 | 5 | 6"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#isUnavailable",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "date",
+                  "type": {
+                    "text": "PlainDate"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#nav",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "The navigation button for `step` (-1 previous, 1 next)."
+            }
+          ],
+          "keyboardMap": {
+            "name": "calendarKeyboard",
+            "entries": [
+              {
+                "keys": ["ArrowRight"],
+                "action": "Focus the next day (the previous day in RTL)"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "Focus the previous day (the next day in RTL)"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the same day next week"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the same day last week"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first day of the week"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last day of the week"
+              },
+              {
+                "keys": ["PageDown"],
+                "action": "Focus the same day next month"
+              },
+              {
+                "keys": ["PageUp"],
+                "action": "Focus the same day last month"
+              },
+              {
+                "keys": ["Shift+PageDown"],
+                "action": "Focus the same day next year"
+              },
+              {
+                "keys": ["Shift+PageUp"],
+                "action": "Focus the same day last year"
+              },
+              {
+                "keys": ["Enter", " "],
+                "action": "Select the focused day"
+              }
+            ],
+            "module": "src/calendar/calendar-view.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "calendarKeyboard",
+          "declaration": {
+            "name": "calendarKeyboard",
+            "module": "src/calendar/calendar-view.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CalendarView",
+          "declaration": {
+            "name": "CalendarView",
+            "module": "src/calendar/calendar-view.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/calendar/calendar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A month grid for picking one day, with previous and next month buttons. Dates are ISO 8601\nstrings; month and weekday names, digits and the first day of the week follow the locale.\nFor a form field with typed entry, use `ui-date-picker`.",
+          "name": "UiCalendar",
+          "cssProperties": [
+            {
+              "description": "Size of a day cell, at least 24px. Defaults to `--ui-control-height-sm`.",
+              "name": "--ui-calendar-day-size"
+            },
+            {
+              "description": "Corner radius of a day. Defaults to `--ui-radius-control`.",
+              "name": "--ui-calendar-day-radius"
+            },
+            {
+              "description": "Background of the selected day (text uses `--ui-color-action-primary-fg`). Defaults to `--ui-color-action-primary-bg`.",
+              "name": "--ui-calendar-selected-bg"
+            },
+            {
+              "description": "Background of days inside a range (text uses `--ui-color-selection-fg`). Defaults to `--ui-color-selection-bg`.",
+              "name": "--ui-calendar-range-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The label above the grid. Not rendered when there is none.",
+              "name": "label"
+            },
+            {
+              "description": "The row with the month title and the previous and next month buttons.",
+              "name": "header"
+            },
+            {
+              "description": "The day grid (role `grid`).",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The earliest day the user can pick and the keys can reach, as an ISO 8601 date.",
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The latest day the user can pick and the keys can reach, as an ISO 8601 date.",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "firstDayOfWeek",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say).",
+              "attribute": "first-day-of-week",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "isDateDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "(date: string) => boolean | undefined"
+              },
+              "description": "Returns `true` for days the user cannot pick, for example weekends or holidays. Called with\nan ISO 8601 date. Such days can still be focused and are announced as unavailable.",
+              "parsedType": {
+                "text": "{  } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the calendar, shown above it. The month title names each grid.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Nothing can be focused or picked.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Days can be focused but not picked.",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#view",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new CalendarView(this, { localize: this.#localize, firstDay: () => this.firstDayOfWeek, min: () => parseISODate(this.min), max: () => parseISODate(this.max), unavailable: (date) => !!this.isDateDisabled?.(toISODate(date)), disabled: () => this.disabled, marks: (date) => ({ selected: !!this.#value && compareDates(date, this.#value) === 0 }), pick: (date) => this.#pick(date), })"
+            },
+            {
+              "kind": "field",
+              "name": "#value",
+              "privacy": "private",
+              "type": {
+                "text": "PlainDate | undefined"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "{ year: number, month: number, day: number } | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Focuses the tabbable day (after the next update)."
+            },
+            {
+              "kind": "method",
+              "name": "#pick",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "date",
+                  "type": {
+                    "text": "PlainDate"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<CalendarChangeDetail>"
+              },
+              "description": "The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code.",
+              "name": "ui-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event.",
+              "fieldName": "value"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The earliest day the user can pick and the keys can reach, as an ISO 8601 date.",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The latest day the user can pick and the keys can reach, as an ISO 8601 date.",
+              "fieldName": "max"
+            },
+            {
+              "name": "first-day-of-week",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say).",
+              "fieldName": "firstDayOfWeek"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the calendar, shown above it. The month title names each grid.",
+              "fieldName": "label"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Nothing can be focused or picked.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Days can be focused but not picked.",
+              "fieldName": "readonly"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-calendar",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "reserve": "display: inline-block; min-block-size: 18rem",
+          "keyboardMap": {
+            "name": "calendarKeyboard",
+            "entries": [
+              {
+                "keys": ["ArrowRight"],
+                "action": "Focus the next day (the previous day in RTL)"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "Focus the previous day (the next day in RTL)"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the same day next week"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the same day last week"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first day of the week"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last day of the week"
+              },
+              {
+                "keys": ["PageDown"],
+                "action": "Focus the same day next month"
+              },
+              {
+                "keys": ["PageUp"],
+                "action": "Focus the same day last month"
+              },
+              {
+                "keys": ["Shift+PageDown"],
+                "action": "Focus the same day next year"
+              },
+              {
+                "keys": ["Shift+PageUp"],
+                "action": "Focus the same day last year"
+              },
+              {
+                "keys": ["Enter", " "],
+                "action": "Select the focused day"
+              }
+            ],
+            "module": "src/calendar/calendar-view.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "calendarKeyboard",
+          "declaration": {
+            "name": "calendarKeyboard",
+            "module": "src/calendar/calendar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiCalendar",
+          "declaration": {
+            "name": "UiCalendar",
+            "module": "src/calendar/calendar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/calendar/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/calendar/calendar.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-calendar",
+          "declaration": {
+            "name": "UiCalendar",
+            "module": "src/calendar/calendar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/card/card.ts",
       "declarations": [
         {
@@ -2819,7 +3463,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@375: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@375: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@379: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@379: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -3072,7 +3716,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@375: {  }, __@dispose@1022: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@379: {  }, __@dispose@1083: {  } } | undefined"
               }
             },
             {
@@ -3167,7 +3811,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@235: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@235: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@235: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@237: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@237: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@237: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -14531,7 +15175,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@375: {  }, __@dispose@1022: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@379: {  }, __@dispose@1083: {  } } | undefined"
               }
             },
             {

@@ -3,6 +3,7 @@ export { Accordion } from './accordion.js';
 export { Alert } from './alert.js';
 export { Badge } from './badge.js';
 export { Button } from './button.js';
+export { Calendar } from './calendar.js';
 export { Card } from './card.js';
 export { Checkbox } from './checkbox.js';
 export { CheckboxGroup } from './checkbox-group.js';

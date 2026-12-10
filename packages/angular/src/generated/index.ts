@@ -3,6 +3,7 @@ import { UiAccordionComponent } from './accordion';
 import { UiAlertComponent } from './alert';
 import { UiBadgeComponent } from './badge';
 import { UiButtonComponent } from './button';
+import { UiCalendarComponent } from './calendar';
 import { UiCardComponent } from './card';
 import { UiCheckboxComponent } from './checkbox';
 import { UiCheckboxGroupComponent } from './checkbox-group';
@@ -52,6 +53,7 @@ export { UiAccordionComponent } from './accordion';
 export { UiAlertComponent } from './alert';
 export { UiBadgeComponent } from './badge';
 export { UiButtonComponent } from './button';
+export { UiCalendarComponent } from './calendar';
 export { UiCardComponent } from './card';
 export { UiCheckboxComponent } from './checkbox';
 export { UiCheckboxGroupComponent } from './checkbox-group';
@@ -103,6 +105,7 @@ export const UI_COMPONENTS = [
   UiAlertComponent,
   UiBadgeComponent,
   UiButtonComponent,
+  UiCalendarComponent,
   UiCardComponent,
   UiCheckboxComponent,
   UiCheckboxGroupComponent,

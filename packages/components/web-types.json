@@ -381,6 +381,134 @@
           }
         },
         {
+          "name": "ui-calendar",
+          "description": "A month grid for picking one day, with previous and next month buttons. Dates are ISO 8601\nstrings; month and weekday names, digits and the first day of the week follow the locale.\nFor a form field with typed entry, use `ui-date-picker`.\n\n---\n\n\n### **Events:**\n - **ui-change** - The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code.\n\n### **Methods:**\n - **focus(): _void_** - Focuses the tabbable day (after the next update).\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-calendar-day-size** - Size of a day cell, at least 24px. Defaults to `--ui-control-height-sm`. _(default: undefined)_\n- **--ui-calendar-day-radius** - Corner radius of a day. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-calendar-selected-bg** - Background of the selected day (text uses `--ui-color-action-primary-fg`). Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n- **--ui-calendar-range-bg** - Background of days inside a range (text uses `--ui-color-selection-fg`). Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The label above the grid. Not rendered when there is none.\n- **header** - The row with the month title and the previous and next month buttons.\n- **body** - The day grid (role `grid`).",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "min",
+              "description": "The earliest day the user can pick and the keys can reach, as an ISO 8601 date.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "max",
+              "description": "The latest day the user can pick and the keys can reach, as an ISO 8601 date.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "first-day-of-week",
+              "description": "First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say).",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Accessible name of the calendar, shown above it. The month title names each grid.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Nothing can be focused or picked.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "Days can be focused but not picked.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-change",
+              "type": "CustomEvent<CalendarChangeDetail>",
+              "description": "The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event.",
+                "type": "string"
+              },
+              {
+                "name": "min",
+                "description": "The earliest day the user can pick and the keys can reach, as an ISO 8601 date.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "max",
+                "description": "The latest day the user can pick and the keys can reach, as an ISO 8601 date.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "firstDayOfWeek",
+                "description": "First day of the week, `0` (Sunday) to `6` (Saturday). Defaults to the locale's (Monday where the browser does not say).",
+                "type": "number | undefined"
+              },
+              {
+                "name": "isDateDisabled",
+                "description": "Returns `true` for days the user cannot pick, for example weekends or holidays. Called with\nan ISO 8601 date. Such days can still be focused and are announced as unavailable.",
+                "type": "{  } | undefined"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the calendar, shown above it. The month title names each grid.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Nothing can be focused or picked.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "Days can be focused but not picked.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-change",
+                "type": "CustomEvent<CalendarChangeDetail>",
+                "description": "The user picked a different day (click, Enter or Space). Cancelable: `preventDefault()` keeps the current value. Not fired when `value` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiCalendar",
+            "module": "@heliumui/ui/calendar"
+          }
+        },
+        {
           "name": "ui-card",
           "description": "A surface that groups related content: optional media at the top, a header, a body and a\nfooter. Empty sections are not rendered.\n\nWith `href` the whole card is a link (the \"block link\" pattern): the header content\nbecomes a native link that names it, and a click anywhere on the card follows the link.\nPut other controls in the footer, which stays clickable on its own.\n\n---\n\n\n### **Slots:**\n - _default_ - The body content.\n- **media** - An image or video shown edge to edge at the top.\n- **header** - The title, usually a heading. Names the link of a card with `href`.\n- **footer** - Actions and meta information at the bottom. Stays clickable in a card with `href`.\n\n### **CSS Properties:**\n - **--ui-card-bg** - Background. Defaults to `--ui-color-surface-raised`. _(default: undefined)_\n- **--ui-card-border-color** - Border colour. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-card-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n- **--ui-card-padding** - Space inside each section. Defaults to `--ui-space-inset-md`. _(default: undefined)_\n- **--ui-card-shadow** - Shadow. Defaults to `--ui-elevation-1`; a card with `href` uses `--ui-elevation-2` on hover. _(default: undefined)_\n\n### **CSS Parts:**\n - **header** - Wrapper around the header. Hidden when empty.\n- **body** - Wrapper around the body. Hidden when empty.\n- **footer** - Wrapper around the footer. Hidden when empty.\n- **control** - The native link of a card with `href`, around the header content.",
           "doc-url": "",
@@ -953,7 +1081,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@375: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@375: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@379: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@379: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -4456,6 +4584,22 @@
           "description": "Danger text colour. Defaults to `--ui-color-action-danger-fg`."
         },
         {
+          "name": "--ui-calendar-day-size",
+          "description": "Size of a day cell, at least 24px. Defaults to `--ui-control-height-sm`."
+        },
+        {
+          "name": "--ui-calendar-day-radius",
+          "description": "Corner radius of a day. Defaults to `--ui-radius-control`."
+        },
+        {
+          "name": "--ui-calendar-selected-bg",
+          "description": "Background of the selected day (text uses `--ui-color-action-primary-fg`). Defaults to `--ui-color-action-primary-bg`."
+        },
+        {
+          "name": "--ui-calendar-range-bg",
+          "description": "Background of days inside a range (text uses `--ui-color-selection-fg`). Defaults to `--ui-color-selection-bg`."
+        },
+        {
           "name": "--ui-card-bg",
           "description": "Background. Defaults to `--ui-color-surface-raised`."
         },
@@ -4816,6 +4960,18 @@
         {
           "name": "part(suffix)",
           "description": "Wrapper around the suffix slot. Not rendered when the slot is empty."
+        },
+        {
+          "name": "part(label)",
+          "description": "The label above the grid. Not rendered when there is none."
+        },
+        {
+          "name": "part(header)",
+          "description": "The row with the month title and the previous and next month buttons."
+        },
+        {
+          "name": "part(body)",
+          "description": "The day grid (role `grid`)."
         },
         {
           "name": "part(header)",

@@ -1516,6 +1516,8 @@ As built (P1-27, RFC-0028): `ui-tabs` puts its `tablist` role on a wrapper in it
 
 As built (P1-28, RFC-0029): `ui-details` renders a native `<details>`/`<summary>` in its shadow root (a single native control, `delegatesFocus`), so the name and expanded state are native and find-in-page opens it; the user's toggle goes through a cancelable `ui-open`/`ui-close`. `ui-accordion` stacks `ui-details` children with no role of its own, closes the others in single mode (the native `name` grouping does not cross shadow roots), and adds the APG arrow, Home and End keys between summaries without a roving tabindex.
 
+As built (P2-12, RFC-0034): `ui-calendar` renders each month as a native `<table role="grid">` in its shadow root, cells named by the full date with `aria-selected`, `aria-current="date"` and `aria-disabled`, one tabbable cell (roving tabindex inside the shadow root, as the APG example, rather than `aria-activedescendant`), six rows always, adjacent-month days left empty. The grid, its keys and its styles are a controller, `CalendarView` (`packages/components/src/calendar/calendar-view.ts`), that the date pickers render in their own shadow roots (no nested `<ui-calendar>`). It lives in the components package, budgeted with `ui-calendar`, rather than in core, because the shared runtime has no room for it (11.28 of 12 kB). Focus moves into the grid only after a key press in it or `focus()`, never on a plain re-render.
+
 **Shared rules across these components**
 
 - Any list over 100 items uses `VirtualizerController`.
