@@ -1228,8 +1228,12 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   async #endEdit(commit: boolean, refocus: boolean) {
     const edit = this.#edit;
     const input = this.renderRoot.querySelector<HTMLInputElement>('.e');
-    if (!edit || !input) return;
+    if (!edit) return;
     this.#edit = undefined;
+    if (!input) {
+      this.requestUpdate();
+      return;
+    }
     const { def, row, index } = edit;
     const oldValue = getCellValue(row, def);
     const value = this.#f.editing!.readValue(input, oldValue);
