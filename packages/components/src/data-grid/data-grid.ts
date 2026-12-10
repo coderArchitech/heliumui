@@ -492,8 +492,11 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     this.#bridge();
     // The update may have moved the focused cell to another node (recycling, or the focused
     // row joining the window): keep focus on the focused cell.
+    // Focus already in the edited filter cell stays on its control.
     const target = this.#focusTarget();
-    if (this.#hadFocus && target && this.shadowRoot!.activeElement !== target) {
+    const active = this.shadowRoot!.activeElement;
+    const editing = active?.matches('.f') && target?.contains(active);
+    if (this.#hadFocus && target && active !== target && !editing) {
       target.focus({ preventScroll: true });
     }
   }
@@ -984,11 +987,14 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
     const slots = new Array<number>(size);
     for (let i = start; i < end; i++) slots[i % size] = i;
     const rows = slots.map((i) => this.#row(i));
+    // The grid (the scroll container) gets tabindex="-1": Firefox otherwise makes a scroll
+    // container a tab stop of its own, before the grid's single tabbable cell.
     return html`
       <div part="label" id="label" ?hidden=${!hasLabel}><slot name="label"></slot></div>
       <div
         part="body"
         role="grid"
+        tabindex="-1"
         aria-label=${hasLabel ? nothing : this.label || nothing}
         aria-labelledby=${hasLabel ? 'label' : nothing}
         aria-rowcount=${this.#headerRows + count}

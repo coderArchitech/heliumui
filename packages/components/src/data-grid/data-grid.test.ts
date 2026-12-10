@@ -624,6 +624,17 @@ describe('ui-data-grid filtering', () => {
     expect(row.querySelectorAll('[tabindex="0"]')).toHaveLength(0);
   });
 
+  test('a filter control keeps focus once its cell starts editing', async () => {
+    const el = await grid({ columns: filterColumns });
+    await filterRow(el);
+    const input = root(el).querySelector<HTMLInputElement>('input.f[type="search"]')!;
+    // Focus first, as a click or a typing user does; the edit-mode update must not move it.
+    input.focus();
+    await el.updateComplete;
+    await frame();
+    expect(root(el).activeElement).toBe(input);
+  });
+
   test('typing in a text filter fires ui-filter-change and filters the rows, then announces the count', async () => {
     const el = await grid({ columns: filterColumns });
     await filterRow(el);
