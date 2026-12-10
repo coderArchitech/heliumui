@@ -4,7 +4,7 @@ date: 2026-12-09
 tag: ui-data-grid
 class: UiDataGrid
 priority: P1
-task: P2-01, P2-02, P2-03, P2-04, P2-05, P2-06, P2-07
+task: P2-01, P2-02, P2-03, P2-04, P2-05, P2-06, P2-07, P2-08
 size-tier: grid
 ---
 
@@ -25,7 +25,8 @@ is in the branch.
 | P2-05 | Filtering: a filter row loaded on demand (text, number and date ranges, set), with announcements | Done |
 | P2-06 | Column resize: `resizable`, `columnWidths`, drag handle (loaded on demand) and Alt+arrow keys | Done |
 | P2-07 | Column reorder and pinning UI: `reorderable`, `columnOrder`, `columnPinning`, header drag, column menu, Alt+Shift+arrow keys | Done |
-| P2-08 to P2-10 | Editing, CSV export, server data source | Later wave |
+| P2-08 | Inline editing: `editable` columns, editor loaded on demand, cancelable `ui-cell-edit-commit` | Done |
+| P2-09, P2-10 | CSV export, server data source | Later wave |
 
 ## Problem and use cases
 
@@ -37,7 +38,7 @@ table for up to a few hundred rows; above that, or when cells need grid navigati
 
 | Property | Attribute | Type | Default | Reflects | Description |
 | --- | --- | --- | --- | --- | --- |
-| `columns` | – | `ColumnDef<Row>[]` | `[]` | no | Column definitions (TDD §19): `id`, `header`, `field`/`accessor`, `width`/`minWidth`/`maxWidth`, `pinned`, `sortable`, `filter`, `align`, `format`, `cell`, `renderCell`, plus the model extensions `sortFn`/`filterFn`. |
+| `columns` | – | `ColumnDef<Row>[]` | `[]` | no | Column definitions (TDD §19): `id`, `header`, `field`/`accessor`, `width`/`minWidth`/`maxWidth`, `pinned`, `sortable`, `filter`, `align`, `format`, `cell`, `renderCell`, `editable` (P2-08), plus the model extensions `sortFn`/`filterFn`. |
 | `rows` | – | `Row[]` | `[]` | no | The data (client mode). |
 | `rowKey` | – | `(row) => string` | `undefined` | no | Key for selection. Default: `row.id`, else one key per row object. |
 | `label` | `label` | `string` | `''` | yes | Accessible name (or the `label` slot). |
@@ -53,7 +54,7 @@ table for up to a few hundred rows; above that, or when cells need grid navigati
 | `columnOrder` | – | `string[]` | `[]` | no | Column ids in display order as the user arranged them; ids not listed follow in `columns` order (P2-07). |
 | `columnPinning` | – | `Record<string, 'start' \| 'end' \| false>` | `{}` | no | Pinning set by the user; wins over `ColumnDef.pinned` (`false` unpins) (P2-07). |
 
-`dataSource`, `features` and the other TDD §19 options arrive with their tasks (P2-08 to P2-10).
+`dataSource`, `features` and the other TDD §19 options arrive with their tasks (P2-09, P2-10).
 
 ## Events
 
@@ -64,6 +65,7 @@ table for up to a few hundred rows; above that, or when cells need grid navigati
 | `ui-selection-change` | The user selected or cleared rows (checkbox, Space, select all) | `{ selected }` | yes |
 | `ui-filter-change` | The user changed a filter in the filter row | `{ filters, column }` | yes |
 | `ui-column-resize` | The user resized a column (end of a drag, or each Alt+arrow press) | `{ column, width, columnWidths }` | yes |
+| `ui-cell-edit-commit` | The user committed an edited cell with a changed value (Enter, or focus leaving the editor) | `{ row, key, column, index, value, oldValue }` | yes |
 | `ui-column-move` | The user moved or pinned a column (header drag, Alt+Shift+arrow, column menu) | `{ column, columnOrder, columnPinning }` | yes |
 | `ui-row-activate` | The user pressed Enter on a data cell or double-clicked a row | `{ row, key, index }` | no |
 
@@ -103,9 +105,9 @@ first header cell.
 | Home / End | First / last cell in the row |
 | Ctrl+Home / Ctrl+End | First header cell / last cell of the last row (Cmd on macOS) |
 | PageDown / PageUp | Down / up by the rows in view |
-| Enter | On a data cell: `ui-row-activate`; on a header: sort; on a filter cell: edit the filter |
-| F2 | On a filter cell: edit the filter |
-| Escape | While editing a filter: back to the filter cell |
+| Enter | On a data cell: `ui-row-activate`, or edit it when its column is `editable`; while editing a cell: commit; on a header: sort; on a filter cell: edit the filter |
+| F2 | On an editable cell or a filter cell: edit it |
+| Escape | While editing a cell: cancel; while editing a filter: back to the filter cell |
 | Space | Toggle the row's selection (on a header: sort) |
 | Ctrl+A | Select every row (`multiple`) |
 | Alt+ArrowRight / Alt+ArrowLeft | On a header of a `resizable` grid: widen / narrow the column by 16 px (swapped in RTL) |
@@ -217,6 +219,25 @@ Rendering, as built (P2-02):
   `ui-column-move` `{ column, columnOrder, columnPinning }` (one event for moves and pins, since pinning moves the column
   too); setting either property from code fires nothing.
 
+## Inline editing (P2-08)
+
+- TDD §19 feature module: `data-grid/editing.ts` is imported when a column has `editable` (`true`, or a function of
+  the row). It renders the editor, reads its value and writes a committed value; the grid keeps which cell is edited,
+  the keys and the event.
+- Enter or F2 on an editable data cell, or a double click on it, replaces the cell content with a native `<input>`
+  (`type="number"` when the value is a number, else text) named by the column header, focused with its text selected.
+  In editable cells Enter and the double click edit instead of activating the row; elsewhere they still fire
+  `ui-row-activate`. Cells that cannot be edited get `aria-readonly="true"` (only in grids with an editable column).
+- While editing, the input keeps its keys (arrows move the caret). Enter commits and Escape cancels, both returning
+  focus to the cell; focus leaving the editor (Tab, a click elsewhere) commits and focus stays where it went. The edited
+  row is the focused row, so it stays rendered while the grid scrolls.
+- Commit: the value is read back (a number input gives a number, or `null` when emptied). When it differs
+  (`Object.is`) from the old value, the cancelable `ui-cell-edit-commit` `{ row, key, column, index, value, oldValue }`
+  fires. Unless cancelled, the value is written into the row object (`row[field]`, else `row[id]`) and the client
+  pipeline runs again, so sorting and filters apply to the new value. A column with only an `accessor` is not written:
+  the app stores the value and passes new `rows`. Cancelling keeps the old value (validation). No event fires for an
+  unchanged value, for Escape, or when `rows` is set from code.
+
 ## Built-in strings and formatting
 
 New keys in `@heliumui/core/localize`: `sortedAscending(column)`, `sortedDescending(column)`, `sortCleared` (P2-04);
@@ -245,3 +266,7 @@ New keys in `@heliumui/core/localize`: `sortedAscending(column)`, `sortedDescend
   hardware (R-04 wires it into `nightly.yml`).
 - **Pagination** is in the model; the renderer scrolls one page of every row. Composition with `ui-pagination` is a
   later decision.
+- **Editing extras** not in TDD §19: typing a character on a cell to start editing with that character, per-column
+  editors (select, date, checkbox) and parsing or validation hooks. Today the editor is text or number and validation
+  is the app's `preventDefault()` on `ui-cell-edit-commit`. Writing into the row object mutates app data; apps that
+  keep rows immutable cancel the event and pass new `rows`.

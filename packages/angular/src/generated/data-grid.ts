@@ -3,6 +3,7 @@ import { Directive, ElementRef, EventEmitter, NgZone, Output, inject } from '@an
 import '@heliumui/ui/data-grid';
 import type {
   UiDataGrid as UiDataGridElement,
+  DataGridCellEditCommitDetail,
   DataGridColumnMoveDetail,
   DataGridColumnResizeDetail,
   DataGridFilterChangeDetail,
@@ -40,6 +41,11 @@ const inputs = [
 export class UiDataGridComponent {
   protected readonly el = inject<ElementRef<UiDataGridElement>>(ElementRef).nativeElement;
 
+  /** The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`). */
+  @Output() readonly uiCellEditCommit = new EventEmitter<
+    CustomEvent<DataGridCellEditCommitDetail>
+  >();
+
   /** The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code. */
   @Output() readonly uiColumnMove = new EventEmitter<CustomEvent<DataGridColumnMoveDetail>>();
 
@@ -67,6 +73,11 @@ export class UiDataGridComponent {
 
   constructor() {
     const zone = inject(NgZone);
+    this.el.addEventListener('ui-cell-edit-commit', (event) =>
+      zone.run(() =>
+        this.uiCellEditCommit.emit(event as CustomEvent<DataGridCellEditCommitDetail>),
+      ),
+    );
     this.el.addEventListener('ui-column-move', (event) =>
       zone.run(() => this.uiColumnMove.emit(event as CustomEvent<DataGridColumnMoveDetail>)),
     );

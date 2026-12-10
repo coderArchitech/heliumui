@@ -9,6 +9,7 @@ import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiCheckboxGroup as UiCheckboxGroupElement } from '@heliumui/ui/checkbox-group';
 import type {
   UiDataGrid as UiDataGridElement,
+  DataGridCellEditCommitDetail,
   DataGridColumnMoveDetail,
   DataGridColumnResizeDetail,
   DataGridFilterChangeDetail,
@@ -167,6 +168,9 @@ declare module 'vue' {
       | 'columnOrder'
       | 'columnPinning',
       {
+        'ui-cell-edit-commit': CustomEvent<DataGridCellEditCommitDetail> & {
+          currentTarget: UiDataGridElement;
+        };
         'ui-column-move': CustomEvent<DataGridColumnMoveDetail> & {
           currentTarget: UiDataGridElement;
         };

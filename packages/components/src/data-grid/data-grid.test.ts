@@ -1078,3 +1078,147 @@ describe('ui-data-grid column reorder and pinning', () => {
     expect(root(el).querySelector('.menu')).toBeNull();
   });
 });
+
+const editColumns: ColumnDef<Person>[] = [
+  { id: 'name', header: 'Name', editable: true },
+  { id: 'age', header: 'Age', field: 'age', editable: (p) => p.id !== 'c' },
+  { id: 'team', header: 'Team' },
+];
+const fresh = () => people.map((p) => ({ ...p }));
+const editor = (el: HTMLElement) => root(el).querySelector<HTMLInputElement>('input.e');
+/** Focuses data cell (row index, column) and waits for the update. */
+const focusCell = async (el: UiDataGrid<Person>, index: number, c: number) => {
+  root(el)
+    .querySelector<HTMLElement>(`[data-r="${index + 1}"] > [data-c="${c}"]`)!
+    .focus();
+  await el.updateComplete;
+};
+
+describe('ui-data-grid inline editing', () => {
+  test('Enter edits an editable cell; typing and Enter commits through ui-cell-edit-commit', async () => {
+    const rows = fresh();
+    const el = await grid({ columns: editColumns, rows });
+    await loaded(el, '[aria-readonly]');
+    const spy = vi.fn();
+    el.addEventListener('ui-cell-edit-commit', spy);
+    await focusCell(el, 1, 0);
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => active(el)).toBe(editor(el));
+    await expect.element(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Grace');
+    // The text is selected, so typing replaces it.
+    await userEvent.keyboard('Hopper{Enter}');
+    await el.updateComplete;
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect((spy.mock.lastCall![0] as CustomEvent).detail).toEqual({
+      row: rows[1],
+      key: 'b',
+      column: 'name',
+      index: 1,
+      value: 'Hopper',
+      oldValue: 'Grace',
+    });
+    expect(rows[1]!.name).toBe('Hopper');
+    expect(editor(el)).toBeNull();
+    expect(rowText(dataRows(el)[1]!)[0]).toBe('Hopper');
+    expect(at(el)).toEqual([2, 0]);
+    expect(active(el)!.getAttribute('role')).toBe('gridcell');
+  });
+
+  test('F2 edits too; Escape cancels without an event', async () => {
+    const rows = fresh();
+    const el = await grid({ columns: editColumns, rows });
+    await loaded(el, '[aria-readonly]');
+    const spy = vi.fn();
+    el.addEventListener('ui-cell-edit-commit', spy);
+    await focusCell(el, 0, 0);
+    await userEvent.keyboard('{F2}');
+    await expect.poll(() => editor(el)).not.toBeNull();
+    await userEvent.keyboard('Lovelace{Escape}');
+    await el.updateComplete;
+    expect(spy).not.toHaveBeenCalled();
+    expect(rows[0]!.name).toBe('Ada');
+    expect(editor(el)).toBeNull();
+    expect(at(el)).toEqual([1, 0]);
+  });
+
+  test('cancelling ui-cell-edit-commit keeps the old value', async () => {
+    const rows = fresh();
+    const el = await grid({ columns: editColumns, rows });
+    await loaded(el, '[aria-readonly]');
+    el.addEventListener('ui-cell-edit-commit', (e) => e.preventDefault());
+    await focusCell(el, 0, 0);
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => editor(el)).not.toBeNull();
+    await userEvent.keyboard('Nope{Enter}');
+    await el.updateComplete;
+    expect(rows[0]!.name).toBe('Ada');
+    expect(rowText(dataRows(el)[0]!)[0]).toBe('Ada');
+  });
+
+  test('a number value gets a number editor and commits a number; leaving the editor commits', async () => {
+    const rows = fresh();
+    const el = await grid({ columns: editColumns, rows });
+    await loaded(el, '[aria-readonly]');
+    const spy = vi.fn();
+    el.addEventListener('ui-cell-edit-commit', spy);
+    await focusCell(el, 0, 1);
+    await userEvent.keyboard('{Enter}');
+    await expect.element(page.getByRole('spinbutton', { name: 'Age' })).toHaveValue(36);
+    await userEvent.keyboard('37');
+    // Clicking another cell commits and moves focus there.
+    await userEvent.click(page.getByRole('gridcell', { name: 'web' }));
+    await el.updateComplete;
+    expect((spy.mock.lastCall![0] as CustomEvent).detail).toMatchObject({
+      value: 37,
+      oldValue: 36,
+    });
+    expect(rows[0]!.age).toBe(37);
+    expect(at(el)).toEqual([2, 2]);
+  });
+
+  test('the editor keeps focus across an update', async () => {
+    const el = await grid({ columns: editColumns, rows: fresh() });
+    await loaded(el, '[aria-readonly]');
+    await focusCell(el, 0, 0);
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => editor(el)).not.toBeNull();
+    const input = editor(el)!;
+    el.requestUpdate();
+    await el.updateComplete;
+    await frame();
+    expect(active(el)).toBe(input);
+  });
+
+  test('non-editable cells are aria-readonly and Enter activates their row; a double click edits', async () => {
+    const el = await grid({ columns: editColumns, rows: fresh() });
+    await loaded(el, '[aria-readonly]');
+    const cell = (index: number, c: number) =>
+      root(el).querySelector<HTMLElement>(`[data-r="${index + 1}"] > [data-c="${c}"]`)!;
+    expect(cell(0, 0).hasAttribute('aria-readonly')).toBe(false);
+    expect(cell(2, 1)).toHaveAttribute('aria-readonly', 'true');
+    expect(cell(0, 2)).toHaveAttribute('aria-readonly', 'true');
+    const activate = vi.fn();
+    el.addEventListener('ui-row-activate', activate);
+    await focusCell(el, 2, 1);
+    await userEvent.keyboard('{Enter}');
+    expect(activate).toHaveBeenCalledTimes(1);
+    expect(editor(el)).toBeNull();
+    await userEvent.dblClick(cell(1, 1));
+    await expect.poll(() => active(el)).toBe(editor(el));
+    expect(activate).toHaveBeenCalledTimes(1);
+  });
+
+  test('committing an unchanged value or setting rows from code fires nothing', async () => {
+    const el = await grid({ columns: editColumns, rows: fresh() });
+    await loaded(el, '[aria-readonly]');
+    const spy = vi.fn();
+    el.addEventListener('ui-cell-edit-commit', spy);
+    await focusCell(el, 0, 0);
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => editor(el)).not.toBeNull();
+    await userEvent.keyboard('{Enter}');
+    el.rows = fresh().reverse();
+    await el.updateComplete;
+    expect(spy).not.toHaveBeenCalled();
+  });
+});

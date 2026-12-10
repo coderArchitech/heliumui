@@ -180,6 +180,10 @@ declare module 'svelte/elements' {
       'onui-column-resize'?: (
         event: CustomEvent<DataGridColumnResizeDetail> & { currentTarget: UiDataGrid },
       ) => void;
+      /** The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`). */
+      'onui-cell-edit-commit'?: (
+        event: CustomEvent<DataGridCellEditCommitDetail> & { currentTarget: UiDataGrid },
+      ) => void;
       /** The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code. */
       'onui-column-move'?: (
         event: CustomEvent<DataGridColumnMoveDetail> & { currentTarget: UiDataGrid },

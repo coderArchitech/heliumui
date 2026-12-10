@@ -2667,7 +2667,7 @@
         {
           "kind": "variable",
           "name": "dataGridKeyboard",
-          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the cell below' }, { keys: ['ArrowUp'], action: 'Focus the cell above' }, { keys: ['Home'], action: 'Focus the first cell in the row' }, { keys: ['End'], action: 'Focus the last cell in the row' }, { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' }, { keys: ['Control+End'], action: 'Focus the last cell of the last row' }, { keys: ['PageDown'], action: 'Move focus down by the rows in view' }, { keys: ['PageUp'], action: 'Move focus up by the rows in view' }, { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter', }, { keys: ['F2'], action: 'On a filter cell: edit the filter' }, { keys: ['Escape'], action: 'While editing a filter: back to the filter cell' }, { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' }, { keys: ['Control+a'], action: 'Select every row (`selection=\"multiple\"`)' }, { keys: ['Alt+ArrowRight'], action: 'On a header (`resizable`): widen the column by 16 px (narrow it in RTL)', }, { keys: ['Alt+ArrowLeft'], action: 'On a header (`resizable`): narrow the column by 16 px (widen it in RTL)', }, { keys: ['Alt+Shift+ArrowRight'], action: 'On a header (`reorderable`): move the column one place right, within its pinned group', }, { keys: ['Alt+Shift+ArrowLeft'], action: 'On a header (`reorderable`): move the column one place left, within its pinned group', }, { keys: ['Alt+ArrowDown'], action: 'On a header (`reorderable` or `resizable`): open the column menu (move, pin, resize). In the menu, ArrowDown, ArrowUp, Home and End move between items and Escape closes it', }, ] as const satisfies KeyboardMap",
+          "default": "[ { keys: ['ArrowRight'], action: 'Focus the next cell in the row (previous in RTL)' }, { keys: ['ArrowLeft'], action: 'Focus the previous cell in the row (next in RTL)' }, { keys: ['ArrowDown'], action: 'Focus the cell below' }, { keys: ['ArrowUp'], action: 'Focus the cell above' }, { keys: ['Home'], action: 'Focus the first cell in the row' }, { keys: ['End'], action: 'Focus the last cell in the row' }, { keys: ['Control+Home'], action: 'Focus the first cell of the grid (the first header)' }, { keys: ['Control+End'], action: 'Focus the last cell of the last row' }, { keys: ['PageDown'], action: 'Move focus down by the rows in view' }, { keys: ['PageUp'], action: 'Move focus up by the rows in view' }, { keys: ['Enter'], action: 'On a data cell: activate the row (`ui-row-activate`), or edit the cell when its column is `editable`. While editing a cell: commit the value. On a header: sort by the column. On a filter cell: edit the filter', }, { keys: ['F2'], action: 'On an editable cell or a filter cell: edit it' }, { keys: ['Escape'], action: 'While editing a cell: cancel the edit. While editing a filter: back to the filter cell', }, { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' }, { keys: ['Control+a'], action: 'Select every row (`selection=\"multiple\"`)' }, { keys: ['Alt+ArrowRight'], action: 'On a header (`resizable`): widen the column by 16 px (narrow it in RTL)', }, { keys: ['Alt+ArrowLeft'], action: 'On a header (`resizable`): narrow the column by 16 px (widen it in RTL)', }, { keys: ['Alt+Shift+ArrowRight'], action: 'On a header (`reorderable`): move the column one place right, within its pinned group', }, { keys: ['Alt+Shift+ArrowLeft'], action: 'On a header (`reorderable`): move the column one place left, within its pinned group', }, { keys: ['Alt+ArrowDown'], action: 'On a header (`reorderable` or `resizable`): open the column menu (move, pin, resize). In the menu, ArrowDown, ArrowUp, Home and End move between items and Escape closes it', }, ] as const satisfies KeyboardMap",
           "description": "Keyboard support (APG grid pattern): the grid is one tab stop; the arrow keys move between\ncells, including the header row. ArrowLeft and ArrowRight swap in right-to-left text. A\ncell holding a control (a sort button, a checkbox) focuses the control."
         },
         {
@@ -2995,7 +2995,7 @@
               "default": "{}",
               "description": "Feature modules loaded so far.",
               "parsedType": {
-                "text": "{ filtering?: { setValues: {  }, filterControls: {  }, writeFilter: {  }, readFilter: {  } }, resize?: { dragResize: {  } }, reorder?: { dragColumn: {  } }, menu?: { menuButton: {  }, menuPanel: {  }, placeMenu: {  } } }"
+                "text": "{ editing?: { editor: {  }, readValue: {  }, writeValue: {  } }, filtering?: { setValues: {  }, filterControls: {  }, writeFilter: {  }, readFilter: {  } }, resize?: { dragResize: {  } }, reorder?: { dragColumn: {  } }, menu?: { menuButton: {  }, menuPanel: {  }, placeMenu: {  } } }"
               }
             },
             {
@@ -3023,7 +3023,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@375: {  }, __@dispose@1007: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@375: {  }, __@dispose@1014: {  } } | undefined"
               }
             },
             {
@@ -3683,6 +3683,98 @@
               ]
             },
             {
+              "kind": "field",
+              "name": "#edit",
+              "privacy": "private",
+              "type": {
+                "text": "{ r: number; c: number; def: ColumnDef<Row>; row: Row; index: number } | undefined"
+              },
+              "description": "The cell being edited: grid row and column, and what the edit is about.",
+              "parsedType": {
+                "text": "{ r: number, c: number, def: { id: string, header: string, field?: field, accessor?: {  }, width?: number, minWidth?: number, maxWidth?: number, pinned?: 'start' | 'end', sortable?: false | true, filter?: 'number' | 'text' | 'date' | 'set', align?: 'start' | 'end' | 'center', format?: {  }, cell?: {  }, renderCell?: {  }, editable?: false | true | {  }, sortFn?: {  }, filterFn?: {  } }, row: Row, index: number } | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#editable",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "def",
+                  "type": {
+                    "text": "ColumnDef<Row> | undefined"
+                  }
+                },
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "Row | undefined"
+                  }
+                }
+              ],
+              "description": "`true` when the column of `def` is editable for `row`."
+            },
+            {
+              "kind": "method",
+              "name": "#canEdit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "r",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "c",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "`true` when cell (r, c) is a data cell that can be edited now."
+            },
+            {
+              "kind": "method",
+              "name": "#startEdit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "r",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "c",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Puts an editor in cell (r, c), focused with its text selected."
+            },
+            {
+              "kind": "method",
+              "name": "#endEdit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "commit",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "refocus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Ends the edit. `commit` reads the editor and, when the value changed, fires the cancelable\n`ui-cell-edit-commit`; unless it is cancelled the value is written into the row. `refocus`\n(Enter, Escape) puts focus back on the cell; focus leaving the editor goes where it went."
+            },
+            {
               "kind": "method",
               "name": "#activate",
               "privacy": "private",
@@ -3925,6 +4017,13 @@
             },
             {
               "type": {
+                "text": "CustomEvent<DataGridCellEditCommitDetail>"
+              },
+              "description": "The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`).",
+              "name": "ui-cell-edit-commit"
+            },
+            {
+              "type": {
                 "text": "CustomEvent<DataGridColumnMoveDetail>"
               },
               "description": "The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code.",
@@ -4034,15 +4133,15 @@
               },
               {
                 "keys": ["Enter"],
-                "action": "On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter"
+                "action": "On a data cell: activate the row (`ui-row-activate`), or edit the cell when its column is `editable`. While editing a cell: commit the value. On a header: sort by the column. On a filter cell: edit the filter"
               },
               {
                 "keys": ["F2"],
-                "action": "On a filter cell: edit the filter"
+                "action": "On an editable cell or a filter cell: edit it"
               },
               {
                 "keys": ["Escape"],
-                "action": "While editing a filter: back to the filter cell"
+                "action": "While editing a cell: cancel the edit. While editing a filter: back to the filter cell"
               },
               {
                 "keys": [" "],
@@ -4207,6 +4306,116 @@
           "declaration": {
             "name": "UiDataGrid",
             "module": "src/data-grid/data-grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/data-grid/editing.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "editor",
+          "return": {
+            "type": {
+              "text": "TemplateResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "The editor of a cell: a native text input, or a number input when the value is a number.\nIt has the class `e`; `label` is its accessible name (the column header)."
+        },
+        {
+          "kind": "function",
+          "name": "readValue",
+          "return": {
+            "type": {
+              "text": "unknown"
+            }
+          },
+          "parameters": [
+            {
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement"
+              }
+            },
+            {
+              "name": "old",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "The editor's value: a number (or `null` when empty) when the old value was a number, else text."
+        },
+        {
+          "kind": "function",
+          "name": "writeValue",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "row",
+              "type": {
+                "text": "Row"
+              }
+            },
+            {
+              "name": "def",
+              "type": {
+                "text": "ColumnDef<Row>"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "Writes a committed value into `row` (`row[field]`, else `row[id]`). A column with only an\n`accessor` has nowhere to write: it returns `false` and the app stores the value from the\nevent."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "editor",
+          "declaration": {
+            "name": "editor",
+            "module": "src/data-grid/editing.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "readValue",
+          "declaration": {
+            "name": "readValue",
+            "module": "src/data-grid/editing.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "writeValue",
+          "declaration": {
+            "name": "writeValue",
+            "module": "src/data-grid/editing.ts"
           }
         }
       ]
@@ -14229,7 +14438,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@375: {  }, __@dispose@1007: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@375: {  }, __@dispose@1014: {  } } | undefined"
               }
             },
             {

@@ -4,6 +4,7 @@ import * as React from 'react';
 import { createComponent, type EventName } from '@lit/react';
 import {
   UiDataGrid,
+  type DataGridCellEditCommitDetail,
   type DataGridColumnMoveDetail,
   type DataGridColumnResizeDetail,
   type DataGridFilterChangeDetail,
@@ -20,6 +21,10 @@ export const DataGrid = createComponent({
   react: React,
   displayName: 'DataGrid',
   events: {
+    /** The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`). */
+    onUiCellEditCommit: 'ui-cell-edit-commit' as EventName<
+      CustomEvent<DataGridCellEditCommitDetail> & { currentTarget: UiDataGrid }
+    >,
     /** The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code. */
     onUiColumnMove: 'ui-column-move' as EventName<
       CustomEvent<DataGridColumnMoveDetail> & { currentTarget: UiDataGrid }

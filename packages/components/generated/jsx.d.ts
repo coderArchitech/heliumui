@@ -29,6 +29,7 @@ import type {
   DataGridSelectionChangeDetail,
   DataGridRowActivateDetail,
   DataGridColumnResizeDetail,
+  DataGridCellEditCommitDetail,
   DataGridColumnMoveDetail,
   DataGridViewportChangeDetail,
 } from '../dist/data-grid/data-grid.js';
@@ -487,6 +488,8 @@ are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. */
   'onui-row-activate'?: ((e: CustomEvent<DataGridRowActivateDetail>) => void) | undefined;
   /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
   'onui-column-resize'?: ((e: CustomEvent<DataGridColumnResizeDetail>) => void) | undefined;
+  /** The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`). */
+  'onui-cell-edit-commit'?: ((e: CustomEvent<DataGridCellEditCommitDetail>) => void) | undefined;
   /** The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code. */
   'onui-column-move'?: ((e: CustomEvent<DataGridColumnMoveDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
@@ -535,6 +538,8 @@ are clamped to `minWidth`/`maxWidth`. Keep it to restore a layout. */
   'on:ui-row-activate'?: ((e: CustomEvent<DataGridRowActivateDetail>) => void) | undefined;
   /** The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code. */
   'on:ui-column-resize'?: ((e: CustomEvent<DataGridColumnResizeDetail>) => void) | undefined;
+  /** The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`). */
+  'on:ui-cell-edit-commit'?: ((e: CustomEvent<DataGridCellEditCommitDetail>) => void) | undefined;
   /** The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code. */
   'on:ui-column-move'?: ((e: CustomEvent<DataGridColumnMoveDetail>) => void) | undefined;
   /** The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render. */
@@ -2202,6 +2207,7 @@ export type CustomElements = {
    * - `ui-selection-change`: The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
    * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
    * - `ui-column-resize`: The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.
+   * - `ui-cell-edit-commit`: The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`).
    * - `ui-column-move`: The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code.
    * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
    *
@@ -4262,6 +4268,7 @@ export type CustomElementsSolidJs = {
    * - `ui-selection-change`: The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
    * - `ui-row-activate`: The user pressed Enter on a data cell or double-clicked a row.
    * - `ui-column-resize`: The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.
+   * - `ui-cell-edit-commit`: The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`).
    * - `ui-column-move`: The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code.
    * - `ui-viewport-change`: The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
    *

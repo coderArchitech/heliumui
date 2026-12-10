@@ -9,6 +9,7 @@ import { MAX_SIZE, VirtualizerController, computeRange } from '@heliumui/core/vi
 import styles from './data-grid.styles.js';
 // Types only: feature modules are imported on demand.
 import type * as ColumnMenu from './column-menu.js';
+import type * as Editing from './editing.js';
 import type * as Filtering from './filtering.js';
 import type * as Reorder from './column-reorder.js';
 import type * as Resize from './column-resize.js';
@@ -82,6 +83,22 @@ export interface DataGridColumnResizeDetail {
   columnWidths: Record<string, number>;
 }
 
+/** `detail` of `ui-cell-edit-commit`. */
+export interface DataGridCellEditCommitDetail<Row = DataGridRow> {
+  /** The edited row. */
+  row: Row;
+  /** The row's key (`rowKey`). */
+  key: string;
+  /** Id of the edited column. */
+  column: string;
+  /** Index of the row in the sorted and filtered rows. */
+  index: number;
+  /** The value the user entered: a number (or `null` when emptied) when the old value was one, else text. */
+  value: unknown;
+  /** The value before the edit. */
+  oldValue: unknown;
+}
+
 /** `detail` of `ui-column-move`. */
 export interface DataGridColumnMoveDetail {
   /** Id of the moved or pinned column. */
@@ -127,10 +144,14 @@ export const dataGridKeyboard = [
   {
     keys: ['Enter'],
     action:
-      'On a data cell: activate the row (`ui-row-activate`). On a header: sort by the column. On a filter cell: edit the filter',
+      'On a data cell: activate the row (`ui-row-activate`), or edit the cell when its column is `editable`. While editing a cell: commit the value. On a header: sort by the column. On a filter cell: edit the filter',
   },
-  { keys: ['F2'], action: 'On a filter cell: edit the filter' },
-  { keys: ['Escape'], action: 'While editing a filter: back to the filter cell' },
+  { keys: ['F2'], action: 'On an editable cell or a filter cell: edit it' },
+  {
+    keys: ['Escape'],
+    action:
+      'While editing a cell: cancel the edit. While editing a filter: back to the filter cell',
+  },
   { keys: [' '], action: 'Select or deselect the row (`selection` single or multiple)' },
   { keys: ['Control+a'], action: 'Select every row (`selection="multiple"`)' },
   {
@@ -158,6 +179,7 @@ export const dataGridKeyboard = [
 
 /** Feature modules (TDD §19), each imported on demand when the grid needs it. */
 interface Features {
+  editing: typeof Editing;
   filtering: typeof Filtering;
   resize: typeof Resize;
   reorder: typeof Reorder;
@@ -213,6 +235,7 @@ const defaultKey = (row: unknown) => {
  * @fires {CustomEvent<DataGridSelectionChangeDetail>} ui-selection-change - The user selected or cleared rows (a row's control, Space, Ctrl+A or "select all"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
  * @fires {CustomEvent<DataGridRowActivateDetail>} ui-row-activate - The user pressed Enter on a data cell or double-clicked a row.
  * @fires {CustomEvent<DataGridColumnResizeDetail>} ui-column-resize - The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.
+ * @fires {CustomEvent<DataGridCellEditCommitDetail>} ui-cell-edit-commit - The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`).
  * @fires {CustomEvent<DataGridColumnMoveDetail>} ui-column-move - The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code.
  * @fires {CustomEvent<DataGridViewportChangeDetail>} ui-viewport-change - The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.
  */
@@ -462,6 +485,11 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
       () => import('./filtering.js'),
     );
     this.#load('resize', this.resizable, () => import('./column-resize.js'));
+    this.#load(
+      'editing',
+      this.columns.some((c) => c.editable),
+      () => import('./editing.js'),
+    );
     this.#load('reorder', this.reorderable, () => import('./column-reorder.js'));
     this.#load('menu', this.reorderable || this.resizable, () => import('./column-menu.js'));
     if (changed.has('selection')) model.setSelectionMode(this.selection);
@@ -647,6 +675,14 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   #onKeydown(event: KeyboardEvent) {
     const target = event.target as HTMLElement;
     const { r, c } = this.#focus;
+    if (target.matches('.e')) {
+      // The cell editor keeps its keys; Enter commits and Escape cancels.
+      if (event.key === 'Enter' || event.key === 'Escape') {
+        event.preventDefault();
+        void this.#endEdit(event.key === 'Enter', true);
+      }
+      return;
+    }
     if (target.matches('.f')) {
       // A filter control keeps its keys; Escape goes back to the cell.
       if (event.key === 'Escape') {
@@ -699,6 +735,9 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
         this.requestUpdate();
         void this.updateComplete.then(() => control.focus());
       }
+    } else if ((key === 'Enter' || key === 'F2') && this.#canEdit(r, c)) {
+      event.preventDefault();
+      void this.#startEdit(r, c);
     } else if (
       key === 'Enter' &&
       r >= this.#headerRows &&
@@ -1018,6 +1057,8 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
 
   /** Leaving the edited filter cell ends editing. */
   #onFocusOut(event: FocusEvent) {
+    // Focus leaving the cell editor commits the edit.
+    if ((event.target as HTMLElement).matches('.e')) void this.#endEdit(true, false);
     if (this.#editing < 0) return;
     const cell = (event.target as HTMLElement).closest('[data-c]');
     if (!cell?.contains(event.relatedTarget as Node | null)) {
@@ -1027,8 +1068,79 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
   }
 
   #onDblClick(event: MouseEvent) {
-    const r = Number((event.target as HTMLElement).closest<HTMLElement>('.rows > .r')?.dataset.r);
-    if (!Number.isNaN(r)) this.#activate(r - this.#headerRows);
+    const target = event.target as HTMLElement;
+    const r = Number(target.closest<HTMLElement>('.rows > .r')?.dataset.r);
+    const c = Number(target.closest<HTMLElement>('[data-c]')?.dataset.c);
+    if (target.matches('.e') || Number.isNaN(r)) return;
+    // A double click edits an editable cell, and activates the row anywhere else.
+    if (this.#canEdit(r, c)) void this.#startEdit(r, c);
+    else this.#activate(r - this.#headerRows);
+  }
+
+  /** The cell being edited: grid row and column, and what the edit is about. */
+  #edit: { r: number; c: number; def: ColumnDef<Row>; row: Row; index: number } | undefined;
+
+  /** `true` when the column of `def` is editable for `row`. */
+  #editable(def: ColumnDef<Row> | undefined, row: Row | undefined) {
+    if (!def?.editable || row === undefined) return false;
+    return typeof def.editable === 'function' ? def.editable(row) : true;
+  }
+
+  /** `true` when cell (r, c) is a data cell that can be edited now. */
+  #canEdit(r: number, c: number) {
+    const index = r - this.#headerRows;
+    return (
+      index >= 0 &&
+      !!this.#f.editing &&
+      this.#editable(this.#cols[c]?.def, this.#model.getRow(index))
+    );
+  }
+
+  /** Puts an editor in cell (r, c), focused with its text selected. */
+  async #startEdit(r: number, c: number) {
+    const index = r - this.#headerRows;
+    this.#edit = { r, c, def: this.#cols[c]!.def!, row: this.#model.getRow(index)!, index };
+    this.#focus = { r, c };
+    this.requestUpdate();
+    await this.updateComplete;
+    const input = this.renderRoot.querySelector<HTMLInputElement>('.e');
+    input?.focus();
+    input?.select();
+  }
+
+  /**
+   * Ends the edit. `commit` reads the editor and, when the value changed, fires the cancelable
+   * `ui-cell-edit-commit`; unless it is cancelled the value is written into the row. `refocus`
+   * (Enter, Escape) puts focus back on the cell; focus leaving the editor goes where it went.
+   */
+  async #endEdit(commit: boolean, refocus: boolean) {
+    const edit = this.#edit;
+    const input = this.renderRoot.querySelector<HTMLInputElement>('.e');
+    if (!edit || !input) return;
+    this.#edit = undefined;
+    const { def, row, index } = edit;
+    const oldValue = getCellValue(row, def);
+    const value = this.#f.editing!.readValue(input, oldValue);
+    if (commit && !Object.is(value, oldValue)) {
+      const detail = {
+        row,
+        key: this.#model.getRowKey(row),
+        column: def.id,
+        index,
+        value,
+        oldValue,
+      };
+      const event = this.emit<DataGridCellEditCommitDetail<Row>>('ui-cell-edit-commit', detail, {
+        cancelable: true,
+      });
+      if (!event.defaultPrevented && this.#f.editing!.writeValue(row, def, value)) {
+        // The row changed in place: run the pipeline again (sort and filters may move it).
+        if (this.#model.mode === 'client') this.#model.setRows([...this.#model.getRows()]);
+      }
+    }
+    this.requestUpdate();
+    await this.updateComplete;
+    if (refocus) this.#focusTarget()?.focus({ preventScroll: true });
   }
 
   /** Fires `ui-row-activate` for the row at `index`. */
@@ -1274,7 +1386,11 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
       </div>`;
     }
     let content: unknown = nothing;
-    if (row !== undefined) {
+    const edit = this.#edit;
+    const editable = this.#editable(def, row);
+    if (edit && edit.r === r && edit.c === col.index && row !== undefined) {
+      content = this.#f.editing!.editor(getCellValue(row, def), def.header);
+    } else if (row !== undefined) {
       if (def.cell) content = def.cell(row);
       else if (def.renderCell) content = html`<div class="mount"></div>`;
       else content = this.#text(def, row);
@@ -1286,6 +1402,8 @@ export class UiDataGrid<Row = DataGridRow> extends UiElement {
       data-ps=${ps}
       data-pe=${pe}
       data-align=${this.#align(def)}
+      ?data-edit=${content !== nothing && edit?.r === r && edit.c === col.index}
+      aria-readonly=${this.#f.editing && !editable ? 'true' : nothing}
       tabindex=${this.#tabIndex(r, col.index)}
     >
       ${content}

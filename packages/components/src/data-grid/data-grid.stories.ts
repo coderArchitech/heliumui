@@ -313,6 +313,55 @@ export const ReorderableColumns: Story = {
   },
 };
 
+/**
+ * `editable` on a column: Enter, F2 or a double click edits a cell; Enter commits, Escape
+ * cancels, and leaving the editor commits. `ui-cell-edit-commit` is cancelable; here salaries
+ * above 200,000 are refused. The play function ends with an editor open.
+ */
+export const InlineEditing: Story = {
+  render: () => {
+    const data = employees(200);
+    return html`
+      <ui-data-grid
+        label="Employees"
+        .columns=${columns.map((c) =>
+          c.id === 'name' || c.id === 'salary' || c.id === 'city' ? { ...c, editable: true } : c,
+        )}
+        .rows=${data}
+        @ui-cell-edit-commit=${(e: CustomEvent<{ column: string; value: unknown }>) => {
+          if (e.detail.column === 'salary' && Number(e.detail.value) > 200_000) e.preventDefault();
+        }}
+      ></ui-data-grid>
+    `;
+  },
+  play: async ({ canvasElement }) => {
+    const grid = host(canvasElement);
+    const canvas = inGrid(canvasElement);
+    const onCommit = fn();
+    grid.addEventListener('ui-cell-edit-commit', onCommit);
+    // Waits use getBy: findBy cannot observe a shadow root once it has to wait.
+    const focused = () => grid.shadowRoot!.activeElement;
+    await waitFor(() => expect(canvas.getByRole('gridcell', { name: 'Employee 1' })).toBeVisible());
+    // The editing feature loads on demand; read-only cells are marked once it has.
+    await waitFor(() => expect(grid.shadowRoot!.querySelector('[aria-readonly]')).not.toBeNull());
+    canvas.getByRole('gridcell', { name: 'Employee 1' }).focus();
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(canvas.getByRole('textbox', { name: 'Name' })).toBe(focused()));
+    await userEvent.keyboard('Ada Lovelace{Enter}');
+    await expect(onCommit).toHaveBeenCalledTimes(1);
+    await waitFor(() =>
+      expect(canvas.getByRole('gridcell', { name: 'Ada Lovelace' })).toBeVisible(),
+    );
+    // A refused value stays as it was.
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}{F2}');
+    await userEvent.keyboard('999999{Enter}');
+    await expect(onCommit).toHaveBeenCalledTimes(2);
+    await expect(grid.rows[0]!.salary).not.toBe(999_999);
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{Enter}');
+    await waitFor(() => expect(canvas.getByRole('textbox', { name: 'City' })).toBe(focused()));
+  },
+};
+
 /** Columns pinned to the start and the end stay in view while the grid scrolls sideways. */
 export const PinnedColumns: Story = {
   render: () => html`

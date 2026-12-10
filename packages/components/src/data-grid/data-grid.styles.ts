@@ -149,7 +149,15 @@ export default css`
     padding-inline: var(--ui-space-1);
   }
 
-  .f {
+  /* A cell being edited holds a native input (the editing feature). */
+  [data-edit] {
+    display: flex;
+    align-items: center;
+    padding-inline: var(--ui-space-1);
+  }
+
+  .f,
+  .e {
     flex: 1 1 0;
     min-inline-size: 0;
     block-size: max(24px, calc(100% - 2 * var(--ui-space-1)));
@@ -384,7 +392,8 @@ export default css`
       outline-color: Highlight;
     }
 
-    .f {
+    .f,
+    .e {
       border-color: FieldText;
       background: Field;
       color: FieldText;
