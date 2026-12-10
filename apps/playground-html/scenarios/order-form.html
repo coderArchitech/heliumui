@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Order form · HTML playground</title>
+    <!-- The CDN setup from TDD §15, as in pilot-form.html. -->
+    <link rel="stylesheet" href="/cdn/tokens/all.css" />
+    <link rel="stylesheet" href="/cdn/ui/dist/styles/global.css" />
+    <link rel="stylesheet" href="/playground.css" />
+    <script type="module" src="/cdn/ui/cdn/autoloader.js"></script>
+    <script type="module" src="/scenarios/order-form.js"></script>
+  </head>
+  <body>
+    <h1>Order form</h1>
+    <p data-testid="framework">HTML (CDN autoloader)</p>
+    <form data-testid="order-form">
+      <ui-combobox label="Country" name="country" required></ui-combobox>
+      <div class="actions">
+        <ui-button type="submit" variant="primary">Submit</ui-button>
+        <ui-button type="reset">Reset</ui-button>
+        <ui-button type="button" data-action="fill">Fill from code</ui-button>
+      </div>
+    </form>
+    <dl>
+      <dt>Country (bound)</dt>
+      <dd><output data-testid="country-value"></output></dd>
+      <dt>Events</dt>
+      <dd><output data-testid="event-log"></output></dd>
+      <dt>Submitted FormData</dt>
+      <dd><output data-testid="form-result"></output></dd>
+    </dl>
+  </body>
+</html>

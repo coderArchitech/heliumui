@@ -18,6 +18,9 @@ export default function Index() {
         <li>
           <a href="/scenarios/date-form">Date form</a>
         </li>
+        <li>
+          <a href="/scenarios/order-form">Order form</a>
+        </li>
       </ul>
     </>
   );

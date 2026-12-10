@@ -44,6 +44,16 @@ test('server-renders the date form and hydrates it', async ({ page, request }, t
   await expect(page.getByTestId('start-value')).toHaveText('2026-11-26');
 });
 
+test('server-renders the order form and hydrates it', async ({ page, request }, testInfo) => {
+  test.skip(!['next', 'nuxt'].includes(testInfo.project.name), 'client-rendered playground');
+  const html = await (await request.get('/scenarios/order-form')).text();
+  expect(html).toContain('<ui-combobox');
+  await page.goto('/scenarios/order-form');
+  await page.getByRole('combobox', { name: 'Country' }).fill('gre');
+  await page.getByRole('combobox', { name: 'Country' }).press('Enter');
+  await expect(page.getByTestId('country-value')).toHaveText('gr');
+});
+
 test('server-renders the overlays scenario and hydrates it', async ({
   page,
   request,

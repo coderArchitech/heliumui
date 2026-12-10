@@ -7,6 +7,7 @@ import { createRoot } from 'react-dom/client';
 
 import { DataGridScenario } from './DataGridScenario';
 import { DateForm } from './DateForm';
+import { OrderForm } from './OrderForm';
 import { Overlays } from './Overlays';
 import { PilotForm } from './PilotForm';
 import { SettingsForm } from './SettingsForm';
@@ -18,6 +19,7 @@ const routes: Record<string, () => React.JSX.Element> = {
   '/scenarios/overlays': Overlays,
   '/scenarios/data-grid': DataGridScenario,
   '/scenarios/date-form': DateForm,
+  '/scenarios/order-form': OrderForm,
 };
 
 function Index() {
@@ -39,6 +41,9 @@ function Index() {
         </li>
         <li>
           <a href="/scenarios/date-form">Date form</a>
+        </li>
+        <li>
+          <a href="/scenarios/order-form">Order form</a>
         </li>
       </ul>
     </>
