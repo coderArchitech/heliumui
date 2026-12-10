@@ -23,6 +23,20 @@ export class UiBooleanValueAccessor extends UiValueAccessor<boolean> {
   protected readonly empty: boolean = false;
 }
 
+/** Reactive Forms and `ngModel` for `<ui-file-upload>`: writes `files`, reads it on `change`. */
+@Directive({
+  selector: 'ui-file-upload[formControlName],ui-file-upload[formControl],ui-file-upload[ngModel]',
+  standalone: true,
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UiFileValueAccessor), multi: true },
+  ],
+  host: { '(change)': 'handleEvent($event)', '(focusout)': 'onTouched()' },
+})
+export class UiFileValueAccessor extends UiValueAccessor<File[]> {
+  protected readonly property = 'files';
+  protected readonly empty: File[] = [];
+}
+
 /** Reactive Forms and `ngModel` for `<ui-checkbox-group>`: writes `values`, reads it on `change`. */
 @Directive({
   selector:

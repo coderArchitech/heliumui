@@ -15,6 +15,7 @@ export { Details } from './details.js';
 export { Dialog } from './dialog.js';
 export { Divider } from './divider.js';
 export { Field } from './field.js';
+export { FileUpload } from './file-upload.js';
 export { Icon } from './icon.js';
 export { IconButton } from './icon-button.js';
 export { Input } from './input.js';

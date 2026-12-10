@@ -1160,6 +1160,7 @@ export class UiInputComponent {
 | `UiSelectValueAccessor` | `ui-select, ui-radio-group, ui-segmented-control, ui-date-picker` | `value` | `change` |
 | `UiMultiValueAccessor` | `ui-multi-select, ui-checkbox-group` | `values` (array) | `change` |
 | `UiNumberValueAccessor` | `ui-number-input, ui-slider` | `valueAsNumber` | `input` |
+| `UiFileValueAccessor` (as built, P2-18) | `ui-file-upload` | `files` (array of `File`) | `change` |
 
 ```ts
 @Directive({

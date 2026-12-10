@@ -15,6 +15,7 @@ import { UiDetailsComponent } from './details';
 import { UiDialogComponent } from './dialog';
 import { UiDividerComponent } from './divider';
 import { UiFieldComponent } from './field';
+import { UiFileUploadComponent } from './file-upload';
 import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
@@ -48,6 +49,7 @@ import { UiVirtualListComponent } from './virtual-list';
 import { UiVisuallyHiddenComponent } from './visually-hidden';
 import {
   UiBooleanValueAccessor,
+  UiFileValueAccessor,
   UiMultiValueAccessor,
   UiNumberValueAccessor,
   UiSelectValueAccessor,
@@ -70,6 +72,7 @@ export { UiDetailsComponent } from './details';
 export { UiDialogComponent } from './dialog';
 export { UiDividerComponent } from './divider';
 export { UiFieldComponent } from './field';
+export { UiFileUploadComponent } from './file-upload';
 export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
@@ -103,6 +106,7 @@ export { UiVirtualListComponent } from './virtual-list';
 export { UiVisuallyHiddenComponent } from './visually-hidden';
 export {
   UiBooleanValueAccessor,
+  UiFileValueAccessor,
   UiMultiValueAccessor,
   UiNumberValueAccessor,
   UiSelectValueAccessor,
@@ -127,6 +131,7 @@ export const UI_COMPONENTS = [
   UiDialogComponent,
   UiDividerComponent,
   UiFieldComponent,
+  UiFileUploadComponent,
   UiIconComponent,
   UiIconButtonComponent,
   UiInputComponent,
@@ -163,6 +168,7 @@ export const UI_COMPONENTS = [
 /** Every value accessor, for a standalone component's `imports`. */
 export const UI_VALUE_ACCESSORS = [
   UiBooleanValueAccessor,
+  UiFileValueAccessor,
   UiMultiValueAccessor,
   UiNumberValueAccessor,
   UiSelectValueAccessor,

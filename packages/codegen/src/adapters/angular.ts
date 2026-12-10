@@ -46,6 +46,7 @@ const FAMILIES: Record<string, Omit<AccessorFamily, 'property' | 'event' | 'tags
   'value change': { className: 'UiSelectValueAccessor', type: 'string', empty: "''" },
   'values change': { className: 'UiMultiValueAccessor', type: 'string[]', empty: '[]' },
   'valueAsNumber input': { className: 'UiNumberValueAccessor', type: 'number', empty: 'NaN' },
+  'files change': { className: 'UiFileValueAccessor', type: 'File[]', empty: '[]' },
 };
 
 export function accessorFamilies(components: ComponentInfo[]): AccessorFamily[] {

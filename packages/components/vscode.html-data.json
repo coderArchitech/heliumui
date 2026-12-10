@@ -777,6 +777,63 @@
       "references": []
     },
     {
+      "name": "ui-file-upload",
+      "description": "A drop zone and file list for attaching files to a form: drag files onto it or press it to\nchoose them. Files that `accept` or `max-size` rule out are listed with the reason and not\nsubmitted. With an `upload` callback, each accepted file uploads at once with progress, and\nfailed uploads can be retried. The files are submitted under `name`.\n---\n\n\n### **Events:**\n - **input** - Fires when the user adds or removes accepted files. Not fired for rejected files or from code.\n- **change** - Fires with `input`.\n\n### **Methods:**\n \n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the drop zone, for example the allowed types. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-file-upload-radius** - Corner radius of the drop zone. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-file-upload-bg** - Drop zone background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-file-upload-border-color** - Drop zone border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The drop zone around the button; it takes dropped files.\n- **control** - The native `<button>` that opens the file picker.\n- **icon** - The upload glyph in the button.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.\n- **body** - The list of files. Not rendered when there are none.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Visible label. Every file upload needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the drop zone. The `hint` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "accept",
+          "description": "Allowed types, as on `<input type=\"file\">`: extensions (`.pdf`), MIME types\n(`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected.",
+          "values": []
+        },
+        {
+          "name": "multiple",
+          "description": "Takes several files. Without it, a new file replaces the current one.",
+          "values": []
+        },
+        {
+          "name": "max-size",
+          "description": "Largest file size allowed, in bytes. Larger files are rejected.",
+          "values": []
+        },
+        {
+          "name": "name",
+          "description": "Form field name. The value is submitted under it.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "The control must have a value to submit.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "The value cannot be edited. Read-only controls are not validated.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-icon-button",
       "description": "A square button that shows only an icon, for compact actions such as close, edit or more.\n`label` is required: it is the button's accessible name.\n\nThe icon comes from the icon registry by name (`icon`, the same registry and resolver as\n`ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`.\n---\n\n\n### **Slots:**\n - _default_ - Icon content, used when `icon` is not set. It is decorative; the name comes from `label`.\n- **label** - Rich accessible name, visually hidden. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-icon-button-size** - Width and height. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-icon-button-radius** - Corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-icon-button-icon-size** - Icon size. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<button>`.\n- **icon** - Wrapper around the icon.",
       "attributes": [

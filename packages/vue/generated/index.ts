@@ -26,6 +26,7 @@ import type { UiDetails as UiDetailsElement } from '@heliumui/ui/details';
 import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
 import type { UiField as UiFieldElement } from '@heliumui/ui/field';
+import type { UiFileUpload as UiFileUploadElement } from '@heliumui/ui/file-upload';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
@@ -69,6 +70,7 @@ import { UiCheckboxGroup } from './UiCheckboxGroup.js';
 import { UiCombobox } from './UiCombobox.js';
 import { UiDatePicker } from './UiDatePicker.js';
 import { UiDateRangePicker } from './UiDateRangePicker.js';
+import { UiFileUpload } from './UiFileUpload.js';
 import { UiInput } from './UiInput.js';
 import { UiNumberInput } from './UiNumberInput.js';
 import { UiRadioGroup } from './UiRadioGroup.js';
@@ -81,6 +83,7 @@ export { UiCheckboxGroup };
 export { UiCombobox };
 export { UiDatePicker };
 export { UiDateRangePicker };
+export { UiFileUpload };
 export { UiInput };
 export { UiNumberInput };
 export { UiRadioGroup };
@@ -100,6 +103,8 @@ declare module 'vue' {
     UiDatePicker: typeof UiDatePicker;
     /** `v-model` wrapper for `<ui-date-range-picker>`. */
     UiDateRangePicker: typeof UiDateRangePicker;
+    /** `v-model` wrapper for `<ui-file-upload>`. */
+    UiFileUpload: typeof UiFileUpload;
     /** `v-model` wrapper for `<ui-input>`. */
     UiInput: typeof UiInput;
     /** `v-model` wrapper for `<ui-number-input>`. */
@@ -324,6 +329,27 @@ declare module 'vue' {
     'ui-divider': UiElementType<UiDividerElement, 'orientation' | 'label', {}>;
     /** Label, hint, error and required marker for a control that has none of its own: a native `<select>`, a third-party widget or a custom control. The `ui-*` form controls have these built in and do not need it. */
     'ui-field': UiElementType<UiFieldElement, 'label' | 'hint' | 'error' | 'required', {}>;
+    /** A drop zone and file list for attaching files to a form: drag files onto it or press it to choose them. Files that `accept` or `max-size` rule out are listed with the reason and not submitted. With an `upload` callback, each accepted file uploads at once with progress, and failed uploads can be retried. The files are submitted under `name`. */
+    'ui-file-upload': UiElementType<
+      UiFileUploadElement,
+      | 'label'
+      | 'hint'
+      | 'accept'
+      | 'multiple'
+      | 'maxSize'
+      | 'upload'
+      | 'files'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiFileUploadElement };
+        input: Event & { currentTarget: UiFileUploadElement };
+      }
+    >;
     /** Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default; set `label` when the icon carries meaning on its own. Register icons once with `registerIcons({ save, mail })` (for example from `@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and parsed once, through the `heliumui-icons` Trusted Types policy. */
     'ui-icon': UiElementType<UiIconElement, 'name' | 'label' | 'src', {}>;
     /** A square button that shows only an icon, for compact actions such as close, edit or more. `label` is required: it is the button's accessible name. The icon comes from the icon registry by name (`icon`, the same registry and resolver as `ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`. */

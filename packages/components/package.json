@@ -146,6 +146,14 @@
       "types": "./dist/field/field.d.ts",
       "default": "./dist/field/field.js"
     },
+    "./file-upload": {
+      "types": "./dist/file-upload/define.d.ts",
+      "default": "./dist/file-upload/define.js"
+    },
+    "./file-upload/class": {
+      "types": "./dist/file-upload/file-upload.d.ts",
+      "default": "./dist/file-upload/file-upload.js"
+    },
     "./icon": {
       "types": "./dist/icon/define.d.ts",
       "default": "./dist/icon/define.js"

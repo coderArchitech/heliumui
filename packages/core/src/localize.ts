@@ -28,6 +28,12 @@ export interface Translation {
   invalidDate: string;
   /** Error of a date `isDateDisabled` rejects (`ui-date-picker`, `ui-date-range-picker`). */
   dateUnavailable: string;
+  /** Text of a file upload's drop zone, a button that opens the file picker (`ui-file-upload`). */
+  dropFiles: string;
+  /** A file over `max-size` (`ui-file-upload`): "Larger than 2 MB". */
+  fileTooLarge: (max: string) => string;
+  /** A file whose type `accept` does not allow (`ui-file-upload`). */
+  fileTypeNotAllowed: string;
   /** Accessible name of the button that lowers a number by one step (`ui-number-input`). */
   decrement: string;
   /** Accessible name of the button that raises a number by one step (`ui-number-input`). */
@@ -51,6 +57,8 @@ export interface Translation {
   previousMonth: string;
   previousPage: string;
   remove: string;
+  /** Button that uploads a failed file again (`ui-file-upload`). */
+  retry: string;
   rowsPerPage: string;
   /** Accessible name of the checkbox that selects every row (`ui-table`). */
   selectAllRows: string;
@@ -88,6 +96,10 @@ export interface Translation {
   columnMoved: (column: string, position: number) => string;
   /** Error of a required group with nothing checked (`ui-checkbox-group`). */
   selectAtLeastOne: string;
+  /** Status of a file whose upload finished (`ui-file-upload`). */
+  uploaded: string;
+  /** Status of a file whose upload failed (`ui-file-upload`). */
+  uploadFailed: string;
   /** Error of a required single choice with nothing chosen (`ui-radio-group`). */
   selectOne: string;
 }
@@ -112,6 +124,9 @@ export const en: Translation = {
   chooseDate: 'Choose date',
   invalidDate: 'Enter a valid date.',
   dateUnavailable: 'This date is not available.',
+  dropFiles: 'Drop files here or browse',
+  fileTooLarge: (max) => `Larger than ${max}`,
+  fileTypeNotAllowed: 'File type not allowed',
   decrement: 'Decrease',
   increment: 'Increase',
   invalidNumber: 'Enter a number.',
@@ -127,6 +142,7 @@ export const en: Translation = {
   previousMonth: 'Previous month',
   previousPage: 'Previous page',
   remove: 'Remove',
+  retry: 'Retry',
   rowsPerPage: 'Rows per page',
   selectAllRows: 'Select all rows',
   selectRow: (name) => `Select ${name}`,
@@ -151,6 +167,8 @@ export const en: Translation = {
   columnMoved: (column, position) => `${column}, column ${position}`,
   selectAtLeastOne: 'Select at least one option.',
   selectOne: 'Select an option.',
+  uploaded: 'Uploaded',
+  uploadFailed: 'Upload failed',
 };
 
 const translations = new Map<string, Translation>([['en', en]]);
@@ -319,12 +337,8 @@ export class LocalizeController implements ReactiveController {
    * @returns The number, or `NaN` when the text is empty or not a number.
    */
   parseNumber(text: string, options?: Intl.NumberFormatOptions): number {
-    // The language's digits from 9 to 0 (unscaled, unlike a percent format).
-    const digits = cached(Intl.NumberFormat, this.lang, {
-      numberingSystem: options?.numberingSystem,
-      useGrouping: false,
-    }).format(9876543210);
-    let decimal = '.';
+    let digits = '';
+    let decimal: string | undefined;
     let skip = '';
     let number = '';
     for (const { type, value } of cached(Intl.NumberFormat, this.lang, {
@@ -332,9 +346,11 @@ export class LocalizeController implements ReactiveController {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
     }).formatToParts(-9876543210.5)) {
-      if (type === 'decimal') decimal = value;
+      // The integer starts with the digits 9 to 0 (a percent format appends more).
+      if (type === 'integer') digits += value;
+      else if (type === 'decimal') decimal = value;
       // Group separators, currency, unit, percent and literal text.
-      else if (!/^(integer|fraction|minusSign)$/.test(type)) skip += value;
+      else if (!/^(fraction|minusSign)$/.test(type)) skip += value;
     }
     // Spaces (no-break and narrow ones group digits in some languages) and bidi marks.
     for (const ch of text.replace(/[\s\u200e\u200f\u061c]/g, '')) {
@@ -345,7 +361,8 @@ export class LocalizeController implements ReactiveController {
       else if (/[-\u2212]/.test(ch)) number += '-';
       else if (!skip.includes(ch)) return NaN;
     }
-    return /^-?(\d+\.?\d*|\.\d+)$/.test(number) ? +number : NaN;
+    // `Number()` rejects a lone or repeated sign or separator (`-`, `.`, `1.2.3`, `1-2`).
+    return number ? +number : NaN;
   }
 
   /**

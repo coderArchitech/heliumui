@@ -17,6 +17,7 @@ import type { UiDetails } from '../dist/details/details.js';
 import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiField } from '../dist/field/field.js';
+import type { UiFileUpload } from '../dist/file-upload/file-upload.js';
 import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
@@ -373,6 +374,33 @@ declare module 'svelte/elements' {
       /** Shows the required marker. The marker also shows when the control itself is `required`.
       Validation stays with the control: set `required` on it too. */
       required?: UiField['required'] | null;
+    };
+    'ui-file-upload': HTMLAttributes<UiFileUpload> & {
+      /** Visible label. Every file upload needs one, from this attribute or the `label` slot. */
+      label?: UiFileUpload['label'] | null;
+      /** Help text under the drop zone. The `hint` slot takes rich content. */
+      hint?: UiFileUpload['hint'] | null;
+      /** Allowed types, as on `<input type="file">`: extensions (`.pdf`), MIME types
+      (`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected. */
+      accept?: UiFileUpload['accept'] | null;
+      /** Takes several files. Without it, a new file replaces the current one. */
+      multiple?: UiFileUpload['multiple'] | null;
+      /** Largest file size allowed, in bytes. Larger files are rejected. */
+      'max-size'?: UiFileUpload['maxSize'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiFileUpload['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiFileUpload['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiFileUpload['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiFileUpload['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiFileUpload['readonly'] | null;
+      /** Fires when the user adds or removes accepted files. Not fired for rejected files or from code. */
+      oninput?: (event: Event & { currentTarget: UiFileUpload }) => void;
+      /** Fires with `input`. */
+      onchange?: (event: Event & { currentTarget: UiFileUpload }) => void;
     };
     'ui-icon': HTMLAttributes<UiIcon> & {
       /** Name of a registered icon, or one the icon resolver can load. */

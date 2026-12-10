@@ -59,6 +59,7 @@ import type { UiDetails } from '../dist/details/details.js';
 import type { OverlayCloseDetail, dialogKeyboard, UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiField } from '../dist/field/field.js';
+import type { fileUploadKeyboard, UiFileUpload } from '../dist/file-upload/file-upload.js';
 import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
 import type {
   registerIcons,
@@ -1055,6 +1056,90 @@ export type UiFieldSolidJsProps = {
   /** Shows the required marker. The marker also shows when the control itself is `required`.
 Validation stays with the control: set `required` on it too. */
   'prop:required'?: UiField['required'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiFileUploadProps = {
+  /** Visible label. Every file upload needs one, from this attribute or the `label` slot. */
+  label?: UiFileUpload['label'] | undefined;
+  /** Help text under the drop zone. The `hint` slot takes rich content. */
+  hint?: UiFileUpload['hint'] | undefined;
+  /** Allowed types, as on `<input type="file">`: extensions (`.pdf`), MIME types
+(`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected. */
+  accept?: UiFileUpload['accept'] | undefined;
+  /** Takes several files. Without it, a new file replaces the current one. */
+  multiple?: UiFileUpload['multiple'] | undefined;
+  /** Largest file size allowed, in bytes. Larger files are rejected. */
+  'max-size'?: UiFileUpload['maxSize'] | undefined;
+  /** Largest file size allowed, in bytes. Larger files are rejected. */
+  maxSize?: UiFileUpload['maxSize'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiFileUpload['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiFileUpload['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiFileUpload['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiFileUpload['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiFileUpload['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiFileUpload['readonly'] | undefined;
+  /** Uploads each accepted file as soon as it is added (TDD §20: uploading is the app's job).
+Without it, files are only listed and submitted with the form. */
+  upload?: UiFileUpload['upload'] | undefined;
+  /** The accepted files (not the rejected ones), in the order they were added. Setting it from
+code replaces the list without checks, uploads or events (`[]` or `null` clears it);
+setting the same files again changes nothing. */
+  files?: UiFileUpload['files'] | undefined;
+
+  /** Fires when the user adds or removes accepted files. Not fired for rejected files or from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires with `input`. */
+  onchange?: ((e: Event) => void) | undefined;
+};
+
+export type UiFileUploadSolidJsProps = {
+  /** Visible label. Every file upload needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiFileUpload['label'] | undefined;
+  /** Help text under the drop zone. The `hint` slot takes rich content. */
+  'prop:hint'?: UiFileUpload['hint'] | undefined;
+  /** Allowed types, as on `<input type="file">`: extensions (`.pdf`), MIME types
+(`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected. */
+  'prop:accept'?: UiFileUpload['accept'] | undefined;
+  /** Takes several files. Without it, a new file replaces the current one. */
+  'prop:multiple'?: UiFileUpload['multiple'] | undefined;
+  /** Largest file size allowed, in bytes. Larger files are rejected. */
+  'attr:max-size'?: UiFileUpload['maxSize'] | undefined;
+  /** Largest file size allowed, in bytes. Larger files are rejected. */
+  'prop:maxSize'?: UiFileUpload['maxSize'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiFileUpload['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiFileUpload['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiFileUpload['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiFileUpload['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiFileUpload['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiFileUpload['readonly'] | undefined;
+  /** Uploads each accepted file as soon as it is added (TDD §20: uploading is the app's job).
+Without it, files are only listed and submitted with the form. */
+  'prop:upload'?: UiFileUpload['upload'] | undefined;
+  /** The accepted files (not the rejected ones), in the order they were added. Setting it from
+code replaces the list without checks, uploads or events (`[]` or `null` clears it);
+setting the same files again changes nothing. */
+  'prop:files'?: UiFileUpload['files'] | undefined;
+  /** Fires when the user adds or removes accepted files. Not fired for rejected files or from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires with `input`. */
+  'on:change'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -3267,6 +3352,89 @@ export type CustomElements = {
    * - `user-invalid`: An error shows: the `error` attribute or slot, or the control is invalid after the user left it or tried to submit.
    */
   'ui-field': Partial<UiFieldProps & BaseProps<UiField> & BaseEvents>;
+
+  /**
+   * A drop zone and file list for attaching files to a form: drag files onto it or press it to
+   * choose them. Files that `accept` or `max-size` rule out are listed with the reason and not
+   * submitted. With an `upload` callback, each accepted file uploads at once with progress, and
+   * failed uploads can be retried. The files are submitted under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every file upload needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the drop zone. The `hint` slot takes rich content.
+   * - `accept`: Allowed types, as on `<input type="file">`: extensions (`.pdf`), MIME types
+   * (`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected.
+   * - `multiple`: Takes several files. Without it, a new file replaces the current one.
+   * - `max-size`/`maxSize`: Largest file size allowed, in bytes. Larger files are rejected.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `upload`: Uploads each accepted file as soon as it is added (TDD §20: uploading is the app's job).
+   * Without it, files are only listed and submitted with the form. (property only)
+   * - `files`: The accepted files (not the rejected ones), in the order they were added. Setting it from
+   * code replaces the list without checks, uploads or events (`[]` or `null` clears it);
+   * setting the same files again changes nothing. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user adds or removes accepted files. Not fired for rejected files or from code.
+   * - `change`: Fires with `input`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the drop zone, for example the allowed types. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-file-upload-radius`: Corner radius of the drop zone. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-file-upload-bg`: Drop zone background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-file-upload-border-color`: Drop zone border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The drop zone around the button; it takes dropped files.
+   * - `control`: The native `<button>` that opens the file picker.
+   * - `icon`: The upload glyph in the button.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   * - `body`: The list of files. Not rendered when there are none.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `dragging`: Files are dragged over the drop zone.
+   * - `user-invalid`: Required and empty, after the user left the drop zone or tried to submit.
+   */
+  'ui-file-upload': Partial<UiFileUploadProps & BaseProps<UiFileUpload> & BaseEvents>;
 
   /**
    * A square button that shows only an icon, for compact actions such as close, edit or more.
@@ -5772,6 +5940,91 @@ export type CustomElementsSolidJs = {
   'ui-field': Partial<UiFieldProps & UiFieldSolidJsProps & BaseProps<UiField> & BaseEvents>;
 
   /**
+   * A drop zone and file list for attaching files to a form: drag files onto it or press it to
+   * choose them. Files that `accept` or `max-size` rule out are listed with the reason and not
+   * submitted. With an `upload` callback, each accepted file uploads at once with progress, and
+   * failed uploads can be retried. The files are submitted under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every file upload needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the drop zone. The `hint` slot takes rich content.
+   * - `accept`: Allowed types, as on `<input type="file">`: extensions (`.pdf`), MIME types
+   * (`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected.
+   * - `multiple`: Takes several files. Without it, a new file replaces the current one.
+   * - `max-size`/`maxSize`: Largest file size allowed, in bytes. Larger files are rejected.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `upload`: Uploads each accepted file as soon as it is added (TDD §20: uploading is the app's job).
+   * Without it, files are only listed and submitted with the form. (property only)
+   * - `files`: The accepted files (not the rejected ones), in the order they were added. Setting it from
+   * code replaces the list without checks, uploads or events (`[]` or `null` clears it);
+   * setting the same files again changes nothing. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user adds or removes accepted files. Not fired for rejected files or from code.
+   * - `change`: Fires with `input`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the drop zone, for example the allowed types. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-file-upload-radius`: Corner radius of the drop zone. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-file-upload-bg`: Drop zone background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-file-upload-border-color`: Drop zone border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The drop zone around the button; it takes dropped files.
+   * - `control`: The native `<button>` that opens the file picker.
+   * - `icon`: The upload glyph in the button.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   * - `body`: The list of files. Not rendered when there are none.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `dragging`: Files are dragged over the drop zone.
+   * - `user-invalid`: Required and empty, after the user left the drop zone or tried to submit.
+   */
+  'ui-file-upload': Partial<
+    UiFileUploadProps & UiFileUploadSolidJsProps & BaseProps<UiFileUpload> & BaseEvents
+  >;
+
+  /**
    * A square button that shows only an icon, for compact actions such as close, edit or more.
    * `label` is required: it is the button's accessible name.
    *
@@ -7403,6 +7656,12 @@ export type CustomCssProperties = {
   '--ui-divider-spacing'?: string | undefined;
   /** Space between label, control, hint and error. Defaults to `--ui-space-1`. */
   '--ui-field-gap'?: string | undefined;
+  /** Corner radius of the drop zone. Defaults to `--ui-radius-control`. */
+  '--ui-file-upload-radius'?: string | undefined;
+  /** Drop zone background. Defaults to `--ui-color-control-bg`. */
+  '--ui-file-upload-bg'?: string | undefined;
+  /** Drop zone border colour. Defaults to `--ui-color-border-default`. */
+  '--ui-file-upload-border-color'?: string | undefined;
   /** Width and height. Defaults to the size's `--ui-control-height-*`. */
   '--ui-icon-button-size'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-control`. */

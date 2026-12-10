@@ -313,6 +313,21 @@
       "values": []
     },
     {
+      "name": "--ui-file-upload-radius",
+      "description": "Corner radius of the drop zone. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
+      "name": "--ui-file-upload-bg",
+      "description": "Drop zone background. Defaults to `--ui-color-control-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-file-upload-border-color",
+      "description": "Drop zone border colour. Defaults to `--ui-color-border-default`.",
+      "values": []
+    },
+    {
       "name": "--ui-icon-button-size",
       "description": "Width and height. Defaults to the size's `--ui-control-height-*`.",
       "values": []
@@ -900,6 +915,34 @@
     {
       "name": "::part(error)",
       "description": "The error message, a polite live region."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The `<label>`."
+    },
+    {
+      "name": "::part(field)",
+      "description": "The drop zone around the button; it takes dropped files."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<button>` that opens the file picker."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The upload glyph in the button."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The list of files. Not rendered when there are none."
     },
     {
       "name": "::part(control)",

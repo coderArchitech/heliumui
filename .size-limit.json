@@ -253,6 +253,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-file-upload (incremental, medium)",
+    "path": "packages/components/dist/file-upload/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-icon (incremental, simple)",
     "path": "packages/components/dist/icon/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

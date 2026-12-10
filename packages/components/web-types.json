@@ -1327,7 +1327,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@389: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@389: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@390: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@390: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -2280,6 +2280,218 @@
           "source": {
             "symbol": "UiField",
             "module": "@heliumui/ui/field"
+          }
+        },
+        {
+          "name": "ui-file-upload",
+          "description": "A drop zone and file list for attaching files to a form: drag files onto it or press it to\nchoose them. Files that `accept` or `max-size` rule out are listed with the reason and not\nsubmitted. With an `upload` callback, each accepted file uploads at once with progress, and\nfailed uploads can be retried. The files are submitted under `name`.\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user adds or removes accepted files. Not fired for rejected files or from code.\n- **change** - Fires with `input`.\n\n### **Methods:**\n \n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the drop zone, for example the allowed types. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-file-upload-radius** - Corner radius of the drop zone. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-file-upload-bg** - Drop zone background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-file-upload-border-color** - Drop zone border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The drop zone around the button; it takes dropped files.\n- **control** - The native `<button>` that opens the file picker.\n- **icon** - The upload glyph in the button.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.\n- **body** - The list of files. Not rendered when there are none.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label. Every file upload needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the drop zone. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "accept",
+              "description": "Allowed types, as on `<input type=\"file\">`: extensions (`.pdf`), MIME types\n(`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "multiple",
+              "description": "Takes several files. Without it, a new file replaces the current one.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "max-size",
+              "description": "Largest file size allowed, in bytes. Larger files are rejected.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the drop zone, for example the allowed types. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": "Event",
+              "description": "Fires when the user adds or removes accepted files. Not fired for rejected files or from code."
+            },
+            {
+              "name": "change",
+              "type": "Event",
+              "description": "Fires with `input`."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible label. Every file upload needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the drop zone. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "accept",
+                "description": "Allowed types, as on `<input type=\"file\">`: extensions (`.pdf`), MIME types\n(`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "multiple",
+                "description": "Takes several files. Without it, a new file replaces the current one.",
+                "type": "boolean"
+              },
+              {
+                "name": "maxSize",
+                "description": "Largest file size allowed, in bytes. Larger files are rejected.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "upload",
+                "description": "Uploads each accepted file as soon as it is added (TDD §20: uploading is the app's job).\nWithout it, files are only listed and submitted with the form.",
+                "type": "{  } | undefined"
+              },
+              {
+                "name": "files",
+                "description": "The accepted files (not the rejected ones), in the order they were added. Setting it from\ncode replaces the list without checks, uploads or events (`[]` or `null` clears it);\nsetting the same files again changes nothing.",
+                "type": "File[]"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's (or the custom) validation message. Empty when valid.",
+                "type": "string"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "input",
+                "type": "Event",
+                "description": "Fires when the user adds or removes accepted files. Not fired for rejected files or from code."
+              },
+              {
+                "name": "change",
+                "type": "Event",
+                "description": "Fires with `input`."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiFileUpload",
+            "module": "@heliumui/ui/file-upload"
           }
         },
         {
@@ -5786,6 +5998,18 @@
           "description": "Space between label, control, hint and error. Defaults to `--ui-space-1`."
         },
         {
+          "name": "--ui-file-upload-radius",
+          "description": "Corner radius of the drop zone. Defaults to `--ui-radius-control`."
+        },
+        {
+          "name": "--ui-file-upload-bg",
+          "description": "Drop zone background. Defaults to `--ui-color-control-bg`."
+        },
+        {
+          "name": "--ui-file-upload-border-color",
+          "description": "Drop zone border colour. Defaults to `--ui-color-border-default`."
+        },
+        {
           "name": "--ui-icon-button-size",
           "description": "Width and height. Defaults to the size's `--ui-control-height-*`."
         },
@@ -6310,6 +6534,34 @@
         {
           "name": "part(error)",
           "description": "The error message, a polite live region."
+        },
+        {
+          "name": "part(label)",
+          "description": "The `<label>`."
+        },
+        {
+          "name": "part(field)",
+          "description": "The drop zone around the button; it takes dropped files."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native `<button>` that opens the file picker."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The upload glyph in the button."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(body)",
+          "description": "The list of files. Not rendered when there are none."
         },
         {
           "name": "part(control)",
