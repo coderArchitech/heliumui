@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { DataGridComponent } from './data-grid';
+import { DateFormComponent } from './date-form';
 import { OverlaysComponent } from './overlays';
 import { PilotFormComponent } from './pilot-form';
 import { SettingsFormComponent } from './settings-form';
@@ -8,7 +9,13 @@ import { SettingsFormComponent } from './settings-form';
 /** Renders the scenario for the current path (no router: one page per scenario). */
 @Component({
   selector: 'app-root',
-  imports: [DataGridComponent, OverlaysComponent, PilotFormComponent, SettingsFormComponent],
+  imports: [
+    DataGridComponent,
+    DateFormComponent,
+    OverlaysComponent,
+    PilotFormComponent,
+    SettingsFormComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @switch (path) {
@@ -24,6 +31,9 @@ import { SettingsFormComponent } from './settings-form';
       @case ('/scenarios/data-grid') {
         <app-data-grid />
       }
+      @case ('/scenarios/date-form') {
+        <app-date-form />
+      }
       @default {
         <h1>Angular playground</h1>
         <ul>
@@ -31,6 +41,7 @@ import { SettingsFormComponent } from './settings-form';
           <li><a href="/scenarios/settings-form">Settings form</a></li>
           <li><a href="/scenarios/overlays">Overlays</a></li>
           <li><a href="/scenarios/data-grid">Data grid</a></li>
+          <li><a href="/scenarios/date-form">Date form</a></li>
         </ul>
       }
     }

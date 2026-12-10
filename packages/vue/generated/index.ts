@@ -19,6 +19,7 @@ import type {
   DataGridSortChangeDetail,
   DataGridViewportChangeDetail,
 } from '@heliumui/ui/data-grid';
+import type { UiDatePicker as UiDatePickerElement } from '@heliumui/ui/date-picker';
 import type { UiDetails as UiDetailsElement } from '@heliumui/ui/details';
 import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
@@ -62,6 +63,7 @@ import type { UiVirtualList as UiVirtualListElement } from '@heliumui/ui/virtual
 import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/visually-hidden';
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiCheckboxGroup } from './UiCheckboxGroup.js';
+import { UiDatePicker } from './UiDatePicker.js';
 import { UiInput } from './UiInput.js';
 import { UiRadioGroup } from './UiRadioGroup.js';
 import { UiSelect } from './UiSelect.js';
@@ -70,6 +72,7 @@ import { UiTextarea } from './UiTextarea.js';
 
 export { UiCheckbox };
 export { UiCheckboxGroup };
+export { UiDatePicker };
 export { UiInput };
 export { UiRadioGroup };
 export { UiSelect };
@@ -82,6 +85,8 @@ declare module 'vue' {
     UiCheckbox: typeof UiCheckbox;
     /** `v-model` wrapper for `<ui-checkbox-group>`. */
     UiCheckboxGroup: typeof UiCheckboxGroup;
+    /** `v-model` wrapper for `<ui-date-picker>`. */
+    UiDatePicker: typeof UiDatePicker;
     /** `v-model` wrapper for `<ui-input>`. */
     UiInput: typeof UiInput;
     /** `v-model` wrapper for `<ui-radio-group>`. */
@@ -207,6 +212,31 @@ declare module 'vue' {
         'ui-viewport-change': CustomEvent<DataGridViewportChangeDetail> & {
           currentTarget: UiDataGridElement;
         };
+      }
+    >;
+    /** A date field: type a date in the locale's order (`11/26/2026`, `26.11.2026`) or pick it from a calendar that opens below the field. The value is an ISO 8601 date (`2026-11-26`), submitted under `name`. */
+    'ui-date-picker': UiElementType<
+      UiDatePickerElement,
+      | 'label'
+      | 'hint'
+      | 'placeholder'
+      | 'size'
+      | 'min'
+      | 'max'
+      | 'firstDayOfWeek'
+      | 'isDateDisabled'
+      | 'open'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiDatePickerElement };
+        input: Event & { currentTarget: UiDatePickerElement };
+        'ui-close': Event & { currentTarget: UiDatePickerElement };
+        'ui-open': Event & { currentTarget: UiDatePickerElement };
       }
     >;
     /** A disclosure: a summary line that shows or hides more content below it. Built on the native `<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`. */

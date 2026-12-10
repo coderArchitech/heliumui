@@ -15,6 +15,9 @@ export default function Index() {
         <li>
           <a href="/scenarios/data-grid">Data grid</a>
         </li>
+        <li>
+          <a href="/scenarios/date-form">Date form</a>
+        </li>
       </ul>
     </>
   );

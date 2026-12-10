@@ -236,6 +236,7 @@ const defaultKey = (row: unknown) => {
  * @tag ui-data-grid
  * @status experimental
  * @since 0.1.0
+ * @priority P1
  * @size grid
  * @reserve display: block; block-size: var(--ui-data-grid-height, 24rem)
  * @slot label - A visible label. Use the `label` attribute for a name that is not shown.

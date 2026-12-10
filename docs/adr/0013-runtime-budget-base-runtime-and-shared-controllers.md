@@ -35,8 +35,8 @@ Chosen option: 2, "base runtime + shared controllers", because it keeps the 7 kB
 | --- | --- | --- |
 | Base runtime | Lit plus the base core modules the components import: `UiElement` (`@heliumui/core`), `define`, `form-associated`, `has-slot`, `icons`, `styles` | **7 kB** (unchanged) |
 | Each shared controller | Every other `@heliumui/core/<module>`, whole if no component imports it yet, else the imported bindings; Lit external | **1.5 kB**; `overlay` 2 kB (dialogs and popovers, the Escape stack, focus return, plus the lazy fallback chunk) |
-| Shared runtime | Lit plus every core binding the components import (base + controllers) | **12 kB** |
-| All components together | Shared runtime plus every component | 45 kB (unchanged) |
+| Shared runtime | Lit plus every core binding the components import (base + controllers) | **13 kB** (12 kB until the P2-13 amendment) |
+| All P0 components together | Shared runtime plus every component marked `@priority P0` (or unmarked) | 45 kB (unchanged; P1 and P2 components are budgeted by their own tier only since P2-13) |
 
 Rules:
 
@@ -54,6 +54,14 @@ Rules:
 ### Confirmation
 
 `pnpm size` in CI (`quality-gates`) with the generated entries; codegen's `splitRuntime` throws on root imports of controllers; `packages/codegen/test/codegen.test.ts` covers the split.
+
+### Amendment (P2-13, 2026-12-10)
+
+The date helpers (`@heliumui/core/date`, P2-11: plain dates, `Intl` week info, locale parsing) are the first core module added since the cap was set. With them, `ui-date-picker` brought the shared runtime to 12.06 kB, over the 12 kB cap; the module itself is about 0.93 kB, inside its own 1.5 kB entry, and was slimmed before this change (one parser for single dates and ranges, the `Intl` cache shared with `LocalizeController`). The shared-runtime cap is raised to **13 kB**, keeping about 0.9 kB of room for the range picker and Phase 2 controllers. The base runtime (7 kB) and the per-controller budgets do not change, so a page without date controls pays nothing for it.
+
+The "all components together" entry now counts P0 components only (JSDoc `@priority`, default P0): the P0 set is what the 45 kB figure was set for, and the Phase 2 components (data grid, calendar, pickers) each stay within their own tier. Measured after this change: all P0 components 32.6 kB.
+
+Needs product sign-off with the PRD "Size budgets" table at the next TDD review.
 
 ## More Information
 

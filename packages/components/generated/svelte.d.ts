@@ -10,6 +10,7 @@ import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiCheckboxGroup } from '../dist/checkbox-group/checkbox-group.js';
 import type { UiDataGrid } from '../dist/data-grid/data-grid.js';
+import type { UiDatePicker } from '../dist/date-picker/date-picker.js';
 import type { UiDetails } from '../dist/details/details.js';
 import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
@@ -213,6 +214,43 @@ declare module 'svelte/elements' {
       'onui-viewport-change'?: (
         event: CustomEvent<DataGridViewportChangeDetail> & { currentTarget: UiDataGrid },
       ) => void;
+    };
+    'ui-date-picker': HTMLAttributes<UiDatePicker> & {
+      /** Visible label. Every date field needs one, from this attribute or the `label` slot. */
+      label?: UiDatePicker['label'] | null;
+      /** Help text under the field. The `hint` slot takes rich content. */
+      hint?: UiDatePicker['hint'] | null;
+      /** Text shown while the field is empty. Defaults to the locale's pattern, for example `MM/DD/YYYY`. */
+      placeholder?: UiDatePicker['placeholder'] | null;
+      /** Control size. */
+      size?: UiDatePicker['size'] | null;
+      /** The earliest date allowed, as an ISO 8601 date. Earlier dates are invalid and cannot be picked. */
+      min?: UiDatePicker['min'] | null;
+      /** The latest date allowed, as an ISO 8601 date. Later dates are invalid and cannot be picked. */
+      max?: UiDatePicker['max'] | null;
+      /** First day of the week in the calendar, `0` (Sunday) to `6` (Saturday). Defaults to the locale's. */
+      'first-day-of-week'?: UiDatePicker['firstDayOfWeek'] | null;
+      /** Whether the calendar is open. Setting it from code opens or closes it without moving
+      focus or firing `ui-open`/`ui-close`. */
+      open?: UiDatePicker['open'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiDatePicker['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiDatePicker['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiDatePicker['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiDatePicker['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiDatePicker['readonly'] | null;
+      /** Fires when the user changes the value: a typed date is read (Enter or leaving the field) or a day is picked. Not fired when `value` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiDatePicker }) => void;
+      /** Fires with `input`, when the user commits a different value. Not fired when `value` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiDatePicker }) => void;
+      /** The user opened the calendar. */
+      'onui-open'?: (event: Event & { currentTarget: UiDatePicker }) => void;
+      /** The calendar closed after a user action. `detail.source` is `select` (a day was picked), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
+      'onui-close'?: (event: Event & { currentTarget: UiDatePicker }) => void;
     };
     'ui-details': HTMLAttributes<UiDetails> & {
       /** The summary text, and the accessible name of the summary button. The `label` slot takes rich content. */

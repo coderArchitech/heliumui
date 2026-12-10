@@ -8,6 +8,8 @@ export {
   clampDate as m2_clampDate,
   compareDates as m2_compareDates,
   firstDayOfWeek as m2_firstDayOfWeek,
+  formatDate as m2_formatDate,
+  parseDate as m2_parseDate,
   parseISODate as m2_parseISODate,
   startOfWeek as m2_startOfWeek,
   toISODate as m2_toISODate,

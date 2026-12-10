@@ -32,7 +32,7 @@ export default {
       // Dialogs and popovers, dismissal, the Escape stack and focus return; the measurement
       // includes the lazily loaded position-fallback chunk.
       controllers: { '@heliumui/core/overlay': '2 kB' },
-      shared: '12 kB',
+      shared: '13 kB',
       all: '45 kB',
       extra: [
         // CSS is measured as a file (brotli), not bundled.

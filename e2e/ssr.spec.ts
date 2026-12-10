@@ -33,6 +33,16 @@ test('server-renders the settings form and hydrates it', async ({ page, request 
   await expect(page.getByTestId('country-value')).toHaveText('jp');
 });
 
+test('server-renders the date form and hydrates it', async ({ page, request }, testInfo) => {
+  test.skip(!['next', 'nuxt'].includes(testInfo.project.name), 'client-rendered playground');
+  const html = await (await request.get('/scenarios/date-form')).text();
+  expect(html).toContain('<ui-date-picker');
+  await page.goto('/scenarios/date-form');
+  await page.getByRole('textbox', { name: 'Start date' }).fill('11/26/2026');
+  await page.getByRole('textbox', { name: 'Start date' }).press('Enter');
+  await expect(page.getByTestId('start-value')).toHaveText('2026-11-26');
+});
+
 test('server-renders the overlays scenario and hydrates it', async ({
   page,
   request,

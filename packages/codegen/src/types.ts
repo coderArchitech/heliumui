@@ -19,6 +19,13 @@ export type { CustomElementDeclaration, CustomElementExport, JavaScriptModule, P
 export const STATUSES = ['experimental', 'beta', 'stable'] as const;
 export type Status = (typeof STATUSES)[number];
 
+/**
+ * `@priority`: the PRD priority. Elements without the tag are P0. Only P0 elements count
+ * toward the "all P0 components together" size budget (PRD NFR-PERF, TDD §25).
+ */
+export const PRIORITIES = ['P0', 'P1', 'P2'] as const;
+export type Priority = (typeof PRIORITIES)[number];
+
 /** `@size`: picks the component's size-limit budget (TDD §25). */
 /** `@size` tiers, smallest first (PRD NFR-PERF; TDD §25). `grid` is only for the data grid core. */
 export const SIZE_TIERS = ['simple', 'medium', 'complex', 'grid'] as const;
@@ -50,6 +57,8 @@ export interface HeliumElementFields {
   status?: string;
   since?: string;
   size?: string;
+  /** `@priority P0|P1|P2`; missing means P0. */
+  priority?: string;
   model?: ModelDoc;
   /** `@reserve`: CSS declarations for the `:not(:defined)` rule in `styles/global.css`. */
   reserve?: string;

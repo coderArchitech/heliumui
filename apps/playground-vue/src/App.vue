@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // One page per scenario, picked by path (no router).
 import DataGridScenario from './DataGridScenario.vue';
+import DateForm from './DateForm.vue';
 import Overlays from './Overlays.vue';
 import PilotForm from './PilotForm.vue';
 import SettingsForm from './SettingsForm.vue';
@@ -13,6 +14,7 @@ const path = location.pathname.replace(/\/$/, '');
   <SettingsForm v-else-if="path === '/scenarios/settings-form'" />
   <Overlays v-else-if="path === '/scenarios/overlays'" />
   <DataGridScenario v-else-if="path === '/scenarios/data-grid'" />
+  <DateForm v-else-if="path === '/scenarios/date-form'" />
   <template v-else>
     <h1>Vue playground</h1>
     <ul>
@@ -20,6 +22,7 @@ const path = location.pathname.replace(/\/$/, '');
       <li><a href="/scenarios/settings-form">Settings form</a></li>
       <li><a href="/scenarios/overlays">Overlays</a></li>
       <li><a href="/scenarios/data-grid">Data grid</a></li>
+      <li><a href="/scenarios/date-form">Date form</a></li>
     </ul>
   </template>
 </template>

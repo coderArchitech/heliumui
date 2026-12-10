@@ -6,6 +6,7 @@
  * | --- | --- |
  * | `@status experimental\|beta\|stable` | `status` |
  * | `@since <version>` | `since` |
+ * | `@priority P0\|P1\|P2` | `priority` (missing means P0; only P0 counts toward "all P0 components together") |
  * | `@size simple\|medium\|complex\|grid` | `size` (size-limit tier, TDD §25) |
  * | `@model <prop> <event>` | `model: { property, event }` |
  * | `@reserve <declarations>` | `reserve` (the `:not(:defined)` rule in `styles/global.css`, TDD §9) |
@@ -122,12 +123,14 @@ export function heliumuiTagsPlugin(options: HeliumTagsOptions = {}) {
         const status = tags.get('status');
         const since = tags.get('since');
         const size = tags.get('size');
+        const priority = tags.get('priority');
         const reserve = tags.get('reserve');
         const model = tags.get('model');
         const keyboard = tags.get('keyboard');
         if (status !== undefined) klass.status = status;
         if (since !== undefined) klass.since = since;
         if (size !== undefined) klass.size = size;
+        if (priority !== undefined) klass.priority = priority;
         if (reserve !== undefined) klass.reserve = reserve.replace(/\s+/g, ' ');
         if (model !== undefined) {
           const parts = model.split(/\s+/).filter(Boolean);

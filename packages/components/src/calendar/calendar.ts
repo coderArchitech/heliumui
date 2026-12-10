@@ -24,6 +24,7 @@ export interface CalendarChangeDetail {
  * @tag ui-calendar
  * @status experimental
  * @since 0.1.0
+ * @priority P1
  * @size medium
  * @keyboard calendarKeyboard
  * @reserve display: inline-block; min-block-size: 18rem

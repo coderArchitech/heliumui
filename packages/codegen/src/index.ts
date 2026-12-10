@@ -7,7 +7,7 @@
 export { typeParserPlugin } from '@wc-toolkit/type-parser';
 export { heliumuiTagsPlugin } from './heliumui-tags-plugin.ts';
 export type { HeliumTagsOptions } from './heliumui-tags-plugin.ts';
-export { analyze, listSourceFiles, normalizePaths } from './analyze.ts';
+export { analyze, inheritThroughLocalClasses, listSourceFiles, normalizePaths } from './analyze.ts';
 export type { AnalyzerConfig } from './analyze.ts';
 export * from './types.ts';
 export { checkCompleteness, elementsOf, formatProblems } from './completeness.ts';

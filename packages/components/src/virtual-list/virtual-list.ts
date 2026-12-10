@@ -17,6 +17,7 @@ export type VirtualListRenderItem<T = unknown> = (item: T, index: number) => unk
  * @tag ui-virtual-list
  * @status experimental
  * @since 0.1.0
+ * @priority P1
  * @size medium
  * @reserve display: block; block-size: var(--ui-virtual-list-height, 20rem)
  * @slot label - A visible label. Use the `label` attribute for a name that is not shown.

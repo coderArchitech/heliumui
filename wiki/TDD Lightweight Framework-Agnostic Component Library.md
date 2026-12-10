@@ -385,7 +385,7 @@ The same function runs at build time for the Storybook theme builder \[FR-THEME-
 
 ## 7. Core runtime: base class and controllers
 
-`@acme/ui-core` holds everything components share: a thin base class, a form mixin, and small Lit reactive controllers. Lit plus the base modules (base class, form mixin, registration, slot controller, glyphs, style helpers) must fit the 7 KB base-runtime budget \[NFR-PERF\]; every other controller is a separate module with its own 1.5 KB budget, imported only by the components that use it, and all of core plus Lit stays under 12 KB \[ADR-013\].
+`@acme/ui-core` holds everything components share: a thin base class, a form mixin, and small Lit reactive controllers. Lit plus the base modules (base class, form mixin, registration, slot controller, glyphs, style helpers) must fit the 7 KB base-runtime budget \[NFR-PERF\]; every other controller is a separate module with its own 1.5 KB budget, imported only by the components that use it, and all of core plus Lit stays under 13 KB \[ADR-013, amended in P2-13\].
 
 **`UiElement` base class**
 
@@ -1031,6 +1031,7 @@ Each `define.ts` records its version in `globalThis[Symbol.for('acme.ui.versions
 | `@tag` | Element tag name | Yes |
 | `@status` | `experimental`, `beta` or `stable`; shown as a docs badge | Yes |
 | `@since` | Version that introduced it | Yes |
+| `@priority` | `P0`, `P1` or `P2` from the PRD component list; missing means P0. Only P0 elements count toward "all P0 components together" (section 25; added in P2-13) | P1 and P2 elements |
 | `@slot` | Each slot, including the default (`-`) | Every slot |
 | `@csspart` | Each part | Every part |
 | `@cssprop` | Each public custom property | Every hook |
@@ -1926,7 +1927,7 @@ Performance is enforced by three automated measurements: bundle size per entry p
   { "name": "runtime (lit + base core used by components)", "path": "packages/components/generated/size/runtime.js", "limit": "7 kB" },
   { "name": "@acme/ui-core/overlay (shared controller, incremental)", "path": "packages/components/generated/size/core-overlay.js",
     "ignore": ["lit"], "limit": "2 kB" },
-  { "name": "shared runtime (lit + all core used by components)", "path": "packages/components/generated/size/shared.js", "limit": "12 kB" },
+  { "name": "shared runtime (lit + all core used by components)", "path": "packages/components/generated/size/shared.js", "limit": "13 kB" },
   { "name": "ui-button (incremental)", "path": "packages/components/dist/button/define.js",
     "ignore": ["lit", "@acme/ui-core"], "limit": "1.5 kB" },
   { "name": "ui-select (incremental)", "path": "packages/components/dist/select/define.js",
@@ -1939,7 +1940,7 @@ Performance is enforced by three automated measurements: bundle size per entry p
 ```
 
 - Per-component limits come from a `size` tier in the component's JSDoc (`@size simple|medium|complex|grid`), so the generator writes the right budget: simple 1.5 KB, medium 4 KB, complex 8 KB (date picker, combobox) and grid 20 KB, which only the data grid core uses (PRD NFR-PERF).
-- The runtime is split \[ADR-013\]: the **base runtime** (Lit plus `UiElement`, `define`, `FormAssociated`, `HasSlotController`, glyphs and style helpers, as the components import them) has the 7 KB budget; **each other core module** (overlay, localise, presence, announcer, roving focus, typeahead, virtualiser) is a shared controller with its own entry and a 1.5 KB budget (overlay 2 KB); the **shared runtime** (Lit plus every core binding the components import) is capped at 12 KB. Codegen writes these entries from the component sources, and fails when a component imports a controller from the core root instead of its module.
+- The runtime is split \[ADR-013\]: the **base runtime** (Lit plus `UiElement`, `define`, `FormAssociated`, `HasSlotController`, glyphs and style helpers, as the components import them) has the 7 KB budget; **each other core module** (overlay, localise, presence, announcer, roving focus, typeahead, virtualiser) is a shared controller with its own entry and a 1.5 KB budget (overlay 2 KB); the **shared runtime** (Lit plus every core binding the components import) is capped at 13 KB (12 KB until the P2-13 amendment, for the date helpers). Codegen writes these entries from the component sources, and fails when a component imports a controller from the core root instead of its module.
 - A component that imports another component's module (`ui-icon-button` uses the icon registry and sanitiser from `@acme/ui/icon`) is measured without it: that module is budgeted once, in its owner's entry (`ui-icon`), and "all components together" counts it once. Codegen adds such `../<dir>/<module>.js` imports to the importer's `ignore` list (P1-03, [codegen.md](../docs/contributing/codegen.md)).
 - The size report also feeds the docs size badge (`size-report.json`).
 

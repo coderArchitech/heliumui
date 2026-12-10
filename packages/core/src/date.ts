@@ -9,6 +9,7 @@
  *
  * @module
  */
+import { cached } from './localize.js';
 
 /** A calendar date with no time or time zone. `month` is 1–12, `day` 1–31. */
 export interface PlainDate {
@@ -62,9 +63,8 @@ export function parseISODate(value: string | null | undefined): PlainDate | unde
  *
  * @param date - The date.
  */
-export function toISODate({ year, month, day }: PlainDate): string {
-  const pad = (n: number, size = 2) => String(n).padStart(size, '0');
-  return `${pad(year, 4)}-${pad(month)}-${pad(day)}`;
+export function toISODate(date: PlainDate): string {
+  return new Date(toTime(date)).toISOString().slice(0, 10);
 }
 
 /**
@@ -140,13 +140,13 @@ export function dayOfWeek(date: PlainDate): Weekday {
  * @param firstDay - The week's first day, `0` Sunday to `6` Saturday.
  */
 export function startOfWeek(date: PlainDate, firstDay: Weekday): PlainDate {
-  return addDays(date, -((dayOfWeek(date) - firstDay + 7) % 7));
+  return addDays(date, -((new Date(toTime(date)).getUTCDay() - firstDay + 7) % 7));
 }
 
 /** Today in the user's time zone. */
 export function today(): PlainDate {
-  const d = new Date();
-  return { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() };
+  const now = new Date();
+  return fromTime(now.getTime() - now.getTimezoneOffset() * 6e4);
 }
 
 /** `Intl.Locale` week info: a getter in older engines, a method since 2024. */
@@ -176,8 +176,6 @@ export function firstDayOfWeek(locale: string): Weekday {
 /** A date field in a locale's numeric date pattern. */
 export type DateField = 'year' | 'month' | 'day';
 
-const fieldsCache = new Map<string, DateField[]>();
-
 /**
  * The order of year, month and day in a locale's short numeric date, from
  * `Intl.DateTimeFormat#formatToParts` (`['month', 'day', 'year']` for `en-US`,
@@ -186,38 +184,25 @@ const fieldsCache = new Map<string, DateField[]>();
  * @param locale - A BCP 47 language tag.
  */
 export function dateFieldOrder(locale: string): DateField[] {
-  let order = fieldsCache.get(locale);
-  if (!order) {
-    order = dateFormat(locale)
-      .formatToParts(0)
-      .map((part) => part.type)
-      .filter((type): type is DateField => type === 'year' || type === 'month' || type === 'day');
-    fieldsCache.set(locale, order);
-  }
-  return order;
+  return dateFormat(locale)
+    .formatToParts(0)
+    .map((part) => part.type)
+    .filter((type): type is DateField => type === 'year' || type === 'month' || type === 'day');
 }
-
-const formats = new Map<string, Intl.DateTimeFormat>();
 
 /**
  * The locale's numeric date format: two-digit day and month, full year, Latin digits and the
  * Gregorian calendar (so `ar-EG` and `fa` round-trip through {@link parseDate}), in UTC.
  */
-const dateFormat = (locale: string) => {
-  let format = formats.get(locale);
-  if (!format) {
-    format = new Intl.DateTimeFormat(locale, {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      timeZone: 'UTC',
-      calendar: 'gregory',
-      numberingSystem: 'latn',
-    });
-    formats.set(locale, format);
-  }
-  return format;
-};
+const dateFormat = (locale: string) =>
+  cached(Intl.DateTimeFormat, locale, {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: 'UTC',
+    calendar: 'gregory',
+    numberingSystem: 'latn',
+  });
 
 /**
  * Formats a plain date in a locale's numeric pattern, the form {@link parseDate} reads
@@ -230,46 +215,49 @@ export function formatDate(date: PlainDate, locale: string): string {
   return dateFormat(locale).format(toTime(date));
 }
 
-/** A date from three numbers in the locale's field order, or `undefined`. */
-function fromNumbers(numbers: string[], locale: string): PlainDate | undefined {
-  const f = {} as Record<DateField, number>;
-  dateFieldOrder(locale).forEach((field, i) => (f[field] = +numbers[i]!));
-  return plainDate(f.year < 100 ? f.year + 2000 : f.year, f.month, f.day);
+/**
+ * Reads `count` dates from typed text: the numbers are taken three at a time, in the locale's
+ * field order, or year-month-day when a group starts with a 3- or 4-digit number (ISO 8601).
+ * A two-digit year means 2000–2099. Text with letters or 5-digit numbers is not a date.
+ */
+function readDates(text: string, locale: string, count: number): PlainDate[] | undefined {
+  const n = /[^\d\s.,/\-\u2013\u2014~\u200e\u200f]|\d{5}/.test(text)
+    ? []
+    : (text.match(/\d+/g) ?? []);
+  if (n.length !== count * 3) return undefined;
+  const dates: PlainDate[] = [];
+  for (let i = 0; i < n.length; i += 3) {
+    const f = {} as Record<DateField, number>;
+    const order: DateField[] = n[i]!.length > 2 ? ['year', 'month', 'day'] : dateFieldOrder(locale);
+    order.forEach((field, j) => (f[field] = +n[i + j]!));
+    const date = plainDate(f.year < 100 ? f.year + 2000 : f.year, f.month, f.day);
+    if (!date) return undefined;
+    dates.push(date);
+  }
+  return dates;
 }
-
-/** The numbers in `text` when it holds only digits and date separators, else `[]`. */
-const numbersIn = (text: string, separators: RegExp) =>
-  separators.test(text) || /\d{5}/.test(text) ? [] : (text.match(/\d+/g) ?? []);
 
 /**
  * Reads a date typed in a locale's numeric pattern (`26.11.2026` in German, `11/26/2026` in
- * US English), with any of the usual separators, or as ISO 8601. The three numbers are taken
- * in the locale's field order; a two-digit year means 2000–2099. Returns `undefined` for
- * anything else, including days that do not exist.
+ * US English), with any of the usual separators, or as ISO 8601 (`2026-11-26`, in every
+ * locale). A two-digit year means 2000–2099. Returns `undefined` for anything else, including
+ * days that do not exist.
  *
  * @param text - What the user typed.
  * @param locale - A BCP 47 language tag.
  */
 export function parseDate(text: string, locale: string): PlainDate | undefined {
-  const value = text.trim();
-  const numbers = numbersIn(value, /[^\d\s.,/\-\u200e\u200f]/);
-  return parseISODate(value) ?? (numbers.length === 3 ? fromNumbers(numbers, locale) : undefined);
+  return readDates(text, locale, 1)?.[0];
 }
 
 /**
  * Reads a date range: two dates as {@link parseDate} reads them, separated by a hyphen, en or
- * em dash or `~` (`26.11.2026 – 03.12.2026`), or an ISO 8601 interval
- * (`2026-11-26/2026-12-03`). The dates are returned in the order typed.
+ * em dash, `~` or `/` (`26.11.2026 – 03.12.2026`, the ISO 8601 interval
+ * `2026-11-26/2026-12-03`). The dates are returned in the order typed.
  *
  * @param text - What the user typed.
  * @param locale - A BCP 47 language tag.
  */
 export function parseDateRange(text: string, locale: string): [PlainDate, PlainDate] | undefined {
-  const value = text.trim();
-  const iso = value.split('/').map(parseISODate);
-  if (iso.length === 2 && iso[0] && iso[1]) return iso as [PlainDate, PlainDate];
-  const numbers = numbersIn(value, /[^\d\s.,/\-\u2013\u2014~\u200e\u200f]/);
-  const start = numbers.length === 6 && fromNumbers(numbers.slice(0, 3), locale);
-  const end = start && fromNumbers(numbers.slice(3), locale);
-  return start && end ? [start, end] : undefined;
+  return readDates(text, locale, 2) as [PlainDate, PlainDate] | undefined;
 }

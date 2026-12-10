@@ -90,6 +90,14 @@
       "types": "./dist/data-grid/data-grid.d.ts",
       "default": "./dist/data-grid/data-grid.js"
     },
+    "./date-picker": {
+      "types": "./dist/date-picker/define.d.ts",
+      "default": "./dist/date-picker/define.js"
+    },
+    "./date-picker/class": {
+      "types": "./dist/date-picker/date-picker.d.ts",
+      "default": "./dist/date-picker/date-picker.js"
+    },
     "./details": {
       "types": "./dist/details/define.d.ts",
       "default": "./dist/details/define.js"

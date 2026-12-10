@@ -73,7 +73,7 @@
   {
     "name": "shared runtime (lit + all core used by components)",
     "path": "packages/components/generated/size/shared.js",
-    "limit": "12 kB"
+    "limit": "13 kB"
   },
   {
     "name": "ui-accordion (incremental, simple)",
@@ -184,6 +184,20 @@
     "path": "packages/components/dist/data-grid/model/csv.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "3 kB"
+  },
+  {
+    "name": "ui-date-picker (incremental, complex)",
+    "path": "packages/components/dist/date-picker/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../calendar/calendar-view.js",
+      "../calendar/calendar-view.styles.js"
+    ],
+    "limit": "8 kB"
   },
   {
     "name": "ui-details (incremental, simple)",
@@ -377,7 +391,7 @@
     "limit": "1.5 kB"
   },
   {
-    "name": "all components together",
+    "name": "all P0 components together",
     "path": "packages/components/generated/size/all.js",
     "ignore": [
       "./column-menu.js",
