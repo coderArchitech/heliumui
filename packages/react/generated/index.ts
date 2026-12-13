@@ -17,6 +17,7 @@ export { DescriptionList } from './description-list.js';
 export { Details } from './details.js';
 export { Dialog } from './dialog.js';
 export { Divider } from './divider.js';
+export { EmptyState } from './empty-state.js';
 export { Field } from './field.js';
 export { FileUpload } from './file-upload.js';
 export { Icon } from './icon.js';

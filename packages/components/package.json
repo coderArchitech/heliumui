@@ -162,6 +162,14 @@
       "types": "./dist/divider/divider.d.ts",
       "default": "./dist/divider/divider.js"
     },
+    "./empty-state": {
+      "types": "./dist/empty-state/define.d.ts",
+      "default": "./dist/empty-state/define.js"
+    },
+    "./empty-state/class": {
+      "types": "./dist/empty-state/empty-state.d.ts",
+      "default": "./dist/empty-state/empty-state.js"
+    },
     "./field": {
       "types": "./dist/field/define.d.ts",
       "default": "./dist/field/define.js"

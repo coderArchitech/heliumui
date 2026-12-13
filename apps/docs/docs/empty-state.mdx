@@ -1,0 +1,78 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/empty-state/empty-state.stories';
+
+<Meta of={Stories} />
+
+# Empty state <StatusBadge tag="ui-empty-state" /> <SizeBadge tag="ui-empty-state" />
+
+What a page, table or panel shows when it has nothing to show yet.
+
+## Overview
+
+Use `ui-empty-state` to explain why something is empty and offer the next step.
+
+```html
+<ui-empty-state label="No invoices yet">
+  <svg slot="icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24">…</svg>
+  Invoices you create or import appear here.
+  <ui-button slot="actions" variant="primary">Create invoice</ui-button>
+</ui-empty-state>
+```
+
+- The `label` attribute is a plain-text title. For a heading, slot one: `<h2 slot="label">No results</h2>`.
+- The `icon` slot takes an icon sized `1em` (it follows `--ui-empty-state-icon-size`) or an illustration.
+- The `actions` slot takes your buttons and links; the component fires no events of its own.
+- `size`: `sm` inside a table or panel, `md` (default) for a section, `lg` for a whole page. Empty sections are not rendered.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.WithHeading} />
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.Minimal} />
+
+<Canvas of={Stories.Actions} />
+
+<Canvas of={Stories.InPanel} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-empty-state" />
+
+## API
+
+<ApiTables tag="ui-empty-state" />
+
+## Accessibility
+
+- **Role:** none; content is read in order: icon (if named), title, message, actions.
+- **Headings:** slot a heading at the level that fits the page so it appears in the outline; the `label` attribute is not a heading.
+- **Announcements:** the empty state is not announced when it appears. After a search, announce the result count in your app (for example with `announce()` from `@heliumui/core/announce`).
+- **Icons:** decorative icons need `aria-hidden="true"`; an illustration that adds meaning needs its own text alternative.
+- **Keyboard:** <KeyboardTable tag="ui-empty-state" /> Not focusable; actions keep their own focus.
+- **Forced colours:** icon and message use `CanvasText`.
+
+## Do and don't
+
+- **Do** say why it is empty and what to do next, in one or two sentences.
+- **Do** offer one primary action, and at most one or two secondary ones.
+- **Don't** use it for errors; use `ui-alert`.
+- **Don't** show it while data is still loading; use `ui-skeleton`.
+
+## Related components
+
+- `ui-alert`: errors and warnings.
+- `ui-skeleton`: placeholders while content loads.
+- `ui-table`: shows an empty state in its body when it has no rows.
+
+## Changelog
+
+Added in 0.1.0 (experimental): icon, title, message and actions, three sizes.

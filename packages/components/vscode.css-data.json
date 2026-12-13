@@ -353,6 +353,21 @@
       "values": []
     },
     {
+      "name": "--ui-empty-state-icon-size",
+      "description": "Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`).",
+      "values": []
+    },
+    {
+      "name": "--ui-empty-state-icon-color",
+      "description": "Colour of the icon. Defaults to `--ui-color-text-muted`.",
+      "values": []
+    },
+    {
+      "name": "--ui-empty-state-max-width",
+      "description": "Line length of the title and message. Defaults to `32rem`.",
+      "values": []
+    },
+    {
       "name": "--ui-field-gap",
       "description": "Space between label, control, hint and error. Defaults to `--ui-space-1`.",
       "values": []
@@ -1001,6 +1016,22 @@
     {
       "name": "::part(label)",
       "description": "Wrapper around the label. Hidden without a label."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the icon. Hidden when empty."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the title. Hidden when empty."
+    },
+    {
+      "name": "::part(body)",
+      "description": "Wrapper around the message. Hidden when empty."
+    },
+    {
+      "name": "::part(footer)",
+      "description": "Wrapper around the actions. Hidden when empty."
     },
     {
       "name": "::part(label)",

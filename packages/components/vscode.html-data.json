@@ -850,6 +850,33 @@
       "references": []
     },
     {
+      "name": "ui-empty-state",
+      "description": "What a page, table or panel shows when it has nothing to show yet: an icon or illustration,\na title, a short message and the actions that fix it (\"Create invoice\", \"Clear filters\").\nEmpty sections are not rendered.\n\nFor a title that is a heading, slot one (`<h2 slot=\"label\">`); the `label` attribute is\nplain text. The empty state is not announced when it appears; announce search results in\nthe app if needed.\n---\n\n\n### **Slots:**\n - _default_ - The message.\n- **label** - The title, usually a heading. Use the `label` attribute for plain text.\n- **icon** - An icon or illustration above the title. Decorative unless it has its own name.\n- **actions** - Buttons or links that resolve the empty state.\n\n### **CSS Properties:**\n - **--ui-empty-state-icon-size** - Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`). _(default: undefined)_\n- **--ui-empty-state-icon-color** - Colour of the icon. Defaults to `--ui-color-text-muted`. _(default: undefined)_\n- **--ui-empty-state-max-width** - Line length of the title and message. Defaults to `32rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the icon. Hidden when empty.\n- **label** - Wrapper around the title. Hidden when empty.\n- **body** - Wrapper around the message. Hidden when empty.\n- **footer** - Wrapper around the actions. Hidden when empty.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "The title as plain text, for example \"No invoices yet\".",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "`sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-field",
       "description": "Label, hint, error and required marker for a control that has none of its own: a native\n`<select>`, a third-party widget or a custom control. The `ui-*` form controls have these\nbuilt in and do not need it.\n---\n\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the control.\n\n### **Slots:**\n - _default_ - The control: one native or form-associated element, or a wrapper around one.\n- **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the control. Use the `hint` attribute for plain text.\n- **error** - Rich error content, shown while the slot has content. Use the `error` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-field-gap** - Space between label, control, hint and error. Defaults to `--ui-space-1`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The label text above the control.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The error message, a polite live region.",
       "attributes": [

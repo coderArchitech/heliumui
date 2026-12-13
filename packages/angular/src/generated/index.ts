@@ -17,6 +17,7 @@ import { UiDescriptionListComponent } from './description-list';
 import { UiDetailsComponent } from './details';
 import { UiDialogComponent } from './dialog';
 import { UiDividerComponent } from './divider';
+import { UiEmptyStateComponent } from './empty-state';
 import { UiFieldComponent } from './field';
 import { UiFileUploadComponent } from './file-upload';
 import { UiIconComponent } from './icon';
@@ -79,6 +80,7 @@ export { UiDescriptionListComponent } from './description-list';
 export { UiDetailsComponent } from './details';
 export { UiDialogComponent } from './dialog';
 export { UiDividerComponent } from './divider';
+export { UiEmptyStateComponent } from './empty-state';
 export { UiFieldComponent } from './field';
 export { UiFileUploadComponent } from './file-upload';
 export { UiIconComponent } from './icon';
@@ -143,6 +145,7 @@ export const UI_COMPONENTS = [
   UiDetailsComponent,
   UiDialogComponent,
   UiDividerComponent,
+  UiEmptyStateComponent,
   UiFieldComponent,
   UiFileUploadComponent,
   UiIconComponent,

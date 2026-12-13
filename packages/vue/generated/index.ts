@@ -28,6 +28,7 @@ import type { UiDescriptionList as UiDescriptionListElement } from '@heliumui/ui
 import type { UiDetails as UiDetailsElement } from '@heliumui/ui/details';
 import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
+import type { UiEmptyState as UiEmptyStateElement } from '@heliumui/ui/empty-state';
 import type { UiField as UiFieldElement } from '@heliumui/ui/field';
 import type { UiFileUpload as UiFileUploadElement } from '@heliumui/ui/file-upload';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
@@ -345,6 +346,8 @@ declare module 'vue' {
     >;
     /** A line that separates groups of content, horizontal (between sections) or vertical (between items in a row), with an optional label in the middle ("or"). */
     'ui-divider': UiElementType<UiDividerElement, 'orientation' | 'label', {}>;
+    /** What a page, table or panel shows when it has nothing to show yet: an icon or illustration, a title, a short message and the actions that fix it ("Create invoice", "Clear filters"). Empty sections are not rendered. For a title that is a heading, slot one (`<h2 slot="label">`); the `label` attribute is plain text. The empty state is not announced when it appears; announce search results in the app if needed. */
+    'ui-empty-state': UiElementType<UiEmptyStateElement, 'label' | 'size', {}>;
     /** Label, hint, error and required marker for a control that has none of its own: a native `<select>`, a third-party widget or a custom control. The `ui-*` form controls have these built in and do not need it. */
     'ui-field': UiElementType<UiFieldElement, 'label' | 'hint' | 'error' | 'required', {}>;
     /** A drop zone and file list for attaching files to a form: drag files onto it or press it to choose them. Files that `accept` or `max-size` rule out are listed with the reason and not submitted. With an `upload` callback, each accepted file uploads at once with progress, and failed uploads can be retried. The files are submitted under `name`. */

@@ -1464,7 +1464,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@401: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@401: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -2361,6 +2361,66 @@
           "source": {
             "symbol": "UiDivider",
             "module": "@heliumui/ui/divider"
+          }
+        },
+        {
+          "name": "ui-empty-state",
+          "description": "What a page, table or panel shows when it has nothing to show yet: an icon or illustration,\na title, a short message and the actions that fix it (\"Create invoice\", \"Clear filters\").\nEmpty sections are not rendered.\n\nFor a title that is a heading, slot one (`<h2 slot=\"label\">`); the `label` attribute is\nplain text. The empty state is not announced when it appears; announce search results in\nthe app if needed.\n\n---\n\n\n### **Slots:**\n - _default_ - The message.\n- **label** - The title, usually a heading. Use the `label` attribute for plain text.\n- **icon** - An icon or illustration above the title. Decorative unless it has its own name.\n- **actions** - Buttons or links that resolve the empty state.\n\n### **CSS Properties:**\n - **--ui-empty-state-icon-size** - Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`). _(default: undefined)_\n- **--ui-empty-state-icon-color** - Colour of the icon. Defaults to `--ui-color-text-muted`. _(default: undefined)_\n- **--ui-empty-state-max-width** - Line length of the title and message. Defaults to `32rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the icon. Hidden when empty.\n- **label** - Wrapper around the title. Hidden when empty.\n- **body** - Wrapper around the message. Hidden when empty.\n- **footer** - Wrapper around the actions. Hidden when empty.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "The title as plain text, for example \"No invoices yet\".",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "size",
+              "description": "`sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The message."
+            },
+            {
+              "name": "label",
+              "description": "The title, usually a heading. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "icon",
+              "description": "An icon or illustration above the title. Decorative unless it has its own name."
+            },
+            {
+              "name": "actions",
+              "description": "Buttons or links that resolve the empty state."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "The title as plain text, for example \"No invoices yet\".",
+                "type": "string | undefined"
+              },
+              {
+                "name": "size",
+                "description": "`sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page.",
+                "type": "'sm' | 'md' | 'lg'"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiEmptyState",
+            "module": "@heliumui/ui/empty-state"
           }
         },
         {
@@ -6553,6 +6613,18 @@
           "description": "Space before and after the divider. Defaults to `--ui-space-gap-md`."
         },
         {
+          "name": "--ui-empty-state-icon-size",
+          "description": "Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`)."
+        },
+        {
+          "name": "--ui-empty-state-icon-color",
+          "description": "Colour of the icon. Defaults to `--ui-color-text-muted`."
+        },
+        {
+          "name": "--ui-empty-state-max-width",
+          "description": "Line length of the title and message. Defaults to `32rem`."
+        },
+        {
           "name": "--ui-field-gap",
           "description": "Space between label, control, hint and error. Defaults to `--ui-space-1`."
         },
@@ -7125,6 +7197,22 @@
         {
           "name": "part(label)",
           "description": "Wrapper around the label. Hidden without a label."
+        },
+        {
+          "name": "part(icon)",
+          "description": "Wrapper around the icon. Hidden when empty."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the title. Hidden when empty."
+        },
+        {
+          "name": "part(body)",
+          "description": "Wrapper around the message. Hidden when empty."
+        },
+        {
+          "name": "part(footer)",
+          "description": "Wrapper around the actions. Hidden when empty."
         },
         {
           "name": "part(label)",

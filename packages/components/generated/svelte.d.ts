@@ -19,6 +19,7 @@ import type { UiDescriptionList } from '../dist/description-list/description-lis
 import type { UiDetails } from '../dist/details/details.js';
 import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
+import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { UiFileUpload } from '../dist/file-upload/file-upload.js';
 import type { UiIcon } from '../dist/icon/icon.js';
@@ -390,6 +391,12 @@ declare module 'svelte/elements' {
       orientation?: UiDivider['orientation'] | null;
       /** Text in the middle of the line, also the separator's accessible name. */
       label?: UiDivider['label'] | null;
+    };
+    'ui-empty-state': HTMLAttributes<UiEmptyState> & {
+      /** The title as plain text, for example "No invoices yet". */
+      label?: UiEmptyState['label'] | null;
+      /** `sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page. */
+      size?: UiEmptyState['size'] | null;
     };
     'ui-field': HTMLAttributes<UiField> & {
       /** Visible label, given to the control as its accessible name. Or use the `label` slot. */

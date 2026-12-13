@@ -61,6 +61,7 @@ import type { UiDescriptionList } from '../dist/description-list/description-lis
 import type { UiDetails } from '../dist/details/details.js';
 import type { OverlayCloseDetail, dialogKeyboard, UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
+import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { fileUploadKeyboard, UiFileUpload } from '../dist/file-upload/file-upload.js';
 import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
@@ -1105,6 +1106,25 @@ export type UiDividerSolidJsProps = {
   'prop:orientation'?: UiDivider['orientation'] | undefined;
   /** Text in the middle of the line, also the separator's accessible name. */
   'prop:label'?: UiDivider['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiEmptyStateProps = {
+  /** The title as plain text, for example "No invoices yet". */
+  label?: UiEmptyState['label'] | undefined;
+  /** `sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page. */
+  size?: UiEmptyState['size'] | undefined;
+};
+
+export type UiEmptyStateSolidJsProps = {
+  /** The title as plain text, for example "No invoices yet". */
+  'prop:label'?: UiEmptyState['label'] | undefined;
+  /** `sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page. */
+  'prop:size'?: UiEmptyState['size'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -3628,6 +3648,50 @@ export type CustomElements = {
    * - `label`: Wrapper around the label. Hidden without a label.
    */
   'ui-divider': Partial<UiDividerProps & BaseProps<UiDivider> & BaseEvents>;
+
+  /**
+   * What a page, table or panel shows when it has nothing to show yet: an icon or illustration,
+   * a title, a short message and the actions that fix it ("Create invoice", "Clear filters").
+   * Empty sections are not rendered.
+   *
+   * For a title that is a heading, slot one (`<h2 slot="label">`); the `label` attribute is
+   * plain text. The empty state is not announced when it appears; announce search results in
+   * the app if needed.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: The title as plain text, for example "No invoices yet".
+   * - `size`: `sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The message.
+   * - `label`: The title, usually a heading. Use the `label` attribute for plain text.
+   * - `icon`: An icon or illustration above the title. Decorative unless it has its own name.
+   * - `actions`: Buttons or links that resolve the empty state.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-empty-state-icon-size`: Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`). (default: `undefined`)
+   * - `--ui-empty-state-icon-color`: Colour of the icon. Defaults to `--ui-color-text-muted`. (default: `undefined`)
+   * - `--ui-empty-state-max-width`: Line length of the title and message. Defaults to `32rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: Wrapper around the icon. Hidden when empty.
+   * - `label`: Wrapper around the title. Hidden when empty.
+   * - `body`: Wrapper around the message. Hidden when empty.
+   * - `footer`: Wrapper around the actions. Hidden when empty.
+   */
+  'ui-empty-state': Partial<UiEmptyStateProps & BaseProps<UiEmptyState> & BaseEvents>;
 
   /**
    * Label, hint, error and required marker for a control that has none of its own: a native
@@ -6472,6 +6536,52 @@ export type CustomElementsSolidJs = {
   'ui-divider': Partial<UiDividerProps & UiDividerSolidJsProps & BaseProps<UiDivider> & BaseEvents>;
 
   /**
+   * What a page, table or panel shows when it has nothing to show yet: an icon or illustration,
+   * a title, a short message and the actions that fix it ("Create invoice", "Clear filters").
+   * Empty sections are not rendered.
+   *
+   * For a title that is a heading, slot one (`<h2 slot="label">`); the `label` attribute is
+   * plain text. The empty state is not announced when it appears; announce search results in
+   * the app if needed.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: The title as plain text, for example "No invoices yet".
+   * - `size`: `sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The message.
+   * - `label`: The title, usually a heading. Use the `label` attribute for plain text.
+   * - `icon`: An icon or illustration above the title. Decorative unless it has its own name.
+   * - `actions`: Buttons or links that resolve the empty state.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-empty-state-icon-size`: Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`). (default: `undefined`)
+   * - `--ui-empty-state-icon-color`: Colour of the icon. Defaults to `--ui-color-text-muted`. (default: `undefined`)
+   * - `--ui-empty-state-max-width`: Line length of the title and message. Defaults to `32rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: Wrapper around the icon. Hidden when empty.
+   * - `label`: Wrapper around the title. Hidden when empty.
+   * - `body`: Wrapper around the message. Hidden when empty.
+   * - `footer`: Wrapper around the actions. Hidden when empty.
+   */
+  'ui-empty-state': Partial<
+    UiEmptyStateProps & UiEmptyStateSolidJsProps & BaseProps<UiEmptyState> & BaseEvents
+  >;
+
+  /**
    * Label, hint, error and required marker for a control that has none of its own: a native
    * `<select>`, a third-party widget or a custom control. The `ui-*` form controls have these
    * built in and do not need it.
@@ -8402,6 +8512,12 @@ export type CustomCssProperties = {
   '--ui-divider-width'?: string | undefined;
   /** Space before and after the divider. Defaults to `--ui-space-gap-md`. */
   '--ui-divider-spacing'?: string | undefined;
+  /** Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`). */
+  '--ui-empty-state-icon-size'?: string | undefined;
+  /** Colour of the icon. Defaults to `--ui-color-text-muted`. */
+  '--ui-empty-state-icon-color'?: string | undefined;
+  /** Line length of the title and message. Defaults to `32rem`. */
+  '--ui-empty-state-max-width'?: string | undefined;
   /** Space between label, control, hint and error. Defaults to `--ui-space-1`. */
   '--ui-field-gap'?: string | undefined;
   /** Corner radius of the drop zone. Defaults to `--ui-radius-control`. */
