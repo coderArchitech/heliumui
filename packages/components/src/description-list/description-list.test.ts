@@ -165,7 +165,8 @@ describe('ui-description-list', () => {
       const el = div.querySelector('ui-description-list')!;
       await el.updateComplete;
       const [dt, dd] = [...el.children];
-      expect(box(dt!).right).toBe(box(el).right);
+      // Firefox lays boxes out on sub-pixel positions (413.99998 for 414).
+      expect(box(dt!).right).toBeCloseTo(box(el).right, 1);
       expect(box(dd!).right).toBeLessThan(box(dt!).left);
     });
   });
