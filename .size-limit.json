@@ -120,6 +120,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-button-group (incremental, simple)",
+    "path": "packages/components/dist/button-group/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-calendar (incremental, medium)",
     "path": "packages/components/dist/calendar/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

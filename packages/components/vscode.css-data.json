@@ -83,6 +83,11 @@
       "values": []
     },
     {
+      "name": "--ui-button-group-radius",
+      "description": "Outer corner radius of the group. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
       "name": "--ui-button-radius",
       "description": "Corner radius. Defaults to `--ui-radius-control`.",
       "values": []
@@ -791,6 +796,10 @@
     {
       "name": "::part(icon)",
       "description": "Wrapper around the fallback icon."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The box around the buttons (role `group`, or `toolbar` with `roving`)."
     },
     {
       "name": "::part(control)",

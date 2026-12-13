@@ -6,6 +6,7 @@ import type { UiAvatar as UiAvatarElement } from '@heliumui/ui/avatar';
 import type { UiAvatarGroup as UiAvatarGroupElement } from '@heliumui/ui/avatar-group';
 import type { UiBadge as UiBadgeElement } from '@heliumui/ui/badge';
 import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
+import type { UiButtonGroup as UiButtonGroupElement } from '@heliumui/ui/button-group';
 import type { UiCalendar as UiCalendarElement, CalendarChangeDetail } from '@heliumui/ui/calendar';
 import type { UiCard as UiCardElement } from '@heliumui/ui/card';
 import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
@@ -156,6 +157,8 @@ declare module 'vue' {
       'variant' | 'size' | 'disabled' | 'loading' | 'type' | 'name' | 'value' | 'href' | 'target',
       {}
     >;
+    /** Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key focus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native buttons; the group fires no events. */
+    'ui-button-group': UiElementType<UiButtonGroupElement, 'label' | 'orientation' | 'roving', {}>;
     /** A month grid for picking one day, with previous and next month buttons. Dates are ISO 8601 strings; month and weekday names, digits and the first day of the week follow the locale. For a form field with typed entry, use `ui-date-picker`. */
     'ui-calendar': UiElementType<
       UiCalendarElement,

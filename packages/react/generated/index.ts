@@ -5,6 +5,7 @@ export { Avatar } from './avatar.js';
 export { AvatarGroup } from './avatar-group.js';
 export { Badge } from './badge.js';
 export { Button } from './button.js';
+export { ButtonGroup } from './button-group.js';
 export { Calendar } from './calendar.js';
 export { Card } from './card.js';
 export { Checkbox } from './checkbox.js';

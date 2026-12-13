@@ -194,6 +194,35 @@
       "references": []
     },
     {
+      "name": "ui-button-group",
+      "description": "Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key\nfocus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native\nbuttons; the group fires no events.\n---\n\n\n### **Slots:**\n - _default_ - The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.\n\n### **CSS Properties:**\n - **--ui-button-group-radius** - Outer corner radius of the group. Defaults to `--ui-radius-control`. _(default: undefined)_\n\n### **CSS Parts:**\n - **body** - The box around the buttons (role `group`, or `toolbar` with `roving`).",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Accessible name of the group, for example \"Text formatting\". Not shown.",
+          "values": []
+        },
+        {
+          "name": "orientation",
+          "description": "Attach the buttons in a row (`horizontal`) or a column (`vertical`).",
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "roving",
+          "description": "Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).\nThe group then has the `toolbar` role.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-button",
       "description": "Triggers an action, submits or resets a form, or navigates when `href` is set.\n---\n\n\n### **Slots:**\n - _default_ - The button label.\n- **prefix** - Content before the label, usually an icon.\n- **suffix** - Content after the label, for example an icon or a count.\n\n### **CSS Properties:**\n - **--ui-button-radius** - Corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-button-height** - Minimum block size. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-button-padding-inline** - Inline padding. Defaults to the size's `--ui-space-inline-*`. _(default: undefined)_\n- **--ui-button-gap** - Space between prefix, label and suffix. Defaults to `--ui-space-2`. _(default: undefined)_\n- **--ui-button-primary-bg** - Primary background. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n- **--ui-button-primary-fg** - Primary text colour. Defaults to `--ui-color-action-primary-fg`. _(default: undefined)_\n- **--ui-button-danger-bg** - Danger background. Defaults to `--ui-color-action-danger-bg`. _(default: undefined)_\n- **--ui-button-danger-fg** - Danger text colour. Defaults to `--ui-color-action-danger-fg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<button>`, or `<a>` when `href` is set.\n- **label** - Wrapper around the default slot.\n- **prefix** - Wrapper around the prefix slot. Not rendered when the slot is empty.\n- **suffix** - Wrapper around the suffix slot. Not rendered when the slot is empty.",
       "attributes": [
@@ -367,10 +396,10 @@
           "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
           "values": [
             {
-              "name": "vertical"
+              "name": "horizontal"
             },
             {
-              "name": "horizontal"
+              "name": "vertical"
             }
           ]
         },
@@ -751,10 +780,10 @@
           "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
           "values": [
             {
-              "name": "vertical"
+              "name": "horizontal"
             },
             {
-              "name": "horizontal"
+              "name": "vertical"
             }
           ]
         }
@@ -834,10 +863,10 @@
           "description": "Direction of the line. A vertical divider stretches to the height of its row.",
           "values": [
             {
-              "name": "vertical"
+              "name": "horizontal"
             },
             {
-              "name": "horizontal"
+              "name": "vertical"
             }
           ]
         },
@@ -1539,10 +1568,10 @@
           "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
           "values": [
             {
-              "name": "vertical"
+              "name": "horizontal"
             },
             {
-              "name": "horizontal"
+              "name": "vertical"
             }
           ]
         },
@@ -2065,10 +2094,10 @@
           "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
           "values": [
             {
-              "name": "vertical"
+              "name": "horizontal"
             },
             {
-              "name": "horizontal"
+              "name": "vertical"
             }
           ]
         }

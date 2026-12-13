@@ -5,6 +5,7 @@ import type { alertKeyboard, UiAlert } from '../dist/alert/alert.js';
 import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
 import type { initialsOf, UiAvatar } from '../dist/avatar/avatar.js';
 import type { UiBadge } from '../dist/badge/badge.js';
+import type { buttonGroupKeyboard, UiButtonGroup } from '../dist/button-group/button-group.js';
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
 import type {
   calendarKeyboard,
@@ -335,6 +336,31 @@ export type UiBadgeSolidJsProps = {
   'prop:dot'?: UiBadge['dot'] | undefined;
   /** What screen readers hear instead of the visual content, for example "3 unread messages". */
   'prop:label'?: UiBadge['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiButtonGroupProps = {
+  /** Accessible name of the group, for example "Text formatting". Not shown. */
+  label?: UiButtonGroup['label'] | undefined;
+  /** Attach the buttons in a row (`horizontal`) or a column (`vertical`). */
+  orientation?: UiButtonGroup['orientation'] | undefined;
+  /** Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).
+The group then has the `toolbar` role. */
+  roving?: UiButtonGroup['roving'] | undefined;
+};
+
+export type UiButtonGroupSolidJsProps = {
+  /** Accessible name of the group, for example "Text formatting". Not shown. */
+  'prop:label'?: UiButtonGroup['label'] | undefined;
+  /** Attach the buttons in a row (`horizontal`) or a column (`vertical`). */
+  'prop:orientation'?: UiButtonGroup['orientation'] | undefined;
+  /** Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).
+The group then has the `toolbar` role. */
+  'prop:roving'?: UiButtonGroup['roving'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2820,6 +2846,41 @@ export type CustomElements = {
    * - `--ui-badge-radius`: Corner radius. Defaults to `--ui-radius-full`. (default: `undefined`)
    */
   'ui-badge': Partial<UiBadgeProps & BaseProps<UiBadge> & BaseEvents>;
+
+  /**
+   * Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key
+   * focus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native
+   * buttons; the group fires no events.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the group, for example "Text formatting". Not shown.
+   * - `orientation`: Attach the buttons in a row (`horizontal`) or a column (`vertical`).
+   * - `roving`: Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).
+   * The group then has the `toolbar` role.
+   * - `buttons`: The buttons: the group's element children, hidden ones left out. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-button-group-radius`: Outer corner radius of the group. Defaults to `--ui-radius-control`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The box around the buttons (role `group`, or `toolbar` with `roving`).
+   */
+  'ui-button-group': Partial<UiButtonGroupProps & BaseProps<UiButtonGroup> & BaseEvents>;
 
   /**
    * Triggers an action, submits or resets a form, or navigates when `href` is set.
@@ -5719,6 +5780,43 @@ export type CustomElementsSolidJs = {
   'ui-badge': Partial<UiBadgeProps & UiBadgeSolidJsProps & BaseProps<UiBadge> & BaseEvents>;
 
   /**
+   * Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key
+   * focus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native
+   * buttons; the group fires no events.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the group, for example "Text formatting". Not shown.
+   * - `orientation`: Attach the buttons in a row (`horizontal`) or a column (`vertical`).
+   * - `roving`: Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).
+   * The group then has the `toolbar` role.
+   * - `buttons`: The buttons: the group's element children, hidden ones left out. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-button-group-radius`: Outer corner radius of the group. Defaults to `--ui-radius-control`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The box around the buttons (role `group`, or `toolbar` with `roving`).
+   */
+  'ui-button-group': Partial<
+    UiButtonGroupProps & UiButtonGroupSolidJsProps & BaseProps<UiButtonGroup> & BaseEvents
+  >;
+
+  /**
    * Triggers an action, submits or resets a form, or navigates when `href` is set.
    *
    * ## Attributes & Properties
@@ -8502,6 +8600,8 @@ export type CustomCssProperties = {
   '--ui-badge-border-color'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-full`. */
   '--ui-badge-radius'?: string | undefined;
+  /** Outer corner radius of the group. Defaults to `--ui-radius-control`. */
+  '--ui-button-group-radius'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-control`. */
   '--ui-button-radius'?: string | undefined;
   /** Minimum block size. Defaults to the size's `--ui-control-height-*`. */

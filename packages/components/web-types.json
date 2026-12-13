@@ -377,6 +377,73 @@
           }
         },
         {
+          "name": "ui-button-group",
+          "description": "Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key\nfocus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native\nbuttons; the group fires no events.\n\n---\n\n\n### **Slots:**\n - _default_ - The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.\n\n### **CSS Properties:**\n - **--ui-button-group-radius** - Outer corner radius of the group. Defaults to `--ui-radius-control`. _(default: undefined)_\n\n### **CSS Parts:**\n - **body** - The box around the buttons (role `group`, or `toolbar` with `roving`).",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Accessible name of the group, for example \"Text formatting\". Not shown.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "orientation",
+              "description": "Attach the buttons in a row (`horizontal`) or a column (`vertical`).",
+              "value": {
+                "type": "'horizontal' | 'vertical'",
+                "default": "'horizontal'"
+              }
+            },
+            {
+              "name": "roving",
+              "description": "Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).\nThe group then has the `toolbar` role.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Accessible name of the group, for example \"Text formatting\". Not shown.",
+                "type": "string"
+              },
+              {
+                "name": "orientation",
+                "description": "Attach the buttons in a row (`horizontal`) or a column (`vertical`).",
+                "type": "'horizontal' | 'vertical'"
+              },
+              {
+                "name": "roving",
+                "description": "Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).\nThe group then has the `toolbar` role.",
+                "type": "boolean"
+              },
+              {
+                "name": "buttons",
+                "description": "The buttons: the group's element children, hidden ones left out.",
+                "type": "HTMLElement[]"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiButtonGroup",
+            "module": "@heliumui/ui/button-group"
+          }
+        },
+        {
           "name": "ui-button",
           "description": "Triggers an action, submits or resets a form, or navigates when `href` is set.\n\n---\n\n\n### **Slots:**\n - _default_ - The button label.\n- **prefix** - Content before the label, usually an icon.\n- **suffix** - Content after the label, for example an icon or a count.\n\n### **CSS Properties:**\n - **--ui-button-radius** - Corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-button-height** - Minimum block size. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-button-padding-inline** - Inline padding. Defaults to the size's `--ui-space-inline-*`. _(default: undefined)_\n- **--ui-button-gap** - Space between prefix, label and suffix. Defaults to `--ui-space-2`. _(default: undefined)_\n- **--ui-button-primary-bg** - Primary background. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n- **--ui-button-primary-fg** - Primary text colour. Defaults to `--ui-color-action-primary-fg`. _(default: undefined)_\n- **--ui-button-danger-bg** - Danger background. Defaults to `--ui-color-action-danger-bg`. _(default: undefined)_\n- **--ui-button-danger-fg** - Danger text colour. Defaults to `--ui-color-action-danger-fg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<button>`, or `<a>` when `href` is set.\n- **label** - Wrapper around the default slot.\n- **prefix** - Wrapper around the prefix slot. Not rendered when the slot is empty.\n- **suffix** - Wrapper around the suffix slot. Not rendered when the slot is empty.",
           "doc-url": "",
@@ -725,7 +792,7 @@
               "name": "orientation",
               "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
               "value": {
-                "type": "'vertical' | 'horizontal'",
+                "type": "'horizontal' | 'vertical'",
                 "default": "'vertical'"
               }
             },
@@ -809,7 +876,7 @@
               {
                 "name": "orientation",
                 "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
-                "type": "'vertical' | 'horizontal'"
+                "type": "'horizontal' | 'vertical'"
               },
               {
                 "name": "checkboxes",
@@ -1464,7 +1531,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@412: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@412: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -2084,7 +2151,7 @@
               "name": "orientation",
               "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
               "value": {
-                "type": "'vertical' | 'horizontal'",
+                "type": "'horizontal' | 'vertical'",
                 "default": "'horizontal'"
               }
             }
@@ -2101,7 +2168,7 @@
               {
                 "name": "orientation",
                 "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
-                "type": "'vertical' | 'horizontal'"
+                "type": "'horizontal' | 'vertical'"
               }
             ],
             "events": []
@@ -2324,7 +2391,7 @@
               "name": "orientation",
               "description": "Direction of the line. A vertical divider stretches to the height of its row.",
               "value": {
-                "type": "'vertical' | 'horizontal'",
+                "type": "'horizontal' | 'vertical'",
                 "default": "'horizontal'"
               }
             },
@@ -2348,7 +2415,7 @@
               {
                 "name": "orientation",
                 "description": "Direction of the line. A vertical divider stretches to the height of its row.",
-                "type": "'vertical' | 'horizontal'"
+                "type": "'horizontal' | 'vertical'"
               },
               {
                 "name": "label",
@@ -4237,7 +4304,7 @@
               "name": "orientation",
               "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
               "value": {
-                "type": "'vertical' | 'horizontal'",
+                "type": "'horizontal' | 'vertical'",
                 "default": "'vertical'"
               }
             },
@@ -4323,7 +4390,7 @@
               {
                 "name": "orientation",
                 "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
-                "type": "'vertical' | 'horizontal'"
+                "type": "'horizontal' | 'vertical'"
               },
               {
                 "name": "radios",
@@ -5545,7 +5612,7 @@
               "name": "orientation",
               "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
               "value": {
-                "type": "'vertical' | 'horizontal'",
+                "type": "'horizontal' | 'vertical'",
                 "default": "'horizontal'"
               }
             }
@@ -5591,7 +5658,7 @@
               {
                 "name": "orientation",
                 "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
-                "type": "'vertical' | 'horizontal'"
+                "type": "'horizontal' | 'vertical'"
               },
               {
                 "name": "tabs",
@@ -6440,6 +6507,10 @@
           "description": "Corner radius. Defaults to `--ui-radius-full`."
         },
         {
+          "name": "--ui-button-group-radius",
+          "description": "Outer corner radius of the group. Defaults to `--ui-radius-control`."
+        },
+        {
           "name": "--ui-button-radius",
           "description": "Corner radius. Defaults to `--ui-radius-control`."
         },
@@ -7012,6 +7083,10 @@
         {
           "name": "part(icon)",
           "description": "Wrapper around the fallback icon."
+        },
+        {
+          "name": "part(body)",
+          "description": "The box around the buttons (role `group`, or `toolbar` with `roving`)."
         },
         {
           "name": "part(control)",

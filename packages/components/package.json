@@ -66,6 +66,14 @@
       "types": "./dist/button/button.d.ts",
       "default": "./dist/button/button.js"
     },
+    "./button-group": {
+      "types": "./dist/button-group/define.d.ts",
+      "default": "./dist/button-group/define.js"
+    },
+    "./button-group/class": {
+      "types": "./dist/button-group/button-group.d.ts",
+      "default": "./dist/button-group/button-group.js"
+    },
     "./calendar": {
       "types": "./dist/calendar/define.d.ts",
       "default": "./dist/calendar/define.js"

@@ -7,6 +7,7 @@ import type { UiAvatar } from '../dist/avatar/avatar.js';
 import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { UiButton } from '../dist/button/button.js';
+import type { UiButtonGroup } from '../dist/button-group/button-group.js';
 import type { UiCalendar } from '../dist/calendar/calendar.js';
 import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
@@ -129,6 +130,15 @@ declare module 'svelte/elements' {
       href?: UiButton['href'] | null;
       /** Where to open `href`. `_blank` adds `rel="noopener noreferrer"`. */
       target?: UiButton['target'] | null;
+    };
+    'ui-button-group': HTMLAttributes<UiButtonGroup> & {
+      /** Accessible name of the group, for example "Text formatting". Not shown. */
+      label?: UiButtonGroup['label'] | null;
+      /** Attach the buttons in a row (`horizontal`) or a column (`vertical`). */
+      orientation?: UiButtonGroup['orientation'] | null;
+      /** Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).
+      The group then has the `toolbar` role. */
+      roving?: UiButtonGroup['roving'] | null;
     };
     'ui-calendar': HTMLAttributes<UiCalendar> & {
       /** The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event. */

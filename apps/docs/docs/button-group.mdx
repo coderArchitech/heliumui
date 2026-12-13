@@ -1,0 +1,79 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/button-group/button-group.stories';
+
+<Meta of={Stories} />
+
+# Button group <StatusBadge tag="ui-button-group" /> <SizeBadge tag="ui-button-group" />
+
+Attaches related buttons into one unit, with an optional single tab stop.
+
+## Overview
+
+Use `ui-button-group` for actions that belong together: a pager, a set of editor actions, view switches that act at once.
+
+```html
+<ui-button-group label="Calendar range">
+  <ui-button>Day</ui-button>
+  <ui-button>Week</ui-button>
+  <ui-button>Month</ui-button>
+</ui-button-group>
+```
+
+- Only the outer corners are rounded; neighbouring borders overlap. Set `--ui-button-group-radius` for the outer corners.
+- `orientation="vertical"` stacks the buttons at one width.
+- `roving` makes the group one tab stop with arrow-key focus (a toolbar). Put only buttons in a roving group.
+- The group fires no events: listen to the buttons' `click`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Variants} />
+
+<Canvas of={Stories.Vertical} />
+
+<Canvas of={Stories.IconButtons} />
+
+<Canvas of={Stories.WithMenu} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.KeyboardInteraction} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-button-group" />
+
+## API
+
+<ApiTables tag="ui-button-group" />
+
+## Accessibility
+
+- **Role:** `group`, or `toolbar` with `roving`. Name it with `label` ("Text style", "Pages").
+- **Buttons:** each keeps its own role and name; icon-only buttons need their own `label`.
+- **Keyboard:** <KeyboardTable tag="ui-button-group" /> Without `roving`, every button is a Tab stop and the arrow keys
+  are left to the page.
+- **Forced colours:** the buttons draw their own system-colour borders.
+
+## Do and don't
+
+- **Do** group buttons that act on the same thing.
+- **Do** use `roving` for toolbars of many small buttons, so keyboard users tab past them in one step.
+- **Don't** use a button group for a choice that is submitted or remembered; use `ui-segmented-control`.
+- **Don't** mix sizes in one group.
+
+## Related components
+
+- `ui-segmented-control`: a single choice, form-associated.
+- `ui-split-button`: a primary action with a menu of related actions.
+- `ui-stack`: spacing for buttons that are not attached.
+
+## Changelog
+
+Added in 0.1.0 (experimental): attached buttons, horizontal and vertical, optional roving focus.

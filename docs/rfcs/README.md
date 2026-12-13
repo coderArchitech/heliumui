@@ -65,3 +65,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0043](0043-ui-stat.md) | `ui-stat` | accepted |
 | [RFC-0044](0044-ui-empty-state.md) | `ui-empty-state` | accepted |
 | [RFC-0045](0045-ui-skeleton.md) | `ui-skeleton` | accepted |
+| [RFC-0046](0046-ui-button-group.md) | `ui-button-group` | accepted |

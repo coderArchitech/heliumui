@@ -5,6 +5,7 @@ import { UiAvatarComponent } from './avatar';
 import { UiAvatarGroupComponent } from './avatar-group';
 import { UiBadgeComponent } from './badge';
 import { UiButtonComponent } from './button';
+import { UiButtonGroupComponent } from './button-group';
 import { UiCalendarComponent } from './calendar';
 import { UiCardComponent } from './card';
 import { UiCheckboxComponent } from './checkbox';
@@ -69,6 +70,7 @@ export { UiAvatarComponent } from './avatar';
 export { UiAvatarGroupComponent } from './avatar-group';
 export { UiBadgeComponent } from './badge';
 export { UiButtonComponent } from './button';
+export { UiButtonGroupComponent } from './button-group';
 export { UiCalendarComponent } from './calendar';
 export { UiCardComponent } from './card';
 export { UiCheckboxComponent } from './checkbox';
@@ -135,6 +137,7 @@ export const UI_COMPONENTS = [
   UiAvatarGroupComponent,
   UiBadgeComponent,
   UiButtonComponent,
+  UiButtonGroupComponent,
   UiCalendarComponent,
   UiCardComponent,
   UiCheckboxComponent,

@@ -26,7 +26,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
 | Phase 1 – P0 components | 32 | 31 |
-| Phase 2 – P1 components and data grid | 39 | 23 |
+| Phase 2 – P1 components and data grid | 39 | 24 |
 | Release – v1.0 GA | 14 | 3 |
 
 ---
@@ -223,7 +223,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | --- | --- | --- | --- | --- | --- |
 | P2-19 | `ui-grid` | §8 | P0-45 | TODO | |
 | P2-20 | `ui-app-shell` | §8 | P0-45 | TODO | |
-| P2-21 | `ui-button-group` | §8 | P1-14 | TODO | |
+| P2-21 | `ui-button-group` | §8 | P1-14 | DONE | RFC-0046 (accepted pending PR merge). `packages/components/src/button-group/`: a `role="group"` wrapper in the shadow root named by `label` (`aria-label`, no ID reference) around the app's own buttons (`ui-button`, `ui-icon-button`, native, or a `ui-menu` around a trigger). Attached look through inherited custom properties only: a four-corner `--ui-button-radius`/`--ui-icon-button-radius` per position (physical corner order mirrored with `:dir(rtl)`, as the overlay insets), borders overlap by one width, filled variants keep a hairline gap, the hovered/focused child is raised; `--ui-button-group-radius`. `orientation` horizontal/vertical. `roving` creates a `RovingTabindexController` (role `toolbar` + `aria-orientation`, `buttonGroupKeyboard`), removed again when turned off. No events of its own. `simple`. Chromium: 22 unit tests (100% lines), 8 stories pass axe in light/dark/high-contrast (final states reviewed). Left for people: design and accessibility sign-off, NVDA/VoiceOver pass, Firefox/WebKit runs (not installed here) |
 | P2-22 | `ui-split-button` | §11 | P1-23 | TODO | |
 | P2-23 | `ui-segmented-control` | §10 | P1-14 | TODO | |
 | P2-24 | `ui-avatar` and `ui-avatar-group` | §8 | P0-45 | DONE | RFC-0041 (accepted pending PR merge). `packages/components/src/avatar/` and `avatar-group/` (own entries, both `simple`). `ui-avatar`: image (`src`, `alt=""`), else initials (`initials`, else `initialsOf(label)`; `initials=""` skips them), else the `icon` slot, else an inline person glyph; a load error falls back and a new `src` retries. One `role="img"` named by `label` on a shadow wrapper; decorative (`aria-hidden`) without `label`. `size` 24/32/48 px (`--ui-space-6/8/12`), `shape` circle/square, `selection` colours. `ui-avatar-group`: `role="group"` named by `label` around the slotted avatars (never renders `<ui-avatar>`); `size` sets `--ui-avatar-size`; overlap a quarter of the size with a surface-coloured ring; `max` hides the rest through a per-instance constructed stylesheet (no light-DOM changes; `!important`, recorded in TDD §9) and shows `+N` (`count` part, LTR-isolated). No events, no translation keys. Chromium: 47 unit tests, 12 stories pass axe in light, dark and high contrast, final states reviewed. Left for people: design sign-off (sizes, colours, overlap), accessibility sign-off (a `count-label` for "+N"; RFC open questions), NVDA/VoiceOver pass, Firefox/WebKit runs (not installed here), visual baselines |

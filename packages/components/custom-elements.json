@@ -475,7 +475,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@248: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@248: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@248: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@249: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@249: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@249: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             }
           ],
@@ -1015,6 +1015,231 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/button-group/button-group.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "buttonGroupKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'With roving: move focus into the group (to the last focused button), then out', }, { keys: ['ArrowRight'], action: 'With roving, horizontal: focus the next button (previous in RTL); wraps', }, { keys: ['ArrowLeft'], action: 'With roving, horizontal: focus the previous button (next in RTL); wraps', }, { keys: ['ArrowDown'], action: 'With roving, vertical: focus the next button; wraps' }, { keys: ['ArrowUp'], action: 'With roving, vertical: focus the previous button; wraps' }, { keys: ['Home'], action: 'With roving: focus the first button' }, { keys: ['End'], action: 'With roving: focus the last button' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support with `roving` (APG toolbar pattern): one tab stop, arrows move focus between\nthe buttons. ArrowLeft and ArrowRight swap in right-to-left text. Disabled buttons are\nskipped. Without `roving`, every button is its own tab stop and no keys are added."
+        },
+        {
+          "kind": "class",
+          "description": "Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key\nfocus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native\nbuttons; the group fires no events.",
+          "name": "UiButtonGroup",
+          "cssProperties": [
+            {
+              "description": "Outer corner radius of the group. Defaults to `--ui-radius-control`.",
+              "name": "--ui-button-group-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The box around the buttons (role `group`, or `toolbar` with `roving`).",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the group, for example \"Text formatting\". Not shown.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonGroupOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Attach the buttons in a row (`horizontal`) or a column (`vertical`).",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "roving",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).\nThe group then has the `toolbar` role.",
+              "attribute": "roving",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "RovingTabindexOptions"
+              },
+              "readonly": true,
+              "default": "{ items: () => this.buttons }"
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "type": {
+                "text": "RovingTabindexController | undefined"
+              },
+              "description": "Created when `roving` is first set.",
+              "parsedType": {
+                "text": "{ #private: any, active?: HTMLElement, setActive: {  }, sync: {  }, handleKeydown: {  }, hostConnected: {  }, hostUpdated: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "buttons",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "description": "The buttons: the group's element children, hidden ones left out.",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the group, for example \"Text formatting\". Not shown.",
+              "fieldName": "label"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "ButtonGroupOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Attach the buttons in a row (`horizontal`) or a column (`vertical`).",
+              "fieldName": "orientation",
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "name": "roving",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).\nThe group then has the `toolbar` role.",
+              "fieldName": "roving"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-button-group",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: inline-flex",
+          "keyboardMap": {
+            "name": "buttonGroupKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "With roving: move focus into the group (to the last focused button), then out"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "With roving, horizontal: focus the next button (previous in RTL); wraps"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "With roving, horizontal: focus the previous button (next in RTL); wraps"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "With roving, vertical: focus the next button; wraps"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "With roving, vertical: focus the previous button; wraps"
+              },
+              {
+                "keys": ["Home"],
+                "action": "With roving: focus the first button"
+              },
+              {
+                "keys": ["End"],
+                "action": "With roving: focus the last button"
+              }
+            ],
+            "module": "src/button-group/button-group.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "buttonGroupKeyboard",
+          "declaration": {
+            "name": "buttonGroupKeyboard",
+            "module": "src/button-group/button-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiButtonGroup",
+          "declaration": {
+            "name": "UiButtonGroup",
+            "module": "src/button-group/button-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/button-group/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/button-group/button-group.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-button-group",
+          "declaration": {
+            "name": "UiButtonGroup",
+            "module": "src/button-group/button-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/button/button.ts",
       "declarations": [
         {
@@ -1490,7 +1715,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@955: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@989: string } } & HTMLElement"
               }
             },
             {
@@ -2350,7 +2575,7 @@
               "attribute": "orientation",
               "reflects": true,
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             },
             {
@@ -2737,7 +2962,7 @@
               "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
               "fieldName": "orientation",
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             },
             {
@@ -3790,7 +4015,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@412: {  }, __@dispose@1216: {  } } | undefined"
               }
             },
             {
@@ -5162,7 +5387,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@412: {  }, __@dispose@1216: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -6394,7 +6619,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@412: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@412: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -6647,7 +6872,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@412: {  }, __@dispose@1216: {  } } | undefined"
               }
             },
             {
@@ -6742,7 +6967,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@248: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@248: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@248: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@249: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@249: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@249: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -11522,7 +11747,7 @@
               "attribute": "orientation",
               "reflects": true,
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             }
           ],
@@ -11536,7 +11761,7 @@
               "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
               "fieldName": "orientation",
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             }
           ],
@@ -12296,7 +12521,7 @@
               "attribute": "orientation",
               "reflects": true,
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             },
             {
@@ -12328,7 +12553,7 @@
               "description": "Direction of the line. A vertical divider stretches to the height of its row.",
               "fieldName": "orientation",
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             },
             {
@@ -16827,7 +17052,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@412: {  }, __@dispose@1216: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -19578,7 +19803,7 @@
               "attribute": "orientation",
               "reflects": true,
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             },
             {
@@ -19941,7 +20166,7 @@
               "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
               "fieldName": "orientation",
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             },
             {
@@ -23310,7 +23535,7 @@
               "attribute": "orientation",
               "reflects": true,
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             },
             {
@@ -23536,7 +23761,7 @@
               "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
               "fieldName": "orientation",
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             }
           ],
@@ -25153,7 +25378,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@412: {  }, __@dispose@1216: {  } } | undefined"
               }
             },
             {
