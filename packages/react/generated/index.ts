@@ -37,6 +37,7 @@ export { Progress } from './progress.js';
 export { Radio } from './radio.js';
 export { RadioGroup } from './radio-group.js';
 export { Select } from './select.js';
+export { Skeleton } from './skeleton.js';
 export { Spinner } from './spinner.js';
 export { Stack } from './stack.js';
 export { Stat } from './stat.js';

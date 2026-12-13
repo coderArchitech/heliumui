@@ -39,6 +39,7 @@ import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio } from '../dist/radio-group/radio.js';
 import type { UiRadioGroup } from '../dist/radio-group/radio-group.js';
 import type { UiSelect } from '../dist/select/select.js';
+import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiStat } from '../dist/stat/stat.js';
@@ -720,6 +721,12 @@ declare module 'svelte/elements' {
       'onui-open'?: (event: Event & { currentTarget: UiSelect }) => void;
       /** The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
       'onui-close'?: (event: Event & { currentTarget: UiSelect }) => void;
+    };
+    'ui-skeleton': HTMLAttributes<UiSkeleton> & {
+      /** Shape: lines of `text`, a `block` or a `circle`. */
+      variant?: UiSkeleton['variant'] | null;
+      /** Number of text lines; the last of several is shorter. Only for `text`. */
+      lines?: UiSkeleton['lines'] | null;
     };
     'ui-spinner': HTMLAttributes<UiSpinner> & {
       /** Spinner size. */

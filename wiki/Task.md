@@ -26,7 +26,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
 | Phase 1 – P0 components | 32 | 31 |
-| Phase 2 – P1 components and data grid | 39 | 22 |
+| Phase 2 – P1 components and data grid | 39 | 23 |
 | Release – v1.0 GA | 14 | 3 |
 
 ---
@@ -233,7 +233,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | P2-28 | `ui-list` (selectable, virtualisable) | §19 | P1-31 | TODO | |
 | P2-29 | `ui-tree` (APG tree keyboard, lazy children) | §12 | P1-14 | TODO | |
 | P2-30 | Formatters: `ui-format-date`, `ui-format-number`, `ui-relative-time` | §17 | P0-31 | TODO | |
-| P2-31 | `ui-skeleton` | §8 | P0-45 | TODO | |
+| P2-31 | `ui-skeleton` | §8 | P0-45 | DONE | RFC-0045 (accepted pending PR merge). `packages/components/src/skeleton/`: `variant` `text` (default; `lines` lines sized from the surrounding font with `1lh`, last of several 60%), `block` (sized with CSS, default `--ui-space-16` tall) or `circle` (`--ui-skeleton-size`). Opacity pulse from motion tokens, removed under `prefers-reduced-motion`; `GrayText` in forced colours. Content `aria-hidden`, no role (the app sets `aria-busy` on the region; no translation key). Chromium: 11 unit tests (reduced motion checked through the adopted stylesheet, engine-neutral), 7 stories pass axe in light, dark and high contrast, final states reviewed. Left for people: design sign-off (colour, radii, timing), accessibility sign-off, NVDA/VoiceOver pass, Firefox/WebKit runs (not installed here), visual baselines (pulse needs reduced-motion emulation) |
 | P2-32 | `ui-drawer` (modal and non-modal) | §11 | P0-30 | TODO | |
 | P2-33 | `ui-breadcrumbs` | §8 | P0-45 | TODO | |
 | P2-34 | `ui-side-nav` | §8 | P0-45 | TODO | |

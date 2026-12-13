@@ -1490,7 +1490,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@952: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@955: string } } & HTMLElement"
               }
             },
             {
@@ -3781,7 +3781,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1178: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1181: {  } } | undefined"
               }
             },
             {
@@ -5153,7 +5153,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1178: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1181: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -6638,7 +6638,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1178: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1181: {  } } | undefined"
               }
             },
             {
@@ -16818,7 +16818,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1178: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1181: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -21284,6 +21284,127 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/skeleton/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/skeleton/skeleton.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-skeleton",
+          "declaration": {
+            "name": "UiSkeleton",
+            "module": "src/skeleton/skeleton.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/skeleton/skeleton.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A placeholder in the shape of content that is still loading: lines of text, a block (an\nimage, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under\n`prefers-reduced-motion`.\n\nSkeletons are hidden from screen readers. Mark the region that is loading with\n`aria-busy=\"true\"` and give it a visually hidden \"Loading\" text, or announce when it is\nready, so screen-reader users know what is happening.\n\nSize a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`;\ntext lines follow the surrounding font.",
+          "name": "UiSkeleton",
+          "cssProperties": [
+            {
+              "description": "Colour of the placeholder. Defaults to `--ui-color-border-subtle`.",
+              "name": "--ui-skeleton-color"
+            },
+            {
+              "description": "Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks).",
+              "name": "--ui-skeleton-radius"
+            },
+            {
+              "description": "Diameter of a circle. Defaults to `--ui-space-8`.",
+              "name": "--ui-skeleton-size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "SkeletonVariant"
+              },
+              "default": "'text'",
+              "description": "Shape: lines of `text`, a `block` or a `circle`.",
+              "attribute": "variant",
+              "reflects": true,
+              "parsedType": {
+                "text": "'circle' | 'text' | 'block'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "lines",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Number of text lines; the last of several is shorter. Only for `text`.",
+              "attribute": "lines",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "SkeletonVariant"
+              },
+              "default": "'text'",
+              "description": "Shape: lines of `text`, a `block` or a `circle`.",
+              "fieldName": "variant",
+              "parsedType": {
+                "text": "'circle' | 'text' | 'block'"
+              }
+            },
+            {
+              "name": "lines",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Number of text lines; the last of several is shorter. Only for `text`.",
+              "fieldName": "lines"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-skeleton",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: block; min-block-size: 1lh"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiSkeleton",
+          "declaration": {
+            "name": "UiSkeleton",
+            "module": "src/skeleton/skeleton.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/spinner/define.ts",
       "declarations": [],
       "exports": [
@@ -25023,7 +25144,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1178: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1181: {  } } | undefined"
               }
             },
             {

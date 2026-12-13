@@ -583,6 +583,21 @@
       "values": []
     },
     {
+      "name": "--ui-skeleton-color",
+      "description": "Colour of the placeholder. Defaults to `--ui-color-border-subtle`.",
+      "values": []
+    },
+    {
+      "name": "--ui-skeleton-radius",
+      "description": "Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks).",
+      "values": []
+    },
+    {
+      "name": "--ui-skeleton-size",
+      "description": "Diameter of a circle. Defaults to `--ui-space-8`.",
+      "values": []
+    },
+    {
       "name": "--ui-spinner-color",
       "description": "Colour of the arc. Defaults to the text colour (`currentColor`).",
       "values": []

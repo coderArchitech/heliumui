@@ -377,6 +377,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-skeleton (incremental, simple)",
+    "path": "packages/components/dist/skeleton/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-spinner (incremental, simple)",
     "path": "packages/components/dist/spinner/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

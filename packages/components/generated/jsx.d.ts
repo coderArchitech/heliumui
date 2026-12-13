@@ -107,6 +107,7 @@ import type { UiRadio } from '../dist/radio-group/radio.js';
 import type { UiOptionGroup } from '../dist/select/option-group.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOption, UiOptionGroup, selectKeyboard, UiSelect } from '../dist/select/select.js';
+import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiStat } from '../dist/stat/stat.js';
@@ -2001,6 +2002,25 @@ focus or firing `ui-open`/`ui-close`. */
   'on:ui-open'?: ((e: Event) => void) | undefined;
   /** The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
   'on:ui-close'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSkeletonProps = {
+  /** Shape: lines of `text`, a `block` or a `circle`. */
+  variant?: UiSkeleton['variant'] | undefined;
+  /** Number of text lines; the last of several is shorter. Only for `text`. */
+  lines?: UiSkeleton['lines'] | undefined;
+};
+
+export type UiSkeletonSolidJsProps = {
+  /** Shape: lines of `text`, a `block` or a `circle`. */
+  'prop:variant'?: UiSkeleton['variant'] | undefined;
+  /** Number of text lines; the last of several is shorter. Only for `text`. */
+  'prop:lines'?: UiSkeleton['lines'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -4731,6 +4751,35 @@ export type CustomElements = {
    * - `user-invalid`: The value is invalid (for example required and empty) and the user has left the select or tried to submit.
    */
   'ui-select': Partial<UiSelectProps & BaseProps<UiSelect> & BaseEvents>;
+
+  /**
+   * A placeholder in the shape of content that is still loading: lines of text, a block (an
+   * image, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under
+   * `prefers-reduced-motion`.
+   *
+   * Skeletons are hidden from screen readers. Mark the region that is loading with
+   * `aria-busy="true"` and give it a visually hidden "Loading" text, or announce when it is
+   * ready, so screen-reader users know what is happening.
+   *
+   * Size a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`;
+   * text lines follow the surrounding font.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `variant`: Shape: lines of `text`, a `block` or a `circle`.
+   * - `lines`: Number of text lines; the last of several is shorter. Only for `text`.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-skeleton-color`: Colour of the placeholder. Defaults to `--ui-color-border-subtle`. (default: `undefined`)
+   * - `--ui-skeleton-radius`: Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). (default: `undefined`)
+   * - `--ui-skeleton-size`: Diameter of a circle. Defaults to `--ui-space-8`. (default: `undefined`)
+   */
+  'ui-skeleton': Partial<UiSkeletonProps & BaseProps<UiSkeleton> & BaseEvents>;
 
   /**
    * A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers
@@ -7641,6 +7690,37 @@ export type CustomElementsSolidJs = {
   'ui-select': Partial<UiSelectProps & UiSelectSolidJsProps & BaseProps<UiSelect> & BaseEvents>;
 
   /**
+   * A placeholder in the shape of content that is still loading: lines of text, a block (an
+   * image, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under
+   * `prefers-reduced-motion`.
+   *
+   * Skeletons are hidden from screen readers. Mark the region that is loading with
+   * `aria-busy="true"` and give it a visually hidden "Loading" text, or announce when it is
+   * ready, so screen-reader users know what is happening.
+   *
+   * Size a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`;
+   * text lines follow the surrounding font.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `variant`: Shape: lines of `text`, a `block` or a `circle`.
+   * - `lines`: Number of text lines; the last of several is shorter. Only for `text`.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-skeleton-color`: Colour of the placeholder. Defaults to `--ui-color-border-subtle`. (default: `undefined`)
+   * - `--ui-skeleton-radius`: Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). (default: `undefined`)
+   * - `--ui-skeleton-size`: Diameter of a circle. Defaults to `--ui-space-8`. (default: `undefined`)
+   */
+  'ui-skeleton': Partial<
+    UiSkeletonProps & UiSkeletonSolidJsProps & BaseProps<UiSkeleton> & BaseEvents
+  >;
+
+  /**
    * A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers
    * announce it as a busy progress bar named "Loading" (translated), or `label`.
    *
@@ -8604,6 +8684,12 @@ export type CustomCssProperties = {
   '--ui-select-border-color'?: string | undefined;
   /** Maximum block size of the list before it scrolls. Defaults to `20rem`. */
   '--ui-select-panel-max-height'?: string | undefined;
+  /** Colour of the placeholder. Defaults to `--ui-color-border-subtle`. */
+  '--ui-skeleton-color'?: string | undefined;
+  /** Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). */
+  '--ui-skeleton-radius'?: string | undefined;
+  /** Diameter of a circle. Defaults to `--ui-space-8`. */
+  '--ui-skeleton-size'?: string | undefined;
   /** Colour of the arc. Defaults to the text colour (`currentColor`). */
   '--ui-spinner-color'?: string | undefined;
   /** Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. */

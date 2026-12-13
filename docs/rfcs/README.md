@@ -64,3 +64,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0042](0042-ui-description-list.md) | `ui-description-list` | accepted |
 | [RFC-0043](0043-ui-stat.md) | `ui-stat` | accepted |
 | [RFC-0044](0044-ui-empty-state.md) | `ui-empty-state` | accepted |
+| [RFC-0045](0045-ui-skeleton.md) | `ui-skeleton` | accepted |

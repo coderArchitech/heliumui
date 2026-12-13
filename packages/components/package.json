@@ -282,6 +282,14 @@
       "types": "./dist/select/select.d.ts",
       "default": "./dist/select/select.js"
     },
+    "./skeleton": {
+      "types": "./dist/skeleton/define.d.ts",
+      "default": "./dist/skeleton/define.js"
+    },
+    "./skeleton/class": {
+      "types": "./dist/skeleton/skeleton.d.ts",
+      "default": "./dist/skeleton/skeleton.js"
+    },
     "./spinner": {
       "types": "./dist/spinner/define.d.ts",
       "default": "./dist/spinner/define.js"

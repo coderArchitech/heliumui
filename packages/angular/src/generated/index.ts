@@ -37,6 +37,7 @@ import { UiProgressComponent } from './progress';
 import { UiRadioComponent } from './radio';
 import { UiRadioGroupComponent } from './radio-group';
 import { UiSelectComponent } from './select';
+import { UiSkeletonComponent } from './skeleton';
 import { UiSpinnerComponent } from './spinner';
 import { UiStackComponent } from './stack';
 import { UiStatComponent } from './stat';
@@ -100,6 +101,7 @@ export { UiProgressComponent } from './progress';
 export { UiRadioComponent } from './radio';
 export { UiRadioGroupComponent } from './radio-group';
 export { UiSelectComponent } from './select';
+export { UiSkeletonComponent } from './skeleton';
 export { UiSpinnerComponent } from './spinner';
 export { UiStackComponent } from './stack';
 export { UiStatComponent } from './stat';
@@ -165,6 +167,7 @@ export const UI_COMPONENTS = [
   UiRadioComponent,
   UiRadioGroupComponent,
   UiSelectComponent,
+  UiSkeletonComponent,
   UiSpinnerComponent,
   UiStackComponent,
   UiStatComponent,

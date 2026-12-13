@@ -1,0 +1,77 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/skeleton/skeleton.stories';
+
+<Meta of={Stories} />
+
+# Skeleton <StatusBadge tag="ui-skeleton" /> <SizeBadge tag="ui-skeleton" />
+
+A placeholder in the shape of content that is still loading.
+
+## Overview
+
+Use `ui-skeleton` where content will appear, so the layout does not jump when it loads.
+
+```html
+<section aria-busy="true" aria-label="Members">
+  <span class="visually-hidden">Loading members</span>
+  <ui-skeleton variant="circle"></ui-skeleton>
+  <ui-skeleton lines="2"></ui-skeleton>
+</section>
+```
+
+- `variant="text"` (default) draws `lines` lines that follow the surrounding font; the last of several is shorter.
+- `variant="block"` is a rectangle for images, charts and cards; size it with `inline-size` and `block-size`.
+- `variant="circle"` is for avatars; size it with `--ui-skeleton-size`.
+- It pulses gently, and stays still under `prefers-reduced-motion`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Text} />
+
+<Canvas of={Stories.Block} />
+
+<Canvas of={Stories.Circle} />
+
+<Canvas of={Stories.LoadingRegion} />
+
+<Canvas of={Stories.Card} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-skeleton" />
+
+## API
+
+<ApiTables tag="ui-skeleton" />
+
+## Accessibility
+
+- **Hidden:** skeletons are hidden from screen readers; they carry no information.
+- **Loading state:** set `aria-busy="true"` on the region that is loading and add a visually hidden "Loading …" text, or use one `ui-spinner` with a `label`. Remove both when the content arrives, and announce it if the user is waiting for it.
+- **Keyboard:** <KeyboardTable tag="ui-skeleton" /> Not focusable.
+- **Motion:** only opacity animates, and not at all under `prefers-reduced-motion`.
+- **Forced colours:** shapes are drawn in `GrayText`.
+
+## Do and don't
+
+- **Do** match the shape and size of the content that will replace it.
+- **Do** replace skeletons within a few seconds, or show an error.
+- **Don't** use skeletons for actions in progress; use `loading` on `ui-button` or `ui-spinner`.
+- **Don't** make skeletons focusable or interactive.
+
+## Related components
+
+- `ui-spinner`: a wait with no known layout.
+- `ui-progress`: progress towards a known amount.
+- `ui-empty-state`: when loading finished and there is nothing to show.
+
+## Changelog
+
+Added in 0.1.0 (experimental): text, block and circle placeholders with a reduced-motion-aware pulse.

@@ -51,6 +51,7 @@ import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiRadio as UiRadioElement } from '@heliumui/ui/radio-group';
 import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-group';
 import type { UiSelect as UiSelectElement } from '@heliumui/ui/select';
+import type { UiSkeleton as UiSkeletonElement } from '@heliumui/ui/skeleton';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
 import type { UiStat as UiStatElement } from '@heliumui/ui/stat';
@@ -532,6 +533,8 @@ declare module 'vue' {
         'ui-open': Event & { currentTarget: UiSelectElement };
       }
     >;
+    /** A placeholder in the shape of content that is still loading: lines of text, a block (an image, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under `prefers-reduced-motion`. Skeletons are hidden from screen readers. Mark the region that is loading with `aria-busy="true"` and give it a visually hidden "Loading" text, or announce when it is ready, so screen-reader users know what is happening. Size a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`; text lines follow the surrounding font. */
+    'ui-skeleton': UiElementType<UiSkeletonElement, 'variant' | 'lines', {}>;
     /** A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers announce it as a busy progress bar named "Loading" (translated), or `label`. Use `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a button's own action. */
     'ui-spinner': UiElementType<UiSpinnerElement, 'size' | 'label', {}>;
     /** Lays out its children in a column or a row with a token gap, optional wrapping and alignment. It is a flex container with no semantics of its own. The same layout is available without JavaScript as CSS classes in `@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`, `ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and `ui-stack-justify-{start|center|end|between}`. */

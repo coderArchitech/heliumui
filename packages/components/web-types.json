@@ -4803,6 +4803,49 @@
           }
         },
         {
+          "name": "ui-skeleton",
+          "description": "A placeholder in the shape of content that is still loading: lines of text, a block (an\nimage, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under\n`prefers-reduced-motion`.\n\nSkeletons are hidden from screen readers. Mark the region that is loading with\n`aria-busy=\"true\"` and give it a visually hidden \"Loading\" text, or announce when it is\nready, so screen-reader users know what is happening.\n\nSize a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`;\ntext lines follow the surrounding font.\n\n---\n\n\n### **CSS Properties:**\n - **--ui-skeleton-color** - Colour of the placeholder. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-skeleton-radius** - Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). _(default: undefined)_\n- **--ui-skeleton-size** - Diameter of a circle. Defaults to `--ui-space-8`. _(default: undefined)_",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "variant",
+              "description": "Shape: lines of `text`, a `block` or a `circle`.",
+              "value": {
+                "type": "'circle' | 'text' | 'block'",
+                "default": "'text'"
+              }
+            },
+            {
+              "name": "lines",
+              "description": "Number of text lines; the last of several is shorter. Only for `text`.",
+              "value": {
+                "type": "number",
+                "default": "1"
+              }
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "variant",
+                "description": "Shape: lines of `text`, a `block` or a `circle`.",
+                "type": "'circle' | 'text' | 'block'"
+              },
+              {
+                "name": "lines",
+                "description": "Number of text lines; the last of several is shorter. Only for `text`.",
+                "type": "number"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiSkeleton",
+            "module": "@heliumui/ui/skeleton"
+          }
+        },
+        {
           "name": "ui-spinner",
           "description": "A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers\nannounce it as a busy progress bar named \"Loading\" (translated), or `label`.\n\nUse `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a\nbutton's own action.\n\n---\n\n\n### **CSS Properties:**\n - **--ui-spinner-color** - Colour of the arc. Defaults to the text colour (`currentColor`). _(default: undefined)_\n- **--ui-spinner-size** - Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. _(default: undefined)_",
           "doc-url": "",
@@ -6795,6 +6838,18 @@
         {
           "name": "--ui-select-panel-max-height",
           "description": "Maximum block size of the list before it scrolls. Defaults to `20rem`."
+        },
+        {
+          "name": "--ui-skeleton-color",
+          "description": "Colour of the placeholder. Defaults to `--ui-color-border-subtle`."
+        },
+        {
+          "name": "--ui-skeleton-radius",
+          "description": "Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks)."
+        },
+        {
+          "name": "--ui-skeleton-size",
+          "description": "Diameter of a circle. Defaults to `--ui-space-8`."
         },
         {
           "name": "--ui-spinner-color",
