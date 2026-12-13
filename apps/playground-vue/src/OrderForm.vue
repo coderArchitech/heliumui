@@ -1,10 +1,16 @@
 <script setup lang="ts">
 // Scenario `/scenarios/order-form` (e2e/README.md): `v-model` on the UiCombobox,
-// UiNumberInput, UiFileUpload and UiMultiSelect (an array) wrappers, a
+// UiNumberInput, UiFileUpload, UiMultiSelect (an array) and UiSegmentedControl wrappers, a
 // native submit whose FormData is shown as a query string, and a native reset mirrored into
 // the ref. Shared by the Vite and Nuxt builds.
 import { ref, version } from 'vue';
-import { UiCombobox, UiFileUpload, UiMultiSelect, UiNumberInput } from '@heliumui/vue';
+import {
+  UiCombobox,
+  UiFileUpload,
+  UiMultiSelect,
+  UiNumberInput,
+  UiSegmentedControl,
+} from '@heliumui/vue';
 // Elements without a wrapper are used natively; import them to define them.
 import '@heliumui/ui/button';
 
@@ -27,6 +33,7 @@ const show = (n: number) => (Number.isNaN(n) ? '' : String(n));
 const files = ref<File[]>([]);
 // `v-model` on UiMultiSelect is the `values` array.
 const tags = ref<string[]>([]);
+const delivery = ref('');
 const events = ref<string[]>([]);
 const result = ref('');
 const log = (event: string) => events.value.push(event);
@@ -37,6 +44,7 @@ function reset() {
   quantity.value = NaN;
   files.value = [];
   tags.value = [];
+  delivery.value = '';
   result.value = '';
 }
 
@@ -45,6 +53,7 @@ function fill() {
   quantity.value = 5;
   files.value = [new File(['%PDF-1.7'], 'order.pdf', { type: 'application/pdf' })];
   tags.value = ['gift', 'fragile'];
+  delivery.value = 'express';
 }
 
 function submit(event: Event) {
@@ -99,6 +108,17 @@ function submit(event: Event) {
       @input="log('input:tags')"
       @change="log('change:tags')"
     />
+    <UiSegmentedControl
+      v-model="delivery"
+      label="Delivery"
+      name="delivery"
+      @input="log('input:delivery')"
+      @change="log('change:delivery')"
+    >
+      <ui-segment label="Standard" value="standard"></ui-segment>
+      <ui-segment label="Express" value="express"></ui-segment>
+      <ui-segment label="Pickup" value="pickup"></ui-segment>
+    </UiSegmentedControl>
     <div class="actions">
       <ui-button type="submit" variant="primary">Submit</ui-button>
       <ui-button type="reset">Reset</ui-button>
@@ -121,6 +141,10 @@ function submit(event: Event) {
     <dt>Tags (bound)</dt>
     <dd>
       <output data-testid="tags-value">{{ tags.join(',') }}</output>
+    </dd>
+    <dt>Delivery (bound)</dt>
+    <dd>
+      <output data-testid="delivery-value">{{ delivery }}</output>
     </dd>
     <dt>Events</dt>
     <dd>

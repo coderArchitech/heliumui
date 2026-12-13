@@ -37,6 +37,8 @@ import { UiPopoverComponent } from './popover';
 import { UiProgressComponent } from './progress';
 import { UiRadioComponent } from './radio';
 import { UiRadioGroupComponent } from './radio-group';
+import { UiSegmentComponent } from './segment';
+import { UiSegmentedControlComponent } from './segmented-control';
 import { UiSelectComponent } from './select';
 import { UiSkeletonComponent } from './skeleton';
 import { UiSpinnerComponent } from './spinner';
@@ -102,6 +104,8 @@ export { UiPopoverComponent } from './popover';
 export { UiProgressComponent } from './progress';
 export { UiRadioComponent } from './radio';
 export { UiRadioGroupComponent } from './radio-group';
+export { UiSegmentComponent } from './segment';
+export { UiSegmentedControlComponent } from './segmented-control';
 export { UiSelectComponent } from './select';
 export { UiSkeletonComponent } from './skeleton';
 export { UiSpinnerComponent } from './spinner';
@@ -169,6 +173,8 @@ export const UI_COMPONENTS = [
   UiProgressComponent,
   UiRadioComponent,
   UiRadioGroupComponent,
+  UiSegmentComponent,
+  UiSegmentedControlComponent,
   UiSelectComponent,
   UiSkeletonComponent,
   UiSpinnerComponent,

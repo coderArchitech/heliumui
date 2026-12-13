@@ -51,6 +51,8 @@ import type { UiPopover as UiPopoverElement } from '@heliumui/ui/popover';
 import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiRadio as UiRadioElement } from '@heliumui/ui/radio-group';
 import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-group';
+import type { UiSegment as UiSegmentElement } from '@heliumui/ui/segmented-control';
+import type { UiSegmentedControl as UiSegmentedControlElement } from '@heliumui/ui/segmented-control';
 import type { UiSelect as UiSelectElement } from '@heliumui/ui/select';
 import type { UiSkeleton as UiSkeletonElement } from '@heliumui/ui/skeleton';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
@@ -83,6 +85,7 @@ import { UiInput } from './UiInput.js';
 import { UiMultiSelect } from './UiMultiSelect.js';
 import { UiNumberInput } from './UiNumberInput.js';
 import { UiRadioGroup } from './UiRadioGroup.js';
+import { UiSegmentedControl } from './UiSegmentedControl.js';
 import { UiSelect } from './UiSelect.js';
 import { UiSwitch } from './UiSwitch.js';
 import { UiTextarea } from './UiTextarea.js';
@@ -97,6 +100,7 @@ export { UiInput };
 export { UiMultiSelect };
 export { UiNumberInput };
 export { UiRadioGroup };
+export { UiSegmentedControl };
 export { UiSelect };
 export { UiSwitch };
 export { UiTextarea };
@@ -123,6 +127,8 @@ declare module 'vue' {
     UiNumberInput: typeof UiNumberInput;
     /** `v-model` wrapper for `<ui-radio-group>`. */
     UiRadioGroup: typeof UiRadioGroup;
+    /** `v-model` wrapper for `<ui-segmented-control>`. */
+    UiSegmentedControl: typeof UiSegmentedControl;
     /** `v-model` wrapper for `<ui-select>`. */
     UiSelect: typeof UiSelect;
     /** `v-model` wrapper for `<ui-switch>`. */
@@ -501,9 +507,9 @@ declare module 'vue' {
     /** A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one value under `name`. Arrow keys move between the options and check them. */
     'ui-radio-group': UiElementType<
       UiRadioGroupElement,
+      | 'orientation'
       | 'label'
       | 'hint'
-      | 'orientation'
       | 'name'
       | 'value'
       | 'defaultValue'
@@ -513,6 +519,26 @@ declare module 'vue' {
       {
         change: Event & { currentTarget: UiRadioGroupElement };
         input: Event & { currentTarget: UiRadioGroupElement };
+      }
+    >;
+    /** One option of a `ui-segmented-control`. The control checks it, moves focus to it with the arrow keys and submits its `value`; the segment fires no events and is not a form control of its own. It behaves like a `ui-radio` (role `radio` on the host). */
+    'ui-segment': UiElementType<UiSegmentElement, 'label' | 'value' | 'disabled' | 'checked', {}>;
+    /** A compact single choice of two to five `ui-segment` options shown as attached segments, submitted as one value under `name`, for example a view (List / Board) or a period (Day / Week / Month). Arrow keys move between the segments and check them. It shares `ui-radio-group`'s behaviour: the same `radiogroup` semantics, keyboard, validation and form value. */
+    'ui-segmented-control': UiElementType<
+      UiSegmentedControlElement,
+      | 'size'
+      | 'orientation'
+      | 'label'
+      | 'hint'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiSegmentedControlElement };
+        input: Event & { currentTarget: UiSegmentedControlElement };
       }
     >;
     /** A button that opens a list of `ui-option` choices, of which the user picks one, submitted as one value under `name`. Options can be grouped with `ui-option-group`; typing selects the option that starts with the typed text. */

@@ -563,6 +563,16 @@
       "values": []
     },
     {
+      "name": "--ui-segmented-control-bg",
+      "description": "Background of the track. Defaults to `--ui-color-surface-sunken`.",
+      "values": []
+    },
+    {
+      "name": "--ui-segmented-control-radius",
+      "description": "Corner radius of the track. Defaults to `--ui-radius-control`.",
+      "values": []
+    },
+    {
       "name": "--ui-select-radius",
       "description": "Corner radius of the button. Defaults to `--ui-radius-control`.",
       "values": []
@@ -1276,6 +1286,26 @@
     {
       "name": "::part(label)",
       "description": "The label text."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The label text."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The group label."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "The help text. Not rendered when there is none."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The track around the segments."
+    },
+    {
+      "name": "::part(error)",
+      "description": "The validation message, a polite live region."
     },
     {
       "name": "::part(label)",

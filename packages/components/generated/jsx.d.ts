@@ -103,8 +103,20 @@ import type {
 } from '../dist/pagination/pagination.js';
 import type { OverlayCloseDetail, popoverKeyboard, UiPopover } from '../dist/popover/popover.js';
 import type { UiProgress } from '../dist/progress/progress.js';
-import type { UiRadio, radioGroupKeyboard, UiRadioGroup } from '../dist/radio-group/radio-group.js';
-import type { UiRadio } from '../dist/radio-group/radio.js';
+import type {
+  RadioBase,
+  UiRadio,
+  radioGroupKeyboard,
+  RadioGroupBase,
+  UiRadioGroup,
+} from '../dist/radio-group/radio-group.js';
+import type { RadioBase, UiRadio } from '../dist/radio-group/radio.js';
+import type { UiSegment } from '../dist/segmented-control/segment.js';
+import type {
+  UiSegment,
+  segmentedControlKeyboard,
+  UiSegmentedControl,
+} from '../dist/segmented-control/segmented-control.js';
 import type { UiOptionGroup } from '../dist/select/option-group.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOption, UiOptionGroup, selectKeyboard, UiSelect } from '../dist/select/select.js';
@@ -1833,12 +1845,12 @@ export type UiProgressSolidJsProps = {
 };
 
 export type UiRadioGroupProps = {
+  /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
+  orientation?: UiRadioGroup['orientation'] | undefined;
   /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
   label?: UiRadioGroup['label'] | undefined;
   /** Help text under the label. The `hint` slot takes rich content. */
   hint?: UiRadioGroup['hint'] | undefined;
-  /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
-  orientation?: UiRadioGroup['orientation'] | undefined;
   /** Form field name. The value is submitted under it. */
   name?: UiRadioGroup['name'] | undefined;
   /** Initial value, from the `value` attribute. `form.reset()` restores it. */
@@ -1859,12 +1871,12 @@ export type UiRadioGroupProps = {
 };
 
 export type UiRadioGroupSolidJsProps = {
+  /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
+  'prop:orientation'?: UiRadioGroup['orientation'] | undefined;
   /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
   'prop:label'?: UiRadioGroup['label'] | undefined;
   /** Help text under the label. The `hint` slot takes rich content. */
   'prop:hint'?: UiRadioGroup['hint'] | undefined;
-  /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
-  'prop:orientation'?: UiRadioGroup['orientation'] | undefined;
   /** Form field name. The value is submitted under it. */
   'prop:name'?: UiRadioGroup['name'] | undefined;
   /** Initial value, from the `value` attribute. `form.reset()` restores it. */
@@ -1910,6 +1922,95 @@ export type UiRadioSolidJsProps = {
   /** Whether the radio is checked. The group sets it from its `value`; set the group's `value`
 to change it. */
   'prop:checked'?: UiRadio['checked'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSegmentProps = {
+  /** Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot. */
+  label?: UiSegment['label'] | undefined;
+  /** Value the group takes, and submits, when this radio is checked. */
+  value?: UiSegment['value'] | undefined;
+  /** The radio cannot be checked; arrow keys skip it. A disabled group disables every radio. */
+  disabled?: UiSegment['disabled'] | undefined;
+  /** Whether the radio is checked. The group sets it from its `value`; set the group's `value`
+to change it. */
+  checked?: UiSegment['checked'] | undefined;
+};
+
+export type UiSegmentSolidJsProps = {
+  /** Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiSegment['label'] | undefined;
+  /** Value the group takes, and submits, when this radio is checked. */
+  'prop:value'?: UiSegment['value'] | undefined;
+  /** The radio cannot be checked; arrow keys skip it. A disabled group disables every radio. */
+  'prop:disabled'?: UiSegment['disabled'] | undefined;
+  /** Whether the radio is checked. The group sets it from its `value`; set the group's `value`
+to change it. */
+  'prop:checked'?: UiSegment['checked'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSegmentedControlProps = {
+  /** Control size. */
+  size?: UiSegmentedControl['size'] | undefined;
+  /** Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`). */
+  orientation?: UiSegmentedControl['orientation'] | undefined;
+  /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
+  label?: UiSegmentedControl['label'] | undefined;
+  /** Help text under the label. The `hint` slot takes rich content. */
+  hint?: UiSegmentedControl['hint'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiSegmentedControl['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiSegmentedControl['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiSegmentedControl['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiSegmentedControl['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiSegmentedControl['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiSegmentedControl['readonly'] | undefined;
+
+  /** Fires when the user checks a segment. Not fired when `value` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires when the user checks a segment. Not fired when `value` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+};
+
+export type UiSegmentedControlSolidJsProps = {
+  /** Control size. */
+  'prop:size'?: UiSegmentedControl['size'] | undefined;
+  /** Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`). */
+  'prop:orientation'?: UiSegmentedControl['orientation'] | undefined;
+  /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiSegmentedControl['label'] | undefined;
+  /** Help text under the label. The `hint` slot takes rich content. */
+  'prop:hint'?: UiSegmentedControl['hint'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiSegmentedControl['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiSegmentedControl['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiSegmentedControl['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiSegmentedControl['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiSegmentedControl['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiSegmentedControl['readonly'] | undefined;
+  /** Fires when the user checks a segment. Not fired when `value` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires when the user checks a segment. Not fired when `value` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -4563,9 +4664,9 @@ export type CustomElements = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
+   * - `orientation`: Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).
    * - `label`: Visible group label. Every group needs one, from this attribute or the `label` slot.
    * - `hint`: Help text under the label. The `hint` slot takes rich content.
-   * - `orientation`: Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).
    * - `name`: Form field name. The value is submitted under it.
    * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
    * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
@@ -4668,6 +4769,122 @@ export type CustomElements = {
    * - `checked`: The radio is checked.
    */
   'ui-radio': Partial<UiRadioProps & BaseProps<UiRadio> & BaseEvents>;
+
+  /**
+   * One option of a `ui-segmented-control`. The control checks it, moves focus to it with the
+   * arrow keys and submits its `value`; the segment fires no events and is not a form control of
+   * its own. It behaves like a `ui-radio` (role `radio` on the host).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.
+   * - `value`: Value the group takes, and submits, when this radio is checked.
+   * - `disabled`: The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.
+   * - `checked`: Whether the radio is checked. The group sets it from its `value`; set the group's `value`
+   * to change it. (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `icon`: An icon before the label. For an icon-only segment, leave the label out and set `aria-label` on the segment.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The label text.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `checked`: The segment is checked.
+   */
+  'ui-segment': Partial<UiSegmentProps & BaseProps<UiSegment> & BaseEvents>;
+
+  /**
+   * A compact single choice of two to five `ui-segment` options shown as attached segments,
+   * submitted as one value under `name`, for example a view (List / Board) or a period
+   * (Day / Week / Month). Arrow keys move between the segments and check them.
+   *
+   * It shares `ui-radio-group`'s behaviour: the same `radiogroup` semantics, keyboard,
+   * validation and form value.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `size`: Control size.
+   * - `orientation`: Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`).
+   * - `label`: Visible group label. Every group needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the label. The `hint` slot takes rich content.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `segments`: The segments in the control, in tree order. (property only) (readonly)
+   * - `radios`: The radios in the group, in tree order. (property only) (readonly)
+   * - `validationMessage`: The browser's message for the hidden radio ("Please select one of these options.") does not
+   * fit a labelled group, so a missing value reads `selectOne` from the translations instead ("Select an option."). (property only) (readonly)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user checks a segment. Not fired when `value` is set from code.
+   * - `change`: Fires when the user checks a segment. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-segment` elements.
+   * - `label`: Rich group label. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the label. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the checked radio if it is enabled, else the first enabled one.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-segmented-control-bg`: Background of the track. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   * - `--ui-segmented-control-radius`: Corner radius of the track. Defaults to `--ui-radius-control`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group label.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `body`: The track around the segments.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: Required with nothing checked, after the user left the control or tried to submit.
+   */
+  'ui-segmented-control': Partial<
+    UiSegmentedControlProps & BaseProps<UiSegmentedControl> & BaseEvents
+  >;
 
   /**
    * A labelled group of `ui-option` elements inside a `ui-select`, such as the countries of one
@@ -7533,9 +7750,9 @@ export type CustomElementsSolidJs = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
+   * - `orientation`: Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).
    * - `label`: Visible group label. Every group needs one, from this attribute or the `label` slot.
    * - `hint`: Help text under the label. The `hint` slot takes rich content.
-   * - `orientation`: Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).
    * - `name`: Form field name. The value is submitted under it.
    * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
    * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
@@ -7640,6 +7857,125 @@ export type CustomElementsSolidJs = {
    * - `checked`: The radio is checked.
    */
   'ui-radio': Partial<UiRadioProps & UiRadioSolidJsProps & BaseProps<UiRadio> & BaseEvents>;
+
+  /**
+   * One option of a `ui-segmented-control`. The control checks it, moves focus to it with the
+   * arrow keys and submits its `value`; the segment fires no events and is not a form control of
+   * its own. It behaves like a `ui-radio` (role `radio` on the host).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.
+   * - `value`: Value the group takes, and submits, when this radio is checked.
+   * - `disabled`: The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.
+   * - `checked`: Whether the radio is checked. The group sets it from its `value`; set the group's `value`
+   * to change it. (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `icon`: An icon before the label. For an icon-only segment, leave the label out and set `aria-label` on the segment.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The label text.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `checked`: The segment is checked.
+   */
+  'ui-segment': Partial<UiSegmentProps & UiSegmentSolidJsProps & BaseProps<UiSegment> & BaseEvents>;
+
+  /**
+   * A compact single choice of two to five `ui-segment` options shown as attached segments,
+   * submitted as one value under `name`, for example a view (List / Board) or a period
+   * (Day / Week / Month). Arrow keys move between the segments and check them.
+   *
+   * It shares `ui-radio-group`'s behaviour: the same `radiogroup` semantics, keyboard,
+   * validation and form value.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `size`: Control size.
+   * - `orientation`: Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`).
+   * - `label`: Visible group label. Every group needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the label. The `hint` slot takes rich content.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `segments`: The segments in the control, in tree order. (property only) (readonly)
+   * - `radios`: The radios in the group, in tree order. (property only) (readonly)
+   * - `validationMessage`: The browser's message for the hidden radio ("Please select one of these options.") does not
+   * fit a labelled group, so a missing value reads `selectOne` from the translations instead ("Select an option."). (property only) (readonly)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user checks a segment. Not fired when `value` is set from code.
+   * - `change`: Fires when the user checks a segment. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-segment` elements.
+   * - `label`: Rich group label. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the label. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the checked radio if it is enabled, else the first enabled one.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-segmented-control-bg`: Background of the track. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   * - `--ui-segmented-control-radius`: Corner radius of the track. Defaults to `--ui-radius-control`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group label.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `body`: The track around the segments.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: Required with nothing checked, after the user left the control or tried to submit.
+   */
+  'ui-segmented-control': Partial<
+    UiSegmentedControlProps &
+      UiSegmentedControlSolidJsProps &
+      BaseProps<UiSegmentedControl> &
+      BaseEvents
+  >;
 
   /**
    * A labelled group of `ui-option` elements inside a `ui-select`, such as the countries of one
@@ -8774,6 +9110,10 @@ export type CustomCssProperties = {
   '--ui-radio-size'?: string | undefined;
   /** Circle colour when checked. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-radio-checked-bg'?: string | undefined;
+  /** Background of the track. Defaults to `--ui-color-surface-sunken`. */
+  '--ui-segmented-control-bg'?: string | undefined;
+  /** Corner radius of the track. Defaults to `--ui-radius-control`. */
+  '--ui-segmented-control-radius'?: string | undefined;
   /** Corner radius of the button. Defaults to `--ui-radius-control`. */
   '--ui-select-radius'?: string | undefined;
   /** Minimum block size of the button. Defaults to the size's `--ui-control-height-*`. */

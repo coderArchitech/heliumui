@@ -8,6 +8,7 @@ const country = $('ui-combobox');
 const quantity = $('ui-number-input');
 const attachments = $('ui-file-upload');
 const tags = $('ui-multi-select');
+const delivery = $('ui-segmented-control');
 country.options = [
   { value: 'at', label: 'Austria' },
   { value: 'de', label: 'Germany' },
@@ -30,6 +31,7 @@ const sync = () => {
   out('quantity-value').textContent = quantity.value;
   out('attachments-value').textContent = attachments.files.map((f) => f.name).join(',');
   out('tags-value').textContent = tags.values.join(',');
+  out('delivery-value').textContent = delivery.value;
 };
 
 country.addEventListener('input', () => {
@@ -52,12 +54,18 @@ tags.addEventListener('change', () => {
   sync();
   log('change:tags');
 });
+delivery.addEventListener('input', () => log('input:delivery'));
+delivery.addEventListener('change', () => {
+  sync();
+  log('change:delivery');
+});
 $('[data-action="fill"]').addEventListener('click', () => {
   // Setting properties from code fires no events, so update the outputs here.
   country.value = 'gr';
   quantity.valueAsNumber = 5;
   attachments.files = [new File(['%PDF-1.7'], 'order.pdf', { type: 'application/pdf' })];
   tags.values = ['gift', 'fragile'];
+  delivery.value = 'express';
   sync();
 });
 form.addEventListener('submit', (event) => {

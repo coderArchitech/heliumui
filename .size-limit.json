@@ -377,6 +377,21 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-segment + ui-segmented-control (incremental, medium)",
+    "path": "packages/components/dist/segmented-control/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../radio-group/radio-group.js",
+      "../radio-group/radio-group.styles.js",
+      "../radio-group/radio.js"
+    ],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-option + ui-option-group + ui-select (incremental, medium)",
     "path": "packages/components/dist/select/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

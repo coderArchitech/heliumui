@@ -7,9 +7,9 @@ import { proxyInputs } from '../proxy';
 import type { ProxyInputs } from '../proxy';
 
 const inputs = [
+  'orientation',
   'label',
   'hint',
-  'orientation',
   'name',
   'value',
   'defaultValue',
@@ -35,7 +35,7 @@ export class UiRadioGroupComponent {
 /** Inputs: each sets the element property of the same name. Boolean and number inputs also take attribute strings. */
 export interface UiRadioGroupComponent extends ProxyInputs<
   UiRadioGroupElement,
-  'label' | 'hint' | 'orientation' | 'name' | 'value' | 'defaultValue',
+  'orientation' | 'label' | 'hint' | 'name' | 'value' | 'defaultValue',
   'disabled' | 'required' | 'readonly',
   never
 > {}

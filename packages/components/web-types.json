@@ -4285,6 +4285,14 @@
           "doc-url": "",
           "attributes": [
             {
+              "name": "orientation",
+              "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
+              "value": {
+                "type": "'horizontal' | 'vertical'",
+                "default": "'vertical'"
+              }
+            },
+            {
               "name": "label",
               "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
               "value": {
@@ -4298,14 +4306,6 @@
               "value": {
                 "type": "string",
                 "default": "''"
-              }
-            },
-            {
-              "name": "orientation",
-              "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
-              "value": {
-                "type": "'horizontal' | 'vertical'",
-                "default": "'vertical'"
               }
             },
             {
@@ -4378,6 +4378,11 @@
           "js": {
             "properties": [
               {
+                "name": "orientation",
+                "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
+                "type": "'horizontal' | 'vertical'"
+              },
+              {
                 "name": "label",
                 "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
                 "type": "string"
@@ -4388,14 +4393,9 @@
                 "type": "string"
               },
               {
-                "name": "orientation",
-                "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
-                "type": "'horizontal' | 'vertical'"
-              },
-              {
                 "name": "radios",
                 "description": "The radios in the group, in tree order.",
-                "type": "UiRadio[]"
+                "type": "RadioBase[]"
               },
               {
                 "name": "validationMessage",
@@ -4531,6 +4531,282 @@
           "source": {
             "symbol": "UiRadio",
             "module": "@heliumui/ui/radio-group"
+          }
+        },
+        {
+          "name": "ui-segment",
+          "description": "One option of a `ui-segmented-control`. The control checks it, moves focus to it with the\narrow keys and submits its `value`; the segment fires no events and is not a form control of\nits own. It behaves like a `ui-radio` (role `radio` on the host).\n\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **icon** - An icon before the label. For an icon-only segment, leave the label out and set `aria-label` on the segment.\n\n### **CSS Parts:**\n - **label** - The label text.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Value the group takes, and submits, when this radio is checked.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "icon",
+              "description": "An icon before the label. For an icon-only segment, leave the label out and set `aria-label` on the segment."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Value the group takes, and submits, when this radio is checked.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+                "type": "boolean"
+              },
+              {
+                "name": "checked",
+                "description": "Whether the radio is checked. The group sets it from its `value`; set the group's `value`\nto change it.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiSegment",
+            "module": "@heliumui/ui/segmented-control"
+          }
+        },
+        {
+          "name": "ui-segmented-control",
+          "description": "A compact single choice of two to five `ui-segment` options shown as attached segments,\nsubmitted as one value under `name`, for example a view (List / Board) or a period\n(Day / Week / Month). Arrow keys move between the segments and check them.\n\nIt shares `ui-radio-group`'s behaviour: the same `radiogroup` semantics, keyboard,\nvalidation and form value.\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user checks a segment. Not fired when `value` is set from code.\n- **change** - Fires when the user checks a segment. Not fired when `value` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the checked radio if it is enabled, else the first enabled one.\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - _default_ - The `ui-segment` elements.\n- **label** - Rich group label. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-segmented-control-bg** - Background of the track. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-segmented-control-radius** - Corner radius of the track. Defaults to `--ui-radius-control`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The group label.\n- **hint** - The help text. Not rendered when there is none.\n- **body** - The track around the segments.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "size",
+              "description": "Control size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "orientation",
+              "description": "Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`).",
+              "value": {
+                "type": "'horizontal' | 'vertical'",
+                "default": "'horizontal'"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-segment` elements."
+            },
+            {
+              "name": "label",
+              "description": "Rich group label. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": "Event",
+              "description": "Fires when the user checks a segment. Not fired when `value` is set from code."
+            },
+            {
+              "name": "change",
+              "type": "Event",
+              "description": "Fires when the user checks a segment. Not fired when `value` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "size",
+                "description": "Control size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "orientation",
+                "description": "Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`).",
+                "type": "'horizontal' | 'vertical'"
+              },
+              {
+                "name": "segments",
+                "description": "The segments in the control, in tree order.",
+                "type": "UiSegment[]"
+              },
+              {
+                "name": "label",
+                "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the label. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "radios",
+                "description": "The radios in the group, in tree order.",
+                "type": "RadioBase[]"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's message for the hidden radio (\"Please select one of these options.\") does not\nfit a labelled group, so a missing value reads `selectOne` from the translations instead (\"Select an option.\").",
+                "type": "string"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "input",
+                "type": "Event",
+                "description": "Fires when the user checks a segment. Not fired when `value` is set from code."
+              },
+              {
+                "name": "change",
+                "type": "Event",
+                "description": "Fires when the user checks a segment. Not fired when `value` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiSegmentedControl",
+            "module": "@heliumui/ui/segmented-control"
           }
         },
         {
@@ -6891,6 +7167,14 @@
           "description": "Circle colour when checked. Defaults to `--ui-color-action-primary-bg`."
         },
         {
+          "name": "--ui-segmented-control-bg",
+          "description": "Background of the track. Defaults to `--ui-color-surface-sunken`."
+        },
+        {
+          "name": "--ui-segmented-control-radius",
+          "description": "Corner radius of the track. Defaults to `--ui-radius-control`."
+        },
+        {
           "name": "--ui-select-radius",
           "description": "Corner radius of the button. Defaults to `--ui-radius-control`."
         },
@@ -7563,6 +7847,26 @@
         {
           "name": "part(label)",
           "description": "The label text."
+        },
+        {
+          "name": "part(label)",
+          "description": "The label text."
+        },
+        {
+          "name": "part(label)",
+          "description": "The group label."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(body)",
+          "description": "The track around the segments."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
         },
         {
           "name": "part(label)",

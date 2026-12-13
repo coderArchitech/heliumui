@@ -4,25 +4,11 @@ import { UiElement } from '@heliumui/core';
 import styles from './radio.styles.js';
 
 /**
- * One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys
- * and submits its `value`; the radio fires no events and is not a form control of its own.
- *
- * @tag ui-radio
- * @status experimental
- * @since 0.1.0
- * @size simple
- * @reserve display: block; min-block-size: 24px
- * @slot label - Rich label content. Use the `label` attribute for plain text.
- * @csspart control - The circle.
- * @csspart icon - The dot inside the circle, shown when checked.
- * @csspart label - The label text.
- * @cssprop --ui-radio-size - Size of the circle. Defaults to `--ui-icon-size-md`.
- * @cssprop --ui-radio-checked-bg - Circle colour when checked. Defaults to `--ui-color-action-primary-bg`.
- * @cssstate checked - The radio is checked.
+ * Behaviour shared by `ui-radio` and `ui-segment`: the `radio` role, `aria-checked` and the
+ * `checked` state, `aria-disabled`, and the missing-label warning. A radio group checks any
+ * `RadioBase` among its descendants. Not an element of its own.
  */
-export class UiRadio extends UiElement {
-  static override styles = [UiElement.baseStyles, styles];
-
+export class RadioBase extends UiElement {
   // `static properties` rather than decorators (size budgets; docs/contributing/reference-components.md).
   static override properties: PropertyDeclarations = {
     label: { reflect: true, useDefault: true },
@@ -55,7 +41,11 @@ export class UiRadio extends UiElement {
     // attributes rather than through ElementInternals, so that role queries in tests
     // (Playwright, Testing Library) find the radios too; see RFC-0020.
     if (!this.hasAttribute('role')) this.setAttribute('role', 'radio');
-    if (!this.label && !this.querySelector(':scope > [slot="label"]')) {
+    if (
+      !this.label &&
+      !this.querySelector(':scope > [slot="label"]') &&
+      !this.hasAttribute('aria-label')
+    ) {
       this.warn('needs a label: set the `label` attribute or fill the `label` slot.');
     }
   }
@@ -72,6 +62,27 @@ export class UiRadio extends UiElement {
       else this.removeAttribute('aria-disabled');
     }
   }
+}
+
+/**
+ * One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys
+ * and submits its `value`; the radio fires no events and is not a form control of its own.
+ *
+ * @tag ui-radio
+ * @status experimental
+ * @since 0.1.0
+ * @size simple
+ * @reserve display: block; min-block-size: 24px
+ * @slot label - Rich label content. Use the `label` attribute for plain text.
+ * @csspart control - The circle.
+ * @csspart icon - The dot inside the circle, shown when checked.
+ * @csspart label - The label text.
+ * @cssprop --ui-radio-size - Size of the circle. Defaults to `--ui-icon-size-md`.
+ * @cssprop --ui-radio-checked-bg - Circle colour when checked. Defaults to `--ui-color-action-primary-bg`.
+ * @cssstate checked - The radio is checked.
+ */
+export class UiRadio extends RadioBase {
+  static override styles = [UiElement.baseStyles, styles];
 
   override render() {
     return html`

@@ -75,10 +75,10 @@ export class UiNumberValueAccessor extends UiValueAccessor<number> {
   protected readonly empty: number = NaN;
 }
 
-/** Reactive Forms and `ngModel` for `<ui-date-picker>`, `<ui-date-range-picker>`, `<ui-radio-group>`, `<ui-select>`: writes `value`, reads it on `change`. */
+/** Reactive Forms and `ngModel` for `<ui-date-picker>`, `<ui-date-range-picker>`, `<ui-radio-group>`, `<ui-segmented-control>`, `<ui-select>`: writes `value`, reads it on `change`. */
 @Directive({
   selector:
-    'ui-date-picker[formControlName],ui-date-picker[formControl],ui-date-picker[ngModel],ui-date-range-picker[formControlName],ui-date-range-picker[formControl],ui-date-range-picker[ngModel],ui-radio-group[formControlName],ui-radio-group[formControl],ui-radio-group[ngModel],ui-select[formControlName],ui-select[formControl],ui-select[ngModel]',
+    'ui-date-picker[formControlName],ui-date-picker[formControl],ui-date-picker[ngModel],ui-date-range-picker[formControlName],ui-date-range-picker[formControl],ui-date-range-picker[ngModel],ui-radio-group[formControlName],ui-radio-group[formControl],ui-radio-group[ngModel],ui-segmented-control[formControlName],ui-segmented-control[formControl],ui-segmented-control[ngModel],ui-select[formControlName],ui-select[formControl],ui-select[ngModel]',
   standalone: true,
   providers: [
     {

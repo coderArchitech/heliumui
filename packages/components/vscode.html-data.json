@@ -1554,16 +1554,6 @@
       "description": "A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one\nvalue under `name`. Arrow keys move between the options and check them.\n---\n\n\n### **Events:**\n - **input** - Fires when the user checks a radio. Not fired when `value` is set from code.\n- **change** - Fires when the user checks a radio. Not fired when `value` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the checked radio if it is enabled, else the first enabled one.\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - _default_ - The `ui-radio` elements, directly or inside layout wrappers.\n- **label** - Rich group label. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-radio-group-gap** - Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row). _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The group label.\n- **hint** - The help text. Not rendered when there is none.\n- **body** - The box around the radios.\n- **error** - The validation message, a polite live region.",
       "attributes": [
         {
-          "name": "label",
-          "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
-          "values": []
-        },
-        {
-          "name": "hint",
-          "description": "Help text under the label. The `hint` slot takes rich content.",
-          "values": []
-        },
-        {
           "name": "orientation",
           "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
           "values": [
@@ -1574,6 +1564,16 @@
               "name": "vertical"
             }
           ]
+        },
+        {
+          "name": "label",
+          "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the label. The `hint` slot takes rich content.",
+          "values": []
         },
         {
           "name": "name",
@@ -1620,6 +1620,97 @@
         {
           "name": "disabled",
           "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-segment",
+      "description": "One option of a `ui-segmented-control`. The control checks it, moves focus to it with the\narrow keys and submits its `value`; the segment fires no events and is not a form control of\nits own. It behaves like a `ui-radio` (role `radio` on the host).\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **icon** - An icon before the label. For an icon-only segment, leave the label out and set `aria-label` on the segment.\n\n### **CSS Parts:**\n - **label** - The label text.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Value the group takes, and submits, when this radio is checked.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-segmented-control",
+      "description": "A compact single choice of two to five `ui-segment` options shown as attached segments,\nsubmitted as one value under `name`, for example a view (List / Board) or a period\n(Day / Week / Month). Arrow keys move between the segments and check them.\n\nIt shares `ui-radio-group`'s behaviour: the same `radiogroup` semantics, keyboard,\nvalidation and form value.\n---\n\n\n### **Events:**\n - **input** - Fires when the user checks a segment. Not fired when `value` is set from code.\n- **change** - Fires when the user checks a segment. Not fired when `value` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the checked radio if it is enabled, else the first enabled one.\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - _default_ - The `ui-segment` elements.\n- **label** - Rich group label. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-segmented-control-bg** - Background of the track. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-segmented-control-radius** - Corner radius of the track. Defaults to `--ui-radius-control`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The group label.\n- **hint** - The help text. Not rendered when there is none.\n- **body** - The track around the segments.\n- **error** - The validation message, a polite live region.",
+      "attributes": [
+        {
+          "name": "size",
+          "description": "Control size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "orientation",
+          "description": "Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`).",
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the label. The `hint` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "name",
+          "description": "Form field name. The value is submitted under it.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "The control must have a value to submit.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "The value cannot be edited. Read-only controls are not validated.",
           "values": []
         }
       ],

@@ -39,6 +39,8 @@ import type { UiPopover } from '../dist/popover/popover.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio } from '../dist/radio-group/radio.js';
 import type { UiRadioGroup } from '../dist/radio-group/radio-group.js';
+import type { UiSegment } from '../dist/segmented-control/segment.js';
+import type { UiSegmentedControl } from '../dist/segmented-control/segmented-control.js';
 import type { UiSelect } from '../dist/select/select.js';
 import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
@@ -680,12 +682,12 @@ declare module 'svelte/elements' {
       disabled?: UiRadio['disabled'] | null;
     };
     'ui-radio-group': HTMLAttributes<UiRadioGroup> & {
+      /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
+      orientation?: UiRadioGroup['orientation'] | null;
       /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
       label?: UiRadioGroup['label'] | null;
       /** Help text under the label. The `hint` slot takes rich content. */
       hint?: UiRadioGroup['hint'] | null;
-      /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
-      orientation?: UiRadioGroup['orientation'] | null;
       /** Form field name. The value is submitted under it. */
       name?: UiRadioGroup['name'] | null;
       /** Initial value, from the `value` attribute. `form.reset()` restores it. */
@@ -700,6 +702,38 @@ declare module 'svelte/elements' {
       oninput?: (event: Event & { currentTarget: UiRadioGroup }) => void;
       /** Fires when the user checks a radio. Not fired when `value` is set from code. */
       onchange?: (event: Event & { currentTarget: UiRadioGroup }) => void;
+    };
+    'ui-segment': HTMLAttributes<UiSegment> & {
+      /** Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot. */
+      label?: UiSegment['label'] | null;
+      /** Value the group takes, and submits, when this radio is checked. */
+      value?: UiSegment['value'] | null;
+      /** The radio cannot be checked; arrow keys skip it. A disabled group disables every radio. */
+      disabled?: UiSegment['disabled'] | null;
+    };
+    'ui-segmented-control': HTMLAttributes<UiSegmentedControl> & {
+      /** Control size. */
+      size?: UiSegmentedControl['size'] | null;
+      /** Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`). */
+      orientation?: UiSegmentedControl['orientation'] | null;
+      /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
+      label?: UiSegmentedControl['label'] | null;
+      /** Help text under the label. The `hint` slot takes rich content. */
+      hint?: UiSegmentedControl['hint'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiSegmentedControl['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiSegmentedControl['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiSegmentedControl['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiSegmentedControl['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiSegmentedControl['readonly'] | null;
+      /** Fires when the user checks a segment. Not fired when `value` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiSegmentedControl }) => void;
+      /** Fires when the user checks a segment. Not fired when `value` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiSegmentedControl }) => void;
     };
     'ui-select': HTMLAttributes<UiSelect> & {
       /** Visible label. Every select needs one, from this attribute or the `label` slot. */

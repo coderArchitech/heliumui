@@ -37,6 +37,8 @@ export { Popover } from './popover.js';
 export { Progress } from './progress.js';
 export { Radio } from './radio.js';
 export { RadioGroup } from './radio-group.js';
+export { Segment } from './segment.js';
+export { SegmentedControl } from './segmented-control.js';
 export { Select } from './select.js';
 export { Skeleton } from './skeleton.js';
 export { Spinner } from './spinner.js';
