@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/description-list/description-list.stories';
+
+<Meta of={Stories} />
+
+# Description list <StatusBadge tag="ui-description-list" /> <SizeBadge tag="ui-description-list" />
+
+Key-value pairs, such as the details of an invoice or a user.
+
+## Overview
+
+Write `<dt>` and `<dd>` elements inside `ui-description-list`, as you would in a `<dl>`.
+
+```html
+<ui-description-list>
+  <dt>Invoice</dt>
+  <dd>INV-2041</dd>
+  <dt>Status</dt>
+  <dd>Paid</dd>
+</ui-description-list>
+```
+
+- `orientation="horizontal"` (default) puts details beside their term, in a column up to 40% wide (`--ui-description-list-term-width`).
+- `orientation="vertical"` puts details under their term, for narrow columns and side panels.
+- A term can have several `<dd>`; each goes on its own line.
+- Only direct `<dt>` and `<dd>` children are laid out; don't wrap pairs in `<div>`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Horizontal} />
+
+<Canvas of={Stories.Vertical} />
+
+<Canvas of={Stories.SeveralDetails} />
+
+<Canvas of={Stories.RichDetails} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-description-list" />
+
+## API
+
+<ApiTables tag="ui-description-list" />
+
+## Accessibility
+
+- **Roles:** a native `<dl>` wraps your `<dt>` (`term`) and `<dd>` (`definition`) elements, so screen readers announce a description list as for plain HTML.
+- **Labelling:** none needed; put a heading before the list if the page has several.
+- **Keyboard:** <KeyboardTable tag="ui-description-list" /> Not focusable; links and buttons in the details keep their own focus.
+- **Forced colours:** terms use `CanvasText`.
+
+## Do and don't
+
+- **Do** keep terms short ("Status", not "The current status of this invoice").
+- **Do** use `vertical` where the column is narrower than about 20rem.
+- **Don't** use it for several records; use `ui-table`.
+- **Don't** leave a term without details; write "None" or "–" instead.
+
+## Related components
+
+- `ui-card`: a surface for a description list on a detail page.
+- `ui-table`: rows of several records.
+
+## Changelog
+
+Added in 0.1.0 (experimental): horizontal and vertical layouts.

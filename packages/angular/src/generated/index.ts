@@ -13,6 +13,7 @@ import { UiComboboxComponent } from './combobox';
 import { UiDataGridComponent } from './data-grid';
 import { UiDatePickerComponent } from './date-picker';
 import { UiDateRangePickerComponent } from './date-range-picker';
+import { UiDescriptionListComponent } from './description-list';
 import { UiDetailsComponent } from './details';
 import { UiDialogComponent } from './dialog';
 import { UiDividerComponent } from './divider';
@@ -73,6 +74,7 @@ export { UiComboboxComponent } from './combobox';
 export { UiDataGridComponent } from './data-grid';
 export { UiDatePickerComponent } from './date-picker';
 export { UiDateRangePickerComponent } from './date-range-picker';
+export { UiDescriptionListComponent } from './description-list';
 export { UiDetailsComponent } from './details';
 export { UiDialogComponent } from './dialog';
 export { UiDividerComponent } from './divider';
@@ -135,6 +137,7 @@ export const UI_COMPONENTS = [
   UiDataGridComponent,
   UiDatePickerComponent,
   UiDateRangePickerComponent,
+  UiDescriptionListComponent,
   UiDetailsComponent,
   UiDialogComponent,
   UiDividerComponent,

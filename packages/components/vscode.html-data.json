@@ -743,6 +743,25 @@
       "references": []
     },
     {
+      "name": "ui-description-list",
+      "description": "Key-value pairs, such as the details of an invoice or a user: each term (`<dt>`) with its\ndetails (`<dd>`), side by side (`horizontal`) or the details under the term (`vertical`).\n\nPut `<dt>` and `<dd>` elements directly inside it, as in a native `<dl>`; a term can have\nseveral details. The native list in the shadow root keeps the term and definition semantics.\n---\n\n\n### **Slots:**\n - _default_ - The `<dt>` terms and `<dd>` details.\n\n### **CSS Properties:**\n - **--ui-description-list-term-width** - Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`. _(default: undefined)_\n- **--ui-description-list-gap** - Space between the pairs. Defaults to `--ui-space-gap-md`. _(default: undefined)_\n- **--ui-description-list-term-color** - Term colour. Defaults to `--ui-color-text-muted`. _(default: undefined)_",
+      "attributes": [
+        {
+          "name": "orientation",
+          "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
+          "values": [
+            {
+              "name": "vertical"
+            },
+            {
+              "name": "horizontal"
+            }
+          ]
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-details",
       "description": "A disclosure: a summary line that shows or hides more content below it. Built on the native\n`<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`.\n---\n\n\n### **Events:**\n - **ui-open** - The user opened it (click, Enter or Space on the summary). Cancelable: `preventDefault()` keeps it closed. Not fired when `open` is set from code.\n- **ui-close** - The user closed it. Cancelable: `preventDefault()` keeps it open. Not fired when `open` is set from code, or when a `ui-accordion` closes it because another item opened.\n\n### **Slots:**\n - _default_ - The content shown when open.\n- **label** - Rich summary content. Use the `label` attribute for plain text.\n- **suffix** - Content at the end of the summary line, such as a badge.\n\n### **CSS Properties:**\n - **--ui-details-padding** - Space inside the summary and the content. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **header** - The native `<summary>`, the button that opens and closes it.\n- **label** - The summary text.\n- **icon** - The chevron, which turns when open.\n- **body** - The box around the content.",
       "attributes": [

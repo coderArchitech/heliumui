@@ -130,6 +130,14 @@
       "types": "./dist/date-range-picker/date-range-picker.d.ts",
       "default": "./dist/date-range-picker/date-range-picker.js"
     },
+    "./description-list": {
+      "types": "./dist/description-list/define.d.ts",
+      "default": "./dist/description-list/define.js"
+    },
+    "./description-list/class": {
+      "types": "./dist/description-list/description-list.d.ts",
+      "default": "./dist/description-list/description-list.js"
+    },
     "./details": {
       "types": "./dist/details/define.d.ts",
       "default": "./dist/details/define.js"

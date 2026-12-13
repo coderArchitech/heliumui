@@ -57,6 +57,7 @@ import type {
   dateRangePickerKeyboard,
   UiDateRangePicker,
 } from '../dist/date-range-picker/date-range-picker.js';
+import type { UiDescriptionList } from '../dist/description-list/description-list.js';
 import type { UiDetails } from '../dist/details/details.js';
 import type { OverlayCloseDetail, dialogKeyboard, UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
@@ -993,6 +994,21 @@ with an ISO 8601 date. Such dates cannot be picked in the calendar and are inval
   'on:ui-open'?: ((e: Event) => void) | undefined;
   /** The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
   'on:ui-close'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiDescriptionListProps = {
+  /** `horizontal`: details beside their term. `vertical`: details under their term. */
+  orientation?: UiDescriptionList['orientation'] | undefined;
+};
+
+export type UiDescriptionListSolidJsProps = {
+  /** `horizontal`: details beside their term. `vertical`: details under their term. */
+  'prop:orientation'?: UiDescriptionList['orientation'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -3380,6 +3396,37 @@ export type CustomElements = {
    */
   'ui-date-range-picker': Partial<
     UiDateRangePickerProps & BaseProps<UiDateRangePicker> & BaseEvents
+  >;
+
+  /**
+   * Key-value pairs, such as the details of an invoice or a user: each term (`<dt>`) with its
+   * details (`<dd>`), side by side (`horizontal`) or the details under the term (`vertical`).
+   *
+   * Put `<dt>` and `<dd>` elements directly inside it, as in a native `<dl>`; a term can have
+   * several details. The native list in the shadow root keeps the term and definition semantics.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `orientation`: `horizontal`: details beside their term. `vertical`: details under their term.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `<dt>` terms and `<dd>` details.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-description-list-term-width`: Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`. (default: `undefined`)
+   * - `--ui-description-list-gap`: Space between the pairs. Defaults to `--ui-space-gap-md`. (default: `undefined`)
+   * - `--ui-description-list-term-color`: Term colour. Defaults to `--ui-color-text-muted`. (default: `undefined`)
+   */
+  'ui-description-list': Partial<
+    UiDescriptionListProps & BaseProps<UiDescriptionList> & BaseEvents
   >;
 
   /**
@@ -6143,6 +6190,40 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * Key-value pairs, such as the details of an invoice or a user: each term (`<dt>`) with its
+   * details (`<dd>`), side by side (`horizontal`) or the details under the term (`vertical`).
+   *
+   * Put `<dt>` and `<dd>` elements directly inside it, as in a native `<dl>`; a term can have
+   * several details. The native list in the shadow root keeps the term and definition semantics.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `orientation`: `horizontal`: details beside their term. `vertical`: details under their term.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `<dt>` terms and `<dd>` details.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-description-list-term-width`: Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`. (default: `undefined`)
+   * - `--ui-description-list-gap`: Space between the pairs. Defaults to `--ui-space-gap-md`. (default: `undefined`)
+   * - `--ui-description-list-term-color`: Term colour. Defaults to `--ui-color-text-muted`. (default: `undefined`)
+   */
+  'ui-description-list': Partial<
+    UiDescriptionListProps &
+      UiDescriptionListSolidJsProps &
+      BaseProps<UiDescriptionList> &
+      BaseEvents
+  >;
+
+  /**
    * A disclosure: a summary line that shows or hides more content below it. Built on the native
    * `<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`.
    *
@@ -8159,6 +8240,12 @@ export type CustomCssProperties = {
   '--ui-date-picker-bg'?: string | undefined;
   /** Field border colour. Defaults to `--ui-color-border-default`. */
   '--ui-date-picker-border-color'?: string | undefined;
+  /** Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`. */
+  '--ui-description-list-term-width'?: string | undefined;
+  /** Space between the pairs. Defaults to `--ui-space-gap-md`. */
+  '--ui-description-list-gap'?: string | undefined;
+  /** Term colour. Defaults to `--ui-color-text-muted`. */
+  '--ui-description-list-term-color'?: string | undefined;
   /** Space inside the summary and the content. Defaults to `--ui-space-3`. */
   '--ui-details-padding'?: string | undefined;
   /** Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. */

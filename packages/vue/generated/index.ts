@@ -24,6 +24,7 @@ import type {
 } from '@heliumui/ui/data-grid';
 import type { UiDatePicker as UiDatePickerElement } from '@heliumui/ui/date-picker';
 import type { UiDateRangePicker as UiDateRangePickerElement } from '@heliumui/ui/date-range-picker';
+import type { UiDescriptionList as UiDescriptionListElement } from '@heliumui/ui/description-list';
 import type { UiDetails as UiDetailsElement } from '@heliumui/ui/details';
 import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
@@ -324,6 +325,8 @@ declare module 'vue' {
         'ui-open': Event & { currentTarget: UiDateRangePickerElement };
       }
     >;
+    /** Key-value pairs, such as the details of an invoice or a user: each term (`<dt>`) with its details (`<dd>`), side by side (`horizontal`) or the details under the term (`vertical`). Put `<dt>` and `<dd>` elements directly inside it, as in a native `<dl>`; a term can have several details. The native list in the shadow root keeps the term and definition semantics. */
+    'ui-description-list': UiElementType<UiDescriptionListElement, 'orientation', {}>;
     /** A disclosure: a summary line that shows or hides more content below it. Built on the native `<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`. */
     'ui-details': UiElementType<
       UiDetailsElement,

@@ -1490,7 +1490,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@940: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@943: string } } & HTMLElement"
               }
             },
             {
@@ -3781,7 +3781,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@400: {  }, __@dispose@1166: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@400: {  }, __@dispose@1169: {  } } | undefined"
               }
             },
             {
@@ -5153,7 +5153,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@400: {  }, __@dispose@1166: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@400: {  }, __@dispose@1169: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -6638,7 +6638,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@400: {  }, __@dispose@1166: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@400: {  }, __@dispose@1169: {  } } | undefined"
               }
             },
             {
@@ -11445,6 +11445,112 @@
           "declaration": {
             "name": "UiDateRangePicker",
             "module": "src/date-range-picker/date-range-picker.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/description-list/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/description-list/description-list.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-description-list",
+          "declaration": {
+            "name": "UiDescriptionList",
+            "module": "src/description-list/description-list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/description-list/description-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Key-value pairs, such as the details of an invoice or a user: each term (`<dt>`) with its\ndetails (`<dd>`), side by side (`horizontal`) or the details under the term (`vertical`).\n\nPut `<dt>` and `<dd>` elements directly inside it, as in a native `<dl>`; a term can have\nseveral details. The native list in the shadow root keeps the term and definition semantics.",
+          "name": "UiDescriptionList",
+          "cssProperties": [
+            {
+              "description": "Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`.",
+              "name": "--ui-description-list-term-width"
+            },
+            {
+              "description": "Space between the pairs. Defaults to `--ui-space-gap-md`.",
+              "name": "--ui-description-list-gap"
+            },
+            {
+              "description": "Term colour. Defaults to `--ui-color-text-muted`.",
+              "name": "--ui-description-list-term-color"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `<dt>` terms and `<dd>` details.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "DescriptionListOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "DescriptionListOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
+              "fieldName": "orientation",
+              "parsedType": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-description-list",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiDescriptionList",
+          "declaration": {
+            "name": "UiDescriptionList",
+            "module": "src/description-list/description-list.ts"
           }
         }
       ]
@@ -16550,7 +16656,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@400: {  }, __@dispose@1166: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@400: {  }, __@dispose@1169: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -24498,7 +24604,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@400: {  }, __@dispose@1166: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@400: {  }, __@dispose@1169: {  } } | undefined"
               }
             },
             {

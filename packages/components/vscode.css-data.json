@@ -298,6 +298,21 @@
       "values": []
     },
     {
+      "name": "--ui-description-list-term-width",
+      "description": "Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`.",
+      "values": []
+    },
+    {
+      "name": "--ui-description-list-gap",
+      "description": "Space between the pairs. Defaults to `--ui-space-gap-md`.",
+      "values": []
+    },
+    {
+      "name": "--ui-description-list-term-color",
+      "description": "Term colour. Defaults to `--ui-color-text-muted`.",
+      "values": []
+    },
+    {
       "name": "--ui-details-padding",
       "description": "Space inside the summary and the content. Defaults to `--ui-space-3`.",
       "values": []

@@ -15,6 +15,7 @@ import type { UiCombobox } from '../dist/combobox/combobox.js';
 import type { UiDataGrid } from '../dist/data-grid/data-grid.js';
 import type { UiDatePicker } from '../dist/date-picker/date-picker.js';
 import type { UiDateRangePicker } from '../dist/date-range-picker/date-range-picker.js';
+import type { UiDescriptionList } from '../dist/description-list/description-list.js';
 import type { UiDetails } from '../dist/details/details.js';
 import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
@@ -350,6 +351,10 @@ declare module 'svelte/elements' {
       'onui-open'?: (event: Event & { currentTarget: UiDateRangePicker }) => void;
       /** The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
       'onui-close'?: (event: Event & { currentTarget: UiDateRangePicker }) => void;
+    };
+    'ui-description-list': HTMLAttributes<UiDescriptionList> & {
+      /** `horizontal`: details beside their term. `vertical`: details under their term. */
+      orientation?: UiDescriptionList['orientation'] | null;
     };
     'ui-details': HTMLAttributes<UiDetails> & {
       /** The summary text, and the accessible name of the summary button. The `label` slot takes rich content. */

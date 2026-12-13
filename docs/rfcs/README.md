@@ -61,3 +61,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0039](0039-ui-file-upload.md) | `ui-file-upload` | accepted |
 | [RFC-0040](0040-ui-multi-select.md) | `ui-multi-select` | accepted |
 | [RFC-0041](0041-ui-avatar.md) | `ui-avatar`, `ui-avatar-group` | accepted |
+| [RFC-0042](0042-ui-description-list.md) | `ui-description-list` | accepted |
