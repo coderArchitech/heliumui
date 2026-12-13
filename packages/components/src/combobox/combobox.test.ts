@@ -468,9 +468,9 @@ describe('ui-combobox', () => {
       input(el).focus();
       await userEvent.keyboard('{ArrowDown}');
       await el.updateComplete;
-      await frame();
-      await el.updateComplete;
-      expect(rows(el).length).toBeGreaterThan(5);
+      // Until a ResizeObserver measures the list, only the overscan rows render; Firefox
+      // measures a frame or two later than Chromium.
+      await expect.poll(() => rows(el).length).toBeGreaterThan(5);
       expect(rows(el).length).toBeLessThan(60);
       expect(rows(el)[0]!.getAttribute('aria-setsize')).toBe('10000');
       expect(rows(el)[0]!.getAttribute('aria-posinset')).toBe('1');
