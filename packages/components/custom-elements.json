@@ -3749,7 +3749,7 @@
               "kind": "field",
               "name": "#onClick",
               "privacy": "private",
-              "description": "Clicks, seen on the host: an option picks it; the field, the input or the chevron opens or\ncloses the list (chips handle their own clicks)."
+              "description": "Clicks, seen on the host: an option picks it; the field, the input or the chevron opens or\ncloses the list. A click on a chip only focuses the input (its button removes the chip)."
             },
             {
               "kind": "field",
@@ -5084,7 +5084,7 @@
               "kind": "field",
               "name": "#onClick",
               "privacy": "private",
-              "description": "Clicks, seen on the host: an option picks it; the field, the input or the chevron opens or\ncloses the list (chips handle their own clicks).",
+              "description": "Clicks, seen on the host: an option picks it; the field, the input or the chevron opens or\ncloses the list. A click on a chip only focuses the input (its button removes the chip).",
               "inheritedFrom": {
                 "name": "ComboboxBase",
                 "module": "src/combobox/combobox-base.ts"
@@ -15638,6 +15638,25 @@
               }
             },
             {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the text input. With `delegatesFocus` alone, focus would go to the first chip's\nremove button, the first focusable element in the shadow root."
+            },
+            {
               "kind": "field",
               "name": "multiple",
               "type": {
@@ -16509,7 +16528,7 @@
               "kind": "field",
               "name": "#onClick",
               "privacy": "private",
-              "description": "Clicks, seen on the host: an option picks it; the field, the input or the chevron opens or\ncloses the list (chips handle their own clicks).",
+              "description": "Clicks, seen on the host: an option picks it; the field, the input or the chevron opens or\ncloses the list. A click on a chip only focuses the input (its button removes the chip).",
               "inheritedFrom": {
                 "name": "ComboboxBase",
                 "module": "src/combobox/combobox-base.ts"

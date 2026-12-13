@@ -3921,6 +3921,8 @@ export type CustomElements = {
    *
    * Methods that can be called to access component functionality.
    *
+   * - `focus(options?: FocusOptions) => void`: Focuses the text input. With `delegatesFocus` alone, focus would go to the first chip's
+   * remove button, the first focusable element in the shadow root.
    * - `show() => void`: Opens the list. Fires no event and does not move focus.
    * - `hide() => void`: Closes the list. Fires no event.
    * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
@@ -6608,6 +6610,8 @@ export type CustomElementsSolidJs = {
    *
    * Methods that can be called to access component functionality.
    *
+   * - `focus(options?: FocusOptions) => void`: Focuses the text input. With `delegatesFocus` alone, focus would go to the first chip's
+   * remove button, the first focusable element in the shadow root.
    * - `show() => void`: Opens the list. Fires no event and does not move focus.
    * - `hide() => void`: Closes the list. Fires no event.
    * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.

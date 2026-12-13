@@ -133,6 +133,16 @@ export class UiMultiSelect extends ComboboxBase {
     return '';
   }
 
+  /**
+   * Focuses the text input. With `delegatesFocus` alone, focus would go to the first chip's
+   * remove button, the first focusable element in the shadow root.
+   */
+  override focus(options?: FocusOptions): void {
+    const input = this.renderRoot.querySelector<HTMLInputElement>('#control');
+    if (input) input.focus(options);
+    else super.focus(options);
+  }
+
   protected override get multiple(): boolean {
     return true;
   }
@@ -157,7 +167,9 @@ export class UiMultiSelect extends ComboboxBase {
       this.#keep = value;
     }
     this.#user(
-      this.#selected.has(value) ? this.#values.filter((v) => v !== value) : [...this.#values, value],
+      this.#selected.has(value)
+        ? this.#values.filter((v) => v !== value)
+        : [...this.#values, value],
     );
   }
 
@@ -259,7 +271,9 @@ export class UiMultiSelect extends ComboboxBase {
     const remove = this.localize.term('remove');
     return this.#values.map((value) => {
       const label = this.labelOf(value) ?? value;
-      return html`<span class="chip"
+      // A press on a chip would focus its button (delegatesFocus); the host's click handler
+      // focuses the input instead.
+      return html`<span class="chip" @mousedown=${(event: Event) => event.preventDefault()}
         ><span class="chip-text">${label}</span>${
           locked
             ? nothing
@@ -267,11 +281,7 @@ export class UiMultiSelect extends ComboboxBase {
                 type="button"
                 tabindex="-1"
                 aria-label="${remove} ${label}"
-                @mousedown=${(event: Event) => event.preventDefault()}
-                @click=${() => {
-                  this.#remove(value);
-                  this.focus();
-                }}
+                @click=${() => this.#remove(value)}
               >
                 ${close()}
               </button>`
@@ -288,8 +298,6 @@ export class UiMultiSelect extends ComboboxBase {
         aria-hidden="true"
         tabindex="-1"
         ?required=${this.required}
-      /><span id="count" hidden
-        >${count ? this.localize.term('selectedCount', count) : ''}</span
-      >`;
+      /><span id="count" hidden>${count ? this.localize.term('selectedCount', count) : ''}</span>`;
   }
 }

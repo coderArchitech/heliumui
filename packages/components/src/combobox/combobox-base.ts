@@ -338,7 +338,7 @@ export abstract class ComboboxBase extends FormAssociated(UiElement) {
 
   /**
    * Clicks, seen on the host: an option picks it; the field, the input or the chevron opens or
-   * closes the list (chips handle their own clicks).
+   * closes the list. A click on a chip only focuses the input (its button removes the chip).
    */
   #onClick = (event: MouseEvent) => {
     const path = event.composedPath();
@@ -347,8 +347,8 @@ export abstract class ComboboxBase extends FormAssociated(UiElement) {
     );
     if (row) return this.#pickIndex(Number(row.dataset.index));
     if (!path.includes(this.renderRoot.querySelector('[part="field"]')!)) return;
-    if (path.some((n) => (n as Element).classList?.contains('chip'))) return;
     this.#input?.focus();
+    if (path.some((n) => (n as Element).classList?.contains('chip'))) return;
     // A pointer press while open has already light-dismissed the list.
     if (this.#wasOpen) this.#wasOpen = false;
     else if (this.open) this.overlay.requestClose('trigger');
