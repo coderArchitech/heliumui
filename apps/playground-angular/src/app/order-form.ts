@@ -5,7 +5,8 @@ import { UiModule } from '@heliumui/angular';
 /**
  * Scenario `/scenarios/order-form` (e2e/README.md): `ui-combobox` with Reactive Forms
  * (`UiTextValueAccessor`: writes `value`, reads it on `input`), `ui-number-input` with
- * `UiNumberValueAccessor` (`valueAsNumber`), `ui-file-upload` with `UiFileValueAccessor` (`files`), a native submit whose FormData
+ * `UiNumberValueAccessor` (`valueAsNumber`), `ui-file-upload` with `UiFileValueAccessor` (`files`),
+ * `ui-multi-select` with `UiMultiValueAccessor` (the `values` array), a native submit whose FormData
  * is shown as a query string, and a native reset mirrored into the form model. `ngNoForm`
  * keeps the browser's own reset and validation. OnPush, zoneless and with Zone.js.
  */
@@ -51,6 +52,14 @@ import { UiModule } from '@heliumui/angular';
         (input)="log('input:attachments')"
         (change)="log('change:attachments')"
       ></ui-file-upload>
+      <ui-multi-select
+        label="Tags"
+        name="tags"
+        [options]="tagOptions"
+        [formControl]="tags"
+        (input)="log('input:tags')"
+        (change)="log('change:tags')"
+      ></ui-multi-select>
       <div class="actions">
         <ui-button type="submit" variant="primary">Submit</ui-button>
         <ui-button type="reset">Reset</ui-button>
@@ -69,6 +78,10 @@ import { UiModule } from '@heliumui/angular';
       <dt>Attachments (bound)</dt>
       <dd>
         <output data-testid="attachments-value">{{ attachmentsValue() }}</output>
+      </dd>
+      <dt>Tags (bound)</dt>
+      <dd>
+        <output data-testid="tags-value">{{ tagsValue() }}</output>
       </dd>
       <dt>Events</dt>
       <dd>
@@ -98,6 +111,14 @@ export class OrderFormComponent {
   /** `UiFileValueAccessor` writes and reports `files`. */
   readonly attachments = new FormControl<File[]>([], { nonNullable: true });
   readonly attachmentsValue = signal('');
+  readonly tagOptions = [
+    { value: 'gift', label: 'Gift wrap' },
+    { value: 'express', label: 'Express' },
+    { value: 'fragile', label: 'Fragile' },
+  ];
+  /** `UiMultiValueAccessor` writes and reports the `values` array. */
+  readonly tags = new FormControl<string[]>([], { nonNullable: true });
+  readonly tagsValue = signal('');
   readonly events = signal<string[]>([]);
   readonly result = signal('');
 
@@ -109,6 +130,7 @@ export class OrderFormComponent {
     this.attachments.valueChanges.subscribe((files) =>
       this.attachmentsValue.set(files.map((f) => f.name).join(',')),
     );
+    this.tags.valueChanges.subscribe((tags) => this.tagsValue.set(tags.join(',')));
   }
 
   log(event: string): void {
@@ -119,6 +141,7 @@ export class OrderFormComponent {
     this.country.setValue('gr');
     this.quantity.setValue(5);
     this.attachments.setValue([new File(['%PDF-1.7'], 'order.pdf', { type: 'application/pdf' })]);
+    this.tags.setValue(['gift', 'fragile']);
   }
 
   /** The controls reset themselves (formResetCallback) without events; reset the model too. */
@@ -126,6 +149,7 @@ export class OrderFormComponent {
     this.country.reset();
     this.quantity.reset();
     this.attachments.reset();
+    this.tags.reset();
     this.result.set('');
   }
 

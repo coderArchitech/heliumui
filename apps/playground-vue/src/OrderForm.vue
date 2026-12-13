@@ -1,9 +1,10 @@
 <script setup lang="ts">
-// Scenario `/scenarios/order-form` (e2e/README.md): `v-model` on the UiCombobox wrapper, a
+// Scenario `/scenarios/order-form` (e2e/README.md): `v-model` on the UiCombobox,
+// UiNumberInput, UiFileUpload and UiMultiSelect (an array) wrappers, a
 // native submit whose FormData is shown as a query string, and a native reset mirrored into
 // the ref. Shared by the Vite and Nuxt builds.
 import { ref, version } from 'vue';
-import { UiCombobox, UiFileUpload, UiNumberInput } from '@heliumui/vue';
+import { UiCombobox, UiFileUpload, UiMultiSelect, UiNumberInput } from '@heliumui/vue';
 // Elements without a wrapper are used natively; import them to define them.
 import '@heliumui/ui/button';
 
@@ -13,12 +14,19 @@ const countries = [
   { value: 'fr', label: 'France' },
   { value: 'gr', label: 'Greece' },
 ];
+const tagOptions = [
+  { value: 'gift', label: 'Gift wrap' },
+  { value: 'express', label: 'Express' },
+  { value: 'fragile', label: 'Fragile' },
+];
 const country = ref('');
 // `v-model` on UiNumberInput is `valueAsNumber`: `NaN` for an empty field.
 const quantity = ref(NaN);
 const show = (n: number) => (Number.isNaN(n) ? '' : String(n));
 // `v-model` on UiFileUpload is `files`.
 const files = ref<File[]>([]);
+// `v-model` on UiMultiSelect is the `values` array.
+const tags = ref<string[]>([]);
 const events = ref<string[]>([]);
 const result = ref('');
 const log = (event: string) => events.value.push(event);
@@ -28,6 +36,7 @@ function reset() {
   country.value = '';
   quantity.value = NaN;
   files.value = [];
+  tags.value = [];
   result.value = '';
 }
 
@@ -35,6 +44,7 @@ function fill() {
   country.value = 'gr';
   quantity.value = 5;
   files.value = [new File(['%PDF-1.7'], 'order.pdf', { type: 'application/pdf' })];
+  tags.value = ['gift', 'fragile'];
 }
 
 function submit(event: Event) {
@@ -81,6 +91,14 @@ function submit(event: Event) {
       @input="log('input:attachments')"
       @change="log('change:attachments')"
     />
+    <UiMultiSelect
+      v-model="tags"
+      label="Tags"
+      name="tags"
+      :options.prop="tagOptions"
+      @input="log('input:tags')"
+      @change="log('change:tags')"
+    />
     <div class="actions">
       <ui-button type="submit" variant="primary">Submit</ui-button>
       <ui-button type="reset">Reset</ui-button>
@@ -99,6 +117,10 @@ function submit(event: Event) {
     <dt>Attachments (bound)</dt>
     <dd>
       <output data-testid="attachments-value">{{ files.map((f) => f.name).join(',') }}</output>
+    </dd>
+    <dt>Tags (bound)</dt>
+    <dd>
+      <output data-testid="tags-value">{{ tags.join(',') }}</output>
     </dd>
     <dt>Events</dt>
     <dd>

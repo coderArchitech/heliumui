@@ -1,7 +1,7 @@
-// The order form scenario through each adapter: ui-combobox, ui-number-input and
-// ui-file-upload as React controlled components, with Angular Reactive Forms
-// (UiTextValueAccessor, UiNumberValueAccessor, UiFileValueAccessor), Vue v-model and plain
-// listeners in HTML. Files come from the real file chooser and from a drop. Filtering and picking by
+// The order form scenario through each adapter: ui-combobox, ui-number-input, ui-file-upload
+// and ui-multi-select as React controlled components, with Angular Reactive Forms
+// (UiTextValueAccessor, UiNumberValueAccessor, UiFileValueAccessor, UiMultiValueAccessor), Vue
+// v-model (an array for the multi-select) and plain listeners in HTML. Files come from the real file chooser and from a drop. Filtering and picking by
 // keyboard and pointer, typing and stepping a number in the locale format, value binding both
 // ways, events only on user input, focus staying in the text field, required and range
 // validation, FormData on submit and reset.
@@ -152,7 +152,9 @@ test.describe('ui-number-input in a form', () => {
     await quantity.press('ArrowDown'); // one step down, kept within the maximum
     await expect(quantity).toHaveValue('99');
     await page.getByRole('button', { name: 'Submit' }).click();
-    await expect(out('form-result')).toHaveText('country=gr&quantity=99&attachments=order.pdf');
+    await expect(out('form-result')).toHaveText(
+      'country=gr&quantity=99&attachments=order.pdf&tags=gift&tags=fragile',
+    );
   });
 
   test('reset clears the field and the framework state', async ({ page }) => {
@@ -253,5 +255,93 @@ test.describe('ui-file-upload in a form', () => {
     await page.getByRole('button', { name: 'Reset' }).click();
     await expect(page.getByRole('list', { name: 'Attachments' })).toHaveCount(0);
     await expect(out('attachments-value')).toBeEmpty();
+  });
+});
+
+test.describe('ui-multi-select in a form', () => {
+  const tagsOf = (page: Page) => page.getByRole('combobox', { name: 'Tags' });
+  const chips = (page: Page) => page.locator('ui-multi-select .chip-text');
+
+  test('picks several values with Enter; the list stays open and focus stays in the field', async ({
+    page,
+  }) => {
+    const { out } = await open(page);
+    const tags = tagsOf(page);
+    await tags.fill('gi');
+    await expect(out('tags-value')).toBeEmpty(); // typing alone changes nothing
+    await tags.press('Enter');
+    await expect(out('tags-value')).toHaveText('gift');
+    await expect(tags).toHaveAttribute('aria-expanded', 'true');
+    await expect(tags).toHaveValue('');
+    await expect(tags).toBeFocused();
+    await tags.fill('fra');
+    await tags.press('Enter');
+    await expect(out('tags-value')).toHaveText('gift,fragile');
+    await expect(chips(page)).toHaveText(['Gift wrap', 'Fragile']);
+    await expect(page.getByRole('listbox', { name: 'Tags' })).toHaveAttribute(
+      'aria-multiselectable',
+      'true',
+    );
+    await expect(out('event-log')).toHaveText('input:tags change:tags input:tags change:tags');
+  });
+
+  test('toggles options with the pointer and removes chips', async ({ page }) => {
+    const { out } = await open(page);
+    const tags = tagsOf(page);
+    await tags.click();
+    await page.getByRole('option', { name: 'Express' }).click();
+    await page.getByRole('option', { name: 'Gift wrap' }).click();
+    await expect(out('tags-value')).toHaveText('express,gift');
+    await page.getByRole('option', { name: 'Express' }).click(); // deselects
+    await expect(out('tags-value')).toHaveText('gift');
+    await tags.press('Escape');
+    await page.getByRole('button', { name: 'Remove Gift wrap' }).click();
+    await expect(out('tags-value')).toBeEmpty();
+    await expect(tags).toBeFocused();
+    await expect(out('event-log')).toHaveText(
+      'input:tags change:tags input:tags change:tags input:tags change:tags input:tags change:tags',
+    );
+  });
+
+  test('Backspace in the empty field removes the last chip', async ({ page }) => {
+    const { out } = await open(page);
+    const tags = tagsOf(page);
+    await tags.focus();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter'); // Gift wrap
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter'); // Express
+    await expect(out('tags-value')).toHaveText('gift,express');
+    await page.keyboard.press('Backspace');
+    await expect(out('tags-value')).toHaveText('gift');
+    await expect(chips(page)).toHaveText(['Gift wrap']);
+  });
+
+  test('takes values set from code without firing events', async ({ page }) => {
+    const { out } = await open(page);
+    await page.getByRole('button', { name: 'Fill from code' }).click();
+    await expect(chips(page)).toHaveText(['Gift wrap', 'Fragile']);
+    await expect(page.getByRole('button', { name: 'Remove Fragile' })).toBeAttached();
+    await expect(out('tags-value')).toHaveText('gift,fragile');
+    await expect(out('event-log')).toBeEmpty();
+  });
+
+  test('submits one FormData entry per value; reset clears the chips and the framework state', async ({
+    page,
+  }) => {
+    const { country, out } = await open(page);
+    await country.fill('aus');
+    await country.press('Enter');
+    const tags = tagsOf(page);
+    await tags.fill('exp');
+    await tags.press('Enter');
+    await tags.fill('fra');
+    await tags.press('Enter');
+    await tags.press('Escape');
+    await page.getByRole('button', { name: 'Submit' }).click();
+    await expect(out('form-result')).toHaveText('country=at&quantity=&tags=express&tags=fragile');
+    await page.getByRole('button', { name: 'Reset' }).click();
+    await expect(chips(page)).toHaveCount(0);
+    await expect(out('tags-value')).toBeEmpty();
   });
 });
