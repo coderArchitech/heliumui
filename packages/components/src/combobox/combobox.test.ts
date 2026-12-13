@@ -268,7 +268,8 @@ describe('ui-combobox', () => {
       // Click an element in the page: a point outside the test iframe (its default viewport
       // is 414 px wide) takes keyboard focus out of the iframe in Firefox, breaking later tests.
       const outside = document.body.appendChild(document.createElement('div'));
-      outside.style.cssText = 'position: fixed; inset: auto 0 0 auto; inline-size: 40px; block-size: 40px';
+      outside.style.cssText =
+        'position: fixed; inset: auto 0 0 auto; inline-size: 40px; block-size: 40px';
       await userEvent.click(outside);
       outside.remove();
       expect(isOpen(el)).toBe(false);
