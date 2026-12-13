@@ -34,6 +34,22 @@
       "types": "./dist/alert/alert.d.ts",
       "default": "./dist/alert/alert.js"
     },
+    "./avatar": {
+      "types": "./dist/avatar/define.d.ts",
+      "default": "./dist/avatar/define.js"
+    },
+    "./avatar/class": {
+      "types": "./dist/avatar/avatar.d.ts",
+      "default": "./dist/avatar/avatar.js"
+    },
+    "./avatar-group": {
+      "types": "./dist/avatar-group/define.d.ts",
+      "default": "./dist/avatar-group/define.js"
+    },
+    "./avatar-group/class": {
+      "types": "./dist/avatar-group/avatar-group.d.ts",
+      "default": "./dist/avatar-group/avatar-group.js"
+    },
     "./badge": {
       "types": "./dist/badge/define.d.ts",
       "default": "./dist/badge/define.js"
@@ -114,6 +130,14 @@
       "types": "./dist/date-range-picker/date-range-picker.d.ts",
       "default": "./dist/date-range-picker/date-range-picker.js"
     },
+    "./description-list": {
+      "types": "./dist/description-list/define.d.ts",
+      "default": "./dist/description-list/define.js"
+    },
+    "./description-list/class": {
+      "types": "./dist/description-list/description-list.d.ts",
+      "default": "./dist/description-list/description-list.js"
+    },
     "./details": {
       "types": "./dist/details/define.d.ts",
       "default": "./dist/details/define.js"
@@ -137,6 +161,14 @@
     "./divider/class": {
       "types": "./dist/divider/divider.d.ts",
       "default": "./dist/divider/divider.js"
+    },
+    "./empty-state": {
+      "types": "./dist/empty-state/define.d.ts",
+      "default": "./dist/empty-state/define.js"
+    },
+    "./empty-state/class": {
+      "types": "./dist/empty-state/empty-state.d.ts",
+      "default": "./dist/empty-state/empty-state.js"
     },
     "./field": {
       "types": "./dist/field/define.d.ts",
@@ -250,6 +282,14 @@
       "types": "./dist/select/select.d.ts",
       "default": "./dist/select/select.js"
     },
+    "./skeleton": {
+      "types": "./dist/skeleton/define.d.ts",
+      "default": "./dist/skeleton/define.js"
+    },
+    "./skeleton/class": {
+      "types": "./dist/skeleton/skeleton.d.ts",
+      "default": "./dist/skeleton/skeleton.js"
+    },
     "./spinner": {
       "types": "./dist/spinner/define.d.ts",
       "default": "./dist/spinner/define.js"
@@ -265,6 +305,14 @@
     "./stack/class": {
       "types": "./dist/stack/stack.d.ts",
       "default": "./dist/stack/stack.js"
+    },
+    "./stat": {
+      "types": "./dist/stat/define.d.ts",
+      "default": "./dist/stat/define.js"
+    },
+    "./stat/class": {
+      "types": "./dist/stat/stat.d.ts",
+      "default": "./dist/stat/stat.js"
     },
     "./switch": {
       "types": "./dist/switch/define.d.ts",

@@ -2,6 +2,8 @@
 import type { UiElementType } from '../src/types.js';
 import type { UiAccordion as UiAccordionElement } from '@heliumui/ui/accordion';
 import type { UiAlert as UiAlertElement } from '@heliumui/ui/alert';
+import type { UiAvatar as UiAvatarElement } from '@heliumui/ui/avatar';
+import type { UiAvatarGroup as UiAvatarGroupElement } from '@heliumui/ui/avatar-group';
 import type { UiBadge as UiBadgeElement } from '@heliumui/ui/badge';
 import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
 import type { UiCalendar as UiCalendarElement, CalendarChangeDetail } from '@heliumui/ui/calendar';
@@ -22,9 +24,11 @@ import type {
 } from '@heliumui/ui/data-grid';
 import type { UiDatePicker as UiDatePickerElement } from '@heliumui/ui/date-picker';
 import type { UiDateRangePicker as UiDateRangePickerElement } from '@heliumui/ui/date-range-picker';
+import type { UiDescriptionList as UiDescriptionListElement } from '@heliumui/ui/description-list';
 import type { UiDetails as UiDetailsElement } from '@heliumui/ui/details';
 import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
+import type { UiEmptyState as UiEmptyStateElement } from '@heliumui/ui/empty-state';
 import type { UiField as UiFieldElement } from '@heliumui/ui/field';
 import type { UiFileUpload as UiFileUploadElement } from '@heliumui/ui/file-upload';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
@@ -47,8 +51,10 @@ import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiRadio as UiRadioElement } from '@heliumui/ui/radio-group';
 import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-group';
 import type { UiSelect as UiSelectElement } from '@heliumui/ui/select';
+import type { UiSkeleton as UiSkeletonElement } from '@heliumui/ui/skeleton';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
+import type { UiStat as UiStatElement } from '@heliumui/ui/stat';
 import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
 import type { UiTab as UiTabElement } from '@heliumui/ui/tabs';
 import type { UiTabPanel as UiTabPanelElement } from '@heliumui/ui/tabs';
@@ -130,6 +136,14 @@ declare module 'vue' {
       'variant' | 'label' | 'dismissible',
       { 'ui-close': CustomEvent<void> & { currentTarget: UiAlertElement } }
     >;
+    /** A picture of a person or an organisation: an image (`src`), else initials (from `initials` or `label`), else the `icon` slot, else a generic person glyph (`initials=""` skips the initials). An image that fails to load falls back the same way. `label` is the name screen readers hear, as an image ("Ada Lovelace"). Without it the avatar is decorative and hidden from them, which suits an avatar next to the visible name. */
+    'ui-avatar': UiElementType<
+      UiAvatarElement,
+      'src' | 'label' | 'initials' | 'size' | 'shape',
+      {}
+    >;
+    /** A row of overlapping avatars, such as the members of a team. With `max` it shows the first `max` avatars and a "+N" count for the rest. Put `ui-avatar` elements (or images of the same size) inside it; the group sets their size through `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says what the people have in common ("Project members"). */
+    'ui-avatar-group': UiElementType<UiAvatarGroupElement, 'max' | 'label' | 'size', {}>;
     /** A small status or count marker: short text ("Draft", "Overdue"), a number (`count`, capped at `max` as "99+") or a dot (`dot`). It is static text, not a control. `label` replaces what screen readers hear ("3 unread messages" for a count of 3); the visual content is then hidden from them. A `dot` has no text, so it needs `label`. */
     'ui-badge': UiElementType<
       UiBadgeElement,
@@ -314,6 +328,8 @@ declare module 'vue' {
         'ui-open': Event & { currentTarget: UiDateRangePickerElement };
       }
     >;
+    /** Key-value pairs, such as the details of an invoice or a user: each term (`<dt>`) with its details (`<dd>`), side by side (`horizontal`) or the details under the term (`vertical`). Put `<dt>` and `<dd>` elements directly inside it, as in a native `<dl>`; a term can have several details. The native list in the shadow root keeps the term and definition semantics. */
+    'ui-description-list': UiElementType<UiDescriptionListElement, 'orientation', {}>;
     /** A disclosure: a summary line that shows or hides more content below it. Built on the native `<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`. */
     'ui-details': UiElementType<
       UiDetailsElement,
@@ -331,6 +347,8 @@ declare module 'vue' {
     >;
     /** A line that separates groups of content, horizontal (between sections) or vertical (between items in a row), with an optional label in the middle ("or"). */
     'ui-divider': UiElementType<UiDividerElement, 'orientation' | 'label', {}>;
+    /** What a page, table or panel shows when it has nothing to show yet: an icon or illustration, a title, a short message and the actions that fix it ("Create invoice", "Clear filters"). Empty sections are not rendered. For a title that is a heading, slot one (`<h2 slot="label">`); the `label` attribute is plain text. The empty state is not announced when it appears; announce search results in the app if needed. */
+    'ui-empty-state': UiElementType<UiEmptyStateElement, 'label' | 'size', {}>;
     /** Label, hint, error and required marker for a control that has none of its own: a native `<select>`, a third-party widget or a custom control. The `ui-*` form controls have these built in and do not need it. */
     'ui-field': UiElementType<UiFieldElement, 'label' | 'hint' | 'error' | 'required', {}>;
     /** A drop zone and file list for attaching files to a form: drag files onto it or press it to choose them. Files that `accept` or `max-size` rule out are listed with the reason and not submitted. With an `upload` callback, each accepted file uploads at once with progress, and failed uploads can be retried. The files are submitted under `name`. */
@@ -515,12 +533,20 @@ declare module 'vue' {
         'ui-open': Event & { currentTarget: UiSelectElement };
       }
     >;
+    /** A placeholder in the shape of content that is still loading: lines of text, a block (an image, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under `prefers-reduced-motion`. Skeletons are hidden from screen readers. Mark the region that is loading with `aria-busy="true"` and give it a visually hidden "Loading" text, or announce when it is ready, so screen-reader users know what is happening. Size a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`; text lines follow the surrounding font. */
+    'ui-skeleton': UiElementType<UiSkeletonElement, 'variant' | 'lines', {}>;
     /** A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers announce it as a busy progress bar named "Loading" (translated), or `label`. Use `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a button's own action. */
     'ui-spinner': UiElementType<UiSpinnerElement, 'size' | 'label', {}>;
     /** Lays out its children in a column or a row with a token gap, optional wrapping and alignment. It is a flex container with no semantics of its own. The same layout is available without JavaScript as CSS classes in `@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`, `ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and `ui-stack-justify-{start|center|end|between}`. */
     'ui-stack': UiElementType<
       UiStackElement,
       'direction' | 'gap' | 'wrap' | 'align' | 'justify',
+      {}
+    >;
+    /** A key figure with its label, such as "Revenue: € 48,200", and an optional change ("+12%") with an arrow for its direction (`trend`). Up is green and down is red unless `sentiment` says otherwise, for figures where less is better, such as costs. Values and changes are shown as given; format them in the app (for example with `Intl.NumberFormat`). The arrow is decorative, so put the direction in the change text ("+12%") or in `change-label` ("Up 12% from last month"). */
+    'ui-stat': UiElementType<
+      UiStatElement,
+      'label' | 'value' | 'change' | 'changeLabel' | 'trend' | 'sentiment' | 'hint',
       {}
     >;
     /** An on/off switch for a setting, associated with its form like a checkbox. */

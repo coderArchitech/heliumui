@@ -133,6 +133,151 @@
           }
         },
         {
+          "name": "ui-avatar-group",
+          "description": "A row of overlapping avatars, such as the members of a team. With `max` it shows the first\n`max` avatars and a \"+N\" count for the rest.\n\nPut `ui-avatar` elements (or images of the same size) inside it; the group sets their size\nthrough `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says\nwhat the people have in common (\"Project members\").\n\n---\n\n\n### **Slots:**\n - _default_ - The avatars.\n\n### **CSS Properties:**\n - **--ui-avatar-group-overlap** - How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. _(default: undefined)_\n- **--ui-avatar-group-ring-color** - The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **count** - The \"+N\" count of avatars beyond `max`. Hidden when all avatars show.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "max",
+              "description": "The most avatars to show; the rest are counted as \"+N\". Unset shows them all.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "label",
+              "description": "What screen readers hear for the group, for example \"Project members\".",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Size of the avatars and the count.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The avatars."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "max",
+                "description": "The most avatars to show; the rest are counted as \"+N\". Unset shows them all.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "label",
+                "description": "What screen readers hear for the group, for example \"Project members\".",
+                "type": "string | undefined"
+              },
+              {
+                "name": "size",
+                "description": "Size of the avatars and the count.",
+                "type": "'sm' | 'md' | 'lg'"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiAvatarGroup",
+            "module": "@heliumui/ui/avatar-group"
+          }
+        },
+        {
+          "name": "ui-avatar",
+          "description": "A picture of a person or an organisation: an image (`src`), else initials (from `initials`\nor `label`), else the `icon` slot, else a generic person glyph (`initials=\"\"` skips the\ninitials). An image that fails to load falls back the same way.\n\n`label` is the name screen readers hear, as an image (\"Ada Lovelace\"). Without it the avatar\nis decorative and hidden from them, which suits an avatar next to the visible name.\n\n---\n\n\n### **Slots:**\n - **icon** - A fallback icon shown when there is no image and no initials. Defaults to a person glyph.\n\n### **CSS Properties:**\n - **--ui-avatar-size** - Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`. _(default: undefined)_\n- **--ui-avatar-bg** - Background behind initials and icons. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-avatar-color** - Initials and icon colour. Defaults to `--ui-color-selection-fg`. _(default: undefined)_\n- **--ui-avatar-radius** - Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square). _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the fallback icon.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "src",
+              "description": "Image URL. If it fails to load, the avatar shows the initials or the icon instead.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "label",
+              "description": "The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "initials",
+              "description": "Initials to show instead of the ones taken from `label`, for example \"AL\". An empty string\nshows the icon instead of initials.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Avatar size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "shape",
+              "description": "Outline: a circle for people, a rounded square for organisations and teams.",
+              "value": {
+                "type": "'circle' | 'square'",
+                "default": "'circle'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "icon",
+              "description": "A fallback icon shown when there is no image and no initials. Defaults to a person glyph."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "src",
+                "description": "Image URL. If it fails to load, the avatar shows the initials or the icon instead.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "label",
+                "description": "The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "initials",
+                "description": "Initials to show instead of the ones taken from `label`, for example \"AL\". An empty string\nshows the icon instead of initials.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "size",
+                "description": "Avatar size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "shape",
+                "description": "Outline: a circle for people, a rounded square for organisations and teams.",
+                "type": "'circle' | 'square'"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiAvatar",
+            "module": "@heliumui/ui/avatar"
+          }
+        },
+        {
           "name": "ui-badge",
           "description": "A small status or count marker: short text (\"Draft\", \"Overdue\"), a number (`count`, capped\nat `max` as \"99+\") or a dot (`dot`). It is static text, not a control.\n\n`label` replaces what screen readers hear (\"3 unread messages\" for a count of 3); the\nvisual content is then hidden from them. A `dot` has no text, so it needs `label`.\n\n---\n\n\n### **Slots:**\n - _default_ - The badge text. Ignored with `count` or `dot`.\n\n### **CSS Properties:**\n - **--ui-badge-bg** - Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`). _(default: undefined)_\n- **--ui-badge-color** - Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`). _(default: undefined)_\n- **--ui-badge-border-color** - Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`). _(default: undefined)_\n- **--ui-badge-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_",
           "doc-url": "",
@@ -1319,7 +1464,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@391: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@391: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -1931,6 +2076,42 @@
           }
         },
         {
+          "name": "ui-description-list",
+          "description": "Key-value pairs, such as the details of an invoice or a user: each term (`<dt>`) with its\ndetails (`<dd>`), side by side (`horizontal`) or the details under the term (`vertical`).\n\nPut `<dt>` and `<dd>` elements directly inside it, as in a native `<dl>`; a term can have\nseveral details. The native list in the shadow root keeps the term and definition semantics.\n\n---\n\n\n### **Slots:**\n - _default_ - The `<dt>` terms and `<dd>` details.\n\n### **CSS Properties:**\n - **--ui-description-list-term-width** - Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`. _(default: undefined)_\n- **--ui-description-list-gap** - Space between the pairs. Defaults to `--ui-space-gap-md`. _(default: undefined)_\n- **--ui-description-list-term-color** - Term colour. Defaults to `--ui-color-text-muted`. _(default: undefined)_",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "orientation",
+              "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
+              "value": {
+                "type": "'vertical' | 'horizontal'",
+                "default": "'horizontal'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `<dt>` terms and `<dd>` details."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "orientation",
+                "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
+                "type": "'vertical' | 'horizontal'"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiDescriptionList",
+            "module": "@heliumui/ui/description-list"
+          }
+        },
+        {
           "name": "ui-details",
           "description": "A disclosure: a summary line that shows or hides more content below it. Built on the native\n`<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`.\n\n---\n\n\n### **Events:**\n - **ui-open** - The user opened it (click, Enter or Space on the summary). Cancelable: `preventDefault()` keeps it closed. Not fired when `open` is set from code.\n- **ui-close** - The user closed it. Cancelable: `preventDefault()` keeps it open. Not fired when `open` is set from code, or when a `ui-accordion` closes it because another item opened.\n\n### **Slots:**\n - _default_ - The content shown when open.\n- **label** - Rich summary content. Use the `label` attribute for plain text.\n- **suffix** - Content at the end of the summary line, such as a badge.\n\n### **CSS Properties:**\n - **--ui-details-padding** - Space inside the summary and the content. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **header** - The native `<summary>`, the button that opens and closes it.\n- **label** - The summary text.\n- **icon** - The chevron, which turns when open.\n- **body** - The box around the content.",
           "doc-url": "",
@@ -2180,6 +2361,66 @@
           "source": {
             "symbol": "UiDivider",
             "module": "@heliumui/ui/divider"
+          }
+        },
+        {
+          "name": "ui-empty-state",
+          "description": "What a page, table or panel shows when it has nothing to show yet: an icon or illustration,\na title, a short message and the actions that fix it (\"Create invoice\", \"Clear filters\").\nEmpty sections are not rendered.\n\nFor a title that is a heading, slot one (`<h2 slot=\"label\">`); the `label` attribute is\nplain text. The empty state is not announced when it appears; announce search results in\nthe app if needed.\n\n---\n\n\n### **Slots:**\n - _default_ - The message.\n- **label** - The title, usually a heading. Use the `label` attribute for plain text.\n- **icon** - An icon or illustration above the title. Decorative unless it has its own name.\n- **actions** - Buttons or links that resolve the empty state.\n\n### **CSS Properties:**\n - **--ui-empty-state-icon-size** - Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`). _(default: undefined)_\n- **--ui-empty-state-icon-color** - Colour of the icon. Defaults to `--ui-color-text-muted`. _(default: undefined)_\n- **--ui-empty-state-max-width** - Line length of the title and message. Defaults to `32rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the icon. Hidden when empty.\n- **label** - Wrapper around the title. Hidden when empty.\n- **body** - Wrapper around the message. Hidden when empty.\n- **footer** - Wrapper around the actions. Hidden when empty.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "The title as plain text, for example \"No invoices yet\".",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "size",
+              "description": "`sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The message."
+            },
+            {
+              "name": "label",
+              "description": "The title, usually a heading. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "icon",
+              "description": "An icon or illustration above the title. Decorative unless it has its own name."
+            },
+            {
+              "name": "actions",
+              "description": "Buttons or links that resolve the empty state."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "The title as plain text, for example \"No invoices yet\".",
+                "type": "string | undefined"
+              },
+              {
+                "name": "size",
+                "description": "`sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page.",
+                "type": "'sm' | 'md' | 'lg'"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiEmptyState",
+            "module": "@heliumui/ui/empty-state"
           }
         },
         {
@@ -4562,6 +4803,49 @@
           }
         },
         {
+          "name": "ui-skeleton",
+          "description": "A placeholder in the shape of content that is still loading: lines of text, a block (an\nimage, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under\n`prefers-reduced-motion`.\n\nSkeletons are hidden from screen readers. Mark the region that is loading with\n`aria-busy=\"true\"` and give it a visually hidden \"Loading\" text, or announce when it is\nready, so screen-reader users know what is happening.\n\nSize a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`;\ntext lines follow the surrounding font.\n\n---\n\n\n### **CSS Properties:**\n - **--ui-skeleton-color** - Colour of the placeholder. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-skeleton-radius** - Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). _(default: undefined)_\n- **--ui-skeleton-size** - Diameter of a circle. Defaults to `--ui-space-8`. _(default: undefined)_",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "variant",
+              "description": "Shape: lines of `text`, a `block` or a `circle`.",
+              "value": {
+                "type": "'circle' | 'text' | 'block'",
+                "default": "'text'"
+              }
+            },
+            {
+              "name": "lines",
+              "description": "Number of text lines; the last of several is shorter. Only for `text`.",
+              "value": {
+                "type": "number",
+                "default": "1"
+              }
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "variant",
+                "description": "Shape: lines of `text`, a `block` or a `circle`.",
+                "type": "'circle' | 'text' | 'block'"
+              },
+              {
+                "name": "lines",
+                "description": "Number of text lines; the last of several is shorter. Only for `text`.",
+                "type": "number"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiSkeleton",
+            "module": "@heliumui/ui/skeleton"
+          }
+        },
+        {
           "name": "ui-spinner",
           "description": "A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers\nannounce it as a busy progress bar named \"Loading\" (translated), or `label`.\n\nUse `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a\nbutton's own action.\n\n---\n\n\n### **CSS Properties:**\n - **--ui-spinner-color** - Colour of the arc. Defaults to the text colour (`currentColor`). _(default: undefined)_\n- **--ui-spinner-size** - Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. _(default: undefined)_",
           "doc-url": "",
@@ -4689,6 +4973,121 @@
           "source": {
             "symbol": "UiStack",
             "module": "@heliumui/ui/stack"
+          }
+        },
+        {
+          "name": "ui-stat",
+          "description": "A key figure with its label, such as \"Revenue: € 48,200\", and an optional change (\"+12%\")\nwith an arrow for its direction (`trend`). Up is green and down is red unless `sentiment`\nsays otherwise, for figures where less is better, such as costs.\n\nValues and changes are shown as given; format them in the app (for example with\n`Intl.NumberFormat`). The arrow is decorative, so put the direction in the change text\n(\"+12%\") or in `change-label` (\"Up 12% from last month\").\n\n---\n\n\n### **Slots:**\n - _default_ - Rich value content. Use the `value` attribute for plain text.\n- **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Context under the value, such as \"compared with last month\".\n\n### **CSS Properties:**\n - **--ui-stat-value-font** - Font of the value. Defaults to `--ui-font-heading-lg`. _(default: undefined)_\n- **--ui-stat-positive-color** - Colour of a positive change. Defaults to `--ui-color-text-success`. _(default: undefined)_\n- **--ui-stat-negative-color** - Colour of a negative change. Defaults to `--ui-color-text-danger`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label. Hidden when empty.\n- **body** - Wrapper around the value.\n- **icon** - The trend arrow.\n- **hint** - Wrapper around the hint. Hidden when empty.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "What the figure is, for example \"Revenue\".",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "value",
+              "description": "The figure, formatted by the app, for example \"€ 48,200\".",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "change",
+              "description": "The change, formatted by the app, for example \"+12%\".",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "change-label",
+              "description": "What screen readers hear instead of `change`, for example \"Up 12% from last month\".",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "trend",
+              "description": "Direction of the change, drawn as an arrow. Unset draws none.",
+              "value": {
+                "type": "'up' | 'down' | 'flat' | undefined"
+              }
+            },
+            {
+              "name": "sentiment",
+              "description": "Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`.",
+              "value": {
+                "type": "'neutral' | 'positive' | 'negative' | undefined"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Context under the value, for example \"vs. last month\".",
+              "value": {
+                "type": "string | undefined"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Rich value content. Use the `value` attribute for plain text."
+            },
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Context under the value, such as \"compared with last month\"."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "What the figure is, for example \"Revenue\".",
+                "type": "string | undefined"
+              },
+              {
+                "name": "value",
+                "description": "The figure, formatted by the app, for example \"€ 48,200\".",
+                "type": "string | undefined"
+              },
+              {
+                "name": "change",
+                "description": "The change, formatted by the app, for example \"+12%\".",
+                "type": "string | undefined"
+              },
+              {
+                "name": "changeLabel",
+                "description": "What screen readers hear instead of `change`, for example \"Up 12% from last month\".",
+                "type": "string | undefined"
+              },
+              {
+                "name": "trend",
+                "description": "Direction of the change, drawn as an arrow. Unset draws none.",
+                "type": "'up' | 'down' | 'flat' | undefined"
+              },
+              {
+                "name": "sentiment",
+                "description": "Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`.",
+                "type": "'neutral' | 'positive' | 'negative' | undefined"
+              },
+              {
+                "name": "hint",
+                "description": "Context under the value, for example \"vs. last month\".",
+                "type": "string | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiStat",
+            "module": "@heliumui/ui/stat"
           }
         },
         {
@@ -6001,6 +6400,30 @@
           "description": "Space inside the alert. Defaults to `--ui-space-inset-md`."
         },
         {
+          "name": "--ui-avatar-group-overlap",
+          "description": "How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size."
+        },
+        {
+          "name": "--ui-avatar-group-ring-color",
+          "description": "The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`."
+        },
+        {
+          "name": "--ui-avatar-size",
+          "description": "Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`."
+        },
+        {
+          "name": "--ui-avatar-bg",
+          "description": "Background behind initials and icons. Defaults to `--ui-color-selection-bg`."
+        },
+        {
+          "name": "--ui-avatar-color",
+          "description": "Initials and icon colour. Defaults to `--ui-color-selection-fg`."
+        },
+        {
+          "name": "--ui-avatar-radius",
+          "description": "Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square)."
+        },
+        {
           "name": "--ui-badge-bg",
           "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`)."
         },
@@ -6189,6 +6612,18 @@
           "description": "Background of the days between them and of the hover preview. Defaults to `--ui-color-selection-bg`."
         },
         {
+          "name": "--ui-description-list-term-width",
+          "description": "Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`."
+        },
+        {
+          "name": "--ui-description-list-gap",
+          "description": "Space between the pairs. Defaults to `--ui-space-gap-md`."
+        },
+        {
+          "name": "--ui-description-list-term-color",
+          "description": "Term colour. Defaults to `--ui-color-text-muted`."
+        },
+        {
           "name": "--ui-details-padding",
           "description": "Space inside the summary and the content. Defaults to `--ui-space-3`."
         },
@@ -6219,6 +6654,18 @@
         {
           "name": "--ui-divider-spacing",
           "description": "Space before and after the divider. Defaults to `--ui-space-gap-md`."
+        },
+        {
+          "name": "--ui-empty-state-icon-size",
+          "description": "Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`)."
+        },
+        {
+          "name": "--ui-empty-state-icon-color",
+          "description": "Colour of the icon. Defaults to `--ui-color-text-muted`."
+        },
+        {
+          "name": "--ui-empty-state-max-width",
+          "description": "Line length of the title and message. Defaults to `32rem`."
         },
         {
           "name": "--ui-field-gap",
@@ -6393,6 +6840,18 @@
           "description": "Maximum block size of the list before it scrolls. Defaults to `20rem`."
         },
         {
+          "name": "--ui-skeleton-color",
+          "description": "Colour of the placeholder. Defaults to `--ui-color-border-subtle`."
+        },
+        {
+          "name": "--ui-skeleton-radius",
+          "description": "Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks)."
+        },
+        {
+          "name": "--ui-skeleton-size",
+          "description": "Diameter of a circle. Defaults to `--ui-space-8`."
+        },
+        {
           "name": "--ui-spinner-color",
           "description": "Colour of the arc. Defaults to the text colour (`currentColor`)."
         },
@@ -6403,6 +6862,18 @@
         {
           "name": "--ui-stack-gap",
           "description": "Space between children. Overrides `gap`."
+        },
+        {
+          "name": "--ui-stat-value-font",
+          "description": "Font of the value. Defaults to `--ui-font-heading-lg`."
+        },
+        {
+          "name": "--ui-stat-positive-color",
+          "description": "Colour of a positive change. Defaults to `--ui-color-text-success`."
+        },
+        {
+          "name": "--ui-stat-negative-color",
+          "description": "Colour of a negative change. Defaults to `--ui-color-text-danger`."
         },
         {
           "name": "--ui-switch-width",
@@ -6533,6 +7004,14 @@
         {
           "name": "part(control)",
           "description": "The dismiss `<button>`. Rendered only with `dismissible`."
+        },
+        {
+          "name": "part(count)",
+          "description": "The \"+N\" count of avatars beyond `max`. Hidden when all avatars show."
+        },
+        {
+          "name": "part(icon)",
+          "description": "Wrapper around the fallback icon."
         },
         {
           "name": "part(control)",
@@ -6773,6 +7252,22 @@
         {
           "name": "part(label)",
           "description": "Wrapper around the label. Hidden without a label."
+        },
+        {
+          "name": "part(icon)",
+          "description": "Wrapper around the icon. Hidden when empty."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the title. Hidden when empty."
+        },
+        {
+          "name": "part(body)",
+          "description": "Wrapper around the message. Hidden when empty."
+        },
+        {
+          "name": "part(footer)",
+          "description": "Wrapper around the actions. Hidden when empty."
         },
         {
           "name": "part(label)",
@@ -7029,6 +7524,22 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the label. Hidden when empty."
+        },
+        {
+          "name": "part(body)",
+          "description": "Wrapper around the value."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The trend arrow."
+        },
+        {
+          "name": "part(hint)",
+          "description": "Wrapper around the hint. Hidden when empty."
         },
         {
           "name": "part(control)",

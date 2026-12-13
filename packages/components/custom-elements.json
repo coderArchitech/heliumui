@@ -392,6 +392,413 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/avatar-group/avatar-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A row of overlapping avatars, such as the members of a team. With `max` it shows the first\n`max` avatars and a \"+N\" count for the rest.\n\nPut `ui-avatar` elements (or images of the same size) inside it; the group sets their size\nthrough `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says\nwhat the people have in common (\"Project members\").",
+          "name": "UiAvatarGroup",
+          "cssProperties": [
+            {
+              "description": "How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size.",
+              "name": "--ui-avatar-group-overlap"
+            },
+            {
+              "description": "The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`.",
+              "name": "--ui-avatar-group-ring-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The \"+N\" count of avatars beyond `max`. Hidden when all avatars show.",
+              "name": "count"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The avatars.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The most avatars to show; the rest are counted as \"+N\". Unset shows them all.",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What screen readers hear for the group, for example \"Project members\".",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "AvatarGroupSize"
+              },
+              "default": "'md'",
+              "description": "Size of the avatars and the count.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#extra",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#sheet",
+              "privacy": "private",
+              "type": {
+                "text": "CSSStyleSheet | undefined"
+              },
+              "parsedType": {
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@248: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@248: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@248: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "max",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The most avatars to show; the rest are counted as \"+N\". Unset shows them all.",
+              "fieldName": "max"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What screen readers hear for the group, for example \"Project members\".",
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "AvatarGroupSize"
+              },
+              "default": "'md'",
+              "description": "Size of the avatars and the count.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-avatar-group",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: inline-flex; block-size: var(--ui-space-8)"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiAvatarGroup",
+          "declaration": {
+            "name": "UiAvatarGroup",
+            "module": "src/avatar-group/avatar-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/avatar-group/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/avatar-group/avatar-group.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-avatar-group",
+          "declaration": {
+            "name": "UiAvatarGroup",
+            "module": "src/avatar-group/avatar-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/avatar/avatar.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "initialsOf",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "A person's or an organisation's name."
+            }
+          ],
+          "description": "Initials from a name: the first letter of the first and the last word (\"Ada Lovelace\" → \"AL\",\n\"Grace\" → \"G\"), upper-cased. Letters are whole code points, so emoji and astral scripts stay\nintact."
+        },
+        {
+          "kind": "class",
+          "description": "A picture of a person or an organisation: an image (`src`), else initials (from `initials`\nor `label`), else the `icon` slot, else a generic person glyph (`initials=\"\"` skips the\ninitials). An image that fails to load falls back the same way.\n\n`label` is the name screen readers hear, as an image (\"Ada Lovelace\"). Without it the avatar\nis decorative and hidden from them, which suits an avatar next to the visible name.",
+          "name": "UiAvatar",
+          "cssProperties": [
+            {
+              "description": "Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`.",
+              "name": "--ui-avatar-size"
+            },
+            {
+              "description": "Background behind initials and icons. Defaults to `--ui-color-selection-bg`.",
+              "name": "--ui-avatar-bg"
+            },
+            {
+              "description": "Initials and icon colour. Defaults to `--ui-color-selection-fg`.",
+              "name": "--ui-avatar-color"
+            },
+            {
+              "description": "Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square).",
+              "name": "--ui-avatar-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wrapper around the fallback icon.",
+              "name": "icon"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A fallback icon shown when there is no image and no initials. Defaults to a person glyph.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image URL. If it fails to load, the avatar shows the initials or the icon instead.",
+              "attribute": "src",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "initials",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Initials to show instead of the ones taken from `label`, for example \"AL\". An empty string\nshows the icon instead of initials.",
+              "attribute": "initials",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "AvatarSize"
+              },
+              "default": "'md'",
+              "description": "Avatar size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "privacy": "public",
+              "type": {
+                "text": "AvatarShape"
+              },
+              "default": "'circle'",
+              "description": "Outline: a circle for people, a rounded square for organisations and teams.",
+              "attribute": "shape",
+              "reflects": true,
+              "parsedType": {
+                "text": "'circle' | 'square'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#failed",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#onError",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Image URL. If it fails to load, the avatar shows the initials or the icon instead.",
+              "fieldName": "src"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar.",
+              "fieldName": "label"
+            },
+            {
+              "name": "initials",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Initials to show instead of the ones taken from `label`, for example \"AL\". An empty string\nshows the icon instead of initials.",
+              "fieldName": "initials"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "AvatarSize"
+              },
+              "default": "'md'",
+              "description": "Avatar size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "AvatarShape"
+              },
+              "default": "'circle'",
+              "description": "Outline: a circle for people, a rounded square for organisations and teams.",
+              "fieldName": "shape",
+              "parsedType": {
+                "text": "'circle' | 'square'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-avatar",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: inline-flex; inline-size: var(--ui-space-8); block-size: var(--ui-space-8)"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "initialsOf",
+          "declaration": {
+            "name": "initialsOf",
+            "module": "src/avatar/avatar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiAvatar",
+          "declaration": {
+            "name": "UiAvatar",
+            "module": "src/avatar/avatar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/avatar/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/avatar/avatar.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-avatar",
+          "declaration": {
+            "name": "UiAvatar",
+            "module": "src/avatar/avatar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/badge/badge.ts",
       "declarations": [
         {
@@ -1083,7 +1490,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@879: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@955: string } } & HTMLElement"
               }
             },
             {
@@ -3383,7 +3790,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1106: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
               }
             },
             {
@@ -4755,7 +5162,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1106: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -5987,7 +6394,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@391: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@391: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -6240,7 +6647,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1106: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
               }
             },
             {
@@ -6335,7 +6742,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@244: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@244: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@244: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@248: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@248: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@248: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -11053,6 +11460,112 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/description-list/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/description-list/description-list.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-description-list",
+          "declaration": {
+            "name": "UiDescriptionList",
+            "module": "src/description-list/description-list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/description-list/description-list.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Key-value pairs, such as the details of an invoice or a user: each term (`<dt>`) with its\ndetails (`<dd>`), side by side (`horizontal`) or the details under the term (`vertical`).\n\nPut `<dt>` and `<dd>` elements directly inside it, as in a native `<dl>`; a term can have\nseveral details. The native list in the shadow root keeps the term and definition semantics.",
+          "name": "UiDescriptionList",
+          "cssProperties": [
+            {
+              "description": "Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`.",
+              "name": "--ui-description-list-term-width"
+            },
+            {
+              "description": "Space between the pairs. Defaults to `--ui-space-gap-md`.",
+              "name": "--ui-description-list-gap"
+            },
+            {
+              "description": "Term colour. Defaults to `--ui-color-text-muted`.",
+              "name": "--ui-description-list-term-color"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `<dt>` terms and `<dd>` details.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "DescriptionListOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "DescriptionListOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
+              "fieldName": "orientation",
+              "parsedType": {
+                "text": "'vertical' | 'horizontal'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-description-list",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiDescriptionList",
+          "declaration": {
+            "name": "UiDescriptionList",
+            "module": "src/description-list/description-list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/details/define.ts",
       "declarations": [],
       "exports": [
@@ -11846,6 +12359,168 @@
           "declaration": {
             "name": "UiDivider",
             "module": "src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/empty-state/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/empty-state/empty-state.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-empty-state",
+          "declaration": {
+            "name": "UiEmptyState",
+            "module": "src/empty-state/empty-state.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/empty-state/empty-state.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "What a page, table or panel shows when it has nothing to show yet: an icon or illustration,\na title, a short message and the actions that fix it (\"Create invoice\", \"Clear filters\").\nEmpty sections are not rendered.\n\nFor a title that is a heading, slot one (`<h2 slot=\"label\">`); the `label` attribute is\nplain text. The empty state is not announced when it appears; announce search results in\nthe app if needed.",
+          "name": "UiEmptyState",
+          "cssProperties": [
+            {
+              "description": "Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`).",
+              "name": "--ui-empty-state-icon-size"
+            },
+            {
+              "description": "Colour of the icon. Defaults to `--ui-color-text-muted`.",
+              "name": "--ui-empty-state-icon-color"
+            },
+            {
+              "description": "Line length of the title and message. Defaults to `32rem`.",
+              "name": "--ui-empty-state-max-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wrapper around the icon. Hidden when empty.",
+              "name": "icon"
+            },
+            {
+              "description": "Wrapper around the title. Hidden when empty.",
+              "name": "label"
+            },
+            {
+              "description": "Wrapper around the message. Hidden when empty.",
+              "name": "body"
+            },
+            {
+              "description": "Wrapper around the actions. Hidden when empty.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The message.",
+              "name": ""
+            },
+            {
+              "description": "The title, usually a heading. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "An icon or illustration above the title. Decorative unless it has its own name.",
+              "name": "icon"
+            },
+            {
+              "description": "Buttons or links that resolve the empty state.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The title as plain text, for example \"No invoices yet\".",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "EmptyStateSize"
+              },
+              "default": "'md'",
+              "description": "`sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['icon', 'label', '[default]', 'actions'])"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The title as plain text, for example \"No invoices yet\".",
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "EmptyStateSize"
+              },
+              "default": "'md'",
+              "description": "`sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-empty-state",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: flex; flex-direction: column"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiEmptyState",
+          "declaration": {
+            "name": "UiEmptyState",
+            "module": "src/empty-state/empty-state.ts"
           }
         }
       ]
@@ -16152,7 +16827,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1106: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -20618,6 +21293,127 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/skeleton/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/skeleton/skeleton.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-skeleton",
+          "declaration": {
+            "name": "UiSkeleton",
+            "module": "src/skeleton/skeleton.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/skeleton/skeleton.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A placeholder in the shape of content that is still loading: lines of text, a block (an\nimage, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under\n`prefers-reduced-motion`.\n\nSkeletons are hidden from screen readers. Mark the region that is loading with\n`aria-busy=\"true\"` and give it a visually hidden \"Loading\" text, or announce when it is\nready, so screen-reader users know what is happening.\n\nSize a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`;\ntext lines follow the surrounding font.",
+          "name": "UiSkeleton",
+          "cssProperties": [
+            {
+              "description": "Colour of the placeholder. Defaults to `--ui-color-border-subtle`.",
+              "name": "--ui-skeleton-color"
+            },
+            {
+              "description": "Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks).",
+              "name": "--ui-skeleton-radius"
+            },
+            {
+              "description": "Diameter of a circle. Defaults to `--ui-space-8`.",
+              "name": "--ui-skeleton-size"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "SkeletonVariant"
+              },
+              "default": "'text'",
+              "description": "Shape: lines of `text`, a `block` or a `circle`.",
+              "attribute": "variant",
+              "reflects": true,
+              "parsedType": {
+                "text": "'circle' | 'text' | 'block'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "lines",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Number of text lines; the last of several is shorter. Only for `text`.",
+              "attribute": "lines",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "SkeletonVariant"
+              },
+              "default": "'text'",
+              "description": "Shape: lines of `text`, a `block` or a `circle`.",
+              "fieldName": "variant",
+              "parsedType": {
+                "text": "'circle' | 'text' | 'block'"
+              }
+            },
+            {
+              "name": "lines",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Number of text lines; the last of several is shorter. Only for `text`.",
+              "fieldName": "lines"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-skeleton",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: block; min-block-size: 1lh"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiSkeleton",
+          "declaration": {
+            "name": "UiSkeleton",
+            "module": "src/skeleton/skeleton.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/spinner/define.ts",
       "declarations": [],
       "exports": [
@@ -20936,6 +21732,263 @@
           "declaration": {
             "name": "UiStack",
             "module": "src/stack/stack.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/stat/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/stat/stat.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-stat",
+          "declaration": {
+            "name": "UiStat",
+            "module": "src/stat/stat.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/stat/stat.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A key figure with its label, such as \"Revenue: € 48,200\", and an optional change (\"+12%\")\nwith an arrow for its direction (`trend`). Up is green and down is red unless `sentiment`\nsays otherwise, for figures where less is better, such as costs.\n\nValues and changes are shown as given; format them in the app (for example with\n`Intl.NumberFormat`). The arrow is decorative, so put the direction in the change text\n(\"+12%\") or in `change-label` (\"Up 12% from last month\").",
+          "name": "UiStat",
+          "cssProperties": [
+            {
+              "description": "Font of the value. Defaults to `--ui-font-heading-lg`.",
+              "name": "--ui-stat-value-font"
+            },
+            {
+              "description": "Colour of a positive change. Defaults to `--ui-color-text-success`.",
+              "name": "--ui-stat-positive-color"
+            },
+            {
+              "description": "Colour of a negative change. Defaults to `--ui-color-text-danger`.",
+              "name": "--ui-stat-negative-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wrapper around the label. Hidden when empty.",
+              "name": "label"
+            },
+            {
+              "description": "Wrapper around the value.",
+              "name": "body"
+            },
+            {
+              "description": "The trend arrow.",
+              "name": "icon"
+            },
+            {
+              "description": "Wrapper around the hint. Hidden when empty.",
+              "name": "hint"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich value content. Use the `value` attribute for plain text.",
+              "name": ""
+            },
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Context under the value, such as \"compared with last month\".",
+              "name": "hint"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What the figure is, for example \"Revenue\".",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The figure, formatted by the app, for example \"€ 48,200\".",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "change",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The change, formatted by the app, for example \"+12%\".",
+              "attribute": "change",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "changeLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What screen readers hear instead of `change`, for example \"Up 12% from last month\".",
+              "attribute": "change-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "trend",
+              "privacy": "public",
+              "type": {
+                "text": "StatTrend | undefined"
+              },
+              "description": "Direction of the change, drawn as an arrow. Unset draws none.",
+              "attribute": "trend",
+              "reflects": true,
+              "parsedType": {
+                "text": "'up' | 'down' | 'flat' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sentiment",
+              "privacy": "public",
+              "type": {
+                "text": "StatSentiment | undefined"
+              },
+              "description": "Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`.",
+              "attribute": "sentiment",
+              "reflects": true,
+              "parsedType": {
+                "text": "'neutral' | 'positive' | 'negative' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Context under the value, for example \"vs. last month\".",
+              "attribute": "hint",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'hint'])"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What the figure is, for example \"Revenue\".",
+              "fieldName": "label"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The figure, formatted by the app, for example \"€ 48,200\".",
+              "fieldName": "value"
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The change, formatted by the app, for example \"+12%\".",
+              "fieldName": "change"
+            },
+            {
+              "name": "change-label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "What screen readers hear instead of `change`, for example \"Up 12% from last month\".",
+              "fieldName": "changeLabel"
+            },
+            {
+              "name": "trend",
+              "type": {
+                "text": "StatTrend | undefined"
+              },
+              "description": "Direction of the change, drawn as an arrow. Unset draws none.",
+              "fieldName": "trend",
+              "parsedType": {
+                "text": "'up' | 'down' | 'flat' | undefined"
+              }
+            },
+            {
+              "name": "sentiment",
+              "type": {
+                "text": "StatSentiment | undefined"
+              },
+              "description": "Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`.",
+              "fieldName": "sentiment",
+              "parsedType": {
+                "text": "'neutral' | 'positive' | 'negative' | undefined"
+              }
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Context under the value, for example \"vs. last month\".",
+              "fieldName": "hint"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-stat",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiStat",
+          "declaration": {
+            "name": "UiStat",
+            "module": "src/stat/stat.ts"
           }
         }
       ]
@@ -24100,7 +25153,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1106: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
               }
             },
             {

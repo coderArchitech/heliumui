@@ -686,7 +686,7 @@ export default css`
 | Colour | Only `var(--ui-*)` and system colours; Stylelint rejects hex, `rgb()` and named colours in component styles |
 | Motion | Durations come from tokens, which drop to 0 ms under `prefers-reduced-motion` |
 | Direction | Mirrored glyphs use `:host(:dir(rtl)) [data-flip] { transform: scaleX(-1); }` |
-| `!important` | Only in `:host([hidden])` |
+| `!important` | Only in `:host([hidden])`. As built (P2-24, RFC-0041): `ui-avatar-group` also uses it in the per-instance constructed stylesheet that hides avatars beyond `max` (`::slotted(:nth-child(n + max+1))`), so a page rule such as `ui-avatar { display: inline-block }` cannot show them again |
 
 **Focus ring helper**
 

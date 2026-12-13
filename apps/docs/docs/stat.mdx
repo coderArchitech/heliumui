@@ -1,0 +1,72 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/stat/stat.stories';
+
+<Meta of={Stories} />
+
+# Stat <StatusBadge tag="ui-stat" /> <SizeBadge tag="ui-stat" />
+
+A key figure with its label and how it changed.
+
+## Overview
+
+Use `ui-stat` for the figures at the top of a dashboard or overview page.
+
+```html
+<ui-stat label="Revenue" value="€ 48,200" change="+12%" trend="up" hint="vs. last month"></ui-stat>
+```
+
+- `value` and `change` are shown as given: format them in your app (for example with `Intl.NumberFormat`).
+- `trend` (`up`, `down`, `flat`) draws an arrow. Up is green and down is red; set `sentiment` (`positive`, `negative`, `neutral`) when less is better, such as costs.
+- `change-label` gives screen readers a full sentence ("Up 12% from last month") instead of the short visual change.
+- Slots take rich content: the default slot for the value, `label`, and `hint` (for example a link).
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Trends} />
+
+<Canvas of={Stories.Sentiment} />
+
+<Canvas of={Stories.ChangeLabel} />
+
+<Canvas of={Stories.Slots} />
+
+<Canvas of={Stories.Plain} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-stat" />
+
+## API
+
+<ApiTables tag="ui-stat" />
+
+## Accessibility
+
+- **Role:** none; screen readers read the label, value, change and hint in that order.
+- **Direction:** the arrow is decorative. Put the direction in the change text ("+12%", "−3%") or in `change-label`. Colour is never the only signal.
+- **Keyboard:** <KeyboardTable tag="ui-stat" /> Not focusable; links in the slots keep their own focus.
+- **Forced colours:** label, change and hint use `CanvasText`; the arrow stays.
+
+## Do and don't
+
+- **Do** format values for the user's locale, with units and currency.
+- **Do** say what the change compares with, in `hint`.
+- **Don't** colour a change green when it is bad news; set `sentiment`.
+- **Don't** use a stat for a value people edit; use a form control.
+
+## Related components
+
+- `ui-card`: a surface for a stat on a dashboard.
+- `ui-description-list`: several labelled values on a detail page.
+- `ui-skeleton`: a placeholder while the value loads.
+
+## Changelog
+
+Added in 0.1.0 (experimental): label, value, change with trend and sentiment, hint.

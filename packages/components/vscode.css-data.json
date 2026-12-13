@@ -33,6 +33,36 @@
       "values": []
     },
     {
+      "name": "--ui-avatar-group-overlap",
+      "description": "How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size.",
+      "values": []
+    },
+    {
+      "name": "--ui-avatar-group-ring-color",
+      "description": "The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`.",
+      "values": []
+    },
+    {
+      "name": "--ui-avatar-size",
+      "description": "Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`.",
+      "values": []
+    },
+    {
+      "name": "--ui-avatar-bg",
+      "description": "Background behind initials and icons. Defaults to `--ui-color-selection-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-avatar-color",
+      "description": "Initials and icon colour. Defaults to `--ui-color-selection-fg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-avatar-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square).",
+      "values": []
+    },
+    {
       "name": "--ui-badge-bg",
       "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`).",
       "values": []
@@ -268,6 +298,21 @@
       "values": []
     },
     {
+      "name": "--ui-description-list-term-width",
+      "description": "Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`.",
+      "values": []
+    },
+    {
+      "name": "--ui-description-list-gap",
+      "description": "Space between the pairs. Defaults to `--ui-space-gap-md`.",
+      "values": []
+    },
+    {
+      "name": "--ui-description-list-term-color",
+      "description": "Term colour. Defaults to `--ui-color-text-muted`.",
+      "values": []
+    },
+    {
       "name": "--ui-details-padding",
       "description": "Space inside the summary and the content. Defaults to `--ui-space-3`.",
       "values": []
@@ -305,6 +350,21 @@
     {
       "name": "--ui-divider-spacing",
       "description": "Space before and after the divider. Defaults to `--ui-space-gap-md`.",
+      "values": []
+    },
+    {
+      "name": "--ui-empty-state-icon-size",
+      "description": "Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`).",
+      "values": []
+    },
+    {
+      "name": "--ui-empty-state-icon-color",
+      "description": "Colour of the icon. Defaults to `--ui-color-text-muted`.",
+      "values": []
+    },
+    {
+      "name": "--ui-empty-state-max-width",
+      "description": "Line length of the title and message. Defaults to `32rem`.",
       "values": []
     },
     {
@@ -523,6 +583,21 @@
       "values": []
     },
     {
+      "name": "--ui-skeleton-color",
+      "description": "Colour of the placeholder. Defaults to `--ui-color-border-subtle`.",
+      "values": []
+    },
+    {
+      "name": "--ui-skeleton-radius",
+      "description": "Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks).",
+      "values": []
+    },
+    {
+      "name": "--ui-skeleton-size",
+      "description": "Diameter of a circle. Defaults to `--ui-space-8`.",
+      "values": []
+    },
+    {
       "name": "--ui-spinner-color",
       "description": "Colour of the arc. Defaults to the text colour (`currentColor`).",
       "values": []
@@ -535,6 +610,21 @@
     {
       "name": "--ui-stack-gap",
       "description": "Space between children. Overrides `gap`.",
+      "values": []
+    },
+    {
+      "name": "--ui-stat-value-font",
+      "description": "Font of the value. Defaults to `--ui-font-heading-lg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-stat-positive-color",
+      "description": "Colour of a positive change. Defaults to `--ui-color-text-success`.",
+      "values": []
+    },
+    {
+      "name": "--ui-stat-negative-color",
+      "description": "Colour of a negative change. Defaults to `--ui-color-text-danger`.",
       "values": []
     },
     {
@@ -693,6 +783,14 @@
     {
       "name": "::part(control)",
       "description": "The dismiss `<button>`. Rendered only with `dismissible`."
+    },
+    {
+      "name": "::part(count)",
+      "description": "The \"+N\" count of avatars beyond `max`. Hidden when all avatars show."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the fallback icon."
     },
     {
       "name": "::part(control)",
@@ -933,6 +1031,22 @@
     {
       "name": "::part(label)",
       "description": "Wrapper around the label. Hidden without a label."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the icon. Hidden when empty."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the title. Hidden when empty."
+    },
+    {
+      "name": "::part(body)",
+      "description": "Wrapper around the message. Hidden when empty."
+    },
+    {
+      "name": "::part(footer)",
+      "description": "Wrapper around the actions. Hidden when empty."
     },
     {
       "name": "::part(label)",
@@ -1189,6 +1303,22 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the label. Hidden when empty."
+    },
+    {
+      "name": "::part(body)",
+      "description": "Wrapper around the value."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The trend arrow."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "Wrapper around the hint. Hidden when empty."
     },
     {
       "name": "::part(control)",

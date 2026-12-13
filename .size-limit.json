@@ -96,6 +96,18 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-avatar (incremental, simple)",
+    "path": "packages/components/dist/avatar/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-avatar-group (incremental, simple)",
+    "path": "packages/components/dist/avatar-group/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-badge (incremental, simple)",
     "path": "packages/components/dist/badge/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
@@ -222,6 +234,12 @@
     "limit": "8 kB"
   },
   {
+    "name": "ui-description-list (incremental, simple)",
+    "path": "packages/components/dist/description-list/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-details (incremental, simple)",
     "path": "packages/components/dist/details/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
@@ -243,6 +261,12 @@
   {
     "name": "ui-divider (incremental, simple)",
     "path": "packages/components/dist/divider/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-empty-state (incremental, simple)",
+    "path": "packages/components/dist/empty-state/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "1.5 kB"
   },
@@ -353,6 +377,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-skeleton (incremental, simple)",
+    "path": "packages/components/dist/skeleton/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-spinner (incremental, simple)",
     "path": "packages/components/dist/spinner/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
@@ -361,6 +391,12 @@
   {
     "name": "ui-stack (incremental, simple)",
     "path": "packages/components/dist/stack/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-stat (incremental, simple)",
+    "path": "packages/components/dist/stat/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "1.5 kB"
   },

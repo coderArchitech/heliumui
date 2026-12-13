@@ -2,6 +2,8 @@
 
 import type { accordionKeyboard, UiAccordion } from '../dist/accordion/accordion.js';
 import type { alertKeyboard, UiAlert } from '../dist/alert/alert.js';
+import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
+import type { initialsOf, UiAvatar } from '../dist/avatar/avatar.js';
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
 import type {
@@ -55,9 +57,11 @@ import type {
   dateRangePickerKeyboard,
   UiDateRangePicker,
 } from '../dist/date-range-picker/date-range-picker.js';
+import type { UiDescriptionList } from '../dist/description-list/description-list.js';
 import type { UiDetails } from '../dist/details/details.js';
 import type { OverlayCloseDetail, dialogKeyboard, UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
+import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { fileUploadKeyboard, UiFileUpload } from '../dist/file-upload/file-upload.js';
 import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
@@ -103,8 +107,10 @@ import type { UiRadio } from '../dist/radio-group/radio.js';
 import type { UiOptionGroup } from '../dist/select/option-group.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOption, UiOptionGroup, selectKeyboard, UiSelect } from '../dist/select/select.js';
+import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
+import type { UiStat } from '../dist/stat/stat.js';
 import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
 import type {
   UiTable,
@@ -238,6 +244,62 @@ and `danger` are announced at once (`role="alert"`), the others politely (`role=
   'prop:dismissible'?: UiAlert['dismissible'] | undefined;
   /** The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code. */
   'on:ui-close'?: ((e: CustomEvent<void>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiAvatarGroupProps = {
+  /** The most avatars to show; the rest are counted as "+N". Unset shows them all. */
+  max?: UiAvatarGroup['max'] | undefined;
+  /** What screen readers hear for the group, for example "Project members". */
+  label?: UiAvatarGroup['label'] | undefined;
+  /** Size of the avatars and the count. */
+  size?: UiAvatarGroup['size'] | undefined;
+};
+
+export type UiAvatarGroupSolidJsProps = {
+  /** The most avatars to show; the rest are counted as "+N". Unset shows them all. */
+  'prop:max'?: UiAvatarGroup['max'] | undefined;
+  /** What screen readers hear for the group, for example "Project members". */
+  'prop:label'?: UiAvatarGroup['label'] | undefined;
+  /** Size of the avatars and the count. */
+  'prop:size'?: UiAvatarGroup['size'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiAvatarProps = {
+  /** Image URL. If it fails to load, the avatar shows the initials or the icon instead. */
+  src?: UiAvatar['src'] | undefined;
+  /** The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar. */
+  label?: UiAvatar['label'] | undefined;
+  /** Initials to show instead of the ones taken from `label`, for example "AL". An empty string
+shows the icon instead of initials. */
+  initials?: UiAvatar['initials'] | undefined;
+  /** Avatar size. */
+  size?: UiAvatar['size'] | undefined;
+  /** Outline: a circle for people, a rounded square for organisations and teams. */
+  shape?: UiAvatar['shape'] | undefined;
+};
+
+export type UiAvatarSolidJsProps = {
+  /** Image URL. If it fails to load, the avatar shows the initials or the icon instead. */
+  'prop:src'?: UiAvatar['src'] | undefined;
+  /** The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar. */
+  'prop:label'?: UiAvatar['label'] | undefined;
+  /** Initials to show instead of the ones taken from `label`, for example "AL". An empty string
+shows the icon instead of initials. */
+  'prop:initials'?: UiAvatar['initials'] | undefined;
+  /** Avatar size. */
+  'prop:size'?: UiAvatar['size'] | undefined;
+  /** Outline: a circle for people, a rounded square for organisations and teams. */
+  'prop:shape'?: UiAvatar['shape'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -942,6 +1004,21 @@ with an ISO 8601 date. Such dates cannot be picked in the calendar and are inval
   textContent?: string | number | undefined;
 };
 
+export type UiDescriptionListProps = {
+  /** `horizontal`: details beside their term. `vertical`: details under their term. */
+  orientation?: UiDescriptionList['orientation'] | undefined;
+};
+
+export type UiDescriptionListSolidJsProps = {
+  /** `horizontal`: details beside their term. `vertical`: details under their term. */
+  'prop:orientation'?: UiDescriptionList['orientation'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type UiDetailsProps = {
   /** The summary text, and the accessible name of the summary button. The `label` slot takes rich content. */
   label?: UiDetails['label'] | undefined;
@@ -1030,6 +1107,25 @@ export type UiDividerSolidJsProps = {
   'prop:orientation'?: UiDivider['orientation'] | undefined;
   /** Text in the middle of the line, also the separator's accessible name. */
   'prop:label'?: UiDivider['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiEmptyStateProps = {
+  /** The title as plain text, for example "No invoices yet". */
+  label?: UiEmptyState['label'] | undefined;
+  /** `sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page. */
+  size?: UiEmptyState['size'] | undefined;
+};
+
+export type UiEmptyStateSolidJsProps = {
+  /** The title as plain text, for example "No invoices yet". */
+  'prop:label'?: UiEmptyState['label'] | undefined;
+  /** `sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page. */
+  'prop:size'?: UiEmptyState['size'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1913,6 +2009,25 @@ focus or firing `ui-open`/`ui-close`. */
   textContent?: string | number | undefined;
 };
 
+export type UiSkeletonProps = {
+  /** Shape: lines of `text`, a `block` or a `circle`. */
+  variant?: UiSkeleton['variant'] | undefined;
+  /** Number of text lines; the last of several is shorter. Only for `text`. */
+  lines?: UiSkeleton['lines'] | undefined;
+};
+
+export type UiSkeletonSolidJsProps = {
+  /** Shape: lines of `text`, a `block` or a `circle`. */
+  'prop:variant'?: UiSkeleton['variant'] | undefined;
+  /** Number of text lines; the last of several is shorter. Only for `text`. */
+  'prop:lines'?: UiSkeleton['lines'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type UiSpinnerProps = {
   /** Spinner size. */
   size?: UiSpinner['size'] | undefined;
@@ -1956,6 +2071,49 @@ export type UiStackSolidJsProps = {
   'prop:align'?: UiStack['align'] | undefined;
   /** Main-axis distribution of the children. `between` puts the free space between them. */
   'prop:justify'?: UiStack['justify'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiStatProps = {
+  /** What the figure is, for example "Revenue". */
+  label?: UiStat['label'] | undefined;
+  /** The figure, formatted by the app, for example "€ 48,200". */
+  value?: UiStat['value'] | undefined;
+  /** The change, formatted by the app, for example "+12%". */
+  change?: UiStat['change'] | undefined;
+  /** What screen readers hear instead of `change`, for example "Up 12% from last month". */
+  'change-label'?: UiStat['changeLabel'] | undefined;
+  /** What screen readers hear instead of `change`, for example "Up 12% from last month". */
+  changeLabel?: UiStat['changeLabel'] | undefined;
+  /** Direction of the change, drawn as an arrow. Unset draws none. */
+  trend?: UiStat['trend'] | undefined;
+  /** Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`. */
+  sentiment?: UiStat['sentiment'] | undefined;
+  /** Context under the value, for example "vs. last month". */
+  hint?: UiStat['hint'] | undefined;
+};
+
+export type UiStatSolidJsProps = {
+  /** What the figure is, for example "Revenue". */
+  'prop:label'?: UiStat['label'] | undefined;
+  /** The figure, formatted by the app, for example "€ 48,200". */
+  'prop:value'?: UiStat['value'] | undefined;
+  /** The change, formatted by the app, for example "+12%". */
+  'prop:change'?: UiStat['change'] | undefined;
+  /** What screen readers hear instead of `change`, for example "Up 12% from last month". */
+  'attr:change-label'?: UiStat['changeLabel'] | undefined;
+  /** What screen readers hear instead of `change`, for example "Up 12% from last month". */
+  'prop:changeLabel'?: UiStat['changeLabel'] | undefined;
+  /** Direction of the change, drawn as an arrow. Unset draws none. */
+  'prop:trend'?: UiStat['trend'] | undefined;
+  /** Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`. */
+  'prop:sentiment'?: UiStat['sentiment'] | undefined;
+  /** Context under the value, for example "vs. last month". */
+  'prop:hint'?: UiStat['hint'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2548,6 +2706,85 @@ export type CustomElements = {
    * - `control`: The dismiss `<button>`. Rendered only with `dismissible`.
    */
   'ui-alert': Partial<UiAlertProps & BaseProps<UiAlert> & BaseEvents>;
+
+  /**
+   * A row of overlapping avatars, such as the members of a team. With `max` it shows the first
+   * `max` avatars and a "+N" count for the rest.
+   *
+   * Put `ui-avatar` elements (or images of the same size) inside it; the group sets their size
+   * through `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says
+   * what the people have in common ("Project members").
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `max`: The most avatars to show; the rest are counted as "+N". Unset shows them all.
+   * - `label`: What screen readers hear for the group, for example "Project members".
+   * - `size`: Size of the avatars and the count.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The avatars.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-avatar-group-overlap`: How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. (default: `undefined`)
+   * - `--ui-avatar-group-ring-color`: The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `count`: The "+N" count of avatars beyond `max`. Hidden when all avatars show.
+   */
+  'ui-avatar-group': Partial<UiAvatarGroupProps & BaseProps<UiAvatarGroup> & BaseEvents>;
+
+  /**
+   * A picture of a person or an organisation: an image (`src`), else initials (from `initials`
+   * or `label`), else the `icon` slot, else a generic person glyph (`initials=""` skips the
+   * initials). An image that fails to load falls back the same way.
+   *
+   * `label` is the name screen readers hear, as an image ("Ada Lovelace"). Without it the avatar
+   * is decorative and hidden from them, which suits an avatar next to the visible name.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `src`: Image URL. If it fails to load, the avatar shows the initials or the icon instead.
+   * - `label`: The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar.
+   * - `initials`: Initials to show instead of the ones taken from `label`, for example "AL". An empty string
+   * shows the icon instead of initials.
+   * - `size`: Avatar size.
+   * - `shape`: Outline: a circle for people, a rounded square for organisations and teams.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `icon`: A fallback icon shown when there is no image and no initials. Defaults to a person glyph.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-avatar-size`: Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`. (default: `undefined`)
+   * - `--ui-avatar-bg`: Background behind initials and icons. Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   * - `--ui-avatar-color`: Initials and icon colour. Defaults to `--ui-color-selection-fg`. (default: `undefined`)
+   * - `--ui-avatar-radius`: Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square). (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: Wrapper around the fallback icon.
+   */
+  'ui-avatar': Partial<UiAvatarProps & BaseProps<UiAvatar> & BaseEvents>;
 
   /**
    * A small status or count marker: short text ("Draft", "Overdue"), a number (`count`, capped
@@ -3246,6 +3483,37 @@ export type CustomElements = {
   >;
 
   /**
+   * Key-value pairs, such as the details of an invoice or a user: each term (`<dt>`) with its
+   * details (`<dd>`), side by side (`horizontal`) or the details under the term (`vertical`).
+   *
+   * Put `<dt>` and `<dd>` elements directly inside it, as in a native `<dl>`; a term can have
+   * several details. The native list in the shadow root keeps the term and definition semantics.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `orientation`: `horizontal`: details beside their term. `vertical`: details under their term.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `<dt>` terms and `<dd>` details.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-description-list-term-width`: Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`. (default: `undefined`)
+   * - `--ui-description-list-gap`: Space between the pairs. Defaults to `--ui-space-gap-md`. (default: `undefined`)
+   * - `--ui-description-list-term-color`: Term colour. Defaults to `--ui-color-text-muted`. (default: `undefined`)
+   */
+  'ui-description-list': Partial<
+    UiDescriptionListProps & BaseProps<UiDescriptionList> & BaseEvents
+  >;
+
+  /**
    * A disclosure: a summary line that shows or hides more content below it. Built on the native
    * `<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`.
    *
@@ -3400,6 +3668,50 @@ export type CustomElements = {
    * - `label`: Wrapper around the label. Hidden without a label.
    */
   'ui-divider': Partial<UiDividerProps & BaseProps<UiDivider> & BaseEvents>;
+
+  /**
+   * What a page, table or panel shows when it has nothing to show yet: an icon or illustration,
+   * a title, a short message and the actions that fix it ("Create invoice", "Clear filters").
+   * Empty sections are not rendered.
+   *
+   * For a title that is a heading, slot one (`<h2 slot="label">`); the `label` attribute is
+   * plain text. The empty state is not announced when it appears; announce search results in
+   * the app if needed.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: The title as plain text, for example "No invoices yet".
+   * - `size`: `sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The message.
+   * - `label`: The title, usually a heading. Use the `label` attribute for plain text.
+   * - `icon`: An icon or illustration above the title. Decorative unless it has its own name.
+   * - `actions`: Buttons or links that resolve the empty state.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-empty-state-icon-size`: Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`). (default: `undefined`)
+   * - `--ui-empty-state-icon-color`: Colour of the icon. Defaults to `--ui-color-text-muted`. (default: `undefined`)
+   * - `--ui-empty-state-max-width`: Line length of the title and message. Defaults to `32rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: Wrapper around the icon. Hidden when empty.
+   * - `label`: Wrapper around the title. Hidden when empty.
+   * - `body`: Wrapper around the message. Hidden when empty.
+   * - `footer`: Wrapper around the actions. Hidden when empty.
+   */
+  'ui-empty-state': Partial<UiEmptyStateProps & BaseProps<UiEmptyState> & BaseEvents>;
 
   /**
    * Label, hint, error and required marker for a control that has none of its own: a native
@@ -4441,6 +4753,35 @@ export type CustomElements = {
   'ui-select': Partial<UiSelectProps & BaseProps<UiSelect> & BaseEvents>;
 
   /**
+   * A placeholder in the shape of content that is still loading: lines of text, a block (an
+   * image, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under
+   * `prefers-reduced-motion`.
+   *
+   * Skeletons are hidden from screen readers. Mark the region that is loading with
+   * `aria-busy="true"` and give it a visually hidden "Loading" text, or announce when it is
+   * ready, so screen-reader users know what is happening.
+   *
+   * Size a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`;
+   * text lines follow the surrounding font.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `variant`: Shape: lines of `text`, a `block` or a `circle`.
+   * - `lines`: Number of text lines; the last of several is shorter. Only for `text`.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-skeleton-color`: Colour of the placeholder. Defaults to `--ui-color-border-subtle`. (default: `undefined`)
+   * - `--ui-skeleton-radius`: Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). (default: `undefined`)
+   * - `--ui-skeleton-size`: Diameter of a circle. Defaults to `--ui-space-8`. (default: `undefined`)
+   */
+  'ui-skeleton': Partial<UiSkeletonProps & BaseProps<UiSkeleton> & BaseEvents>;
+
+  /**
    * A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers
    * announce it as a busy progress bar named "Loading" (translated), or `label`.
    *
@@ -4495,6 +4836,54 @@ export type CustomElements = {
    * - `--ui-stack-gap`: Space between children. Overrides `gap`. (default: `undefined`)
    */
   'ui-stack': Partial<UiStackProps & BaseProps<UiStack> & BaseEvents>;
+
+  /**
+   * A key figure with its label, such as "Revenue: € 48,200", and an optional change ("+12%")
+   * with an arrow for its direction (`trend`). Up is green and down is red unless `sentiment`
+   * says otherwise, for figures where less is better, such as costs.
+   *
+   * Values and changes are shown as given; format them in the app (for example with
+   * `Intl.NumberFormat`). The arrow is decorative, so put the direction in the change text
+   * ("+12%") or in `change-label` ("Up 12% from last month").
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: What the figure is, for example "Revenue".
+   * - `value`: The figure, formatted by the app, for example "€ 48,200".
+   * - `change`: The change, formatted by the app, for example "+12%".
+   * - `change-label`/`changeLabel`: What screen readers hear instead of `change`, for example "Up 12% from last month".
+   * - `trend`: Direction of the change, drawn as an arrow. Unset draws none.
+   * - `sentiment`: Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`.
+   * - `hint`: Context under the value, for example "vs. last month".
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Rich value content. Use the `value` attribute for plain text.
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Context under the value, such as "compared with last month".
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-stat-value-font`: Font of the value. Defaults to `--ui-font-heading-lg`. (default: `undefined`)
+   * - `--ui-stat-positive-color`: Colour of a positive change. Defaults to `--ui-color-text-success`. (default: `undefined`)
+   * - `--ui-stat-negative-color`: Colour of a negative change. Defaults to `--ui-color-text-danger`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: Wrapper around the label. Hidden when empty.
+   * - `body`: Wrapper around the value.
+   * - `icon`: The trend arrow.
+   * - `hint`: Wrapper around the hint. Hidden when empty.
+   */
+  'ui-stat': Partial<UiStatProps & BaseProps<UiStat> & BaseEvents>;
 
   /**
    * An on/off switch for a setting, associated with its form like a checkbox.
@@ -5214,6 +5603,87 @@ export type CustomElementsSolidJs = {
   'ui-alert': Partial<UiAlertProps & UiAlertSolidJsProps & BaseProps<UiAlert> & BaseEvents>;
 
   /**
+   * A row of overlapping avatars, such as the members of a team. With `max` it shows the first
+   * `max` avatars and a "+N" count for the rest.
+   *
+   * Put `ui-avatar` elements (or images of the same size) inside it; the group sets their size
+   * through `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says
+   * what the people have in common ("Project members").
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `max`: The most avatars to show; the rest are counted as "+N". Unset shows them all.
+   * - `label`: What screen readers hear for the group, for example "Project members".
+   * - `size`: Size of the avatars and the count.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The avatars.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-avatar-group-overlap`: How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. (default: `undefined`)
+   * - `--ui-avatar-group-ring-color`: The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `count`: The "+N" count of avatars beyond `max`. Hidden when all avatars show.
+   */
+  'ui-avatar-group': Partial<
+    UiAvatarGroupProps & UiAvatarGroupSolidJsProps & BaseProps<UiAvatarGroup> & BaseEvents
+  >;
+
+  /**
+   * A picture of a person or an organisation: an image (`src`), else initials (from `initials`
+   * or `label`), else the `icon` slot, else a generic person glyph (`initials=""` skips the
+   * initials). An image that fails to load falls back the same way.
+   *
+   * `label` is the name screen readers hear, as an image ("Ada Lovelace"). Without it the avatar
+   * is decorative and hidden from them, which suits an avatar next to the visible name.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `src`: Image URL. If it fails to load, the avatar shows the initials or the icon instead.
+   * - `label`: The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar.
+   * - `initials`: Initials to show instead of the ones taken from `label`, for example "AL". An empty string
+   * shows the icon instead of initials.
+   * - `size`: Avatar size.
+   * - `shape`: Outline: a circle for people, a rounded square for organisations and teams.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `icon`: A fallback icon shown when there is no image and no initials. Defaults to a person glyph.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-avatar-size`: Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`. (default: `undefined`)
+   * - `--ui-avatar-bg`: Background behind initials and icons. Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   * - `--ui-avatar-color`: Initials and icon colour. Defaults to `--ui-color-selection-fg`. (default: `undefined`)
+   * - `--ui-avatar-radius`: Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square). (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: Wrapper around the fallback icon.
+   */
+  'ui-avatar': Partial<UiAvatarProps & UiAvatarSolidJsProps & BaseProps<UiAvatar> & BaseEvents>;
+
+  /**
    * A small status or count marker: short text ("Draft", "Overdue"), a number (`count`, capped
    * at `max` as "99+") or a dot (`dot`). It is static text, not a control.
    *
@@ -5925,6 +6395,40 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * Key-value pairs, such as the details of an invoice or a user: each term (`<dt>`) with its
+   * details (`<dd>`), side by side (`horizontal`) or the details under the term (`vertical`).
+   *
+   * Put `<dt>` and `<dd>` elements directly inside it, as in a native `<dl>`; a term can have
+   * several details. The native list in the shadow root keeps the term and definition semantics.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `orientation`: `horizontal`: details beside their term. `vertical`: details under their term.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `<dt>` terms and `<dd>` details.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-description-list-term-width`: Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`. (default: `undefined`)
+   * - `--ui-description-list-gap`: Space between the pairs. Defaults to `--ui-space-gap-md`. (default: `undefined`)
+   * - `--ui-description-list-term-color`: Term colour. Defaults to `--ui-color-text-muted`. (default: `undefined`)
+   */
+  'ui-description-list': Partial<
+    UiDescriptionListProps &
+      UiDescriptionListSolidJsProps &
+      BaseProps<UiDescriptionList> &
+      BaseEvents
+  >;
+
+  /**
    * A disclosure: a summary line that shows or hides more content below it. Built on the native
    * `<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`.
    *
@@ -6079,6 +6583,52 @@ export type CustomElementsSolidJs = {
    * - `label`: Wrapper around the label. Hidden without a label.
    */
   'ui-divider': Partial<UiDividerProps & UiDividerSolidJsProps & BaseProps<UiDivider> & BaseEvents>;
+
+  /**
+   * What a page, table or panel shows when it has nothing to show yet: an icon or illustration,
+   * a title, a short message and the actions that fix it ("Create invoice", "Clear filters").
+   * Empty sections are not rendered.
+   *
+   * For a title that is a heading, slot one (`<h2 slot="label">`); the `label` attribute is
+   * plain text. The empty state is not announced when it appears; announce search results in
+   * the app if needed.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: The title as plain text, for example "No invoices yet".
+   * - `size`: `sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The message.
+   * - `label`: The title, usually a heading. Use the `label` attribute for plain text.
+   * - `icon`: An icon or illustration above the title. Decorative unless it has its own name.
+   * - `actions`: Buttons or links that resolve the empty state.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-empty-state-icon-size`: Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`). (default: `undefined`)
+   * - `--ui-empty-state-icon-color`: Colour of the icon. Defaults to `--ui-color-text-muted`. (default: `undefined`)
+   * - `--ui-empty-state-max-width`: Line length of the title and message. Defaults to `32rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: Wrapper around the icon. Hidden when empty.
+   * - `label`: Wrapper around the title. Hidden when empty.
+   * - `body`: Wrapper around the message. Hidden when empty.
+   * - `footer`: Wrapper around the actions. Hidden when empty.
+   */
+  'ui-empty-state': Partial<
+    UiEmptyStateProps & UiEmptyStateSolidJsProps & BaseProps<UiEmptyState> & BaseEvents
+  >;
 
   /**
    * Label, hint, error and required marker for a control that has none of its own: a native
@@ -7140,6 +7690,37 @@ export type CustomElementsSolidJs = {
   'ui-select': Partial<UiSelectProps & UiSelectSolidJsProps & BaseProps<UiSelect> & BaseEvents>;
 
   /**
+   * A placeholder in the shape of content that is still loading: lines of text, a block (an
+   * image, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under
+   * `prefers-reduced-motion`.
+   *
+   * Skeletons are hidden from screen readers. Mark the region that is loading with
+   * `aria-busy="true"` and give it a visually hidden "Loading" text, or announce when it is
+   * ready, so screen-reader users know what is happening.
+   *
+   * Size a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`;
+   * text lines follow the surrounding font.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `variant`: Shape: lines of `text`, a `block` or a `circle`.
+   * - `lines`: Number of text lines; the last of several is shorter. Only for `text`.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-skeleton-color`: Colour of the placeholder. Defaults to `--ui-color-border-subtle`. (default: `undefined`)
+   * - `--ui-skeleton-radius`: Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). (default: `undefined`)
+   * - `--ui-skeleton-size`: Diameter of a circle. Defaults to `--ui-space-8`. (default: `undefined`)
+   */
+  'ui-skeleton': Partial<
+    UiSkeletonProps & UiSkeletonSolidJsProps & BaseProps<UiSkeleton> & BaseEvents
+  >;
+
+  /**
    * A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers
    * announce it as a busy progress bar named "Loading" (translated), or `label`.
    *
@@ -7194,6 +7775,54 @@ export type CustomElementsSolidJs = {
    * - `--ui-stack-gap`: Space between children. Overrides `gap`. (default: `undefined`)
    */
   'ui-stack': Partial<UiStackProps & UiStackSolidJsProps & BaseProps<UiStack> & BaseEvents>;
+
+  /**
+   * A key figure with its label, such as "Revenue: € 48,200", and an optional change ("+12%")
+   * with an arrow for its direction (`trend`). Up is green and down is red unless `sentiment`
+   * says otherwise, for figures where less is better, such as costs.
+   *
+   * Values and changes are shown as given; format them in the app (for example with
+   * `Intl.NumberFormat`). The arrow is decorative, so put the direction in the change text
+   * ("+12%") or in `change-label` ("Up 12% from last month").
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: What the figure is, for example "Revenue".
+   * - `value`: The figure, formatted by the app, for example "€ 48,200".
+   * - `change`: The change, formatted by the app, for example "+12%".
+   * - `change-label`/`changeLabel`: What screen readers hear instead of `change`, for example "Up 12% from last month".
+   * - `trend`: Direction of the change, drawn as an arrow. Unset draws none.
+   * - `sentiment`: Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`.
+   * - `hint`: Context under the value, for example "vs. last month".
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Rich value content. Use the `value` attribute for plain text.
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Context under the value, such as "compared with last month".
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-stat-value-font`: Font of the value. Defaults to `--ui-font-heading-lg`. (default: `undefined`)
+   * - `--ui-stat-positive-color`: Colour of a positive change. Defaults to `--ui-color-text-success`. (default: `undefined`)
+   * - `--ui-stat-negative-color`: Colour of a negative change. Defaults to `--ui-color-text-danger`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: Wrapper around the label. Hidden when empty.
+   * - `body`: Wrapper around the value.
+   * - `icon`: The trend arrow.
+   * - `hint`: Wrapper around the hint. Hidden when empty.
+   */
+  'ui-stat': Partial<UiStatProps & UiStatSolidJsProps & BaseProps<UiStat> & BaseEvents>;
 
   /**
    * An on/off switch for a setting, associated with its form like a checkbox.
@@ -7853,6 +8482,18 @@ export type CustomCssProperties = {
   '--ui-alert-radius'?: string | undefined;
   /** Space inside the alert. Defaults to `--ui-space-inset-md`. */
   '--ui-alert-padding'?: string | undefined;
+  /** How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. */
+  '--ui-avatar-group-overlap'?: string | undefined;
+  /** The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. */
+  '--ui-avatar-group-ring-color'?: string | undefined;
+  /** Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`. */
+  '--ui-avatar-size'?: string | undefined;
+  /** Background behind initials and icons. Defaults to `--ui-color-selection-bg`. */
+  '--ui-avatar-bg'?: string | undefined;
+  /** Initials and icon colour. Defaults to `--ui-color-selection-fg`. */
+  '--ui-avatar-color'?: string | undefined;
+  /** Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square). */
+  '--ui-avatar-radius'?: string | undefined;
   /** Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`). */
   '--ui-badge-bg'?: string | undefined;
   /** Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`). */
@@ -7929,6 +8570,12 @@ export type CustomCssProperties = {
   '--ui-date-picker-bg'?: string | undefined;
   /** Field border colour. Defaults to `--ui-color-border-default`. */
   '--ui-date-picker-border-color'?: string | undefined;
+  /** Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`. */
+  '--ui-description-list-term-width'?: string | undefined;
+  /** Space between the pairs. Defaults to `--ui-space-gap-md`. */
+  '--ui-description-list-gap'?: string | undefined;
+  /** Term colour. Defaults to `--ui-color-text-muted`. */
+  '--ui-description-list-term-color'?: string | undefined;
   /** Space inside the summary and the content. Defaults to `--ui-space-3`. */
   '--ui-details-padding'?: string | undefined;
   /** Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. */
@@ -7945,6 +8592,12 @@ export type CustomCssProperties = {
   '--ui-divider-width'?: string | undefined;
   /** Space before and after the divider. Defaults to `--ui-space-gap-md`. */
   '--ui-divider-spacing'?: string | undefined;
+  /** Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`). */
+  '--ui-empty-state-icon-size'?: string | undefined;
+  /** Colour of the icon. Defaults to `--ui-color-text-muted`. */
+  '--ui-empty-state-icon-color'?: string | undefined;
+  /** Line length of the title and message. Defaults to `32rem`. */
+  '--ui-empty-state-max-width'?: string | undefined;
   /** Space between label, control, hint and error. Defaults to `--ui-space-1`. */
   '--ui-field-gap'?: string | undefined;
   /** Corner radius of the drop zone. Defaults to `--ui-radius-control`. */
@@ -8031,12 +8684,24 @@ export type CustomCssProperties = {
   '--ui-select-border-color'?: string | undefined;
   /** Maximum block size of the list before it scrolls. Defaults to `20rem`. */
   '--ui-select-panel-max-height'?: string | undefined;
+  /** Colour of the placeholder. Defaults to `--ui-color-border-subtle`. */
+  '--ui-skeleton-color'?: string | undefined;
+  /** Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). */
+  '--ui-skeleton-radius'?: string | undefined;
+  /** Diameter of a circle. Defaults to `--ui-space-8`. */
+  '--ui-skeleton-size'?: string | undefined;
   /** Colour of the arc. Defaults to the text colour (`currentColor`). */
   '--ui-spinner-color'?: string | undefined;
   /** Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. */
   '--ui-spinner-size'?: string | undefined;
   /** Space between children. Overrides `gap`. */
   '--ui-stack-gap'?: string | undefined;
+  /** Font of the value. Defaults to `--ui-font-heading-lg`. */
+  '--ui-stat-value-font'?: string | undefined;
+  /** Colour of a positive change. Defaults to `--ui-color-text-success`. */
+  '--ui-stat-positive-color'?: string | undefined;
+  /** Colour of a negative change. Defaults to `--ui-color-text-danger`. */
+  '--ui-stat-negative-color'?: string | undefined;
   /** Inline size of the track. Defaults to twice the height. */
   '--ui-switch-width'?: string | undefined;
   /** Block size of the track. Defaults to the size's `--ui-icon-size-*`. */

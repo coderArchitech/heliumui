@@ -50,6 +50,87 @@
       "references": []
     },
     {
+      "name": "ui-avatar-group",
+      "description": "A row of overlapping avatars, such as the members of a team. With `max` it shows the first\n`max` avatars and a \"+N\" count for the rest.\n\nPut `ui-avatar` elements (or images of the same size) inside it; the group sets their size\nthrough `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says\nwhat the people have in common (\"Project members\").\n---\n\n\n### **Slots:**\n - _default_ - The avatars.\n\n### **CSS Properties:**\n - **--ui-avatar-group-overlap** - How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. _(default: undefined)_\n- **--ui-avatar-group-ring-color** - The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **count** - The \"+N\" count of avatars beyond `max`. Hidden when all avatars show.",
+      "attributes": [
+        {
+          "name": "max",
+          "description": "The most avatars to show; the rest are counted as \"+N\". Unset shows them all.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "What screen readers hear for the group, for example \"Project members\".",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "Size of the avatars and the count.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-avatar",
+      "description": "A picture of a person or an organisation: an image (`src`), else initials (from `initials`\nor `label`), else the `icon` slot, else a generic person glyph (`initials=\"\"` skips the\ninitials). An image that fails to load falls back the same way.\n\n`label` is the name screen readers hear, as an image (\"Ada Lovelace\"). Without it the avatar\nis decorative and hidden from them, which suits an avatar next to the visible name.\n---\n\n\n### **Slots:**\n - **icon** - A fallback icon shown when there is no image and no initials. Defaults to a person glyph.\n\n### **CSS Properties:**\n - **--ui-avatar-size** - Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`. _(default: undefined)_\n- **--ui-avatar-bg** - Background behind initials and icons. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-avatar-color** - Initials and icon colour. Defaults to `--ui-color-selection-fg`. _(default: undefined)_\n- **--ui-avatar-radius** - Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square). _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the fallback icon.",
+      "attributes": [
+        {
+          "name": "src",
+          "description": "Image URL. If it fails to load, the avatar shows the initials or the icon instead.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar.",
+          "values": []
+        },
+        {
+          "name": "initials",
+          "description": "Initials to show instead of the ones taken from `label`, for example \"AL\". An empty string\nshows the icon instead of initials.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "Avatar size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "shape",
+          "description": "Outline: a circle for people, a rounded square for organisations and teams.",
+          "values": [
+            {
+              "name": "circle"
+            },
+            {
+              "name": "square"
+            }
+          ]
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-badge",
       "description": "A small status or count marker: short text (\"Draft\", \"Overdue\"), a number (`count`, capped\nat `max` as \"99+\") or a dot (`dot`). It is static text, not a control.\n\n`label` replaces what screen readers hear (\"3 unread messages\" for a count of 3); the\nvisual content is then hidden from them. A `dot` has no text, so it needs `label`.\n---\n\n\n### **Slots:**\n - _default_ - The badge text. Ignored with `count` or `dot`.\n\n### **CSS Properties:**\n - **--ui-badge-bg** - Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`). _(default: undefined)_\n- **--ui-badge-color** - Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`). _(default: undefined)_\n- **--ui-badge-border-color** - Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`). _(default: undefined)_\n- **--ui-badge-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_",
       "attributes": [
@@ -662,6 +743,25 @@
       "references": []
     },
     {
+      "name": "ui-description-list",
+      "description": "Key-value pairs, such as the details of an invoice or a user: each term (`<dt>`) with its\ndetails (`<dd>`), side by side (`horizontal`) or the details under the term (`vertical`).\n\nPut `<dt>` and `<dd>` elements directly inside it, as in a native `<dl>`; a term can have\nseveral details. The native list in the shadow root keeps the term and definition semantics.\n---\n\n\n### **Slots:**\n - _default_ - The `<dt>` terms and `<dd>` details.\n\n### **CSS Properties:**\n - **--ui-description-list-term-width** - Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`. _(default: undefined)_\n- **--ui-description-list-gap** - Space between the pairs. Defaults to `--ui-space-gap-md`. _(default: undefined)_\n- **--ui-description-list-term-color** - Term colour. Defaults to `--ui-color-text-muted`. _(default: undefined)_",
+      "attributes": [
+        {
+          "name": "orientation",
+          "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
+          "values": [
+            {
+              "name": "vertical"
+            },
+            {
+              "name": "horizontal"
+            }
+          ]
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-details",
       "description": "A disclosure: a summary line that shows or hides more content below it. Built on the native\n`<details>` and `<summary>`, so it works with find-in-page. Group several in a `ui-accordion`.\n---\n\n\n### **Events:**\n - **ui-open** - The user opened it (click, Enter or Space on the summary). Cancelable: `preventDefault()` keeps it closed. Not fired when `open` is set from code.\n- **ui-close** - The user closed it. Cancelable: `preventDefault()` keeps it open. Not fired when `open` is set from code, or when a `ui-accordion` closes it because another item opened.\n\n### **Slots:**\n - _default_ - The content shown when open.\n- **label** - Rich summary content. Use the `label` attribute for plain text.\n- **suffix** - Content at the end of the summary line, such as a badge.\n\n### **CSS Properties:**\n - **--ui-details-padding** - Space inside the summary and the content. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **header** - The native `<summary>`, the button that opens and closes it.\n- **label** - The summary text.\n- **icon** - The chevron, which turns when open.\n- **body** - The box around the content.",
       "attributes": [
@@ -745,6 +845,33 @@
           "name": "label",
           "description": "Text in the middle of the line, also the separator's accessible name.",
           "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-empty-state",
+      "description": "What a page, table or panel shows when it has nothing to show yet: an icon or illustration,\na title, a short message and the actions that fix it (\"Create invoice\", \"Clear filters\").\nEmpty sections are not rendered.\n\nFor a title that is a heading, slot one (`<h2 slot=\"label\">`); the `label` attribute is\nplain text. The empty state is not announced when it appears; announce search results in\nthe app if needed.\n---\n\n\n### **Slots:**\n - _default_ - The message.\n- **label** - The title, usually a heading. Use the `label` attribute for plain text.\n- **icon** - An icon or illustration above the title. Decorative unless it has its own name.\n- **actions** - Buttons or links that resolve the empty state.\n\n### **CSS Properties:**\n - **--ui-empty-state-icon-size** - Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`). _(default: undefined)_\n- **--ui-empty-state-icon-color** - Colour of the icon. Defaults to `--ui-color-text-muted`. _(default: undefined)_\n- **--ui-empty-state-max-width** - Line length of the title and message. Defaults to `32rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the icon. Hidden when empty.\n- **label** - Wrapper around the title. Hidden when empty.\n- **body** - Wrapper around the message. Hidden when empty.\n- **footer** - Wrapper around the actions. Hidden when empty.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "The title as plain text, for example \"No invoices yet\".",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "`sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
         }
       ],
       "references": []
@@ -1571,6 +1698,33 @@
       "references": []
     },
     {
+      "name": "ui-skeleton",
+      "description": "A placeholder in the shape of content that is still loading: lines of text, a block (an\nimage, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under\n`prefers-reduced-motion`.\n\nSkeletons are hidden from screen readers. Mark the region that is loading with\n`aria-busy=\"true\"` and give it a visually hidden \"Loading\" text, or announce when it is\nready, so screen-reader users know what is happening.\n\nSize a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`;\ntext lines follow the surrounding font.\n---\n\n\n### **CSS Properties:**\n - **--ui-skeleton-color** - Colour of the placeholder. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-skeleton-radius** - Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). _(default: undefined)_\n- **--ui-skeleton-size** - Diameter of a circle. Defaults to `--ui-space-8`. _(default: undefined)_",
+      "attributes": [
+        {
+          "name": "variant",
+          "description": "Shape: lines of `text`, a `block` or a `circle`.",
+          "values": [
+            {
+              "name": "circle"
+            },
+            {
+              "name": "text"
+            },
+            {
+              "name": "block"
+            }
+          ]
+        },
+        {
+          "name": "lines",
+          "description": "Number of text lines; the last of several is shorter. Only for `text`.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-spinner",
       "description": "A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers\nannounce it as a busy progress bar named \"Loading\" (translated), or `label`.\n\nUse `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a\nbutton's own action.\n---\n\n\n### **CSS Properties:**\n - **--ui-spinner-color** - Colour of the arc. Defaults to the text colour (`currentColor`). _(default: undefined)_\n- **--ui-spinner-size** - Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. _(default: undefined)_",
       "attributes": [
@@ -1674,6 +1828,68 @@
               "name": "between"
             }
           ]
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-stat",
+      "description": "A key figure with its label, such as \"Revenue: € 48,200\", and an optional change (\"+12%\")\nwith an arrow for its direction (`trend`). Up is green and down is red unless `sentiment`\nsays otherwise, for figures where less is better, such as costs.\n\nValues and changes are shown as given; format them in the app (for example with\n`Intl.NumberFormat`). The arrow is decorative, so put the direction in the change text\n(\"+12%\") or in `change-label` (\"Up 12% from last month\").\n---\n\n\n### **Slots:**\n - _default_ - Rich value content. Use the `value` attribute for plain text.\n- **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Context under the value, such as \"compared with last month\".\n\n### **CSS Properties:**\n - **--ui-stat-value-font** - Font of the value. Defaults to `--ui-font-heading-lg`. _(default: undefined)_\n- **--ui-stat-positive-color** - Colour of a positive change. Defaults to `--ui-color-text-success`. _(default: undefined)_\n- **--ui-stat-negative-color** - Colour of a negative change. Defaults to `--ui-color-text-danger`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label. Hidden when empty.\n- **body** - Wrapper around the value.\n- **icon** - The trend arrow.\n- **hint** - Wrapper around the hint. Hidden when empty.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "What the figure is, for example \"Revenue\".",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "The figure, formatted by the app, for example \"€ 48,200\".",
+          "values": []
+        },
+        {
+          "name": "change",
+          "description": "The change, formatted by the app, for example \"+12%\".",
+          "values": []
+        },
+        {
+          "name": "change-label",
+          "description": "What screen readers hear instead of `change`, for example \"Up 12% from last month\".",
+          "values": []
+        },
+        {
+          "name": "trend",
+          "description": "Direction of the change, drawn as an arrow. Unset draws none.",
+          "values": [
+            {
+              "name": "up"
+            },
+            {
+              "name": "down"
+            },
+            {
+              "name": "flat"
+            }
+          ]
+        },
+        {
+          "name": "sentiment",
+          "description": "Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`.",
+          "values": [
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "positive"
+            },
+            {
+              "name": "negative"
+            }
+          ]
+        },
+        {
+          "name": "hint",
+          "description": "Context under the value, for example \"vs. last month\".",
+          "values": []
         }
       ],
       "references": []

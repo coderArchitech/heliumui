@@ -3,6 +3,8 @@
 import type { HTMLAttributes } from 'svelte/elements';
 import type { UiAccordion } from '../dist/accordion/accordion.js';
 import type { UiAlert } from '../dist/alert/alert.js';
+import type { UiAvatar } from '../dist/avatar/avatar.js';
+import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { UiButton } from '../dist/button/button.js';
 import type { UiCalendar } from '../dist/calendar/calendar.js';
@@ -13,9 +15,11 @@ import type { UiCombobox } from '../dist/combobox/combobox.js';
 import type { UiDataGrid } from '../dist/data-grid/data-grid.js';
 import type { UiDatePicker } from '../dist/date-picker/date-picker.js';
 import type { UiDateRangePicker } from '../dist/date-range-picker/date-range-picker.js';
+import type { UiDescriptionList } from '../dist/description-list/description-list.js';
 import type { UiDetails } from '../dist/details/details.js';
 import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
+import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { UiFileUpload } from '../dist/file-upload/file-upload.js';
 import type { UiIcon } from '../dist/icon/icon.js';
@@ -35,8 +39,10 @@ import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio } from '../dist/radio-group/radio.js';
 import type { UiRadioGroup } from '../dist/radio-group/radio-group.js';
 import type { UiSelect } from '../dist/select/select.js';
+import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
+import type { UiStat } from '../dist/stat/stat.js';
 import type { UiSwitch } from '../dist/switch/switch.js';
 import type { UiTab } from '../dist/tabs/tab.js';
 import type { UiTabPanel } from '../dist/tabs/tab-panel.js';
@@ -67,6 +73,27 @@ declare module 'svelte/elements' {
       dismissible?: UiAlert['dismissible'] | null;
       /** The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code. */
       'onui-close'?: (event: CustomEvent<void> & { currentTarget: UiAlert }) => void;
+    };
+    'ui-avatar': HTMLAttributes<UiAvatar> & {
+      /** Image URL. If it fails to load, the avatar shows the initials or the icon instead. */
+      src?: UiAvatar['src'] | null;
+      /** The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar. */
+      label?: UiAvatar['label'] | null;
+      /** Initials to show instead of the ones taken from `label`, for example "AL". An empty string
+      shows the icon instead of initials. */
+      initials?: UiAvatar['initials'] | null;
+      /** Avatar size. */
+      size?: UiAvatar['size'] | null;
+      /** Outline: a circle for people, a rounded square for organisations and teams. */
+      shape?: UiAvatar['shape'] | null;
+    };
+    'ui-avatar-group': HTMLAttributes<UiAvatarGroup> & {
+      /** The most avatars to show; the rest are counted as "+N". Unset shows them all. */
+      max?: UiAvatarGroup['max'] | null;
+      /** What screen readers hear for the group, for example "Project members". */
+      label?: UiAvatarGroup['label'] | null;
+      /** Size of the avatars and the count. */
+      size?: UiAvatarGroup['size'] | null;
     };
     'ui-badge': HTMLAttributes<UiBadge> & {
       /** Status colour. */
@@ -328,6 +355,10 @@ declare module 'svelte/elements' {
       /** The calendar closed after a user action. `detail.source` is `select` (a range or preset was chosen), `trigger` (the button again), `blur` (focus left the field) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
       'onui-close'?: (event: Event & { currentTarget: UiDateRangePicker }) => void;
     };
+    'ui-description-list': HTMLAttributes<UiDescriptionList> & {
+      /** `horizontal`: details beside their term. `vertical`: details under their term. */
+      orientation?: UiDescriptionList['orientation'] | null;
+    };
     'ui-details': HTMLAttributes<UiDetails> & {
       /** The summary text, and the accessible name of the summary button. The `label` slot takes rich content. */
       label?: UiDetails['label'] | null;
@@ -361,6 +392,12 @@ declare module 'svelte/elements' {
       orientation?: UiDivider['orientation'] | null;
       /** Text in the middle of the line, also the separator's accessible name. */
       label?: UiDivider['label'] | null;
+    };
+    'ui-empty-state': HTMLAttributes<UiEmptyState> & {
+      /** The title as plain text, for example "No invoices yet". */
+      label?: UiEmptyState['label'] | null;
+      /** `sm` for a table or panel, `md` (default) for a page section, `lg` for a whole page. */
+      size?: UiEmptyState['size'] | null;
     };
     'ui-field': HTMLAttributes<UiField> & {
       /** Visible label, given to the control as its accessible name. Or use the `label` slot. */
@@ -685,6 +722,12 @@ declare module 'svelte/elements' {
       /** The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
       'onui-close'?: (event: Event & { currentTarget: UiSelect }) => void;
     };
+    'ui-skeleton': HTMLAttributes<UiSkeleton> & {
+      /** Shape: lines of `text`, a `block` or a `circle`. */
+      variant?: UiSkeleton['variant'] | null;
+      /** Number of text lines; the last of several is shorter. Only for `text`. */
+      lines?: UiSkeleton['lines'] | null;
+    };
     'ui-spinner': HTMLAttributes<UiSpinner> & {
       /** Spinner size. */
       size?: UiSpinner['size'] | null;
@@ -702,6 +745,22 @@ declare module 'svelte/elements' {
       align?: UiStack['align'] | null;
       /** Main-axis distribution of the children. `between` puts the free space between them. */
       justify?: UiStack['justify'] | null;
+    };
+    'ui-stat': HTMLAttributes<UiStat> & {
+      /** What the figure is, for example "Revenue". */
+      label?: UiStat['label'] | null;
+      /** The figure, formatted by the app, for example "€ 48,200". */
+      value?: UiStat['value'] | null;
+      /** The change, formatted by the app, for example "+12%". */
+      change?: UiStat['change'] | null;
+      /** What screen readers hear instead of `change`, for example "Up 12% from last month". */
+      'change-label'?: UiStat['changeLabel'] | null;
+      /** Direction of the change, drawn as an arrow. Unset draws none. */
+      trend?: UiStat['trend'] | null;
+      /** Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`. */
+      sentiment?: UiStat['sentiment'] | null;
+      /** Context under the value, for example "vs. last month". */
+      hint?: UiStat['hint'] | null;
     };
     'ui-switch': HTMLAttributes<UiSwitch> & {
       /** Visible label. Every switch needs one, from this attribute or the `label` slot. */

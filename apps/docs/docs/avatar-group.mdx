@@ -1,0 +1,74 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/avatar-group/avatar-group.stories';
+
+<Meta of={Stories} />
+
+# Avatar group <StatusBadge tag="ui-avatar-group" /> <SizeBadge tag="ui-avatar-group" />
+
+A row of overlapping avatars with a "+N" count for the rest.
+
+## Overview
+
+Use `ui-avatar-group` for the members of a project, the reviewers of a document or the people in a conversation.
+
+```html
+<ui-avatar-group label="Project members" max="3">
+  <ui-avatar label="Ada Lovelace"></ui-avatar>
+  <ui-avatar src="/people/grace.jpg" label="Grace Hopper"></ui-avatar>
+  <ui-avatar label="Alan Turing"></ui-avatar>
+  <ui-avatar label="Edsger Dijkstra"></ui-avatar>
+</ui-avatar-group>
+```
+
+- `max` shows the first avatars and counts the rest as "+N". Without `max` all show.
+- The group sizes its avatars (`size`, through `--ui-avatar-size`), so set the size on the group, not on each avatar.
+- Avatars overlap by a quarter of their size (`--ui-avatar-group-overlap`); a ring in the page colour separates them (`--ui-avatar-group-ring-color`; match it to the surface the group sits on).
+- The group never changes your markup: avatars beyond `max` stay in the DOM and are hidden with a style.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.AllAvatars} />
+
+<Canvas of={Stories.Overflow} />
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.RingColor} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-avatar-group" />
+
+## API
+
+<ApiTables tag="ui-avatar-group" />
+
+## Accessibility
+
+- **Role:** `group`, named by `label` ("Project members"). Each avatar is an image named by its own `label`.
+- **Overflow:** hidden avatars leave the accessibility tree; the "+3" text is read instead ("plus 3"). If the count needs more context, say it in the group's `label` ("Project members, 7 people").
+- **Keyboard:** <KeyboardTable tag="ui-avatar-group" /> Not focusable.
+- **Forced colours:** the count gets a `CanvasText` border.
+- **Server rendering:** all avatars show until the element hydrates, then the ones beyond `max` are hidden.
+
+## Do and don't
+
+- **Do** give the group a `label` and every avatar a `label`.
+- **Do** show the full list somewhere else (a dialog or a details page) when people need to see who is counted.
+- **Don't** mix sizes inside one group.
+- **Don't** rely on the order to convey meaning, such as who owns the item.
+
+## Related components
+
+- `ui-avatar`: a single avatar.
+
+## Changelog
+
+Added in 0.1.0 (experimental): overlapping avatars, `max` with a "+N" count, sizes.

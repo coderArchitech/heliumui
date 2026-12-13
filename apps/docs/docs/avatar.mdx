@@ -1,0 +1,70 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/avatar/avatar.stories';
+
+<Meta of={Stories} />
+
+# Avatar <StatusBadge tag="ui-avatar" /> <SizeBadge tag="ui-avatar" />
+
+A picture of a person or an organisation, with initials or an icon when there is no image.
+
+## Overview
+
+Use `ui-avatar` for assignees, authors and accounts. Group several with `ui-avatar-group`.
+
+```html
+<ui-avatar src="/people/ada.jpg" label="Ada Lovelace"></ui-avatar>
+<ui-avatar label="Grace Hopper"></ui-avatar>
+<ui-avatar shape="square" label="Acme Corporation" size="lg"></ui-avatar>
+```
+
+- What shows: the image (`src`); else initials from `initials` or `label` ("Grace Hopper" → "GH"); else the `icon` slot; else a person glyph. `initials=""` skips the initials.
+- An image that fails to load falls back the same way; a new `src` tries again.
+- Sizes `sm` (24 px), `md` (32 px, default) and `lg` (48 px), or any size with `--ui-avatar-size`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.Shapes} />
+
+<Canvas of={Stories.Fallbacks} />
+
+<Canvas of={Stories.NextToName} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-avatar" />
+
+## API
+
+<ApiTables tag="ui-avatar" />
+
+## Accessibility
+
+- **Role:** with `label`, one `img` named by the label, whatever shows (the picture has `alt=""`).
+- **Decorative:** without `label` the avatar is hidden from screen readers. Use that next to a visible name, so the name is not read twice.
+- **Keyboard:** <KeyboardTable tag="ui-avatar" /> Not focusable. To make it clickable, put it inside a button or link that has its own name.
+- **Forced colours:** a `CanvasText` border outlines the avatar.
+
+## Do and don't
+
+- **Do** set `label` to the person's or organisation's name when nothing else on screen names them.
+- **Do** use `shape="square"` for organisations, teams and shared mailboxes.
+- **Don't** put status meaning (online, away) only in a colour around the avatar.
+- **Don't** use initials as the only way to identify someone in a list; show the name too.
+
+## Related components
+
+- `ui-avatar-group`: overlapping avatars with a "+N" count.
+- `ui-badge`: a status or count next to an avatar.
+
+## Changelog
+
+Added in 0.1.0 (experimental): image, initials and icon fallbacks, sizes and shapes.
