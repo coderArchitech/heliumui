@@ -265,7 +265,13 @@ describe('ui-combobox', () => {
       await userEvent.click(input(el));
       expect(isOpen(el)).toBe(true);
       // Focus leaves on pointerdown, before the popover's light dismiss (on pointerup).
-      await userEvent.click(document.body, { position: { x: 600, y: 600 } });
+      // Click an element in the page: a point outside the test iframe (its default viewport
+      // is 414 px wide) takes keyboard focus out of the iframe in Firefox, breaking later tests.
+      const outside = document.body.appendChild(document.createElement('div'));
+      outside.style.cssText =
+        'position: fixed; inset: auto 0 0 auto; inline-size: 40px; block-size: 40px';
+      await userEvent.click(outside);
+      outside.remove();
       expect(isOpen(el)).toBe(false);
       expect(log).toEqual(['ui-open', 'ui-close:light-dismiss', 'ui-open', 'ui-close:blur']);
     });
@@ -462,9 +468,9 @@ describe('ui-combobox', () => {
       input(el).focus();
       await userEvent.keyboard('{ArrowDown}');
       await el.updateComplete;
-      await frame();
-      await el.updateComplete;
-      expect(rows(el).length).toBeGreaterThan(5);
+      // Until a ResizeObserver measures the list, only the overscan rows render; Firefox
+      // measures a frame or two later than Chromium.
+      await expect.poll(() => rows(el).length).toBeGreaterThan(5);
       expect(rows(el).length).toBeLessThan(60);
       expect(rows(el)[0]!.getAttribute('aria-setsize')).toBe('10000');
       expect(rows(el)[0]!.getAttribute('aria-posinset')).toBe('1');

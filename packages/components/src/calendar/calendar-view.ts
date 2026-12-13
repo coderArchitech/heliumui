@@ -137,7 +137,11 @@ export class CalendarView implements ReactiveController {
     this.#active = d;
     this.#focus ||= focus;
     this.#host.requestUpdate();
-    if (focus) this.#o.hover?.(d);
+    if (focus) {
+      // The keyboard took over: the next pointer move previews again, even on the same day.
+      this.#pointerDay = undefined;
+      this.#o.hover?.(d);
+    }
   }
 
   /** Moves focus to the tabbable day after the next update. */
@@ -185,7 +189,18 @@ export class CalendarView implements ReactiveController {
     if (date) this.#pick(date);
   };
 
-  #onPointer = (event: PointerEvent) => this.#o.hover?.(dateOf(event));
+  /** The day the pointer last moved over, so moves within one day do not re-render. */
+  #pointerDay?: string;
+
+  // pointermove, not pointerover: browsers (Firefox) fire pointerover when the days
+  // re-render under a pointer that has not moved, which would override the keyboard.
+  #onPointer = (event: PointerEvent) => {
+    const date = dateOf(event);
+    const day = date && `${date.year}-${date.month}-${date.day}`;
+    if (day === this.#pointerDay) return;
+    this.#pointerDay = day;
+    this.#o.hover?.(date);
+  };
 
   /** Steps the visible months (the previous and next buttons); focus stays on the button. */
   #step(months: number) {
@@ -272,7 +287,7 @@ export class CalendarView implements ReactiveController {
           aria-disabled=${disabled ? 'true' : nothing}
           @keydown=${this.#onKeydown}
           @click=${this.#onClick}
-          @pointerover=${this.#onPointer}
+          @pointermove=${this.#onPointer}
         >
           <thead>
             <tr>
