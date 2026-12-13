@@ -33,6 +33,36 @@
       "values": []
     },
     {
+      "name": "--ui-avatar-group-overlap",
+      "description": "How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size.",
+      "values": []
+    },
+    {
+      "name": "--ui-avatar-group-ring-color",
+      "description": "The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`.",
+      "values": []
+    },
+    {
+      "name": "--ui-avatar-size",
+      "description": "Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`.",
+      "values": []
+    },
+    {
+      "name": "--ui-avatar-bg",
+      "description": "Background behind initials and icons. Defaults to `--ui-color-selection-bg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-avatar-color",
+      "description": "Initials and icon colour. Defaults to `--ui-color-selection-fg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-avatar-radius",
+      "description": "Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square).",
+      "values": []
+    },
+    {
       "name": "--ui-badge-bg",
       "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`).",
       "values": []
@@ -693,6 +723,14 @@
     {
       "name": "::part(control)",
       "description": "The dismiss `<button>`. Rendered only with `dismissible`."
+    },
+    {
+      "name": "::part(count)",
+      "description": "The \"+N\" count of avatars beyond `max`. Hidden when all avatars show."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the fallback icon."
     },
     {
       "name": "::part(control)",

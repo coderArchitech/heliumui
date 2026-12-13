@@ -2,6 +2,8 @@
 import type { UiElementType } from '../src/types.js';
 import type { UiAccordion as UiAccordionElement } from '@heliumui/ui/accordion';
 import type { UiAlert as UiAlertElement } from '@heliumui/ui/alert';
+import type { UiAvatar as UiAvatarElement } from '@heliumui/ui/avatar';
+import type { UiAvatarGroup as UiAvatarGroupElement } from '@heliumui/ui/avatar-group';
 import type { UiBadge as UiBadgeElement } from '@heliumui/ui/badge';
 import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
 import type { UiCalendar as UiCalendarElement, CalendarChangeDetail } from '@heliumui/ui/calendar';
@@ -130,6 +132,14 @@ declare module 'vue' {
       'variant' | 'label' | 'dismissible',
       { 'ui-close': CustomEvent<void> & { currentTarget: UiAlertElement } }
     >;
+    /** A picture of a person or an organisation: an image (`src`), else initials (from `initials` or `label`), else the `icon` slot, else a generic person glyph (`initials=""` skips the initials). An image that fails to load falls back the same way. `label` is the name screen readers hear, as an image ("Ada Lovelace"). Without it the avatar is decorative and hidden from them, which suits an avatar next to the visible name. */
+    'ui-avatar': UiElementType<
+      UiAvatarElement,
+      'src' | 'label' | 'initials' | 'size' | 'shape',
+      {}
+    >;
+    /** A row of overlapping avatars, such as the members of a team. With `max` it shows the first `max` avatars and a "+N" count for the rest. Put `ui-avatar` elements (or images of the same size) inside it; the group sets their size through `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says what the people have in common ("Project members"). */
+    'ui-avatar-group': UiElementType<UiAvatarGroupElement, 'max' | 'label' | 'size', {}>;
     /** A small status or count marker: short text ("Draft", "Overdue"), a number (`count`, capped at `max` as "99+") or a dot (`dot`). It is static text, not a control. `label` replaces what screen readers hear ("3 unread messages" for a count of 3); the visual content is then hidden from them. A `dot` has no text, so it needs `label`. */
     'ui-badge': UiElementType<
       UiBadgeElement,

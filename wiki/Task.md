@@ -26,7 +26,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
 | Phase 1 – P0 components | 32 | 31 |
-| Phase 2 – P1 components and data grid | 39 | 18 |
+| Phase 2 – P1 components and data grid | 39 | 19 |
 | Release – v1.0 GA | 14 | 3 |
 
 ---
@@ -226,7 +226,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | P2-21 | `ui-button-group` | §8 | P1-14 | TODO | |
 | P2-22 | `ui-split-button` | §11 | P1-23 | TODO | |
 | P2-23 | `ui-segmented-control` | §10 | P1-14 | TODO | |
-| P2-24 | `ui-avatar` and `ui-avatar-group` | §8 | P0-45 | TODO | |
+| P2-24 | `ui-avatar` and `ui-avatar-group` | §8 | P0-45 | DONE | RFC-0041 (accepted pending PR merge). `packages/components/src/avatar/` and `avatar-group/` (own entries, both `simple`). `ui-avatar`: image (`src`, `alt=""`), else initials (`initials`, else `initialsOf(label)`; `initials=""` skips them), else the `icon` slot, else an inline person glyph; a load error falls back and a new `src` retries. One `role="img"` named by `label` on a shadow wrapper; decorative (`aria-hidden`) without `label`. `size` 24/32/48 px (`--ui-space-6/8/12`), `shape` circle/square, `selection` colours. `ui-avatar-group`: `role="group"` named by `label` around the slotted avatars (never renders `<ui-avatar>`); `size` sets `--ui-avatar-size`; overlap a quarter of the size with a surface-coloured ring; `max` hides the rest through a per-instance constructed stylesheet (no light-DOM changes; `!important`, recorded in TDD §9) and shows `+N` (`count` part, LTR-isolated). No events, no translation keys. Chromium: 47 unit tests, 12 stories pass axe in light, dark and high contrast, final states reviewed. Left for people: design sign-off (sizes, colours, overlap), accessibility sign-off (a `count-label` for "+N"; RFC open questions), NVDA/VoiceOver pass, Firefox/WebKit runs (not installed here), visual baselines |
 | P2-25 | `ui-description-list` | §8 | P0-45 | TODO | |
 | P2-26 | `ui-stat` | §8 | P0-45 | TODO | |
 | P2-27 | `ui-empty-state` | §8 | P0-45 | TODO | |

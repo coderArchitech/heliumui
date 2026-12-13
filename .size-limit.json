@@ -96,6 +96,18 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-avatar (incremental, simple)",
+    "path": "packages/components/dist/avatar/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-avatar-group (incremental, simple)",
+    "path": "packages/components/dist/avatar-group/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-badge (incremental, simple)",
     "path": "packages/components/dist/badge/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

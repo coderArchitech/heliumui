@@ -3,6 +3,8 @@
 import type { HTMLAttributes } from 'svelte/elements';
 import type { UiAccordion } from '../dist/accordion/accordion.js';
 import type { UiAlert } from '../dist/alert/alert.js';
+import type { UiAvatar } from '../dist/avatar/avatar.js';
+import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { UiButton } from '../dist/button/button.js';
 import type { UiCalendar } from '../dist/calendar/calendar.js';
@@ -67,6 +69,27 @@ declare module 'svelte/elements' {
       dismissible?: UiAlert['dismissible'] | null;
       /** The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code. */
       'onui-close'?: (event: CustomEvent<void> & { currentTarget: UiAlert }) => void;
+    };
+    'ui-avatar': HTMLAttributes<UiAvatar> & {
+      /** Image URL. If it fails to load, the avatar shows the initials or the icon instead. */
+      src?: UiAvatar['src'] | null;
+      /** The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar. */
+      label?: UiAvatar['label'] | null;
+      /** Initials to show instead of the ones taken from `label`, for example "AL". An empty string
+      shows the icon instead of initials. */
+      initials?: UiAvatar['initials'] | null;
+      /** Avatar size. */
+      size?: UiAvatar['size'] | null;
+      /** Outline: a circle for people, a rounded square for organisations and teams. */
+      shape?: UiAvatar['shape'] | null;
+    };
+    'ui-avatar-group': HTMLAttributes<UiAvatarGroup> & {
+      /** The most avatars to show; the rest are counted as "+N". Unset shows them all. */
+      max?: UiAvatarGroup['max'] | null;
+      /** What screen readers hear for the group, for example "Project members". */
+      label?: UiAvatarGroup['label'] | null;
+      /** Size of the avatars and the count. */
+      size?: UiAvatarGroup['size'] | null;
     };
     'ui-badge': HTMLAttributes<UiBadge> & {
       /** Status colour. */

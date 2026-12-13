@@ -34,6 +34,22 @@
       "types": "./dist/alert/alert.d.ts",
       "default": "./dist/alert/alert.js"
     },
+    "./avatar": {
+      "types": "./dist/avatar/define.d.ts",
+      "default": "./dist/avatar/define.js"
+    },
+    "./avatar/class": {
+      "types": "./dist/avatar/avatar.d.ts",
+      "default": "./dist/avatar/avatar.js"
+    },
+    "./avatar-group": {
+      "types": "./dist/avatar-group/define.d.ts",
+      "default": "./dist/avatar-group/define.js"
+    },
+    "./avatar-group/class": {
+      "types": "./dist/avatar-group/avatar-group.d.ts",
+      "default": "./dist/avatar-group/avatar-group.js"
+    },
     "./badge": {
       "types": "./dist/badge/define.d.ts",
       "default": "./dist/badge/define.js"

@@ -50,6 +50,87 @@
       "references": []
     },
     {
+      "name": "ui-avatar-group",
+      "description": "A row of overlapping avatars, such as the members of a team. With `max` it shows the first\n`max` avatars and a \"+N\" count for the rest.\n\nPut `ui-avatar` elements (or images of the same size) inside it; the group sets their size\nthrough `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says\nwhat the people have in common (\"Project members\").\n---\n\n\n### **Slots:**\n - _default_ - The avatars.\n\n### **CSS Properties:**\n - **--ui-avatar-group-overlap** - How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. _(default: undefined)_\n- **--ui-avatar-group-ring-color** - The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **count** - The \"+N\" count of avatars beyond `max`. Hidden when all avatars show.",
+      "attributes": [
+        {
+          "name": "max",
+          "description": "The most avatars to show; the rest are counted as \"+N\". Unset shows them all.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "What screen readers hear for the group, for example \"Project members\".",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "Size of the avatars and the count.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-avatar",
+      "description": "A picture of a person or an organisation: an image (`src`), else initials (from `initials`\nor `label`), else the `icon` slot, else a generic person glyph (`initials=\"\"` skips the\ninitials). An image that fails to load falls back the same way.\n\n`label` is the name screen readers hear, as an image (\"Ada Lovelace\"). Without it the avatar\nis decorative and hidden from them, which suits an avatar next to the visible name.\n---\n\n\n### **Slots:**\n - **icon** - A fallback icon shown when there is no image and no initials. Defaults to a person glyph.\n\n### **CSS Properties:**\n - **--ui-avatar-size** - Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`. _(default: undefined)_\n- **--ui-avatar-bg** - Background behind initials and icons. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-avatar-color** - Initials and icon colour. Defaults to `--ui-color-selection-fg`. _(default: undefined)_\n- **--ui-avatar-radius** - Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square). _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the fallback icon.",
+      "attributes": [
+        {
+          "name": "src",
+          "description": "Image URL. If it fails to load, the avatar shows the initials or the icon instead.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar.",
+          "values": []
+        },
+        {
+          "name": "initials",
+          "description": "Initials to show instead of the ones taken from `label`, for example \"AL\". An empty string\nshows the icon instead of initials.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "Avatar size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "shape",
+          "description": "Outline: a circle for people, a rounded square for organisations and teams.",
+          "values": [
+            {
+              "name": "circle"
+            },
+            {
+              "name": "square"
+            }
+          ]
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-badge",
       "description": "A small status or count marker: short text (\"Draft\", \"Overdue\"), a number (`count`, capped\nat `max` as \"99+\") or a dot (`dot`). It is static text, not a control.\n\n`label` replaces what screen readers hear (\"3 unread messages\" for a count of 3); the\nvisual content is then hidden from them. A `dot` has no text, so it needs `label`.\n---\n\n\n### **Slots:**\n - _default_ - The badge text. Ignored with `count` or `dot`.\n\n### **CSS Properties:**\n - **--ui-badge-bg** - Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`). _(default: undefined)_\n- **--ui-badge-color** - Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`). _(default: undefined)_\n- **--ui-badge-border-color** - Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`). _(default: undefined)_\n- **--ui-badge-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_",
       "attributes": [

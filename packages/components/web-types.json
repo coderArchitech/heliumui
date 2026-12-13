@@ -133,6 +133,151 @@
           }
         },
         {
+          "name": "ui-avatar-group",
+          "description": "A row of overlapping avatars, such as the members of a team. With `max` it shows the first\n`max` avatars and a \"+N\" count for the rest.\n\nPut `ui-avatar` elements (or images of the same size) inside it; the group sets their size\nthrough `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says\nwhat the people have in common (\"Project members\").\n\n---\n\n\n### **Slots:**\n - _default_ - The avatars.\n\n### **CSS Properties:**\n - **--ui-avatar-group-overlap** - How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. _(default: undefined)_\n- **--ui-avatar-group-ring-color** - The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **count** - The \"+N\" count of avatars beyond `max`. Hidden when all avatars show.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "max",
+              "description": "The most avatars to show; the rest are counted as \"+N\". Unset shows them all.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "label",
+              "description": "What screen readers hear for the group, for example \"Project members\".",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Size of the avatars and the count.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The avatars."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "max",
+                "description": "The most avatars to show; the rest are counted as \"+N\". Unset shows them all.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "label",
+                "description": "What screen readers hear for the group, for example \"Project members\".",
+                "type": "string | undefined"
+              },
+              {
+                "name": "size",
+                "description": "Size of the avatars and the count.",
+                "type": "'sm' | 'md' | 'lg'"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiAvatarGroup",
+            "module": "@heliumui/ui/avatar-group"
+          }
+        },
+        {
+          "name": "ui-avatar",
+          "description": "A picture of a person or an organisation: an image (`src`), else initials (from `initials`\nor `label`), else the `icon` slot, else a generic person glyph (`initials=\"\"` skips the\ninitials). An image that fails to load falls back the same way.\n\n`label` is the name screen readers hear, as an image (\"Ada Lovelace\"). Without it the avatar\nis decorative and hidden from them, which suits an avatar next to the visible name.\n\n---\n\n\n### **Slots:**\n - **icon** - A fallback icon shown when there is no image and no initials. Defaults to a person glyph.\n\n### **CSS Properties:**\n - **--ui-avatar-size** - Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`. _(default: undefined)_\n- **--ui-avatar-bg** - Background behind initials and icons. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-avatar-color** - Initials and icon colour. Defaults to `--ui-color-selection-fg`. _(default: undefined)_\n- **--ui-avatar-radius** - Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square). _(default: undefined)_\n\n### **CSS Parts:**\n - **icon** - Wrapper around the fallback icon.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "src",
+              "description": "Image URL. If it fails to load, the avatar shows the initials or the icon instead.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "label",
+              "description": "The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "initials",
+              "description": "Initials to show instead of the ones taken from `label`, for example \"AL\". An empty string\nshows the icon instead of initials.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Avatar size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "shape",
+              "description": "Outline: a circle for people, a rounded square for organisations and teams.",
+              "value": {
+                "type": "'circle' | 'square'",
+                "default": "'circle'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "icon",
+              "description": "A fallback icon shown when there is no image and no initials. Defaults to a person glyph."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "src",
+                "description": "Image URL. If it fails to load, the avatar shows the initials or the icon instead.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "label",
+                "description": "The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "initials",
+                "description": "Initials to show instead of the ones taken from `label`, for example \"AL\". An empty string\nshows the icon instead of initials.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "size",
+                "description": "Avatar size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "shape",
+                "description": "Outline: a circle for people, a rounded square for organisations and teams.",
+                "type": "'circle' | 'square'"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiAvatar",
+            "module": "@heliumui/ui/avatar"
+          }
+        },
+        {
           "name": "ui-badge",
           "description": "A small status or count marker: short text (\"Draft\", \"Overdue\"), a number (`count`, capped\nat `max` as \"99+\") or a dot (`dot`). It is static text, not a control.\n\n`label` replaces what screen readers hear (\"3 unread messages\" for a count of 3); the\nvisual content is then hidden from them. A `dot` has no text, so it needs `label`.\n\n---\n\n\n### **Slots:**\n - _default_ - The badge text. Ignored with `count` or `dot`.\n\n### **CSS Properties:**\n - **--ui-badge-bg** - Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`). _(default: undefined)_\n- **--ui-badge-color** - Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`). _(default: undefined)_\n- **--ui-badge-border-color** - Border colour. Defaults to the variant's `--ui-color-feedback-*-border` (neutral: `--ui-color-border-subtle`). _(default: undefined)_\n- **--ui-badge-radius** - Corner radius. Defaults to `--ui-radius-full`. _(default: undefined)_",
           "doc-url": "",
@@ -1319,7 +1464,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@391: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@391: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@400: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@400: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -6001,6 +6146,30 @@
           "description": "Space inside the alert. Defaults to `--ui-space-inset-md`."
         },
         {
+          "name": "--ui-avatar-group-overlap",
+          "description": "How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size."
+        },
+        {
+          "name": "--ui-avatar-group-ring-color",
+          "description": "The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`."
+        },
+        {
+          "name": "--ui-avatar-size",
+          "description": "Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`."
+        },
+        {
+          "name": "--ui-avatar-bg",
+          "description": "Background behind initials and icons. Defaults to `--ui-color-selection-bg`."
+        },
+        {
+          "name": "--ui-avatar-color",
+          "description": "Initials and icon colour. Defaults to `--ui-color-selection-fg`."
+        },
+        {
+          "name": "--ui-avatar-radius",
+          "description": "Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square)."
+        },
+        {
           "name": "--ui-badge-bg",
           "description": "Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`)."
         },
@@ -6533,6 +6702,14 @@
         {
           "name": "part(control)",
           "description": "The dismiss `<button>`. Rendered only with `dismissible`."
+        },
+        {
+          "name": "part(count)",
+          "description": "The \"+N\" count of avatars beyond `max`. Hidden when all avatars show."
+        },
+        {
+          "name": "part(icon)",
+          "description": "Wrapper around the fallback icon."
         },
         {
           "name": "part(control)",

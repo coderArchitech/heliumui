@@ -2,6 +2,8 @@
 
 import type { accordionKeyboard, UiAccordion } from '../dist/accordion/accordion.js';
 import type { alertKeyboard, UiAlert } from '../dist/alert/alert.js';
+import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
+import type { initialsOf, UiAvatar } from '../dist/avatar/avatar.js';
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
 import type {
@@ -238,6 +240,62 @@ and `danger` are announced at once (`role="alert"`), the others politely (`role=
   'prop:dismissible'?: UiAlert['dismissible'] | undefined;
   /** The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code. */
   'on:ui-close'?: ((e: CustomEvent<void>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiAvatarGroupProps = {
+  /** The most avatars to show; the rest are counted as "+N". Unset shows them all. */
+  max?: UiAvatarGroup['max'] | undefined;
+  /** What screen readers hear for the group, for example "Project members". */
+  label?: UiAvatarGroup['label'] | undefined;
+  /** Size of the avatars and the count. */
+  size?: UiAvatarGroup['size'] | undefined;
+};
+
+export type UiAvatarGroupSolidJsProps = {
+  /** The most avatars to show; the rest are counted as "+N". Unset shows them all. */
+  'prop:max'?: UiAvatarGroup['max'] | undefined;
+  /** What screen readers hear for the group, for example "Project members". */
+  'prop:label'?: UiAvatarGroup['label'] | undefined;
+  /** Size of the avatars and the count. */
+  'prop:size'?: UiAvatarGroup['size'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiAvatarProps = {
+  /** Image URL. If it fails to load, the avatar shows the initials or the icon instead. */
+  src?: UiAvatar['src'] | undefined;
+  /** The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar. */
+  label?: UiAvatar['label'] | undefined;
+  /** Initials to show instead of the ones taken from `label`, for example "AL". An empty string
+shows the icon instead of initials. */
+  initials?: UiAvatar['initials'] | undefined;
+  /** Avatar size. */
+  size?: UiAvatar['size'] | undefined;
+  /** Outline: a circle for people, a rounded square for organisations and teams. */
+  shape?: UiAvatar['shape'] | undefined;
+};
+
+export type UiAvatarSolidJsProps = {
+  /** Image URL. If it fails to load, the avatar shows the initials or the icon instead. */
+  'prop:src'?: UiAvatar['src'] | undefined;
+  /** The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar. */
+  'prop:label'?: UiAvatar['label'] | undefined;
+  /** Initials to show instead of the ones taken from `label`, for example "AL". An empty string
+shows the icon instead of initials. */
+  'prop:initials'?: UiAvatar['initials'] | undefined;
+  /** Avatar size. */
+  'prop:size'?: UiAvatar['size'] | undefined;
+  /** Outline: a circle for people, a rounded square for organisations and teams. */
+  'prop:shape'?: UiAvatar['shape'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2548,6 +2606,85 @@ export type CustomElements = {
    * - `control`: The dismiss `<button>`. Rendered only with `dismissible`.
    */
   'ui-alert': Partial<UiAlertProps & BaseProps<UiAlert> & BaseEvents>;
+
+  /**
+   * A row of overlapping avatars, such as the members of a team. With `max` it shows the first
+   * `max` avatars and a "+N" count for the rest.
+   *
+   * Put `ui-avatar` elements (or images of the same size) inside it; the group sets their size
+   * through `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says
+   * what the people have in common ("Project members").
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `max`: The most avatars to show; the rest are counted as "+N". Unset shows them all.
+   * - `label`: What screen readers hear for the group, for example "Project members".
+   * - `size`: Size of the avatars and the count.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The avatars.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-avatar-group-overlap`: How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. (default: `undefined`)
+   * - `--ui-avatar-group-ring-color`: The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `count`: The "+N" count of avatars beyond `max`. Hidden when all avatars show.
+   */
+  'ui-avatar-group': Partial<UiAvatarGroupProps & BaseProps<UiAvatarGroup> & BaseEvents>;
+
+  /**
+   * A picture of a person or an organisation: an image (`src`), else initials (from `initials`
+   * or `label`), else the `icon` slot, else a generic person glyph (`initials=""` skips the
+   * initials). An image that fails to load falls back the same way.
+   *
+   * `label` is the name screen readers hear, as an image ("Ada Lovelace"). Without it the avatar
+   * is decorative and hidden from them, which suits an avatar next to the visible name.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `src`: Image URL. If it fails to load, the avatar shows the initials or the icon instead.
+   * - `label`: The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar.
+   * - `initials`: Initials to show instead of the ones taken from `label`, for example "AL". An empty string
+   * shows the icon instead of initials.
+   * - `size`: Avatar size.
+   * - `shape`: Outline: a circle for people, a rounded square for organisations and teams.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `icon`: A fallback icon shown when there is no image and no initials. Defaults to a person glyph.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-avatar-size`: Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`. (default: `undefined`)
+   * - `--ui-avatar-bg`: Background behind initials and icons. Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   * - `--ui-avatar-color`: Initials and icon colour. Defaults to `--ui-color-selection-fg`. (default: `undefined`)
+   * - `--ui-avatar-radius`: Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square). (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: Wrapper around the fallback icon.
+   */
+  'ui-avatar': Partial<UiAvatarProps & BaseProps<UiAvatar> & BaseEvents>;
 
   /**
    * A small status or count marker: short text ("Draft", "Overdue"), a number (`count`, capped
@@ -5214,6 +5351,87 @@ export type CustomElementsSolidJs = {
   'ui-alert': Partial<UiAlertProps & UiAlertSolidJsProps & BaseProps<UiAlert> & BaseEvents>;
 
   /**
+   * A row of overlapping avatars, such as the members of a team. With `max` it shows the first
+   * `max` avatars and a "+N" count for the rest.
+   *
+   * Put `ui-avatar` elements (or images of the same size) inside it; the group sets their size
+   * through `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says
+   * what the people have in common ("Project members").
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `max`: The most avatars to show; the rest are counted as "+N". Unset shows them all.
+   * - `label`: What screen readers hear for the group, for example "Project members".
+   * - `size`: Size of the avatars and the count.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The avatars.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-avatar-group-overlap`: How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. (default: `undefined`)
+   * - `--ui-avatar-group-ring-color`: The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `count`: The "+N" count of avatars beyond `max`. Hidden when all avatars show.
+   */
+  'ui-avatar-group': Partial<
+    UiAvatarGroupProps & UiAvatarGroupSolidJsProps & BaseProps<UiAvatarGroup> & BaseEvents
+  >;
+
+  /**
+   * A picture of a person or an organisation: an image (`src`), else initials (from `initials`
+   * or `label`), else the `icon` slot, else a generic person glyph (`initials=""` skips the
+   * initials). An image that fails to load falls back the same way.
+   *
+   * `label` is the name screen readers hear, as an image ("Ada Lovelace"). Without it the avatar
+   * is decorative and hidden from them, which suits an avatar next to the visible name.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `src`: Image URL. If it fails to load, the avatar shows the initials or the icon instead.
+   * - `label`: The name screen readers hear, also the source of the initials. Leave it unset for a decorative avatar.
+   * - `initials`: Initials to show instead of the ones taken from `label`, for example "AL". An empty string
+   * shows the icon instead of initials.
+   * - `size`: Avatar size.
+   * - `shape`: Outline: a circle for people, a rounded square for organisations and teams.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `icon`: A fallback icon shown when there is no image and no initials. Defaults to a person glyph.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-avatar-size`: Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`. (default: `undefined`)
+   * - `--ui-avatar-bg`: Background behind initials and icons. Defaults to `--ui-color-selection-bg`. (default: `undefined`)
+   * - `--ui-avatar-color`: Initials and icon colour. Defaults to `--ui-color-selection-fg`. (default: `undefined`)
+   * - `--ui-avatar-radius`: Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square). (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `icon`: Wrapper around the fallback icon.
+   */
+  'ui-avatar': Partial<UiAvatarProps & UiAvatarSolidJsProps & BaseProps<UiAvatar> & BaseEvents>;
+
+  /**
    * A small status or count marker: short text ("Draft", "Overdue"), a number (`count`, capped
    * at `max` as "99+") or a dot (`dot`). It is static text, not a control.
    *
@@ -7853,6 +8071,18 @@ export type CustomCssProperties = {
   '--ui-alert-radius'?: string | undefined;
   /** Space inside the alert. Defaults to `--ui-space-inset-md`. */
   '--ui-alert-padding'?: string | undefined;
+  /** How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. */
+  '--ui-avatar-group-overlap'?: string | undefined;
+  /** The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. */
+  '--ui-avatar-group-ring-color'?: string | undefined;
+  /** Width and height; overrides `size`. Defaults to `--ui-space-6`, `-8` or `-12`. */
+  '--ui-avatar-size'?: string | undefined;
+  /** Background behind initials and icons. Defaults to `--ui-color-selection-bg`. */
+  '--ui-avatar-bg'?: string | undefined;
+  /** Initials and icon colour. Defaults to `--ui-color-selection-fg`. */
+  '--ui-avatar-color'?: string | undefined;
+  /** Corner radius. Defaults to `--ui-radius-full` (circle) or `--ui-radius-md` (square). */
+  '--ui-avatar-radius'?: string | undefined;
   /** Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`). */
   '--ui-badge-bg'?: string | undefined;
   /** Text and dot colour. Defaults to the variant's `--ui-color-feedback-*-fg` (neutral: `--ui-color-text-default`). */
