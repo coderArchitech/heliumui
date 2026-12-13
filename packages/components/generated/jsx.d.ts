@@ -16,6 +16,15 @@ import type {
 } from '../dist/checkbox-group/checkbox-group.js';
 import type { checkboxKeyboard, UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type {
+  LOAD_DEBOUNCE,
+  VIRTUALIZE_AFTER,
+  ComboboxLoader,
+  ComboboxOption,
+  ComboboxSize,
+  comboboxKeyboard,
+  UiCombobox,
+} from '../dist/combobox/combobox.js';
+import type {
   ColumnDef,
   ColumnFilter,
   DateFilter,
@@ -50,6 +59,7 @@ import type { UiDetails } from '../dist/details/details.js';
 import type { OverlayCloseDetail, dialogKeyboard, UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiField } from '../dist/field/field.js';
+import type { fileUploadKeyboard, UiFileUpload } from '../dist/file-upload/file-upload.js';
 import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
 import type {
   registerIcons,
@@ -71,6 +81,16 @@ import type {
   UiMenu,
   MenuSelectDetail,
 } from '../dist/menu/menu.js';
+import type {
+  LOAD_DEBOUNCE,
+  VIRTUALIZE_AFTER,
+  ComboboxLoader,
+  ComboboxOption,
+  ComboboxSize,
+  multiSelectKeyboard,
+  UiMultiSelect,
+} from '../dist/multi-select/multi-select.js';
+import type { numberInputKeyboard, UiNumberInput } from '../dist/number-input/number-input.js';
 import type {
   pageItems,
   UiPagination,
@@ -505,6 +525,104 @@ native checkboxes. */
   'on:change'?: ((e: Event) => void) | undefined;
   /** Fires when the user toggles the box. Not fired when `checked` is set from code. */
   'on:input'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiComboboxProps = {
+  /** Accepts typed text that matches no option as the value. Without it, the value is always an
+option's value, and leaving the field restores the picked option's label. */
+  'free-text'?: UiCombobox['freeText'] | undefined;
+  /** Accepts typed text that matches no option as the value. Without it, the value is always an
+option's value, and leaving the field restores the picked option's label. */
+  freeText?: UiCombobox['freeText'] | undefined;
+  /** Visible label. Every combobox needs one, from this attribute or the `label` slot. */
+  label?: UiCombobox['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  hint?: UiCombobox['hint'] | undefined;
+  /** Text shown while the field is empty. Not a substitute for a label. */
+  placeholder?: UiCombobox['placeholder'] | undefined;
+  /** Control size. */
+  size?: UiCombobox['size'] | undefined;
+  /** Whether the list is open. Setting it from code opens or closes the list without moving
+focus or firing `ui-open`/`ui-close`. */
+  open?: UiCombobox['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiCombobox['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiCombobox['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiCombobox['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiCombobox['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiCombobox['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiCombobox['readonly'] | undefined;
+  /** The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+`loadOptions`, they are shown until the first load finishes and name values set from code. */
+  options?: UiCombobox['options'] | undefined;
+  /** Loads options for the typed text instead of filtering `options`, for long or remote lists.
+Called on open and 150 ms after the last keystroke; a newer call aborts the older one. */
+  loadOptions?: UiCombobox['loadOptions'] | undefined;
+
+  /** Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+  /** The user opened the list (typing, the arrow keys or a click). */
+  'onui-open'?: ((e: Event) => void) | undefined;
+  /** The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. */
+  'onui-close'?: ((e: Event) => void) | undefined;
+};
+
+export type UiComboboxSolidJsProps = {
+  /** Accepts typed text that matches no option as the value. Without it, the value is always an
+option's value, and leaving the field restores the picked option's label. */
+  'bool:free-text'?: UiCombobox['freeText'] | undefined;
+  /** Accepts typed text that matches no option as the value. Without it, the value is always an
+option's value, and leaving the field restores the picked option's label. */
+  'prop:freeText'?: UiCombobox['freeText'] | undefined;
+  /** Visible label. Every combobox needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiCombobox['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  'prop:hint'?: UiCombobox['hint'] | undefined;
+  /** Text shown while the field is empty. Not a substitute for a label. */
+  'prop:placeholder'?: UiCombobox['placeholder'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiCombobox['size'] | undefined;
+  /** Whether the list is open. Setting it from code opens or closes the list without moving
+focus or firing `ui-open`/`ui-close`. */
+  'prop:open'?: UiCombobox['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiCombobox['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiCombobox['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiCombobox['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiCombobox['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiCombobox['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiCombobox['readonly'] | undefined;
+  /** The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+`loadOptions`, they are shown until the first load finishes and name values set from code. */
+  'prop:options'?: UiCombobox['options'] | undefined;
+  /** Loads options for the typed text instead of filtering `options`, for long or remote lists.
+Called on open and 150 ms after the last keystroke; a newer call aborts the older one. */
+  'prop:loadOptions'?: UiCombobox['loadOptions'] | undefined;
+  /** Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
+  /** The user opened the list (typing, the arrow keys or a click). */
+  'on:ui-open'?: ((e: Event) => void) | undefined;
+  /** The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. */
+  'on:ui-close'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -950,6 +1068,90 @@ Validation stays with the control: set `required` on it too. */
   textContent?: string | number | undefined;
 };
 
+export type UiFileUploadProps = {
+  /** Visible label. Every file upload needs one, from this attribute or the `label` slot. */
+  label?: UiFileUpload['label'] | undefined;
+  /** Help text under the drop zone. The `hint` slot takes rich content. */
+  hint?: UiFileUpload['hint'] | undefined;
+  /** Allowed types, as on `<input type="file">`: extensions (`.pdf`), MIME types
+(`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected. */
+  accept?: UiFileUpload['accept'] | undefined;
+  /** Takes several files. Without it, a new file replaces the current one. */
+  multiple?: UiFileUpload['multiple'] | undefined;
+  /** Largest file size allowed, in bytes. Larger files are rejected. */
+  'max-size'?: UiFileUpload['maxSize'] | undefined;
+  /** Largest file size allowed, in bytes. Larger files are rejected. */
+  maxSize?: UiFileUpload['maxSize'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiFileUpload['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiFileUpload['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiFileUpload['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiFileUpload['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiFileUpload['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiFileUpload['readonly'] | undefined;
+  /** Uploads each accepted file as soon as it is added (TDD §20: uploading is the app's job).
+Without it, files are only listed and submitted with the form. */
+  upload?: UiFileUpload['upload'] | undefined;
+  /** The accepted files (not the rejected ones), in the order they were added. Setting it from
+code replaces the list without checks, uploads or events (`[]` or `null` clears it);
+setting the same files again changes nothing. */
+  files?: UiFileUpload['files'] | undefined;
+
+  /** Fires when the user adds or removes accepted files. Not fired for rejected files or from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires with `input`. */
+  onchange?: ((e: Event) => void) | undefined;
+};
+
+export type UiFileUploadSolidJsProps = {
+  /** Visible label. Every file upload needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiFileUpload['label'] | undefined;
+  /** Help text under the drop zone. The `hint` slot takes rich content. */
+  'prop:hint'?: UiFileUpload['hint'] | undefined;
+  /** Allowed types, as on `<input type="file">`: extensions (`.pdf`), MIME types
+(`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected. */
+  'prop:accept'?: UiFileUpload['accept'] | undefined;
+  /** Takes several files. Without it, a new file replaces the current one. */
+  'prop:multiple'?: UiFileUpload['multiple'] | undefined;
+  /** Largest file size allowed, in bytes. Larger files are rejected. */
+  'attr:max-size'?: UiFileUpload['maxSize'] | undefined;
+  /** Largest file size allowed, in bytes. Larger files are rejected. */
+  'prop:maxSize'?: UiFileUpload['maxSize'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiFileUpload['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiFileUpload['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiFileUpload['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiFileUpload['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiFileUpload['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiFileUpload['readonly'] | undefined;
+  /** Uploads each accepted file as soon as it is added (TDD §20: uploading is the app's job).
+Without it, files are only listed and submitted with the form. */
+  'prop:upload'?: UiFileUpload['upload'] | undefined;
+  /** The accepted files (not the rejected ones), in the order they were added. Setting it from
+code replaces the list without checks, uploads or events (`[]` or `null` clears it);
+setting the same files again changes nothing. */
+  'prop:files'?: UiFileUpload['files'] | undefined;
+  /** Fires when the user adds or removes accepted files. Not fired for rejected files or from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires with `input`. */
+  'on:change'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type UiIconButtonProps = {
   /** Accessible name. Required: an icon alone does not name the button. */
   label?: UiIconButton['label'] | undefined;
@@ -1208,6 +1410,190 @@ firing `ui-open`/`ui-close`. */
   'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
   /** The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
   'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiMultiSelectProps = {
+  /** Visible label. Every combobox needs one, from this attribute or the `label` slot. */
+  label?: UiMultiSelect['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  hint?: UiMultiSelect['hint'] | undefined;
+  /** Text shown while the field is empty. Not a substitute for a label. */
+  placeholder?: UiMultiSelect['placeholder'] | undefined;
+  /** Control size. */
+  size?: UiMultiSelect['size'] | undefined;
+  /** Whether the list is open. Setting it from code opens or closes the list without moving
+focus or firing `ui-open`/`ui-close`. */
+  open?: UiMultiSelect['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiMultiSelect['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiMultiSelect['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiMultiSelect['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiMultiSelect['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiMultiSelect['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiMultiSelect['readonly'] | undefined;
+  /** The values `form.reset()` restores. Arrays are properties only; set it from script (or a
+framework binding) to start with a selection that a reset returns to. */
+  defaultValues?: UiMultiSelect['defaultValues'] | undefined;
+  /** The selected values, in the order they were picked. Setting it replaces the selection and
+fires no events; the array is copied, and the getter returns a new array after each change. */
+  values?: UiMultiSelect['values'] | undefined;
+  /** The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+`loadOptions`, they are shown until the first load finishes and name values set from code. */
+  options?: UiMultiSelect['options'] | undefined;
+  /** Loads options for the typed text instead of filtering `options`, for long or remote lists.
+Called on open and 150 ms after the last keystroke; a newer call aborts the older one. */
+  loadOptions?: UiMultiSelect['loadOptions'] | undefined;
+
+  /** Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires with `input`, for the same user actions. Not fired when `values` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+  /** The user opened the list (typing, the arrow keys or a click). */
+  'onui-open'?: ((e: Event) => void) | undefined;
+  /** The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open. */
+  'onui-close'?: ((e: Event) => void) | undefined;
+};
+
+export type UiMultiSelectSolidJsProps = {
+  /** Visible label. Every combobox needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiMultiSelect['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  'prop:hint'?: UiMultiSelect['hint'] | undefined;
+  /** Text shown while the field is empty. Not a substitute for a label. */
+  'prop:placeholder'?: UiMultiSelect['placeholder'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiMultiSelect['size'] | undefined;
+  /** Whether the list is open. Setting it from code opens or closes the list without moving
+focus or firing `ui-open`/`ui-close`. */
+  'prop:open'?: UiMultiSelect['open'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiMultiSelect['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiMultiSelect['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiMultiSelect['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiMultiSelect['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiMultiSelect['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiMultiSelect['readonly'] | undefined;
+  /** The values `form.reset()` restores. Arrays are properties only; set it from script (or a
+framework binding) to start with a selection that a reset returns to. */
+  'prop:defaultValues'?: UiMultiSelect['defaultValues'] | undefined;
+  /** The selected values, in the order they were picked. Setting it replaces the selection and
+fires no events; the array is copied, and the getter returns a new array after each change. */
+  'prop:values'?: UiMultiSelect['values'] | undefined;
+  /** The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+`loadOptions`, they are shown until the first load finishes and name values set from code. */
+  'prop:options'?: UiMultiSelect['options'] | undefined;
+  /** Loads options for the typed text instead of filtering `options`, for long or remote lists.
+Called on open and 150 ms after the last keystroke; a newer call aborts the older one. */
+  'prop:loadOptions'?: UiMultiSelect['loadOptions'] | undefined;
+  /** Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires with `input`, for the same user actions. Not fired when `values` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
+  /** The user opened the list (typing, the arrow keys or a click). */
+  'on:ui-open'?: ((e: Event) => void) | undefined;
+  /** The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open. */
+  'on:ui-close'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiNumberInputProps = {
+  /** Visible label. Every number input needs one, from this attribute or the `label` slot. */
+  label?: UiNumberInput['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  hint?: UiNumberInput['hint'] | undefined;
+  /** Control size. */
+  size?: UiNumberInput['size'] | undefined;
+  /** Example of the expected value. Not a substitute for a label. */
+  placeholder?: UiNumberInput['placeholder'] | undefined;
+  /** The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`). */
+  min?: UiNumberInput['min'] | undefined;
+  /** The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`). */
+  max?: UiNumberInput['max'] | undefined;
+  /** The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off
+the step are invalid (`stepMismatch`). `any` allows any value and steps by 1. */
+  step?: UiNumberInput['step'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiNumberInput['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiNumberInput['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiNumberInput['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiNumberInput['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiNumberInput['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiNumberInput['readonly'] | undefined;
+  /** `Intl.NumberFormat` options for the shown number, for example
+`{ style: 'currency', currency: 'EUR' }` or `{ useGrouping: false }`. The value keeps its
+precision: fraction digits are never cut. `style: 'percent'` is not supported. */
+  formatOptions?: UiNumberInput['formatOptions'] | undefined;
+  /** The value as a number: `NaN` when empty. Setting it sets `value` (`NaN` empties it). */
+  valueAsNumber?: UiNumberInput['valueAsNumber'] | undefined;
+
+  /** Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+  /** Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+};
+
+export type UiNumberInputSolidJsProps = {
+  /** Visible label. Every number input needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiNumberInput['label'] | undefined;
+  /** Help text under the field. The `hint` slot takes rich content. */
+  'prop:hint'?: UiNumberInput['hint'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiNumberInput['size'] | undefined;
+  /** Example of the expected value. Not a substitute for a label. */
+  'prop:placeholder'?: UiNumberInput['placeholder'] | undefined;
+  /** The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`). */
+  'prop:min'?: UiNumberInput['min'] | undefined;
+  /** The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`). */
+  'prop:max'?: UiNumberInput['max'] | undefined;
+  /** The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off
+the step are invalid (`stepMismatch`). `any` allows any value and steps by 1. */
+  'prop:step'?: UiNumberInput['step'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiNumberInput['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiNumberInput['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiNumberInput['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiNumberInput['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiNumberInput['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiNumberInput['readonly'] | undefined;
+  /** `Intl.NumberFormat` options for the shown number, for example
+`{ style: 'currency', currency: 'EUR' }` or `{ useGrouping: false }`. The value keeps its
+precision: fraction digits are never cut. `style: 'percent'` is not supported. */
+  'prop:formatOptions'?: UiNumberInput['formatOptions'] | undefined;
+  /** The value as a number: `NaN` when empty. Setting it sets `value` (`NaN` empties it). */
+  'prop:valueAsNumber'?: UiNumberInput['valueAsNumber'] | undefined;
+  /** Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
+  /** Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2499,6 +2885,94 @@ export type CustomElements = {
   'ui-checkbox': Partial<UiCheckboxProps & BaseProps<UiCheckbox> & BaseEvents>;
 
   /**
+   * A text field with a list of suggestions: typing filters the options (or loads them with
+   * `loadOptions`), and the user picks one, submitted as one value under `name`. With
+   * `free-text`, any typed text is a value too. Long lists render only the rows in view.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `free-text`/`freeText`: Accepts typed text that matches no option as the value. Without it, the value is always an
+   * option's value, and leaving the field restores the picked option's label.
+   * - `label`: Visible label. Every combobox needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while the field is empty. Not a substitute for a label.
+   * - `size`: Control size.
+   * - `open`: Whether the list is open. Setting it from code opens or closes the list without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `options`: The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+   * `loadOptions`, they are shown until the first load finishes and name values set from code. (property only)
+   * - `loadOptions`: Loads options for the typed text instead of filtering `options`, for long or remote lists.
+   * Called on open and 150 ms after the last keystroke; a newer call aborts the older one. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code.
+   * - `change`: Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code.
+   * - `ui-open`: The user opened the list (typing, the arrow keys or a click).
+   * - `ui-close`: The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the list. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the list. Fires no event.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-combobox-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-combobox-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-combobox-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-combobox-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-combobox-panel-max-height`: Maximum block size of the list before it scrolls. Defaults to `20rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around the text input and the chevron.
+   * - `control`: The native text `<input>` (role `combobox`).
+   * - `panel`: The popover in the top layer that holds the list (role `listbox`) and the loading or "No results" status.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The list is open.
+   * - `user-invalid`: The value is invalid (for example required and empty) and the user has left the field or tried to submit.
+   */
+  'ui-combobox': Partial<UiComboboxProps & BaseProps<UiCombobox> & BaseEvents>;
+
+  /**
    * A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so
    * 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header
    * stays in view, and row height follows the density tokens. Data comes from `columns` and
@@ -2982,6 +3456,89 @@ export type CustomElements = {
   'ui-field': Partial<UiFieldProps & BaseProps<UiField> & BaseEvents>;
 
   /**
+   * A drop zone and file list for attaching files to a form: drag files onto it or press it to
+   * choose them. Files that `accept` or `max-size` rule out are listed with the reason and not
+   * submitted. With an `upload` callback, each accepted file uploads at once with progress, and
+   * failed uploads can be retried. The files are submitted under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every file upload needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the drop zone. The `hint` slot takes rich content.
+   * - `accept`: Allowed types, as on `<input type="file">`: extensions (`.pdf`), MIME types
+   * (`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected.
+   * - `multiple`: Takes several files. Without it, a new file replaces the current one.
+   * - `max-size`/`maxSize`: Largest file size allowed, in bytes. Larger files are rejected.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `upload`: Uploads each accepted file as soon as it is added (TDD §20: uploading is the app's job).
+   * Without it, files are only listed and submitted with the form. (property only)
+   * - `files`: The accepted files (not the rejected ones), in the order they were added. Setting it from
+   * code replaces the list without checks, uploads or events (`[]` or `null` clears it);
+   * setting the same files again changes nothing. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user adds or removes accepted files. Not fired for rejected files or from code.
+   * - `change`: Fires with `input`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the drop zone, for example the allowed types. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-file-upload-radius`: Corner radius of the drop zone. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-file-upload-bg`: Drop zone background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-file-upload-border-color`: Drop zone border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The drop zone around the button; it takes dropped files.
+   * - `control`: The native `<button>` that opens the file picker.
+   * - `icon`: The upload glyph in the button.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   * - `body`: The list of files. Not rendered when there are none.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `dragging`: Files are dragged over the drop zone.
+   * - `user-invalid`: Required and empty, after the user left the drop zone or tried to submit.
+   */
+  'ui-file-upload': Partial<UiFileUploadProps & BaseProps<UiFileUpload> & BaseEvents>;
+
+  /**
    * A square button that shows only an icon, for compact actions such as close, edit or more.
    * `label` is required: it is the button's accessible name.
    *
@@ -3298,6 +3855,186 @@ export type CustomElements = {
    * - `open`: The menu is open.
    */
   'ui-menu': Partial<UiMenuProps & BaseProps<UiMenu> & BaseEvents>;
+
+  /**
+   * A text field for picking several values from a list: typing filters the options (or loads
+   * them with `loadOptions`), picking one adds it as a chip in the field, and the form gets one
+   * entry per selected value under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every combobox needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while the field is empty. Not a substitute for a label.
+   * - `size`: Control size.
+   * - `open`: Whether the list is open. Setting it from code opens or closes the list without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `defaultValues`: The values `form.reset()` restores. Arrays are properties only; set it from script (or a
+   * framework binding) to start with a selection that a reset returns to. (property only)
+   * - `values`: The selected values, in the order they were picked. Setting it replaces the selection and
+   * fires no events; the array is copied, and the getter returns a new array after each change. (property only)
+   * - `validationMessage`: The browser's message for the hidden input would ask to fill in a field, so a missing value
+   * reads `selectAtLeastOne` from the translations instead ("Select at least one option."). (property only) (readonly)
+   * - `options`: The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+   * `loadOptions`, they are shown until the first load finishes and name values set from code. (property only)
+   * - `loadOptions`: Loads options for the typed text instead of filtering `options`, for long or remote lists.
+   * Called on open and 150 ms after the last keystroke; a newer call aborts the older one. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code.
+   * - `change`: Fires with `input`, for the same user actions. Not fired when `values` is set from code.
+   * - `ui-open`: The user opened the list (typing, the arrow keys or a click).
+   * - `ui-close`: The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the text input. With `delegatesFocus` alone, focus would go to the first chip's
+   * remove button, the first focusable element in the shadow root.
+   * - `show() => void`: Opens the list. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the list. Fires no event.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-multi-select-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-multi-select-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-multi-select-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-multi-select-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-multi-select-panel-max-height`: Maximum block size of the list before it scrolls. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-multi-select-chip-bg`: Chip background. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around the chips, the text input and the chevron.
+   * - `control`: The native text `<input>` (role `combobox`).
+   * - `panel`: The popover in the top layer that holds the list (role `listbox`, multi-selectable) and the loading or "No results" status.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The list is open.
+   * - `user-invalid`: The value is invalid (for example required and nothing selected) and the user has left the field or tried to submit.
+   */
+  'ui-multi-select': Partial<UiMultiSelectProps & BaseProps<UiMultiSelect> & BaseEvents>;
+
+  /**
+   * A field for a number, with stepper buttons and the APG spinbutton keys. The number shows in
+   * the page language's format (`1,234.5`, `1.234,5`) and is typed the same way; the value is a
+   * plain number string (`1234.5`) submitted under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every number input needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `size`: Control size.
+   * - `placeholder`: Example of the expected value. Not a substitute for a label.
+   * - `min`: The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`).
+   * - `max`: The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`).
+   * - `step`: The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off
+   * the step are invalid (`stepMismatch`). `any` allows any value and steps by 1.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `formatOptions`: `Intl.NumberFormat` options for the shown number, for example
+   * `{ style: 'currency', currency: 'EUR' }` or `{ useGrouping: false }`. The value keeps its
+   * precision: fraction digits are never cut. `style: 'percent'` is not supported. (property only)
+   * - `valueAsNumber`: The value as a number: `NaN` when empty. Setting it sets `value` (`NaN` empties it). (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code.
+   * - `input`: Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   * - `prefix`: Content before the number, for example a currency symbol.
+   * - `suffix`: Content after the number, for example a unit.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-number-input-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-number-input-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-number-input-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-number-input-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around prefix, control, suffix and the stepper buttons.
+   * - `control`: The native text `<input>` (role `spinbutton`).
+   * - `prefix`: Wrapper around the prefix slot. Not rendered when the slot is empty.
+   * - `suffix`: Wrapper around the suffix slot. Not rendered when the slot is empty.
+   * - `icon`: The minus and plus glyphs (`<svg>`) in the stepper buttons.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: The value is invalid (required and empty, not a number, out of range or off step) and the user has left the field or tried to submit.
+   */
+  'ui-number-input': Partial<UiNumberInputProps & BaseProps<UiNumberInput> & BaseEvents>;
 
   /**
    * Moves through a list or table split into pages: previous and next buttons, page numbers,
@@ -4818,6 +5555,96 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * A text field with a list of suggestions: typing filters the options (or loads them with
+   * `loadOptions`), and the user picks one, submitted as one value under `name`. With
+   * `free-text`, any typed text is a value too. Long lists render only the rows in view.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `free-text`/`freeText`: Accepts typed text that matches no option as the value. Without it, the value is always an
+   * option's value, and leaving the field restores the picked option's label.
+   * - `label`: Visible label. Every combobox needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while the field is empty. Not a substitute for a label.
+   * - `size`: Control size.
+   * - `open`: Whether the list is open. Setting it from code opens or closes the list without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `options`: The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+   * `loadOptions`, they are shown until the first load finishes and name values set from code. (property only)
+   * - `loadOptions`: Loads options for the typed text instead of filtering `options`, for long or remote lists.
+   * Called on open and 150 ms after the last keystroke; a newer call aborts the older one. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code.
+   * - `change`: Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code.
+   * - `ui-open`: The user opened the list (typing, the arrow keys or a click).
+   * - `ui-close`: The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the list. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the list. Fires no event.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-combobox-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-combobox-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-combobox-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-combobox-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-combobox-panel-max-height`: Maximum block size of the list before it scrolls. Defaults to `20rem`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around the text input and the chevron.
+   * - `control`: The native text `<input>` (role `combobox`).
+   * - `panel`: The popover in the top layer that holds the list (role `listbox`) and the loading or "No results" status.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The list is open.
+   * - `user-invalid`: The value is invalid (for example required and empty) and the user has left the field or tried to submit.
+   */
+  'ui-combobox': Partial<
+    UiComboboxProps & UiComboboxSolidJsProps & BaseProps<UiCombobox> & BaseEvents
+  >;
+
+  /**
    * A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so
    * 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header
    * stays in view, and row height follows the density tokens. Data comes from `columns` and
@@ -5308,6 +6135,91 @@ export type CustomElementsSolidJs = {
   'ui-field': Partial<UiFieldProps & UiFieldSolidJsProps & BaseProps<UiField> & BaseEvents>;
 
   /**
+   * A drop zone and file list for attaching files to a form: drag files onto it or press it to
+   * choose them. Files that `accept` or `max-size` rule out are listed with the reason and not
+   * submitted. With an `upload` callback, each accepted file uploads at once with progress, and
+   * failed uploads can be retried. The files are submitted under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every file upload needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the drop zone. The `hint` slot takes rich content.
+   * - `accept`: Allowed types, as on `<input type="file">`: extensions (`.pdf`), MIME types
+   * (`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected.
+   * - `multiple`: Takes several files. Without it, a new file replaces the current one.
+   * - `max-size`/`maxSize`: Largest file size allowed, in bytes. Larger files are rejected.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `upload`: Uploads each accepted file as soon as it is added (TDD §20: uploading is the app's job).
+   * Without it, files are only listed and submitted with the form. (property only)
+   * - `files`: The accepted files (not the rejected ones), in the order they were added. Setting it from
+   * code replaces the list without checks, uploads or events (`[]` or `null` clears it);
+   * setting the same files again changes nothing. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user adds or removes accepted files. Not fired for rejected files or from code.
+   * - `change`: Fires with `input`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the drop zone, for example the allowed types. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-file-upload-radius`: Corner radius of the drop zone. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-file-upload-bg`: Drop zone background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-file-upload-border-color`: Drop zone border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The drop zone around the button; it takes dropped files.
+   * - `control`: The native `<button>` that opens the file picker.
+   * - `icon`: The upload glyph in the button.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   * - `body`: The list of files. Not rendered when there are none.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `dragging`: Files are dragged over the drop zone.
+   * - `user-invalid`: Required and empty, after the user left the drop zone or tried to submit.
+   */
+  'ui-file-upload': Partial<
+    UiFileUploadProps & UiFileUploadSolidJsProps & BaseProps<UiFileUpload> & BaseEvents
+  >;
+
+  /**
    * A square button that shows only an icon, for compact actions such as close, edit or more.
    * `label` is required: it is the button's accessible name.
    *
@@ -5630,6 +6542,190 @@ export type CustomElementsSolidJs = {
    * - `open`: The menu is open.
    */
   'ui-menu': Partial<UiMenuProps & UiMenuSolidJsProps & BaseProps<UiMenu> & BaseEvents>;
+
+  /**
+   * A text field for picking several values from a list: typing filters the options (or loads
+   * them with `loadOptions`), picking one adds it as a chip in the field, and the form gets one
+   * entry per selected value under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every combobox needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `placeholder`: Text shown while the field is empty. Not a substitute for a label.
+   * - `size`: Control size.
+   * - `open`: Whether the list is open. Setting it from code opens or closes the list without moving
+   * focus or firing `ui-open`/`ui-close`.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `defaultValues`: The values `form.reset()` restores. Arrays are properties only; set it from script (or a
+   * framework binding) to start with a selection that a reset returns to. (property only)
+   * - `values`: The selected values, in the order they were picked. Setting it replaces the selection and
+   * fires no events; the array is copied, and the getter returns a new array after each change. (property only)
+   * - `validationMessage`: The browser's message for the hidden input would ask to fill in a field, so a missing value
+   * reads `selectAtLeastOne` from the translations instead ("Select at least one option."). (property only) (readonly)
+   * - `options`: The options. Typing filters them by label (case-insensitive, anywhere in the label). With
+   * `loadOptions`, they are shown until the first load finishes and name values set from code. (property only)
+   * - `loadOptions`: Loads options for the typed text instead of filtering `options`, for long or remote lists.
+   * Called on open and 150 ms after the last keystroke; a newer call aborts the older one. (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code.
+   * - `change`: Fires with `input`, for the same user actions. Not fired when `values` is set from code.
+   * - `ui-open`: The user opened the list (typing, the arrow keys or a click).
+   * - `ui-close`: The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the text input. With `delegatesFocus` alone, focus would go to the first chip's
+   * remove button, the first focusable element in the shadow root.
+   * - `show() => void`: Opens the list. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the list. Fires no event.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-multi-select-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-multi-select-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-multi-select-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-multi-select-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   * - `--ui-multi-select-panel-max-height`: Maximum block size of the list before it scrolls. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-multi-select-chip-bg`: Chip background. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around the chips, the text input and the chevron.
+   * - `control`: The native text `<input>` (role `combobox`).
+   * - `panel`: The popover in the top layer that holds the list (role `listbox`, multi-selectable) and the loading or "No results" status.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The list is open.
+   * - `user-invalid`: The value is invalid (for example required and nothing selected) and the user has left the field or tried to submit.
+   */
+  'ui-multi-select': Partial<
+    UiMultiSelectProps & UiMultiSelectSolidJsProps & BaseProps<UiMultiSelect> & BaseEvents
+  >;
+
+  /**
+   * A field for a number, with stepper buttons and the APG spinbutton keys. The number shows in
+   * the page language's format (`1,234.5`, `1.234,5`) and is typed the same way; the value is a
+   * plain number string (`1234.5`) submitted under `name`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label. Every number input needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the field. The `hint` slot takes rich content.
+   * - `size`: Control size.
+   * - `placeholder`: Example of the expected value. Not a substitute for a label.
+   * - `min`: The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`).
+   * - `max`: The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`).
+   * - `step`: The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off
+   * the step are invalid (`stepMismatch`). `any` allows any value and steps by 1.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `formatOptions`: `Intl.NumberFormat` options for the shown number, for example
+   * `{ style: 'currency', currency: 'EUR' }` or `{ useGrouping: false }`. The value keeps its
+   * precision: fraction digits are never cut. `style: 'percent'` is not supported. (property only)
+   * - `valueAsNumber`: The value as a number: `NaN` when empty. Setting it sets `value` (`NaN` empties it). (property only)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `validationMessage`: The browser's (or the custom) validation message. Empty when valid. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code.
+   * - `input`: Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the field. Use the `hint` attribute for plain text.
+   * - `prefix`: Content before the number, for example a currency symbol.
+   * - `suffix`: Content after the number, for example a unit.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-number-input-radius`: Corner radius of the field. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-number-input-height`: Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. (default: `undefined`)
+   * - `--ui-number-input-bg`: Field background. Defaults to `--ui-color-control-bg`. (default: `undefined`)
+   * - `--ui-number-input-border-color`: Field border colour. Defaults to `--ui-color-border-default`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The `<label>`.
+   * - `field`: The box around prefix, control, suffix and the stepper buttons.
+   * - `control`: The native text `<input>` (role `spinbutton`).
+   * - `prefix`: Wrapper around the prefix slot. Not rendered when the slot is empty.
+   * - `suffix`: Wrapper around the suffix slot. Not rendered when the slot is empty.
+   * - `icon`: The minus and plus glyphs (`<svg>`) in the stepper buttons.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: The value is invalid (required and empty, not a number, out of range or off step) and the user has left the field or tried to submit.
+   */
+  'ui-number-input': Partial<
+    UiNumberInputProps & UiNumberInputSolidJsProps & BaseProps<UiNumberInput> & BaseEvents
+  >;
 
   /**
    * Moves through a list or table split into pages: previous and next buttons, page numbers,
@@ -6807,6 +7903,16 @@ export type CustomCssProperties = {
   '--ui-checkbox-radius'?: string | undefined;
   /** Box colour when checked or indeterminate. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-checkbox-checked-bg'?: string | undefined;
+  /** Corner radius of the field. Defaults to `--ui-radius-control`. */
+  '--ui-combobox-radius'?: string | undefined;
+  /** Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. */
+  '--ui-combobox-height'?: string | undefined;
+  /** Field background. Defaults to `--ui-color-control-bg`. */
+  '--ui-combobox-bg'?: string | undefined;
+  /** Field border colour. Defaults to `--ui-color-border-default`. */
+  '--ui-combobox-border-color'?: string | undefined;
+  /** Maximum block size of the list before it scrolls. Defaults to `20rem`. */
+  '--ui-combobox-panel-max-height'?: string | undefined;
   /** Block size of the grid. Defaults to `24rem`. */
   '--ui-data-grid-height'?: string | undefined;
   /** Header background. Defaults to `--ui-color-surface-sunken`. */
@@ -6841,6 +7947,12 @@ export type CustomCssProperties = {
   '--ui-divider-spacing'?: string | undefined;
   /** Space between label, control, hint and error. Defaults to `--ui-space-1`. */
   '--ui-field-gap'?: string | undefined;
+  /** Corner radius of the drop zone. Defaults to `--ui-radius-control`. */
+  '--ui-file-upload-radius'?: string | undefined;
+  /** Drop zone background. Defaults to `--ui-color-control-bg`. */
+  '--ui-file-upload-bg'?: string | undefined;
+  /** Drop zone border colour. Defaults to `--ui-color-border-default`. */
+  '--ui-file-upload-border-color'?: string | undefined;
   /** Width and height. Defaults to the size's `--ui-control-height-*`. */
   '--ui-icon-button-size'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-control`. */
@@ -6865,6 +7977,26 @@ export type CustomCssProperties = {
   '--ui-menu-panel-max-height'?: string | undefined;
   /** Minimum inline size of the menu. Defaults to `10rem`. */
   '--ui-menu-min-width'?: string | undefined;
+  /** Corner radius of the field. Defaults to `--ui-radius-control`. */
+  '--ui-multi-select-radius'?: string | undefined;
+  /** Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. */
+  '--ui-multi-select-height'?: string | undefined;
+  /** Field background. Defaults to `--ui-color-control-bg`. */
+  '--ui-multi-select-bg'?: string | undefined;
+  /** Field border colour. Defaults to `--ui-color-border-default`. */
+  '--ui-multi-select-border-color'?: string | undefined;
+  /** Maximum block size of the list before it scrolls. Defaults to `20rem`. */
+  '--ui-multi-select-panel-max-height'?: string | undefined;
+  /** Chip background. Defaults to `--ui-color-surface-sunken`. */
+  '--ui-multi-select-chip-bg'?: string | undefined;
+  /** Corner radius of the field. Defaults to `--ui-radius-control`. */
+  '--ui-number-input-radius'?: string | undefined;
+  /** Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. */
+  '--ui-number-input-height'?: string | undefined;
+  /** Field background. Defaults to `--ui-color-control-bg`. */
+  '--ui-number-input-bg'?: string | undefined;
+  /** Field border colour. Defaults to `--ui-color-border-default`. */
+  '--ui-number-input-border-color'?: string | undefined;
   /** Background of the current page button. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-pagination-current-bg'?: string | undefined;
   /** Maximum inline size of the panel. Defaults to `24rem`. */

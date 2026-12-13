@@ -9,6 +9,7 @@ import type { UiCalendar } from '../dist/calendar/calendar.js';
 import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
 import type { UiCheckboxGroup } from '../dist/checkbox-group/checkbox-group.js';
+import type { UiCombobox } from '../dist/combobox/combobox.js';
 import type { UiDataGrid } from '../dist/data-grid/data-grid.js';
 import type { UiDatePicker } from '../dist/date-picker/date-picker.js';
 import type { UiDateRangePicker } from '../dist/date-range-picker/date-range-picker.js';
@@ -16,6 +17,7 @@ import type { UiDetails } from '../dist/details/details.js';
 import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiField } from '../dist/field/field.js';
+import type { UiFileUpload } from '../dist/file-upload/file-upload.js';
 import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
@@ -23,6 +25,8 @@ import type { UiLink } from '../dist/link/link.js';
 import type { UiMenu } from '../dist/menu/menu.js';
 import type { UiMenuGroup } from '../dist/menu/menu-group.js';
 import type { UiMenuItem } from '../dist/menu/menu-item.js';
+import type { UiMultiSelect } from '../dist/multi-select/multi-select.js';
+import type { UiNumberInput } from '../dist/number-input/number-input.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOptionGroup } from '../dist/select/option-group.js';
 import type { UiPagination } from '../dist/pagination/pagination.js';
@@ -171,6 +175,40 @@ declare module 'svelte/elements' {
       oninput?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
       /** Fires when the user toggles a checkbox in the group. Not fired when `values` is set from code. */
       onchange?: (event: Event & { currentTarget: UiCheckboxGroup }) => void;
+    };
+    'ui-combobox': HTMLAttributes<UiCombobox> & {
+      /** Accepts typed text that matches no option as the value. Without it, the value is always an
+      option's value, and leaving the field restores the picked option's label. */
+      'free-text'?: UiCombobox['freeText'] | null;
+      /** Visible label. Every combobox needs one, from this attribute or the `label` slot. */
+      label?: UiCombobox['label'] | null;
+      /** Help text under the field. The `hint` slot takes rich content. */
+      hint?: UiCombobox['hint'] | null;
+      /** Text shown while the field is empty. Not a substitute for a label. */
+      placeholder?: UiCombobox['placeholder'] | null;
+      /** Control size. */
+      size?: UiCombobox['size'] | null;
+      /** Whether the list is open. Setting it from code opens or closes the list without moving
+      focus or firing `ui-open`/`ui-close`. */
+      open?: UiCombobox['open'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiCombobox['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiCombobox['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiCombobox['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiCombobox['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiCombobox['readonly'] | null;
+      /** Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiCombobox }) => void;
+      /** Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiCombobox }) => void;
+      /** The user opened the list (typing, the arrow keys or a click). */
+      'onui-open'?: (event: Event & { currentTarget: UiCombobox }) => void;
+      /** The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. */
+      'onui-close'?: (event: Event & { currentTarget: UiCombobox }) => void;
     };
     'ui-data-grid': HTMLAttributes<UiDataGrid> & {
       /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
@@ -336,6 +374,33 @@ declare module 'svelte/elements' {
       Validation stays with the control: set `required` on it too. */
       required?: UiField['required'] | null;
     };
+    'ui-file-upload': HTMLAttributes<UiFileUpload> & {
+      /** Visible label. Every file upload needs one, from this attribute or the `label` slot. */
+      label?: UiFileUpload['label'] | null;
+      /** Help text under the drop zone. The `hint` slot takes rich content. */
+      hint?: UiFileUpload['hint'] | null;
+      /** Allowed types, as on `<input type="file">`: extensions (`.pdf`), MIME types
+      (`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected. */
+      accept?: UiFileUpload['accept'] | null;
+      /** Takes several files. Without it, a new file replaces the current one. */
+      multiple?: UiFileUpload['multiple'] | null;
+      /** Largest file size allowed, in bytes. Larger files are rejected. */
+      'max-size'?: UiFileUpload['maxSize'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiFileUpload['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiFileUpload['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiFileUpload['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiFileUpload['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiFileUpload['readonly'] | null;
+      /** Fires when the user adds or removes accepted files. Not fired for rejected files or from code. */
+      oninput?: (event: Event & { currentTarget: UiFileUpload }) => void;
+      /** Fires with `input`. */
+      onchange?: (event: Event & { currentTarget: UiFileUpload }) => void;
+    };
     'ui-icon': HTMLAttributes<UiIcon> & {
       /** Name of a registered icon, or one the icon resolver can load. */
       name?: UiIcon['name'] | null;
@@ -440,6 +505,68 @@ declare module 'svelte/elements' {
       /** Whether the item's submenu is open. The menu opens and closes it (pointer, arrow keys);
       setting it from code fires no events. */
       open?: UiMenuItem['open'] | null;
+    };
+    'ui-multi-select': HTMLAttributes<UiMultiSelect> & {
+      /** Visible label. Every combobox needs one, from this attribute or the `label` slot. */
+      label?: UiMultiSelect['label'] | null;
+      /** Help text under the field. The `hint` slot takes rich content. */
+      hint?: UiMultiSelect['hint'] | null;
+      /** Text shown while the field is empty. Not a substitute for a label. */
+      placeholder?: UiMultiSelect['placeholder'] | null;
+      /** Control size. */
+      size?: UiMultiSelect['size'] | null;
+      /** Whether the list is open. Setting it from code opens or closes the list without moving
+      focus or firing `ui-open`/`ui-close`. */
+      open?: UiMultiSelect['open'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiMultiSelect['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiMultiSelect['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiMultiSelect['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiMultiSelect['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiMultiSelect['readonly'] | null;
+      /** Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiMultiSelect }) => void;
+      /** Fires with `input`, for the same user actions. Not fired when `values` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiMultiSelect }) => void;
+      /** The user opened the list (typing, the arrow keys or a click). */
+      'onui-open'?: (event: Event & { currentTarget: UiMultiSelect }) => void;
+      /** The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open. */
+      'onui-close'?: (event: Event & { currentTarget: UiMultiSelect }) => void;
+    };
+    'ui-number-input': HTMLAttributes<UiNumberInput> & {
+      /** Visible label. Every number input needs one, from this attribute or the `label` slot. */
+      label?: UiNumberInput['label'] | null;
+      /** Help text under the field. The `hint` slot takes rich content. */
+      hint?: UiNumberInput['hint'] | null;
+      /** Control size. */
+      size?: UiNumberInput['size'] | null;
+      /** Example of the expected value. Not a substitute for a label. */
+      placeholder?: UiNumberInput['placeholder'] | null;
+      /** The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`). */
+      min?: UiNumberInput['min'] | null;
+      /** The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`). */
+      max?: UiNumberInput['max'] | null;
+      /** The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off
+      the step are invalid (`stepMismatch`). `any` allows any value and steps by 1. */
+      step?: UiNumberInput['step'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiNumberInput['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiNumberInput['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiNumberInput['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiNumberInput['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiNumberInput['readonly'] | null;
+      /** Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code. */
+      onchange?: (event: Event & { currentTarget: UiNumberInput }) => void;
+      /** Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiNumberInput }) => void;
     };
     'ui-option': HTMLAttributes<UiOption> & {
       /** The select's value, and what it submits, when this option is chosen. */

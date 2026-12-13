@@ -7,6 +7,7 @@ import { UiCalendarComponent } from './calendar';
 import { UiCardComponent } from './card';
 import { UiCheckboxComponent } from './checkbox';
 import { UiCheckboxGroupComponent } from './checkbox-group';
+import { UiComboboxComponent } from './combobox';
 import { UiDataGridComponent } from './data-grid';
 import { UiDatePickerComponent } from './date-picker';
 import { UiDateRangePickerComponent } from './date-range-picker';
@@ -14,6 +15,7 @@ import { UiDetailsComponent } from './details';
 import { UiDialogComponent } from './dialog';
 import { UiDividerComponent } from './divider';
 import { UiFieldComponent } from './field';
+import { UiFileUploadComponent } from './file-upload';
 import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
@@ -21,6 +23,8 @@ import { UiLinkComponent } from './link';
 import { UiMenuComponent } from './menu';
 import { UiMenuGroupComponent } from './menu-group';
 import { UiMenuItemComponent } from './menu-item';
+import { UiMultiSelectComponent } from './multi-select';
+import { UiNumberInputComponent } from './number-input';
 import { UiOptionComponent } from './option';
 import { UiOptionGroupComponent } from './option-group';
 import { UiPaginationComponent } from './pagination';
@@ -46,7 +50,9 @@ import { UiVirtualListComponent } from './virtual-list';
 import { UiVisuallyHiddenComponent } from './visually-hidden';
 import {
   UiBooleanValueAccessor,
+  UiFileValueAccessor,
   UiMultiValueAccessor,
+  UiNumberValueAccessor,
   UiSelectValueAccessor,
   UiTextValueAccessor,
 } from './value-accessors';
@@ -59,6 +65,7 @@ export { UiCalendarComponent } from './calendar';
 export { UiCardComponent } from './card';
 export { UiCheckboxComponent } from './checkbox';
 export { UiCheckboxGroupComponent } from './checkbox-group';
+export { UiComboboxComponent } from './combobox';
 export { UiDataGridComponent } from './data-grid';
 export { UiDatePickerComponent } from './date-picker';
 export { UiDateRangePickerComponent } from './date-range-picker';
@@ -66,6 +73,7 @@ export { UiDetailsComponent } from './details';
 export { UiDialogComponent } from './dialog';
 export { UiDividerComponent } from './divider';
 export { UiFieldComponent } from './field';
+export { UiFileUploadComponent } from './file-upload';
 export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
@@ -73,6 +81,8 @@ export { UiLinkComponent } from './link';
 export { UiMenuComponent } from './menu';
 export { UiMenuGroupComponent } from './menu-group';
 export { UiMenuItemComponent } from './menu-item';
+export { UiMultiSelectComponent } from './multi-select';
+export { UiNumberInputComponent } from './number-input';
 export { UiOptionComponent } from './option';
 export { UiOptionGroupComponent } from './option-group';
 export { UiPaginationComponent } from './pagination';
@@ -98,7 +108,9 @@ export { UiVirtualListComponent } from './virtual-list';
 export { UiVisuallyHiddenComponent } from './visually-hidden';
 export {
   UiBooleanValueAccessor,
+  UiFileValueAccessor,
   UiMultiValueAccessor,
+  UiNumberValueAccessor,
   UiSelectValueAccessor,
   UiTextValueAccessor,
 } from './value-accessors';
@@ -113,6 +125,7 @@ export const UI_COMPONENTS = [
   UiCardComponent,
   UiCheckboxComponent,
   UiCheckboxGroupComponent,
+  UiComboboxComponent,
   UiDataGridComponent,
   UiDatePickerComponent,
   UiDateRangePickerComponent,
@@ -120,6 +133,7 @@ export const UI_COMPONENTS = [
   UiDialogComponent,
   UiDividerComponent,
   UiFieldComponent,
+  UiFileUploadComponent,
   UiIconComponent,
   UiIconButtonComponent,
   UiInputComponent,
@@ -127,6 +141,8 @@ export const UI_COMPONENTS = [
   UiMenuComponent,
   UiMenuGroupComponent,
   UiMenuItemComponent,
+  UiMultiSelectComponent,
+  UiNumberInputComponent,
   UiOptionComponent,
   UiOptionGroupComponent,
   UiPaginationComponent,
@@ -155,7 +171,9 @@ export const UI_COMPONENTS = [
 /** Every value accessor, for a standalone component's `imports`. */
 export const UI_VALUE_ACCESSORS = [
   UiBooleanValueAccessor,
+  UiFileValueAccessor,
   UiMultiValueAccessor,
+  UiNumberValueAccessor,
   UiSelectValueAccessor,
   UiTextValueAccessor,
 ] as const;

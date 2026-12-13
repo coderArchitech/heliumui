@@ -389,6 +389,78 @@
       "references": []
     },
     {
+      "name": "ui-combobox",
+      "description": "A text field with a list of suggestions: typing filters the options (or loads them with\n`loadOptions`), and the user picks one, submitted as one value under `name`. With\n`free-text`, any typed text is a value too. Long lists render only the rows in view.\n---\n\n\n### **Events:**\n - **input** - Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code.\n- **change** - Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code.\n- **ui-open** - The user opened the list (typing, the arrow keys or a click).\n- **ui-close** - The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`.\n\n### **Methods:**\n \n\n\n\n\n\n\n\n\n\n- **show(): _void_** - Opens the list. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the list. Fires no event.\n\n\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-combobox-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-combobox-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-combobox-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-combobox-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-combobox-panel-max-height** - Maximum block size of the list before it scrolls. Defaults to `20rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around the text input and the chevron.\n- **control** - The native text `<input>` (role `combobox`).\n- **panel** - The popover in the top layer that holds the list (role `listbox`) and the loading or \"No results\" status.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+      "attributes": [
+        {
+          "name": "free-text",
+          "description": "Accepts typed text that matches no option as the value. Without it, the value is always an\noption's value, and leaving the field restores the picked option's label.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "Visible label. Every combobox needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the field. The `hint` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "placeholder",
+          "description": "Text shown while the field is empty. Not a substitute for a label.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "Control size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "description": "Whether the list is open. Setting it from code opens or closes the list without moving\nfocus or firing `ui-open`/`ui-close`.",
+          "values": []
+        },
+        {
+          "name": "name",
+          "description": "Form field name. The value is submitted under it.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "The control must have a value to submit.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "The value cannot be edited. Read-only controls are not validated.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-data-grid",
       "description": "A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so\n100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header\nstays in view, and row height follows the density tokens. Data comes from `columns` and\n`rows`, or from a server through `dataSource`.\n---\n\n\n### **Events:**\n - **ui-filter-change** - The user changed a filter in the filter row. Cancelable: `preventDefault()` keeps the current filters. Not fired when `filters` is set from code.\n- **ui-sort-change** - The user sorted by a column (a header click, Enter or Space; Shift+click adds the column to the sort). Cancelable: `preventDefault()` keeps the current order. Not fired when `sort` is set from code.\n- **ui-selection-change** - The user selected or cleared rows (a row's control, Space, Ctrl+A or \"select all\"). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.\n- **ui-row-activate** - The user pressed Enter on a data cell or double-clicked a row.\n- **ui-column-resize** - The user resized a column (a drag of its header's edge, or Alt+ArrowLeft or Alt+ArrowRight on the header). Cancelable: `preventDefault()` puts the width back. Not fired when `columnWidths` is set from code.\n- **ui-cell-edit-commit** - The user committed an edited cell (Enter, or focus leaving the editor) with a changed value. Cancelable: `preventDefault()` keeps the old value. Otherwise the grid writes the value into the row (`row[field]`, else `row[id]`; not for a column with only an `accessor`).\n- **ui-column-move** - The user moved or pinned a column (a header drag, Alt+Shift+ArrowLeft or Alt+Shift+ArrowRight, or the column menu). Cancelable: `preventDefault()` keeps the columns where they are. Not fired when `columnOrder` or `columnPinning` is set from code.\n- **ui-viewport-change** - The rows in view changed because the grid scrolled (for analytics or prefetching). Not fired for the first render.\n\n### **Methods:**\n - **scrollToIndex(index: _number_, align: _'start' | 'nearest'_): _void_** - Scrolls row `index` (in the sorted and filtered rows) into view.\n- **exportCsv(options: _DataGridCsvOptions<Row>_): _Promise<string>_** - The grid's data as CSV (RFC 4180): by default every row in the result (sorted and filtered)\nand the visible columns in display order, with a header row. Cells use the column's\n`format`, and text that a spreadsheet would run as a formula is prefixed with `'`. The CSV\ncode loads on the first call. With `filename`, the file is also downloaded.\n\n### **Slots:**\n - **label** - A visible label. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-data-grid-height** - Block size of the grid. Defaults to `24rem`. _(default: undefined)_\n- **--ui-data-grid-header-bg** - Header background. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-data-grid-row-selected-bg** - Background of selected rows. Defaults to `--ui-color-selection-bg`. _(default: undefined)_\n- **--ui-data-grid-row-selected-color** - Text colour of selected rows. Defaults to `--ui-color-selection-fg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **body** - The scroll container, the element with `role=\"grid\"`.\n- **header** - The header row group, sticky at the top.",
       "attributes": [
@@ -699,6 +771,63 @@
         {
           "name": "required",
           "description": "Shows the required marker. The marker also shows when the control itself is `required`.\nValidation stays with the control: set `required` on it too.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-file-upload",
+      "description": "A drop zone and file list for attaching files to a form: drag files onto it or press it to\nchoose them. Files that `accept` or `max-size` rule out are listed with the reason and not\nsubmitted. With an `upload` callback, each accepted file uploads at once with progress, and\nfailed uploads can be retried. The files are submitted under `name`.\n---\n\n\n### **Events:**\n - **input** - Fires when the user adds or removes accepted files. Not fired for rejected files or from code.\n- **change** - Fires with `input`.\n\n### **Methods:**\n \n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the drop zone, for example the allowed types. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-file-upload-radius** - Corner radius of the drop zone. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-file-upload-bg** - Drop zone background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-file-upload-border-color** - Drop zone border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The drop zone around the button; it takes dropped files.\n- **control** - The native `<button>` that opens the file picker.\n- **icon** - The upload glyph in the button.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.\n- **body** - The list of files. Not rendered when there are none.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Visible label. Every file upload needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the drop zone. The `hint` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "accept",
+          "description": "Allowed types, as on `<input type=\"file\">`: extensions (`.pdf`), MIME types\n(`application/json`) and wildcards (`image/*`), comma-separated. Other files are rejected.",
+          "values": []
+        },
+        {
+          "name": "multiple",
+          "description": "Takes several files. Without it, a new file replaces the current one.",
+          "values": []
+        },
+        {
+          "name": "max-size",
+          "description": "Largest file size allowed, in bytes. Larger files are rejected.",
+          "values": []
+        },
+        {
+          "name": "name",
+          "description": "Form field name. The value is submitted under it.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "The control must have a value to submit.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "The value cannot be edited. Read-only controls are not validated.",
           "values": []
         }
       ],
@@ -1022,6 +1151,154 @@
         {
           "name": "label",
           "description": "Accessible name of the menu. Defaults to the trigger's text.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-multi-select",
+      "description": "A text field for picking several values from a list: typing filters the options (or loads\nthem with `loadOptions`), picking one adds it as a chip in the field, and the form gets one\nentry per selected value under `name`.\n---\n\n\n### **Events:**\n - **input** - Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code.\n- **change** - Fires with `input`, for the same user actions. Not fired when `values` is set from code.\n- **ui-open** - The user opened the list (typing, the arrow keys or a click).\n- **ui-close** - The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the text input. With `delegatesFocus` alone, focus would go to the first chip's\nremove button, the first focusable element in the shadow root.\n\n\n\n\n\n\n\n\n\n\n- **show(): _void_** - Opens the list. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the list. Fires no event.\n\n\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-multi-select-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-multi-select-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-multi-select-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-multi-select-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n- **--ui-multi-select-panel-max-height** - Maximum block size of the list before it scrolls. Defaults to `20rem`. _(default: undefined)_\n- **--ui-multi-select-chip-bg** - Chip background. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around the chips, the text input and the chevron.\n- **control** - The native text `<input>` (role `combobox`).\n- **panel** - The popover in the top layer that holds the list (role `listbox`, multi-selectable) and the loading or \"No results\" status.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Visible label. Every combobox needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the field. The `hint` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "placeholder",
+          "description": "Text shown while the field is empty. Not a substitute for a label.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "Control size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "description": "Whether the list is open. Setting it from code opens or closes the list without moving\nfocus or firing `ui-open`/`ui-close`.",
+          "values": []
+        },
+        {
+          "name": "name",
+          "description": "Form field name. The value is submitted under it.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "The control must have a value to submit.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "The value cannot be edited. Read-only controls are not validated.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-number-input",
+      "description": "A field for a number, with stepper buttons and the APG spinbutton keys. The number shows in\nthe page language's format (`1,234.5`, `1.234,5`) and is typed the same way; the value is a\nplain number string (`1234.5`) submitted under `name`.\n---\n\n\n### **Events:**\n - **change** - Fires when the user commits a different value: a step key or stepper button, or Enter or leaving the field after typing. Not fired when the value is set from code.\n- **input** - Fires on each user edit (typing, a step key, a stepper button). Not fired when `value` or `valueAsNumber` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the field. Use the `hint` attribute for plain text.\n- **prefix** - Content before the number, for example a currency symbol.\n- **suffix** - Content after the number, for example a unit.\n\n### **CSS Properties:**\n - **--ui-number-input-radius** - Corner radius of the field. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-number-input-height** - Minimum block size of the field. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-number-input-bg** - Field background. Defaults to `--ui-color-control-bg`. _(default: undefined)_\n- **--ui-number-input-border-color** - Field border colour. Defaults to `--ui-color-border-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The `<label>`.\n- **field** - The box around prefix, control, suffix and the stepper buttons.\n- **control** - The native text `<input>` (role `spinbutton`).\n- **prefix** - Wrapper around the prefix slot. Not rendered when the slot is empty.\n- **suffix** - Wrapper around the suffix slot. Not rendered when the slot is empty.\n- **icon** - The minus and plus glyphs (`<svg>`) in the stepper buttons.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Visible label. Every number input needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "hint",
+          "description": "Help text under the field. The `hint` slot takes rich content.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "description": "Control size.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            }
+          ]
+        },
+        {
+          "name": "placeholder",
+          "description": "Example of the expected value. Not a substitute for a label.",
+          "values": []
+        },
+        {
+          "name": "min",
+          "description": "The smallest value allowed. Home sets it; smaller values are invalid (`rangeUnderflow`).",
+          "values": []
+        },
+        {
+          "name": "max",
+          "description": "The largest value allowed. End sets it; larger values are invalid (`rangeOverflow`).",
+          "values": []
+        },
+        {
+          "name": "step",
+          "description": "The step for the arrow keys and stepper buttons, counted from `min` (else 0). Values off\nthe step are invalid (`stepMismatch`). `any` allows any value and steps by 1.",
+          "values": [
+            {
+              "name": "any"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "description": "Form field name. The value is submitted under it.",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+          "values": []
+        },
+        {
+          "name": "required",
+          "description": "The control must have a value to submit.",
+          "values": []
+        },
+        {
+          "name": "readonly",
+          "description": "The value cannot be edited. Read-only controls are not validated.",
           "values": []
         }
       ],

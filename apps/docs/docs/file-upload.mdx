@@ -1,0 +1,88 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/file-upload/file-upload.stories';
+
+<Meta of={Stories} />
+
+# File upload <StatusBadge tag="ui-file-upload" /> <SizeBadge tag="ui-file-upload" />
+
+A drop zone and file list for attaching files to a form, with type and size checks and optional uploads with progress.
+
+## Overview
+
+Use `ui-file-upload` to attach documents, images or data files to a form, by dragging them onto the drop zone or choosing them with the system file picker. For a single image with a preview or cropping, build on top of it; for pasting text, use `ui-textarea`.
+
+- `import '@heliumui/ui/file-upload'` defines `ui-file-upload`.
+- `accept` (extensions, MIME types, `image/*`) and `max-size` (bytes) are checked when files are added. Files that fail are listed with the reason and are not submitted.
+- `multiple` takes several files; without it, a new file replaces the current one.
+- `files` is the list of accepted files. They are submitted with the form under `name`, one entry per file; `required` needs at least one, and `form.reset()` clears them. Setting `files` from code replaces the list without checks, uploads or events. Browsers never restore files on back/forward, and neither does this component.
+- `upload(file, onProgress, signal)` uploads each accepted file as soon as it is added. Call `onProgress` with a fraction from 0 to 1, stop when `signal` aborts (the user removed the file), resolve when done and reject on failure. Failed files show a Retry button. Without `upload`, files are only listed and submitted with the form.
+- `input` and `change` fire when the user adds or removes accepted files.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.TypesAndSize} />
+
+<Canvas of={Stories.Uploading} />
+
+<Canvas of={Stories.DragAndDrop} />
+
+<Canvas of={Stories.DisabledAndReadonly} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.LongNames} />
+
+<Canvas of={Stories.InForm} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-file-upload" />
+
+Bind the files with the framework's form binding: Angular `[formControl]` or `[(ngModel)]` (the generated `UiFileValueAccessor`, a `File[]`), Vue `v-model` on `UiFileUpload`, React `onChange` on `FileUpload` reading `files`. `upload` is a property: React and the Angular proxy set it as a property; in Vue use `:upload.prop`.
+
+```ts
+attachments.upload = async (file, onProgress, signal) => {
+  const body = new FormData();
+  body.append('file', file);
+  // fetch() has no upload progress; use XMLHttpRequest's upload.onprogress for it.
+  const response = await fetch('/api/files', { method: 'POST', body, signal });
+  if (!response.ok) throw new Error(response.statusText);
+  onProgress(1);
+};
+```
+
+## API
+
+<ApiTables tag="ui-file-upload" />
+
+## Accessibility
+
+- **Drop zone:** a native `button` named by the label and its visible text ("Drop files here or browse", translation key `dropFiles`), so the spoken name contains what is on screen; described by the hint and the error (a polite live region). Enter, Space or a click opens the file picker; dragging is never the only way to add files (WCAG 2.5.7).
+- **File list:** a `list` named by the label. Each file shows its name, its size in the language's format and its status; uploads show a native `progressbar` named by the file name. Remove and Retry buttons are named with the file ("Remove report.pdf", keys `remove`, `retry`).
+- **Focus:** removing a file moves focus to the next file's Remove button, else the previous one, else the drop zone; Retry keeps focus in the row.
+- **Announcements:** rejected files ("report.exe: File type not allowed", keys `fileTypeNotAllowed`, `fileTooLarge`), finished uploads ("Uploaded", key `uploaded`) and failed uploads ("Upload failed", key `uploadFailed`, assertive) are announced through `announce()`.
+- **Keyboard:** <KeyboardTable tag="ui-file-upload" />
+
+## Do and don't
+
+- **Do** state the allowed types and the size limit in the hint; `accept` and `max-size` only enforce them.
+- **Do** validate files on the server too: `accept` checks the file name and the type the browser reports.
+- **Don't** submit the form while uploads are running if the server needs them; check your own upload promises, or set a custom validity until they finish.
+- **Don't** hide the drop zone text: it is part of the button's name.
+
+## Related components
+
+- `ui-input`: text values.
+- `ui-progress`: progress of other long tasks.
+- `ui-dialog`: to confirm before removing uploaded files that are already stored.
+
+## Changelog
+
+Added in 0.1.0 (experimental): drop zone and file picker, `accept` and `max-size` checks, `multiple`, uploads through `upload(file, onProgress, signal)` with progress, retry and remove, form association with `required`, announcements, RTL.

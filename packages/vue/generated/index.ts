@@ -8,6 +8,7 @@ import type { UiCalendar as UiCalendarElement, CalendarChangeDetail } from '@hel
 import type { UiCard as UiCardElement } from '@heliumui/ui/card';
 import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
 import type { UiCheckboxGroup as UiCheckboxGroupElement } from '@heliumui/ui/checkbox-group';
+import type { UiCombobox as UiComboboxElement } from '@heliumui/ui/combobox';
 import type {
   UiDataGrid as UiDataGridElement,
   DataGridCellEditCommitDetail,
@@ -25,6 +26,7 @@ import type { UiDetails as UiDetailsElement } from '@heliumui/ui/details';
 import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
 import type { UiField as UiFieldElement } from '@heliumui/ui/field';
+import type { UiFileUpload as UiFileUploadElement } from '@heliumui/ui/file-upload';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
@@ -32,6 +34,8 @@ import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
 import type { UiMenu as UiMenuElement, MenuSelectDetail } from '@heliumui/ui/menu';
 import type { UiMenuGroup as UiMenuGroupElement } from '@heliumui/ui/menu';
 import type { UiMenuItem as UiMenuItemElement } from '@heliumui/ui/menu';
+import type { UiMultiSelect as UiMultiSelectElement } from '@heliumui/ui/multi-select';
+import type { UiNumberInput as UiNumberInputElement } from '@heliumui/ui/number-input';
 import type { UiOption as UiOptionElement } from '@heliumui/ui/select';
 import type { UiOptionGroup as UiOptionGroupElement } from '@heliumui/ui/select';
 import type {
@@ -64,9 +68,13 @@ import type { UiVirtualList as UiVirtualListElement } from '@heliumui/ui/virtual
 import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/visually-hidden';
 import { UiCheckbox } from './UiCheckbox.js';
 import { UiCheckboxGroup } from './UiCheckboxGroup.js';
+import { UiCombobox } from './UiCombobox.js';
 import { UiDatePicker } from './UiDatePicker.js';
 import { UiDateRangePicker } from './UiDateRangePicker.js';
+import { UiFileUpload } from './UiFileUpload.js';
 import { UiInput } from './UiInput.js';
+import { UiMultiSelect } from './UiMultiSelect.js';
+import { UiNumberInput } from './UiNumberInput.js';
 import { UiRadioGroup } from './UiRadioGroup.js';
 import { UiSelect } from './UiSelect.js';
 import { UiSwitch } from './UiSwitch.js';
@@ -74,9 +82,13 @@ import { UiTextarea } from './UiTextarea.js';
 
 export { UiCheckbox };
 export { UiCheckboxGroup };
+export { UiCombobox };
 export { UiDatePicker };
 export { UiDateRangePicker };
+export { UiFileUpload };
 export { UiInput };
+export { UiMultiSelect };
+export { UiNumberInput };
 export { UiRadioGroup };
 export { UiSelect };
 export { UiSwitch };
@@ -88,12 +100,20 @@ declare module 'vue' {
     UiCheckbox: typeof UiCheckbox;
     /** `v-model` wrapper for `<ui-checkbox-group>`. */
     UiCheckboxGroup: typeof UiCheckboxGroup;
+    /** `v-model` wrapper for `<ui-combobox>`. */
+    UiCombobox: typeof UiCombobox;
     /** `v-model` wrapper for `<ui-date-picker>`. */
     UiDatePicker: typeof UiDatePicker;
     /** `v-model` wrapper for `<ui-date-range-picker>`. */
     UiDateRangePicker: typeof UiDateRangePicker;
+    /** `v-model` wrapper for `<ui-file-upload>`. */
+    UiFileUpload: typeof UiFileUpload;
     /** `v-model` wrapper for `<ui-input>`. */
     UiInput: typeof UiInput;
+    /** `v-model` wrapper for `<ui-multi-select>`. */
+    UiMultiSelect: typeof UiMultiSelect;
+    /** `v-model` wrapper for `<ui-number-input>`. */
+    UiNumberInput: typeof UiNumberInput;
     /** `v-model` wrapper for `<ui-radio-group>`. */
     UiRadioGroup: typeof UiRadioGroup;
     /** `v-model` wrapper for `<ui-select>`. */
@@ -173,6 +193,30 @@ declare module 'vue' {
       {
         change: Event & { currentTarget: UiCheckboxGroupElement };
         input: Event & { currentTarget: UiCheckboxGroupElement };
+      }
+    >;
+    /** A text field with a list of suggestions: typing filters the options (or loads them with `loadOptions`), and the user picks one, submitted as one value under `name`. With `free-text`, any typed text is a value too. Long lists render only the rows in view. */
+    'ui-combobox': UiElementType<
+      UiComboboxElement,
+      | 'freeText'
+      | 'label'
+      | 'hint'
+      | 'placeholder'
+      | 'size'
+      | 'open'
+      | 'options'
+      | 'loadOptions'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiComboboxElement };
+        input: Event & { currentTarget: UiComboboxElement };
+        'ui-close': Event & { currentTarget: UiComboboxElement };
+        'ui-open': Event & { currentTarget: UiComboboxElement };
       }
     >;
     /** A data grid for large data sets: rows and, above 30 columns, columns are virtualised, so 100,000 rows scroll as smoothly as 100. Columns can be pinned to either edge, the header stays in view, and row height follows the density tokens. Data comes from `columns` and `rows`, or from a server through `dataSource`. */
@@ -289,6 +333,27 @@ declare module 'vue' {
     'ui-divider': UiElementType<UiDividerElement, 'orientation' | 'label', {}>;
     /** Label, hint, error and required marker for a control that has none of its own: a native `<select>`, a third-party widget or a custom control. The `ui-*` form controls have these built in and do not need it. */
     'ui-field': UiElementType<UiFieldElement, 'label' | 'hint' | 'error' | 'required', {}>;
+    /** A drop zone and file list for attaching files to a form: drag files onto it or press it to choose them. Files that `accept` or `max-size` rule out are listed with the reason and not submitted. With an `upload` callback, each accepted file uploads at once with progress, and failed uploads can be retried. The files are submitted under `name`. */
+    'ui-file-upload': UiElementType<
+      UiFileUploadElement,
+      | 'label'
+      | 'hint'
+      | 'accept'
+      | 'multiple'
+      | 'maxSize'
+      | 'upload'
+      | 'files'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiFileUploadElement };
+        input: Event & { currentTarget: UiFileUploadElement };
+      }
+    >;
     /** Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default; set `label` when the icon carries meaning on its own. Register icons once with `registerIcons({ save, mail })` (for example from `@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and parsed once, through the `heliumui-icons` Trusted Types policy. */
     'ui-icon': UiElementType<UiIconElement, 'name' | 'label' | 'src', {}>;
     /** A square button that shows only an icon, for compact actions such as close, edit or more. `label` is required: it is the button's accessible name. The icon comes from the icon registry by name (`icon`, the same registry and resolver as `ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`. */
@@ -340,6 +405,54 @@ declare module 'vue' {
       UiMenuItemElement,
       'type' | 'value' | 'checked' | 'disabled' | 'open',
       {}
+    >;
+    /** A text field for picking several values from a list: typing filters the options (or loads them with `loadOptions`), picking one adds it as a chip in the field, and the form gets one entry per selected value under `name`. */
+    'ui-multi-select': UiElementType<
+      UiMultiSelectElement,
+      | 'defaultValues'
+      | 'values'
+      | 'label'
+      | 'hint'
+      | 'placeholder'
+      | 'size'
+      | 'open'
+      | 'options'
+      | 'loadOptions'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiMultiSelectElement };
+        input: Event & { currentTarget: UiMultiSelectElement };
+        'ui-close': Event & { currentTarget: UiMultiSelectElement };
+        'ui-open': Event & { currentTarget: UiMultiSelectElement };
+      }
+    >;
+    /** A field for a number, with stepper buttons and the APG spinbutton keys. The number shows in the page language's format (`1,234.5`, `1.234,5`) and is typed the same way; the value is a plain number string (`1234.5`) submitted under `name`. */
+    'ui-number-input': UiElementType<
+      UiNumberInputElement,
+      | 'label'
+      | 'hint'
+      | 'size'
+      | 'placeholder'
+      | 'min'
+      | 'max'
+      | 'step'
+      | 'formatOptions'
+      | 'valueAsNumber'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiNumberInputElement };
+        input: Event & { currentTarget: UiNumberInputElement };
+      }
     >;
     /** One choice in a `ui-select`. The select marks it selected, moves focus to it while its list is open and takes its `value`; the option fires no events and is not a form control. */
     'ui-option': UiElementType<UiOptionElement, 'value' | 'label' | 'disabled' | 'selected', {}>;

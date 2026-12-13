@@ -1160,6 +1160,7 @@ export class UiInputComponent {
 | `UiSelectValueAccessor` | `ui-select, ui-radio-group, ui-segmented-control, ui-date-picker` | `value` | `change` |
 | `UiMultiValueAccessor` | `ui-multi-select, ui-checkbox-group` | `values` (array) | `change` |
 | `UiNumberValueAccessor` | `ui-number-input, ui-slider` | `valueAsNumber` | `input` |
+| `UiFileValueAccessor` (as built, P2-18) | `ui-file-upload` | `files` (array of `File`) | `change` |
 
 ```ts
 @Directive({
@@ -1350,6 +1351,8 @@ export class LocalizeController implements ReactiveController {
 
 As built (P2-11): the helpers are `@heliumui/core/date` (pure functions, no controller; docs/contributing/core.md). The numeric display and parsing format forces Latin digits and the Gregorian calendar, so a locale whose default is another numbering system or calendar (`ar-EG`, `fa`, `th`) still round-trips; typed non-Latin digits are not read yet. A two-digit year means 2000–2099, and ISO 8601 typed in any locale is accepted.
 
+As built (P2-17, RFC-0038): `LocalizeController#parseNumber(text, options)` reads numbers typed in the language's format (digits of its numbering system or Latin digits, its decimal separator, group separators and the currency or unit text of `options` skipped), the inverse of `number()`. `ui-number-input` shows its value with `number()` and reads typed text with it.
+
 **Pseudo-localisation:** a Storybook global swaps translations for padded, accented strings (`[Ĉĺöşé ····]`), roughly 40% longer, to catch clipping \[FR-I18N-5\].
 
 ## 18. SSR and hydration
@@ -1512,6 +1515,10 @@ The remaining complex components reuse the same building blocks: overlay, roving
 | Tooltip | Manual popover anchored to the slotted trigger | Shows on hover after 500 ms and on keyboard focus; never on touch | Description only, never the name (section 12) |
 
 As built (P1-20, RFC-0021): `ui-select` also accepts `ui-option-group` (a labelled `group` of options), and Home, End and the arrow keys on the closed button open the list. It does not virtualise: its options are light-DOM elements the app renders, which `VirtualizerController` cannot window, so very long lists belong in `ui-combobox`, and the `select-open-10k` benchmark (section 25) applies to the combobox instead. The required check is a hidden `<select required>` in the shadow root, so the message is the browser's.
+
+As built (P2-15, RFC-0037): because focus stays in the input, axe's `scrollable-region-focusable` rule flags the open, scrolling `ui-combobox` list. The maintainer accepted a scoped exception: the combobox (and multi-select) stories turn off that one rule, rather than making the list a tab stop, which would break the APG pattern. The screen-reader pass must confirm that the active option is announced and scrolled into view.
+
+As built (P2-16, RFC-0040): `ui-multi-select` extends the same `ComboboxBase` and renders its chips in its own template (no nested `ui-tag`), before the text input in the `field` part. The model is `values` (`@model values change`; `defaultValues` for reset); the inherited string `value` is unused, as in `ui-checkbox-group`. Enter or a click toggles an option and the list stays open; arrow keys do not move between chips; chip remove buttons ("Remove <label>") have `tabindex="-1"`, so the field is one tab stop, and `focus()` targets the input rather than the first remove button that `delegatesFocus` would pick. The input is described by a hidden count (`selectedCount`) before the hint and error; a missing required value reads `selectAtLeastOne`. A disabled field's chips carry `aria-disabled="true"`, so they count as inactive (WCAG 1.4.3) like the disabled native input.
 
 As built (P1-27, RFC-0028): `ui-tabs` puts its `tablist` role on a wrapper in its shadow root around a `tab` slot; each `ui-tab` adds `slot="tab"` to itself when it has none (server-rendered pages write it, for Full SSR). Tabs and panels pair by `value`, else by position, and `value` on `ui-tabs` is the selected tab's value (its index when it has none). Roles and `aria-*` are host attributes, as for `ui-radio`. Selection fires a cancelable `ui-change`. Overflow scrolls the tab list with pointer-only scroll buttons (`aria-hidden`), shown through `:state(overflow)` from `ResizeController`; lazy panels are a `<template>` child stamped on first show.
 

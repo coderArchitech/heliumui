@@ -82,6 +82,14 @@
       "types": "./dist/checkbox-group/checkbox-group.d.ts",
       "default": "./dist/checkbox-group/checkbox-group.js"
     },
+    "./combobox": {
+      "types": "./dist/combobox/define.d.ts",
+      "default": "./dist/combobox/define.js"
+    },
+    "./combobox/class": {
+      "types": "./dist/combobox/combobox.d.ts",
+      "default": "./dist/combobox/combobox.js"
+    },
     "./data-grid": {
       "types": "./dist/data-grid/define.d.ts",
       "default": "./dist/data-grid/define.js"
@@ -138,6 +146,14 @@
       "types": "./dist/field/field.d.ts",
       "default": "./dist/field/field.js"
     },
+    "./file-upload": {
+      "types": "./dist/file-upload/define.d.ts",
+      "default": "./dist/file-upload/define.js"
+    },
+    "./file-upload/class": {
+      "types": "./dist/file-upload/file-upload.d.ts",
+      "default": "./dist/file-upload/file-upload.js"
+    },
     "./icon": {
       "types": "./dist/icon/define.d.ts",
       "default": "./dist/icon/define.js"
@@ -177,6 +193,22 @@
     "./menu/class": {
       "types": "./dist/menu/menu.d.ts",
       "default": "./dist/menu/menu.js"
+    },
+    "./multi-select": {
+      "types": "./dist/multi-select/define.d.ts",
+      "default": "./dist/multi-select/define.js"
+    },
+    "./multi-select/class": {
+      "types": "./dist/multi-select/multi-select.d.ts",
+      "default": "./dist/multi-select/multi-select.js"
+    },
+    "./number-input": {
+      "types": "./dist/number-input/define.d.ts",
+      "default": "./dist/number-input/define.js"
+    },
+    "./number-input/class": {
+      "types": "./dist/number-input/number-input.d.ts",
+      "default": "./dist/number-input/number-input.js"
     },
     "./pagination": {
       "types": "./dist/pagination/define.d.ts",

@@ -23,10 +23,24 @@ export class UiBooleanValueAccessor extends UiValueAccessor<boolean> {
   protected readonly empty: boolean = false;
 }
 
-/** Reactive Forms and `ngModel` for `<ui-checkbox-group>`: writes `values`, reads it on `change`. */
+/** Reactive Forms and `ngModel` for `<ui-file-upload>`: writes `files`, reads it on `change`. */
+@Directive({
+  selector: 'ui-file-upload[formControlName],ui-file-upload[formControl],ui-file-upload[ngModel]',
+  standalone: true,
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UiFileValueAccessor), multi: true },
+  ],
+  host: { '(change)': 'handleEvent($event)', '(focusout)': 'onTouched()' },
+})
+export class UiFileValueAccessor extends UiValueAccessor<File[]> {
+  protected readonly property = 'files';
+  protected readonly empty: File[] = [];
+}
+
+/** Reactive Forms and `ngModel` for `<ui-checkbox-group>`, `<ui-multi-select>`: writes `values`, reads it on `change`. */
 @Directive({
   selector:
-    'ui-checkbox-group[formControlName],ui-checkbox-group[formControl],ui-checkbox-group[ngModel]',
+    'ui-checkbox-group[formControlName],ui-checkbox-group[formControl],ui-checkbox-group[ngModel],ui-multi-select[formControlName],ui-multi-select[formControl],ui-multi-select[ngModel]',
   standalone: true,
   providers: [
     {
@@ -40,6 +54,25 @@ export class UiBooleanValueAccessor extends UiValueAccessor<boolean> {
 export class UiMultiValueAccessor extends UiValueAccessor<string[]> {
   protected readonly property = 'values';
   protected readonly empty: string[] = [];
+}
+
+/** Reactive Forms and `ngModel` for `<ui-number-input>`: writes `valueAsNumber`, reads it on `input`. */
+@Directive({
+  selector:
+    'ui-number-input[formControlName],ui-number-input[formControl],ui-number-input[ngModel]',
+  standalone: true,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => UiNumberValueAccessor),
+      multi: true,
+    },
+  ],
+  host: { '(input)': 'handleEvent($event)', '(focusout)': 'onTouched()' },
+})
+export class UiNumberValueAccessor extends UiValueAccessor<number> {
+  protected readonly property = 'valueAsNumber';
+  protected readonly empty: number = NaN;
 }
 
 /** Reactive Forms and `ngModel` for `<ui-date-picker>`, `<ui-date-range-picker>`, `<ui-radio-group>`, `<ui-select>`: writes `value`, reads it on `change`. */
@@ -61,10 +94,10 @@ export class UiSelectValueAccessor extends UiValueAccessor<string> {
   protected readonly empty: string = '';
 }
 
-/** Reactive Forms and `ngModel` for `<ui-input>`, `<ui-textarea>`: writes `value`, reads it on `input`. */
+/** Reactive Forms and `ngModel` for `<ui-combobox>`, `<ui-input>`, `<ui-textarea>`: writes `value`, reads it on `input`. */
 @Directive({
   selector:
-    'ui-input[formControlName],ui-input[formControl],ui-input[ngModel],ui-textarea[formControlName],ui-textarea[formControl],ui-textarea[ngModel]',
+    'ui-combobox[formControlName],ui-combobox[formControl],ui-combobox[ngModel],ui-input[formControlName],ui-input[formControl],ui-input[ngModel],ui-textarea[formControlName],ui-textarea[formControl],ui-textarea[ngModel]',
   standalone: true,
   providers: [
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => UiTextValueAccessor), multi: true },

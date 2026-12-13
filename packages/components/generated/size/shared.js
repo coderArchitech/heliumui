@@ -30,7 +30,11 @@ export {
   minus as m6_minus,
   spinner as m6_spinner,
 } from '@heliumui/core/icons';
-export { LocalizeController as m7_LocalizeController, en as m7_en } from '@heliumui/core/localize';
+export {
+  LocalizeController as m7_LocalizeController,
+  cached as m7_cached,
+  en as m7_en,
+} from '@heliumui/core/localize';
 export {
   modalClosed as m8_modalClosed,
   modalOpened as m8_modalOpened,

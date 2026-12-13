@@ -1,0 +1,92 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/multi-select/multi-select.stories';
+
+<Meta of={Stories} />
+
+# Multi-select <StatusBadge tag="ui-multi-select" /> <SizeBadge tag="ui-multi-select" />
+
+A text field for picking several values from a searchable list. Each pick becomes a chip in the field.
+
+## Overview
+
+Use `ui-multi-select` for several values from a list too long to show as checkboxes, or one that comes from a server: skills, tags, recipients, regions. For one value use `ui-combobox`; for a few fixed choices that fit on screen, `ui-checkbox-group`.
+
+- `import '@heliumui/ui/multi-select'` defines `ui-multi-select`.
+- `options` is data: `{ value, label, disabled? }[]`, set as a property. Typing filters it by label and marks the match; lists of more than 100 options render only the rows in view. `loadOptions(query, signal)` loads options instead, as in `ui-combobox`.
+- `values` is the array of selected values, in the order picked. The form gets one entry per value under `name` (`formData.getAll('skills')`). `defaultValues` is the selection `form.reset()` restores. Setting `values` from code fires no events.
+- Enter or a click toggles an option and keeps the list open, so several values can be picked in a row; the typed text clears after each pick. Backspace in the empty field removes the last chip, and each chip has a remove button.
+- `input` and `change` fire together when the user selects, deselects or removes a value. `ui-open` and `ui-close` fire when the user opens and closes the list.
+- `required` asks for at least one value ("Select at least one option.").
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.WithHint} />
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.ManyValues} />
+
+<Canvas of={Stories.Picking} />
+
+<Canvas of={Stories.RemovingChips} />
+
+<Canvas of={Stories.Async} />
+
+<Canvas of={Stories.DisabledAndReadonly} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.InForm} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-multi-select" />
+
+Bind `values` (an array) with the framework's form binding: React `values` and `onChange` on `MultiSelect` (read `event.currentTarget.values`), Angular `[formControl]` or `[(ngModel)]` (the generated `UiMultiValueAccessor`, shared with `ui-checkbox-group`), Vue `v-model` on `UiMultiSelect` with an array. `options`, `loadOptions` and `defaultValues` are properties: React and the Angular proxy set them as properties; in Vue use `:options.prop`.
+
+```tsx
+const [skills, setSkills] = useState<string[]>([]);
+<MultiSelect
+  label="Skills"
+  name="skills"
+  options={options}
+  values={skills}
+  onChange={(e) => setSkills(e.currentTarget.values)}
+/>;
+```
+
+## API
+
+<ApiTables tag="ui-multi-select" />
+
+## Accessibility
+
+- **Roles:** the text input is a `combobox` (`aria-autocomplete="list"`, `aria-expanded`, `aria-controls`) named by the label and described by the number selected ("2 items selected"), the hint and the error (a polite live region). The list is a `listbox` with `aria-multiselectable="true"`, named by the label; its `option` rows carry `aria-selected` and `aria-disabled`.
+- **Focus:** the field is one tab stop and focus stays in the text input; the active option is its `aria-activedescendant`. Chip remove buttons ("Remove CSS") have `tabindex="-1"`: pointer users click them, screen-reader users reach them in browse mode, keyboard users press Backspace or Enter on a selected option. Removing a chip announces the new count.
+- **Keyboard:** <KeyboardTable tag="ui-multi-select" />
+- **Screen readers:** the list stays open after a pick, so the selected state of the option is read in place. Arrow keys do not move between chips; ArrowLeft and ArrowRight move the caret.
+
+## Do and don't
+
+- **Do** use `loadOptions` for server data rather than loading thousands of options up front.
+- **Do** keep labels short and unique: chips show the label and truncate long ones.
+- **Don't** use a multi-select for fewer than about eight options; a checkbox group shows them all at once.
+- **Don't** read `value`: the selection is `values`.
+
+## Related components
+
+- `ui-combobox`: one value from a searchable list.
+- `ui-checkbox-group`: several values from a short, fixed list.
+- `ui-select`: one value from a short list of `ui-option` children.
+- `ui-tag`: the chips are drawn like tags.
+
+## Changelog
+
+Added in 0.1.0 (experimental): chips in the field, toggling picks with the list kept open, Backspace and chip remove buttons, data-driven and async options shared with `ui-combobox`, form association with one `FormData` entry per value, `required`, RTL.

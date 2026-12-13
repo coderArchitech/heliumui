@@ -220,6 +220,22 @@ describe('ui-date-range-picker', () => {
       expect(marked(el, 'data-range')).toEqual([]); // the old range is not shown meanwhile
     });
 
+    test('a pointer resting over the calendar does not override the keyboard preview', async () => {
+      const el = await picker(field('2026-11-26/2026-11-27'));
+      control(el).focus();
+      await userEvent.keyboard('{ArrowDown}');
+      await el.updateComplete;
+      await userEvent.keyboard('{Enter}{ArrowDown}');
+      await el.updateComplete;
+      // Firefox fires pointerover (but no pointermove) when the days re-render under a
+      // pointer that has not moved, as a previous test or a parked mouse leaves it.
+      cell(el, '2026-12-01').dispatchEvent(
+        new PointerEvent('pointerover', { bubbles: true, composed: true }),
+      );
+      await el.updateComplete;
+      expect(marked(el, 'data-preview')).toHaveLength(7);
+    });
+
     test('the keyboard previews too: Enter starts, arrows extend, Enter ends', async () => {
       const el = await picker(field('2026-11-26/2026-11-27'));
       const log = record(el, ['input', 'change']);

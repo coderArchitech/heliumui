@@ -1,0 +1,89 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/combobox/combobox.stories';
+
+<Meta of={Stories} />
+
+# Combobox <StatusBadge tag="ui-combobox" /> <SizeBadge tag="ui-combobox" />
+
+A text field with a list of suggestions: type to filter, then pick one.
+
+## Overview
+
+Use `ui-combobox` for one choice from a list too long to scan, or one that comes from a server: countries, customers, products. For a few fixed choices use `ui-select` or `ui-radio-group`; for several values, `ui-multi-select`.
+
+- `import '@heliumui/ui/combobox'` defines `ui-combobox`.
+- `options` is data: `{ value, label, disabled? }[]`, set as a property. Typing filters it by label, anywhere in the label and ignoring case, and marks the match. Lists of more than 100 options render only the rows in view.
+- `loadOptions(query, signal)` loads options instead: it is called when the list opens and 150 ms after the last keystroke, and a newer call aborts the older one's `signal`. The app filters on the server. While it loads, the list says "Loading".
+- `value` is the picked option's value, submitted under `name`. The `value` attribute is the initial value, which `form.reset()` restores. Setting `value` from code fires no events.
+- `free-text` makes any typed text a value; the options are suggestions.
+- `input` and `change` fire when the user picks a different option or clears the field (with `free-text`, `input` per edit and `change` on Enter or leaving). `ui-open` and `ui-close` fire when the user opens and closes the list.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.WithHint} />
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.Filtering} />
+
+<Canvas of={Stories.NoResults} />
+
+<Canvas of={Stories.LongList} />
+
+<Canvas of={Stories.Async} />
+
+<Canvas of={Stories.FreeText} />
+
+<Canvas of={Stories.DisabledAndReadonly} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.InForm} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-combobox" />
+
+Bind `value` with the framework's form binding: React `value` and `onInput` on `Combobox`, Angular `[formControl]` or `[(ngModel)]` (the generated `UiTextValueAccessor`), Vue `v-model` on `UiCombobox`. `options` and `loadOptions` are properties: React and the Angular proxy set them as properties; in Vue use `:options.prop`.
+
+```ts
+combobox.loadOptions = async (query, signal) => {
+  const response = await fetch(`/api/customers?q=${encodeURIComponent(query)}`, { signal });
+  return (await response.json()).map((c) => ({ value: c.id, label: c.name }));
+};
+```
+
+## API
+
+<ApiTables tag="ui-combobox" />
+
+## Accessibility
+
+- **Roles:** the text input is a `combobox` (`aria-autocomplete="list"`, `aria-expanded`, `aria-controls`) named by the label and described by the hint and the error (a polite live region). The list is a `listbox` named by the label, with `option` rows (`aria-selected`, `aria-disabled`; `aria-setsize` and `aria-posinset` once virtualised). It is `aria-busy` while loading; "Loading" and "No results" (translation keys `loading`, `noResults`) are a polite live region.
+- **Focus:** focus always stays in the text input. The active option is the input's `aria-activedescendant`, in the same shadow root, and is scrolled into view. Leaving the field closes the list.
+- **Keyboard:** <KeyboardTable tag="ui-combobox" />
+- **Screen readers:** without `free-text`, leaving the field restores the picked option's label, so the field never shows text that is not the value.
+
+## Do and don't
+
+- **Do** use `loadOptions` for server data rather than loading thousands of options up front.
+- **Do** keep labels unique: the field shows the label, not the value.
+- **Don't** use a combobox for fewer than about ten options; a select or radio group shows them all at once.
+- **Don't** use `free-text` when the value must be one of the options.
+
+## Related components
+
+- `ui-select`: a short, fixed list of `ui-option` children.
+- `ui-multi-select`: several values from a searchable list.
+- `ui-input`: free text without suggestions.
+
+## Changelog
+
+Added in 0.1.0 (experimental): data-driven options with filtering and match highlighting, async `loadOptions`, virtualisation past 100 options, `free-text`, form association with `required`, RTL.
