@@ -220,7 +220,9 @@ export abstract class ComboboxBase extends FormAssociated(UiElement) {
 
   /** Dispatches `input` (composed, like the native one) and `change` from the host. */
   protected fire(type: 'input' | 'change'): void {
-    this.dispatchEvent(new Event(type, { bubbles: true, composed: type === 'input' }));
+    // Built outside dispatchEvent() so the manifest analyzer does not list an event named "type".
+    const event = new Event(type, { bubbles: true, composed: type === 'input' });
+    this.dispatchEvent(event);
   }
 
   /** Opens the list from a user action and activates an option. */

@@ -59,3 +59,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0037](0037-ui-combobox.md) | `ui-combobox`, `ComboboxBase` | accepted |
 | [RFC-0038](0038-ui-number-input.md) | `ui-number-input` | accepted |
 | [RFC-0039](0039-ui-file-upload.md) | `ui-file-upload` | accepted |
+| [RFC-0040](0040-ui-multi-select.md) | `ui-multi-select` | accepted |

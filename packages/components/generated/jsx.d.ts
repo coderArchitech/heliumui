@@ -577,8 +577,6 @@ Called on open and 150 ms after the last keystroke; a newer call aborts the olde
   'onui-open'?: ((e: Event) => void) | undefined;
   /** The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. */
   'onui-close'?: ((e: Event) => void) | undefined;
-  /**  */
-  ontype?: ((e: Event) => void) | undefined;
 };
 
 export type UiComboboxSolidJsProps = {
@@ -625,8 +623,6 @@ Called on open and 150 ms after the last keystroke; a newer call aborts the olde
   'on:ui-open'?: ((e: Event) => void) | undefined;
   /** The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. */
   'on:ui-close'?: ((e: Event) => void) | undefined;
-  /**  */
-  'on:type'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1466,8 +1462,6 @@ Called on open and 150 ms after the last keystroke; a newer call aborts the olde
   'onui-open'?: ((e: Event) => void) | undefined;
   /** The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open. */
   'onui-close'?: ((e: Event) => void) | undefined;
-  /**  */
-  ontype?: ((e: Event) => void) | undefined;
 };
 
 export type UiMultiSelectSolidJsProps = {
@@ -1514,8 +1508,6 @@ Called on open and 150 ms after the last keystroke; a newer call aborts the olde
   'on:ui-open'?: ((e: Event) => void) | undefined;
   /** The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open. */
   'on:ui-close'?: ((e: Event) => void) | undefined;
-  /**  */
-  'on:type'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2932,7 +2924,6 @@ export type CustomElements = {
    * - `change`: Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code.
    * - `ui-open`: The user opened the list (typing, the arrow keys or a click).
    * - `ui-close`: The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`.
-   * - `type`: undefined
    *
    * ## Slots
    *
@@ -3908,7 +3899,6 @@ export type CustomElements = {
    * - `change`: Fires with `input`, for the same user actions. Not fired when `values` is set from code.
    * - `ui-open`: The user opened the list (typing, the arrow keys or a click).
    * - `ui-close`: The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open.
-   * - `type`: undefined
    *
    * ## Slots
    *
@@ -5604,7 +5594,6 @@ export type CustomElementsSolidJs = {
    * - `change`: Fires when the user commits a different value: picks an option, clears the field, or (with `free-text`) presses Enter or leaves the field after typing. Not fired when `value` is set from code.
    * - `ui-open`: The user opened the list (typing, the arrow keys or a click).
    * - `ui-close`: The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`.
-   * - `type`: undefined
    *
    * ## Slots
    *
@@ -6597,7 +6586,6 @@ export type CustomElementsSolidJs = {
    * - `change`: Fires with `input`, for the same user actions. Not fired when `values` is set from code.
    * - `ui-open`: The user opened the list (typing, the arrow keys or a click).
    * - `ui-close`: The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open.
-   * - `type`: undefined
    *
    * ## Slots
    *

@@ -166,10 +166,13 @@ describe('ui-multi-select', () => {
       await el.updateComplete;
       expect(el.shadowRoot!.querySelector('.chip button')).toBeNull();
       expect(chips(el)).toEqual(['Ham']);
+      expect(el.shadowRoot!.querySelector('.chip')!.hasAttribute('aria-disabled')).toBe(false);
       el.readonly = false;
       el.disabled = true;
       await el.updateComplete;
       expect(el.shadowRoot!.querySelector('.chip button')).toBeNull();
+      // Inactive, like the disabled native input (no contrast requirement, WCAG 1.4.3).
+      expect(el.shadowRoot!.querySelector('.chip')!.getAttribute('aria-disabled')).toBe('true');
     });
 
     test('warns in development without a label', async () => {

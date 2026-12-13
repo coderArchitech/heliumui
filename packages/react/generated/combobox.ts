@@ -15,7 +15,6 @@ export const Combobox = createComponent({
     onChange: 'change' as EventName<Event & { currentTarget: UiCombobox }>,
     /** Fires when the user picks a different option or clears the field; with `free-text`, also on each edit of the text. Not fired when `value` is set from code. */
     onInput: 'input' as EventName<Event & { currentTarget: UiCombobox }>,
-    onType: 'type' as EventName<Event & { currentTarget: UiCombobox }>,
     /** The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. */
     onUiClose: 'ui-close' as EventName<Event & { currentTarget: UiCombobox }>,
     /** The user opened the list (typing, the arrow keys or a click). */

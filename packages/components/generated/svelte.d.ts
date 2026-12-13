@@ -209,8 +209,6 @@ declare module 'svelte/elements' {
       'onui-open'?: (event: Event & { currentTarget: UiCombobox }) => void;
       /** The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. */
       'onui-close'?: (event: Event & { currentTarget: UiCombobox }) => void;
-      /**  */
-      ontype?: (event: Event & { currentTarget: UiCombobox }) => void;
     };
     'ui-data-grid': HTMLAttributes<UiDataGrid> & {
       /** Accessible name of the grid, not shown. The `label` slot shows a visible one instead. */
@@ -538,8 +536,6 @@ declare module 'svelte/elements' {
       'onui-open'?: (event: Event & { currentTarget: UiMultiSelect }) => void;
       /** The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open. */
       'onui-close'?: (event: Event & { currentTarget: UiMultiSelect }) => void;
-      /**  */
-      ontype?: (event: Event & { currentTarget: UiMultiSelect }) => void;
     };
     'ui-number-input': HTMLAttributes<UiNumberInput> & {
       /** Visible label. Every number input needs one, from this attribute or the `label` slot. */

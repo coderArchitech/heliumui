@@ -215,7 +215,6 @@ declare module 'vue' {
       {
         change: Event & { currentTarget: UiComboboxElement };
         input: Event & { currentTarget: UiComboboxElement };
-        type: Event & { currentTarget: UiComboboxElement };
         'ui-close': Event & { currentTarget: UiComboboxElement };
         'ui-open': Event & { currentTarget: UiComboboxElement };
       }
@@ -428,7 +427,6 @@ declare module 'vue' {
       {
         change: Event & { currentTarget: UiMultiSelectElement };
         input: Event & { currentTarget: UiMultiSelectElement };
-        type: Event & { currentTarget: UiMultiSelectElement };
         'ui-close': Event & { currentTarget: UiMultiSelectElement };
         'ui-open': Event & { currentTarget: UiMultiSelectElement };
       }

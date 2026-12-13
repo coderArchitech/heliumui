@@ -32,8 +32,6 @@ const inputs = [
 export class UiComboboxComponent {
   protected readonly el = inject<ElementRef<UiComboboxElement>>(ElementRef).nativeElement;
 
-  @Output() readonly type = new EventEmitter<Event>();
-
   /** The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. */
   @Output() readonly uiClose = new EventEmitter<Event>();
 
@@ -42,7 +40,6 @@ export class UiComboboxComponent {
 
   constructor() {
     const zone = inject(NgZone);
-    this.el.addEventListener('type', (event) => zone.run(() => this.type.emit(event as Event)));
     this.el.addEventListener('ui-close', (event) =>
       zone.run(() => this.uiClose.emit(event as Event)),
     );

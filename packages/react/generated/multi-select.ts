@@ -15,7 +15,6 @@ export const MultiSelect = createComponent({
     onChange: 'change' as EventName<Event & { currentTarget: UiMultiSelect }>,
     /** Fires when the user selects or deselects an option, or removes a chip. Not fired when `values` is set from code. */
     onInput: 'input' as EventName<Event & { currentTarget: UiMultiSelect }>,
-    onType: 'type' as EventName<Event & { currentTarget: UiMultiSelect }>,
     /** The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open. */
     onUiClose: 'ui-close' as EventName<Event & { currentTarget: UiMultiSelect }>,
     /** The user opened the list (typing, the arrow keys or a click). */

@@ -273,7 +273,11 @@ export class UiMultiSelect extends ComboboxBase {
       const label = this.labelOf(value) ?? value;
       // A press on a chip would focus its button (delegatesFocus); the host's click handler
       // focuses the input instead.
-      return html`<span class="chip" @mousedown=${(event: Event) => event.preventDefault()}
+      // aria-disabled: a disabled field's chips are inactive, like its native input (WCAG 1.4.3).
+      return html`<span
+        class="chip"
+        aria-disabled=${this.isDisabled ? 'true' : nothing}
+        @mousedown=${(event: Event) => event.preventDefault()}
         ><span class="chip-text">${label}</span>${
           locked
             ? nothing

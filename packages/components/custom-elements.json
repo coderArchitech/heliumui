@@ -1083,7 +1083,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@877: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@879: string } } & HTMLElement"
               }
             },
             {
@@ -3374,7 +3374,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1103: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1105: {  } } | undefined"
               }
             },
             {
@@ -3977,14 +3977,6 @@
               "inheritedFrom": {
                 "name": "FormAssociated",
                 "package": "@heliumui/core/form-associated"
-              }
-            }
-          ],
-          "events": [
-            {
-              "name": "type",
-              "type": {
-                "text": "Event"
               }
             }
           ],
@@ -4754,7 +4746,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1103: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1105: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -5355,16 +5347,6 @@
             {
               "description": "The list closed after a user action. `detail.source` is `select` (an option was picked), `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`.",
               "name": "ui-close"
-            },
-            {
-              "name": "type",
-              "type": {
-                "text": "Event"
-              },
-              "inheritedFrom": {
-                "name": "ComboboxBase",
-                "module": "src/combobox/combobox-base.ts"
-              }
             }
           ],
           "attributes": [
@@ -6249,7 +6231,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1103: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1105: {  } } | undefined"
               }
             },
             {
@@ -16161,7 +16143,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1103: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1105: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -16772,16 +16754,6 @@
             {
               "description": "The list closed after a user action. `detail.source` is `escape`, `trigger` (a click on the field or Alt+ArrowUp), `blur` (focus left) or `light-dismiss` (a click outside). Cancelable, except for `light-dismiss`. Picking an option keeps the list open.",
               "name": "ui-close"
-            },
-            {
-              "name": "type",
-              "type": {
-                "text": "Event"
-              },
-              "inheritedFrom": {
-                "name": "ComboboxBase",
-                "module": "src/combobox/combobox-base.ts"
-              }
             }
           ],
           "cssStates": [
@@ -24119,7 +24091,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1103: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@391: {  }, __@dispose@1105: {  } } | undefined"
               }
             },
             {
