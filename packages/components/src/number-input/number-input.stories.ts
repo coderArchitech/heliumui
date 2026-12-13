@@ -99,14 +99,14 @@ export const Stepping: Story = {
   },
 };
 
-/** The number shows in the page language's format and is typed the same way. */
+/** The number shows in the page language's format and is typed the same way. `step="any"` allows the decimals. */
 export const LocaleFormatting: Story = {
   render: () =>
     stack(html`
-      <ui-number-input label="English" lang="en" value="1234567.891"></ui-number-input>
-      <ui-number-input label="Deutsch" lang="de" value="1234567.891"></ui-number-input>
-      <ui-number-input label="Français" lang="fr" value="1234567.891"></ui-number-input>
-      <ui-number-input label="हिन्दी" lang="hi" value="1234567.891"></ui-number-input>
+      <ui-number-input label="English" lang="en" value="1234567.891" step="any"></ui-number-input>
+      <ui-number-input label="Deutsch" lang="de" value="1234567.891" step="any"></ui-number-input>
+      <ui-number-input label="Français" lang="fr" value="1234567.891" step="any"></ui-number-input>
+      <ui-number-input label="हिन्दी" lang="hi" value="1234567.891" step="any"></ui-number-input>
     `),
   play: async ({ canvasElement }) => {
     const de = host(canvasElement, 1);
