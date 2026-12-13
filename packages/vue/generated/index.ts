@@ -52,6 +52,7 @@ import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-gro
 import type { UiSelect as UiSelectElement } from '@heliumui/ui/select';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
+import type { UiStat as UiStatElement } from '@heliumui/ui/stat';
 import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
 import type { UiTab as UiTabElement } from '@heliumui/ui/tabs';
 import type { UiTabPanel as UiTabPanelElement } from '@heliumui/ui/tabs';
@@ -534,6 +535,12 @@ declare module 'vue' {
     'ui-stack': UiElementType<
       UiStackElement,
       'direction' | 'gap' | 'wrap' | 'align' | 'justify',
+      {}
+    >;
+    /** A key figure with its label, such as "Revenue: € 48,200", and an optional change ("+12%") with an arrow for its direction (`trend`). Up is green and down is red unless `sentiment` says otherwise, for figures where less is better, such as costs. Values and changes are shown as given; format them in the app (for example with `Intl.NumberFormat`). The arrow is decorative, so put the direction in the change text ("+12%") or in `change-label` ("Up 12% from last month"). */
+    'ui-stat': UiElementType<
+      UiStatElement,
+      'label' | 'value' | 'change' | 'changeLabel' | 'trend' | 'sentiment' | 'hint',
       {}
     >;
     /** An on/off switch for a setting, associated with its form like a checkbox. */

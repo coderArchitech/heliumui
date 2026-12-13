@@ -1779,6 +1779,68 @@
       "references": []
     },
     {
+      "name": "ui-stat",
+      "description": "A key figure with its label, such as \"Revenue: € 48,200\", and an optional change (\"+12%\")\nwith an arrow for its direction (`trend`). Up is green and down is red unless `sentiment`\nsays otherwise, for figures where less is better, such as costs.\n\nValues and changes are shown as given; format them in the app (for example with\n`Intl.NumberFormat`). The arrow is decorative, so put the direction in the change text\n(\"+12%\") or in `change-label` (\"Up 12% from last month\").\n---\n\n\n### **Slots:**\n - _default_ - Rich value content. Use the `value` attribute for plain text.\n- **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Context under the value, such as \"compared with last month\".\n\n### **CSS Properties:**\n - **--ui-stat-value-font** - Font of the value. Defaults to `--ui-font-heading-lg`. _(default: undefined)_\n- **--ui-stat-positive-color** - Colour of a positive change. Defaults to `--ui-color-text-success`. _(default: undefined)_\n- **--ui-stat-negative-color** - Colour of a negative change. Defaults to `--ui-color-text-danger`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - Wrapper around the label. Hidden when empty.\n- **body** - Wrapper around the value.\n- **icon** - The trend arrow.\n- **hint** - Wrapper around the hint. Hidden when empty.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "What the figure is, for example \"Revenue\".",
+          "values": []
+        },
+        {
+          "name": "value",
+          "description": "The figure, formatted by the app, for example \"€ 48,200\".",
+          "values": []
+        },
+        {
+          "name": "change",
+          "description": "The change, formatted by the app, for example \"+12%\".",
+          "values": []
+        },
+        {
+          "name": "change-label",
+          "description": "What screen readers hear instead of `change`, for example \"Up 12% from last month\".",
+          "values": []
+        },
+        {
+          "name": "trend",
+          "description": "Direction of the change, drawn as an arrow. Unset draws none.",
+          "values": [
+            {
+              "name": "up"
+            },
+            {
+              "name": "down"
+            },
+            {
+              "name": "flat"
+            }
+          ]
+        },
+        {
+          "name": "sentiment",
+          "description": "Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`.",
+          "values": [
+            {
+              "name": "neutral"
+            },
+            {
+              "name": "positive"
+            },
+            {
+              "name": "negative"
+            }
+          ]
+        },
+        {
+          "name": "hint",
+          "description": "Context under the value, for example \"vs. last month\".",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-switch",
       "description": "An on/off switch for a setting, associated with its form like a checkbox.\n---\n\n\n### **Events:**\n - **change** - Fires when the user turns the switch on or off. Not fired when `checked` is set from code.\n- **input** - Fires when the user turns the switch on or off. Not fired when `checked` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-switch-width** - Inline size of the track. Defaults to twice the height. _(default: undefined)_\n- **--ui-switch-height** - Block size of the track. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n- **--ui-switch-checked-bg** - Track colour when on. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<input type=\"checkbox\" role=\"switch\">`, drawn as the track.\n- **icon** - The thumb that slides along the track.\n- **label** - The label text.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
       "attributes": [

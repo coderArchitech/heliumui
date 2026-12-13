@@ -290,6 +290,14 @@
       "types": "./dist/stack/stack.d.ts",
       "default": "./dist/stack/stack.js"
     },
+    "./stat": {
+      "types": "./dist/stat/define.d.ts",
+      "default": "./dist/stat/define.js"
+    },
+    "./stat/class": {
+      "types": "./dist/stat/stat.d.ts",
+      "default": "./dist/stat/stat.js"
+    },
     "./switch": {
       "types": "./dist/switch/define.d.ts",
       "default": "./dist/switch/define.js"

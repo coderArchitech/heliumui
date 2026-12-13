@@ -583,6 +583,21 @@
       "values": []
     },
     {
+      "name": "--ui-stat-value-font",
+      "description": "Font of the value. Defaults to `--ui-font-heading-lg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-stat-positive-color",
+      "description": "Colour of a positive change. Defaults to `--ui-color-text-success`.",
+      "values": []
+    },
+    {
+      "name": "--ui-stat-negative-color",
+      "description": "Colour of a negative change. Defaults to `--ui-color-text-danger`.",
+      "values": []
+    },
+    {
       "name": "--ui-switch-width",
       "description": "Inline size of the track. Defaults to twice the height.",
       "values": []
@@ -1242,6 +1257,22 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the label. Hidden when empty."
+    },
+    {
+      "name": "::part(body)",
+      "description": "Wrapper around the value."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "The trend arrow."
+    },
+    {
+      "name": "::part(hint)",
+      "description": "Wrapper around the hint. Hidden when empty."
     },
     {
       "name": "::part(control)",

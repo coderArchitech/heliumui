@@ -108,6 +108,7 @@ import type { UiOption } from '../dist/select/option.js';
 import type { UiOption, UiOptionGroup, selectKeyboard, UiSelect } from '../dist/select/select.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
+import type { UiStat } from '../dist/stat/stat.js';
 import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
 import type {
   UiTable,
@@ -2030,6 +2031,49 @@ export type UiStackSolidJsProps = {
   'prop:align'?: UiStack['align'] | undefined;
   /** Main-axis distribution of the children. `between` puts the free space between them. */
   'prop:justify'?: UiStack['justify'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiStatProps = {
+  /** What the figure is, for example "Revenue". */
+  label?: UiStat['label'] | undefined;
+  /** The figure, formatted by the app, for example "€ 48,200". */
+  value?: UiStat['value'] | undefined;
+  /** The change, formatted by the app, for example "+12%". */
+  change?: UiStat['change'] | undefined;
+  /** What screen readers hear instead of `change`, for example "Up 12% from last month". */
+  'change-label'?: UiStat['changeLabel'] | undefined;
+  /** What screen readers hear instead of `change`, for example "Up 12% from last month". */
+  changeLabel?: UiStat['changeLabel'] | undefined;
+  /** Direction of the change, drawn as an arrow. Unset draws none. */
+  trend?: UiStat['trend'] | undefined;
+  /** Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`. */
+  sentiment?: UiStat['sentiment'] | undefined;
+  /** Context under the value, for example "vs. last month". */
+  hint?: UiStat['hint'] | undefined;
+};
+
+export type UiStatSolidJsProps = {
+  /** What the figure is, for example "Revenue". */
+  'prop:label'?: UiStat['label'] | undefined;
+  /** The figure, formatted by the app, for example "€ 48,200". */
+  'prop:value'?: UiStat['value'] | undefined;
+  /** The change, formatted by the app, for example "+12%". */
+  'prop:change'?: UiStat['change'] | undefined;
+  /** What screen readers hear instead of `change`, for example "Up 12% from last month". */
+  'attr:change-label'?: UiStat['changeLabel'] | undefined;
+  /** What screen readers hear instead of `change`, for example "Up 12% from last month". */
+  'prop:changeLabel'?: UiStat['changeLabel'] | undefined;
+  /** Direction of the change, drawn as an arrow. Unset draws none. */
+  'prop:trend'?: UiStat['trend'] | undefined;
+  /** Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`. */
+  'prop:sentiment'?: UiStat['sentiment'] | undefined;
+  /** Context under the value, for example "vs. last month". */
+  'prop:hint'?: UiStat['hint'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -4679,6 +4723,54 @@ export type CustomElements = {
    * - `--ui-stack-gap`: Space between children. Overrides `gap`. (default: `undefined`)
    */
   'ui-stack': Partial<UiStackProps & BaseProps<UiStack> & BaseEvents>;
+
+  /**
+   * A key figure with its label, such as "Revenue: € 48,200", and an optional change ("+12%")
+   * with an arrow for its direction (`trend`). Up is green and down is red unless `sentiment`
+   * says otherwise, for figures where less is better, such as costs.
+   *
+   * Values and changes are shown as given; format them in the app (for example with
+   * `Intl.NumberFormat`). The arrow is decorative, so put the direction in the change text
+   * ("+12%") or in `change-label` ("Up 12% from last month").
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: What the figure is, for example "Revenue".
+   * - `value`: The figure, formatted by the app, for example "€ 48,200".
+   * - `change`: The change, formatted by the app, for example "+12%".
+   * - `change-label`/`changeLabel`: What screen readers hear instead of `change`, for example "Up 12% from last month".
+   * - `trend`: Direction of the change, drawn as an arrow. Unset draws none.
+   * - `sentiment`: Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`.
+   * - `hint`: Context under the value, for example "vs. last month".
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Rich value content. Use the `value` attribute for plain text.
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Context under the value, such as "compared with last month".
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-stat-value-font`: Font of the value. Defaults to `--ui-font-heading-lg`. (default: `undefined`)
+   * - `--ui-stat-positive-color`: Colour of a positive change. Defaults to `--ui-color-text-success`. (default: `undefined`)
+   * - `--ui-stat-negative-color`: Colour of a negative change. Defaults to `--ui-color-text-danger`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: Wrapper around the label. Hidden when empty.
+   * - `body`: Wrapper around the value.
+   * - `icon`: The trend arrow.
+   * - `hint`: Wrapper around the hint. Hidden when empty.
+   */
+  'ui-stat': Partial<UiStatProps & BaseProps<UiStat> & BaseEvents>;
 
   /**
    * An on/off switch for a setting, associated with its form like a checkbox.
@@ -7495,6 +7587,54 @@ export type CustomElementsSolidJs = {
   'ui-stack': Partial<UiStackProps & UiStackSolidJsProps & BaseProps<UiStack> & BaseEvents>;
 
   /**
+   * A key figure with its label, such as "Revenue: € 48,200", and an optional change ("+12%")
+   * with an arrow for its direction (`trend`). Up is green and down is red unless `sentiment`
+   * says otherwise, for figures where less is better, such as costs.
+   *
+   * Values and changes are shown as given; format them in the app (for example with
+   * `Intl.NumberFormat`). The arrow is decorative, so put the direction in the change text
+   * ("+12%") or in `change-label` ("Up 12% from last month").
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: What the figure is, for example "Revenue".
+   * - `value`: The figure, formatted by the app, for example "€ 48,200".
+   * - `change`: The change, formatted by the app, for example "+12%".
+   * - `change-label`/`changeLabel`: What screen readers hear instead of `change`, for example "Up 12% from last month".
+   * - `trend`: Direction of the change, drawn as an arrow. Unset draws none.
+   * - `sentiment`: Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`.
+   * - `hint`: Context under the value, for example "vs. last month".
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Rich value content. Use the `value` attribute for plain text.
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `hint`: Context under the value, such as "compared with last month".
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-stat-value-font`: Font of the value. Defaults to `--ui-font-heading-lg`. (default: `undefined`)
+   * - `--ui-stat-positive-color`: Colour of a positive change. Defaults to `--ui-color-text-success`. (default: `undefined`)
+   * - `--ui-stat-negative-color`: Colour of a negative change. Defaults to `--ui-color-text-danger`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: Wrapper around the label. Hidden when empty.
+   * - `body`: Wrapper around the value.
+   * - `icon`: The trend arrow.
+   * - `hint`: Wrapper around the hint. Hidden when empty.
+   */
+  'ui-stat': Partial<UiStatProps & UiStatSolidJsProps & BaseProps<UiStat> & BaseEvents>;
+
+  /**
    * An on/off switch for a setting, associated with its form like a checkbox.
    *
    * ## Attributes & Properties
@@ -8354,6 +8494,12 @@ export type CustomCssProperties = {
   '--ui-spinner-size'?: string | undefined;
   /** Space between children. Overrides `gap`. */
   '--ui-stack-gap'?: string | undefined;
+  /** Font of the value. Defaults to `--ui-font-heading-lg`. */
+  '--ui-stat-value-font'?: string | undefined;
+  /** Colour of a positive change. Defaults to `--ui-color-text-success`. */
+  '--ui-stat-positive-color'?: string | undefined;
+  /** Colour of a negative change. Defaults to `--ui-color-text-danger`. */
+  '--ui-stat-negative-color'?: string | undefined;
   /** Inline size of the track. Defaults to twice the height. */
   '--ui-switch-width'?: string | undefined;
   /** Block size of the track. Defaults to the size's `--ui-icon-size-*`. */

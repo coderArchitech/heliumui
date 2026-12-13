@@ -38,6 +38,7 @@ import { UiRadioGroupComponent } from './radio-group';
 import { UiSelectComponent } from './select';
 import { UiSpinnerComponent } from './spinner';
 import { UiStackComponent } from './stack';
+import { UiStatComponent } from './stat';
 import { UiSwitchComponent } from './switch';
 import { UiTabComponent } from './tab';
 import { UiTabPanelComponent } from './tab-panel';
@@ -99,6 +100,7 @@ export { UiRadioGroupComponent } from './radio-group';
 export { UiSelectComponent } from './select';
 export { UiSpinnerComponent } from './spinner';
 export { UiStackComponent } from './stack';
+export { UiStatComponent } from './stat';
 export { UiSwitchComponent } from './switch';
 export { UiTabComponent } from './tab';
 export { UiTabPanelComponent } from './tab-panel';
@@ -162,6 +164,7 @@ export const UI_COMPONENTS = [
   UiSelectComponent,
   UiSpinnerComponent,
   UiStackComponent,
+  UiStatComponent,
   UiSwitchComponent,
   UiTabComponent,
   UiTabPanelComponent,

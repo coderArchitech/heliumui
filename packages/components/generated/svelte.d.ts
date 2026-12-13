@@ -40,6 +40,7 @@ import type { UiRadioGroup } from '../dist/radio-group/radio-group.js';
 import type { UiSelect } from '../dist/select/select.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiStack } from '../dist/stack/stack.js';
+import type { UiStat } from '../dist/stat/stat.js';
 import type { UiSwitch } from '../dist/switch/switch.js';
 import type { UiTab } from '../dist/tabs/tab.js';
 import type { UiTabPanel } from '../dist/tabs/tab-panel.js';
@@ -730,6 +731,22 @@ declare module 'svelte/elements' {
       align?: UiStack['align'] | null;
       /** Main-axis distribution of the children. `between` puts the free space between them. */
       justify?: UiStack['justify'] | null;
+    };
+    'ui-stat': HTMLAttributes<UiStat> & {
+      /** What the figure is, for example "Revenue". */
+      label?: UiStat['label'] | null;
+      /** The figure, formatted by the app, for example "€ 48,200". */
+      value?: UiStat['value'] | null;
+      /** The change, formatted by the app, for example "+12%". */
+      change?: UiStat['change'] | null;
+      /** What screen readers hear instead of `change`, for example "Up 12% from last month". */
+      'change-label'?: UiStat['changeLabel'] | null;
+      /** Direction of the change, drawn as an arrow. Unset draws none. */
+      trend?: UiStat['trend'] | null;
+      /** Colour of the change. Defaults to `positive` for `up`, `negative` for `down`, else `neutral`. */
+      sentiment?: UiStat['sentiment'] | null;
+      /** Context under the value, for example "vs. last month". */
+      hint?: UiStat['hint'] | null;
     };
     'ui-switch': HTMLAttributes<UiSwitch> & {
       /** Visible label. Every switch needs one, from this attribute or the `label` slot. */

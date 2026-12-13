@@ -38,6 +38,7 @@ export { RadioGroup } from './radio-group.js';
 export { Select } from './select.js';
 export { Spinner } from './spinner.js';
 export { Stack } from './stack.js';
+export { Stat } from './stat.js';
 export { Switch } from './switch.js';
 export { Tab } from './tab.js';
 export { TabPanel } from './tab-panel.js';
