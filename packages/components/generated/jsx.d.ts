@@ -169,6 +169,8 @@ import type { UiTheme } from '../dist/theme/theme.js';
 import type { toastRegionKeyboard, UiToastRegion } from '../dist/toast/toast-region.js';
 import type { toastKeyboard, UiToast, ToastCloseDetail } from '../dist/toast/toast.js';
 import type { OverlayCloseDetail, tooltipKeyboard, UiTooltip } from '../dist/tooltip/tooltip.js';
+import type { UiTreeItem, TreeLoadChildrenDetail } from '../dist/tree/tree-item.js';
+import type { treeKeyboard, UiTree, TreeSelectionChangeDetail } from '../dist/tree/tree.js';
 import type { UiVirtualList } from '../dist/virtual-list/virtual-list.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
@@ -3163,6 +3165,82 @@ export type UiTooltipSolidJsProps = {
   'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
   /** The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code. */
   'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiTreeItemProps = {
+  /** Identifies the item in the tree's `ui-selection-change`. */
+  value?: UiTreeItem['value'] | undefined;
+  /** The item's name, also what typeahead matches. Every item needs one, from this attribute or the `label` slot. */
+  label?: UiTreeItem['label'] | undefined;
+  /** Whether the child items are shown. */
+  expanded?: UiTreeItem['expanded'] | undefined;
+  /** Whether the item is selected (in a tree with `selection`). */
+  selected?: UiTreeItem['selected'] | undefined;
+  /** The item cannot be selected, expanded or focused with the arrow keys. */
+  disabled?: UiTreeItem['disabled'] | undefined;
+  /** The item has children the app loads when the user first expands it (`ui-load-children`). */
+  lazy?: UiTreeItem['lazy'] | undefined;
+  /** Children are loading: shows a spinner and sets `aria-busy`. Set while a `lazy` item waits for its children. */
+  loading?: UiTreeItem['loading'] | undefined;
+
+  /** The user expanded the item (a chevron click, ArrowRight, Enter in a tree without selection, or `*`). Cancelable. Not fired when `expanded` is set from code, nor for a `lazy` item without children, which fires `ui-load-children` instead. */
+  'onui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user collapsed the item. Cancelable. Not fired when `expanded` is set from code. */
+  'onui-close'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user expanded a `lazy` item that has no children yet. The app adds child items (and may pass its promise to `detail.waitUntil()`); the item is expanded and busy (`loading`) until then. Cancelable: `preventDefault()` keeps it collapsed. */
+  'onui-load-children'?: ((e: CustomEvent<TreeLoadChildrenDetail>) => void) | undefined;
+};
+
+export type UiTreeItemSolidJsProps = {
+  /** Identifies the item in the tree's `ui-selection-change`. */
+  'prop:value'?: UiTreeItem['value'] | undefined;
+  /** The item's name, also what typeahead matches. Every item needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiTreeItem['label'] | undefined;
+  /** Whether the child items are shown. */
+  'prop:expanded'?: UiTreeItem['expanded'] | undefined;
+  /** Whether the item is selected (in a tree with `selection`). */
+  'prop:selected'?: UiTreeItem['selected'] | undefined;
+  /** The item cannot be selected, expanded or focused with the arrow keys. */
+  'prop:disabled'?: UiTreeItem['disabled'] | undefined;
+  /** The item has children the app loads when the user first expands it (`ui-load-children`). */
+  'prop:lazy'?: UiTreeItem['lazy'] | undefined;
+  /** Children are loading: shows a spinner and sets `aria-busy`. Set while a `lazy` item waits for its children. */
+  'prop:loading'?: UiTreeItem['loading'] | undefined;
+  /** The user expanded the item (a chevron click, ArrowRight, Enter in a tree without selection, or `*`). Cancelable. Not fired when `expanded` is set from code, nor for a `lazy` item without children, which fires `ui-load-children` instead. */
+  'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user collapsed the item. Cancelable. Not fired when `expanded` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user expanded a `lazy` item that has no children yet. The app adds child items (and may pass its promise to `detail.waitUntil()`); the item is expanded and busy (`loading`) until then. Cancelable: `preventDefault()` keeps it collapsed. */
+  'on:ui-load-children'?: ((e: CustomEvent<TreeLoadChildrenDetail>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiTreeProps = {
+  /** Accessible name of the tree, not shown. The `label` slot shows a visible one instead. */
+  label?: UiTree['label'] | undefined;
+  /** `none` (items only expand and collapse), `single` or `multiple`. */
+  selection?: UiTree['selection'] | undefined;
+
+  /** The user selected or cleared an item (a click, Enter or Space). Cancelable: `preventDefault()` keeps the selection. Not fired when an item's `selected` is set from code. */
+  'onui-selection-change'?: ((e: CustomEvent<TreeSelectionChangeDetail>) => void) | undefined;
+};
+
+export type UiTreeSolidJsProps = {
+  /** Accessible name of the tree, not shown. The `label` slot shows a visible one instead. */
+  'prop:label'?: UiTree['label'] | undefined;
+  /** `none` (items only expand and collapse), `single` or `multiple`. */
+  'prop:selection'?: UiTree['selection'] | undefined;
+  /** The user selected or cleared an item (a click, Enter or Space). Cancelable: `preventDefault()` keeps the selection. Not fired when an item's `selected` is set from code. */
+  'on:ui-selection-change'?: ((e: CustomEvent<TreeSelectionChangeDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -6769,6 +6847,102 @@ export type CustomElements = {
    * - `open`: The tooltip is shown.
    */
   'ui-tooltip': Partial<UiTooltipProps & BaseProps<UiTooltip> & BaseEvents>;
+
+  /**
+   * One node of a `ui-tree`: a name, an optional icon and, nested inside it, its child
+   * `ui-tree-item` elements. A `lazy` item has children the app loads when the user first
+   * expands it: it fires `ui-load-children` and shows a busy state until children are added.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: Identifies the item in the tree's `ui-selection-change`.
+   * - `label`: The item's name, also what typeahead matches. Every item needs one, from this attribute or the `label` slot.
+   * - `expanded`: Whether the child items are shown.
+   * - `selected`: Whether the item is selected (in a tree with `selection`).
+   * - `disabled`: The item cannot be selected, expanded or focused with the arrow keys.
+   * - `lazy`: The item has children the app loads when the user first expands it (`ui-load-children`).
+   * - `loading`: Children are loading: shows a spinner and sets `aria-busy`. Set while a `lazy` item waits for its children.
+   * - `items`: The child tree items. (property only) (readonly)
+   * - `text`: The item's name: `label`, else the text of the `label` slot. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The user expanded the item (a chevron click, ArrowRight, Enter in a tree without selection, or `*`). Cancelable. Not fired when `expanded` is set from code, nor for a `lazy` item without children, which fires `ui-load-children` instead.
+   * - `ui-close`: The user collapsed the item. Cancelable. Not fired when `expanded` is set from code.
+   * - `ui-load-children`: The user expanded a `lazy` item that has no children yet. The app adds child items (and may pass its promise to `detail.waitUntil()`); the item is expanded and busy (`loading`) until then. Cancelable: `preventDefault()` keeps it collapsed.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Child `ui-tree-item` elements.
+   * - `label`: The item's name, when it needs markup. Use the `label` attribute for plain text.
+   * - `icon`: An icon before the name.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-tree-indent`: Indent per level. Defaults to `--ui-space-5`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The item's row: indent, expand chevron, icon and name.
+   * - `icon`: Wrapper around the icon slot. Not rendered without an icon.
+   * - `label`: Wrapper around the name.
+   * - `body`: The group of child items (`role="group"`). Hidden while collapsed.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `expanded`: The item's children are shown.
+   * - `selected`: The item is selected.
+   */
+  'ui-tree-item': Partial<UiTreeItemProps & BaseProps<UiTreeItem> & BaseEvents>;
+
+  /**
+   * A hierarchy the user can expand, collapse and select from: folders and files, categories,
+   * an organisation chart. Items are nested `ui-tree-item` elements; branches can load their
+   * children on demand (`lazy`). The items' `ui-open`, `ui-close` and `ui-load-children` events
+   * bubble, so one listener on the tree serves every item (`event.target` is the item).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the tree, not shown. The `label` slot shows a visible one instead.
+   * - `selection`: `none` (items only expand and collapse), `single` or `multiple`.
+   * - `items`: Every tree item, in document order. (property only) (readonly)
+   * - `visibleItems`: The items whose ancestors are all expanded, in document order. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-selection-change`: The user selected or cleared an item (a click, Enter or Space). Cancelable: `preventDefault()` keeps the selection. Not fired when an item's `selected` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The top-level `ui-tree-item` elements.
+   * - `label`: A visible label. Use the `label` attribute for a name that is not shown.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The visible label. Not rendered without the `label` slot.
+   * - `body`: The element with `role="tree"` around the items.
+   */
+  'ui-tree': Partial<UiTreeProps & BaseProps<UiTree> & BaseEvents>;
 
   /**
    * A scrolling list of any length that renders only the items in view (TDD §19): every item
@@ -10461,6 +10635,104 @@ export type CustomElementsSolidJs = {
   'ui-tooltip': Partial<UiTooltipProps & UiTooltipSolidJsProps & BaseProps<UiTooltip> & BaseEvents>;
 
   /**
+   * One node of a `ui-tree`: a name, an optional icon and, nested inside it, its child
+   * `ui-tree-item` elements. A `lazy` item has children the app loads when the user first
+   * expands it: it fires `ui-load-children` and shows a busy state until children are added.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: Identifies the item in the tree's `ui-selection-change`.
+   * - `label`: The item's name, also what typeahead matches. Every item needs one, from this attribute or the `label` slot.
+   * - `expanded`: Whether the child items are shown.
+   * - `selected`: Whether the item is selected (in a tree with `selection`).
+   * - `disabled`: The item cannot be selected, expanded or focused with the arrow keys.
+   * - `lazy`: The item has children the app loads when the user first expands it (`ui-load-children`).
+   * - `loading`: Children are loading: shows a spinner and sets `aria-busy`. Set while a `lazy` item waits for its children.
+   * - `items`: The child tree items. (property only) (readonly)
+   * - `text`: The item's name: `label`, else the text of the `label` slot. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The user expanded the item (a chevron click, ArrowRight, Enter in a tree without selection, or `*`). Cancelable. Not fired when `expanded` is set from code, nor for a `lazy` item without children, which fires `ui-load-children` instead.
+   * - `ui-close`: The user collapsed the item. Cancelable. Not fired when `expanded` is set from code.
+   * - `ui-load-children`: The user expanded a `lazy` item that has no children yet. The app adds child items (and may pass its promise to `detail.waitUntil()`); the item is expanded and busy (`loading`) until then. Cancelable: `preventDefault()` keeps it collapsed.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: Child `ui-tree-item` elements.
+   * - `label`: The item's name, when it needs markup. Use the `label` attribute for plain text.
+   * - `icon`: An icon before the name.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-tree-indent`: Indent per level. Defaults to `--ui-space-5`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The item's row: indent, expand chevron, icon and name.
+   * - `icon`: Wrapper around the icon slot. Not rendered without an icon.
+   * - `label`: Wrapper around the name.
+   * - `body`: The group of child items (`role="group"`). Hidden while collapsed.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `expanded`: The item's children are shown.
+   * - `selected`: The item is selected.
+   */
+  'ui-tree-item': Partial<
+    UiTreeItemProps & UiTreeItemSolidJsProps & BaseProps<UiTreeItem> & BaseEvents
+  >;
+
+  /**
+   * A hierarchy the user can expand, collapse and select from: folders and files, categories,
+   * an organisation chart. Items are nested `ui-tree-item` elements; branches can load their
+   * children on demand (`lazy`). The items' `ui-open`, `ui-close` and `ui-load-children` events
+   * bubble, so one listener on the tree serves every item (`event.target` is the item).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the tree, not shown. The `label` slot shows a visible one instead.
+   * - `selection`: `none` (items only expand and collapse), `single` or `multiple`.
+   * - `items`: Every tree item, in document order. (property only) (readonly)
+   * - `visibleItems`: The items whose ancestors are all expanded, in document order. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-selection-change`: The user selected or cleared an item (a click, Enter or Space). Cancelable: `preventDefault()` keeps the selection. Not fired when an item's `selected` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The top-level `ui-tree-item` elements.
+   * - `label`: A visible label. Use the `label` attribute for a name that is not shown.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The visible label. Not rendered without the `label` slot.
+   * - `body`: The element with `role="tree"` around the items.
+   */
+  'ui-tree': Partial<UiTreeProps & UiTreeSolidJsProps & BaseProps<UiTree> & BaseEvents>;
+
+  /**
    * A scrolling list of any length that renders only the items in view (TDD §19): every item
    * has the same block size, from `item-size` or the density's row height. Items come from the
    * `items` property and are drawn by `renderItem`.
@@ -10838,6 +11110,8 @@ export type CustomCssProperties = {
   '--ui-tooltip-color'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-sm`. */
   '--ui-tooltip-radius'?: string | undefined;
+  /** Indent per level. Defaults to `--ui-space-5`. */
+  '--ui-tree-indent'?: string | undefined;
   /** Block size of the list. Defaults to `20rem`. */
   '--ui-virtual-list-height'?: string | undefined;
   /** Inline padding of each item. Defaults to `--ui-space-3`. */

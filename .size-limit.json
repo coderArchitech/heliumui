@@ -549,6 +549,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-tree + ui-tree-item (incremental, medium)",
+    "path": "packages/components/dist/tree/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-virtual-list (incremental, medium)",
     "path": "packages/components/dist/virtual-list/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

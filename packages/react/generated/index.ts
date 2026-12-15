@@ -67,5 +67,7 @@ export { Theme } from './theme.js';
 export { Toast } from './toast.js';
 export { ToastRegion } from './toast-region.js';
 export { Tooltip } from './tooltip.js';
+export { Tree } from './tree.js';
+export { TreeItem } from './tree-item.js';
 export { VirtualList } from './virtual-list.js';
 export { VisuallyHidden } from './visually-hidden.js';

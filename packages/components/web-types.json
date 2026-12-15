@@ -1724,7 +1724,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@428: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@428: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@430: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@430: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -7613,6 +7613,245 @@
           }
         },
         {
+          "name": "ui-tree-item",
+          "description": "One node of a `ui-tree`: a name, an optional icon and, nested inside it, its child\n`ui-tree-item` elements. A `lazy` item has children the app loads when the user first\nexpands it: it fires `ui-load-children` and shows a busy state until children are added.\n\n---\n\n\n### **Events:**\n - **ui-open** - The user expanded the item (a chevron click, ArrowRight, Enter in a tree without selection, or `*`). Cancelable. Not fired when `expanded` is set from code, nor for a `lazy` item without children, which fires `ui-load-children` instead.\n- **ui-close** - The user collapsed the item. Cancelable. Not fired when `expanded` is set from code.\n- **ui-load-children** - The user expanded a `lazy` item that has no children yet. The app adds child items (and may pass its promise to `detail.waitUntil()`); the item is expanded and busy (`loading`) until then. Cancelable: `preventDefault()` keeps it collapsed.\n\n### **Slots:**\n - _default_ - Child `ui-tree-item` elements.\n- **label** - The item's name, when it needs markup. Use the `label` attribute for plain text.\n- **icon** - An icon before the name.\n\n### **CSS Properties:**\n - **--ui-tree-indent** - Indent per level. Defaults to `--ui-space-5`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The item's row: indent, expand chevron, icon and name.\n- **icon** - Wrapper around the icon slot. Not rendered without an icon.\n- **label** - Wrapper around the name.\n- **body** - The group of child items (`role=\"group\"`). Hidden while collapsed.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "Identifies the item in the tree's `ui-selection-change`.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "label",
+              "description": "The item's name, also what typeahead matches. Every item needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "expanded",
+              "description": "Whether the child items are shown.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "selected",
+              "description": "Whether the item is selected (in a tree with `selection`).",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "The item cannot be selected, expanded or focused with the arrow keys.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "lazy",
+              "description": "The item has children the app loads when the user first expands it (`ui-load-children`).",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "loading",
+              "description": "Children are loading: shows a spinner and sets `aria-busy`. Set while a `lazy` item waits for its children.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Child `ui-tree-item` elements."
+            },
+            {
+              "name": "label",
+              "description": "The item's name, when it needs markup. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "icon",
+              "description": "An icon before the name."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-open",
+              "type": "CustomEvent<void>",
+              "description": "The user expanded the item (a chevron click, ArrowRight, Enter in a tree without selection, or `*`). Cancelable. Not fired when `expanded` is set from code, nor for a `lazy` item without children, which fires `ui-load-children` instead."
+            },
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<void>",
+              "description": "The user collapsed the item. Cancelable. Not fired when `expanded` is set from code."
+            },
+            {
+              "name": "ui-load-children",
+              "type": "CustomEvent<TreeLoadChildrenDetail>",
+              "description": "The user expanded a `lazy` item that has no children yet. The app adds child items (and may pass its promise to `detail.waitUntil()`); the item is expanded and busy (`loading`) until then. Cancelable: `preventDefault()` keeps it collapsed."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "Identifies the item in the tree's `ui-selection-change`.",
+                "type": "string"
+              },
+              {
+                "name": "label",
+                "description": "The item's name, also what typeahead matches. Every item needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "expanded",
+                "description": "Whether the child items are shown.",
+                "type": "boolean"
+              },
+              {
+                "name": "selected",
+                "description": "Whether the item is selected (in a tree with `selection`).",
+                "type": "boolean"
+              },
+              {
+                "name": "disabled",
+                "description": "The item cannot be selected, expanded or focused with the arrow keys.",
+                "type": "boolean"
+              },
+              {
+                "name": "lazy",
+                "description": "The item has children the app loads when the user first expands it (`ui-load-children`).",
+                "type": "boolean"
+              },
+              {
+                "name": "loading",
+                "description": "Children are loading: shows a spinner and sets `aria-busy`. Set while a `lazy` item waits for its children.",
+                "type": "boolean"
+              },
+              {
+                "name": "items",
+                "description": "The child tree items.",
+                "type": "UiTreeItem[]"
+              },
+              {
+                "name": "text",
+                "description": "The item's name: `label`, else the text of the `label` slot.",
+                "type": "string"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-open",
+                "type": "CustomEvent<void>",
+                "description": "The user expanded the item (a chevron click, ArrowRight, Enter in a tree without selection, or `*`). Cancelable. Not fired when `expanded` is set from code, nor for a `lazy` item without children, which fires `ui-load-children` instead."
+              },
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<void>",
+                "description": "The user collapsed the item. Cancelable. Not fired when `expanded` is set from code."
+              },
+              {
+                "name": "ui-load-children",
+                "type": "CustomEvent<TreeLoadChildrenDetail>",
+                "description": "The user expanded a `lazy` item that has no children yet. The app adds child items (and may pass its promise to `detail.waitUntil()`); the item is expanded and busy (`loading`) until then. Cancelable: `preventDefault()` keeps it collapsed."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiTreeItem",
+            "module": "@heliumui/ui/tree"
+          }
+        },
+        {
+          "name": "ui-tree",
+          "description": "A hierarchy the user can expand, collapse and select from: folders and files, categories,\nan organisation chart. Items are nested `ui-tree-item` elements; branches can load their\nchildren on demand (`lazy`). The items' `ui-open`, `ui-close` and `ui-load-children` events\nbubble, so one listener on the tree serves every item (`event.target` is the item).\n\n---\n\n\n### **Events:**\n - **ui-selection-change** - The user selected or cleared an item (a click, Enter or Space). Cancelable: `preventDefault()` keeps the selection. Not fired when an item's `selected` is set from code.\n\n### **Slots:**\n - _default_ - The top-level `ui-tree-item` elements.\n- **label** - A visible label. Use the `label` attribute for a name that is not shown.\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **body** - The element with `role=\"tree\"` around the items.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Accessible name of the tree, not shown. The `label` slot shows a visible one instead.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "selection",
+              "description": "`none` (items only expand and collapse), `single` or `multiple`.",
+              "value": {
+                "type": "'none' | 'single' | 'multiple'",
+                "default": "'none'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The top-level `ui-tree-item` elements."
+            },
+            {
+              "name": "label",
+              "description": "A visible label. Use the `label` attribute for a name that is not shown."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-selection-change",
+              "type": "CustomEvent<TreeSelectionChangeDetail>",
+              "description": "The user selected or cleared an item (a click, Enter or Space). Cancelable: `preventDefault()` keeps the selection. Not fired when an item's `selected` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Accessible name of the tree, not shown. The `label` slot shows a visible one instead.",
+                "type": "string"
+              },
+              {
+                "name": "selection",
+                "description": "`none` (items only expand and collapse), `single` or `multiple`.",
+                "type": "'none' | 'single' | 'multiple'"
+              },
+              {
+                "name": "items",
+                "description": "Every tree item, in document order.",
+                "type": "UiTreeItem[]"
+              },
+              {
+                "name": "visibleItems",
+                "description": "The items whose ancestors are all expanded, in document order.",
+                "type": "UiTreeItem[]"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-selection-change",
+                "type": "CustomEvent<TreeSelectionChangeDetail>",
+                "description": "The user selected or cleared an item (a click, Enter or Space). Cancelable: `preventDefault()` keeps the selection. Not fired when an item's `selected` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiTree",
+            "module": "@heliumui/ui/tree"
+          }
+        },
+        {
           "name": "ui-virtual-list",
           "description": "A scrolling list of any length that renders only the items in view (TDD §19): every item\nhas the same block size, from `item-size` or the density's row height. Items come from the\n`items` property and are drawn by `renderItem`.\n\n---\n\n\n### **Methods:**\n - **scrollToIndex(index: _number_, align: _'start' | 'nearest'_): _void_** - Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`).\n\n### **Slots:**\n - **label** - A visible label. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-virtual-list-height** - Block size of the list. Defaults to `20rem`. _(default: undefined)_\n- **--ui-virtual-list-item-padding** - Inline padding of each item. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **body** - The scroll container, the element with `role=\"list\"`.",
           "doc-url": "",
@@ -8367,6 +8606,10 @@
         {
           "name": "--ui-tooltip-radius",
           "description": "Corner radius. Defaults to `--ui-radius-sm`."
+        },
+        {
+          "name": "--ui-tree-indent",
+          "description": "Indent per level. Defaults to `--ui-space-5`."
         },
         {
           "name": "--ui-virtual-list-height",
@@ -9209,6 +9452,30 @@
         {
           "name": "part(panel)",
           "description": "The tooltip (role `tooltip`), a popover in the top layer."
+        },
+        {
+          "name": "part(control)",
+          "description": "The item's row: indent, expand chevron, icon and name."
+        },
+        {
+          "name": "part(icon)",
+          "description": "Wrapper around the icon slot. Not rendered without an icon."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the name."
+        },
+        {
+          "name": "part(body)",
+          "description": "The group of child items (`role=\"group\"`). Hidden while collapsed."
+        },
+        {
+          "name": "part(label)",
+          "description": "The visible label. Not rendered without the `label` slot."
+        },
+        {
+          "name": "part(body)",
+          "description": "The element with `role=\"tree\"` around the items."
         },
         {
           "name": "part(label)",

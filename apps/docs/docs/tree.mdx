@@ -1,0 +1,80 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/tree/tree.stories';
+
+<Meta of={Stories} />
+
+# Tree <StatusBadge tag="ui-tree" /> <SizeBadge tag="ui-tree" />
+
+A hierarchy the user can expand, collapse and select from.
+
+## Overview
+
+Use `ui-tree` for nested data: folders and files, categories, an organisation chart, a table of contents. Each node is a `ui-tree-item`; its child items are nested inside it.
+
+- `import '@heliumui/ui/tree'` defines `ui-tree` and `ui-tree-item`.
+- Name every item with `label` (or the `label` slot for markup) and give it a `value`; put an icon in the `icon` slot.
+- `selection` is `none` (the default: a click on a row expands or collapses it), `single` or `multiple`. Items carry `selected`; the user's changes fire a cancelable `ui-selection-change` with the selected values.
+- `expanded` shows an item's children. The user's toggles fire cancelable `ui-open`/`ui-close` from the item; setting `expanded` from code fires nothing.
+- **Lazy children:** mark an item `lazy` when its children are loaded on demand. The first time the user expands it, it fires `ui-load-children` (cancelable) and shows a busy state (`loading`, `aria-busy`, a spinner) until you add child items, clear `lazy`, or the promise you pass to `event.detail.waitUntil()` settles. A rejected promise collapses the item again; a resolved one with no children makes it a leaf.
+- For a flat list use `ui-list`; for site navigation use `ui-side-nav` (links, not a tree widget).
+
+```js
+tree.addEventListener('ui-load-children', (event) => {
+  const item = event.target;
+  event.detail.waitUntil(
+    fetch(`/api/folders/${item.value}`)
+      .then((r) => r.json())
+      .then((children) => item.append(...children.map(toTreeItem))),
+  );
+});
+```
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Multiple} />
+
+<Canvas of={Stories.NoSelection} />
+
+<Canvas of={Stories.LazyChildren} />
+
+<Canvas of={Stories.WithLabel} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-tree" />
+
+Render the items from your data in your framework's template and add loaded children to your state. Item events bubble: Vue (`@ui-load-children`) and Angular (`(ui-load-children)`) can listen on the tree; with React, pass `onUiLoadChildren`, `onUiOpen` and `onUiClose` to each `TreeItem` (the `Tree` wrapper maps only `onUiSelectionChange`).
+
+## API
+
+<ApiTables tag="ui-tree" />
+
+<ApiTables tag="ui-tree-item" />
+
+## Accessibility
+
+- **Roles:** the tree is a `tree` named by `label` or the `label` slot (a missing label logs a development warning), with `aria-multiselectable` for `multiple`. Each item is a `treeitem` (host attributes) with `aria-level`, `aria-expanded` on branches, `aria-selected` in a selectable tree, `aria-disabled` and `aria-busy` while loading; its children sit in a `group`. An item's name is its label (the group is not part of it).
+- **Focus:** one tab stop (roving tab index); the focused row shows the focus ring. Collapsing a branch that holds the focused item moves focus to the branch.
+- **Keyboard:** the APG tree view keys: <KeyboardTable tag="ui-tree" />
+- **Busy state:** the spinner is decorative; `aria-busy` tells assistive technology the branch is loading.
+
+## Do and don't
+
+- **Do** keep names short and unique among siblings; they are what typeahead matches.
+- **Don't** put buttons or links inside items; act on the selection from a toolbar or menu instead.
+
+## Related components
+
+- `ui-list`: flat, virtualised lists.
+- `ui-side-nav`: navigation with collapsible groups.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-tree` and `ui-tree-item` with the APG tree keyboard, `none`/`single`/`multiple` selection and lazy children.

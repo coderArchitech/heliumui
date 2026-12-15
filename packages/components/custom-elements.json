@@ -770,7 +770,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@261: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@261: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@261: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@263: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@263: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@263: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             }
           ],
@@ -2351,7 +2351,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1068: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1073: string } } & HTMLElement"
               }
             },
             {
@@ -4651,7 +4651,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@428: {  }, __@dispose@1295: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@430: {  }, __@dispose@1300: {  } } | undefined"
               }
             },
             {
@@ -6023,7 +6023,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@428: {  }, __@dispose@1295: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@430: {  }, __@dispose@1300: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -7255,7 +7255,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@428: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@428: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@430: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@430: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -7508,7 +7508,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@428: {  }, __@dispose@1295: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@430: {  }, __@dispose@1300: {  } } | undefined"
               }
             },
             {
@@ -7603,7 +7603,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@261: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@261: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@261: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@263: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@263: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@263: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -19742,7 +19742,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@428: {  }, __@dispose@1295: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@430: {  }, __@dispose@1300: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -31635,7 +31635,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@428: {  }, __@dispose@1295: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@430: {  }, __@dispose@1300: {  } } | undefined"
               }
             },
             {
@@ -32232,6 +32232,584 @@
           "declaration": {
             "name": "UiTooltip",
             "module": "src/tooltip/tooltip.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tree/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/tree/tree.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/tree/tree-item.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tree",
+          "declaration": {
+            "name": "UiTree",
+            "module": "src/tree/tree.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-tree-item",
+          "declaration": {
+            "name": "UiTreeItem",
+            "module": "src/tree/tree-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tree/tree-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One node of a `ui-tree`: a name, an optional icon and, nested inside it, its child\n`ui-tree-item` elements. A `lazy` item has children the app loads when the user first\nexpands it: it fires `ui-load-children` and shows a busy state until children are added.",
+          "name": "UiTreeItem",
+          "cssProperties": [
+            {
+              "description": "Indent per level. Defaults to `--ui-space-5`.",
+              "name": "--ui-tree-indent"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The item's row: indent, expand chevron, icon and name.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the icon slot. Not rendered without an icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Wrapper around the name.",
+              "name": "label"
+            },
+            {
+              "description": "The group of child items (`role=\"group\"`). Hidden while collapsed.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Child `ui-tree-item` elements.",
+              "name": ""
+            },
+            {
+              "description": "The item's name, when it needs markup. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "An icon before the name.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Identifies the item in the tree's `ui-selection-change`.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The item's name, also what typeahead matches. Every item needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the child items are shown.",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the item is selected (in a tree with `selection`).",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The item cannot be selected, expanded or focused with the arrow keys.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lazy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The item has children the app loads when the user first expands it (`ui-load-children`).",
+              "attribute": "lazy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Children are loading: shows a spinner and sets `aria-busy`. Set while a `lazy` item waits for its children.",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['icon', 'label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "UiTreeItem[]"
+              },
+              "description": "The child tree items.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "The item's name: `label`, else the text of the `label` slot.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#branch",
+              "privacy": "private",
+              "description": "Has child items, or will have (`lazy`).",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#loaded",
+              "privacy": "private",
+              "description": "Loading finished: a lazy item without children becomes a leaf."
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "description": "A click on this item's row (not a child's): the chevron toggles, the rest activates."
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user expanded the item (a chevron click, ArrowRight, Enter in a tree without selection, or `*`). Cancelable. Not fired when `expanded` is set from code, nor for a `lazy` item without children, which fires `ui-load-children` instead.",
+              "name": "ui-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user collapsed the item. Cancelable. Not fired when `expanded` is set from code.",
+              "name": "ui-close"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<TreeLoadChildrenDetail>"
+              },
+              "description": "The user expanded a `lazy` item that has no children yet. The app adds child items (and may pass its promise to `detail.waitUntil()`); the item is expanded and busy (`loading`) until then. Cancelable: `preventDefault()` keeps it collapsed.",
+              "name": "ui-load-children"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Identifies the item in the tree's `ui-selection-change`.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The item's name, also what typeahead matches. Every item needs one, from this attribute or the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the child items are shown.",
+              "fieldName": "expanded"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the item is selected (in a tree with `selection`).",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The item cannot be selected, expanded or focused with the arrow keys.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "lazy",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The item has children the app loads when the user first expands it (`ui-load-children`).",
+              "fieldName": "lazy"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Children are loading: shows a spinner and sets `aria-busy`. Set while a `lazy` item waits for its children.",
+              "fieldName": "loading"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The item's children are shown.",
+              "name": "expanded"
+            },
+            {
+              "description": "The item is selected.",
+              "name": "selected"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-tree-item",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiTreeItem",
+          "declaration": {
+            "name": "UiTreeItem",
+            "module": "src/tree/tree-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tree/tree.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "treeKeyboard",
+          "default": "[ { keys: ['ArrowDown'], action: 'Focus the next visible item' }, { keys: ['ArrowUp'], action: 'Focus the previous visible item' }, { keys: ['ArrowRight'], action: 'Expand a collapsed item; on an expanded item, focus its first child (ArrowLeft in RTL)', }, { keys: ['ArrowLeft'], action: 'Collapse an expanded item; otherwise focus its parent (ArrowRight in RTL)', }, { keys: ['Home'], action: 'Focus the first item' }, { keys: ['End'], action: 'Focus the last visible item' }, { keys: ['Enter'], action: 'Select the item; in a tree without `selection`, expand or collapse it', }, { keys: [' '], action: 'Select the item (`single`) or toggle it (`multiple`)' }, { keys: ['*'], action: 'Expand every sibling of the item' }, { keys: ['a'], action: 'Type characters to focus the next item whose name starts with them' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support (APG tree view): one tab stop, the arrow keys move between visible items."
+        },
+        {
+          "kind": "class",
+          "description": "A hierarchy the user can expand, collapse and select from: folders and files, categories,\nan organisation chart. Items are nested `ui-tree-item` elements; branches can load their\nchildren on demand (`lazy`). The items' `ui-open`, `ui-close` and `ui-load-children` events\nbubble, so one listener on the tree serves every item (`event.target` is the item).",
+          "name": "UiTree",
+          "cssParts": [
+            {
+              "description": "The visible label. Not rendered without the `label` slot.",
+              "name": "label"
+            },
+            {
+              "description": "The element with `role=\"tree\"` around the items.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The top-level `ui-tree-item` elements.",
+              "name": ""
+            },
+            {
+              "description": "A visible label. Use the `label` attribute for a name that is not shown.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the tree, not shown. The `label` slot shows a visible one instead.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selection",
+              "privacy": "public",
+              "type": {
+                "text": "TreeSelection"
+              },
+              "default": "'none'",
+              "description": "`none` (items only expand and collapse), `single` or `multiple`.",
+              "attribute": "selection",
+              "reflects": true,
+              "parsedType": {
+                "text": "'none' | 'single' | 'multiple'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RovingTabindexController<UiTreeItem>(this, { items: () => this.visibleItems, orientation: 'vertical', wrap: false, })"
+            },
+            {
+              "kind": "field",
+              "name": "#typeahead",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new TypeaheadController<UiTreeItem>(this, { items: () => this.visibleItems, current: () => this.#roving.active, text: (item) => item.text, listen: false, onMatch: (item) => this.#roving.setActive(item, true), })"
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "UiTreeItem[]"
+              },
+              "description": "Every tree item, in document order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "visibleItems",
+              "type": {
+                "text": "UiTreeItem[]"
+              },
+              "description": "The items whose ancestors are all expanded, in document order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiTreeItem"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<TreeSelectionChangeDetail>"
+              },
+              "description": "The user selected or cleared an item (a click, Enter or Space). Cancelable: `preventDefault()` keeps the selection. Not fired when an item's `selected` is set from code.",
+              "name": "ui-selection-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the tree, not shown. The `label` slot shows a visible one instead.",
+              "fieldName": "label"
+            },
+            {
+              "name": "selection",
+              "type": {
+                "text": "TreeSelection"
+              },
+              "default": "'none'",
+              "description": "`none` (items only expand and collapse), `single` or `multiple`.",
+              "fieldName": "selection",
+              "parsedType": {
+                "text": "'none' | 'single' | 'multiple'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-tree",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block",
+          "keyboardMap": {
+            "name": "treeKeyboard",
+            "entries": [
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the next visible item"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the previous visible item"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "Expand a collapsed item; on an expanded item, focus its first child (ArrowLeft in RTL)"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "Collapse an expanded item; otherwise focus its parent (ArrowRight in RTL)"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first item"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last visible item"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "Select the item; in a tree without `selection`, expand or collapse it"
+              },
+              {
+                "keys": [" "],
+                "action": "Select the item (`single`) or toggle it (`multiple`)"
+              },
+              {
+                "keys": ["*"],
+                "action": "Expand every sibling of the item"
+              },
+              {
+                "keys": ["a"],
+                "action": "Type characters to focus the next item whose name starts with them"
+              }
+            ],
+            "module": "src/tree/tree.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "treeKeyboard",
+          "declaration": {
+            "name": "treeKeyboard",
+            "module": "src/tree/tree.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiTree",
+          "declaration": {
+            "name": "UiTree",
+            "module": "src/tree/tree.ts"
           }
         }
       ]

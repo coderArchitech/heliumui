@@ -89,6 +89,8 @@ import type { UiTheme as UiThemeElement } from '@heliumui/ui/theme';
 import type { UiToast as UiToastElement, ToastCloseDetail } from '@heliumui/ui/toast';
 import type { UiToastRegion as UiToastRegionElement } from '@heliumui/ui/toast';
 import type { UiTooltip as UiTooltipElement } from '@heliumui/ui/tooltip';
+import type { UiTree as UiTreeElement, TreeSelectionChangeDetail } from '@heliumui/ui/tree';
+import type { UiTreeItem as UiTreeItemElement, TreeLoadChildrenDetail } from '@heliumui/ui/tree';
 import type { UiVirtualList as UiVirtualListElement } from '@heliumui/ui/virtual-list';
 import type { UiVisuallyHidden as UiVisuallyHiddenElement } from '@heliumui/ui/visually-hidden';
 import { UiCheckbox } from './UiCheckbox.js';
@@ -755,6 +757,28 @@ declare module 'vue' {
       {
         'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiTooltipElement };
         'ui-open': CustomEvent<void> & { currentTarget: UiTooltipElement };
+      }
+    >;
+    /** A hierarchy the user can expand, collapse and select from: folders and files, categories, an organisation chart. Items are nested `ui-tree-item` elements; branches can load their children on demand (`lazy`). The items' `ui-open`, `ui-close` and `ui-load-children` events bubble, so one listener on the tree serves every item (`event.target` is the item). */
+    'ui-tree': UiElementType<
+      UiTreeElement,
+      'label' | 'selection',
+      {
+        'ui-selection-change': CustomEvent<TreeSelectionChangeDetail> & {
+          currentTarget: UiTreeElement;
+        };
+      }
+    >;
+    /** One node of a `ui-tree`: a name, an optional icon and, nested inside it, its child `ui-tree-item` elements. A `lazy` item has children the app loads when the user first expands it: it fires `ui-load-children` and shows a busy state until children are added. */
+    'ui-tree-item': UiElementType<
+      UiTreeItemElement,
+      'value' | 'label' | 'expanded' | 'selected' | 'disabled' | 'lazy' | 'loading',
+      {
+        'ui-close': CustomEvent<void> & { currentTarget: UiTreeItemElement };
+        'ui-load-children': CustomEvent<TreeLoadChildrenDetail> & {
+          currentTarget: UiTreeItemElement;
+        };
+        'ui-open': CustomEvent<void> & { currentTarget: UiTreeItemElement };
       }
     >;
     /** A scrolling list of any length that renders only the items in view (TDD §19): every item has the same block size, from `item-size` or the density's row height. Items come from the `items` property and are drawn by `renderItem`. */

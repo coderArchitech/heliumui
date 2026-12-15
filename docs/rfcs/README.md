@@ -75,3 +75,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0053](0053-ui-side-nav.md) | `ui-side-nav`, `ui-side-nav-group`, `ui-side-nav-item` | accepted |
 | [RFC-0054](0054-ui-stepper.md) | `ui-stepper`, `ui-step` | accepted |
 | [RFC-0055](0055-ui-list.md) | `ui-list` | accepted |
+| [RFC-0056](0056-ui-tree.md) | `ui-tree`, `ui-tree-item` | accepted |

@@ -458,6 +458,14 @@
       "types": "./dist/tooltip/tooltip.d.ts",
       "default": "./dist/tooltip/tooltip.js"
     },
+    "./tree": {
+      "types": "./dist/tree/define.d.ts",
+      "default": "./dist/tree/define.js"
+    },
+    "./tree/class": {
+      "types": "./dist/tree/tree.d.ts",
+      "default": "./dist/tree/tree.js"
+    },
     "./virtual-list": {
       "types": "./dist/virtual-list/define.d.ts",
       "default": "./dist/virtual-list/define.js"

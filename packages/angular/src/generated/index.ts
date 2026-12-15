@@ -67,6 +67,8 @@ import { UiThemeComponent } from './theme';
 import { UiToastComponent } from './toast';
 import { UiToastRegionComponent } from './toast-region';
 import { UiTooltipComponent } from './tooltip';
+import { UiTreeComponent } from './tree';
+import { UiTreeItemComponent } from './tree-item';
 import { UiVirtualListComponent } from './virtual-list';
 import { UiVisuallyHiddenComponent } from './visually-hidden';
 import {
@@ -146,6 +148,8 @@ export { UiThemeComponent } from './theme';
 export { UiToastComponent } from './toast';
 export { UiToastRegionComponent } from './toast-region';
 export { UiTooltipComponent } from './tooltip';
+export { UiTreeComponent } from './tree';
+export { UiTreeItemComponent } from './tree-item';
 export { UiVirtualListComponent } from './virtual-list';
 export { UiVisuallyHiddenComponent } from './visually-hidden';
 export {
@@ -227,6 +231,8 @@ export const UI_COMPONENTS = [
   UiToastComponent,
   UiToastRegionComponent,
   UiTooltipComponent,
+  UiTreeComponent,
+  UiTreeItemComponent,
   UiVirtualListComponent,
   UiVisuallyHiddenComponent,
 ] as const;

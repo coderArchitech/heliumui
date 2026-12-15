@@ -69,6 +69,8 @@ import type { UiTheme } from '../dist/theme/theme.js';
 import type { UiToast } from '../dist/toast/toast.js';
 import type { UiToastRegion } from '../dist/toast/toast-region.js';
 import type { UiTooltip } from '../dist/tooltip/tooltip.js';
+import type { UiTree } from '../dist/tree/tree.js';
+import type { UiTreeItem } from '../dist/tree/tree-item.js';
 import type { UiVirtualList } from '../dist/virtual-list/virtual-list.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
@@ -1133,6 +1135,40 @@ declare module 'svelte/elements' {
       /** The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code. */
       'onui-close'?: (
         event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiTooltip },
+      ) => void;
+    };
+    'ui-tree': HTMLAttributes<UiTree> & {
+      /** Accessible name of the tree, not shown. The `label` slot shows a visible one instead. */
+      label?: UiTree['label'] | null;
+      /** `none` (items only expand and collapse), `single` or `multiple`. */
+      selection?: UiTree['selection'] | null;
+      /** The user selected or cleared an item (a click, Enter or Space). Cancelable: `preventDefault()` keeps the selection. Not fired when an item's `selected` is set from code. */
+      'onui-selection-change'?: (
+        event: CustomEvent<TreeSelectionChangeDetail> & { currentTarget: UiTree },
+      ) => void;
+    };
+    'ui-tree-item': HTMLAttributes<UiTreeItem> & {
+      /** Identifies the item in the tree's `ui-selection-change`. */
+      value?: UiTreeItem['value'] | null;
+      /** The item's name, also what typeahead matches. Every item needs one, from this attribute or the `label` slot. */
+      label?: UiTreeItem['label'] | null;
+      /** Whether the child items are shown. */
+      expanded?: UiTreeItem['expanded'] | null;
+      /** Whether the item is selected (in a tree with `selection`). */
+      selected?: UiTreeItem['selected'] | null;
+      /** The item cannot be selected, expanded or focused with the arrow keys. */
+      disabled?: UiTreeItem['disabled'] | null;
+      /** The item has children the app loads when the user first expands it (`ui-load-children`). */
+      lazy?: UiTreeItem['lazy'] | null;
+      /** Children are loading: shows a spinner and sets `aria-busy`. Set while a `lazy` item waits for its children. */
+      loading?: UiTreeItem['loading'] | null;
+      /** The user expanded the item (a chevron click, ArrowRight, Enter in a tree without selection, or `*`). Cancelable. Not fired when `expanded` is set from code, nor for a `lazy` item without children, which fires `ui-load-children` instead. */
+      'onui-open'?: (event: CustomEvent<void> & { currentTarget: UiTreeItem }) => void;
+      /** The user collapsed the item. Cancelable. Not fired when `expanded` is set from code. */
+      'onui-close'?: (event: CustomEvent<void> & { currentTarget: UiTreeItem }) => void;
+      /** The user expanded a `lazy` item that has no children yet. The app adds child items (and may pass its promise to `detail.waitUntil()`); the item is expanded and busy (`loading`) until then. Cancelable: `preventDefault()` keeps it collapsed. */
+      'onui-load-children'?: (
+        event: CustomEvent<TreeLoadChildrenDetail> & { currentTarget: UiTreeItem },
       ) => void;
     };
     'ui-virtual-list': HTMLAttributes<UiVirtualList> & {
