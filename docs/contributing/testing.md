@@ -103,3 +103,12 @@ PW_CHROMIUM_PATH=/path/to/chromium pnpm e2e             # a local Chromium (no `
 Projects: `react19`, `react18`, `next`, `angular` (Zone.js), `angular-zoneless`, `vue`, `nuxt`, `html-cdn`. Deviations from TDD §21: Next.js lives in `playground-react` and Nuxt in `playground-vue` (as the playwright-e2e skill lays them out), and `nuxt` is a project of its own. Builds are served from production output (`vite preview`, `next start`, the Nitro server, `e2e/serve.ts`), not dev servers.
 
 `checkbox-form.spec.ts` and `input-form.spec.ts` check that the inline error clears while the control still has focus (S2 report, finding 5, fixed in `FormAssociated`), and the specs submit with a real click right after fixing a field, which a late error removal (layout shift) used to swallow.
+
+### Other engines and memory runs (nightly)
+
+- `E2E_BROWSER=firefox` or `webkit` runs the same projects in that engine (Playwright's "Desktop Firefox"/"Desktop Safari" devices). PRs run Chromium; [`nightly.yml`](../../.github/workflows/nightly.yml) runs every project in all three.
+- `E2E_SUITE=memory` runs the `e2e/*.memory.ts` heap checks instead of the specs. [`dialog.memory.ts`](../../e2e/dialog.memory.ts) opens and closes the overlays scenario's dialog 1,000 times through the framework's own handlers and fails when the JS heap (after forced GC, `Runtime.getHeapUsage` over CDP) grew more than 5% (TDD §21). Chromium only. It warms up with 300 cycles first: measured here, the heap grows by about 350 KB over the first few hundred cycles and then stays flat (1,000 and 3,000 cycles after a 50-cycle warm-up both ended about 355 KB higher), which is JIT and cache warm-up rather than a leak. Local run (Chromium 158): html-cdn +1.2%, react19 +1.8%.
+
+```sh
+E2E_SUITE=memory PW_CHROMIUM_PATH=/path/to/chromium pnpm e2e --project=html-cdn   # MEMORY_CYCLES, MEMORY_WARMUP to change counts
+```

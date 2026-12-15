@@ -24,7 +24,7 @@ Skipped jobs count as passing (the `features` outputs of `verify` switch `storie
 - **`attw`** (Are the Types Wrong) from TDD §23 is not installed. `publint --strict` runs in each package's `lint`.
 - `verify` runs `build codegen` across all packages (not `--affected`) because `codegen:check` compares every package and needs built types; with remote cache this is mostly cache hits.
 - Build/codegen and lint run in separate Turborepo invocations: `codegen` rewrites `packages/components/package.json`, and a concurrent `pnpm run` in another package can read it half-written ("Unexpected end of JSON input").
-- **e2e runs every project on each PR** (8 projects in 4 jobs). TDD §23 runs a subset on PRs and the full matrix nightly; split it when `nightly.yml` exists. The Angular jobs use Angular 21 only (TDD: current and previous major; [adapters.md](adapters.md#angular-heliumuiangular)).
+- **e2e runs every project on each PR** (8 projects in 4 jobs, Chromium). TDD §23 runs a subset on PRs; `nightly.yml` now adds Firefox and WebKit for every project, so the PR set can be cut down later if PR time needs it. The Angular jobs use Angular 21 only (TDD: current and previous major; [adapters.md](adapters.md#angular-heliumuiangular)).
 - The workflows pass `actionlint` 1.7.7 (run in the release-infrastructure wave without `shellcheck`, so the `run:` scripts were not shell-linted).
 
 ### Pinning
@@ -32,6 +32,19 @@ Skipped jobs count as passing (the `features` outputs of `verify` switch `storie
 Actions are pinned to commit SHAs with the release tag in a comment (checkout v7.0.1, setup-node v7.2.0, pnpm/action-setup v6.1.1, upload-artifact v7.0.2, download-artifact v8.0.2, changesets/action v2.1.2, codeql-action v4.39.5, dependency-review-action v5.0.1, scorecard-action v2.6.0), and the Playwright image to `v1.65.1-noble@sha256:…`, which must match the `playwright` devDependency. New actions: take the SHA of a release at least two weeks old (`git ls-remote --tags https://github.com/<owner>/<repo>`, the `^{}` line for annotated tags).
 
 This is enforced, not just a convention: `node tools/ci/src/cli.ts workflows` fails on a remote `uses:` that is not a full 40-character SHA with a `# vX.Y.Z` comment, a container or `docker://` image without a `sha256` digest, any `pull_request_target` trigger, missing or writable top-level `permissions` (jobs ask for `write` themselves), an attacker-controlled event field (`github.event.pull_request.title`, `github.head_ref`, …) expanded inside a `run:` script (pass it through `env:`), or something that looks like a token. It runs in `verify` (the `tools/ci` node tests check this repository's workflows) and in `security.yml`. [Dependabot](../../.github/dependabot.yml) proposes action updates weekly, SHA and comment together, with a 7-day cooldown.
+
+## Nightly (`nightly.yml`)
+
+TDD §21, §23, task R-04. 02:00 UTC on `main` (and by hand). Read-only; not a required check, so watch the Actions tab (or subscribe to workflow failure notifications).
+
+| Job | Runs |
+| --- | --- |
+| `browser-tests (<engine> <n>/3)` | The whole `browser` project (not `--affected`) in Chromium, Firefox and WebKit, with coverage |
+| `stories (<theme>)` | Every story in light, dark and high contrast |
+| `e2e (<app>, <engine>)` | Every playground project in Chromium, Firefox and WebKit (`E2E_BROWSER`) |
+| `visual` | The `visual` project in all three engines; skipped with a note until baselines exist ([testing.md](testing.md#visual-regression-visual-project)) |
+| `memory (<app>)` | `E2E_SUITE=memory`: 1,000 dialog cycles per project keep the heap within 5% (Chromium) |
+| `benchmarks` | Tachometer and the competitor comparison (absolute numbers, no base build), then `tools/ci bench-trend`: tonight vs last night vs the median of the previous 7 nights in the job summary, drift over 10% flagged (report only). The history (up to 120 nights) is the `bench-history` artifact (90 days), picked up from the most recent nightly run that has one |
 
 ## Security workflow (`security.yml`)
 

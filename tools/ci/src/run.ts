@@ -54,6 +54,10 @@ Commands:
       copyleft anywhere in the workspace's production dependencies.
   telemetry
       No network calls in packages/*/dist and cdn, except the allowlisted icon loader. Build first.
+  bench-trend --out <history.json> [--history <previous.json>] [--tachometer <dir>]
+              [--compare <compare.json>] [--sha <sha>] [--date <YYYY-MM-DD>]
+      Append tonight's benchmark numbers to the history and print a Markdown trend table
+      (also to $GITHUB_STEP_SUMMARY). nightly.yml.
 `;
 
 export async function run(argv: string[], io: RunIo): Promise<number> {
@@ -63,6 +67,12 @@ export async function run(argv: string[], io: RunIo): Promise<number> {
     options: {
       from: { type: 'string' },
       to: { type: 'string' },
+      history: { type: 'string' },
+      tachometer: { type: 'string' },
+      compare: { type: 'string' },
+      out: { type: 'string' },
+      sha: { type: 'string' },
+      date: { type: 'string' },
     },
     allowPositionals: true,
   });
@@ -114,6 +124,32 @@ export async function run(argv: string[], io: RunIo): Promise<number> {
         io.stdout(
           `telemetry: ${report.scanned} built files, no network calls outside the allowlist\n`,
         );
+        return 0;
+      }
+      case 'bench-trend': {
+        if (!values.out) throw new Error('bench-trend needs --out');
+        const { appendEntry, compareMetrics, tachometerMetrics, trendReport } =
+          await import('./bench-trend.ts');
+        const { appendFileSync, existsSync, writeFileSync } = await import('node:fs');
+        const metrics = [
+          ...(values.tachometer ? tachometerMetrics(resolve(values.tachometer)) : []),
+          ...(values.compare ? compareMetrics(resolve(values.compare)) : []),
+        ];
+        if (!metrics.length) throw new Error('no benchmark results found');
+        const history =
+          values.history && existsSync(values.history)
+            ? (JSON.parse(readFileSync(values.history, 'utf8')) as { entries: [] }).entries
+            : [];
+        const entries = appendEntry(history, {
+          date: values.date ?? new Date().toISOString().slice(0, 10),
+          sha: values.sha ?? io.env.GITHUB_SHA ?? 'local',
+          metrics: Object.fromEntries(metrics.map((m) => [m.name, m.value])),
+        });
+        const units = Object.fromEntries(metrics.map((m) => [m.name, m.unit]));
+        writeFileSync(values.out, `${JSON.stringify({ entries }, null, 2)}\n`);
+        const report = trendReport(entries, units);
+        io.stdout(report);
+        if (io.env.GITHUB_STEP_SUMMARY) appendFileSync(io.env.GITHUB_STEP_SUMMARY, report);
         return 0;
       }
       case 'help':
