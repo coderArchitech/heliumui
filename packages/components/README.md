@@ -87,6 +87,7 @@ The shared runtime (Lit and the base of `@heliumui/core`) adds 6.98 kB once; all
 | `@heliumui/ui` | Root entry; empty. Import components by subpath |
 | `@heliumui/ui/styles/global.css` | `:not(:defined)` rules that hide elements until they upgrade and reserve their size (no layout shift) |
 | `@heliumui/ui/styles/layout.css` | The `ui-stack` layout as CSS classes (`ui-stack`, `ui-stack-row`, `ui-stack-gap-sm`, …) in `@layer ui.utilities`, for markup without the custom element |
+| `@heliumui/ui/translations/<code>.js` | Translation packs for the built-in strings (`ar`, `de`, `es`, `fr`, `he`, `it`, `ja`, `nl`, `pt`, `zh`; machine-drafted, awaiting native-speaker review). Pass the default export to `registerTranslation` from `@heliumui/core/localize` |
 | `@heliumui/ui/custom-elements.json` | The [Custom Elements Manifest](https://custom-elements-manifest.open-wc.org) |
 | `@heliumui/ui/jsx` | JSX types for the raw tags (React 19 and other JSX frameworks) |
 | `@heliumui/ui/svelte` | Svelte 5 types for the raw tags (augments `svelte/elements`) |

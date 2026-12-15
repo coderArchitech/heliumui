@@ -148,6 +148,12 @@ export function packageJsonFields(components: ComponentInfo[]): Record<string, u
     './styles/global.css': './dist/styles/global.css',
     // Hand-written layout classes (`ui-stack`), copied to dist by the components build.
     './styles/layout.css': './dist/styles/layout.css',
+    // Optional translation packs (`src/translations/<code>.ts`, TDD §17): plain objects that
+    // the app passes to `registerTranslation`, so they are not side effects.
+    './translations/*.js': {
+      types: './dist/translations/*.d.ts',
+      default: './dist/translations/*.js',
+    },
     './custom-elements.json': './custom-elements.json',
     './jsx': { types: './generated/jsx.d.ts' },
     './svelte': { types: './generated/svelte.d.ts' },

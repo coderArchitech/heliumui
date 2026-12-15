@@ -508,6 +508,10 @@
     },
     "./styles/global.css": "./dist/styles/global.css",
     "./styles/layout.css": "./dist/styles/layout.css",
+    "./translations/*.js": {
+      "types": "./dist/translations/*.d.ts",
+      "default": "./dist/translations/*.js"
+    },
     "./custom-elements.json": "./custom-elements.json",
     "./jsx": {
       "types": "./generated/jsx.d.ts"

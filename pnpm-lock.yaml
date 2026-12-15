@@ -157,6 +157,9 @@ importers:
 
   apps/docs:
     devDependencies:
+      '@heliumui/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@heliumui/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens

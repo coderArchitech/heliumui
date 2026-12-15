@@ -2,7 +2,7 @@
   "name": "docs",
   "version": "0.0.0",
   "private": true,
-  "description": "Storybook 10 documentation site for @heliumui/ui (TDD \u00a722).",
+  "description": "Storybook 10 documentation site for @heliumui/ui (TDD §22).",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -14,6 +14,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
+    "@heliumui/core": "workspace:*",
     "@heliumui/tokens": "workspace:*",
     "@heliumui/ui": "workspace:*",
     "@storybook/addon-a11y": "^10.6.9",
