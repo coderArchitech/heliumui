@@ -475,7 +475,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@249: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@249: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@249: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@251: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@251: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@251: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             }
           ],
@@ -1715,7 +1715,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@992: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@998: string } } & HTMLElement"
               }
             },
             {
@@ -4015,7 +4015,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@412: {  }, __@dispose@1219: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1225: {  } } | undefined"
               }
             },
             {
@@ -5387,7 +5387,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@412: {  }, __@dispose@1219: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1225: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -6619,7 +6619,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@412: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@412: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@414: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@414: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -6872,7 +6872,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@412: {  }, __@dispose@1219: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1225: {  } } | undefined"
               }
             },
             {
@@ -6967,7 +6967,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@249: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@249: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@249: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@251: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@251: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@251: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -15807,34 +15807,8 @@
         },
         {
           "kind": "class",
-          "description": "A list of commands that opens from a trigger button: plain items, checkbox and radio items,\ngroups and submenus, in the top layer next to the trigger. Activating an item fires\n`ui-select` and closes the menu.\n\nPut the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the\ndefault slot, directly or inside `ui-menu-group` elements. An item with items in its\n`submenu` slot opens a submenu.",
-          "name": "UiMenu",
-          "cssProperties": [
-            {
-              "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.",
-              "name": "--ui-menu-panel-max-height"
-            },
-            {
-              "description": "Minimum inline size of the menu. Defaults to `10rem`.",
-              "name": "--ui-menu-min-width"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The menu (role `menu`), a popover in the top layer.",
-              "name": "panel"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).",
-              "name": ""
-            },
-            {
-              "description": "The button that opens and closes the menu.",
-              "name": "trigger"
-            }
-          ],
+          "description": "Behaviour shared by `ui-menu` and `ui-split-button` (TDD §11, APG menu button): the\n`role=\"menu\"` popover of slotted `ui-menu-item` elements with groups, checkable items and\nsubmenus, roving focus and typeahead per level, `ui-select`, and opening from a trigger.\nSubclasses render the trigger inside a `.anchor` wrapper and the panel with `renderPanel()`,\nand say which element is the trigger (`trigger`). Not an element of its own.",
+          "name": "MenuBase",
           "members": [
             {
               "kind": "field",
@@ -15862,18 +15836,6 @@
               "parsedType": {
                 "text": "'block-end' | 'block-start'"
               }
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Accessible name of the menu. Defaults to the trigger's text.",
-              "attribute": "label",
-              "reflects": true
             },
             {
               "kind": "field",
@@ -15918,20 +15880,13 @@
             },
             {
               "kind": "field",
-              "name": "#trigger",
-              "privacy": "private",
+              "name": "trigger",
               "type": {
                 "text": "HTMLElement | undefined"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#target",
-              "privacy": "private",
-              "type": {
-                "text": "Element | undefined"
               },
-              "description": "Where the trigger's ARIA state goes (see `ariaTarget`)."
+              "privacy": "protected",
+              "description": "The element that opens and closes the menu: activating it toggles the menu, and focus returns to it.",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -16142,6 +16097,181 @@
               "privacy": "private"
             },
             {
+              "kind": "method",
+              "name": "renderPanel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The `role=\"menu\"` panel with the default slot, named `name`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "fieldName": "open"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "fieldName": "placement",
+              "parsedType": {
+                "text": "'block-end' | 'block-start'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "keyboardMap": {
+            "name": "menuKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " ", "ArrowDown"],
+                "action": "On the trigger: open the menu and focus the first item"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "On the trigger: open the menu and focus the last item"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the next item (wraps to the first)"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the previous item (wraps to the last)"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first item"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last item"
+              },
+              {
+                "keys": ["a"],
+                "action": "Type characters to focus the next item whose text starts with them"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "Activate the focused item, close the menu and return focus to the trigger; on an item with a submenu, open it"
+              },
+              {
+                "keys": [" "],
+                "action": "Activate the focused item; a checkbox or radio item toggles and the menu stays open"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "On an item with a submenu: open it and focus its first item (ArrowLeft in RTL)"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "In a submenu: close it and return focus to its item (ArrowRight in RTL)"
+              },
+              {
+                "keys": ["Escape"],
+                "action": "Close the submenu and return focus to its item; in the menu, close it and return focus to the trigger"
+              },
+              {
+                "keys": ["Tab"],
+                "action": "Close the menu and move focus on from the trigger"
+              }
+            ],
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "class",
+          "description": "A list of commands that opens from a trigger button: plain items, checkbox and radio items,\ngroups and submenus, in the top layer next to the trigger. Activating an item fires\n`ui-select` and closes the menu.\n\nPut the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the\ndefault slot, directly or inside `ui-menu-group` elements. An item with items in its\n`submenu` slot opens a submenu.",
+          "name": "UiMenu",
+          "cssProperties": [
+            {
+              "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.",
+              "name": "--ui-menu-panel-max-height"
+            },
+            {
+              "description": "Minimum inline size of the menu. Defaults to `10rem`.",
+              "name": "--ui-menu-min-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The menu (role `menu`), a popover in the top layer.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).",
+              "name": ""
+            },
+            {
+              "description": "The button that opens and closes the menu.",
+              "name": "trigger"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the menu. Defaults to the trigger's text.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#target",
+              "privacy": "private",
+              "type": {
+                "text": "Element | undefined"
+              },
+              "description": "Where the trigger's ARIA state goes (see `ariaTarget`)."
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "description": "The element that opens and closes the menu: activating it toggles the menu, and focus returns to it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#onTriggerSlotChange",
               "privacy": "private"
@@ -16151,6 +16281,392 @@
               "name": "#syncTrigger",
               "privacy": "private",
               "description": "`aria-expanded` and `aria-haspopup` on the trigger (light DOM, so no ID reference)."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "attribute": "open",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "attribute": "placement",
+              "reflects": true,
+              "parsedType": {
+                "text": "'block-end' | 'block-start'"
+              },
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "OverlayOptions"
+              },
+              "readonly": true,
+              "default": "{ panel: () => this.#panel, anchor: () => this.renderRoot.querySelector('.anchor'), internals: this.#internals, }",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#overlay",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new OverlayController(this, this.#options)",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#levels",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakMap<HTMLElement, Level>()",
+              "description": "Roving focus and typeahead per level, created when a level is first used.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#wasOpen",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The menu was open when the pointer went down on the trigger (light dismiss closes it first).",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "UiMenuItem[]"
+              },
+              "description": "The items of the menu's first level, in order, grouped ones included.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#panel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              },
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the menu. Fires no event and does not move focus.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the menu (and its submenus). Fires no event.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#itemsOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UiMenuItem[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "The items of one level: the menu's default slot, or an item's `submenu` slot.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#ownerOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                }
+              ],
+              "description": "The level an item belongs to: the item whose submenu it is in, or the menu.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#level",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Level"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#focus",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Focuses the first or last enabled item of a level.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#openMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Opens the menu (a user action) and focuses its first or last item.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#openSubmenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                },
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Opens an item's submenu, closing the other submenus of its level, and optionally focuses into it.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                },
+                {
+                  "name": "keepOpen",
+                  "default": "false"
+                }
+              ],
+              "description": "The user activated `item`. Opens its submenu, or toggles a checkable item and fires a\ncancelable `ui-select`; unless cancelled (or `keepOpen`), the menu closes.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#fromTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerOver",
+              "privacy": "private",
+              "description": "Hovering an item with a mouse focuses it and opens its submenu (closing its siblings').",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderPanel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The `role=\"menu\"` panel with the default slot, named `name`.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
             }
           ],
           "events": [
@@ -16178,13 +16694,26 @@
           ],
           "attributes": [
             {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the menu. Defaults to the trigger's text.",
+              "fieldName": "label"
+            },
+            {
               "name": "open",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
               "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
-              "fieldName": "open"
+              "fieldName": "open",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
             },
             {
               "name": "placement",
@@ -16196,16 +16725,11 @@
               "fieldName": "placement",
               "parsedType": {
                 "text": "'block-end' | 'block-start'"
-              }
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
               },
-              "default": "''",
-              "description": "Accessible name of the menu. Defaults to the trigger's text.",
-              "fieldName": "label"
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
             }
           ],
           "cssStates": [
@@ -16215,8 +16739,8 @@
             }
           ],
           "superclass": {
-            "name": "UiElement",
-            "package": "@heliumui/core"
+            "name": "MenuBase",
+            "module": "src/menu/menu.ts"
           },
           "tagName": "ui-menu",
           "customElement": true,
@@ -16322,6 +16846,14 @@
           "name": "menuKeyboard",
           "declaration": {
             "name": "menuKeyboard",
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MenuBase",
+          "declaration": {
+            "name": "MenuBase",
             "module": "src/menu/menu.ts"
           }
         },
@@ -17052,7 +17584,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@412: {  }, __@dispose@1219: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1225: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -23442,6 +23974,772 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/split-button/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/split-button/split-button.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-split-button",
+          "declaration": {
+            "name": "UiSplitButton",
+            "module": "src/split-button/split-button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/split-button/split-button.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "splitButtonKeyboard",
+          "default": "[ { keys: ['Enter', ' '], action: 'On the main button: run the main action (`ui-activate`)' }, ...menuKeyboard, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support: the main button and the menu button are two tab stops. The menu button is\nan APG menu button (`menuKeyboard`, where \"the trigger\" is the menu button)."
+        },
+        {
+          "kind": "class",
+          "description": "A main action button joined to a menu button that opens a list of related actions, for\nexample \"Save\" with \"Save as draft\" and \"Save as template\".\n\nPut `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group`\nelements, as in `ui-menu`. Activating the main button fires `ui-activate`; picking an item\nfires `ui-select`.",
+          "name": "UiSplitButton",
+          "cssProperties": [
+            {
+              "description": "Outer corner radius. Defaults to `--ui-radius-control`.",
+              "name": "--ui-split-button-radius"
+            },
+            {
+              "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.",
+              "name": "--ui-menu-panel-max-height"
+            },
+            {
+              "description": "Minimum inline size of the menu. Defaults to `10rem`; the menu is never narrower than the split button.",
+              "name": "--ui-menu-min-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The main native `<button>`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the main button's label.",
+              "name": "label"
+            },
+            {
+              "description": "Wrapper around the prefix slot. Not rendered when the slot is empty.",
+              "name": "prefix"
+            },
+            {
+              "description": "The native `<button>` that opens the menu.",
+              "name": "trigger"
+            },
+            {
+              "description": "The chevron in the menu button.",
+              "name": "icon"
+            },
+            {
+              "description": "The menu (role `menu`), a popover in the top layer.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).",
+              "name": ""
+            },
+            {
+              "description": "Rich label of the main button. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Content before the main button's label, usually an icon.",
+              "name": "prefix"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label of the main button. Every split button needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "menuLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the menu button and the menu, for example \"More save options\".\nDefaults to the main button's label.",
+              "attribute": "menu-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "SplitButtonVariant"
+              },
+              "default": "'secondary'",
+              "description": "Visual weight. Use one `primary` button per view.",
+              "attribute": "variant",
+              "reflects": true,
+              "parsedType": {
+                "text": "'primary' | 'secondary' | 'danger'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "SplitButtonSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables both buttons.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['prefix'])"
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "description": "The element that opens and closes the menu: activating it toggles the menu, and focus returns to it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the main button."
+            },
+            {
+              "kind": "field",
+              "name": "#onActivate",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "attribute": "open",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "attribute": "placement",
+              "reflects": true,
+              "parsedType": {
+                "text": "'block-end' | 'block-start'"
+              },
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "OverlayOptions"
+              },
+              "readonly": true,
+              "default": "{ panel: () => this.#panel, anchor: () => this.renderRoot.querySelector('.anchor'), internals: this.#internals, }",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#overlay",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new OverlayController(this, this.#options)",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#levels",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakMap<HTMLElement, Level>()",
+              "description": "Roving focus and typeahead per level, created when a level is first used.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#wasOpen",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The menu was open when the pointer went down on the trigger (light dismiss closes it first).",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "UiMenuItem[]"
+              },
+              "description": "The items of the menu's first level, in order, grouped ones included.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#panel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              },
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the menu. Fires no event and does not move focus.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the menu (and its submenus). Fires no event.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#itemsOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UiMenuItem[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "The items of one level: the menu's default slot, or an item's `submenu` slot.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#ownerOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                }
+              ],
+              "description": "The level an item belongs to: the item whose submenu it is in, or the menu.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#level",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Level"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#focus",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Focuses the first or last enabled item of a level.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#openMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Opens the menu (a user action) and focuses its first or last item.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#openSubmenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                },
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Opens an item's submenu, closing the other submenus of its level, and optionally focuses into it.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                },
+                {
+                  "name": "keepOpen",
+                  "default": "false"
+                }
+              ],
+              "description": "The user activated `item`. Opens its submenu, or toggles a checkable item and fires a\ncancelable `ui-select`; unless cancelled (or `keepOpen`), the menu closes.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#fromTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerOver",
+              "privacy": "private",
+              "description": "Hovering an item with a mouse focuses it and opens its submenu (closing its siblings').",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderPanel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The `role=\"menu\"` panel with the default slot, named `name`.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user activated the main button (click, Enter or Space).",
+              "name": "ui-activate"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MenuSelectDetail>"
+              },
+              "description": "The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.",
+              "name": "ui-select"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user opened the menu from the menu button. Not fired when `open` is set from code.",
+              "name": "ui-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<OverlayCloseDetail>"
+              },
+              "description": "The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label of the main button. Every split button needs one, from this attribute or the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "menu-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the menu button and the menu, for example \"More save options\".\nDefaults to the main button's label.",
+              "fieldName": "menuLabel"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "SplitButtonVariant"
+              },
+              "default": "'secondary'",
+              "description": "Visual weight. Use one `primary` button per view.",
+              "fieldName": "variant",
+              "parsedType": {
+                "text": "'primary' | 'secondary' | 'danger'"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "SplitButtonSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables both buttons.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "fieldName": "open",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "fieldName": "placement",
+              "parsedType": {
+                "text": "'block-end' | 'block-start'"
+              },
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The menu is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "MenuBase",
+            "module": "src/menu/menu.ts"
+          },
+          "tagName": "ui-split-button",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: inline-block; min-block-size: var(--ui-control-height-md)",
+          "keyboardMap": {
+            "name": "splitButtonKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " "],
+                "action": "On the main button: run the main action (`ui-activate`)"
+              }
+            ],
+            "module": "src/split-button/split-button.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MenuSelectDetail",
+          "declaration": {
+            "name": "MenuSelectDetail",
+            "module": "../menu/menu.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "OverlayCloseDetail",
+          "declaration": {
+            "name": "OverlayCloseDetail",
+            "module": "../menu/menu.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "splitButtonKeyboard",
+          "declaration": {
+            "name": "splitButtonKeyboard",
+            "module": "src/split-button/split-button.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiSplitButton",
+          "declaration": {
+            "name": "UiSplitButton",
+            "module": "src/split-button/split-button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/stack/define.ts",
       "declarations": [],
       "exports": [
@@ -27056,7 +28354,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@412: {  }, __@dispose@1219: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1225: {  } } | undefined"
               }
             },
             {

@@ -1531,7 +1531,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@412: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@412: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@414: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@414: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -3442,9 +3442,17 @@
         },
         {
           "name": "ui-menu",
-          "description": "A list of commands that opens from a trigger button: plain items, checkbox and radio items,\ngroups and submenus, in the top layer next to the trigger. Activating an item fires\n`ui-select` and closes the menu.\n\nPut the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the\ndefault slot, directly or inside `ui-menu-group` elements. An item with items in its\n`submenu` slot opens a submenu.\n\n---\n\n\n### **Events:**\n - **ui-select** - The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.\n- **ui-open** - The user opened the menu from the trigger. Not fired when `open` is set from code.\n- **ui-close** - The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the menu. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the menu (and its submenus). Fires no event.\n\n### **Slots:**\n - _default_ - The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).\n- **trigger** - The button that opens and closes the menu.\n\n### **CSS Properties:**\n - **--ui-menu-panel-max-height** - Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. _(default: undefined)_\n- **--ui-menu-min-width** - Minimum inline size of the menu. Defaults to `10rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The menu (role `menu`), a popover in the top layer.",
+          "description": "A list of commands that opens from a trigger button: plain items, checkbox and radio items,\ngroups and submenus, in the top layer next to the trigger. Activating an item fires\n`ui-select` and closes the menu.\n\nPut the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the\ndefault slot, directly or inside `ui-menu-group` elements. An item with items in its\n`submenu` slot opens a submenu.\n\n---\n\n\n### **Events:**\n - **ui-select** - The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.\n- **ui-open** - The user opened the menu from the trigger. Not fired when `open` is set from code.\n- **ui-close** - The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the menu. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the menu (and its submenus). Fires no event.\n\n\n### **Slots:**\n - _default_ - The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).\n- **trigger** - The button that opens and closes the menu.\n\n### **CSS Properties:**\n - **--ui-menu-panel-max-height** - Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. _(default: undefined)_\n- **--ui-menu-min-width** - Minimum inline size of the menu. Defaults to `10rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The menu (role `menu`), a popover in the top layer.",
           "doc-url": "",
           "attributes": [
+            {
+              "name": "label",
+              "description": "Accessible name of the menu. Defaults to the trigger's text.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
             {
               "name": "open",
               "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
@@ -3459,14 +3467,6 @@
               "value": {
                 "type": "'block-end' | 'block-start'",
                 "default": "'block-end'"
-              }
-            },
-            {
-              "name": "label",
-              "description": "Accessible name of the menu. Defaults to the trigger's text.",
-              "value": {
-                "type": "string",
-                "default": "''"
               }
             }
           ],
@@ -3500,6 +3500,11 @@
           "js": {
             "properties": [
               {
+                "name": "label",
+                "description": "Accessible name of the menu. Defaults to the trigger's text.",
+                "type": "string"
+              },
+              {
                 "name": "open",
                 "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
                 "type": "boolean"
@@ -3508,11 +3513,6 @@
                 "name": "placement",
                 "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
                 "type": "'block-end' | 'block-start'"
-              },
-              {
-                "name": "label",
-                "description": "Accessible name of the menu. Defaults to the trigger's text.",
-                "type": "string"
               },
               {
                 "name": "items",
@@ -5228,6 +5228,175 @@
           "source": {
             "symbol": "UiSpinner",
             "module": "@heliumui/ui/spinner"
+          }
+        },
+        {
+          "name": "ui-split-button",
+          "description": "A main action button joined to a menu button that opens a list of related actions, for\nexample \"Save\" with \"Save as draft\" and \"Save as template\".\n\nPut `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group`\nelements, as in `ui-menu`. Activating the main button fires `ui-activate`; picking an item\nfires `ui-select`.\n\n---\n\n\n### **Events:**\n - **ui-activate** - The user activated the main button (click, Enter or Space).\n- **ui-select** - The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.\n- **ui-open** - The user opened the menu from the menu button. Not fired when `open` is set from code.\n- **ui-close** - The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the main button.\n- **show(): _void_** - Opens the menu. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the menu (and its submenus). Fires no event.\n\n\n### **Slots:**\n - _default_ - The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).\n- **label** - Rich label of the main button. Use the `label` attribute for plain text.\n- **prefix** - Content before the main button's label, usually an icon.\n\n### **CSS Properties:**\n - **--ui-split-button-radius** - Outer corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-menu-panel-max-height** - Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. _(default: undefined)_\n- **--ui-menu-min-width** - Minimum inline size of the menu. Defaults to `10rem`; the menu is never narrower than the split button. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The main native `<button>`.\n- **label** - Wrapper around the main button's label.\n- **prefix** - Wrapper around the prefix slot. Not rendered when the slot is empty.\n- **trigger** - The native `<button>` that opens the menu.\n- **icon** - The chevron in the menu button.\n- **panel** - The menu (role `menu`), a popover in the top layer.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Label of the main button. Every split button needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "menu-label",
+              "description": "Accessible name of the menu button and the menu, for example \"More save options\".\nDefaults to the main button's label.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "variant",
+              "description": "Visual weight. Use one `primary` button per view.",
+              "value": {
+                "type": "'primary' | 'secondary' | 'danger'",
+                "default": "'secondary'"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Control size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables both buttons.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "placement",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "value": {
+                "type": "'block-end' | 'block-start'",
+                "default": "'block-end'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items)."
+            },
+            {
+              "name": "label",
+              "description": "Rich label of the main button. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "prefix",
+              "description": "Content before the main button's label, usually an icon."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-activate",
+              "type": "CustomEvent<void>",
+              "description": "The user activated the main button (click, Enter or Space)."
+            },
+            {
+              "name": "ui-select",
+              "type": "CustomEvent<MenuSelectDetail>",
+              "description": "The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open."
+            },
+            {
+              "name": "ui-open",
+              "type": "CustomEvent<void>",
+              "description": "The user opened the menu from the menu button. Not fired when `open` is set from code."
+            },
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<OverlayCloseDetail>",
+              "description": "The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Label of the main button. Every split button needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "menuLabel",
+                "description": "Accessible name of the menu button and the menu, for example \"More save options\".\nDefaults to the main button's label.",
+                "type": "string"
+              },
+              {
+                "name": "variant",
+                "description": "Visual weight. Use one `primary` button per view.",
+                "type": "'primary' | 'secondary' | 'danger'"
+              },
+              {
+                "name": "size",
+                "description": "Control size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables both buttons.",
+                "type": "boolean"
+              },
+              {
+                "name": "open",
+                "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+                "type": "boolean"
+              },
+              {
+                "name": "placement",
+                "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+                "type": "'block-end' | 'block-start'"
+              },
+              {
+                "name": "items",
+                "description": "The items of the menu's first level, in order, grouped ones included.",
+                "type": "UiMenuItem[]"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-activate",
+                "type": "CustomEvent<void>",
+                "description": "The user activated the main button (click, Enter or Space)."
+              },
+              {
+                "name": "ui-select",
+                "type": "CustomEvent<MenuSelectDetail>",
+                "description": "The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open."
+              },
+              {
+                "name": "ui-open",
+                "type": "CustomEvent<void>",
+                "description": "The user opened the menu from the menu button. Not fired when `open` is set from code."
+              },
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<OverlayCloseDetail>",
+                "description": "The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiSplitButton",
+            "module": "@heliumui/ui/split-button"
           }
         },
         {
@@ -7215,6 +7384,18 @@
           "description": "Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`."
         },
         {
+          "name": "--ui-split-button-radius",
+          "description": "Outer corner radius. Defaults to `--ui-radius-control`."
+        },
+        {
+          "name": "--ui-menu-panel-max-height",
+          "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`."
+        },
+        {
+          "name": "--ui-menu-min-width",
+          "description": "Minimum inline size of the menu. Defaults to `10rem`; the menu is never narrower than the split button."
+        },
+        {
           "name": "--ui-stack-gap",
           "description": "Space between children. Overrides `gap`."
         },
@@ -7903,6 +8084,30 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(control)",
+          "description": "The main native `<button>`."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the main button's label."
+        },
+        {
+          "name": "part(prefix)",
+          "description": "Wrapper around the prefix slot. Not rendered when the slot is empty."
+        },
+        {
+          "name": "part(trigger)",
+          "description": "The native `<button>` that opens the menu."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The chevron in the menu button."
+        },
+        {
+          "name": "part(panel)",
+          "description": "The menu (role `menu`), a popover in the top layer."
         },
         {
           "name": "part(label)",

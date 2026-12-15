@@ -44,6 +44,7 @@ import type { UiSegmentedControl } from '../dist/segmented-control/segmented-con
 import type { UiSelect } from '../dist/select/select.js';
 import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
+import type { UiSplitButton } from '../dist/split-button/split-button.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiStat } from '../dist/stat/stat.js';
 import type { UiSwitch } from '../dist/switch/switch.js';
@@ -523,13 +524,13 @@ declare module 'svelte/elements' {
       external?: UiLink['external'] | null;
     };
     'ui-menu': HTMLAttributes<UiMenu> & {
+      /** Accessible name of the menu. Defaults to the trigger's text. */
+      label?: UiMenu['label'] | null;
       /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
       firing `ui-open`/`ui-close`. */
       open?: UiMenu['open'] | null;
       /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
       placement?: UiMenu['placement'] | null;
-      /** Accessible name of the menu. Defaults to the trigger's text. */
-      label?: UiMenu['label'] | null;
       /** The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
       'onui-select'?: (event: CustomEvent<MenuSelectDetail> & { currentTarget: UiMenu }) => void;
       /** The user opened the menu from the trigger. Not fired when `open` is set from code. */
@@ -777,6 +778,36 @@ declare module 'svelte/elements' {
       size?: UiSpinner['size'] | null;
       /** What screen readers hear, for example "Loading invoices". Defaults to the translated "Loading". */
       label?: UiSpinner['label'] | null;
+    };
+    'ui-split-button': HTMLAttributes<UiSplitButton> & {
+      /** Label of the main button. Every split button needs one, from this attribute or the `label` slot. */
+      label?: UiSplitButton['label'] | null;
+      /** Accessible name of the menu button and the menu, for example "More save options".
+      Defaults to the main button's label. */
+      'menu-label'?: UiSplitButton['menuLabel'] | null;
+      /** Visual weight. Use one `primary` button per view. */
+      variant?: UiSplitButton['variant'] | null;
+      /** Control size. */
+      size?: UiSplitButton['size'] | null;
+      /** Disables both buttons. */
+      disabled?: UiSplitButton['disabled'] | null;
+      /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
+      firing `ui-open`/`ui-close`. */
+      open?: UiSplitButton['open'] | null;
+      /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
+      placement?: UiSplitButton['placement'] | null;
+      /** The user activated the main button (click, Enter or Space). */
+      'onui-activate'?: (event: CustomEvent<void> & { currentTarget: UiSplitButton }) => void;
+      /** The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
+      'onui-select'?: (
+        event: CustomEvent<MenuSelectDetail> & { currentTarget: UiSplitButton },
+      ) => void;
+      /** The user opened the menu from the menu button. Not fired when `open` is set from code. */
+      'onui-open'?: (event: CustomEvent<void> & { currentTarget: UiSplitButton }) => void;
+      /** The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
+      'onui-close'?: (
+        event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiSplitButton },
+      ) => void;
     };
     'ui-stack': HTMLAttributes<UiStack> & {
       /** Main axis. `row` follows the writing direction, so it mirrors in RTL. */

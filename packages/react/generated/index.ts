@@ -42,6 +42,7 @@ export { SegmentedControl } from './segmented-control.js';
 export { Select } from './select.js';
 export { Skeleton } from './skeleton.js';
 export { Spinner } from './spinner.js';
+export { SplitButton } from './split-button.js';
 export { Stack } from './stack.js';
 export { Stat } from './stat.js';
 export { Switch } from './switch.js';

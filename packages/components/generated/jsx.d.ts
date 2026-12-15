@@ -83,6 +83,7 @@ import type {
   MenuItemType,
   OverlayCloseDetail,
   menuKeyboard,
+  MenuBase,
   UiMenu,
   MenuSelectDetail,
 } from '../dist/menu/menu.js';
@@ -122,6 +123,12 @@ import type { UiOption } from '../dist/select/option.js';
 import type { UiOption, UiOptionGroup, selectKeyboard, UiSelect } from '../dist/select/select.js';
 import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
+import type {
+  MenuSelectDetail,
+  OverlayCloseDetail,
+  splitButtonKeyboard,
+  UiSplitButton,
+} from '../dist/split-button/split-button.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiStat } from '../dist/stat/stat.js';
 import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
@@ -1514,13 +1521,13 @@ setting it from code fires no events. */
 };
 
 export type UiMenuProps = {
+  /** Accessible name of the menu. Defaults to the trigger's text. */
+  label?: UiMenu['label'] | undefined;
   /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
 firing `ui-open`/`ui-close`. */
   open?: UiMenu['open'] | undefined;
   /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
   placement?: UiMenu['placement'] | undefined;
-  /** Accessible name of the menu. Defaults to the trigger's text. */
-  label?: UiMenu['label'] | undefined;
 
   /** The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
   'onui-select'?: ((e: CustomEvent<MenuSelectDetail>) => void) | undefined;
@@ -1531,13 +1538,13 @@ firing `ui-open`/`ui-close`. */
 };
 
 export type UiMenuSolidJsProps = {
+  /** Accessible name of the menu. Defaults to the trigger's text. */
+  'prop:label'?: UiMenu['label'] | undefined;
   /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
 firing `ui-open`/`ui-close`. */
   'prop:open'?: UiMenu['open'] | undefined;
   /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
   'prop:placement'?: UiMenu['placement'] | undefined;
-  /** Accessible name of the menu. Defaults to the trigger's text. */
-  'prop:label'?: UiMenu['label'] | undefined;
   /** The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
   'on:ui-select'?: ((e: CustomEvent<MenuSelectDetail>) => void) | undefined;
   /** The user opened the menu from the trigger. Not fired when `open` is set from code. */
@@ -2167,6 +2174,72 @@ export type UiSpinnerSolidJsProps = {
   'prop:size'?: UiSpinner['size'] | undefined;
   /** What screen readers hear, for example "Loading invoices". Defaults to the translated "Loading". */
   'prop:label'?: UiSpinner['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSplitButtonProps = {
+  /** Label of the main button. Every split button needs one, from this attribute or the `label` slot. */
+  label?: UiSplitButton['label'] | undefined;
+  /** Accessible name of the menu button and the menu, for example "More save options".
+Defaults to the main button's label. */
+  'menu-label'?: UiSplitButton['menuLabel'] | undefined;
+  /** Accessible name of the menu button and the menu, for example "More save options".
+Defaults to the main button's label. */
+  menuLabel?: UiSplitButton['menuLabel'] | undefined;
+  /** Visual weight. Use one `primary` button per view. */
+  variant?: UiSplitButton['variant'] | undefined;
+  /** Control size. */
+  size?: UiSplitButton['size'] | undefined;
+  /** Disables both buttons. */
+  disabled?: UiSplitButton['disabled'] | undefined;
+  /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
+firing `ui-open`/`ui-close`. */
+  open?: UiSplitButton['open'] | undefined;
+  /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
+  placement?: UiSplitButton['placement'] | undefined;
+
+  /** The user activated the main button (click, Enter or Space). */
+  'onui-activate'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
+  'onui-select'?: ((e: CustomEvent<MenuSelectDetail>) => void) | undefined;
+  /** The user opened the menu from the menu button. Not fired when `open` is set from code. */
+  'onui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
+  'onui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+};
+
+export type UiSplitButtonSolidJsProps = {
+  /** Label of the main button. Every split button needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiSplitButton['label'] | undefined;
+  /** Accessible name of the menu button and the menu, for example "More save options".
+Defaults to the main button's label. */
+  'attr:menu-label'?: UiSplitButton['menuLabel'] | undefined;
+  /** Accessible name of the menu button and the menu, for example "More save options".
+Defaults to the main button's label. */
+  'prop:menuLabel'?: UiSplitButton['menuLabel'] | undefined;
+  /** Visual weight. Use one `primary` button per view. */
+  'prop:variant'?: UiSplitButton['variant'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiSplitButton['size'] | undefined;
+  /** Disables both buttons. */
+  'prop:disabled'?: UiSplitButton['disabled'] | undefined;
+  /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
+firing `ui-open`/`ui-close`. */
+  'prop:open'?: UiSplitButton['open'] | undefined;
+  /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
+  'prop:placement'?: UiSplitButton['placement'] | undefined;
+  /** The user activated the main button (click, Enter or Space). */
+  'on:ui-activate'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
+  'on:ui-select'?: ((e: CustomEvent<MenuSelectDetail>) => void) | undefined;
+  /** The user opened the menu from the menu button. Not fired when `open` is set from code. */
+  'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -4281,10 +4354,10 @@ export type CustomElements = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
+   * - `label`: Accessible name of the menu. Defaults to the trigger's text.
    * - `open`: Whether the menu is open. Setting it from code opens or closes it without moving focus or
    * firing `ui-open`/`ui-close`.
    * - `placement`: Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.
-   * - `label`: Accessible name of the menu. Defaults to the trigger's text.
    * - `items`: The items of the menu's first level, in order, grouped ones included. (property only) (readonly)
    *
    * ## Events
@@ -5081,6 +5154,81 @@ export type CustomElements = {
    * - `--ui-spinner-size`: Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. (default: `undefined`)
    */
   'ui-spinner': Partial<UiSpinnerProps & BaseProps<UiSpinner> & BaseEvents>;
+
+  /**
+   * A main action button joined to a menu button that opens a list of related actions, for
+   * example "Save" with "Save as draft" and "Save as template".
+   *
+   * Put `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group`
+   * elements, as in `ui-menu`. Activating the main button fires `ui-activate`; picking an item
+   * fires `ui-select`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Label of the main button. Every split button needs one, from this attribute or the `label` slot.
+   * - `menu-label`/`menuLabel`: Accessible name of the menu button and the menu, for example "More save options".
+   * Defaults to the main button's label.
+   * - `variant`: Visual weight. Use one `primary` button per view.
+   * - `size`: Control size.
+   * - `disabled`: Disables both buttons.
+   * - `open`: Whether the menu is open. Setting it from code opens or closes it without moving focus or
+   * firing `ui-open`/`ui-close`.
+   * - `placement`: Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.
+   * - `items`: The items of the menu's first level, in order, grouped ones included. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-activate`: The user activated the main button (click, Enter or Space).
+   * - `ui-select`: The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.
+   * - `ui-open`: The user opened the menu from the menu button. Not fired when `open` is set from code.
+   * - `ui-close`: The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).
+   * - `label`: Rich label of the main button. Use the `label` attribute for plain text.
+   * - `prefix`: Content before the main button's label, usually an icon.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the main button.
+   * - `show() => void`: Opens the menu. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the menu (and its submenus). Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-split-button-radius`: Outer corner radius. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-menu-panel-max-height`: Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-menu-min-width`: Minimum inline size of the menu. Defaults to `10rem`; the menu is never narrower than the split button. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The main native `<button>`.
+   * - `label`: Wrapper around the main button's label.
+   * - `prefix`: Wrapper around the prefix slot. Not rendered when the slot is empty.
+   * - `trigger`: The native `<button>` that opens the menu.
+   * - `icon`: The chevron in the menu button.
+   * - `panel`: The menu (role `menu`), a popover in the top layer.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The menu is open.
+   */
+  'ui-split-button': Partial<UiSplitButtonProps & BaseProps<UiSplitButton> & BaseEvents>;
 
   /**
    * Lays out its children in a column or a row with a token gap, optional wrapping and
@@ -7359,10 +7507,10 @@ export type CustomElementsSolidJs = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
+   * - `label`: Accessible name of the menu. Defaults to the trigger's text.
    * - `open`: Whether the menu is open. Setting it from code opens or closes it without moving focus or
    * firing `ui-open`/`ui-close`.
    * - `placement`: Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.
-   * - `label`: Accessible name of the menu. Defaults to the trigger's text.
    * - `items`: The items of the menu's first level, in order, grouped ones included. (property only) (readonly)
    *
    * ## Events
@@ -8176,6 +8324,83 @@ export type CustomElementsSolidJs = {
    * - `--ui-spinner-size`: Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. (default: `undefined`)
    */
   'ui-spinner': Partial<UiSpinnerProps & UiSpinnerSolidJsProps & BaseProps<UiSpinner> & BaseEvents>;
+
+  /**
+   * A main action button joined to a menu button that opens a list of related actions, for
+   * example "Save" with "Save as draft" and "Save as template".
+   *
+   * Put `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group`
+   * elements, as in `ui-menu`. Activating the main button fires `ui-activate`; picking an item
+   * fires `ui-select`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Label of the main button. Every split button needs one, from this attribute or the `label` slot.
+   * - `menu-label`/`menuLabel`: Accessible name of the menu button and the menu, for example "More save options".
+   * Defaults to the main button's label.
+   * - `variant`: Visual weight. Use one `primary` button per view.
+   * - `size`: Control size.
+   * - `disabled`: Disables both buttons.
+   * - `open`: Whether the menu is open. Setting it from code opens or closes it without moving focus or
+   * firing `ui-open`/`ui-close`.
+   * - `placement`: Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.
+   * - `items`: The items of the menu's first level, in order, grouped ones included. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-activate`: The user activated the main button (click, Enter or Space).
+   * - `ui-select`: The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.
+   * - `ui-open`: The user opened the menu from the menu button. Not fired when `open` is set from code.
+   * - `ui-close`: The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).
+   * - `label`: Rich label of the main button. Use the `label` attribute for plain text.
+   * - `prefix`: Content before the main button's label, usually an icon.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the main button.
+   * - `show() => void`: Opens the menu. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the menu (and its submenus). Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-split-button-radius`: Outer corner radius. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-menu-panel-max-height`: Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-menu-min-width`: Minimum inline size of the menu. Defaults to `10rem`; the menu is never narrower than the split button. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The main native `<button>`.
+   * - `label`: Wrapper around the main button's label.
+   * - `prefix`: Wrapper around the prefix slot. Not rendered when the slot is empty.
+   * - `trigger`: The native `<button>` that opens the menu.
+   * - `icon`: The chevron in the menu button.
+   * - `panel`: The menu (role `menu`), a popover in the top layer.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The menu is open.
+   */
+  'ui-split-button': Partial<
+    UiSplitButtonProps & UiSplitButtonSolidJsProps & BaseProps<UiSplitButton> & BaseEvents
+  >;
 
   /**
    * Lays out its children in a column or a row with a token gap, optional wrapping and
@@ -9134,6 +9359,8 @@ export type CustomCssProperties = {
   '--ui-spinner-color'?: string | undefined;
   /** Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. */
   '--ui-spinner-size'?: string | undefined;
+  /** Outer corner radius. Defaults to `--ui-radius-control`. */
+  '--ui-split-button-radius'?: string | undefined;
   /** Space between children. Overrides `gap`. */
   '--ui-stack-gap'?: string | undefined;
   /** Font of the value. Defaults to `--ui-font-heading-lg`. */

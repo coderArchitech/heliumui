@@ -71,7 +71,7 @@ skipped.
 
 Same semantics as `ui-radio-group`: a `radiogroup` in the control's shadow root, named by its label
 (`aria-labelledby` inside the same root) and described by hint and error; each segment host has `role="radio"`,
-`aria-checked` and `aria-disabled` through `ElementInternals`, and is named by its label or its `aria-label`. A radio
+`aria-checked` and `aria-disabled` as host attributes (as `ui-radio`, RFC-0020), and is named by its label or its `aria-label`. A radio
 group, not `aria-pressed` toggle buttons, because the choice is exclusive and is a form value. The missing-label
 development warning on `ui-radio` and `ui-segment` accepts `aria-label`.
 

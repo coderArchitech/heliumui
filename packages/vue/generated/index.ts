@@ -56,6 +56,7 @@ import type { UiSegmentedControl as UiSegmentedControlElement } from '@heliumui/
 import type { UiSelect as UiSelectElement } from '@heliumui/ui/select';
 import type { UiSkeleton as UiSkeletonElement } from '@heliumui/ui/skeleton';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
+import type { UiSplitButton as UiSplitButtonElement } from '@heliumui/ui/split-button';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
 import type { UiStat as UiStatElement } from '@heliumui/ui/stat';
 import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
@@ -418,7 +419,7 @@ declare module 'vue' {
     /** A list of commands that opens from a trigger button: plain items, checkbox and radio items, groups and submenus, in the top layer next to the trigger. Activating an item fires `ui-select` and closes the menu. Put the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group` elements. An item with items in its `submenu` slot opens a submenu. */
     'ui-menu': UiElementType<
       UiMenuElement,
-      'open' | 'placement' | 'label',
+      'label' | 'open' | 'placement',
       {
         'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiMenuElement };
         'ui-open': CustomEvent<void> & { currentTarget: UiMenuElement };
@@ -566,6 +567,17 @@ declare module 'vue' {
     'ui-skeleton': UiElementType<UiSkeletonElement, 'variant' | 'lines', {}>;
     /** A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers announce it as a busy progress bar named "Loading" (translated), or `label`. Use `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a button's own action. */
     'ui-spinner': UiElementType<UiSpinnerElement, 'size' | 'label', {}>;
+    /** A main action button joined to a menu button that opens a list of related actions, for example "Save" with "Save as draft" and "Save as template". Put `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group` elements, as in `ui-menu`. Activating the main button fires `ui-activate`; picking an item fires `ui-select`. */
+    'ui-split-button': UiElementType<
+      UiSplitButtonElement,
+      'label' | 'menuLabel' | 'variant' | 'size' | 'disabled' | 'open' | 'placement',
+      {
+        'ui-activate': CustomEvent<void> & { currentTarget: UiSplitButtonElement };
+        'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiSplitButtonElement };
+        'ui-open': CustomEvent<void> & { currentTarget: UiSplitButtonElement };
+        'ui-select': CustomEvent<MenuSelectDetail> & { currentTarget: UiSplitButtonElement };
+      }
+    >;
     /** Lays out its children in a column or a row with a token gap, optional wrapping and alignment. It is a flex container with no semantics of its own. The same layout is available without JavaScript as CSS classes in `@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`, `ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and `ui-stack-justify-{start|center|end|between}`. */
     'ui-stack': UiElementType<
       UiStackElement,

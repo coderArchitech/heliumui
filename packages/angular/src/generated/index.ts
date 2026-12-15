@@ -42,6 +42,7 @@ import { UiSegmentedControlComponent } from './segmented-control';
 import { UiSelectComponent } from './select';
 import { UiSkeletonComponent } from './skeleton';
 import { UiSpinnerComponent } from './spinner';
+import { UiSplitButtonComponent } from './split-button';
 import { UiStackComponent } from './stack';
 import { UiStatComponent } from './stat';
 import { UiSwitchComponent } from './switch';
@@ -109,6 +110,7 @@ export { UiSegmentedControlComponent } from './segmented-control';
 export { UiSelectComponent } from './select';
 export { UiSkeletonComponent } from './skeleton';
 export { UiSpinnerComponent } from './spinner';
+export { UiSplitButtonComponent } from './split-button';
 export { UiStackComponent } from './stack';
 export { UiStatComponent } from './stat';
 export { UiSwitchComponent } from './switch';
@@ -178,6 +180,7 @@ export const UI_COMPONENTS = [
   UiSelectComponent,
   UiSkeletonComponent,
   UiSpinnerComponent,
+  UiSplitButtonComponent,
   UiStackComponent,
   UiStatComponent,
   UiSwitchComponent,

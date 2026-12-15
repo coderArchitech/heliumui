@@ -410,6 +410,21 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-split-button (incremental, simple)",
+    "path": "packages/components/dist/split-button/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../menu/define.js",
+      "../menu/menu.js",
+      "../menu/menu.styles.js"
+    ],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-stack (incremental, simple)",
     "path": "packages/components/dist/stack/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
