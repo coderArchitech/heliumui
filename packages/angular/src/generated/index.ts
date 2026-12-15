@@ -5,6 +5,8 @@ import { UiAppShellComponent } from './app-shell';
 import { UiAvatarComponent } from './avatar';
 import { UiAvatarGroupComponent } from './avatar-group';
 import { UiBadgeComponent } from './badge';
+import { UiBreadcrumbItemComponent } from './breadcrumb-item';
+import { UiBreadcrumbsComponent } from './breadcrumbs';
 import { UiButtonComponent } from './button';
 import { UiButtonGroupComponent } from './button-group';
 import { UiCalendarComponent } from './calendar';
@@ -76,6 +78,8 @@ export { UiAppShellComponent } from './app-shell';
 export { UiAvatarComponent } from './avatar';
 export { UiAvatarGroupComponent } from './avatar-group';
 export { UiBadgeComponent } from './badge';
+export { UiBreadcrumbItemComponent } from './breadcrumb-item';
+export { UiBreadcrumbsComponent } from './breadcrumbs';
 export { UiButtonComponent } from './button';
 export { UiButtonGroupComponent } from './button-group';
 export { UiCalendarComponent } from './calendar';
@@ -149,6 +153,8 @@ export const UI_COMPONENTS = [
   UiAvatarComponent,
   UiAvatarGroupComponent,
   UiBadgeComponent,
+  UiBreadcrumbItemComponent,
+  UiBreadcrumbsComponent,
   UiButtonComponent,
   UiButtonGroupComponent,
   UiCalendarComponent,

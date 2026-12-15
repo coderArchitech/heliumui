@@ -473,6 +473,103 @@
           }
         },
         {
+          "name": "ui-breadcrumb-item",
+          "description": "One step of a `ui-breadcrumbs` trail: a link to a page above the current one, or the current\npage itself (the last item, marked with `aria-current=\"page\"`). Items after the first show a\nseparator (`/`) before them.\n\n---\n\n\n### **Slots:**\n - _default_ - The page name.\n\n### **CSS Properties:**\n - **--ui-breadcrumb-item-max-width** - Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<a>`, or a `<span>` when there is no `href`.\n- **icon** - Wrapper around the separator before the item. Hidden on the first item.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "href",
+              "description": "The URL of the page. Without it the item is plain text.",
+              "value": {
+                "type": "string | undefined"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The page name."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "href",
+                "description": "The URL of the page. Without it the item is plain text.",
+                "type": "string | undefined"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiBreadcrumbItem",
+            "module": "@heliumui/ui/breadcrumbs"
+          }
+        },
+        {
+          "name": "ui-breadcrumbs",
+          "description": "The path from the top of a site or application to the current page, as a list of links in a\nnavigation landmark. The last `ui-breadcrumb-item` is the current page (`aria-current=\"page\"`).\nWith `max-items`, a long trail collapses its middle items behind a button after the first\nitem; activating the button shows them all.\n\n---\n\n\n### **Slots:**\n - _default_ - The `ui-breadcrumb-item` elements, from the top level to the current page.\n\n### **CSS Properties:**\n - **--ui-breadcrumbs-gap** - Space between items and separators. Defaults to `--ui-space-gap-sm`. _(default: undefined)_\n\n### **CSS Parts:**\n - **body** - The list of items (`role=\"list\"`) inside the `<nav>`.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Accessible name of the navigation landmark, for example \"Breadcrumb\".",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "max-items",
+              "description": "The most items to show. A longer trail shows the first item, a button for the collapsed\nones and the last `max-items - 1` items. `0` (the default) shows every item.",
+              "value": {
+                "type": "number",
+                "default": "0"
+              }
+            },
+            {
+              "name": "expand-label",
+              "description": "Accessible name of the button that shows collapsed items, for example \"Show all\".\nDefaults to the collapsed items' names, separated by commas.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-breadcrumb-item` elements, from the top level to the current page."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Accessible name of the navigation landmark, for example \"Breadcrumb\".",
+                "type": "string"
+              },
+              {
+                "name": "maxItems",
+                "description": "The most items to show. A longer trail shows the first item, a button for the collapsed\nones and the last `max-items - 1` items. `0` (the default) shows every item.",
+                "type": "number"
+              },
+              {
+                "name": "expandLabel",
+                "description": "Accessible name of the button that shows collapsed items, for example \"Show all\".\nDefaults to the collapsed items' names, separated by commas.",
+                "type": "string"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiBreadcrumbs",
+            "module": "@heliumui/ui/breadcrumbs"
+          }
+        },
+        {
           "name": "ui-button-group",
           "description": "Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key\nfocus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native\nbuttons; the group fires no events.\n\n---\n\n\n### **Slots:**\n - _default_ - The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.\n\n### **CSS Properties:**\n - **--ui-button-group-radius** - Outer corner radius of the group. Defaults to `--ui-radius-control`. _(default: undefined)_\n\n### **CSS Parts:**\n - **body** - The box around the buttons (role `group`, or `toolbar` with `roving`).",
           "doc-url": "",
@@ -1627,7 +1724,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@418: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@418: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@422: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@422: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -7229,6 +7326,14 @@
           "description": "Corner radius. Defaults to `--ui-radius-full`."
         },
         {
+          "name": "--ui-breadcrumb-item-max-width",
+          "description": "Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item."
+        },
+        {
+          "name": "--ui-breadcrumbs-gap",
+          "description": "Space between items and separators. Defaults to `--ui-space-gap-sm`."
+        },
+        {
           "name": "--ui-button-group-radius",
           "description": "Outer corner radius of the group. Defaults to `--ui-radius-control`."
         },
@@ -7865,6 +7970,18 @@
         {
           "name": "part(icon)",
           "description": "Wrapper around the fallback icon."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native `<a>`, or a `<span>` when there is no `href`."
+        },
+        {
+          "name": "part(icon)",
+          "description": "Wrapper around the separator before the item. Hidden on the first item."
+        },
+        {
+          "name": "part(body)",
+          "description": "The list of items (`role=\"list\"`) inside the `<nav>`."
         },
         {
           "name": "part(body)",

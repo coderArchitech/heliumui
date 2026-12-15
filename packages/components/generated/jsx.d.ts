@@ -6,6 +6,8 @@ import type { appShellKeyboard, UiAppShell } from '../dist/app-shell/app-shell.j
 import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
 import type { initialsOf, UiAvatar } from '../dist/avatar/avatar.js';
 import type { UiBadge } from '../dist/badge/badge.js';
+import type { UiBreadcrumbItem } from '../dist/breadcrumbs/breadcrumb-item.js';
+import type { breadcrumbsKeyboard, UiBreadcrumbs } from '../dist/breadcrumbs/breadcrumbs.js';
 import type { buttonGroupKeyboard, UiButtonGroup } from '../dist/button-group/button-group.js';
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
 import type {
@@ -410,6 +412,60 @@ export type UiBadgeSolidJsProps = {
   'prop:dot'?: UiBadge['dot'] | undefined;
   /** What screen readers hear instead of the visual content, for example "3 unread messages". */
   'prop:label'?: UiBadge['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiBreadcrumbItemProps = {
+  /** The URL of the page. Without it the item is plain text. */
+  href?: UiBreadcrumbItem['href'] | undefined;
+};
+
+export type UiBreadcrumbItemSolidJsProps = {
+  /** The URL of the page. Without it the item is plain text. */
+  'prop:href'?: UiBreadcrumbItem['href'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiBreadcrumbsProps = {
+  /** Accessible name of the navigation landmark, for example "Breadcrumb". */
+  label?: UiBreadcrumbs['label'] | undefined;
+  /** The most items to show. A longer trail shows the first item, a button for the collapsed
+ones and the last `max-items - 1` items. `0` (the default) shows every item. */
+  'max-items'?: UiBreadcrumbs['maxItems'] | undefined;
+  /** The most items to show. A longer trail shows the first item, a button for the collapsed
+ones and the last `max-items - 1` items. `0` (the default) shows every item. */
+  maxItems?: UiBreadcrumbs['maxItems'] | undefined;
+  /** Accessible name of the button that shows collapsed items, for example "Show all".
+Defaults to the collapsed items' names, separated by commas. */
+  'expand-label'?: UiBreadcrumbs['expandLabel'] | undefined;
+  /** Accessible name of the button that shows collapsed items, for example "Show all".
+Defaults to the collapsed items' names, separated by commas. */
+  expandLabel?: UiBreadcrumbs['expandLabel'] | undefined;
+};
+
+export type UiBreadcrumbsSolidJsProps = {
+  /** Accessible name of the navigation landmark, for example "Breadcrumb". */
+  'prop:label'?: UiBreadcrumbs['label'] | undefined;
+  /** The most items to show. A longer trail shows the first item, a button for the collapsed
+ones and the last `max-items - 1` items. `0` (the default) shows every item. */
+  'attr:max-items'?: UiBreadcrumbs['maxItems'] | undefined;
+  /** The most items to show. A longer trail shows the first item, a button for the collapsed
+ones and the last `max-items - 1` items. `0` (the default) shows every item. */
+  'prop:maxItems'?: UiBreadcrumbs['maxItems'] | undefined;
+  /** Accessible name of the button that shows collapsed items, for example "Show all".
+Defaults to the collapsed items' names, separated by commas. */
+  'attr:expand-label'?: UiBreadcrumbs['expandLabel'] | undefined;
+  /** Accessible name of the button that shows collapsed items, for example "Show all".
+Defaults to the collapsed items' names, separated by commas. */
+  'prop:expandLabel'?: UiBreadcrumbs['expandLabel'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -3210,6 +3266,80 @@ export type CustomElements = {
    * - `--ui-badge-radius`: Corner radius. Defaults to `--ui-radius-full`. (default: `undefined`)
    */
   'ui-badge': Partial<UiBadgeProps & BaseProps<UiBadge> & BaseEvents>;
+
+  /**
+   * One step of a `ui-breadcrumbs` trail: a link to a page above the current one, or the current
+   * page itself (the last item, marked with `aria-current="page"`). Items after the first show a
+   * separator (`/`) before them.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `href`: The URL of the page. Without it the item is plain text.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The page name.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-breadcrumb-item-max-width`: Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<a>`, or a `<span>` when there is no `href`.
+   * - `icon`: Wrapper around the separator before the item. Hidden on the first item.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `current`: The item is the current page.
+   */
+  'ui-breadcrumb-item': Partial<UiBreadcrumbItemProps & BaseProps<UiBreadcrumbItem> & BaseEvents>;
+
+  /**
+   * The path from the top of a site or application to the current page, as a list of links in a
+   * navigation landmark. The last `ui-breadcrumb-item` is the current page (`aria-current="page"`).
+   * With `max-items`, a long trail collapses its middle items behind a button after the first
+   * item; activating the button shows them all.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the navigation landmark, for example "Breadcrumb".
+   * - `max-items`/`maxItems`: The most items to show. A longer trail shows the first item, a button for the collapsed
+   * ones and the last `max-items - 1` items. `0` (the default) shows every item.
+   * - `expand-label`/`expandLabel`: Accessible name of the button that shows collapsed items, for example "Show all".
+   * Defaults to the collapsed items' names, separated by commas.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-breadcrumb-item` elements, from the top level to the current page.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-breadcrumbs-gap`: Space between items and separators. Defaults to `--ui-space-gap-sm`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The list of items (`role="list"`) inside the `<nav>`.
+   */
+  'ui-breadcrumbs': Partial<UiBreadcrumbsProps & BaseProps<UiBreadcrumbs> & BaseEvents>;
 
   /**
    * Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key
@@ -6502,6 +6632,84 @@ export type CustomElementsSolidJs = {
   'ui-badge': Partial<UiBadgeProps & UiBadgeSolidJsProps & BaseProps<UiBadge> & BaseEvents>;
 
   /**
+   * One step of a `ui-breadcrumbs` trail: a link to a page above the current one, or the current
+   * page itself (the last item, marked with `aria-current="page"`). Items after the first show a
+   * separator (`/`) before them.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `href`: The URL of the page. Without it the item is plain text.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The page name.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-breadcrumb-item-max-width`: Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<a>`, or a `<span>` when there is no `href`.
+   * - `icon`: Wrapper around the separator before the item. Hidden on the first item.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `current`: The item is the current page.
+   */
+  'ui-breadcrumb-item': Partial<
+    UiBreadcrumbItemProps & UiBreadcrumbItemSolidJsProps & BaseProps<UiBreadcrumbItem> & BaseEvents
+  >;
+
+  /**
+   * The path from the top of a site or application to the current page, as a list of links in a
+   * navigation landmark. The last `ui-breadcrumb-item` is the current page (`aria-current="page"`).
+   * With `max-items`, a long trail collapses its middle items behind a button after the first
+   * item; activating the button shows them all.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the navigation landmark, for example "Breadcrumb".
+   * - `max-items`/`maxItems`: The most items to show. A longer trail shows the first item, a button for the collapsed
+   * ones and the last `max-items - 1` items. `0` (the default) shows every item.
+   * - `expand-label`/`expandLabel`: Accessible name of the button that shows collapsed items, for example "Show all".
+   * Defaults to the collapsed items' names, separated by commas.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-breadcrumb-item` elements, from the top level to the current page.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-breadcrumbs-gap`: Space between items and separators. Defaults to `--ui-space-gap-sm`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The list of items (`role="list"`) inside the `<nav>`.
+   */
+  'ui-breadcrumbs': Partial<
+    UiBreadcrumbsProps & UiBreadcrumbsSolidJsProps & BaseProps<UiBreadcrumbs> & BaseEvents
+  >;
+
+  /**
    * Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key
    * focus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native
    * buttons; the group fires no events.
@@ -9627,6 +9835,10 @@ export type CustomCssProperties = {
   '--ui-badge-border-color'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-full`. */
   '--ui-badge-radius'?: string | undefined;
+  /** Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item. */
+  '--ui-breadcrumb-item-max-width'?: string | undefined;
+  /** Space between items and separators. Defaults to `--ui-space-gap-sm`. */
+  '--ui-breadcrumbs-gap'?: string | undefined;
   /** Outer corner radius of the group. Defaults to `--ui-radius-control`. */
   '--ui-button-group-radius'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-control`. */

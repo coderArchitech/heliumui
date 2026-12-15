@@ -1,0 +1,76 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/breadcrumbs/breadcrumbs.stories';
+
+<Meta of={Stories} />
+
+# Breadcrumbs <StatusBadge tag="ui-breadcrumbs" /> <SizeBadge tag="ui-breadcrumbs" />
+
+The path from the top of the application to the current page, as a list of links.
+
+## Overview
+
+Use `ui-breadcrumbs` at the top of a page in a deep hierarchy (customer, account, invoice) so people can see where they are and go back up.
+
+- `import '@heliumui/ui/breadcrumbs'` defines `ui-breadcrumbs` and `ui-breadcrumb-item`.
+- Each `ui-breadcrumb-item` with an `href` is a link; the last item is the current page and is marked with `aria-current="page"` (it may have an `href` too).
+- `label` names the navigation landmark, for example "Breadcrumb".
+- `max-items` collapses the middle items of a long trail behind a "…" button after the first item. Activating it shows every item and moves focus to the first one it revealed. `expand-label` names the button; without it, the button is named by the collapsed pages.
+- Separators (`/`) are drawn by the items. Names longer than `--ui-breadcrumb-item-max-width` (16rem) end with an ellipsis; the trail wraps when it does not fit.
+- There are no events: links navigate natively, and the app's router can handle their clicks.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Short} />
+
+<Canvas of={Stories.Collapsed} />
+
+<Canvas of={Stories.CollapsedDefaultName} />
+
+<Canvas of={Stories.LinkedCurrentPage} />
+
+<Canvas of={Stories.LongNames} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-breadcrumbs" />
+
+Render the items from your route: React `Breadcrumbs` and `BreadcrumbItem`, Angular `ui-breadcrumbs` and `ui-breadcrumb-item`, Vue the raw tags. For client-side routing, handle the `click` on an item and call your router with `preventDefault()`.
+
+## API
+
+<ApiTables tag="ui-breadcrumbs" />
+
+<ApiTables tag="ui-breadcrumb-item" />
+
+## Accessibility
+
+- **Roles:** a `navigation` landmark named by `label`, containing a list (`role="list"`) of items (`role="listitem"`). A missing `label` logs a development warning.
+- **Current page:** the last item has `aria-current="page"`, read as "current page".
+- **Separators** are decorative (`aria-hidden`); screen readers read the list of links.
+- **Collapsed items:** the "…" button is a native button, at least 24 × 24 px, named by `expand-label` or the hidden pages' names.
+- **Keyboard:** <KeyboardTable tag="ui-breadcrumbs" />
+- **Screen readers:** "Breadcrumb, navigation, list, 4 items". The NVDA/VoiceOver pass is pending.
+
+## Do and don't
+
+- **Do** start the trail at the top level and end with the current page.
+- **Do** use the page titles people see, kept short.
+- **Don't** use breadcrumbs for the steps of a process; use `ui-stepper`.
+- **Don't** put other elements than `ui-breadcrumb-item` in the trail.
+
+## Related components
+
+- `ui-link`: a single link in running text.
+- `ui-side-nav`: the application's main navigation.
+- `ui-stepper`: the steps of a process.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-breadcrumbs` (`label`, `max-items`, `expand-label`) and `ui-breadcrumb-item` (`href`), the current-page mark and separators.

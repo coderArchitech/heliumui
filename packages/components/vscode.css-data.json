@@ -93,6 +93,16 @@
       "values": []
     },
     {
+      "name": "--ui-breadcrumb-item-max-width",
+      "description": "Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item.",
+      "values": []
+    },
+    {
+      "name": "--ui-breadcrumbs-gap",
+      "description": "Space between items and separators. Defaults to `--ui-space-gap-sm`.",
+      "values": []
+    },
+    {
       "name": "--ui-button-group-radius",
       "description": "Outer corner radius of the group. Defaults to `--ui-radius-control`.",
       "values": []
@@ -876,6 +886,18 @@
     {
       "name": "::part(icon)",
       "description": "Wrapper around the fallback icon."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<a>`, or a `<span>` when there is no `href`."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the separator before the item. Hidden on the first item."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The list of items (`role=\"list\"`) inside the `<nav>`."
     },
     {
       "name": "::part(body)",

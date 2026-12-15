@@ -6,6 +6,8 @@ import type { UiAppShell as UiAppShellElement } from '@heliumui/ui/app-shell';
 import type { UiAvatar as UiAvatarElement } from '@heliumui/ui/avatar';
 import type { UiAvatarGroup as UiAvatarGroupElement } from '@heliumui/ui/avatar-group';
 import type { UiBadge as UiBadgeElement } from '@heliumui/ui/badge';
+import type { UiBreadcrumbItem as UiBreadcrumbItemElement } from '@heliumui/ui/breadcrumbs';
+import type { UiBreadcrumbs as UiBreadcrumbsElement } from '@heliumui/ui/breadcrumbs';
 import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
 import type { UiButtonGroup as UiButtonGroupElement } from '@heliumui/ui/button-group';
 import type { UiCalendar as UiCalendarElement, CalendarChangeDetail } from '@heliumui/ui/calendar';
@@ -170,6 +172,10 @@ declare module 'vue' {
       'variant' | 'size' | 'count' | 'max' | 'dot' | 'label',
       {}
     >;
+    /** One step of a `ui-breadcrumbs` trail: a link to a page above the current one, or the current page itself (the last item, marked with `aria-current="page"`). Items after the first show a separator (`/`) before them. */
+    'ui-breadcrumb-item': UiElementType<UiBreadcrumbItemElement, 'href', {}>;
+    /** The path from the top of a site or application to the current page, as a list of links in a navigation landmark. The last `ui-breadcrumb-item` is the current page (`aria-current="page"`). With `max-items`, a long trail collapses its middle items behind a button after the first item; activating the button shows them all. */
+    'ui-breadcrumbs': UiElementType<UiBreadcrumbsElement, 'label' | 'maxItems' | 'expandLabel', {}>;
     /** Triggers an action, submits or resets a form, or navigates when `href` is set. */
     'ui-button': UiElementType<
       UiButtonElement,

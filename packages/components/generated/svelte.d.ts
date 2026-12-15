@@ -7,6 +7,8 @@ import type { UiAppShell } from '../dist/app-shell/app-shell.js';
 import type { UiAvatar } from '../dist/avatar/avatar.js';
 import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
 import type { UiBadge } from '../dist/badge/badge.js';
+import type { UiBreadcrumbItem } from '../dist/breadcrumbs/breadcrumb-item.js';
+import type { UiBreadcrumbs } from '../dist/breadcrumbs/breadcrumbs.js';
 import type { UiButton } from '../dist/button/button.js';
 import type { UiButtonGroup } from '../dist/button-group/button-group.js';
 import type { UiCalendar } from '../dist/calendar/calendar.js';
@@ -129,6 +131,20 @@ declare module 'svelte/elements' {
       dot?: UiBadge['dot'] | null;
       /** What screen readers hear instead of the visual content, for example "3 unread messages". */
       label?: UiBadge['label'] | null;
+    };
+    'ui-breadcrumb-item': HTMLAttributes<UiBreadcrumbItem> & {
+      /** The URL of the page. Without it the item is plain text. */
+      href?: UiBreadcrumbItem['href'] | null;
+    };
+    'ui-breadcrumbs': HTMLAttributes<UiBreadcrumbs> & {
+      /** Accessible name of the navigation landmark, for example "Breadcrumb". */
+      label?: UiBreadcrumbs['label'] | null;
+      /** The most items to show. A longer trail shows the first item, a button for the collapsed
+      ones and the last `max-items - 1` items. `0` (the default) shows every item. */
+      'max-items'?: UiBreadcrumbs['maxItems'] | null;
+      /** Accessible name of the button that shows collapsed items, for example "Show all".
+      Defaults to the collapsed items' names, separated by commas. */
+      'expand-label'?: UiBreadcrumbs['expandLabel'] | null;
     };
     'ui-button': HTMLAttributes<UiButton> & {
       /** Visual weight. Use one `primary` button per view. */

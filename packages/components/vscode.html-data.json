@@ -216,6 +216,40 @@
       "references": []
     },
     {
+      "name": "ui-breadcrumb-item",
+      "description": "One step of a `ui-breadcrumbs` trail: a link to a page above the current one, or the current\npage itself (the last item, marked with `aria-current=\"page\"`). Items after the first show a\nseparator (`/`) before them.\n---\n\n\n### **Slots:**\n - _default_ - The page name.\n\n### **CSS Properties:**\n - **--ui-breadcrumb-item-max-width** - Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<a>`, or a `<span>` when there is no `href`.\n- **icon** - Wrapper around the separator before the item. Hidden on the first item.",
+      "attributes": [
+        {
+          "name": "href",
+          "description": "The URL of the page. Without it the item is plain text.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-breadcrumbs",
+      "description": "The path from the top of a site or application to the current page, as a list of links in a\nnavigation landmark. The last `ui-breadcrumb-item` is the current page (`aria-current=\"page\"`).\nWith `max-items`, a long trail collapses its middle items behind a button after the first\nitem; activating the button shows them all.\n---\n\n\n### **Slots:**\n - _default_ - The `ui-breadcrumb-item` elements, from the top level to the current page.\n\n### **CSS Properties:**\n - **--ui-breadcrumbs-gap** - Space between items and separators. Defaults to `--ui-space-gap-sm`. _(default: undefined)_\n\n### **CSS Parts:**\n - **body** - The list of items (`role=\"list\"`) inside the `<nav>`.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Accessible name of the navigation landmark, for example \"Breadcrumb\".",
+          "values": []
+        },
+        {
+          "name": "max-items",
+          "description": "The most items to show. A longer trail shows the first item, a button for the collapsed\nones and the last `max-items - 1` items. `0` (the default) shows every item.",
+          "values": []
+        },
+        {
+          "name": "expand-label",
+          "description": "Accessible name of the button that shows collapsed items, for example \"Show all\".\nDefaults to the collapsed items' names, separated by commas.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-button-group",
       "description": "Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key\nfocus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native\nbuttons; the group fires no events.\n---\n\n\n### **Slots:**\n - _default_ - The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.\n\n### **CSS Properties:**\n - **--ui-button-group-radius** - Outer corner radius of the group. Defaults to `--ui-radius-control`. _(default: undefined)_\n\n### **CSS Parts:**\n - **body** - The box around the buttons (role `group`, or `toolbar` with `roving`).",
       "attributes": [
