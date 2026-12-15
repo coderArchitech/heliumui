@@ -35,3 +35,6 @@ apps/docs/size-report.json
 
 # Vercel CLI project link and prebuilt output
 .vercel/
+
+# Vitest browser-mode failure screenshots
+__screenshots__/
