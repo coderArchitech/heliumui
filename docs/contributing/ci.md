@@ -25,7 +25,7 @@ Skipped jobs count as passing (the `features` outputs of `verify` switch `storie
 - `verify` runs `build codegen` across all packages (not `--affected`) because `codegen:check` compares every package and needs built types; with remote cache this is mostly cache hits.
 - Build/codegen and lint run in separate Turborepo invocations: `codegen` rewrites `packages/components/package.json`, and a concurrent `pnpm run` in another package can read it half-written ("Unexpected end of JSON input").
 - **e2e runs every project on each PR** (8 projects in 4 jobs). TDD §23 runs a subset on PRs and the full matrix nightly; split it when `nightly.yml` exists. The Angular jobs use Angular 21 only (TDD: current and previous major; [adapters.md](adapters.md#angular-heliumuiangular)).
-- The workflows have not been through `actionlint` (not available in the authoring container). Run it, or watch the first PR run, when this lands.
+- The workflows pass `actionlint` 1.7.7 (run in the release-infrastructure wave without `shellcheck`, so the `run:` scripts were not shell-linted).
 
 ### Pinning
 
