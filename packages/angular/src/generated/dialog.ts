@@ -6,7 +6,7 @@ import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/
 import { proxyInputs } from '../proxy';
 import type { ProxyInputs } from '../proxy';
 
-const inputs = ['open', 'label', 'size', 'lightDismiss', 'alert'];
+const inputs = ['size', 'alert', 'open', 'label', 'lightDismiss'];
 
 /** A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which makes the rest of the page inert and locks page scrolling while it is open. Escape, the close button and (with `light-dismiss`) a click on the backdrop close it with a cancelable `ui-close`. Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`, else the first focusable element in the content, else the dialog, and returns where it was when the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made dialogs and return a promise. Proxy for `<ui-dialog>`: inputs set the element's properties. */
 @Directive({
@@ -35,7 +35,7 @@ export class UiDialogComponent {
 /** Inputs: each sets the element property of the same name. Boolean and number inputs also take attribute strings. */
 export interface UiDialogComponent extends ProxyInputs<
   UiDialogElement,
-  'label' | 'size',
-  'open' | 'lightDismiss' | 'alert',
+  'size' | 'label',
+  'alert' | 'open' | 'lightDismiss',
   never
 > {}

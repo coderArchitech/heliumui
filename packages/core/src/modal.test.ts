@@ -44,13 +44,31 @@ describe('modal stack', () => {
     modalOpened(a);
     modalOpened(b);
     expect(root.overflow).toBe('hidden');
-    expect(root.scrollbarGutter).toBe('stable');
     modalClosed(a);
     expect(root.overflow).toBe('hidden'); // b is still open
     modalClosed(b);
     expect(root.overflow).toBe('clip');
     expect(root.scrollbarGutter).toBe('');
     root.overflow = '';
+  });
+
+  test('reserves the scrollbar gutter only when the page had a scrollbar', () => {
+    const root = document.documentElement.style;
+    const a = host();
+    modalOpened(a);
+    // A page that fits has no scrollbar: reserving a gutter would shift it.
+    expect(root.scrollbarGutter).toBe('');
+    modalClosed(a);
+
+    const tall = host();
+    tall.style.blockSize = '300vh';
+    // Overlay scrollbars (no width) need no gutter either.
+    const scrollbar = innerWidth > document.documentElement.clientWidth;
+    modalOpened(a);
+    expect(root.overflow).toBe('hidden');
+    expect(root.scrollbarGutter).toBe(scrollbar ? 'stable' : '');
+    modalClosed(a);
+    expect(root.scrollbarGutter).toBe('');
   });
 
   test('placeInModal moves an element into the top modal live slot and back', () => {

@@ -49,9 +49,12 @@ function changed() {
   const root = document.documentElement.style;
   if (modals.length && !saved) {
     saved = [root.overflow, root.scrollbarGutter];
-    // `scrollbar-gutter` keeps the page from shifting when the scrollbar goes away.
+    // `scrollbar-gutter` keeps the page from shifting when its scrollbar goes away. Only
+    // reserve it when there was a scrollbar: otherwise the gutter itself shifts the page and
+    // leaves a gap beside edge-pinned panels such as the drawer.
+    const scrollbar = innerWidth > document.documentElement.clientWidth;
     root.overflow = 'hidden';
-    root.scrollbarGutter = 'stable';
+    if (scrollbar) root.scrollbarGutter = 'stable';
   } else if (!modals.length && saved) {
     [root.overflow, root.scrollbarGutter] = saved;
     saved = undefined;

@@ -55,6 +55,17 @@ dialog.addEventListener('ui-close', (event) => {
 });
 $('[data-action="edit-profile"]').addEventListener('click', () => setDialog(true));
 $('[data-action="save"]').addEventListener('click', () => setDialog(false));
+const drawer = $('ui-drawer');
+const setDrawer = (open) => {
+  drawer.open = open;
+  out('drawer-open').textContent = String(open);
+};
+drawer.addEventListener('ui-close', (event) => {
+  out('drawer-open').textContent = 'false';
+  log(`drawer-close:${event.detail.source}`);
+});
+$('[data-action="order-details"]').addEventListener('click', () => setDrawer(true));
+$('[data-action="done"]').addEventListener('click', () => setDrawer(false));
 $('[data-action="delete-project"]').addEventListener('click', async () => {
   const ok = await confirm({
     label: 'Delete project?',

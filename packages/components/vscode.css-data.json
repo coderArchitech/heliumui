@@ -93,6 +93,16 @@
       "values": []
     },
     {
+      "name": "--ui-breadcrumb-item-max-width",
+      "description": "Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item.",
+      "values": []
+    },
+    {
+      "name": "--ui-breadcrumbs-gap",
+      "description": "Space between items and separators. Defaults to `--ui-space-gap-sm`.",
+      "values": []
+    },
+    {
       "name": "--ui-button-group-radius",
       "description": "Outer corner radius of the group. Defaults to `--ui-radius-control`.",
       "values": []
@@ -368,6 +378,21 @@
       "values": []
     },
     {
+      "name": "--ui-drawer-size",
+      "description": "Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport.",
+      "values": []
+    },
+    {
+      "name": "--ui-drawer-padding",
+      "description": "Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-drawer-bg",
+      "description": "Background. Defaults to `--ui-color-surface-overlay`.",
+      "values": []
+    },
+    {
       "name": "--ui-empty-state-icon-size",
       "description": "Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`).",
       "values": []
@@ -618,6 +643,11 @@
       "values": []
     },
     {
+      "name": "--ui-side-nav-indent",
+      "description": "Indent of each nested level. Defaults to the icon size plus the gap, so nested names line up with their group's name.",
+      "values": []
+    },
+    {
       "name": "--ui-skeleton-color",
       "description": "Colour of the placeholder. Defaults to `--ui-color-border-subtle`.",
       "values": []
@@ -863,6 +893,18 @@
       "description": "Wrapper around the fallback icon."
     },
     {
+      "name": "::part(control)",
+      "description": "The native `<a>`, or a `<span>` when there is no `href`."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the separator before the item. Hidden on the first item."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The list of items (`role=\"list\"`) inside the `<nav>`."
+    },
+    {
       "name": "::part(body)",
       "description": "The box around the buttons (role `group`, or `toolbar` with `roving`)."
     },
@@ -1105,6 +1147,30 @@
     {
       "name": "::part(label)",
       "description": "Wrapper around the label. Hidden without a label."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The drawer: a native `<dialog>`, or a `popover=\"manual\"` element with `role=\"dialog\"` when `non-modal`."
+    },
+    {
+      "name": "::part(header)",
+      "description": "Wrapper around the title and the close button."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The title (a heading that names the drawer)."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The close `<button>`."
+    },
+    {
+      "name": "::part(body)",
+      "description": "Wrapper around the content; it scrolls when the content is tall."
+    },
+    {
+      "name": "::part(footer)",
+      "description": "Wrapper around the footer. Not rendered when the footer slot is empty."
     },
     {
       "name": "::part(icon)",
@@ -1400,6 +1466,42 @@
     },
     {
       "name": "::part(control)",
+      "description": "The `<button>` that shows and hides the items."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the icon slot."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the group name."
+    },
+    {
+      "name": "::part(suffix)",
+      "description": "The chevron, which turns when the group is expanded."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The list of the group's items (`role=\"list\"`). Hidden while the group is not expanded."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<a>`, or a `<span>` when there is no `href`."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the icon slot."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the page name."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The list of top-level items (`role=\"list\"`), inside the `<nav>` when there is a `label`."
+    },
+    {
+      "name": "::part(control)",
       "description": "The main native `<button>`."
     },
     {
@@ -1437,6 +1539,30 @@
     {
       "name": "::part(hint)",
       "description": "Wrapper around the hint. Hidden when empty."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<button>` that goes to the step."
+    },
+    {
+      "name": "::part(indicator)",
+      "description": "The circle with the number, check mark or exclamation mark."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the name."
+    },
+    {
+      "name": "::part(description)",
+      "description": "Wrapper around the description."
+    },
+    {
+      "name": "::part(connector)",
+      "description": "The line to the next step. Hidden on the last step."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The list of steps (`role=\"list\"`)."
     },
     {
       "name": "::part(control)",

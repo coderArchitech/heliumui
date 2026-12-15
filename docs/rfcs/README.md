@@ -70,3 +70,7 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0048](0048-ui-split-button.md) | `ui-split-button`, `MenuBase` | accepted |
 | [RFC-0049](0049-ui-grid.md) | `ui-grid` | accepted |
 | [RFC-0050](0050-ui-app-shell.md) | `ui-app-shell` | accepted |
+| [RFC-0051](0051-ui-drawer.md) | `ui-drawer`, `DialogBase` | accepted |
+| [RFC-0052](0052-ui-breadcrumbs.md) | `ui-breadcrumbs`, `ui-breadcrumb-item` | accepted |
+| [RFC-0053](0053-ui-side-nav.md) | `ui-side-nav`, `ui-side-nav-group`, `ui-side-nav-item` | accepted |
+| [RFC-0054](0054-ui-stepper.md) | `ui-stepper`, `ui-step` | accepted |

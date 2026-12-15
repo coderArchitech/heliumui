@@ -770,7 +770,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@252: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@252: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@252: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@260: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@260: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@260: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             }
           ],
@@ -1304,6 +1304,347 @@
           "declaration": {
             "name": "UiBadge",
             "module": "src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/breadcrumbs/breadcrumb-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One step of a `ui-breadcrumbs` trail: a link to a page above the current one, or the current\npage itself (the last item, marked with `aria-current=\"page\"`). Items after the first show a\nseparator (`/`) before them.",
+          "name": "UiBreadcrumbItem",
+          "cssProperties": [
+            {
+              "description": "Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item.",
+              "name": "--ui-breadcrumb-item-max-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native `<a>`, or a `<span>` when there is no `href`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the separator before the item. Hidden on the first item.",
+              "name": "icon"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The page name.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The URL of the page. Without it the item is plain text.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#state",
+              "privacy": "private",
+              "type": {
+                "text": "BreadcrumbItemState"
+              },
+              "default": "{ current: false }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The URL of the page. Without it the item is plain text.",
+              "fieldName": "href"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The item is the current page.",
+              "name": "current"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-breadcrumb-item",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: inline-flex"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiBreadcrumbItem",
+          "declaration": {
+            "name": "UiBreadcrumbItem",
+            "module": "src/breadcrumbs/breadcrumb-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/breadcrumbs/breadcrumbs.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "breadcrumbsKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'Move to the next link, or the button that shows collapsed items' }, { keys: ['Enter'], action: 'Follow the focused link' }, { keys: ['Enter', ' '], action: 'On the collapsed-items button: show every item and focus the first one it revealed', }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support ([APG breadcrumb](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/)):\nthe links and the button that shows collapsed items are ordinary tab stops."
+        },
+        {
+          "kind": "class",
+          "description": "The path from the top of a site or application to the current page, as a list of links in a\nnavigation landmark. The last `ui-breadcrumb-item` is the current page (`aria-current=\"page\"`).\nWith `max-items`, a long trail collapses its middle items behind a button after the first\nitem; activating the button shows them all.",
+          "name": "UiBreadcrumbs",
+          "cssProperties": [
+            {
+              "description": "Space between items and separators. Defaults to `--ui-space-gap-sm`.",
+              "name": "--ui-breadcrumbs-gap"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The list of items (`role=\"list\"`) inside the `<nav>`.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-breadcrumb-item` elements, from the top level to the current page.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark, for example \"Breadcrumb\".",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maxItems",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The most items to show. A longer trail shows the first item, a button for the collapsed\nones and the last `max-items - 1` items. `0` (the default) shows every item.",
+              "attribute": "max-items",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "expandLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the button that shows collapsed items, for example \"Show all\".\nDefaults to the collapsed items' names, separated by commas.",
+              "attribute": "expand-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#expanded",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The user showed the collapsed items."
+            },
+            {
+              "kind": "field",
+              "name": "#collapsed",
+              "privacy": "private",
+              "default": "new Set<UiBreadcrumbItem>()",
+              "description": "Items this element hid."
+            },
+            {
+              "kind": "field",
+              "name": "#items",
+              "privacy": "private",
+              "type": {
+                "text": "UiBreadcrumbItem[]"
+              },
+              "description": "The items, without those the app hid itself.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "description": "Marks the current item and collapses the middle ones."
+            },
+            {
+              "kind": "method",
+              "name": "#expand",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "first",
+                  "type": {
+                    "text": "UiBreadcrumbItem"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark, for example \"Breadcrumb\".",
+              "fieldName": "label"
+            },
+            {
+              "name": "max-items",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The most items to show. A longer trail shows the first item, a button for the collapsed\nones and the last `max-items - 1` items. `0` (the default) shows every item.",
+              "fieldName": "maxItems"
+            },
+            {
+              "name": "expand-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the button that shows collapsed items, for example \"Show all\".\nDefaults to the collapsed items' names, separated by commas.",
+              "fieldName": "expandLabel"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-breadcrumbs",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: block",
+          "keyboardMap": {
+            "name": "breadcrumbsKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "Move to the next link, or the button that shows collapsed items"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "Follow the focused link"
+              },
+              {
+                "keys": ["Enter", " "],
+                "action": "On the collapsed-items button: show every item and focus the first one it revealed"
+              }
+            ],
+            "module": "src/breadcrumbs/breadcrumbs.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "breadcrumbsKeyboard",
+          "declaration": {
+            "name": "breadcrumbsKeyboard",
+            "module": "src/breadcrumbs/breadcrumbs.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiBreadcrumbs",
+          "declaration": {
+            "name": "UiBreadcrumbs",
+            "module": "src/breadcrumbs/breadcrumbs.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/breadcrumbs/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/breadcrumbs/breadcrumb-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/breadcrumbs/breadcrumbs.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-breadcrumbs",
+          "declaration": {
+            "name": "UiBreadcrumbs",
+            "module": "src/breadcrumbs/breadcrumbs.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-breadcrumb-item",
+          "declaration": {
+            "name": "UiBreadcrumbItem",
+            "module": "src/breadcrumbs/breadcrumb-item.ts"
           }
         }
       ]
@@ -2010,7 +2351,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1017: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1062: string } } & HTMLElement"
               }
             },
             {
@@ -4310,7 +4651,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@427: {  }, __@dispose@1289: {  } } | undefined"
               }
             },
             {
@@ -5682,7 +6023,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@427: {  }, __@dispose@1289: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -6914,7 +7255,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@427: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@427: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -7167,7 +7508,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@427: {  }, __@dispose@1289: {  } } | undefined"
               }
             },
             {
@@ -7262,7 +7603,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@252: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@252: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@252: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@260: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@260: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@260: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -12342,6 +12683,237 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/dialog/dialog-base.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Behaviour shared by `ui-dialog` and `ui-drawer` (TDD §11): the `open` state through\n`OverlayController`, a cancelable `ui-close` from Escape, the close button and (with\n`light-dismiss`) the backdrop, focus in on open and back on close, the modal stack (scroll\nlock, the `live` slot) for modal panels, and the title, close button, body and footer.\nSubclasses render the panel (`part=\"panel\"`: a `<dialog>`, or a `popover=\"manual\"` element\nwhen `modal` is `false`) with `renderContent()`. Not an element of its own.",
+          "name": "DialogBase",
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lightDismiss",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "attribute": "light-dismiss",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "slots",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'footer'])"
+            },
+            {
+              "kind": "field",
+              "name": "overlay",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new OverlayController(this, { panel: () => this.panel, lightDismiss: () => this.lightDismiss, internals: this.internals, })"
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#shown",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The open state the last update saw."
+            },
+            {
+              "kind": "field",
+              "name": "#modal",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether this element is on the modal stack."
+            },
+            {
+              "kind": "field",
+              "name": "modal",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the panel is modal (a `<dialog>` opened with `showModal()`).",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the panel has a close button.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panel",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "protected",
+              "description": "The panel in the shadow root.",
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the panel. Fires no event."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the panel. Fires no event."
+            },
+            {
+              "kind": "method",
+              "name": "#syncOpen",
+              "privacy": "private",
+              "description": "On open: the modal stack (scroll lock, toast region) and focus; on close: off the stack."
+            },
+            {
+              "kind": "method",
+              "name": "#focusFirst",
+              "privacy": "private",
+              "description": "Focus goes to `[autofocus]`, else the first focusable element in the content, else the panel."
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether there is a title.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "fallbackName",
+              "privacy": "protected",
+              "description": "`aria-label` for the panel when there is no title: the host's own `aria-label`.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "protected",
+              "description": "The header (title, close button), body, footer and, for modal panels, the `live` slot."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "fieldName": "open"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "light-dismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "fieldName": "lightDismiss"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "DialogBase",
+          "declaration": {
+            "name": "DialogBase",
+            "module": "src/dialog/dialog-base.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/dialog/dialog.ts",
       "declarations": [
         {
@@ -12419,30 +12991,6 @@
           "members": [
             {
               "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
-              "attribute": "label",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "size",
               "privacy": "public",
               "type": {
@@ -12458,18 +13006,6 @@
             },
             {
               "kind": "field",
-              "name": "lightDismiss",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
-              "attribute": "light-dismiss",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "alert",
               "privacy": "public",
               "type": {
@@ -12482,23 +13018,97 @@
             },
             {
               "kind": "field",
-              "name": "#internals",
-              "privacy": "private",
-              "readonly": true
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the panel has a close button.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "field",
-              "name": "#slots",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new HasSlotController(this, ['label', 'footer'])"
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "attribute": "open",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "field",
-              "name": "#overlay",
-              "privacy": "private",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "lightDismiss",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "attribute": "light-dismiss",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
               "readonly": true,
-              "default": "new OverlayController(this, { panel: () => this.#dialog, lightDismiss: () => this.lightDismiss, internals: this.#internals, })"
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slots",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'footer'])",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "overlay",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new OverlayController(this, { panel: () => this.panel, lightDismiss: () => this.lightDismiss, internals: this.internals, })",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "field",
@@ -12509,6 +13119,24 @@
               },
               "parsedType": {
                 "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#shown",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The open state the last update saw.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
               }
             },
             {
@@ -12519,18 +13147,41 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Whether this dialog is on the modal stack."
+              "description": "Whether this element is on the modal stack.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "field",
-              "name": "#dialog",
-              "privacy": "private",
+              "name": "modal",
               "type": {
-                "text": "HTMLDialogElement | null"
+                "text": "boolean"
               },
+              "privacy": "protected",
+              "description": "Whether the panel is modal (a `<dialog>` opened with `showModal()`).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "panel",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "protected",
+              "description": "The panel in the shadow root.",
               "readonly": true,
               "parsedType": {
-                "text": "null | HTMLDialogElement"
+                "text": "null | HTMLElement"
+              },
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
               }
             },
             {
@@ -12541,7 +13192,11 @@
                   "text": "void"
                 }
               },
-              "description": "Opens the dialog. Fires no event."
+              "description": "Opens the panel. Fires no event.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "method",
@@ -12551,19 +13206,66 @@
                   "text": "void"
                 }
               },
-              "description": "Closes the dialog. Fires no event."
+              "description": "Closes the panel. Fires no event.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "method",
-              "name": "#syncModal",
+              "name": "#syncOpen",
               "privacy": "private",
-              "description": "Puts this dialog on the modal stack (scroll lock, toast region) while it is open."
+              "description": "On open: the modal stack (scroll lock, toast region) and focus; on close: off the stack.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "method",
               "name": "#focusFirst",
               "privacy": "private",
-              "description": "Focus goes to `[autofocus]`, else the first focusable element in the content, else the dialog."
+              "description": "Focus goes to `[autofocus]`, else the first focusable element in the content, else the panel.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether there is a title.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fallbackName",
+              "privacy": "protected",
+              "description": "`aria-label` for the panel when there is no title: the host's own `aria-label`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "protected",
+              "description": "The header (title, close button), body, footer and, for modal panels, the `live` slot.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             }
           ],
           "events": [
@@ -12577,24 +13279,6 @@
           ],
           "attributes": [
             {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
-              "fieldName": "open"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
-              "fieldName": "label"
-            },
-            {
               "name": "size",
               "type": {
                 "text": "DialogSize"
@@ -12607,15 +13291,6 @@
               }
             },
             {
-              "name": "light-dismiss",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
-              "fieldName": "lightDismiss"
-            },
-            {
               "name": "alert",
               "type": {
                 "text": "boolean"
@@ -12623,6 +13298,45 @@
               "default": "false",
               "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
               "fieldName": "alert"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "fieldName": "open",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "name": "light-dismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "fieldName": "lightDismiss",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             }
           ],
           "cssStates": [
@@ -12632,8 +13346,8 @@
             }
           ],
           "superclass": {
-            "name": "UiElement",
-            "package": "@heliumui/core"
+            "name": "DialogBase",
+            "module": "src/dialog/dialog-base.ts"
           },
           "tagName": "ui-dialog",
           "customElement": true,
@@ -12879,6 +13593,512 @@
           "declaration": {
             "name": "UiDivider",
             "module": "src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/drawer/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/drawer/drawer.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-drawer",
+          "declaration": {
+            "name": "UiDrawer",
+            "module": "src/drawer/drawer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/drawer/drawer.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "drawerKeyboard",
+          "default": "[ { keys: ['Escape'], action: 'Close the drawer (cancelable) and return focus to where it was' }, { keys: ['Tab'], action: 'Move focus to the next control in the drawer (in a non-modal drawer, on to the page after the last one)', }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support ([APG dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)).\nA modal drawer keeps Tab inside (the browser's modal `<dialog>` makes the rest of the page\ninert); a `non-modal` drawer lets Tab move on to the page."
+        },
+        {
+          "kind": "class",
+          "description": "A panel that slides in from an edge of the viewport (start, end or bottom) with a title,\ncontent and actions: navigation, filters, details of a selected row. Modal by default: a\nnative `<dialog>` in the top layer that makes the rest of the page inert and locks page\nscrolling. With `non-modal`, it is a `popover=\"manual\"` panel in the top layer and the page\nstays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the\nbackdrop close it with a cancelable `ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the drawer, and returns where it was\nwhen the drawer closes with focus inside it.",
+          "name": "UiDrawer",
+          "cssProperties": [
+            {
+              "description": "Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport.",
+              "name": "--ui-drawer-size"
+            },
+            {
+              "description": "Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`.",
+              "name": "--ui-drawer-padding"
+            },
+            {
+              "description": "Background. Defaults to `--ui-color-surface-overlay`.",
+              "name": "--ui-drawer-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The drawer: a native `<dialog>`, or a `popover=\"manual\"` element with `role=\"dialog\"` when `non-modal`.",
+              "name": "panel"
+            },
+            {
+              "description": "Wrapper around the title and the close button.",
+              "name": "header"
+            },
+            {
+              "description": "The title (a heading that names the drawer).",
+              "name": "label"
+            },
+            {
+              "description": "The close `<button>`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the content; it scrolls when the content is tall.",
+              "name": "body"
+            },
+            {
+              "description": "Wrapper around the footer. Not rendered when the footer slot is empty.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The content.",
+              "name": ""
+            },
+            {
+              "description": "The title, when it needs markup. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Actions, such as Cancel and Apply buttons, at the bottom.",
+              "name": "footer"
+            },
+            {
+              "description": "Reserved: the toast region and the `announce()` live regions move here while a modal drawer is open, because the page outside it is inert. Do not put content here.",
+              "name": "live"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "DrawerPlacement"
+              },
+              "default": "'end'",
+              "description": "The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text.",
+              "attribute": "placement",
+              "reflects": true,
+              "parsedType": {
+                "text": "'start' | 'end' | 'bottom'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "nonModal",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,\nTab moves on to the page). Escape still closes it. A change while open applies the next time it opens.",
+              "attribute": "non-modal",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#modal",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Whether the panel is modal; follows `nonModal` only while closed.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "modal",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the panel is modal (a `<dialog>` opened with `showModal()`).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "attribute": "open",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "lightDismiss",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "attribute": "light-dismiss",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slots",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'footer'])",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "overlay",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new OverlayController(this, { panel: () => this.panel, lightDismiss: () => this.lightDismiss, internals: this.internals, })",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#shown",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The open state the last update saw.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the panel has a close button.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "panel",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "protected",
+              "description": "The panel in the shadow root.",
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              },
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the panel. Fires no event.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the panel. Fires no event.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncOpen",
+              "privacy": "private",
+              "description": "On open: the modal stack (scroll lock, toast region) and focus; on close: off the stack.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#focusFirst",
+              "privacy": "private",
+              "description": "Focus goes to `[autofocus]`, else the first focusable element in the content, else the panel.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether there is a title.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fallbackName",
+              "privacy": "protected",
+              "description": "`aria-label` for the panel when there is no title: the host's own `aria-label`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "protected",
+              "description": "The header (title, close button), body, footer and, for modal panels, the `live` slot.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<OverlayCloseDetail>"
+              },
+              "description": "The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "placement",
+              "type": {
+                "text": "DrawerPlacement"
+              },
+              "default": "'end'",
+              "description": "The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text.",
+              "fieldName": "placement",
+              "parsedType": {
+                "text": "'start' | 'end' | 'bottom'"
+              }
+            },
+            {
+              "name": "non-modal",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,\nTab moves on to the page). Escape still closes it. A change while open applies the next time it opens.",
+              "fieldName": "nonModal"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "fieldName": "open",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "name": "light-dismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "fieldName": "lightDismiss",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The drawer is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "DialogBase",
+            "module": "src/dialog/dialog-base.ts"
+          },
+          "tagName": "ui-drawer",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: none",
+          "keyboardMap": {
+            "name": "drawerKeyboard",
+            "entries": [
+              {
+                "keys": ["Escape"],
+                "action": "Close the drawer (cancelable) and return focus to where it was"
+              },
+              {
+                "keys": ["Tab"],
+                "action": "Move focus to the next control in the drawer (in a non-modal drawer, on to the page after the last one)"
+              }
+            ],
+            "module": "src/drawer/drawer.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "OverlayCloseDetail",
+          "declaration": {
+            "name": "OverlayCloseDetail",
+            "package": "@heliumui/core/overlay"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "drawerKeyboard",
+          "declaration": {
+            "name": "drawerKeyboard",
+            "module": "src/drawer/drawer.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiDrawer",
+          "declaration": {
+            "name": "UiDrawer",
+            "module": "src/drawer/drawer.ts"
           }
         }
       ]
@@ -18027,7 +19247,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@427: {  }, __@dispose@1289: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -24171,6 +25391,620 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/side-nav/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/side-nav/side-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/side-nav/side-nav-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/side-nav/side-nav-item.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-side-nav",
+          "declaration": {
+            "name": "UiSideNav",
+            "module": "src/side-nav/side-nav.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-side-nav-group",
+          "declaration": {
+            "name": "UiSideNavGroup",
+            "module": "src/side-nav/side-nav-group.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-side-nav-item",
+          "declaration": {
+            "name": "UiSideNavItem",
+            "module": "src/side-nav/side-nav-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/side-nav/side-nav-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A section of a `ui-side-nav` that shows and hides its own items (`ui-side-nav-item`, or\nnested groups) behind a button, as a disclosure.",
+          "name": "UiSideNavGroup",
+          "cssParts": [
+            {
+              "description": "The `<button>` that shows and hides the items.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the icon slot.",
+              "name": "icon"
+            },
+            {
+              "description": "Wrapper around the group name.",
+              "name": "label"
+            },
+            {
+              "description": "The chevron, which turns when the group is expanded.",
+              "name": "suffix"
+            },
+            {
+              "description": "The list of the group's items (`role=\"list\"`). Hidden while the group is not expanded.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The group's `ui-side-nav-item` and `ui-side-nav-group` elements.",
+              "name": ""
+            },
+            {
+              "description": "The group name, when it needs markup. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "An icon before the name; the only thing shown when the navigation is collapsed.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The group name. Every group needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the group's items are shown. Set it on the group that holds the current page.",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#icon",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['icon'])",
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderLabel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "description": "The icon slot and the label; the label is visually hidden in the rail layout.",
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_rail",
+              "privacy": "public",
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user expanded the group. Cancelable. Not fired when `expanded` is set from code.",
+              "name": "ui-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user collapsed the group. Cancelable. Not fired when `expanded` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The group name. Every group needs one, from this attribute or the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the group's items are shown. Set it on the group that holds the current page.",
+              "fieldName": "expanded"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The navigation is collapsed to icons.",
+              "name": "rail"
+            }
+          ],
+          "superclass": {
+            "name": "SideNavEntry",
+            "module": "src/side-nav/side-nav-item.ts"
+          },
+          "tagName": "ui-side-nav-group",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiSideNavGroup",
+          "declaration": {
+            "name": "UiSideNavGroup",
+            "module": "src/side-nav/side-nav-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/side-nav/side-nav-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Behaviour shared by `ui-side-nav-item` and `ui-side-nav-group`: the `listitem` role, and the\nicon-only (rail) layout that `ui-side-nav` turns on with `collapsed`. Not an element of its own.",
+          "name": "SideNavEntry",
+          "members": [
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#icon",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['icon'])"
+            },
+            {
+              "kind": "method",
+              "name": "renderLabel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "description": "The icon slot and the label; the label is visually hidden in the rail layout."
+            },
+            {
+              "kind": "field",
+              "name": "_rail",
+              "privacy": "public"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          }
+        },
+        {
+          "kind": "class",
+          "description": "A link in a `ui-side-nav`, with an optional icon. Mark the page the user is on with\n`current`. When the navigation is `collapsed`, only the icon shows; the text stays the\naccessible name and becomes the tooltip (`title`).",
+          "name": "UiSideNavItem",
+          "cssParts": [
+            {
+              "description": "The native `<a>`, or a `<span>` when there is no `href`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the icon slot.",
+              "name": "icon"
+            },
+            {
+              "description": "Wrapper around the page name.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The page name.",
+              "name": ""
+            },
+            {
+              "description": "An icon before the name (for example `ui-icon`); the only thing shown when the navigation is collapsed.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The URL of the page. Without it the item is plain text.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The item is the page the user is on (`aria-current=\"page\"`). Mark one item.",
+              "attribute": "current",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#icon",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['icon'])",
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderLabel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "description": "The icon slot and the label; the label is visually hidden in the rail layout.",
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_rail",
+              "privacy": "public",
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The URL of the page. Without it the item is plain text.",
+              "fieldName": "href"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The item is the page the user is on (`aria-current=\"page\"`). Mark one item.",
+              "fieldName": "current"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The navigation is collapsed to icons.",
+              "name": "rail"
+            }
+          ],
+          "superclass": {
+            "name": "SideNavEntry",
+            "module": "src/side-nav/side-nav-item.ts"
+          },
+          "tagName": "ui-side-nav-item",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SideNavEntry",
+          "declaration": {
+            "name": "SideNavEntry",
+            "module": "src/side-nav/side-nav-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiSideNavItem",
+          "declaration": {
+            "name": "UiSideNavItem",
+            "module": "src/side-nav/side-nav-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/side-nav/side-nav.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "sideNavKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'Move to the next link or group button' }, { keys: ['Enter'], action: 'Follow the focused link' }, { keys: ['Enter', ' '], action: 'On a group button: show or hide the group’s items' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support ([APG disclosure navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)):\nlinks and group buttons are ordinary tab stops; a collapsed group's items are skipped."
+        },
+        {
+          "kind": "class",
+          "description": "The main navigation of an application, in a navigation landmark named by `label`: a list of\n`ui-side-nav-item` links and `ui-side-nav-group` sections that expand to show their own\nitems. The app marks the page the user is on with `current` on its item. `collapsed` narrows\nit to icons (a rail), with each name as the accessible name and tooltip.",
+          "name": "UiSideNav",
+          "cssProperties": [
+            {
+              "description": "Indent of each nested level. Defaults to the icon size plus the gap, so nested names line up with their group's name.",
+              "name": "--ui-side-nav-indent"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The list of top-level items (`role=\"list\"`), inside the `<nav>` when there is a `label`.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-side-nav-item` and `ui-side-nav-group` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark, for example \"Main\". Without it there is no\nlandmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,\nwhich already is one.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Collapses the navigation to its icons (a rail). Names stay the accessible names and show\nas tooltips. Give every item and group an icon.",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "description": "Tells every item and group whether the navigation is collapsed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark, for example \"Main\". Without it there is no\nlandmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,\nwhich already is one.",
+              "fieldName": "label"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Collapses the navigation to its icons (a rail). Names stay the accessible names and show\nas tooltips. Give every item and group an icon.",
+              "fieldName": "collapsed"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The navigation is collapsed to icons.",
+              "name": "collapsed"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-side-nav",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block",
+          "keyboardMap": {
+            "name": "sideNavKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "Move to the next link or group button"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "Follow the focused link"
+              },
+              {
+                "keys": ["Enter", " "],
+                "action": "On a group button: show or hide the group’s items"
+              }
+            ],
+            "module": "src/side-nav/side-nav.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "sideNavKeyboard",
+          "declaration": {
+            "name": "sideNavKeyboard",
+            "module": "src/side-nav/side-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiSideNav",
+          "declaration": {
+            "name": "UiSideNav",
+            "module": "src/side-nav/side-nav.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/skeleton/define.ts",
       "declarations": [],
       "exports": [
@@ -25633,6 +27467,515 @@
           "declaration": {
             "name": "UiStat",
             "module": "src/stat/stat.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/stepper/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/stepper/step.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/stepper/stepper.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-stepper",
+          "declaration": {
+            "name": "UiStepper",
+            "module": "src/stepper/stepper.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-step",
+          "declaration": {
+            "name": "UiStep",
+            "module": "src/stepper/step.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/stepper/step.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One step of a `ui-stepper`: a button with the step's number (a check mark when it is\ncomplete, an exclamation mark when it has an error), its name and an optional description.\nThe app sets `status`; the stepper marks the current step and works out which the user may\ngo to.",
+          "name": "UiStep",
+          "cssParts": [
+            {
+              "description": "The native `<button>` that goes to the step.",
+              "name": "control"
+            },
+            {
+              "description": "The circle with the number, check mark or exclamation mark.",
+              "name": "indicator"
+            },
+            {
+              "description": "Wrapper around the name.",
+              "name": "label"
+            },
+            {
+              "description": "Wrapper around the description.",
+              "name": "description"
+            },
+            {
+              "description": "The line to the next step. Hidden on the last step.",
+              "name": "connector"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The step's name.",
+              "name": ""
+            },
+            {
+              "description": "Text under the name, such as \"Optional\" or \"2 fields need attention\". Say a step's `status` here: the indicator alone is not announced.",
+              "name": "description"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is\nidentified by its index (`'0'`, `'1'`, …).",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "privacy": "public",
+              "type": {
+                "text": "StepStatus"
+              },
+              "default": "'incomplete'",
+              "description": "`complete` shows a check mark and, in a linear stepper, lets the user go on to the next\nstep; `error` shows an exclamation mark. Say it in the description too.",
+              "attribute": "status",
+              "reflects": true,
+              "parsedType": {
+                "text": "'error' | 'incomplete' | 'complete'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Text under the name. The `description` slot replaces it.",
+              "attribute": "description",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The user cannot go to the step.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['description'])"
+            },
+            {
+              "kind": "field",
+              "name": "#state",
+              "privacy": "private",
+              "type": {
+                "text": "StepState"
+              },
+              "default": "{ number: 1, current: false, reachable: true, vertical: false, onSelect: () => {}, }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is\nidentified by its index (`'0'`, `'1'`, …).",
+              "fieldName": "value"
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "StepStatus"
+              },
+              "default": "'incomplete'",
+              "description": "`complete` shows a check mark and, in a linear stepper, lets the user go on to the next\nstep; `error` shows an exclamation mark. Say it in the description too.",
+              "fieldName": "status",
+              "parsedType": {
+                "text": "'error' | 'incomplete' | 'complete'"
+              }
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Text under the name. The `description` slot replaces it.",
+              "fieldName": "description"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The user cannot go to the step.",
+              "fieldName": "disabled"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The step is the current one.",
+              "name": "current"
+            },
+            {
+              "description": "The stepper lays its steps out in a column.",
+              "name": "vertical"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-step",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: flex"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiStep",
+          "declaration": {
+            "name": "UiStep",
+            "module": "src/stepper/step.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/stepper/stepper.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "stepperKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'Move to the next step the user may go to' }, { keys: ['Enter', ' '], action: 'Go to the focused step' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support: each step the user may go to is a button and an ordinary tab stop (there\nis no APG stepper pattern; a list of buttons is what screen reader users meet elsewhere)."
+        },
+        {
+          "kind": "class",
+          "description": "The steps of a multi-step process (a wizard), with the current one marked and each step's\nstatus. The app shows the current step's content and sets each step's `status`. In a\n`linear` stepper the user may go to a step only when every step before it is complete;\notherwise to any enabled step. Every move the user makes fires a cancelable `ui-change`,\nthe hook for validating the current step before leaving it.",
+          "name": "UiStepper",
+          "cssParts": [
+            {
+              "description": "The list of steps (`role=\"list\"`).",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-step` elements, in order.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The current step's `value` (its index as a string when it has none). Empty or unknown\nvalues make the first step current and are replaced with its value.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the list of steps, for example \"Checkout steps\".",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "linear",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The user may go to a step only when every step before it is `complete`.",
+              "attribute": "linear",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "StepperOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Steps in a row (`horizontal`) or a column (`vertical`).",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#current",
+              "privacy": "private",
+              "type": {
+                "text": "UiStep | undefined"
+              },
+              "description": "The current step, derived from `value` in `willUpdate`."
+            },
+            {
+              "kind": "field",
+              "name": "steps",
+              "type": {
+                "text": "UiStep[]"
+              },
+              "description": "The `ui-step` children, in order.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#reachable",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "steps",
+                  "type": {
+                    "text": "UiStep[]"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "The user may go to `steps[index]`."
+            },
+            {
+              "kind": "method",
+              "name": "next",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Moves to the next step the user may go to, without firing `ui-change`. In a `linear` stepper, mark the current step `complete` first."
+            },
+            {
+              "kind": "method",
+              "name": "previous",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Moves to the previous step the user may go to, without firing `ui-change`."
+            },
+            {
+              "kind": "method",
+              "name": "#move",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "direction",
+                  "type": {
+                    "text": "1 | -1"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "UiStep"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "The user chose `step`: fire `ui-change` and go to it unless the event is cancelled."
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<StepperChangeDetail>"
+              },
+              "description": "The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`.",
+              "name": "ui-change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The current step's `value` (its index as a string when it has none). Empty or unknown\nvalues make the first step current and are replaced with its value.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the list of steps, for example \"Checkout steps\".",
+              "fieldName": "label"
+            },
+            {
+              "name": "linear",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The user may go to a step only when every step before it is `complete`.",
+              "fieldName": "linear"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "StepperOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Steps in a row (`horizontal`) or a column (`vertical`).",
+              "fieldName": "orientation",
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-stepper",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block",
+          "keyboardMap": {
+            "name": "stepperKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "Move to the next step the user may go to"
+              },
+              {
+                "keys": ["Enter", " "],
+                "action": "Go to the focused step"
+              }
+            ],
+            "module": "src/stepper/stepper.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "stepperKeyboard",
+          "declaration": {
+            "name": "stepperKeyboard",
+            "module": "src/stepper/stepper.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiStepper",
+          "declaration": {
+            "name": "UiStepper",
+            "module": "src/stepper/stepper.ts"
           }
         }
       ]
@@ -28797,7 +31140,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@427: {  }, __@dispose@1289: {  } } | undefined"
               }
             },
             {

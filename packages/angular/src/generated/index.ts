@@ -5,6 +5,8 @@ import { UiAppShellComponent } from './app-shell';
 import { UiAvatarComponent } from './avatar';
 import { UiAvatarGroupComponent } from './avatar-group';
 import { UiBadgeComponent } from './badge';
+import { UiBreadcrumbItemComponent } from './breadcrumb-item';
+import { UiBreadcrumbsComponent } from './breadcrumbs';
 import { UiButtonComponent } from './button';
 import { UiButtonGroupComponent } from './button-group';
 import { UiCalendarComponent } from './calendar';
@@ -19,6 +21,7 @@ import { UiDescriptionListComponent } from './description-list';
 import { UiDetailsComponent } from './details';
 import { UiDialogComponent } from './dialog';
 import { UiDividerComponent } from './divider';
+import { UiDrawerComponent } from './drawer';
 import { UiEmptyStateComponent } from './empty-state';
 import { UiFieldComponent } from './field';
 import { UiFileUploadComponent } from './file-upload';
@@ -42,11 +45,16 @@ import { UiRadioGroupComponent } from './radio-group';
 import { UiSegmentComponent } from './segment';
 import { UiSegmentedControlComponent } from './segmented-control';
 import { UiSelectComponent } from './select';
+import { UiSideNavComponent } from './side-nav';
+import { UiSideNavGroupComponent } from './side-nav-group';
+import { UiSideNavItemComponent } from './side-nav-item';
 import { UiSkeletonComponent } from './skeleton';
 import { UiSpinnerComponent } from './spinner';
 import { UiSplitButtonComponent } from './split-button';
 import { UiStackComponent } from './stack';
 import { UiStatComponent } from './stat';
+import { UiStepComponent } from './step';
+import { UiStepperComponent } from './stepper';
 import { UiSwitchComponent } from './switch';
 import { UiTabComponent } from './tab';
 import { UiTabPanelComponent } from './tab-panel';
@@ -75,6 +83,8 @@ export { UiAppShellComponent } from './app-shell';
 export { UiAvatarComponent } from './avatar';
 export { UiAvatarGroupComponent } from './avatar-group';
 export { UiBadgeComponent } from './badge';
+export { UiBreadcrumbItemComponent } from './breadcrumb-item';
+export { UiBreadcrumbsComponent } from './breadcrumbs';
 export { UiButtonComponent } from './button';
 export { UiButtonGroupComponent } from './button-group';
 export { UiCalendarComponent } from './calendar';
@@ -89,6 +99,7 @@ export { UiDescriptionListComponent } from './description-list';
 export { UiDetailsComponent } from './details';
 export { UiDialogComponent } from './dialog';
 export { UiDividerComponent } from './divider';
+export { UiDrawerComponent } from './drawer';
 export { UiEmptyStateComponent } from './empty-state';
 export { UiFieldComponent } from './field';
 export { UiFileUploadComponent } from './file-upload';
@@ -112,11 +123,16 @@ export { UiRadioGroupComponent } from './radio-group';
 export { UiSegmentComponent } from './segment';
 export { UiSegmentedControlComponent } from './segmented-control';
 export { UiSelectComponent } from './select';
+export { UiSideNavComponent } from './side-nav';
+export { UiSideNavGroupComponent } from './side-nav-group';
+export { UiSideNavItemComponent } from './side-nav-item';
 export { UiSkeletonComponent } from './skeleton';
 export { UiSpinnerComponent } from './spinner';
 export { UiSplitButtonComponent } from './split-button';
 export { UiStackComponent } from './stack';
 export { UiStatComponent } from './stat';
+export { UiStepComponent } from './step';
+export { UiStepperComponent } from './stepper';
 export { UiSwitchComponent } from './switch';
 export { UiTabComponent } from './tab';
 export { UiTabPanelComponent } from './tab-panel';
@@ -147,6 +163,8 @@ export const UI_COMPONENTS = [
   UiAvatarComponent,
   UiAvatarGroupComponent,
   UiBadgeComponent,
+  UiBreadcrumbItemComponent,
+  UiBreadcrumbsComponent,
   UiButtonComponent,
   UiButtonGroupComponent,
   UiCalendarComponent,
@@ -161,6 +179,7 @@ export const UI_COMPONENTS = [
   UiDetailsComponent,
   UiDialogComponent,
   UiDividerComponent,
+  UiDrawerComponent,
   UiEmptyStateComponent,
   UiFieldComponent,
   UiFileUploadComponent,
@@ -184,11 +203,16 @@ export const UI_COMPONENTS = [
   UiSegmentComponent,
   UiSegmentedControlComponent,
   UiSelectComponent,
+  UiSideNavComponent,
+  UiSideNavGroupComponent,
+  UiSideNavItemComponent,
   UiSkeletonComponent,
   UiSpinnerComponent,
   UiSplitButtonComponent,
   UiStackComponent,
   UiStatComponent,
+  UiStepComponent,
+  UiStepperComponent,
   UiSwitchComponent,
   UiTabComponent,
   UiTabPanelComponent,

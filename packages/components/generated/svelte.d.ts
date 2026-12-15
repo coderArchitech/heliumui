@@ -7,6 +7,8 @@ import type { UiAppShell } from '../dist/app-shell/app-shell.js';
 import type { UiAvatar } from '../dist/avatar/avatar.js';
 import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
 import type { UiBadge } from '../dist/badge/badge.js';
+import type { UiBreadcrumbItem } from '../dist/breadcrumbs/breadcrumb-item.js';
+import type { UiBreadcrumbs } from '../dist/breadcrumbs/breadcrumbs.js';
 import type { UiButton } from '../dist/button/button.js';
 import type { UiButtonGroup } from '../dist/button-group/button-group.js';
 import type { UiCalendar } from '../dist/calendar/calendar.js';
@@ -21,6 +23,7 @@ import type { UiDescriptionList } from '../dist/description-list/description-lis
 import type { UiDetails } from '../dist/details/details.js';
 import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
+import type { UiDrawer } from '../dist/drawer/drawer.js';
 import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { UiFileUpload } from '../dist/file-upload/file-upload.js';
@@ -44,11 +47,16 @@ import type { UiRadioGroup } from '../dist/radio-group/radio-group.js';
 import type { UiSegment } from '../dist/segmented-control/segment.js';
 import type { UiSegmentedControl } from '../dist/segmented-control/segmented-control.js';
 import type { UiSelect } from '../dist/select/select.js';
+import type { UiSideNav } from '../dist/side-nav/side-nav.js';
+import type { UiSideNavGroup } from '../dist/side-nav/side-nav-group.js';
+import type { UiSideNavItem } from '../dist/side-nav/side-nav-item.js';
 import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiSplitButton } from '../dist/split-button/split-button.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiStat } from '../dist/stat/stat.js';
+import type { UiStep } from '../dist/stepper/step.js';
+import type { UiStepper } from '../dist/stepper/stepper.js';
 import type { UiSwitch } from '../dist/switch/switch.js';
 import type { UiTab } from '../dist/tabs/tab.js';
 import type { UiTabPanel } from '../dist/tabs/tab-panel.js';
@@ -128,6 +136,20 @@ declare module 'svelte/elements' {
       dot?: UiBadge['dot'] | null;
       /** What screen readers hear instead of the visual content, for example "3 unread messages". */
       label?: UiBadge['label'] | null;
+    };
+    'ui-breadcrumb-item': HTMLAttributes<UiBreadcrumbItem> & {
+      /** The URL of the page. Without it the item is plain text. */
+      href?: UiBreadcrumbItem['href'] | null;
+    };
+    'ui-breadcrumbs': HTMLAttributes<UiBreadcrumbs> & {
+      /** Accessible name of the navigation landmark, for example "Breadcrumb". */
+      label?: UiBreadcrumbs['label'] | null;
+      /** The most items to show. A longer trail shows the first item, a button for the collapsed
+      ones and the last `max-items - 1` items. `0` (the default) shows every item. */
+      'max-items'?: UiBreadcrumbs['maxItems'] | null;
+      /** Accessible name of the button that shows collapsed items, for example "Show all".
+      Defaults to the collapsed items' names, separated by commas. */
+      'expand-label'?: UiBreadcrumbs['expandLabel'] | null;
     };
     'ui-button': HTMLAttributes<UiButton> & {
       /** Visual weight. Use one `primary` button per view. */
@@ -401,18 +423,18 @@ declare module 'svelte/elements' {
       'onui-close'?: (event: CustomEvent<void> & { currentTarget: UiDetails }) => void;
     };
     'ui-dialog': HTMLAttributes<UiDialog> & {
-      /** Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
-      firing events; focus still moves in and back. */
-      open?: UiDialog['open'] | null;
-      /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
-      label?: UiDialog['label'] | null;
       /** Maximum width: `sm`, `md` (the default) or `lg`. */
       size?: UiDialog['size'] | null;
-      /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
-      'light-dismiss'?: UiDialog['lightDismiss'] | null;
       /** An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
       confirmation. It has no close button; Escape still closes it. */
       alert?: UiDialog['alert'] | null;
+      /** Whether the panel is open. Setting it opens or closes the panel without firing events;
+      focus still moves in and back. */
+      open?: UiDialog['open'] | null;
+      /** The title, shown at the top. It names the panel; set it or fill the `label` slot. */
+      label?: UiDialog['label'] | null;
+      /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+      'light-dismiss'?: UiDialog['lightDismiss'] | null;
       /** The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
       'onui-close'?: (event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiDialog }) => void;
     };
@@ -421,6 +443,22 @@ declare module 'svelte/elements' {
       orientation?: UiDivider['orientation'] | null;
       /** Text in the middle of the line, also the separator's accessible name. */
       label?: UiDivider['label'] | null;
+    };
+    'ui-drawer': HTMLAttributes<UiDrawer> & {
+      /** The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text. */
+      placement?: UiDrawer['placement'] | null;
+      /** A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+      Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens. */
+      'non-modal'?: UiDrawer['nonModal'] | null;
+      /** Whether the panel is open. Setting it opens or closes the panel without firing events;
+      focus still moves in and back. */
+      open?: UiDrawer['open'] | null;
+      /** The title, shown at the top. It names the panel; set it or fill the `label` slot. */
+      label?: UiDrawer['label'] | null;
+      /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+      'light-dismiss'?: UiDrawer['lightDismiss'] | null;
+      /** The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+      'onui-close'?: (event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiDrawer }) => void;
     };
     'ui-empty-state': HTMLAttributes<UiEmptyState> & {
       /** The title as plain text, for example "No invoices yet". */
@@ -792,6 +830,31 @@ declare module 'svelte/elements' {
       /** The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
       'onui-close'?: (event: Event & { currentTarget: UiSelect }) => void;
     };
+    'ui-side-nav': HTMLAttributes<UiSideNav> & {
+      /** Accessible name of the navigation landmark, for example "Main". Without it there is no
+      landmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,
+      which already is one. */
+      label?: UiSideNav['label'] | null;
+      /** Collapses the navigation to its icons (a rail). Names stay the accessible names and show
+      as tooltips. Give every item and group an icon. */
+      collapsed?: UiSideNav['collapsed'] | null;
+    };
+    'ui-side-nav-group': HTMLAttributes<UiSideNavGroup> & {
+      /** The group name. Every group needs one, from this attribute or the `label` slot. */
+      label?: UiSideNavGroup['label'] | null;
+      /** Whether the group's items are shown. Set it on the group that holds the current page. */
+      expanded?: UiSideNavGroup['expanded'] | null;
+      /** The user expanded the group. Cancelable. Not fired when `expanded` is set from code. */
+      'onui-open'?: (event: CustomEvent<void> & { currentTarget: UiSideNavGroup }) => void;
+      /** The user collapsed the group. Cancelable. Not fired when `expanded` is set from code. */
+      'onui-close'?: (event: CustomEvent<void> & { currentTarget: UiSideNavGroup }) => void;
+    };
+    'ui-side-nav-item': HTMLAttributes<UiSideNavItem> & {
+      /** The URL of the page. Without it the item is plain text. */
+      href?: UiSideNavItem['href'] | null;
+      /** The item is the page the user is on (`aria-current="page"`). Mark one item. */
+      current?: UiSideNavItem['current'] | null;
+    };
     'ui-skeleton': HTMLAttributes<UiSkeleton> & {
       /** Shape: lines of `text`, a `block` or a `circle`. */
       variant?: UiSkeleton['variant'] | null;
@@ -861,6 +924,33 @@ declare module 'svelte/elements' {
       sentiment?: UiStat['sentiment'] | null;
       /** Context under the value, for example "vs. last month". */
       hint?: UiStat['hint'] | null;
+    };
+    'ui-step': HTMLAttributes<UiStep> & {
+      /** Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is
+      identified by its index (`'0'`, `'1'`, …). */
+      value?: UiStep['value'] | null;
+      /** `complete` shows a check mark and, in a linear stepper, lets the user go on to the next
+      step; `error` shows an exclamation mark. Say it in the description too. */
+      status?: UiStep['status'] | null;
+      /** Text under the name. The `description` slot replaces it. */
+      description?: UiStep['description'] | null;
+      /** The user cannot go to the step. */
+      disabled?: UiStep['disabled'] | null;
+    };
+    'ui-stepper': HTMLAttributes<UiStepper> & {
+      /** The current step's `value` (its index as a string when it has none). Empty or unknown
+      values make the first step current and are replaced with its value. */
+      value?: UiStepper['value'] | null;
+      /** Accessible name of the list of steps, for example "Checkout steps". */
+      label?: UiStepper['label'] | null;
+      /** The user may go to a step only when every step before it is `complete`. */
+      linear?: UiStepper['linear'] | null;
+      /** Steps in a row (`horizontal`) or a column (`vertical`). */
+      orientation?: UiStepper['orientation'] | null;
+      /** The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`. */
+      'onui-change'?: (
+        event: CustomEvent<StepperChangeDetail> & { currentTarget: UiStepper },
+      ) => void;
     };
     'ui-switch': HTMLAttributes<UiSwitch> & {
       /** Visible label. Every switch needs one, from this attribute or the `label` slot. */

@@ -216,6 +216,40 @@
       "references": []
     },
     {
+      "name": "ui-breadcrumb-item",
+      "description": "One step of a `ui-breadcrumbs` trail: a link to a page above the current one, or the current\npage itself (the last item, marked with `aria-current=\"page\"`). Items after the first show a\nseparator (`/`) before them.\n---\n\n\n### **Slots:**\n - _default_ - The page name.\n\n### **CSS Properties:**\n - **--ui-breadcrumb-item-max-width** - Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<a>`, or a `<span>` when there is no `href`.\n- **icon** - Wrapper around the separator before the item. Hidden on the first item.",
+      "attributes": [
+        {
+          "name": "href",
+          "description": "The URL of the page. Without it the item is plain text.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-breadcrumbs",
+      "description": "The path from the top of a site or application to the current page, as a list of links in a\nnavigation landmark. The last `ui-breadcrumb-item` is the current page (`aria-current=\"page\"`).\nWith `max-items`, a long trail collapses its middle items behind a button after the first\nitem; activating the button shows them all.\n---\n\n\n### **Slots:**\n - _default_ - The `ui-breadcrumb-item` elements, from the top level to the current page.\n\n### **CSS Properties:**\n - **--ui-breadcrumbs-gap** - Space between items and separators. Defaults to `--ui-space-gap-sm`. _(default: undefined)_\n\n### **CSS Parts:**\n - **body** - The list of items (`role=\"list\"`) inside the `<nav>`.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Accessible name of the navigation landmark, for example \"Breadcrumb\".",
+          "values": []
+        },
+        {
+          "name": "max-items",
+          "description": "The most items to show. A longer trail shows the first item, a button for the collapsed\nones and the last `max-items - 1` items. `0` (the default) shows every item.",
+          "values": []
+        },
+        {
+          "name": "expand-label",
+          "description": "Accessible name of the button that shows collapsed items, for example \"Show all\".\nDefaults to the collapsed items' names, separated by commas.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-button-group",
       "description": "Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key\nfocus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native\nbuttons; the group fires no events.\n---\n\n\n### **Slots:**\n - _default_ - The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.\n\n### **CSS Properties:**\n - **--ui-button-group-radius** - Outer corner radius of the group. Defaults to `--ui-radius-control`. _(default: undefined)_\n\n### **CSS Parts:**\n - **body** - The box around the buttons (role `group`, or `toolbar` with `roving`).",
       "attributes": [
@@ -836,18 +870,8 @@
     },
     {
       "name": "ui-dialog",
-      "description": "A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which\nmakes the rest of the page inert and locks page scrolling while it is open. Escape, the close\nbutton and (with `light-dismiss`) a click on the backdrop close it with a cancelable\n`ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the dialog, and returns where it was\nwhen the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made\ndialogs and return a promise.\n---\n\n\n### **Events:**\n - **ui-close** - The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the dialog. Fires no event.\n- **hide(): _void_** - Closes the dialog. Fires no event.\n\n### **Slots:**\n - _default_ - The content.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **footer** - Actions, such as Cancel and Save buttons, at the bottom.\n- **live** - Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here.\n\n### **CSS Properties:**\n - **--ui-dialog-width** - Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. _(default: undefined)_\n- **--ui-dialog-padding** - Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. _(default: undefined)_\n- **--ui-dialog-bg** - Background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n- **--ui-dialog-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The native `<dialog>`.\n- **header** - Wrapper around the title and the close button.\n- **label** - The title (a heading that names the dialog).\n- **control** - The close `<button>`. Not rendered with `alert`.\n- **body** - Wrapper around the content; it scrolls when the content is tall.\n- **footer** - Wrapper around the footer. Not rendered when the footer slot is empty.",
+      "description": "A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which\nmakes the rest of the page inert and locks page scrolling while it is open. Escape, the close\nbutton and (with `light-dismiss`) a click on the backdrop close it with a cancelable\n`ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the dialog, and returns where it was\nwhen the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made\ndialogs and return a promise.\n---\n\n\n### **Events:**\n - **ui-close** - The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the panel. Fires no event.\n- **hide(): _void_** - Closes the panel. Fires no event.\n\n\n### **Slots:**\n - _default_ - The content.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **footer** - Actions, such as Cancel and Save buttons, at the bottom.\n- **live** - Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here.\n\n### **CSS Properties:**\n - **--ui-dialog-width** - Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. _(default: undefined)_\n- **--ui-dialog-padding** - Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. _(default: undefined)_\n- **--ui-dialog-bg** - Background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n- **--ui-dialog-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The native `<dialog>`.\n- **header** - Wrapper around the title and the close button.\n- **label** - The title (a heading that names the dialog).\n- **control** - The close `<button>`. Not rendered with `alert`.\n- **body** - Wrapper around the content; it scrolls when the content is tall.\n- **footer** - Wrapper around the footer. Not rendered when the footer slot is empty.",
       "attributes": [
-        {
-          "name": "open",
-          "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
-          "values": []
-        },
-        {
-          "name": "label",
-          "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
-          "values": []
-        },
         {
           "name": "size",
           "description": "Maximum width: `sm`, `md` (the default) or `lg`.",
@@ -864,13 +888,23 @@
           ]
         },
         {
-          "name": "light-dismiss",
-          "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
+          "name": "alert",
+          "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
           "values": []
         },
         {
-          "name": "alert",
-          "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
+          "name": "open",
+          "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "light-dismiss",
+          "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
           "values": []
         }
       ],
@@ -895,6 +929,48 @@
         {
           "name": "label",
           "description": "Text in the middle of the line, also the separator's accessible name.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-drawer",
+      "description": "A panel that slides in from an edge of the viewport (start, end or bottom) with a title,\ncontent and actions: navigation, filters, details of a selected row. Modal by default: a\nnative `<dialog>` in the top layer that makes the rest of the page inert and locks page\nscrolling. With `non-modal`, it is a `popover=\"manual\"` panel in the top layer and the page\nstays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the\nbackdrop close it with a cancelable `ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the drawer, and returns where it was\nwhen the drawer closes with focus inside it.\n---\n\n\n### **Events:**\n - **ui-close** - The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the panel. Fires no event.\n- **hide(): _void_** - Closes the panel. Fires no event.\n\n\n### **Slots:**\n - _default_ - The content.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **footer** - Actions, such as Cancel and Apply buttons, at the bottom.\n- **live** - Reserved: the toast region and the `announce()` live regions move here while a modal drawer is open, because the page outside it is inert. Do not put content here.\n\n### **CSS Properties:**\n - **--ui-drawer-size** - Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport. _(default: undefined)_\n- **--ui-drawer-padding** - Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. _(default: undefined)_\n- **--ui-drawer-bg** - Background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The drawer: a native `<dialog>`, or a `popover=\"manual\"` element with `role=\"dialog\"` when `non-modal`.\n- **header** - Wrapper around the title and the close button.\n- **label** - The title (a heading that names the drawer).\n- **control** - The close `<button>`.\n- **body** - Wrapper around the content; it scrolls when the content is tall.\n- **footer** - Wrapper around the footer. Not rendered when the footer slot is empty.",
+      "attributes": [
+        {
+          "name": "placement",
+          "description": "The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text.",
+          "values": [
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            },
+            {
+              "name": "bottom"
+            }
+          ]
+        },
+        {
+          "name": "non-modal",
+          "description": "A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,\nTab moves on to the page). Escape still closes it. A change while open applies the next time it opens.",
+          "values": []
+        },
+        {
+          "name": "open",
+          "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "light-dismiss",
+          "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
           "values": []
         }
       ],
@@ -1888,6 +1964,57 @@
       "references": []
     },
     {
+      "name": "ui-side-nav-group",
+      "description": "A section of a `ui-side-nav` that shows and hides its own items (`ui-side-nav-item`, or\nnested groups) behind a button, as a disclosure.\n---\n\n\n### **Events:**\n - **ui-open** - The user expanded the group. Cancelable. Not fired when `expanded` is set from code.\n- **ui-close** - The user collapsed the group. Cancelable. Not fired when `expanded` is set from code.\n\n### **Methods:**\n \n\n### **Slots:**\n - _default_ - The group's `ui-side-nav-item` and `ui-side-nav-group` elements.\n- **label** - The group name, when it needs markup. Use the `label` attribute for plain text.\n- **icon** - An icon before the name; the only thing shown when the navigation is collapsed.\n\n### **CSS Parts:**\n - **control** - The `<button>` that shows and hides the items.\n- **icon** - Wrapper around the icon slot.\n- **label** - Wrapper around the group name.\n- **suffix** - The chevron, which turns when the group is expanded.\n- **body** - The list of the group's items (`role=\"list\"`). Hidden while the group is not expanded.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "The group name. Every group needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "expanded",
+          "description": "Whether the group's items are shown. Set it on the group that holds the current page.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-side-nav-item",
+      "description": "A link in a `ui-side-nav`, with an optional icon. Mark the page the user is on with\n`current`. When the navigation is `collapsed`, only the icon shows; the text stays the\naccessible name and becomes the tooltip (`title`).\n---\n\n\n### **Methods:**\n \n\n### **Slots:**\n - _default_ - The page name.\n- **icon** - An icon before the name (for example `ui-icon`); the only thing shown when the navigation is collapsed.\n\n### **CSS Parts:**\n - **control** - The native `<a>`, or a `<span>` when there is no `href`.\n- **icon** - Wrapper around the icon slot.\n- **label** - Wrapper around the page name.",
+      "attributes": [
+        {
+          "name": "href",
+          "description": "The URL of the page. Without it the item is plain text.",
+          "values": []
+        },
+        {
+          "name": "current",
+          "description": "The item is the page the user is on (`aria-current=\"page\"`). Mark one item.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-side-nav",
+      "description": "The main navigation of an application, in a navigation landmark named by `label`: a list of\n`ui-side-nav-item` links and `ui-side-nav-group` sections that expand to show their own\nitems. The app marks the page the user is on with `current` on its item. `collapsed` narrows\nit to icons (a rail), with each name as the accessible name and tooltip.\n---\n\n\n### **Slots:**\n - _default_ - The `ui-side-nav-item` and `ui-side-nav-group` elements.\n\n### **CSS Properties:**\n - **--ui-side-nav-indent** - Indent of each nested level. Defaults to the icon size plus the gap, so nested names line up with their group's name. _(default: undefined)_\n\n### **CSS Parts:**\n - **body** - The list of top-level items (`role=\"list\"`), inside the `<nav>` when there is a `label`.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Accessible name of the navigation landmark, for example \"Main\". Without it there is no\nlandmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,\nwhich already is one.",
+          "values": []
+        },
+        {
+          "name": "collapsed",
+          "description": "Collapses the navigation to its icons (a rail). Names stay the accessible names and show\nas tooltips. Give every item and group an icon.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-skeleton",
       "description": "A placeholder in the shape of content that is still loading: lines of text, a block (an\nimage, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under\n`prefers-reduced-motion`.\n\nSkeletons are hidden from screen readers. Mark the region that is loading with\n`aria-busy=\"true\"` and give it a visually hidden \"Loading\" text, or announce when it is\nready, so screen-reader users know what is happening.\n\nSize a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`;\ntext lines follow the surrounding font.\n---\n\n\n### **CSS Properties:**\n - **--ui-skeleton-color** - Colour of the placeholder. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-skeleton-radius** - Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). _(default: undefined)_\n- **--ui-skeleton-size** - Diameter of a circle. Defaults to `--ui-space-8`. _(default: undefined)_",
       "attributes": [
@@ -2149,6 +2276,77 @@
           "name": "hint",
           "description": "Context under the value, for example \"vs. last month\".",
           "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-step",
+      "description": "One step of a `ui-stepper`: a button with the step's number (a check mark when it is\ncomplete, an exclamation mark when it has an error), its name and an optional description.\nThe app sets `status`; the stepper marks the current step and works out which the user may\ngo to.\n---\n\n\n### **Slots:**\n - _default_ - The step's name.\n- **description** - Text under the name, such as \"Optional\" or \"2 fields need attention\". Say a step's `status` here: the indicator alone is not announced.\n\n### **CSS Parts:**\n - **control** - The native `<button>` that goes to the step.\n- **indicator** - The circle with the number, check mark or exclamation mark.\n- **label** - Wrapper around the name.\n- **description** - Wrapper around the description.\n- **connector** - The line to the next step. Hidden on the last step.",
+      "attributes": [
+        {
+          "name": "value",
+          "description": "Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is\nidentified by its index (`'0'`, `'1'`, …).",
+          "values": []
+        },
+        {
+          "name": "status",
+          "description": "`complete` shows a check mark and, in a linear stepper, lets the user go on to the next\nstep; `error` shows an exclamation mark. Say it in the description too.",
+          "values": [
+            {
+              "name": "error"
+            },
+            {
+              "name": "incomplete"
+            },
+            {
+              "name": "complete"
+            }
+          ]
+        },
+        {
+          "name": "description",
+          "description": "Text under the name. The `description` slot replaces it.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "The user cannot go to the step.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-stepper",
+      "description": "The steps of a multi-step process (a wizard), with the current one marked and each step's\nstatus. The app shows the current step's content and sets each step's `status`. In a\n`linear` stepper the user may go to a step only when every step before it is complete;\notherwise to any enabled step. Every move the user makes fires a cancelable `ui-change`,\nthe hook for validating the current step before leaving it.\n---\n\n\n### **Events:**\n - **ui-change** - The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`.\n\n### **Methods:**\n - **next(): _void_** - Moves to the next step the user may go to, without firing `ui-change`. In a `linear` stepper, mark the current step `complete` first.\n- **previous(): _void_** - Moves to the previous step the user may go to, without firing `ui-change`.\n\n### **Slots:**\n - _default_ - The `ui-step` elements, in order.\n\n### **CSS Parts:**\n - **body** - The list of steps (`role=\"list\"`).",
+      "attributes": [
+        {
+          "name": "value",
+          "description": "The current step's `value` (its index as a string when it has none). Empty or unknown\nvalues make the first step current and are replaced with its value.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "Accessible name of the list of steps, for example \"Checkout steps\".",
+          "values": []
+        },
+        {
+          "name": "linear",
+          "description": "The user may go to a step only when every step before it is `complete`.",
+          "values": []
+        },
+        {
+          "name": "orientation",
+          "description": "Steps in a row (`horizontal`) or a column (`vertical`).",
+          "values": [
+            {
+              "name": "horizontal"
+            },
+            {
+              "name": "vertical"
+            }
+          ]
         }
       ],
       "references": []

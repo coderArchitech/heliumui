@@ -66,6 +66,14 @@
       "types": "./dist/badge/badge.d.ts",
       "default": "./dist/badge/badge.js"
     },
+    "./breadcrumbs": {
+      "types": "./dist/breadcrumbs/define.d.ts",
+      "default": "./dist/breadcrumbs/define.js"
+    },
+    "./breadcrumbs/class": {
+      "types": "./dist/breadcrumbs/breadcrumbs.d.ts",
+      "default": "./dist/breadcrumbs/breadcrumbs.js"
+    },
     "./button": {
       "types": "./dist/button/define.d.ts",
       "default": "./dist/button/define.js"
@@ -177,6 +185,14 @@
     "./divider/class": {
       "types": "./dist/divider/divider.d.ts",
       "default": "./dist/divider/divider.js"
+    },
+    "./drawer": {
+      "types": "./dist/drawer/define.d.ts",
+      "default": "./dist/drawer/define.js"
+    },
+    "./drawer/class": {
+      "types": "./dist/drawer/drawer.d.ts",
+      "default": "./dist/drawer/drawer.js"
     },
     "./empty-state": {
       "types": "./dist/empty-state/define.d.ts",
@@ -314,6 +330,14 @@
       "types": "./dist/select/select.d.ts",
       "default": "./dist/select/select.js"
     },
+    "./side-nav": {
+      "types": "./dist/side-nav/define.d.ts",
+      "default": "./dist/side-nav/define.js"
+    },
+    "./side-nav/class": {
+      "types": "./dist/side-nav/side-nav.d.ts",
+      "default": "./dist/side-nav/side-nav.js"
+    },
     "./skeleton": {
       "types": "./dist/skeleton/define.d.ts",
       "default": "./dist/skeleton/define.js"
@@ -353,6 +377,14 @@
     "./stat/class": {
       "types": "./dist/stat/stat.d.ts",
       "default": "./dist/stat/stat.js"
+    },
+    "./stepper": {
+      "types": "./dist/stepper/define.d.ts",
+      "default": "./dist/stepper/define.js"
+    },
+    "./stepper/class": {
+      "types": "./dist/stepper/stepper.d.ts",
+      "default": "./dist/stepper/stepper.js"
     },
     "./switch": {
       "types": "./dist/switch/define.d.ts",

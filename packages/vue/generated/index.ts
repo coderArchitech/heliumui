@@ -6,6 +6,8 @@ import type { UiAppShell as UiAppShellElement } from '@heliumui/ui/app-shell';
 import type { UiAvatar as UiAvatarElement } from '@heliumui/ui/avatar';
 import type { UiAvatarGroup as UiAvatarGroupElement } from '@heliumui/ui/avatar-group';
 import type { UiBadge as UiBadgeElement } from '@heliumui/ui/badge';
+import type { UiBreadcrumbItem as UiBreadcrumbItemElement } from '@heliumui/ui/breadcrumbs';
+import type { UiBreadcrumbs as UiBreadcrumbsElement } from '@heliumui/ui/breadcrumbs';
 import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
 import type { UiButtonGroup as UiButtonGroupElement } from '@heliumui/ui/button-group';
 import type { UiCalendar as UiCalendarElement, CalendarChangeDetail } from '@heliumui/ui/calendar';
@@ -30,6 +32,7 @@ import type { UiDescriptionList as UiDescriptionListElement } from '@heliumui/ui
 import type { UiDetails as UiDetailsElement } from '@heliumui/ui/details';
 import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
+import type { UiDrawer as UiDrawerElement } from '@heliumui/ui/drawer';
 import type { UiEmptyState as UiEmptyStateElement } from '@heliumui/ui/empty-state';
 import type { UiField as UiFieldElement } from '@heliumui/ui/field';
 import type { UiFileUpload as UiFileUploadElement } from '@heliumui/ui/file-upload';
@@ -56,11 +59,16 @@ import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-gro
 import type { UiSegment as UiSegmentElement } from '@heliumui/ui/segmented-control';
 import type { UiSegmentedControl as UiSegmentedControlElement } from '@heliumui/ui/segmented-control';
 import type { UiSelect as UiSelectElement } from '@heliumui/ui/select';
+import type { UiSideNav as UiSideNavElement } from '@heliumui/ui/side-nav';
+import type { UiSideNavGroup as UiSideNavGroupElement } from '@heliumui/ui/side-nav';
+import type { UiSideNavItem as UiSideNavItemElement } from '@heliumui/ui/side-nav';
 import type { UiSkeleton as UiSkeletonElement } from '@heliumui/ui/skeleton';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
 import type { UiSplitButton as UiSplitButtonElement } from '@heliumui/ui/split-button';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
 import type { UiStat as UiStatElement } from '@heliumui/ui/stat';
+import type { UiStep as UiStepElement } from '@heliumui/ui/stepper';
+import type { UiStepper as UiStepperElement, StepperChangeDetail } from '@heliumui/ui/stepper';
 import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
 import type { UiTab as UiTabElement } from '@heliumui/ui/tabs';
 import type { UiTabPanel as UiTabPanelElement } from '@heliumui/ui/tabs';
@@ -169,6 +177,10 @@ declare module 'vue' {
       'variant' | 'size' | 'count' | 'max' | 'dot' | 'label',
       {}
     >;
+    /** One step of a `ui-breadcrumbs` trail: a link to a page above the current one, or the current page itself (the last item, marked with `aria-current="page"`). Items after the first show a separator (`/`) before them. */
+    'ui-breadcrumb-item': UiElementType<UiBreadcrumbItemElement, 'href', {}>;
+    /** The path from the top of a site or application to the current page, as a list of links in a navigation landmark. The last `ui-breadcrumb-item` is the current page (`aria-current="page"`). With `max-items`, a long trail collapses its middle items behind a button after the first item; activating the button shows them all. */
+    'ui-breadcrumbs': UiElementType<UiBreadcrumbsElement, 'label' | 'maxItems' | 'expandLabel', {}>;
     /** Triggers an action, submits or resets a form, or navigates when `href` is set. */
     'ui-button': UiElementType<
       UiButtonElement,
@@ -363,11 +375,17 @@ declare module 'vue' {
     /** A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which makes the rest of the page inert and locks page scrolling while it is open. Escape, the close button and (with `light-dismiss`) a click on the backdrop close it with a cancelable `ui-close`. Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`, else the first focusable element in the content, else the dialog, and returns where it was when the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made dialogs and return a promise. */
     'ui-dialog': UiElementType<
       UiDialogElement,
-      'open' | 'label' | 'size' | 'lightDismiss' | 'alert',
+      'size' | 'alert' | 'open' | 'label' | 'lightDismiss',
       { 'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiDialogElement } }
     >;
     /** A line that separates groups of content, horizontal (between sections) or vertical (between items in a row), with an optional label in the middle ("or"). */
     'ui-divider': UiElementType<UiDividerElement, 'orientation' | 'label', {}>;
+    /** A panel that slides in from an edge of the viewport (start, end or bottom) with a title, content and actions: navigation, filters, details of a selected row. Modal by default: a native `<dialog>` in the top layer that makes the rest of the page inert and locks page scrolling. With `non-modal`, it is a `popover="manual"` panel in the top layer and the page stays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the backdrop close it with a cancelable `ui-close`. Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`, else the first focusable element in the content, else the drawer, and returns where it was when the drawer closes with focus inside it. */
+    'ui-drawer': UiElementType<
+      UiDrawerElement,
+      'placement' | 'nonModal' | 'open' | 'label' | 'lightDismiss',
+      { 'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiDrawerElement } }
+    >;
     /** What a page, table or panel shows when it has nothing to show yet: an icon or illustration, a title, a short message and the actions that fix it ("Create invoice", "Clear filters"). Empty sections are not rendered. For a title that is a heading, slot one (`<h2 slot="label">`); the `label` attribute is plain text. The empty state is not announced when it appears; announce search results in the app if needed. */
     'ui-empty-state': UiElementType<UiEmptyStateElement, 'label' | 'size', {}>;
     /** Label, hint, error and required marker for a control that has none of its own: a native `<select>`, a third-party widget or a custom control. The `ui-*` form controls have these built in and do not need it. */
@@ -576,6 +594,19 @@ declare module 'vue' {
         'ui-open': Event & { currentTarget: UiSelectElement };
       }
     >;
+    /** The main navigation of an application, in a navigation landmark named by `label`: a list of `ui-side-nav-item` links and `ui-side-nav-group` sections that expand to show their own items. The app marks the page the user is on with `current` on its item. `collapsed` narrows it to icons (a rail), with each name as the accessible name and tooltip. */
+    'ui-side-nav': UiElementType<UiSideNavElement, 'label' | 'collapsed', {}>;
+    /** A section of a `ui-side-nav` that shows and hides its own items (`ui-side-nav-item`, or nested groups) behind a button, as a disclosure. */
+    'ui-side-nav-group': UiElementType<
+      UiSideNavGroupElement,
+      'label' | 'expanded',
+      {
+        'ui-close': CustomEvent<void> & { currentTarget: UiSideNavGroupElement };
+        'ui-open': CustomEvent<void> & { currentTarget: UiSideNavGroupElement };
+      }
+    >;
+    /** A link in a `ui-side-nav`, with an optional icon. Mark the page the user is on with `current`. When the navigation is `collapsed`, only the icon shows; the text stays the accessible name and becomes the tooltip (`title`). */
+    'ui-side-nav-item': UiElementType<UiSideNavItemElement, 'href' | 'current', {}>;
     /** A placeholder in the shape of content that is still loading: lines of text, a block (an image, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under `prefers-reduced-motion`. Skeletons are hidden from screen readers. Mark the region that is loading with `aria-busy="true"` and give it a visually hidden "Loading" text, or announce when it is ready, so screen-reader users know what is happening. Size a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`; text lines follow the surrounding font. */
     'ui-skeleton': UiElementType<UiSkeletonElement, 'variant' | 'lines', {}>;
     /** A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers announce it as a busy progress bar named "Loading" (translated), or `label`. Use `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a button's own action. */
@@ -602,6 +633,14 @@ declare module 'vue' {
       UiStatElement,
       'label' | 'value' | 'change' | 'changeLabel' | 'trend' | 'sentiment' | 'hint',
       {}
+    >;
+    /** One step of a `ui-stepper`: a button with the step's number (a check mark when it is complete, an exclamation mark when it has an error), its name and an optional description. The app sets `status`; the stepper marks the current step and works out which the user may go to. */
+    'ui-step': UiElementType<UiStepElement, 'value' | 'status' | 'description' | 'disabled', {}>;
+    /** The steps of a multi-step process (a wizard), with the current one marked and each step's status. The app shows the current step's content and sets each step's `status`. In a `linear` stepper the user may go to a step only when every step before it is complete; otherwise to any enabled step. Every move the user makes fires a cancelable `ui-change`, the hook for validating the current step before leaving it. */
+    'ui-stepper': UiElementType<
+      UiStepperElement,
+      'value' | 'label' | 'linear' | 'orientation',
+      { 'ui-change': CustomEvent<StepperChangeDetail> & { currentTarget: UiStepperElement } }
     >;
     /** An on/off switch for a setting, associated with its form like a checkbox. */
     'ui-switch': UiElementType<

@@ -6,6 +6,8 @@ import type { appShellKeyboard, UiAppShell } from '../dist/app-shell/app-shell.j
 import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
 import type { initialsOf, UiAvatar } from '../dist/avatar/avatar.js';
 import type { UiBadge } from '../dist/badge/badge.js';
+import type { UiBreadcrumbItem } from '../dist/breadcrumbs/breadcrumb-item.js';
+import type { breadcrumbsKeyboard, UiBreadcrumbs } from '../dist/breadcrumbs/breadcrumbs.js';
 import type { buttonGroupKeyboard, UiButtonGroup } from '../dist/button-group/button-group.js';
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
 import type {
@@ -63,6 +65,7 @@ import type { UiDescriptionList } from '../dist/description-list/description-lis
 import type { UiDetails } from '../dist/details/details.js';
 import type { OverlayCloseDetail, dialogKeyboard, UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
+import type { OverlayCloseDetail, drawerKeyboard, UiDrawer } from '../dist/drawer/drawer.js';
 import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { fileUploadKeyboard, UiFileUpload } from '../dist/file-upload/file-upload.js';
@@ -123,6 +126,9 @@ import type {
 import type { UiOptionGroup } from '../dist/select/option-group.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOption, UiOptionGroup, selectKeyboard, UiSelect } from '../dist/select/select.js';
+import type { UiSideNavGroup } from '../dist/side-nav/side-nav-group.js';
+import type { SideNavEntry, UiSideNavItem } from '../dist/side-nav/side-nav-item.js';
+import type { sideNavKeyboard, UiSideNav } from '../dist/side-nav/side-nav.js';
 import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type {
@@ -133,6 +139,8 @@ import type {
 } from '../dist/split-button/split-button.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiStat } from '../dist/stat/stat.js';
+import type { UiStep } from '../dist/stepper/step.js';
+import type { stepperKeyboard, UiStepper, StepperChangeDetail } from '../dist/stepper/stepper.js';
 import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
 import type {
   UiTable,
@@ -409,6 +417,60 @@ export type UiBadgeSolidJsProps = {
   'prop:dot'?: UiBadge['dot'] | undefined;
   /** What screen readers hear instead of the visual content, for example "3 unread messages". */
   'prop:label'?: UiBadge['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiBreadcrumbItemProps = {
+  /** The URL of the page. Without it the item is plain text. */
+  href?: UiBreadcrumbItem['href'] | undefined;
+};
+
+export type UiBreadcrumbItemSolidJsProps = {
+  /** The URL of the page. Without it the item is plain text. */
+  'prop:href'?: UiBreadcrumbItem['href'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiBreadcrumbsProps = {
+  /** Accessible name of the navigation landmark, for example "Breadcrumb". */
+  label?: UiBreadcrumbs['label'] | undefined;
+  /** The most items to show. A longer trail shows the first item, a button for the collapsed
+ones and the last `max-items - 1` items. `0` (the default) shows every item. */
+  'max-items'?: UiBreadcrumbs['maxItems'] | undefined;
+  /** The most items to show. A longer trail shows the first item, a button for the collapsed
+ones and the last `max-items - 1` items. `0` (the default) shows every item. */
+  maxItems?: UiBreadcrumbs['maxItems'] | undefined;
+  /** Accessible name of the button that shows collapsed items, for example "Show all".
+Defaults to the collapsed items' names, separated by commas. */
+  'expand-label'?: UiBreadcrumbs['expandLabel'] | undefined;
+  /** Accessible name of the button that shows collapsed items, for example "Show all".
+Defaults to the collapsed items' names, separated by commas. */
+  expandLabel?: UiBreadcrumbs['expandLabel'] | undefined;
+};
+
+export type UiBreadcrumbsSolidJsProps = {
+  /** Accessible name of the navigation landmark, for example "Breadcrumb". */
+  'prop:label'?: UiBreadcrumbs['label'] | undefined;
+  /** The most items to show. A longer trail shows the first item, a button for the collapsed
+ones and the last `max-items - 1` items. `0` (the default) shows every item. */
+  'attr:max-items'?: UiBreadcrumbs['maxItems'] | undefined;
+  /** The most items to show. A longer trail shows the first item, a button for the collapsed
+ones and the last `max-items - 1` items. `0` (the default) shows every item. */
+  'prop:maxItems'?: UiBreadcrumbs['maxItems'] | undefined;
+  /** Accessible name of the button that shows collapsed items, for example "Show all".
+Defaults to the collapsed items' names, separated by commas. */
+  'attr:expand-label'?: UiBreadcrumbs['expandLabel'] | undefined;
+  /** Accessible name of the button that shows collapsed items, for example "Show all".
+Defaults to the collapsed items' names, separated by commas. */
+  'prop:expandLabel'?: UiBreadcrumbs['expandLabel'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1151,40 +1213,40 @@ export type UiDetailsSolidJsProps = {
 };
 
 export type UiDialogProps = {
-  /** Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
-firing events; focus still moves in and back. */
-  open?: UiDialog['open'] | undefined;
-  /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
-  label?: UiDialog['label'] | undefined;
   /** Maximum width: `sm`, `md` (the default) or `lg`. */
   size?: UiDialog['size'] | undefined;
-  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
-  'light-dismiss'?: UiDialog['lightDismiss'] | undefined;
-  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
-  lightDismiss?: UiDialog['lightDismiss'] | undefined;
   /** An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
 confirmation. It has no close button; Escape still closes it. */
   alert?: UiDialog['alert'] | undefined;
+  /** Whether the panel is open. Setting it opens or closes the panel without firing events;
+focus still moves in and back. */
+  open?: UiDialog['open'] | undefined;
+  /** The title, shown at the top. It names the panel; set it or fill the `label` slot. */
+  label?: UiDialog['label'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  'light-dismiss'?: UiDialog['lightDismiss'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  lightDismiss?: UiDialog['lightDismiss'] | undefined;
 
   /** The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
   'onui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 };
 
 export type UiDialogSolidJsProps = {
-  /** Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
-firing events; focus still moves in and back. */
-  'prop:open'?: UiDialog['open'] | undefined;
-  /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
-  'prop:label'?: UiDialog['label'] | undefined;
   /** Maximum width: `sm`, `md` (the default) or `lg`. */
   'prop:size'?: UiDialog['size'] | undefined;
-  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
-  'bool:light-dismiss'?: UiDialog['lightDismiss'] | undefined;
-  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
-  'prop:lightDismiss'?: UiDialog['lightDismiss'] | undefined;
   /** An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
 confirmation. It has no close button; Escape still closes it. */
   'prop:alert'?: UiDialog['alert'] | undefined;
+  /** Whether the panel is open. Setting it opens or closes the panel without firing events;
+focus still moves in and back. */
+  'prop:open'?: UiDialog['open'] | undefined;
+  /** The title, shown at the top. It names the panel; set it or fill the `label` slot. */
+  'prop:label'?: UiDialog['label'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  'bool:light-dismiss'?: UiDialog['lightDismiss'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  'prop:lightDismiss'?: UiDialog['lightDismiss'] | undefined;
   /** The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
   'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 
@@ -1206,6 +1268,56 @@ export type UiDividerSolidJsProps = {
   'prop:orientation'?: UiDivider['orientation'] | undefined;
   /** Text in the middle of the line, also the separator's accessible name. */
   'prop:label'?: UiDivider['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiDrawerProps = {
+  /** The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text. */
+  placement?: UiDrawer['placement'] | undefined;
+  /** A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens. */
+  'non-modal'?: UiDrawer['nonModal'] | undefined;
+  /** A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens. */
+  nonModal?: UiDrawer['nonModal'] | undefined;
+  /** Whether the panel is open. Setting it opens or closes the panel without firing events;
+focus still moves in and back. */
+  open?: UiDrawer['open'] | undefined;
+  /** The title, shown at the top. It names the panel; set it or fill the `label` slot. */
+  label?: UiDrawer['label'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  'light-dismiss'?: UiDrawer['lightDismiss'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  lightDismiss?: UiDrawer['lightDismiss'] | undefined;
+
+  /** The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+  'onui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+};
+
+export type UiDrawerSolidJsProps = {
+  /** The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text. */
+  'prop:placement'?: UiDrawer['placement'] | undefined;
+  /** A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens. */
+  'bool:non-modal'?: UiDrawer['nonModal'] | undefined;
+  /** A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens. */
+  'prop:nonModal'?: UiDrawer['nonModal'] | undefined;
+  /** Whether the panel is open. Setting it opens or closes the panel without firing events;
+focus still moves in and back. */
+  'prop:open'?: UiDrawer['open'] | undefined;
+  /** The title, shown at the top. It names the panel; set it or fill the `label` slot. */
+  'prop:label'?: UiDrawer['label'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  'bool:light-dismiss'?: UiDrawer['lightDismiss'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  'prop:lightDismiss'?: UiDrawer['lightDismiss'] | undefined;
+  /** The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2222,6 +2334,86 @@ focus or firing `ui-open`/`ui-close`. */
   textContent?: string | number | undefined;
 };
 
+export type UiSideNavGroupProps = {
+  /** The group name. Every group needs one, from this attribute or the `label` slot. */
+  label?: UiSideNavGroup['label'] | undefined;
+  /** Whether the group's items are shown. Set it on the group that holds the current page. */
+  expanded?: UiSideNavGroup['expanded'] | undefined;
+  /**  */
+  _rail?: UiSideNavGroup['_rail'] | undefined;
+
+  /** The user expanded the group. Cancelable. Not fired when `expanded` is set from code. */
+  'onui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user collapsed the group. Cancelable. Not fired when `expanded` is set from code. */
+  'onui-close'?: ((e: CustomEvent<void>) => void) | undefined;
+};
+
+export type UiSideNavGroupSolidJsProps = {
+  /** The group name. Every group needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiSideNavGroup['label'] | undefined;
+  /** Whether the group's items are shown. Set it on the group that holds the current page. */
+  'prop:expanded'?: UiSideNavGroup['expanded'] | undefined;
+  /**  */
+  'prop:_rail'?: UiSideNavGroup['_rail'] | undefined;
+  /** The user expanded the group. Cancelable. Not fired when `expanded` is set from code. */
+  'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user collapsed the group. Cancelable. Not fired when `expanded` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<void>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSideNavItemProps = {
+  /** The URL of the page. Without it the item is plain text. */
+  href?: UiSideNavItem['href'] | undefined;
+  /** The item is the page the user is on (`aria-current="page"`). Mark one item. */
+  current?: UiSideNavItem['current'] | undefined;
+  /**  */
+  _rail?: UiSideNavItem['_rail'] | undefined;
+};
+
+export type UiSideNavItemSolidJsProps = {
+  /** The URL of the page. Without it the item is plain text. */
+  'prop:href'?: UiSideNavItem['href'] | undefined;
+  /** The item is the page the user is on (`aria-current="page"`). Mark one item. */
+  'prop:current'?: UiSideNavItem['current'] | undefined;
+  /**  */
+  'prop:_rail'?: UiSideNavItem['_rail'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSideNavProps = {
+  /** Accessible name of the navigation landmark, for example "Main". Without it there is no
+landmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,
+which already is one. */
+  label?: UiSideNav['label'] | undefined;
+  /** Collapses the navigation to its icons (a rail). Names stay the accessible names and show
+as tooltips. Give every item and group an icon. */
+  collapsed?: UiSideNav['collapsed'] | undefined;
+};
+
+export type UiSideNavSolidJsProps = {
+  /** Accessible name of the navigation landmark, for example "Main". Without it there is no
+landmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,
+which already is one. */
+  'prop:label'?: UiSideNav['label'] | undefined;
+  /** Collapses the navigation to its icons (a rail). Names stay the accessible names and show
+as tooltips. Give every item and group an icon. */
+  'prop:collapsed'?: UiSideNav['collapsed'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type UiSkeletonProps = {
   /** Shape: lines of `text`, a `block` or a `circle`. */
   variant?: UiSkeleton['variant'] | undefined;
@@ -2393,6 +2585,71 @@ export type UiStatSolidJsProps = {
   'prop:sentiment'?: UiStat['sentiment'] | undefined;
   /** Context under the value, for example "vs. last month". */
   'prop:hint'?: UiStat['hint'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiStepProps = {
+  /** Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is
+identified by its index (`'0'`, `'1'`, …). */
+  value?: UiStep['value'] | undefined;
+  /** `complete` shows a check mark and, in a linear stepper, lets the user go on to the next
+step; `error` shows an exclamation mark. Say it in the description too. */
+  status?: UiStep['status'] | undefined;
+  /** Text under the name. The `description` slot replaces it. */
+  description?: UiStep['description'] | undefined;
+  /** The user cannot go to the step. */
+  disabled?: UiStep['disabled'] | undefined;
+};
+
+export type UiStepSolidJsProps = {
+  /** Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is
+identified by its index (`'0'`, `'1'`, …). */
+  'prop:value'?: UiStep['value'] | undefined;
+  /** `complete` shows a check mark and, in a linear stepper, lets the user go on to the next
+step; `error` shows an exclamation mark. Say it in the description too. */
+  'prop:status'?: UiStep['status'] | undefined;
+  /** Text under the name. The `description` slot replaces it. */
+  'prop:description'?: UiStep['description'] | undefined;
+  /** The user cannot go to the step. */
+  'prop:disabled'?: UiStep['disabled'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiStepperProps = {
+  /** The current step's `value` (its index as a string when it has none). Empty or unknown
+values make the first step current and are replaced with its value. */
+  value?: UiStepper['value'] | undefined;
+  /** Accessible name of the list of steps, for example "Checkout steps". */
+  label?: UiStepper['label'] | undefined;
+  /** The user may go to a step only when every step before it is `complete`. */
+  linear?: UiStepper['linear'] | undefined;
+  /** Steps in a row (`horizontal`) or a column (`vertical`). */
+  orientation?: UiStepper['orientation'] | undefined;
+
+  /** The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`. */
+  'onui-change'?: ((e: CustomEvent<StepperChangeDetail>) => void) | undefined;
+};
+
+export type UiStepperSolidJsProps = {
+  /** The current step's `value` (its index as a string when it has none). Empty or unknown
+values make the first step current and are replaced with its value. */
+  'prop:value'?: UiStepper['value'] | undefined;
+  /** Accessible name of the list of steps, for example "Checkout steps". */
+  'prop:label'?: UiStepper['label'] | undefined;
+  /** The user may go to a step only when every step before it is `complete`. */
+  'prop:linear'?: UiStepper['linear'] | undefined;
+  /** Steps in a row (`horizontal`) or a column (`vertical`). */
+  'prop:orientation'?: UiStepper['orientation'] | undefined;
+  /** The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`. */
+  'on:ui-change'?: ((e: CustomEvent<StepperChangeDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -3159,6 +3416,80 @@ export type CustomElements = {
    * - `--ui-badge-radius`: Corner radius. Defaults to `--ui-radius-full`. (default: `undefined`)
    */
   'ui-badge': Partial<UiBadgeProps & BaseProps<UiBadge> & BaseEvents>;
+
+  /**
+   * One step of a `ui-breadcrumbs` trail: a link to a page above the current one, or the current
+   * page itself (the last item, marked with `aria-current="page"`). Items after the first show a
+   * separator (`/`) before them.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `href`: The URL of the page. Without it the item is plain text.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The page name.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-breadcrumb-item-max-width`: Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<a>`, or a `<span>` when there is no `href`.
+   * - `icon`: Wrapper around the separator before the item. Hidden on the first item.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `current`: The item is the current page.
+   */
+  'ui-breadcrumb-item': Partial<UiBreadcrumbItemProps & BaseProps<UiBreadcrumbItem> & BaseEvents>;
+
+  /**
+   * The path from the top of a site or application to the current page, as a list of links in a
+   * navigation landmark. The last `ui-breadcrumb-item` is the current page (`aria-current="page"`).
+   * With `max-items`, a long trail collapses its middle items behind a button after the first
+   * item; activating the button shows them all.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the navigation landmark, for example "Breadcrumb".
+   * - `max-items`/`maxItems`: The most items to show. A longer trail shows the first item, a button for the collapsed
+   * ones and the last `max-items - 1` items. `0` (the default) shows every item.
+   * - `expand-label`/`expandLabel`: Accessible name of the button that shows collapsed items, for example "Show all".
+   * Defaults to the collapsed items' names, separated by commas.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-breadcrumb-item` elements, from the top level to the current page.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-breadcrumbs-gap`: Space between items and separators. Defaults to `--ui-space-gap-sm`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The list of items (`role="list"`) inside the `<nav>`.
+   */
+  'ui-breadcrumbs': Partial<UiBreadcrumbsProps & BaseProps<UiBreadcrumbs> & BaseEvents>;
 
   /**
    * Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key
@@ -3952,13 +4283,13 @@ export type CustomElements = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
-   * - `open`: Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
-   * firing events; focus still moves in and back.
-   * - `label`: The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).
    * - `size`: Maximum width: `sm`, `md` (the default) or `lg`.
-   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).
    * - `alert`: An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
    * confirmation. It has no close button; Escape still closes it.
+   * - `open`: Whether the panel is open. Setting it opens or closes the panel without firing events;
+   * focus still moves in and back.
+   * - `label`: The title, shown at the top. It names the panel; set it or fill the `label` slot.
+   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.
    *
    * ## Events
    *
@@ -3979,8 +4310,8 @@ export type CustomElements = {
    *
    * Methods that can be called to access component functionality.
    *
-   * - `show() => void`: Opens the dialog. Fires no event.
-   * - `hide() => void`: Closes the dialog. Fires no event.
+   * - `show() => void`: Opens the panel. Fires no event.
+   * - `hide() => void`: Closes the panel. Fires no event.
    *
    * ## CSS Custom Properties
    *
@@ -4042,6 +4373,79 @@ export type CustomElements = {
    * - `label`: Wrapper around the label. Hidden without a label.
    */
   'ui-divider': Partial<UiDividerProps & BaseProps<UiDivider> & BaseEvents>;
+
+  /**
+   * A panel that slides in from an edge of the viewport (start, end or bottom) with a title,
+   * content and actions: navigation, filters, details of a selected row. Modal by default: a
+   * native `<dialog>` in the top layer that makes the rest of the page inert and locks page
+   * scrolling. With `non-modal`, it is a `popover="manual"` panel in the top layer and the page
+   * stays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the
+   * backdrop close it with a cancelable `ui-close`.
+   *
+   * Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,
+   * else the first focusable element in the content, else the drawer, and returns where it was
+   * when the drawer closes with focus inside it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `placement`: The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text.
+   * - `non-modal`/`nonModal`: A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+   * Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens.
+   * - `open`: Whether the panel is open. Setting it opens or closes the panel without firing events;
+   * focus still moves in and back.
+   * - `label`: The title, shown at the top. It names the panel; set it or fill the `label` slot.
+   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-close`: The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content.
+   * - `label`: The title, when it needs markup. Use the `label` attribute for plain text.
+   * - `footer`: Actions, such as Cancel and Apply buttons, at the bottom.
+   * - `live`: Reserved: the toast region and the `announce()` live regions move here while a modal drawer is open, because the page outside it is inert. Do not put content here.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the panel. Fires no event.
+   * - `hide() => void`: Closes the panel. Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-drawer-size`: Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport. (default: `undefined`)
+   * - `--ui-drawer-padding`: Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. (default: `undefined`)
+   * - `--ui-drawer-bg`: Background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The drawer: a native `<dialog>`, or a `popover="manual"` element with `role="dialog"` when `non-modal`.
+   * - `header`: Wrapper around the title and the close button.
+   * - `label`: The title (a heading that names the drawer).
+   * - `control`: The close `<button>`.
+   * - `body`: Wrapper around the content; it scrolls when the content is tall.
+   * - `footer`: Wrapper around the footer. Not rendered when the footer slot is empty.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The drawer is open.
+   */
+  'ui-drawer': Partial<UiDrawerProps & BaseProps<UiDrawer> & BaseEvents>;
 
   /**
    * What a page, table or panel shows when it has nothing to show yet: an icon or illustration,
@@ -5275,6 +5679,129 @@ export type CustomElements = {
   'ui-select': Partial<UiSelectProps & BaseProps<UiSelect> & BaseEvents>;
 
   /**
+   * A section of a `ui-side-nav` that shows and hides its own items (`ui-side-nav-item`, or
+   * nested groups) behind a button, as a disclosure.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: The group name. Every group needs one, from this attribute or the `label` slot.
+   * - `expanded`: Whether the group's items are shown. Set it on the group that holds the current page.
+   * - `_rail`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The user expanded the group. Cancelable. Not fired when `expanded` is set from code.
+   * - `ui-close`: The user collapsed the group. Cancelable. Not fired when `expanded` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The group's `ui-side-nav-item` and `ui-side-nav-group` elements.
+   * - `label`: The group name, when it needs markup. Use the `label` attribute for plain text.
+   * - `icon`: An icon before the name; the only thing shown when the navigation is collapsed.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The `<button>` that shows and hides the items.
+   * - `icon`: Wrapper around the icon slot.
+   * - `label`: Wrapper around the group name.
+   * - `suffix`: The chevron, which turns when the group is expanded.
+   * - `body`: The list of the group's items (`role="list"`). Hidden while the group is not expanded.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `rail`: The navigation is collapsed to icons.
+   */
+  'ui-side-nav-group': Partial<UiSideNavGroupProps & BaseProps<UiSideNavGroup> & BaseEvents>;
+
+  /**
+   * A link in a `ui-side-nav`, with an optional icon. Mark the page the user is on with
+   * `current`. When the navigation is `collapsed`, only the icon shows; the text stays the
+   * accessible name and becomes the tooltip (`title`).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `href`: The URL of the page. Without it the item is plain text.
+   * - `current`: The item is the page the user is on (`aria-current="page"`). Mark one item.
+   * - `_rail`: undefined (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The page name.
+   * - `icon`: An icon before the name (for example `ui-icon`); the only thing shown when the navigation is collapsed.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<a>`, or a `<span>` when there is no `href`.
+   * - `icon`: Wrapper around the icon slot.
+   * - `label`: Wrapper around the page name.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `rail`: The navigation is collapsed to icons.
+   */
+  'ui-side-nav-item': Partial<UiSideNavItemProps & BaseProps<UiSideNavItem> & BaseEvents>;
+
+  /**
+   * The main navigation of an application, in a navigation landmark named by `label`: a list of
+   * `ui-side-nav-item` links and `ui-side-nav-group` sections that expand to show their own
+   * items. The app marks the page the user is on with `current` on its item. `collapsed` narrows
+   * it to icons (a rail), with each name as the accessible name and tooltip.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the navigation landmark, for example "Main". Without it there is no
+   * landmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,
+   * which already is one.
+   * - `collapsed`: Collapses the navigation to its icons (a rail). Names stay the accessible names and show
+   * as tooltips. Give every item and group an icon.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-side-nav-item` and `ui-side-nav-group` elements.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-side-nav-indent`: Indent of each nested level. Defaults to the icon size plus the gap, so nested names line up with their group's name. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The list of top-level items (`role="list"`), inside the `<nav>` when there is a `label`.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `collapsed`: The navigation is collapsed to icons.
+   */
+  'ui-side-nav': Partial<UiSideNavProps & BaseProps<UiSideNav> & BaseEvents>;
+
+  /**
    * A placeholder in the shape of content that is still loading: lines of text, a block (an
    * image, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under
    * `prefers-reduced-motion`.
@@ -5481,6 +6008,94 @@ export type CustomElements = {
    * - `hint`: Wrapper around the hint. Hidden when empty.
    */
   'ui-stat': Partial<UiStatProps & BaseProps<UiStat> & BaseEvents>;
+
+  /**
+   * One step of a `ui-stepper`: a button with the step's number (a check mark when it is
+   * complete, an exclamation mark when it has an error), its name and an optional description.
+   * The app sets `status`; the stepper marks the current step and works out which the user may
+   * go to.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is
+   * identified by its index (`'0'`, `'1'`, …).
+   * - `status`: `complete` shows a check mark and, in a linear stepper, lets the user go on to the next
+   * step; `error` shows an exclamation mark. Say it in the description too.
+   * - `description`: Text under the name. The `description` slot replaces it.
+   * - `disabled`: The user cannot go to the step.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The step's name.
+   * - `description`: Text under the name, such as "Optional" or "2 fields need attention". Say a step's `status` here: the indicator alone is not announced.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<button>` that goes to the step.
+   * - `indicator`: The circle with the number, check mark or exclamation mark.
+   * - `label`: Wrapper around the name.
+   * - `description`: Wrapper around the description.
+   * - `connector`: The line to the next step. Hidden on the last step.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `current`: The step is the current one.
+   * - `vertical`: The stepper lays its steps out in a column.
+   */
+  'ui-step': Partial<UiStepProps & BaseProps<UiStep> & BaseEvents>;
+
+  /**
+   * The steps of a multi-step process (a wizard), with the current one marked and each step's
+   * status. The app shows the current step's content and sets each step's `status`. In a
+   * `linear` stepper the user may go to a step only when every step before it is complete;
+   * otherwise to any enabled step. Every move the user makes fires a cancelable `ui-change`,
+   * the hook for validating the current step before leaving it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The current step's `value` (its index as a string when it has none). Empty or unknown
+   * values make the first step current and are replaced with its value.
+   * - `label`: Accessible name of the list of steps, for example "Checkout steps".
+   * - `linear`: The user may go to a step only when every step before it is `complete`.
+   * - `orientation`: Steps in a row (`horizontal`) or a column (`vertical`).
+   * - `steps`: The `ui-step` children, in order. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-change`: The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-step` elements, in order.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `next() => void`: Moves to the next step the user may go to, without firing `ui-change`. In a `linear` stepper, mark the current step `complete` first.
+   * - `previous() => void`: Moves to the previous step the user may go to, without firing `ui-change`.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The list of steps (`role="list"`).
+   */
+  'ui-stepper': Partial<UiStepperProps & BaseProps<UiStepper> & BaseEvents>;
 
   /**
    * An on/off switch for a setting, associated with its form like a checkbox.
@@ -6378,6 +6993,84 @@ export type CustomElementsSolidJs = {
   'ui-badge': Partial<UiBadgeProps & UiBadgeSolidJsProps & BaseProps<UiBadge> & BaseEvents>;
 
   /**
+   * One step of a `ui-breadcrumbs` trail: a link to a page above the current one, or the current
+   * page itself (the last item, marked with `aria-current="page"`). Items after the first show a
+   * separator (`/`) before them.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `href`: The URL of the page. Without it the item is plain text.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The page name.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-breadcrumb-item-max-width`: Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<a>`, or a `<span>` when there is no `href`.
+   * - `icon`: Wrapper around the separator before the item. Hidden on the first item.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `current`: The item is the current page.
+   */
+  'ui-breadcrumb-item': Partial<
+    UiBreadcrumbItemProps & UiBreadcrumbItemSolidJsProps & BaseProps<UiBreadcrumbItem> & BaseEvents
+  >;
+
+  /**
+   * The path from the top of a site or application to the current page, as a list of links in a
+   * navigation landmark. The last `ui-breadcrumb-item` is the current page (`aria-current="page"`).
+   * With `max-items`, a long trail collapses its middle items behind a button after the first
+   * item; activating the button shows them all.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the navigation landmark, for example "Breadcrumb".
+   * - `max-items`/`maxItems`: The most items to show. A longer trail shows the first item, a button for the collapsed
+   * ones and the last `max-items - 1` items. `0` (the default) shows every item.
+   * - `expand-label`/`expandLabel`: Accessible name of the button that shows collapsed items, for example "Show all".
+   * Defaults to the collapsed items' names, separated by commas.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-breadcrumb-item` elements, from the top level to the current page.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-breadcrumbs-gap`: Space between items and separators. Defaults to `--ui-space-gap-sm`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The list of items (`role="list"`) inside the `<nav>`.
+   */
+  'ui-breadcrumbs': Partial<
+    UiBreadcrumbsProps & UiBreadcrumbsSolidJsProps & BaseProps<UiBreadcrumbs> & BaseEvents
+  >;
+
+  /**
    * Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key
    * focus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native
    * buttons; the group fires no events.
@@ -7189,13 +7882,13 @@ export type CustomElementsSolidJs = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
-   * - `open`: Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
-   * firing events; focus still moves in and back.
-   * - `label`: The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).
    * - `size`: Maximum width: `sm`, `md` (the default) or `lg`.
-   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).
    * - `alert`: An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
    * confirmation. It has no close button; Escape still closes it.
+   * - `open`: Whether the panel is open. Setting it opens or closes the panel without firing events;
+   * focus still moves in and back.
+   * - `label`: The title, shown at the top. It names the panel; set it or fill the `label` slot.
+   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.
    *
    * ## Events
    *
@@ -7216,8 +7909,8 @@ export type CustomElementsSolidJs = {
    *
    * Methods that can be called to access component functionality.
    *
-   * - `show() => void`: Opens the dialog. Fires no event.
-   * - `hide() => void`: Closes the dialog. Fires no event.
+   * - `show() => void`: Opens the panel. Fires no event.
+   * - `hide() => void`: Closes the panel. Fires no event.
    *
    * ## CSS Custom Properties
    *
@@ -7279,6 +7972,79 @@ export type CustomElementsSolidJs = {
    * - `label`: Wrapper around the label. Hidden without a label.
    */
   'ui-divider': Partial<UiDividerProps & UiDividerSolidJsProps & BaseProps<UiDivider> & BaseEvents>;
+
+  /**
+   * A panel that slides in from an edge of the viewport (start, end or bottom) with a title,
+   * content and actions: navigation, filters, details of a selected row. Modal by default: a
+   * native `<dialog>` in the top layer that makes the rest of the page inert and locks page
+   * scrolling. With `non-modal`, it is a `popover="manual"` panel in the top layer and the page
+   * stays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the
+   * backdrop close it with a cancelable `ui-close`.
+   *
+   * Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,
+   * else the first focusable element in the content, else the drawer, and returns where it was
+   * when the drawer closes with focus inside it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `placement`: The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text.
+   * - `non-modal`/`nonModal`: A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+   * Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens.
+   * - `open`: Whether the panel is open. Setting it opens or closes the panel without firing events;
+   * focus still moves in and back.
+   * - `label`: The title, shown at the top. It names the panel; set it or fill the `label` slot.
+   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-close`: The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content.
+   * - `label`: The title, when it needs markup. Use the `label` attribute for plain text.
+   * - `footer`: Actions, such as Cancel and Apply buttons, at the bottom.
+   * - `live`: Reserved: the toast region and the `announce()` live regions move here while a modal drawer is open, because the page outside it is inert. Do not put content here.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the panel. Fires no event.
+   * - `hide() => void`: Closes the panel. Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-drawer-size`: Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport. (default: `undefined`)
+   * - `--ui-drawer-padding`: Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. (default: `undefined`)
+   * - `--ui-drawer-bg`: Background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The drawer: a native `<dialog>`, or a `popover="manual"` element with `role="dialog"` when `non-modal`.
+   * - `header`: Wrapper around the title and the close button.
+   * - `label`: The title (a heading that names the drawer).
+   * - `control`: The close `<button>`.
+   * - `body`: Wrapper around the content; it scrolls when the content is tall.
+   * - `footer`: Wrapper around the footer. Not rendered when the footer slot is empty.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The drawer is open.
+   */
+  'ui-drawer': Partial<UiDrawerProps & UiDrawerSolidJsProps & BaseProps<UiDrawer> & BaseEvents>;
 
   /**
    * What a page, table or panel shows when it has nothing to show yet: an icon or illustration,
@@ -8537,6 +9303,135 @@ export type CustomElementsSolidJs = {
   'ui-select': Partial<UiSelectProps & UiSelectSolidJsProps & BaseProps<UiSelect> & BaseEvents>;
 
   /**
+   * A section of a `ui-side-nav` that shows and hides its own items (`ui-side-nav-item`, or
+   * nested groups) behind a button, as a disclosure.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: The group name. Every group needs one, from this attribute or the `label` slot.
+   * - `expanded`: Whether the group's items are shown. Set it on the group that holds the current page.
+   * - `_rail`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The user expanded the group. Cancelable. Not fired when `expanded` is set from code.
+   * - `ui-close`: The user collapsed the group. Cancelable. Not fired when `expanded` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The group's `ui-side-nav-item` and `ui-side-nav-group` elements.
+   * - `label`: The group name, when it needs markup. Use the `label` attribute for plain text.
+   * - `icon`: An icon before the name; the only thing shown when the navigation is collapsed.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The `<button>` that shows and hides the items.
+   * - `icon`: Wrapper around the icon slot.
+   * - `label`: Wrapper around the group name.
+   * - `suffix`: The chevron, which turns when the group is expanded.
+   * - `body`: The list of the group's items (`role="list"`). Hidden while the group is not expanded.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `rail`: The navigation is collapsed to icons.
+   */
+  'ui-side-nav-group': Partial<
+    UiSideNavGroupProps & UiSideNavGroupSolidJsProps & BaseProps<UiSideNavGroup> & BaseEvents
+  >;
+
+  /**
+   * A link in a `ui-side-nav`, with an optional icon. Mark the page the user is on with
+   * `current`. When the navigation is `collapsed`, only the icon shows; the text stays the
+   * accessible name and becomes the tooltip (`title`).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `href`: The URL of the page. Without it the item is plain text.
+   * - `current`: The item is the page the user is on (`aria-current="page"`). Mark one item.
+   * - `_rail`: undefined (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The page name.
+   * - `icon`: An icon before the name (for example `ui-icon`); the only thing shown when the navigation is collapsed.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<a>`, or a `<span>` when there is no `href`.
+   * - `icon`: Wrapper around the icon slot.
+   * - `label`: Wrapper around the page name.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `rail`: The navigation is collapsed to icons.
+   */
+  'ui-side-nav-item': Partial<
+    UiSideNavItemProps & UiSideNavItemSolidJsProps & BaseProps<UiSideNavItem> & BaseEvents
+  >;
+
+  /**
+   * The main navigation of an application, in a navigation landmark named by `label`: a list of
+   * `ui-side-nav-item` links and `ui-side-nav-group` sections that expand to show their own
+   * items. The app marks the page the user is on with `current` on its item. `collapsed` narrows
+   * it to icons (a rail), with each name as the accessible name and tooltip.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the navigation landmark, for example "Main". Without it there is no
+   * landmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,
+   * which already is one.
+   * - `collapsed`: Collapses the navigation to its icons (a rail). Names stay the accessible names and show
+   * as tooltips. Give every item and group an icon.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-side-nav-item` and `ui-side-nav-group` elements.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-side-nav-indent`: Indent of each nested level. Defaults to the icon size plus the gap, so nested names line up with their group's name. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The list of top-level items (`role="list"`), inside the `<nav>` when there is a `label`.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `collapsed`: The navigation is collapsed to icons.
+   */
+  'ui-side-nav': Partial<
+    UiSideNavProps & UiSideNavSolidJsProps & BaseProps<UiSideNav> & BaseEvents
+  >;
+
+  /**
    * A placeholder in the shape of content that is still loading: lines of text, a block (an
    * image, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under
    * `prefers-reduced-motion`.
@@ -8747,6 +9642,94 @@ export type CustomElementsSolidJs = {
    * - `hint`: Wrapper around the hint. Hidden when empty.
    */
   'ui-stat': Partial<UiStatProps & UiStatSolidJsProps & BaseProps<UiStat> & BaseEvents>;
+
+  /**
+   * One step of a `ui-stepper`: a button with the step's number (a check mark when it is
+   * complete, an exclamation mark when it has an error), its name and an optional description.
+   * The app sets `status`; the stepper marks the current step and works out which the user may
+   * go to.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is
+   * identified by its index (`'0'`, `'1'`, …).
+   * - `status`: `complete` shows a check mark and, in a linear stepper, lets the user go on to the next
+   * step; `error` shows an exclamation mark. Say it in the description too.
+   * - `description`: Text under the name. The `description` slot replaces it.
+   * - `disabled`: The user cannot go to the step.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The step's name.
+   * - `description`: Text under the name, such as "Optional" or "2 fields need attention". Say a step's `status` here: the indicator alone is not announced.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<button>` that goes to the step.
+   * - `indicator`: The circle with the number, check mark or exclamation mark.
+   * - `label`: Wrapper around the name.
+   * - `description`: Wrapper around the description.
+   * - `connector`: The line to the next step. Hidden on the last step.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `current`: The step is the current one.
+   * - `vertical`: The stepper lays its steps out in a column.
+   */
+  'ui-step': Partial<UiStepProps & UiStepSolidJsProps & BaseProps<UiStep> & BaseEvents>;
+
+  /**
+   * The steps of a multi-step process (a wizard), with the current one marked and each step's
+   * status. The app shows the current step's content and sets each step's `status`. In a
+   * `linear` stepper the user may go to a step only when every step before it is complete;
+   * otherwise to any enabled step. Every move the user makes fires a cancelable `ui-change`,
+   * the hook for validating the current step before leaving it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The current step's `value` (its index as a string when it has none). Empty or unknown
+   * values make the first step current and are replaced with its value.
+   * - `label`: Accessible name of the list of steps, for example "Checkout steps".
+   * - `linear`: The user may go to a step only when every step before it is `complete`.
+   * - `orientation`: Steps in a row (`horizontal`) or a column (`vertical`).
+   * - `steps`: The `ui-step` children, in order. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-change`: The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-step` elements, in order.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `next() => void`: Moves to the next step the user may go to, without firing `ui-change`. In a `linear` stepper, mark the current step `complete` first.
+   * - `previous() => void`: Moves to the previous step the user may go to, without firing `ui-change`.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The list of steps (`role="list"`).
+   */
+  'ui-stepper': Partial<UiStepperProps & UiStepperSolidJsProps & BaseProps<UiStepper> & BaseEvents>;
 
   /**
    * An on/off switch for a setting, associated with its form like a checkbox.
@@ -9430,6 +10413,10 @@ export type CustomCssProperties = {
   '--ui-badge-border-color'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-full`. */
   '--ui-badge-radius'?: string | undefined;
+  /** Maximum inline size of the page name before it is cut off with an ellipsis. Defaults to `16rem`. Set it on `ui-breadcrumbs` for every item. */
+  '--ui-breadcrumb-item-max-width'?: string | undefined;
+  /** Space between items and separators. Defaults to `--ui-space-gap-sm`. */
+  '--ui-breadcrumbs-gap'?: string | undefined;
   /** Outer corner radius of the group. Defaults to `--ui-radius-control`. */
   '--ui-button-group-radius'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-control`. */
@@ -9522,6 +10509,12 @@ export type CustomCssProperties = {
   '--ui-divider-width'?: string | undefined;
   /** Space before and after the divider. Defaults to `--ui-space-gap-md`. */
   '--ui-divider-spacing'?: string | undefined;
+  /** Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport. */
+  '--ui-drawer-size'?: string | undefined;
+  /** Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. */
+  '--ui-drawer-padding'?: string | undefined;
+  /** Background. Defaults to `--ui-color-surface-overlay`. */
+  '--ui-drawer-bg'?: string | undefined;
   /** Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`). */
   '--ui-empty-state-icon-size'?: string | undefined;
   /** Colour of the icon. Defaults to `--ui-color-text-muted`. */
@@ -9622,6 +10615,8 @@ export type CustomCssProperties = {
   '--ui-select-border-color'?: string | undefined;
   /** Maximum block size of the list before it scrolls. Defaults to `20rem`. */
   '--ui-select-panel-max-height'?: string | undefined;
+  /** Indent of each nested level. Defaults to the icon size plus the gap, so nested names line up with their group's name. */
+  '--ui-side-nav-indent'?: string | undefined;
   /** Colour of the placeholder. Defaults to `--ui-color-border-subtle`. */
   '--ui-skeleton-color'?: string | undefined;
   /** Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). */
