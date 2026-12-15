@@ -2,7 +2,7 @@
   "name": "ci",
   "version": "0.0.0",
   "private": true,
-  "description": "Logic behind the CI workflows (TDD §21, §23, §26): visual baseline updates, workflow and action-pinning checks, licence allowlist, no-telemetry check, benchmark trends.",
+  "description": "Logic behind the CI workflows (TDD \u00a721, \u00a723, \u00a726): visual baseline updates, workflow and action-pinning checks, licence allowlist, no-telemetry check, benchmark trends.",
   "type": "module",
   "bin": {
     "heliumui-ci": "./src/cli.ts"
@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "@types/node": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "yaml": "^2.9.1"
   }
 }

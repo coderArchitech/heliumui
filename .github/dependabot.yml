@@ -1,0 +1,18 @@
+# Keeps SHA-pinned actions current (TDD §26 "Actions pinning"; task R-06). Dependabot rewrites
+# the SHA and the `# vX.Y.Z` comment together. npm dependencies are updated by hand for now
+# (pnpm `minimumReleaseAge` holds back versions younger than 3 days); the Playwright image digest
+# in ci.yml / visual-update.yml moves with the `playwright` devDependency.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories: ["/", "/.github/actions/*"]
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7 # same idea as minimumReleaseAge
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

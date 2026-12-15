@@ -29,7 +29,22 @@ Skipped jobs count as passing (the `features` outputs of `verify` switch `storie
 
 ### Pinning
 
-Actions are pinned to commit SHAs with the release tag in a comment (checkout v7.0.1, setup-node v7.2.0, pnpm/action-setup v6.1.1, upload-artifact v7.0.2, download-artifact v8.0.2), and the Playwright image to `v1.65.1-noble@sha256:…`, which must match the `playwright` devDependency. Keeping them current (Dependabot or Renovate for `github-actions` and the image) is part of R-06.
+Actions are pinned to commit SHAs with the release tag in a comment (checkout v7.0.1, setup-node v7.2.0, pnpm/action-setup v6.1.1, upload-artifact v7.0.2, download-artifact v8.0.2, changesets/action v2.1.2, codeql-action v4.39.5, dependency-review-action v5.0.1, scorecard-action v2.6.0), and the Playwright image to `v1.65.1-noble@sha256:…`, which must match the `playwright` devDependency. New actions: take the SHA of a release at least two weeks old (`git ls-remote --tags https://github.com/<owner>/<repo>`, the `^{}` line for annotated tags).
+
+This is enforced, not just a convention: `node tools/ci/src/cli.ts workflows` fails on a remote `uses:` that is not a full 40-character SHA with a `# vX.Y.Z` comment, a container or `docker://` image without a `sha256` digest, any `pull_request_target` trigger, missing or writable top-level `permissions` (jobs ask for `write` themselves), an attacker-controlled event field (`github.event.pull_request.title`, `github.head_ref`, …) expanded inside a `run:` script (pass it through `env:`), or something that looks like a token. It runs in `verify` (the `tools/ci` node tests check this repository's workflows) and in `security.yml`. [Dependabot](../../.github/dependabot.yml) proposes action updates weekly, SHA and comment together, with a 7-day cooldown.
+
+## Security workflow (`security.yml`)
+
+TDD §26, task R-06. Runs on every PR, on pushes to `main`, and weekly (Monday 05:17 UTC).
+
+| Check name | Runs |
+| --- | --- |
+| `codeql (javascript-typescript)`, `codeql (actions)` | CodeQL `security-extended`, no build (`build-mode: none`); results in Security → Code scanning |
+| `dependency-review` (PRs) | Fails when the PR adds a dependency with a known vulnerability of moderate severity or worse |
+| `supply-chain` | `tools/ci workflows` (above); `tools/ci licenses`: production dependencies of the published packages must be MIT, MIT-0, ISC, 0BSD, BSD-2/3-Clause or Apache-2.0 (an SPDX `OR` passes if one side does), and no production dependency anywhere in the workspace may be strong copyleft (GPL, AGPL, SSPL, EUPL) without an alternative; then builds the packages and runs `tools/ci telemetry`: no `fetch(`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` or `EventSource` in any `packages/*/dist` or `cdn` file, except one call per allowlisted source found through the file's source map (only `src/icon/registry.ts`, the icon loader) |
+| `scorecard` (main, weekly) | OpenSSF Scorecard, SARIF to code scanning and published to the Scorecard API (target 7 or more) |
+
+Locally: `node tools/ci/src/cli.ts workflows`, `… licenses`, and after `pnpm build`, `… telemetry`. The TDD names `license-checker`; `pnpm licenses list --json` gives the same data without another dependency.
 
 ## Branch protection for `main`
 
@@ -41,4 +56,5 @@ Set these in **Settings → Rules → Rulesets** (or classic branch protection) 
 - **Allowed merge methods**: squash only (repository setting), with the default commit message set to "Pull request title".
 - **Block force pushes** and **restrict deletions**; require linear history.
 - Do not allow bypassing, except a release bot if `release.yml` needs to push the version commit (decide in the release tasks).
-- Later: `security.yml` checks (R-06) and the `api-diff-override` label flow (R-08) add to this list.
+- Also required: `codeql (javascript-typescript)`, `codeql (actions)`, `dependency-review` and `supply-chain` from `security.yml` (R-06). Enable **code scanning** (Settings → Code security) so CodeQL and Scorecard results upload, and Dependabot version updates for `github-actions`.
+- Later: the `api-diff-override` label flow (R-08) adds to this list.
