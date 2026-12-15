@@ -8,7 +8,8 @@ import './define.js';
 import { UiFormatNumber } from './define.js';
 
 // Some languages group digits with (narrow) no-break spaces.
-const text = (el: HTMLElement) => el.shadowRoot!.textContent!.trim().replace(/[\u00a0\u202f]/g, ' ');
+const text = (el: HTMLElement) =>
+  el.shadowRoot!.textContent!.trim().replace(/[\u00a0\u202f]/g, ' ');
 
 afterEach(() => vi.restoreAllMocks());
 
