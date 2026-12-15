@@ -9,15 +9,18 @@ import { expect, fn, userEvent } from 'storybook/test';
 import '../button/define.js';
 import '../checkbox/define.js';
 import '../input/define.js';
+import '../stack/define.js';
 import './define.js';
 import type { UiDrawer } from './define.js';
 
 const { args, argTypes, template } = getStorybookHelpers('ui-drawer');
 
 const filters = html`
-  <ui-input label="Search" type="search"></ui-input>
-  <ui-checkbox label="Only open orders" checked></ui-checkbox>
-  <ui-checkbox label="Include archived"></ui-checkbox>
+  <ui-stack gap="md">
+    <ui-input label="Search" type="search"></ui-input>
+    <ui-checkbox label="Only open orders" checked></ui-checkbox>
+    <ui-checkbox label="Include archived"></ui-checkbox>
+  </ui-stack>
   <ui-button slot="footer" variant="secondary">Reset</ui-button>
   <ui-button slot="footer" variant="primary">Apply</ui-button>
 `;
