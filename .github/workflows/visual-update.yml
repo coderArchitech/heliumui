@@ -5,8 +5,10 @@
 #
 # Security: `pull_request` (never `pull_request_target`), same-repository PRs only (a fork's
 # branch cannot be pushed to). The PR's code runs only in `regenerate`, read-only and without
-# secrets. `commit` runs no PR code: it takes tools/ci from the base commit, which accepts only
-# PNG files at baseline paths from the artifact, and pushes with the job's GITHUB_TOKEN.
+# secrets. `commit` runs no PR code and never checks out PR files: it takes tools/ci from the base
+# commit, which accepts only PNG files at baseline paths from the artifact, creates the commit
+# through the Git Data API on top of the PR head's tree, and moves the branch only as a
+# fast-forward, with the job's GITHUB_TOKEN.
 #
 # A push made with GITHUB_TOKEN does not start CI: push another commit, or close and reopen the
 # PR, to run the checks on the new baselines.
@@ -77,17 +79,12 @@ jobs:
     permissions:
       contents: write # push the baseline commit to the PR branch
     steps:
-      - name: Check out the PR branch (no PR code is run)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.ref }}
-          path: pr
+      # Only the base commit is checked out (trusted tools/ci). No PR files or objects are fetched:
+      # the commit is created through the Git Data API on top of the PR head's tree.
       - name: Check out tools/ci from the base commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.base.sha }}
-          path: base
-          persist-credentials: false
           sparse-checkout: tools/ci
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -96,22 +93,14 @@ jobs:
         with:
           name: visual-baselines
           path: ${{ runner.temp }}/baselines
-      - name: Apply the baselines (PNG files at __visual__ paths only)
-        run: node base/tools/ci/src/cli.ts apply-visual --from "$RUNNER_TEMP/baselines" --to pr
-      - name: Commit and push
-        working-directory: pr
+      - name: Check the baselines (PNG files at __visual__ paths only)
+        run: node tools/ci/src/cli.ts apply-visual --from "$RUNNER_TEMP/baselines" --to "$RUNNER_TEMP/checked"
+      - name: Commit on top of the PR head through the Git Data API
         env:
+          GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
-        run: |
-          # Someone pushed since the label was added: do not overwrite their work.
-          test "$(git rev-parse HEAD)" = "$HEAD_SHA" || { echo "PR branch moved; add the label again."; exit 1; }
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- '*/__visual__/*.png'
-          git diff --cached --quiet && { echo "No baseline changes."; exit 0; }
-          git commit -m "test(visual): update screenshot baselines"
-          git push origin "HEAD:refs/heads/$HEAD_REF"
+        run: node tools/ci/src/cli.ts push-visual --from "$RUNNER_TEMP/checked" --repo "$GITHUB_REPOSITORY" --parent "$HEAD_SHA" --branch "$HEAD_REF"
 
   unlabel:
     needs: [regenerate, commit]
