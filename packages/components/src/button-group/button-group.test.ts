@@ -197,9 +197,22 @@ describe('ui-button-group', () => {
 
   describe('focus', () => {
     test('without roving every button is a tab stop and no tabindex is set', async () => {
-      const el = await group();
+      // Start from a known element: where Tab goes from <body> depends on what earlier tests
+      // focused and removed (Firefox moves focus out of the document).
+      const wrapper = await fixture<HTMLDivElement>(html`
+        <div>
+          <button>Before</button>
+          <ui-button-group label="Alignment" style=${tokens}>
+            <ui-button>Left</ui-button>
+            <ui-button>Center</ui-button>
+            <ui-button>Right</ui-button>
+          </ui-button-group>
+        </div>
+      `);
+      const el = wrapper.querySelector('ui-button-group')!;
       await settle(el);
       expect(el.buttons.map((b) => b.hasAttribute('tabindex'))).toEqual([false, false, false]);
+      wrapper.querySelector('button')!.focus();
       await userEvent.tab();
       expect(deepActive()).toBe(control(el.buttons[0]!));
       await userEvent.tab();
