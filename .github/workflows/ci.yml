@@ -239,13 +239,34 @@ jobs:
             for (const r of rows) lines.push(`| ${r.name} | ${(r.size / 1000).toFixed(2)} kB | ${(r.sizeLimit / 1000).toFixed(2)} kB |`);
             console.log(lines.join("\n"));
           ' "$RUNNER_TEMP/size.json" >> "$GITHUB_STEP_SUMMARY"
-      - name: API diff
-        # Report only; R-08 makes it fail on a too-small changeset (`--changesets .changeset`),
-        # with the `api-diff-override` label as the escape hatch.
+      - name: Read the api-diff-override label
+        # Read live (not from the event payload), so adding the label and re-running the job works.
+        id: api-label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          override=false
+          if [ -n "$PR" ] && gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" --jq '.[].name' | grep -qx 'api-diff-override'; then
+            override=true
+          fi
+          echo "override=$override" >> "$GITHUB_OUTPUT"
+      - name: API diff and semver check
+        # TDD §24 / R-08: fails when the pending changesets ask for a smaller bump than the API
+        # change needs (against @heliumui/ui@latest, or the base branch's manifest until the first
+        # release). A reviewed `api-diff-override` label turns the failure into a warning. The
+        # merge queue only reports: the PR passed the check, and its changesets do not change.
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref || 'main' }}
+          API_DIFF_OVERRIDE: ${{ steps.api-label.outputs.override }}
         run: |
           base="$RUNNER_TEMP/base-custom-elements.json"
-          git show "origin/${{ github.base_ref || 'main' }}:packages/components/custom-elements.json" > "$base" 2>/dev/null || echo '{"modules":[]}' > "$base"
-          pnpm api-diff --fallback-base "$base" --format markdown --summary
+          git show "origin/$BASE_REF:packages/components/custom-elements.json" > "$base" 2>/dev/null || echo '{"modules":[]}' > "$base"
+          check=""
+          if [ "$EVENT" = pull_request ]; then check="--changesets .changeset"; fi
+          # shellcheck disable=SC2086 # $check is two words or none
+          pnpm api-diff --fallback-base "$base" $check --format markdown --summary
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: vitest-blob-*

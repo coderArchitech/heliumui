@@ -126,4 +126,13 @@ Where the baseline comes from, in order: `--base`; the `customElements` file (de
 
 Only custom element declarations with a tag are compared, and only public instance members (no `private`, `protected`, `#private` or `static`). Type texts are compared after collapsing whitespace and quote style, and unions are compared as sets, so reformatting is not a change. A narrowing hidden behind a named type alias (`type: { text: 'ButtonVariant' }`) is not seen; give the manifest the expanded union (the analyzer does this for inline unions).
 
-While the version is `0.x`, Changesets turns a `major` changeset into `1.0.0`; ask for `minor` in pre-1.0 betas and use the `api-diff-override` label. The CI enforcement and the label are task R-08; until then CI only reports.
+### Semver check in CI (R-08)
+
+`quality-gates` runs `pnpm api-diff --fallback-base <base branch manifest> --changesets .changeset` on every pull request and **fails when the pending changesets request a smaller bump than the API change needs** (all pending changesets count, since the comparison is with the last release). The report is in the job summary either way.
+
+- Fix: add a changeset with the bump the report names (`pnpm changeset`).
+- **`api-diff-override` label**: a maintainer who has reviewed the change (a false positive, or a deliberate exception) adds it and re-runs `quality-gates`; the label is read live, and the failure becomes a warning in the summary. Label PRs only after review: it is the escape hatch, and branch protection's Code Owner review is what keeps it honest.
+- The merge queue only reports (the PR already passed, and merging does not change its changesets).
+- While the version is `0.x`, Changesets turns a `major` changeset into `1.0.0`. In pre-1.0 betas ask for `minor` for a breaking change and use the `api-diff-override` label.
+
+`pnpm api-diff --override` (or `API_DIFF_OVERRIDE=true`) is what the label sets.
