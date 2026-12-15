@@ -6,8 +6,9 @@
 # Security: `pull_request` (never `pull_request_target`), same-repository PRs only (a fork's
 # branch cannot be pushed to). The PR's code runs only in `regenerate`, read-only and without
 # secrets. `commit` runs no PR code and never checks out PR files: it takes tools/ci from the base
-# commit, which accepts only PNG files at baseline paths from the artifact, builds the commit with
-# git plumbing on top of the PR head's tree, and pushes it with the job's GITHUB_TOKEN.
+# commit, which accepts only PNG files at baseline paths from the artifact, creates the commit
+# through the Git Data API on top of the PR head's tree, and moves the branch only as a
+# fast-forward, with the job's GITHUB_TOKEN.
 #
 # A push made with GITHUB_TOKEN does not start CI: push another commit, or close and reopen the
 # PR, to run the checks on the new baselines.
@@ -78,8 +79,8 @@ jobs:
     permissions:
       contents: write # push the baseline commit to the PR branch
     steps:
-      # Only the base commit is checked out (trusted tools/ci). The PR's files are never checked
-      # out here: the commit is built with git plumbing on top of the PR head's tree.
+      # Only the base commit is checked out (trusted tools/ci). No PR files or objects are fetched:
+      # the commit is created through the Git Data API on top of the PR head's tree.
       - name: Check out tools/ci from the base commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -94,27 +95,12 @@ jobs:
           path: ${{ runner.temp }}/baselines
       - name: Check the baselines (PNG files at __visual__ paths only)
         run: node tools/ci/src/cli.ts apply-visual --from "$RUNNER_TEMP/baselines" --to "$RUNNER_TEMP/checked"
-      - name: Commit on top of the PR head and push
+      - name: Commit on top of the PR head through the Git Data API
         env:
+          GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
-        run: |
-          git fetch --no-tags --depth=1 origin "$HEAD_SHA"
-          export GIT_INDEX_FILE="$RUNNER_TEMP/baselines.index"
-          git read-tree "$HEAD_SHA"
-          (cd "$RUNNER_TEMP/checked" && find . -type f -name '*.png' | sed 's#^\./##') > "$RUNNER_TEMP/files.txt"
-          while read -r file; do
-            blob=$(git hash-object -w "$RUNNER_TEMP/checked/$file")
-            git update-index --add --cacheinfo "100644,$blob,$file"
-          done < "$RUNNER_TEMP/files.txt"
-          tree=$(git write-tree)
-          if [ "$tree" = "$(git rev-parse "$HEAD_SHA^{tree}")" ]; then echo "No baseline changes."; exit 0; fi
-          commit=$(git -c user.name="github-actions[bot]" \
-            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit-tree "$tree" -p "$HEAD_SHA" -m "test(visual): update screenshot baselines")
-          # A fast-forward only: if someone pushed since the label was added, this is rejected
-          # and nothing of theirs is overwritten.
-          git push origin "$commit:refs/heads/$HEAD_REF" || { echo "PR branch moved; add the label again."; exit 1; }
+        run: node tools/ci/src/cli.ts push-visual --from "$RUNNER_TEMP/checked" --repo "$GITHUB_REPOSITORY" --parent "$HEAD_SHA" --branch "$HEAD_REF"
 
   unlabel:
     needs: [regenerate, commit]

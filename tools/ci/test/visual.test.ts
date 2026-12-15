@@ -12,7 +12,15 @@ import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 
 import { run } from '../src/run.ts';
-import { BASELINE_PATH, applyBaselines, checkBaselines, isBaselinePath } from '../src/visual.ts';
+import {
+  BASELINE_COMMIT_MESSAGE,
+  BASELINE_PATH,
+  applyBaselines,
+  checkBaselines,
+  isBaselinePath,
+  pushBaselines,
+  type GitHubApi,
+} from '../src/visual.ts';
 
 const PNG = Buffer.concat([
   Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
@@ -89,5 +97,72 @@ describe('applyBaselines', () => {
     });
     assert.equal(code, 0);
     assert.match(stdout, /1 baseline\(s\) updated/);
+  });
+});
+
+describe('pushBaselines', () => {
+  function fakeApi(opts: { sameTree?: boolean; moved?: boolean } = {}) {
+    const calls: { method: string; path: string; body?: unknown }[] = [];
+    const api: GitHubApi = async (method, path, body) => {
+      calls.push({ method, path, body });
+      if (method === 'GET') return { tree: { sha: 'tree0' } };
+      if (path.endsWith('/blobs')) return { sha: 'blob1' };
+      if (path.endsWith('/trees')) return { sha: opts.sameTree ? 'tree0' : 'tree1' };
+      if (path.endsWith('/commits')) return { sha: 'commit1' };
+      if (opts.moved) throw Object.assign(new Error('HTTP 422'), { status: 422 });
+      return {};
+    };
+    return { api, calls };
+  }
+  const base = { repo: 'o/r', parent: 'head0', branch: 'feat/x' };
+
+  it('commits the baselines on top of the PR head and fast-forwards the branch', async () => {
+    const { api, calls } = fakeApi();
+    const sha = await pushBaselines({ ...base, from: artifact({ [GOOD]: PNG }), api });
+    assert.equal(sha, 'commit1');
+    assert.deepEqual(
+      calls.map((c) => `${c.method} ${c.path}`),
+      [
+        'GET /repos/o/r/git/commits/head0',
+        'POST /repos/o/r/git/blobs',
+        'POST /repos/o/r/git/trees',
+        'POST /repos/o/r/git/commits',
+        'PATCH /repos/o/r/git/refs/heads/feat/x',
+      ],
+    );
+    assert.deepEqual(calls[1]!.body, { content: PNG.toString('base64'), encoding: 'base64' });
+    assert.deepEqual(calls[2]!.body, {
+      base_tree: 'tree0',
+      tree: [{ path: GOOD, mode: '100644', type: 'blob', sha: 'blob1' }],
+    });
+    assert.deepEqual(calls[3]!.body, {
+      message: BASELINE_COMMIT_MESSAGE,
+      tree: 'tree1',
+      parents: ['head0'],
+    });
+    assert.deepEqual(calls[4]!.body, { sha: 'commit1', force: false });
+  });
+
+  it('makes no commit when the tree is unchanged', async () => {
+    const { api, calls } = fakeApi({ sameTree: true });
+    assert.equal(await pushBaselines({ ...base, from: artifact({ [GOOD]: PNG }), api }), undefined);
+    assert.equal(calls.length, 3);
+  });
+
+  it('refuses to overwrite a branch that moved', async () => {
+    const { api } = fakeApi({ moved: true });
+    await assert.rejects(
+      pushBaselines({ ...base, from: artifact({ [GOOD]: PNG }), api }),
+      /PR branch moved/,
+    );
+  });
+
+  it('refuses an artifact with anything but baselines before calling the API', async () => {
+    const { api, calls } = fakeApi();
+    await assert.rejects(
+      pushBaselines({ ...base, from: artifact({ [GOOD]: PNG, '.github/x.yml': 'x' }), api }),
+      /not a baseline path/,
+    );
+    assert.equal(calls.length, 0);
   });
 });

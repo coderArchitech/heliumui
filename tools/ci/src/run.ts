@@ -45,6 +45,9 @@ Commands:
   apply-visual --from <dir> [--to <dir>]
       Copy regenerated screenshot baselines from an artifact into the checkout, after checking
       that every file is a PNG at a __visual__ baseline path (visual-update.yml).
+  push-visual --from <dir> --repo <owner/name> --parent <sha> --branch <name>
+      Commit checked baselines on top of <parent> through the Git Data API and fast-forward
+      <branch> to it; nothing from the PR is fetched. Needs GH_TOKEN (visual-update.yml).
   workflows
       Every workflow and composite action: actions pinned to full SHAs with a version comment,
       images pinned to digests, no pull_request_target, read-only top-level permissions, no
@@ -73,6 +76,9 @@ export async function run(argv: string[], io: RunIo): Promise<number> {
       out: { type: 'string' },
       sha: { type: 'string' },
       date: { type: 'string' },
+      repo: { type: 'string' },
+      parent: { type: 'string' },
+      branch: { type: 'string' },
     },
     allowPositionals: true,
   });
@@ -83,6 +89,24 @@ export async function run(argv: string[], io: RunIo): Promise<number> {
         const { applyBaselines } = await import('./visual.ts');
         const files = applyBaselines(resolve(values.from), resolve(io.root, values.to ?? '.'));
         io.stdout(`${files.length} baseline(s) updated\n${files.map((f) => `  ${f}\n`).join('')}`);
+        return 0;
+      }
+      case 'push-visual': {
+        const { from, repo, parent, branch } = values;
+        if (!from || !repo || !parent || !branch) {
+          throw new Error('push-visual needs --from, --repo, --parent and --branch');
+        }
+        const token = process.env.GH_TOKEN;
+        if (!token) throw new Error('push-visual needs GH_TOKEN');
+        const { githubApi, pushBaselines } = await import('./visual.ts');
+        const sha = await pushBaselines({
+          from: resolve(from),
+          repo,
+          parent,
+          branch,
+          api: githubApi(token),
+        });
+        io.stdout(sha ? `pushed ${sha} to ${branch}\n` : 'No baseline changes.\n');
         return 0;
       }
       case 'workflows': {
