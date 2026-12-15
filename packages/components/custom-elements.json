@@ -1715,7 +1715,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@998: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1002: string } } & HTMLElement"
               }
             },
             {
@@ -4015,7 +4015,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1225: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1229: {  } } | undefined"
               }
             },
             {
@@ -5387,7 +5387,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1225: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1229: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -6872,7 +6872,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1225: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1229: {  } } | undefined"
               }
             },
             {
@@ -13855,6 +13855,154 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/grid/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/grid/grid.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-grid",
+          "declaration": {
+            "name": "UiGrid",
+            "module": "src/grid/grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/grid/grid.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays out its children in responsive columns with a token gap. Columns are at least\n`--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own\nwidth shrinks, without media queries. `columns` sets the most columns there may be. It is a\nCSS grid container with no semantics of its own.\n\nA child spans several columns with `grid-column: span 2` in its own style.",
+          "name": "UiGrid",
+          "cssProperties": [
+            {
+              "description": "Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here).",
+              "name": "--ui-grid-min-column-width"
+            },
+            {
+              "description": "Space between rows and columns. Overrides `gap`.",
+              "name": "--ui-grid-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The children to lay out. Each one is a grid item.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than\n`--ui-grid-min-column-width`. Unset: as many as fit.",
+              "attribute": "columns",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "GridGap"
+              },
+              "default": "'md'",
+              "description": "Space between rows and columns.",
+              "attribute": "gap",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg' | 'none'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "GridAlign"
+              },
+              "default": "'stretch'",
+              "description": "Block-axis alignment of the children in their row.",
+              "attribute": "align",
+              "reflects": true,
+              "parsedType": {
+                "text": "'start' | 'end' | 'center' | 'stretch'"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "columns",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than\n`--ui-grid-min-column-width`. Unset: as many as fit.",
+              "fieldName": "columns"
+            },
+            {
+              "name": "gap",
+              "type": {
+                "text": "GridGap"
+              },
+              "default": "'md'",
+              "description": "Space between rows and columns.",
+              "fieldName": "gap",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg' | 'none'"
+              }
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "GridAlign"
+              },
+              "default": "'stretch'",
+              "description": "Block-axis alignment of the children in their row.",
+              "fieldName": "align",
+              "parsedType": {
+                "text": "'start' | 'end' | 'center' | 'stretch'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-grid",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: grid"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiGrid",
+          "declaration": {
+            "name": "UiGrid",
+            "module": "src/grid/grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/icon-button/cdn.ts",
       "declarations": [],
       "exports": [
@@ -17584,7 +17732,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1225: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1229: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -28354,7 +28502,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1225: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1229: {  } } | undefined"
               }
             },
             {

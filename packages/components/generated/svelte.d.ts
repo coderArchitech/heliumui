@@ -23,6 +23,7 @@ import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { UiFileUpload } from '../dist/file-upload/file-upload.js';
+import type { UiGrid } from '../dist/grid/grid.js';
 import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
@@ -450,6 +451,15 @@ declare module 'svelte/elements' {
       oninput?: (event: Event & { currentTarget: UiFileUpload }) => void;
       /** Fires with `input`. */
       onchange?: (event: Event & { currentTarget: UiFileUpload }) => void;
+    };
+    'ui-grid': HTMLAttributes<UiGrid> & {
+      /** Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
+      `--ui-grid-min-column-width`. Unset: as many as fit. */
+      columns?: UiGrid['columns'] | null;
+      /** Space between rows and columns. */
+      gap?: UiGrid['gap'] | null;
+      /** Block-axis alignment of the children in their row. */
+      align?: UiGrid['align'] | null;
     };
     'ui-icon': HTMLAttributes<UiIcon> & {
       /** Name of a registered icon, or one the icon resolver can load. */

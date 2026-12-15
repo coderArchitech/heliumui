@@ -68,3 +68,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0046](0046-ui-button-group.md) | `ui-button-group` | accepted |
 | [RFC-0047](0047-ui-segmented-control.md) | `ui-segmented-control`, `ui-segment` | accepted |
 | [RFC-0048](0048-ui-split-button.md) | `ui-split-button`, `MenuBase` | accepted |
+| [RFC-0049](0049-ui-grid.md) | `ui-grid` | accepted |

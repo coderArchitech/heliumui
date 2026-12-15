@@ -65,6 +65,7 @@ import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { fileUploadKeyboard, UiFileUpload } from '../dist/file-upload/file-upload.js';
+import type { UiGrid } from '../dist/grid/grid.js';
 import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
 import type {
   registerIcons,
@@ -1286,6 +1287,31 @@ setting the same files again changes nothing. */
   'on:input'?: ((e: Event) => void) | undefined;
   /** Fires with `input`. */
   'on:change'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiGridProps = {
+  /** Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
+`--ui-grid-min-column-width`. Unset: as many as fit. */
+  columns?: UiGrid['columns'] | undefined;
+  /** Space between rows and columns. */
+  gap?: UiGrid['gap'] | undefined;
+  /** Block-axis alignment of the children in their row. */
+  align?: UiGrid['align'] | undefined;
+};
+
+export type UiGridSolidJsProps = {
+  /** Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
+`--ui-grid-min-column-width`. Unset: as many as fit. */
+  'prop:columns'?: UiGrid['columns'] | undefined;
+  /** Space between rows and columns. */
+  'prop:gap'?: UiGrid['gap'] | undefined;
+  /** Block-axis alignment of the children in their row. */
+  'prop:align'?: UiGrid['align'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -4084,6 +4110,38 @@ export type CustomElements = {
    * - `user-invalid`: Required and empty, after the user left the drop zone or tried to submit.
    */
   'ui-file-upload': Partial<UiFileUploadProps & BaseProps<UiFileUpload> & BaseEvents>;
+
+  /**
+   * Lays out its children in responsive columns with a token gap. Columns are at least
+   * `--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own
+   * width shrinks, without media queries. `columns` sets the most columns there may be. It is a
+   * CSS grid container with no semantics of its own.
+   *
+   * A child spans several columns with `grid-column: span 2` in its own style.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `columns`: Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
+   * `--ui-grid-min-column-width`. Unset: as many as fit.
+   * - `gap`: Space between rows and columns.
+   * - `align`: Block-axis alignment of the children in their row.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The children to lay out. Each one is a grid item.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-grid-min-column-width`: Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here). (default: `undefined`)
+   * - `--ui-grid-gap`: Space between rows and columns. Overrides `gap`. (default: `undefined`)
+   */
+  'ui-grid': Partial<UiGridProps & BaseProps<UiGrid> & BaseEvents>;
 
   /**
    * A square button that shows only an icon, for compact actions such as close, edit or more.
@@ -7233,6 +7291,38 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * Lays out its children in responsive columns with a token gap. Columns are at least
+   * `--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own
+   * width shrinks, without media queries. `columns` sets the most columns there may be. It is a
+   * CSS grid container with no semantics of its own.
+   *
+   * A child spans several columns with `grid-column: span 2` in its own style.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `columns`: Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
+   * `--ui-grid-min-column-width`. Unset: as many as fit.
+   * - `gap`: Space between rows and columns.
+   * - `align`: Block-axis alignment of the children in their row.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The children to lay out. Each one is a grid item.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-grid-min-column-width`: Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here). (default: `undefined`)
+   * - `--ui-grid-gap`: Space between rows and columns. Overrides `gap`. (default: `undefined`)
+   */
+  'ui-grid': Partial<UiGridProps & UiGridSolidJsProps & BaseProps<UiGrid> & BaseEvents>;
+
+  /**
    * A square button that shows only an icon, for compact actions such as close, edit or more.
    * `label` is required: it is the button's accessible name.
    *
@@ -9267,6 +9357,10 @@ export type CustomCssProperties = {
   '--ui-file-upload-bg'?: string | undefined;
   /** Drop zone border colour. Defaults to `--ui-color-border-default`. */
   '--ui-file-upload-border-color'?: string | undefined;
+  /** Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here). */
+  '--ui-grid-min-column-width'?: string | undefined;
+  /** Space between rows and columns. Overrides `gap`. */
+  '--ui-grid-gap'?: string | undefined;
   /** Width and height. Defaults to the size's `--ui-control-height-*`. */
   '--ui-icon-button-size'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-control`. */

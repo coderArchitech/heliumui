@@ -194,6 +194,14 @@
       "types": "./dist/file-upload/file-upload.d.ts",
       "default": "./dist/file-upload/file-upload.js"
     },
+    "./grid": {
+      "types": "./dist/grid/define.d.ts",
+      "default": "./dist/grid/define.js"
+    },
+    "./grid/class": {
+      "types": "./dist/grid/grid.d.ts",
+      "default": "./dist/grid/grid.js"
+    },
     "./icon": {
       "types": "./dist/icon/define.d.ts",
       "default": "./dist/icon/define.js"

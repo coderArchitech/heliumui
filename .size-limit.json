@@ -289,6 +289,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-grid (incremental, simple)",
+    "path": "packages/components/dist/grid/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-icon (incremental, simple)",
     "path": "packages/components/dist/icon/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

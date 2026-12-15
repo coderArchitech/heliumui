@@ -32,6 +32,7 @@ import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
 import type { UiEmptyState as UiEmptyStateElement } from '@heliumui/ui/empty-state';
 import type { UiField as UiFieldElement } from '@heliumui/ui/field';
 import type { UiFileUpload as UiFileUploadElement } from '@heliumui/ui/file-upload';
+import type { UiGrid as UiGridElement } from '@heliumui/ui/grid';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
@@ -382,6 +383,8 @@ declare module 'vue' {
         input: Event & { currentTarget: UiFileUploadElement };
       }
     >;
+    /** Lays out its children in responsive columns with a token gap. Columns are at least `--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own width shrinks, without media queries. `columns` sets the most columns there may be. It is a CSS grid container with no semantics of its own. A child spans several columns with `grid-column: span 2` in its own style. */
+    'ui-grid': UiElementType<UiGridElement, 'columns' | 'gap' | 'align', {}>;
     /** Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default; set `label` when the icon carries meaning on its own. Register icons once with `registerIcons({ save, mail })` (for example from `@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and parsed once, through the `heliumui-icons` Trusted Types policy. */
     'ui-icon': UiElementType<UiIconElement, 'name' | 'label' | 'src', {}>;
     /** A square button that shows only an icon, for compact actions such as close, edit or more. `label` is required: it is the button's accessible name. The icon comes from the icon registry by name (`icon`, the same registry and resolver as `ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`. */

@@ -393,6 +393,16 @@
       "values": []
     },
     {
+      "name": "--ui-grid-min-column-width",
+      "description": "Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here).",
+      "values": []
+    },
+    {
+      "name": "--ui-grid-gap",
+      "description": "Space between rows and columns. Overrides `gap`.",
+      "values": []
+    },
+    {
       "name": "--ui-icon-button-size",
       "description": "Width and height. Defaults to the size's `--ui-control-height-*`.",
       "values": []

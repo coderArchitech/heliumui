@@ -990,6 +990,54 @@
       "references": []
     },
     {
+      "name": "ui-grid",
+      "description": "Lays out its children in responsive columns with a token gap. Columns are at least\n`--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own\nwidth shrinks, without media queries. `columns` sets the most columns there may be. It is a\nCSS grid container with no semantics of its own.\n\nA child spans several columns with `grid-column: span 2` in its own style.\n---\n\n\n### **Slots:**\n - _default_ - The children to lay out. Each one is a grid item.\n\n### **CSS Properties:**\n - **--ui-grid-min-column-width** - Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here). _(default: undefined)_\n- **--ui-grid-gap** - Space between rows and columns. Overrides `gap`. _(default: undefined)_",
+      "attributes": [
+        {
+          "name": "columns",
+          "description": "Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than\n`--ui-grid-min-column-width`. Unset: as many as fit.",
+          "values": []
+        },
+        {
+          "name": "gap",
+          "description": "Space between rows and columns.",
+          "values": [
+            {
+              "name": "sm"
+            },
+            {
+              "name": "md"
+            },
+            {
+              "name": "lg"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "name": "align",
+          "description": "Block-axis alignment of the children in their row.",
+          "values": [
+            {
+              "name": "start"
+            },
+            {
+              "name": "end"
+            },
+            {
+              "name": "center"
+            },
+            {
+              "name": "stretch"
+            }
+          ]
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-icon-button",
       "description": "A square button that shows only an icon, for compact actions such as close, edit or more.\n`label` is required: it is the button's accessible name.\n\nThe icon comes from the icon registry by name (`icon`, the same registry and resolver as\n`ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`.\n---\n\n\n### **Slots:**\n - _default_ - Icon content, used when `icon` is not set. It is decorative; the name comes from `label`.\n- **label** - Rich accessible name, visually hidden. Use the `label` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-icon-button-size** - Width and height. Defaults to the size's `--ui-control-height-*`. _(default: undefined)_\n- **--ui-icon-button-radius** - Corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-icon-button-icon-size** - Icon size. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<button>`.\n- **icon** - Wrapper around the icon.",
       "attributes": [

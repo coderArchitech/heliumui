@@ -21,6 +21,7 @@ export { Divider } from './divider.js';
 export { EmptyState } from './empty-state.js';
 export { Field } from './field.js';
 export { FileUpload } from './file-upload.js';
+export { Grid } from './grid.js';
 export { Icon } from './icon.js';
 export { IconButton } from './icon-button.js';
 export { Input } from './input.js';

@@ -21,6 +21,7 @@ import { UiDividerComponent } from './divider';
 import { UiEmptyStateComponent } from './empty-state';
 import { UiFieldComponent } from './field';
 import { UiFileUploadComponent } from './file-upload';
+import { UiGridComponent } from './grid';
 import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
@@ -89,6 +90,7 @@ export { UiDividerComponent } from './divider';
 export { UiEmptyStateComponent } from './empty-state';
 export { UiFieldComponent } from './field';
 export { UiFileUploadComponent } from './file-upload';
+export { UiGridComponent } from './grid';
 export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
@@ -159,6 +161,7 @@ export const UI_COMPONENTS = [
   UiEmptyStateComponent,
   UiFieldComponent,
   UiFileUploadComponent,
+  UiGridComponent,
   UiIconComponent,
   UiIconButtonComponent,
   UiInputComponent,
