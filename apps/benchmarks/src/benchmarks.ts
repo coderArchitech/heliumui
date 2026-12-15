@@ -7,12 +7,17 @@
 export interface Rule {
   /** Fail when the PR is more than this many percent slower than `main` (Tachometer's 95% CI). */
   maxRegressionPct?: number;
-  /** Absolute budget for the median, in ms. Report-only until R-10 makes every budget green. */
+  /** Absolute budget for the time, in ms: fails when the whole 95% CI of the mean is over it. */
   budgetMs?: number;
   /** No long task over this many ms (read from the `<name>:longest-task` measure). */
   maxLongTaskMs?: number;
-  /** Time to first paint of an opened panel, in ms. Report-only until R-10. */
+  /** Time to first paint of an opened panel, in ms; applied like `budgetMs`. */
   firstPaintMs?: number;
+  /**
+   * Why the absolute budget only reports and does not fail. Set only for a budget that awaits a
+   * product decision (R-10, docs/contributing/benchmarks.md), never to get a PR through.
+   */
+  budgetReportOnly?: string;
 }
 
 export interface Benchmark {
@@ -39,7 +44,12 @@ export const BENCHMARKS: Benchmark[] = [
     components: ['button'],
     page: 'render-1000-buttons.ts',
     kind: 'tachometer',
-    rule: { maxRegressionPct: 5, budgetMs: 30 },
+    rule: {
+      maxRegressionPct: 5,
+      budgetMs: 30,
+      budgetReportOnly:
+        'not met by any shadow-DOM component in the R-10 measurements (1,000 native buttons take ~23 ms); awaits a budget decision',
+    },
   },
   {
     name: 'form-200-fields',
@@ -53,12 +63,11 @@ export const BENCHMARKS: Benchmark[] = [
   {
     name: 'select-open-10k',
     measures:
-      'Open a `ui-select` with 10,000 options (virtualised) to the first paint of the panel',
-    components: ['select'],
+      'Open a `ui-combobox` with 10,000 options (virtualised) to the first paint of the panel',
+    components: ['combobox'],
     page: 'select-open-10k.ts',
     kind: 'tachometer',
     rule: { maxRegressionPct: 5, firstPaintMs: 50 },
-    skip: 'needs `ui-select` (P1-20)',
   },
   {
     name: 'dialog-cycle-100',
@@ -67,7 +76,6 @@ export const BENCHMARKS: Benchmark[] = [
     page: 'dialog-cycle-100.ts',
     kind: 'tachometer',
     rule: { maxRegressionPct: 5 },
-    skip: 'needs `ui-dialog` (P1-24)',
   },
   {
     name: 'grid-100k-scroll',

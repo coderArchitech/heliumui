@@ -470,6 +470,9 @@ importers:
       codegen:
         specifier: workspace:*
         version: link:../codegen
+      minify-css:
+        specifier: workspace:*
+        version: link:../../tools/minify-css
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -495,6 +498,9 @@ importers:
         specifier: 'catalog:'
         version: 3.3.3
     devDependencies:
+      minify-css:
+        specifier: workspace:*
+        version: link:../../tools/minify-css
       publint:
         specifier: ^0.3.25
         version: 0.3.25
@@ -620,6 +626,21 @@ importers:
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
+
+  tools/minify-css:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.3
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite:
+        specifier: 'catalog:'
+        version: 8.3.8(@types/node@24.19.3)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1)
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.12(@types/node@24.19.3)(@vitest/browser-playwright@4.1.12)(@vitest/coverage-istanbul@4.1.12)(vite@8.3.8(@types/node@24.19.3)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
 
   tools/release:
     devDependencies:

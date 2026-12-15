@@ -1981,7 +1981,7 @@ Performance is enforced by three automated measurements: bundle size per entry p
 | `dialog-cycle-100` | Open and close 100 dialogs | ≤ 5% slower than `main` |
 | `grid-100k-scroll` | Scroll 100,000 × 20 grid for 5 s (Playwright trace, not Tachometer) | ≥ 58 fps average; no frame > 50 ms |
 
-Tachometer runs each benchmark against `main` and the PR in the same CI job and browser, so machine noise cancels out. A regression past the threshold fails the `quality-gates` job. Implementation (R-07, [benchmarks.md](../docs/contributing/benchmarks.md)): the benchmark list is data in `apps/benchmarks/src/benchmarks.ts`; a regression means the whole 95% confidence interval is past +5%; absolute budgets are reported but not blocking until R-10; the long-task rule is checked on the median run.
+Tachometer runs each benchmark against `main` and the PR in the same CI job and browser, so machine noise cancels out. A regression past the threshold fails the `quality-gates` job. Implementation (R-07, [benchmarks.md](../docs/contributing/benchmarks.md)): the benchmark list is data in `apps/benchmarks/src/benchmarks.ts`; a regression means the whole 95% confidence interval is past +5%; the long-task rule is checked on the median run. Since R-10 absolute budgets block (the whole 95% CI over the budget), except a budget whose rule carries `budgetReportOnly` with the reason: `render-1000-buttons`, whose 30 ms is below what 1,000 minimal Lit elements cost (~56 ms in the R-10 container, native buttons ~23 ms) and awaits a product decision. `select-open-10k` measures `ui-combobox`, since `ui-select` does not virtualise (section 20).
 
 **Competitor comparison** (`apps/benchmarks/compare`, every PR)
 

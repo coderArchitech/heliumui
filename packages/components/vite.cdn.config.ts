@@ -13,7 +13,7 @@ import { cpSync, existsSync, globSync, readFileSync, writeFileSync } from 'node:
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { minifyCssPlugin } from 'codegen/minify-css';
+import { minifyCssPlugin } from 'minify-css';
 import { defineConfig, type Plugin } from 'vite';
 import pkg from './package.json' with { type: 'json' };
 
