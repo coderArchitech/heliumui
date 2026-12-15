@@ -1627,7 +1627,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@418: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@418: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -2368,25 +2368,9 @@
         },
         {
           "name": "ui-dialog",
-          "description": "A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which\nmakes the rest of the page inert and locks page scrolling while it is open. Escape, the close\nbutton and (with `light-dismiss`) a click on the backdrop close it with a cancelable\n`ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the dialog, and returns where it was\nwhen the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made\ndialogs and return a promise.\n\n---\n\n\n### **Events:**\n - **ui-close** - The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the dialog. Fires no event.\n- **hide(): _void_** - Closes the dialog. Fires no event.\n\n### **Slots:**\n - _default_ - The content.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **footer** - Actions, such as Cancel and Save buttons, at the bottom.\n- **live** - Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here.\n\n### **CSS Properties:**\n - **--ui-dialog-width** - Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. _(default: undefined)_\n- **--ui-dialog-padding** - Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. _(default: undefined)_\n- **--ui-dialog-bg** - Background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n- **--ui-dialog-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The native `<dialog>`.\n- **header** - Wrapper around the title and the close button.\n- **label** - The title (a heading that names the dialog).\n- **control** - The close `<button>`. Not rendered with `alert`.\n- **body** - Wrapper around the content; it scrolls when the content is tall.\n- **footer** - Wrapper around the footer. Not rendered when the footer slot is empty.",
+          "description": "A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which\nmakes the rest of the page inert and locks page scrolling while it is open. Escape, the close\nbutton and (with `light-dismiss`) a click on the backdrop close it with a cancelable\n`ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the dialog, and returns where it was\nwhen the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made\ndialogs and return a promise.\n\n---\n\n\n### **Events:**\n - **ui-close** - The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the panel. Fires no event.\n- **hide(): _void_** - Closes the panel. Fires no event.\n\n\n### **Slots:**\n - _default_ - The content.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **footer** - Actions, such as Cancel and Save buttons, at the bottom.\n- **live** - Reserved: the toast region and the `announce()` live regions move here while the dialog is open, because the page outside a modal dialog is inert. Do not put content here.\n\n### **CSS Properties:**\n - **--ui-dialog-width** - Inline size of the dialog. Defaults to `32rem` (`sm` `24rem`, `lg` `48rem`), never wider than the viewport. _(default: undefined)_\n- **--ui-dialog-padding** - Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. _(default: undefined)_\n- **--ui-dialog-bg** - Background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n- **--ui-dialog-radius** - Corner radius. Defaults to `--ui-radius-surface`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The native `<dialog>`.\n- **header** - Wrapper around the title and the close button.\n- **label** - The title (a heading that names the dialog).\n- **control** - The close `<button>`. Not rendered with `alert`.\n- **body** - Wrapper around the content; it scrolls when the content is tall.\n- **footer** - Wrapper around the footer. Not rendered when the footer slot is empty.",
           "doc-url": "",
           "attributes": [
-            {
-              "name": "open",
-              "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
-              "value": {
-                "type": "boolean",
-                "default": "false"
-              }
-            },
-            {
-              "name": "label",
-              "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
-              "value": {
-                "type": "string",
-                "default": "''"
-              }
-            },
             {
               "name": "size",
               "description": "Maximum width: `sm`, `md` (the default) or `lg`.",
@@ -2396,16 +2380,32 @@
               }
             },
             {
-              "name": "light-dismiss",
-              "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
+              "name": "alert",
+              "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
               "value": {
                 "type": "boolean",
                 "default": "false"
               }
             },
             {
-              "name": "alert",
-              "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
+              "name": "open",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "label",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "light-dismiss",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
               "value": {
                 "type": "boolean",
                 "default": "false"
@@ -2440,28 +2440,28 @@
           "js": {
             "properties": [
               {
-                "name": "open",
-                "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
-                "type": "boolean"
-              },
-              {
-                "name": "label",
-                "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
-                "type": "string"
-              },
-              {
                 "name": "size",
                 "description": "Maximum width: `sm`, `md` (the default) or `lg`.",
                 "type": "'sm' | 'md' | 'lg'"
               },
               {
-                "name": "lightDismiss",
-                "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
+                "name": "alert",
+                "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
                 "type": "boolean"
               },
               {
-                "name": "alert",
-                "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
+                "name": "open",
+                "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+                "type": "boolean"
+              },
+              {
+                "name": "label",
+                "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "lightDismiss",
+                "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
                 "type": "boolean"
               }
             ],
@@ -2524,6 +2524,118 @@
           "source": {
             "symbol": "UiDivider",
             "module": "@heliumui/ui/divider"
+          }
+        },
+        {
+          "name": "ui-drawer",
+          "description": "A panel that slides in from an edge of the viewport (start, end or bottom) with a title,\ncontent and actions: navigation, filters, details of a selected row. Modal by default: a\nnative `<dialog>` in the top layer that makes the rest of the page inert and locks page\nscrolling. With `non-modal`, it is a `popover=\"manual\"` panel in the top layer and the page\nstays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the\nbackdrop close it with a cancelable `ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the drawer, and returns where it was\nwhen the drawer closes with focus inside it.\n\n---\n\n\n### **Events:**\n - **ui-close** - The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the panel. Fires no event.\n- **hide(): _void_** - Closes the panel. Fires no event.\n\n\n### **Slots:**\n - _default_ - The content.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **footer** - Actions, such as Cancel and Apply buttons, at the bottom.\n- **live** - Reserved: the toast region and the `announce()` live regions move here while a modal drawer is open, because the page outside it is inert. Do not put content here.\n\n### **CSS Properties:**\n - **--ui-drawer-size** - Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport. _(default: undefined)_\n- **--ui-drawer-padding** - Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. _(default: undefined)_\n- **--ui-drawer-bg** - Background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The drawer: a native `<dialog>`, or a `popover=\"manual\"` element with `role=\"dialog\"` when `non-modal`.\n- **header** - Wrapper around the title and the close button.\n- **label** - The title (a heading that names the drawer).\n- **control** - The close `<button>`.\n- **body** - Wrapper around the content; it scrolls when the content is tall.\n- **footer** - Wrapper around the footer. Not rendered when the footer slot is empty.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "placement",
+              "description": "The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text.",
+              "value": {
+                "type": "'start' | 'end' | 'bottom'",
+                "default": "'end'"
+              }
+            },
+            {
+              "name": "non-modal",
+              "description": "A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,\nTab moves on to the page). Escape still closes it. A change while open applies the next time it opens.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "label",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "light-dismiss",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The content."
+            },
+            {
+              "name": "label",
+              "description": "The title, when it needs markup. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "footer",
+              "description": "Actions, such as Cancel and Apply buttons, at the bottom."
+            },
+            {
+              "name": "live",
+              "description": "Reserved: the toast region and the `announce()` live regions move here while a modal drawer is open, because the page outside it is inert. Do not put content here."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<OverlayCloseDetail>",
+              "description": "The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "placement",
+                "description": "The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text.",
+                "type": "'start' | 'end' | 'bottom'"
+              },
+              {
+                "name": "nonModal",
+                "description": "A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,\nTab moves on to the page). Escape still closes it. A change while open applies the next time it opens.",
+                "type": "boolean"
+              },
+              {
+                "name": "open",
+                "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+                "type": "boolean"
+              },
+              {
+                "name": "label",
+                "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "lightDismiss",
+                "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<OverlayCloseDetail>",
+                "description": "The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiDrawer",
+            "module": "@heliumui/ui/drawer"
           }
         },
         {
@@ -7337,6 +7449,18 @@
           "description": "Space before and after the divider. Defaults to `--ui-space-gap-md`."
         },
         {
+          "name": "--ui-drawer-size",
+          "description": "Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport."
+        },
+        {
+          "name": "--ui-drawer-padding",
+          "description": "Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`."
+        },
+        {
+          "name": "--ui-drawer-bg",
+          "description": "Background. Defaults to `--ui-color-surface-overlay`."
+        },
+        {
           "name": "--ui-empty-state-icon-size",
           "description": "Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`)."
         },
@@ -7985,6 +8109,30 @@
         {
           "name": "part(label)",
           "description": "Wrapper around the label. Hidden without a label."
+        },
+        {
+          "name": "part(panel)",
+          "description": "The drawer: a native `<dialog>`, or a `popover=\"manual\"` element with `role=\"dialog\"` when `non-modal`."
+        },
+        {
+          "name": "part(header)",
+          "description": "Wrapper around the title and the close button."
+        },
+        {
+          "name": "part(label)",
+          "description": "The title (a heading that names the drawer)."
+        },
+        {
+          "name": "part(control)",
+          "description": "The close `<button>`."
+        },
+        {
+          "name": "part(body)",
+          "description": "Wrapper around the content; it scrolls when the content is tall."
+        },
+        {
+          "name": "part(footer)",
+          "description": "Wrapper around the footer. Not rendered when the footer slot is empty."
         },
         {
           "name": "part(icon)",

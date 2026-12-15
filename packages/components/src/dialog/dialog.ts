@@ -1,12 +1,9 @@
-import { html, isServer, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
+import { html, nothing, type PropertyDeclarations } from 'lit';
 import { UiElement } from '@heliumui/core';
 import type { KeyboardMap } from '@heliumui/core';
-import { HasSlotController } from '@heliumui/core/has-slot';
-import { close } from '@heliumui/core/icons';
-import { LocalizeController, en } from '@heliumui/core/localize';
-import { modalClosed, modalOpened } from '@heliumui/core/modal';
-import { OverlayController } from '@heliumui/core/overlay';
 
+import { DialogBase } from './dialog-base.js';
+import baseStyles from './dialog-base.styles.js';
 import styles from './dialog.styles.js';
 
 export type { OverlayCloseDetail } from '@heliumui/core/overlay';
@@ -23,16 +20,6 @@ export const dialogKeyboard = [
   { keys: ['Escape'], action: 'Close the dialog (cancelable) and return focus to where it was' },
   { keys: ['Tab'], action: 'Move focus to the next control in the dialog' },
 ] as const satisfies KeyboardMap;
-
-/** Elements that can take focus, for the first-focus rule. */
-const FOCUSABLE =
-  'button, [href], input, select, textarea, summary, [tabindex], [contenteditable=""], [contenteditable="true"]';
-
-/** Whether `el` takes focus from a click or Tab (custom elements that delegate focus count). */
-const focusable = (el: HTMLElement) =>
-  ((el.matches(FOCUSABLE) && el.tabIndex >= 0) || !!el.shadowRoot?.delegatesFocus) &&
-  !el.matches(':disabled') &&
-  el.checkVisibility();
 
 /**
  * A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which
@@ -67,31 +54,16 @@ const focusable = (el: HTMLElement) =>
  * @cssstate open - The dialog is open.
  * @fires {CustomEvent<OverlayCloseDetail>} ui-close - The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.
  */
-export class UiDialog extends UiElement {
-  static override styles = [UiElement.baseStyles, styles];
+export class UiDialog extends DialogBase {
+  static override styles = [UiElement.baseStyles, baseStyles, styles];
 
   static override properties: PropertyDeclarations = {
-    open: { type: Boolean, reflect: true, useDefault: true },
-    label: { reflect: true, useDefault: true },
     size: { reflect: true, useDefault: true },
-    lightDismiss: { type: Boolean, reflect: true, attribute: 'light-dismiss', useDefault: true },
     alert: { type: Boolean, reflect: true, useDefault: true },
   };
 
-  /**
-   * Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
-   * firing events; focus still moves in and back.
-   */
-  open = false;
-
-  /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
-  label = '';
-
   /** Maximum width: `sm`, `md` (the default) or `lg`. */
   size: DialogSize = 'md';
-
-  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
-  lightDismiss = false;
 
   /**
    * An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
@@ -99,109 +71,19 @@ export class UiDialog extends UiElement {
    */
   alert = false;
 
-  readonly #internals = this.attachInternals();
-  readonly #slots = new HasSlotController(this, ['label', 'footer']);
-  readonly #overlay = new OverlayController(this, {
-    panel: () => this.#dialog,
-    lightDismiss: () => this.lightDismiss,
-    internals: this.#internals,
-  });
-  #localize?: LocalizeController;
-  /** Whether this dialog is on the modal stack. */
-  #modal = false;
-
-  get #dialog(): HTMLDialogElement | null {
-    return this.renderRoot.querySelector('dialog');
-  }
-
-  override connectedCallback(): void {
-    super.connectedCallback();
-    if (!this.label && !this.#slots.has('label') && !this.hasAttribute('aria-label')) {
-      this.warn('needs a title: set the `label` attribute or fill the `label` slot.');
-    }
-  }
-
-  override disconnectedCallback(): void {
-    super.disconnectedCallback();
-    this.#syncModal();
-  }
-
-  /** Opens the dialog. Fires no event. */
-  show(): void {
-    this.#overlay.show();
-  }
-
-  /** Closes the dialog. Fires no event. */
-  hide(): void {
-    this.#overlay.hide();
-  }
-
-  /** Puts this dialog on the modal stack (scroll lock, toast region) while it is open. */
-  #syncModal() {
-    const open = this.#overlay.isOpen;
-    if (open === this.#modal) return;
-    this.#modal = open;
-    if (open) {
-      modalOpened(this);
-      this.#focusFirst();
-    } else modalClosed(this);
-  }
-
-  /** Focus goes to `[autofocus]`, else the first focusable element in the content, else the dialog. */
-  #focusFirst() {
-    /** The slot of the host's child that contains `el`. */
-    const slotOf = (el: Element) => {
-      while (el.parentElement !== this) el = el.parentElement!;
-      return el.slot;
-    };
-    const candidates = [...this.querySelectorAll<HTMLElement>('*')].filter(
-      (el) => slotOf(el) !== 'live',
-    );
-    const target =
-      candidates.find((el) => el.hasAttribute('autofocus')) ??
-      candidates.find((el) => !slotOf(el) && focusable(el)) ??
-      this.#dialog!;
-    target.focus();
-  }
-
-  protected override willUpdate(): void {
-    if (!isServer && !this.alert) this.#localize ??= new LocalizeController(this);
-  }
-
-  protected override updated(changed: PropertyValues): void {
-    super.updated(changed);
-    this.#syncModal();
+  protected override get closable(): boolean {
+    return !this.alert;
   }
 
   override render() {
-    const hasLabel = !!this.label || this.#slots.has('label');
     return html`<dialog
       part="panel"
       role=${this.alert ? 'alertdialog' : nothing}
-      aria-labelledby=${hasLabel ? 'label' : nothing}
-      aria-label=${hasLabel ? nothing : (this.getAttribute('aria-label') ?? nothing)}
+      aria-labelledby=${this.hasLabel ? 'label' : nothing}
+      aria-label=${this.fallbackName}
       tabindex="-1"
     >
-      <div part="header">
-        <h2 part="label" id="label" ?hidden=${!hasLabel}>
-          <slot name="label">${this.label}</slot>
-        </h2>
-        ${
-          this.alert
-            ? nothing
-            : html`<button
-                part="control"
-                type="button"
-                aria-label=${this.#localize?.term('close') ?? en.close}
-                @click=${() => this.#overlay.requestClose('close-button')}
-              >
-                ${close()}
-              </button>`
-        }
-      </div>
-      <div part="body"><slot></slot></div>
-      <div part="footer" ?hidden=${!this.#slots.has('footer')}><slot name="footer"></slot></div>
-      <slot name="live"></slot>
+      ${this.renderContent()}
     </dialog>`;
   }
 }

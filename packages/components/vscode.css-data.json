@@ -368,6 +368,21 @@
       "values": []
     },
     {
+      "name": "--ui-drawer-size",
+      "description": "Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport.",
+      "values": []
+    },
+    {
+      "name": "--ui-drawer-padding",
+      "description": "Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`.",
+      "values": []
+    },
+    {
+      "name": "--ui-drawer-bg",
+      "description": "Background. Defaults to `--ui-color-surface-overlay`.",
+      "values": []
+    },
+    {
       "name": "--ui-empty-state-icon-size",
       "description": "Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`).",
       "values": []
@@ -1105,6 +1120,30 @@
     {
       "name": "::part(label)",
       "description": "Wrapper around the label. Hidden without a label."
+    },
+    {
+      "name": "::part(panel)",
+      "description": "The drawer: a native `<dialog>`, or a `popover=\"manual\"` element with `role=\"dialog\"` when `non-modal`."
+    },
+    {
+      "name": "::part(header)",
+      "description": "Wrapper around the title and the close button."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The title (a heading that names the drawer)."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The close `<button>`."
+    },
+    {
+      "name": "::part(body)",
+      "description": "Wrapper around the content; it scrolls when the content is tall."
+    },
+    {
+      "name": "::part(footer)",
+      "description": "Wrapper around the footer. Not rendered when the footer slot is empty."
     },
     {
       "name": "::part(icon)",

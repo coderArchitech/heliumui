@@ -2,7 +2,8 @@
 // Scenario `/scenarios/overlays` (e2e/README.md): `ui-popover` used natively (no wrapper: it has
 // no v-model), `:open` bound to a ref that its `@ui-open`/`@ui-close` events and two buttons
 // set, `ui-tooltip` on a button, `ui-menu` with a checkbox item whose `:checked` is bound to a ref
-// (set from `@ui-select`), `ui-dialog` with `:open` bound to a ref, `confirm()`, `toast()` (with an action, and from
+// (set from `@ui-select`), `ui-dialog` with `:open` bound to a ref, a non-modal `ui-drawer` with
+// `:open` bound to a ref, `confirm()`, `toast()` (with an action, and from
 // inside the open dialog), and a dismissible `ui-alert` with `:hidden` bound to a ref, with every
 // user event logged. Shared by the Vite and Nuxt builds.
 import { ref, version } from 'vue';
@@ -14,6 +15,8 @@ import { UiInput } from '@heliumui/vue';
 // Elements without a wrapper are used natively; import them to define them.
 import '@heliumui/ui/alert';
 import '@heliumui/ui/button';
+import '@heliumui/ui/checkbox';
+import '@heliumui/ui/drawer';
 import '@heliumui/ui/menu';
 import '@heliumui/ui/popover';
 import '@heliumui/ui/tooltip';
@@ -22,6 +25,7 @@ const open = ref(false);
 const alertShown = ref(true);
 const grid = ref(false);
 const dialogOpen = ref(false);
+const drawerOpen = ref(false);
 const confirmed = ref('');
 const toastResult = ref('');
 
@@ -35,6 +39,11 @@ const saveDraft = () => toast({ message: 'Draft saved', duration: 0 });
 function onDialogClose(event: Event) {
   dialogOpen.value = false;
   log(`dialog-close:${(event as CustomEvent<OverlayCloseDetail>).detail.source}`);
+}
+
+function onDrawerClose(event: Event) {
+  drawerOpen.value = false;
+  log(`drawer-close:${(event as CustomEvent<OverlayCloseDetail>).detail.source}`);
 }
 
 async function deleteProject() {
@@ -109,6 +118,14 @@ const onTooltipClose = (event: Event) =>
     <ui-button type="button" @click="deleteProject">Delete project</ui-button>
     <ui-button type="button" @click="archiveProject">Archive project</ui-button>
   </section>
+  <section class="actions">
+    <ui-button type="button" @click="drawerOpen = true">Order details</ui-button>
+    <ui-drawer label="Order details" non-modal :open="drawerOpen" @ui-close="onDrawerClose">
+      <p>Order 1042 ships tomorrow.</p>
+      <ui-checkbox label="Gift wrap"></ui-checkbox>
+      <ui-button slot="footer" variant="primary" @click="drawerOpen = false">Done</ui-button>
+    </ui-drawer>
+  </section>
   <ui-alert
     variant="danger"
     label="Export failed"
@@ -130,6 +147,10 @@ const onTooltipClose = (event: Event) =>
     <dt>Dialog open (bound)</dt>
     <dd>
       <output data-testid="dialog-open">{{ dialogOpen }}</output>
+    </dd>
+    <dt>Drawer open (bound)</dt>
+    <dd>
+      <output data-testid="drawer-open">{{ drawerOpen }}</output>
     </dd>
     <dt>Confirm result</dt>
     <dd>

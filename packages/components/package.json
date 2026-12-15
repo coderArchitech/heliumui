@@ -178,6 +178,14 @@
       "types": "./dist/divider/divider.d.ts",
       "default": "./dist/divider/divider.js"
     },
+    "./drawer": {
+      "types": "./dist/drawer/define.d.ts",
+      "default": "./dist/drawer/define.js"
+    },
+    "./drawer/class": {
+      "types": "./dist/drawer/drawer.d.ts",
+      "default": "./dist/drawer/drawer.js"
+    },
     "./empty-state": {
       "types": "./dist/empty-state/define.d.ts",
       "default": "./dist/empty-state/define.js"

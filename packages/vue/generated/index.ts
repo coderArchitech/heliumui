@@ -30,6 +30,7 @@ import type { UiDescriptionList as UiDescriptionListElement } from '@heliumui/ui
 import type { UiDetails as UiDetailsElement } from '@heliumui/ui/details';
 import type { UiDialog as UiDialogElement, OverlayCloseDetail } from '@heliumui/ui/dialog';
 import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
+import type { UiDrawer as UiDrawerElement } from '@heliumui/ui/drawer';
 import type { UiEmptyState as UiEmptyStateElement } from '@heliumui/ui/empty-state';
 import type { UiField as UiFieldElement } from '@heliumui/ui/field';
 import type { UiFileUpload as UiFileUploadElement } from '@heliumui/ui/file-upload';
@@ -363,11 +364,17 @@ declare module 'vue' {
     /** A modal dialog: a title, content and actions in a native `<dialog>` in the top layer, which makes the rest of the page inert and locks page scrolling while it is open. Escape, the close button and (with `light-dismiss`) a click on the backdrop close it with a cancelable `ui-close`. Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`, else the first focusable element in the content, else the dialog, and returns where it was when the dialog closes. `confirm()` and `alert()` from `@heliumui/ui/dialog` open ready-made dialogs and return a promise. */
     'ui-dialog': UiElementType<
       UiDialogElement,
-      'open' | 'label' | 'size' | 'lightDismiss' | 'alert',
+      'size' | 'alert' | 'open' | 'label' | 'lightDismiss',
       { 'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiDialogElement } }
     >;
     /** A line that separates groups of content, horizontal (between sections) or vertical (between items in a row), with an optional label in the middle ("or"). */
     'ui-divider': UiElementType<UiDividerElement, 'orientation' | 'label', {}>;
+    /** A panel that slides in from an edge of the viewport (start, end or bottom) with a title, content and actions: navigation, filters, details of a selected row. Modal by default: a native `<dialog>` in the top layer that makes the rest of the page inert and locks page scrolling. With `non-modal`, it is a `popover="manual"` panel in the top layer and the page stays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the backdrop close it with a cancelable `ui-close`. Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`, else the first focusable element in the content, else the drawer, and returns where it was when the drawer closes with focus inside it. */
+    'ui-drawer': UiElementType<
+      UiDrawerElement,
+      'placement' | 'nonModal' | 'open' | 'label' | 'lightDismiss',
+      { 'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiDrawerElement } }
+    >;
     /** What a page, table or panel shows when it has nothing to show yet: an icon or illustration, a title, a short message and the actions that fix it ("Create invoice", "Clear filters"). Empty sections are not rendered. For a title that is a heading, slot one (`<h2 slot="label">`); the `label` attribute is plain text. The empty state is not announced when it appears; announce search results in the app if needed. */
     'ui-empty-state': UiElementType<UiEmptyStateElement, 'label' | 'size', {}>;
     /** Label, hint, error and required marker for a control that has none of its own: a native `<select>`, a third-party widget or a custom control. The `ui-*` form controls have these built in and do not need it. */

@@ -277,6 +277,20 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-drawer (incremental, medium)",
+    "path": "packages/components/dist/drawer/define.js",
+    "ignore": [
+      "lit",
+      "lit-html",
+      "lit-element",
+      "@lit/reactive-element",
+      "@heliumui/core",
+      "../dialog/dialog-base.js",
+      "../dialog/dialog-base.styles.js"
+    ],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-empty-state (incremental, simple)",
     "path": "packages/components/dist/empty-state/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

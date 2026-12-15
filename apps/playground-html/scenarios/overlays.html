@@ -47,6 +47,14 @@
       <ui-button type="button" data-action="delete-project">Delete project</ui-button>
       <ui-button type="button" data-action="archive-project">Archive project</ui-button>
     </section>
+    <section class="actions">
+      <ui-button type="button" data-action="order-details">Order details</ui-button>
+      <ui-drawer label="Order details" non-modal>
+        <p>Order 1042 ships tomorrow.</p>
+        <ui-checkbox label="Gift wrap"></ui-checkbox>
+        <ui-button slot="footer" variant="primary" data-action="done">Done</ui-button>
+      </ui-drawer>
+    </section>
     <ui-alert variant="danger" label="Export failed" dismissible>
       The server did not answer.
     </ui-alert>
@@ -56,6 +64,8 @@
       <dd><output data-testid="popover-open">false</output></dd>
       <dt>Dialog open (bound)</dt>
       <dd><output data-testid="dialog-open">false</output></dd>
+      <dt>Drawer open (bound)</dt>
+      <dd><output data-testid="drawer-open">false</output></dd>
       <dt>Confirm result</dt>
       <dd><output data-testid="confirm-result"></output></dd>
       <dt>Toast action</dt>

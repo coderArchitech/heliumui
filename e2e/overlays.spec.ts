@@ -5,6 +5,8 @@
 // ui-menu: opening, picking, a checkbox item bound to framework state, a submenu, focus return.
 // ui-dialog: `open` bound to framework state, focus in and back, Escape and the close button
 // update the state, closing from state fires nothing; confirm() resolves from its buttons.
+// ui-drawer (non-modal): `open` bound to framework state, focus in and back, the page stays
+// usable, Escape and the close button update the state, closing from state fires nothing.
 // ui-toast: toast() with an action that updates framework state, announced politely; a toast
 // shown from an open modal dialog sits above it and takes real clicks (spike S4).
 // ui-alert with `hidden` bound to framework state: dismissing fires `ui-close` and hides it.
@@ -203,6 +205,44 @@ test.describe('ui-dialog', () => {
     await page.getByRole('button', { name: 'Cancel' }).click();
     await expect(page.getByTestId('confirm-result')).toHaveText('false');
     await expect(trigger).toBeFocused();
+  });
+});
+
+test.describe('ui-drawer', () => {
+  test('opens from framework state as a non-modal drawer; Escape closes it', async ({ page }) => {
+    await page.goto('/scenarios/overlays');
+    const opener = page.getByRole('button', { name: 'Order details' });
+    const drawer = page.getByRole('dialog', { name: 'Order details' });
+    await expect(drawer).toBeHidden();
+    await opener.click();
+    await expect(drawer).toBeVisible();
+    await expect(page.getByTestId('drawer-open')).toHaveText('true');
+    await expect(page.getByRole('checkbox', { name: 'Gift wrap' })).toBeFocused();
+    // Non-modal: the page behind stays usable.
+    await page.getByRole('button', { name: 'Show alert' }).focus();
+    await expect(page.getByRole('button', { name: 'Show alert' })).toBeFocused();
+    await page.getByRole('checkbox', { name: 'Gift wrap' }).focus();
+    await page.keyboard.press('Escape');
+    await expect(drawer).toBeHidden();
+    await expect(opener).toBeFocused();
+    await expect(page.getByTestId('drawer-open')).toHaveText('false');
+    await expect(page.getByTestId('event-log')).toHaveText('drawer-close:escape');
+  });
+
+  test('the close button fires ui-close; closing from state fires nothing', async ({ page }) => {
+    await page.goto('/scenarios/overlays');
+    const opener = page.getByRole('button', { name: 'Order details' });
+    const drawer = page.getByRole('dialog', { name: 'Order details' });
+    await opener.click();
+    await page.getByRole('button', { name: 'Done' }).click();
+    await expect(drawer).toBeHidden();
+    await expect(page.getByTestId('drawer-open')).toHaveText('false');
+    await expect(page.getByTestId('event-log')).toBeEmpty();
+    await opener.click();
+    await drawer.getByRole('button', { name: 'Close' }).click();
+    await expect(drawer).toBeHidden();
+    await expect(page.getByTestId('drawer-open')).toHaveText('false');
+    await expect(page.getByTestId('event-log')).toHaveText('drawer-close:close-button');
   });
 });
 

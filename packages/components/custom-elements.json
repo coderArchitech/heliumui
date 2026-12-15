@@ -770,7 +770,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@252: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@252: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@252: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@253: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@253: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@253: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             }
           ],
@@ -2010,7 +2010,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1017: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1021: string } } & HTMLElement"
               }
             },
             {
@@ -4310,7 +4310,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@418: {  }, __@dispose@1248: {  } } | undefined"
               }
             },
             {
@@ -5682,7 +5682,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@418: {  }, __@dispose@1248: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -6914,7 +6914,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@418: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@418: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -7167,7 +7167,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@418: {  }, __@dispose@1248: {  } } | undefined"
               }
             },
             {
@@ -7262,7 +7262,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@252: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@252: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@252: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@253: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@253: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@253: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -12342,6 +12342,237 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/dialog/dialog-base.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Behaviour shared by `ui-dialog` and `ui-drawer` (TDD §11): the `open` state through\n`OverlayController`, a cancelable `ui-close` from Escape, the close button and (with\n`light-dismiss`) the backdrop, focus in on open and back on close, the modal stack (scroll\nlock, the `live` slot) for modal panels, and the title, close button, body and footer.\nSubclasses render the panel (`part=\"panel\"`: a `<dialog>`, or a `popover=\"manual\"` element\nwhen `modal` is `false`) with `renderContent()`. Not an element of its own.",
+          "name": "DialogBase",
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lightDismiss",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "attribute": "light-dismiss",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "slots",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'footer'])"
+            },
+            {
+              "kind": "field",
+              "name": "overlay",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new OverlayController(this, { panel: () => this.panel, lightDismiss: () => this.lightDismiss, internals: this.internals, })"
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#shown",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The open state the last update saw."
+            },
+            {
+              "kind": "field",
+              "name": "#modal",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether this element is on the modal stack."
+            },
+            {
+              "kind": "field",
+              "name": "modal",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the panel is modal (a `<dialog>` opened with `showModal()`).",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the panel has a close button.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panel",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "protected",
+              "description": "The panel in the shadow root.",
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the panel. Fires no event."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the panel. Fires no event."
+            },
+            {
+              "kind": "method",
+              "name": "#syncOpen",
+              "privacy": "private",
+              "description": "On open: the modal stack (scroll lock, toast region) and focus; on close: off the stack."
+            },
+            {
+              "kind": "method",
+              "name": "#focusFirst",
+              "privacy": "private",
+              "description": "Focus goes to `[autofocus]`, else the first focusable element in the content, else the panel."
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether there is a title.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "fallbackName",
+              "privacy": "protected",
+              "description": "`aria-label` for the panel when there is no title: the host's own `aria-label`.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "protected",
+              "description": "The header (title, close button), body, footer and, for modal panels, the `live` slot."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "fieldName": "open"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "light-dismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "fieldName": "lightDismiss"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "DialogBase",
+          "declaration": {
+            "name": "DialogBase",
+            "module": "src/dialog/dialog-base.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/dialog/dialog.ts",
       "declarations": [
         {
@@ -12419,30 +12650,6 @@
           "members": [
             {
               "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
-              "attribute": "label",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "size",
               "privacy": "public",
               "type": {
@@ -12458,18 +12665,6 @@
             },
             {
               "kind": "field",
-              "name": "lightDismiss",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
-              "attribute": "light-dismiss",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "alert",
               "privacy": "public",
               "type": {
@@ -12482,23 +12677,97 @@
             },
             {
               "kind": "field",
-              "name": "#internals",
-              "privacy": "private",
-              "readonly": true
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the panel has a close button.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "field",
-              "name": "#slots",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new HasSlotController(this, ['label', 'footer'])"
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "attribute": "open",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "field",
-              "name": "#overlay",
-              "privacy": "private",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "lightDismiss",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "attribute": "light-dismiss",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
               "readonly": true,
-              "default": "new OverlayController(this, { panel: () => this.#dialog, lightDismiss: () => this.lightDismiss, internals: this.#internals, })"
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slots",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'footer'])",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "overlay",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new OverlayController(this, { panel: () => this.panel, lightDismiss: () => this.lightDismiss, internals: this.internals, })",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "field",
@@ -12509,6 +12778,24 @@
               },
               "parsedType": {
                 "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#shown",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The open state the last update saw.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
               }
             },
             {
@@ -12519,18 +12806,41 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Whether this dialog is on the modal stack."
+              "description": "Whether this element is on the modal stack.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "field",
-              "name": "#dialog",
-              "privacy": "private",
+              "name": "modal",
               "type": {
-                "text": "HTMLDialogElement | null"
+                "text": "boolean"
               },
+              "privacy": "protected",
+              "description": "Whether the panel is modal (a `<dialog>` opened with `showModal()`).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "panel",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "protected",
+              "description": "The panel in the shadow root.",
               "readonly": true,
               "parsedType": {
-                "text": "null | HTMLDialogElement"
+                "text": "null | HTMLElement"
+              },
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
               }
             },
             {
@@ -12541,7 +12851,11 @@
                   "text": "void"
                 }
               },
-              "description": "Opens the dialog. Fires no event."
+              "description": "Opens the panel. Fires no event.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "method",
@@ -12551,19 +12865,66 @@
                   "text": "void"
                 }
               },
-              "description": "Closes the dialog. Fires no event."
+              "description": "Closes the panel. Fires no event.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "method",
-              "name": "#syncModal",
+              "name": "#syncOpen",
               "privacy": "private",
-              "description": "Puts this dialog on the modal stack (scroll lock, toast region) while it is open."
+              "description": "On open: the modal stack (scroll lock, toast region) and focus; on close: off the stack.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             },
             {
               "kind": "method",
               "name": "#focusFirst",
               "privacy": "private",
-              "description": "Focus goes to `[autofocus]`, else the first focusable element in the content, else the dialog."
+              "description": "Focus goes to `[autofocus]`, else the first focusable element in the content, else the panel.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether there is a title.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fallbackName",
+              "privacy": "protected",
+              "description": "`aria-label` for the panel when there is no title: the host's own `aria-label`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "protected",
+              "description": "The header (title, close button), body, footer and, for modal panels, the `live` slot.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             }
           ],
           "events": [
@@ -12577,24 +12938,6 @@
           ],
           "attributes": [
             {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without\nfiring events; focus still moves in and back.",
-              "fieldName": "open"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).",
-              "fieldName": "label"
-            },
-            {
               "name": "size",
               "type": {
                 "text": "DialogSize"
@@ -12607,15 +12950,6 @@
               }
             },
             {
-              "name": "light-dismiss",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).",
-              "fieldName": "lightDismiss"
-            },
-            {
               "name": "alert",
               "type": {
                 "text": "boolean"
@@ -12623,6 +12957,45 @@
               "default": "false",
               "description": "An alert dialog (`role=\"alertdialog\"`): an urgent message that needs a response, such as a\nconfirmation. It has no close button; Escape still closes it.",
               "fieldName": "alert"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "fieldName": "open",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "name": "light-dismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "fieldName": "lightDismiss",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
             }
           ],
           "cssStates": [
@@ -12632,8 +13005,8 @@
             }
           ],
           "superclass": {
-            "name": "UiElement",
-            "package": "@heliumui/core"
+            "name": "DialogBase",
+            "module": "src/dialog/dialog-base.ts"
           },
           "tagName": "ui-dialog",
           "customElement": true,
@@ -12879,6 +13252,512 @@
           "declaration": {
             "name": "UiDivider",
             "module": "src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/drawer/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/drawer/drawer.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-drawer",
+          "declaration": {
+            "name": "UiDrawer",
+            "module": "src/drawer/drawer.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/drawer/drawer.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "drawerKeyboard",
+          "default": "[ { keys: ['Escape'], action: 'Close the drawer (cancelable) and return focus to where it was' }, { keys: ['Tab'], action: 'Move focus to the next control in the drawer (in a non-modal drawer, on to the page after the last one)', }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support ([APG dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)).\nA modal drawer keeps Tab inside (the browser's modal `<dialog>` makes the rest of the page\ninert); a `non-modal` drawer lets Tab move on to the page."
+        },
+        {
+          "kind": "class",
+          "description": "A panel that slides in from an edge of the viewport (start, end or bottom) with a title,\ncontent and actions: navigation, filters, details of a selected row. Modal by default: a\nnative `<dialog>` in the top layer that makes the rest of the page inert and locks page\nscrolling. With `non-modal`, it is a `popover=\"manual\"` panel in the top layer and the page\nstays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the\nbackdrop close it with a cancelable `ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the drawer, and returns where it was\nwhen the drawer closes with focus inside it.",
+          "name": "UiDrawer",
+          "cssProperties": [
+            {
+              "description": "Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport.",
+              "name": "--ui-drawer-size"
+            },
+            {
+              "description": "Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`.",
+              "name": "--ui-drawer-padding"
+            },
+            {
+              "description": "Background. Defaults to `--ui-color-surface-overlay`.",
+              "name": "--ui-drawer-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The drawer: a native `<dialog>`, or a `popover=\"manual\"` element with `role=\"dialog\"` when `non-modal`.",
+              "name": "panel"
+            },
+            {
+              "description": "Wrapper around the title and the close button.",
+              "name": "header"
+            },
+            {
+              "description": "The title (a heading that names the drawer).",
+              "name": "label"
+            },
+            {
+              "description": "The close `<button>`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the content; it scrolls when the content is tall.",
+              "name": "body"
+            },
+            {
+              "description": "Wrapper around the footer. Not rendered when the footer slot is empty.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The content.",
+              "name": ""
+            },
+            {
+              "description": "The title, when it needs markup. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Actions, such as Cancel and Apply buttons, at the bottom.",
+              "name": "footer"
+            },
+            {
+              "description": "Reserved: the toast region and the `announce()` live regions move here while a modal drawer is open, because the page outside it is inert. Do not put content here.",
+              "name": "live"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "DrawerPlacement"
+              },
+              "default": "'end'",
+              "description": "The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text.",
+              "attribute": "placement",
+              "reflects": true,
+              "parsedType": {
+                "text": "'start' | 'end' | 'bottom'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "nonModal",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,\nTab moves on to the page). Escape still closes it. A change while open applies the next time it opens.",
+              "attribute": "non-modal",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#modal",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Whether the panel is modal; follows `nonModal` only while closed.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "modal",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the panel is modal (a `<dialog>` opened with `showModal()`).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "attribute": "open",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "lightDismiss",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "attribute": "light-dismiss",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "slots",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'footer'])",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "overlay",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new OverlayController(this, { panel: () => this.panel, lightDismiss: () => this.lightDismiss, internals: this.internals, })",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#shown",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The open state the last update saw.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "closable",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether the panel has a close button.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "panel",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "protected",
+              "description": "The panel in the shadow root.",
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              },
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the panel. Fires no event.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the panel. Fires no event.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncOpen",
+              "privacy": "private",
+              "description": "On open: the modal stack (scroll lock, toast region) and focus; on close: off the stack.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#focusFirst",
+              "privacy": "private",
+              "description": "Focus goes to `[autofocus]`, else the first focusable element in the content, else the panel.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hasLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "description": "Whether there is a title.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fallbackName",
+              "privacy": "protected",
+              "description": "`aria-label` for the panel when there is no title: the host's own `aria-label`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderContent",
+              "privacy": "protected",
+              "description": "The header (title, close button), body, footer and, for modal panels, the `live` slot.",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<OverlayCloseDetail>"
+              },
+              "description": "The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "placement",
+              "type": {
+                "text": "DrawerPlacement"
+              },
+              "default": "'end'",
+              "description": "The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text.",
+              "fieldName": "placement",
+              "parsedType": {
+                "text": "'start' | 'end' | 'bottom'"
+              }
+            },
+            {
+              "name": "non-modal",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,\nTab moves on to the page). Escape still closes it. A change while open applies the next time it opens.",
+              "fieldName": "nonModal"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the panel is open. Setting it opens or closes the panel without firing events;\nfocus still moves in and back.",
+              "fieldName": "open",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title, shown at the top. It names the panel; set it or fill the `label` slot.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            },
+            {
+              "name": "light-dismiss",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.",
+              "fieldName": "lightDismiss",
+              "inheritedFrom": {
+                "name": "DialogBase",
+                "module": "src/dialog/dialog-base.ts"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The drawer is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "DialogBase",
+            "module": "src/dialog/dialog-base.ts"
+          },
+          "tagName": "ui-drawer",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: none",
+          "keyboardMap": {
+            "name": "drawerKeyboard",
+            "entries": [
+              {
+                "keys": ["Escape"],
+                "action": "Close the drawer (cancelable) and return focus to where it was"
+              },
+              {
+                "keys": ["Tab"],
+                "action": "Move focus to the next control in the drawer (in a non-modal drawer, on to the page after the last one)"
+              }
+            ],
+            "module": "src/drawer/drawer.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "OverlayCloseDetail",
+          "declaration": {
+            "name": "OverlayCloseDetail",
+            "package": "@heliumui/core/overlay"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "drawerKeyboard",
+          "declaration": {
+            "name": "drawerKeyboard",
+            "module": "src/drawer/drawer.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiDrawer",
+          "declaration": {
+            "name": "UiDrawer",
+            "module": "src/drawer/drawer.ts"
           }
         }
       ]
@@ -18027,7 +18906,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@418: {  }, __@dispose@1248: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -28797,7 +29676,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@418: {  }, __@dispose@1248: {  } } | undefined"
               }
             },
             {

@@ -9,7 +9,8 @@ import type { OverlayCloseDetail } from '@heliumui/ui/popover';
  * Scenario `/scenarios/overlays` (e2e/README.md): `ui-popover` with `[open]` bound to a signal
  * that its `(uiOpen)`/`(uiClose)` outputs and two buttons set, `ui-tooltip` on a button,
  * `ui-menu` with a checkbox item whose `[checked]` is bound to a signal (set from `(uiSelect)`),
- * `ui-dialog` with `[open]` bound to a signal, `confirm()`, `toast()` (with an action, and from
+ * `ui-dialog` with `[open]` bound to a signal, a non-modal `ui-drawer` with
+ * `[open]` bound to a signal, `confirm()`, `toast()` (with an action, and from
  * inside the open dialog), and a dismissible `ui-alert` with `[hidden]` bound to a signal, with every user event logged.
  * OnPush, zoneless and with Zone.js.
  */
@@ -65,6 +66,19 @@ import type { OverlayCloseDetail } from '@heliumui/ui/popover';
       <ui-button type="button" (click)="deleteProject()">Delete project</ui-button>
       <ui-button type="button" (click)="archiveProject()">Archive project</ui-button>
     </section>
+    <section class="actions">
+      <ui-button type="button" (click)="drawerOpen.set(true)">Order details</ui-button>
+      <ui-drawer
+        label="Order details"
+        nonModal
+        [open]="drawerOpen()"
+        (uiClose)="drawerOpen.set(false); log('drawer-close:' + $event.detail.source)"
+      >
+        <p>Order 1042 ships tomorrow.</p>
+        <ui-checkbox label="Gift wrap"></ui-checkbox>
+        <ui-button slot="footer" variant="primary" (click)="drawerOpen.set(false)">Done</ui-button>
+      </ui-drawer>
+    </section>
     <ui-alert
       variant="danger"
       label="Export failed"
@@ -83,6 +97,10 @@ import type { OverlayCloseDetail } from '@heliumui/ui/popover';
       <dt>Dialog open (bound)</dt>
       <dd>
         <output data-testid="dialog-open">{{ dialogOpen() }}</output>
+      </dd>
+      <dt>Drawer open (bound)</dt>
+      <dd>
+        <output data-testid="drawer-open">{{ drawerOpen() }}</output>
       </dd>
       <dt>Confirm result</dt>
       <dd>
@@ -114,6 +132,7 @@ export class OverlaysComponent {
   readonly alertShown = signal(true);
   readonly grid = signal(false);
   readonly dialogOpen = signal(false);
+  readonly drawerOpen = signal(false);
   readonly confirmed = signal('');
   readonly toastResult = signal('');
 

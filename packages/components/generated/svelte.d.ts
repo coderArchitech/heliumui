@@ -21,6 +21,7 @@ import type { UiDescriptionList } from '../dist/description-list/description-lis
 import type { UiDetails } from '../dist/details/details.js';
 import type { UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
+import type { UiDrawer } from '../dist/drawer/drawer.js';
 import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { UiFileUpload } from '../dist/file-upload/file-upload.js';
@@ -401,18 +402,18 @@ declare module 'svelte/elements' {
       'onui-close'?: (event: CustomEvent<void> & { currentTarget: UiDetails }) => void;
     };
     'ui-dialog': HTMLAttributes<UiDialog> & {
-      /** Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
-      firing events; focus still moves in and back. */
-      open?: UiDialog['open'] | null;
-      /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
-      label?: UiDialog['label'] | null;
       /** Maximum width: `sm`, `md` (the default) or `lg`. */
       size?: UiDialog['size'] | null;
-      /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
-      'light-dismiss'?: UiDialog['lightDismiss'] | null;
       /** An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
       confirmation. It has no close button; Escape still closes it. */
       alert?: UiDialog['alert'] | null;
+      /** Whether the panel is open. Setting it opens or closes the panel without firing events;
+      focus still moves in and back. */
+      open?: UiDialog['open'] | null;
+      /** The title, shown at the top. It names the panel; set it or fill the `label` slot. */
+      label?: UiDialog['label'] | null;
+      /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+      'light-dismiss'?: UiDialog['lightDismiss'] | null;
       /** The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
       'onui-close'?: (event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiDialog }) => void;
     };
@@ -421,6 +422,22 @@ declare module 'svelte/elements' {
       orientation?: UiDivider['orientation'] | null;
       /** Text in the middle of the line, also the separator's accessible name. */
       label?: UiDivider['label'] | null;
+    };
+    'ui-drawer': HTMLAttributes<UiDrawer> & {
+      /** The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text. */
+      placement?: UiDrawer['placement'] | null;
+      /** A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+      Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens. */
+      'non-modal'?: UiDrawer['nonModal'] | null;
+      /** Whether the panel is open. Setting it opens or closes the panel without firing events;
+      focus still moves in and back. */
+      open?: UiDrawer['open'] | null;
+      /** The title, shown at the top. It names the panel; set it or fill the `label` slot. */
+      label?: UiDrawer['label'] | null;
+      /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+      'light-dismiss'?: UiDrawer['lightDismiss'] | null;
+      /** The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+      'onui-close'?: (event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiDrawer }) => void;
     };
     'ui-empty-state': HTMLAttributes<UiEmptyState> & {
       /** The title as plain text, for example "No invoices yet". */

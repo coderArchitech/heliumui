@@ -63,6 +63,7 @@ import type { UiDescriptionList } from '../dist/description-list/description-lis
 import type { UiDetails } from '../dist/details/details.js';
 import type { OverlayCloseDetail, dialogKeyboard, UiDialog } from '../dist/dialog/dialog.js';
 import type { UiDivider } from '../dist/divider/divider.js';
+import type { OverlayCloseDetail, drawerKeyboard, UiDrawer } from '../dist/drawer/drawer.js';
 import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { fileUploadKeyboard, UiFileUpload } from '../dist/file-upload/file-upload.js';
@@ -1151,40 +1152,40 @@ export type UiDetailsSolidJsProps = {
 };
 
 export type UiDialogProps = {
-  /** Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
-firing events; focus still moves in and back. */
-  open?: UiDialog['open'] | undefined;
-  /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
-  label?: UiDialog['label'] | undefined;
   /** Maximum width: `sm`, `md` (the default) or `lg`. */
   size?: UiDialog['size'] | undefined;
-  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
-  'light-dismiss'?: UiDialog['lightDismiss'] | undefined;
-  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
-  lightDismiss?: UiDialog['lightDismiss'] | undefined;
   /** An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
 confirmation. It has no close button; Escape still closes it. */
   alert?: UiDialog['alert'] | undefined;
+  /** Whether the panel is open. Setting it opens or closes the panel without firing events;
+focus still moves in and back. */
+  open?: UiDialog['open'] | undefined;
+  /** The title, shown at the top. It names the panel; set it or fill the `label` slot. */
+  label?: UiDialog['label'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  'light-dismiss'?: UiDialog['lightDismiss'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  lightDismiss?: UiDialog['lightDismiss'] | undefined;
 
   /** The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
   'onui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 };
 
 export type UiDialogSolidJsProps = {
-  /** Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
-firing events; focus still moves in and back. */
-  'prop:open'?: UiDialog['open'] | undefined;
-  /** The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot). */
-  'prop:label'?: UiDialog['label'] | undefined;
   /** Maximum width: `sm`, `md` (the default) or `lg`. */
   'prop:size'?: UiDialog['size'] | undefined;
-  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
-  'bool:light-dismiss'?: UiDialog['lightDismiss'] | undefined;
-  /** A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`). */
-  'prop:lightDismiss'?: UiDialog['lightDismiss'] | undefined;
   /** An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
 confirmation. It has no close button; Escape still closes it. */
   'prop:alert'?: UiDialog['alert'] | undefined;
+  /** Whether the panel is open. Setting it opens or closes the panel without firing events;
+focus still moves in and back. */
+  'prop:open'?: UiDialog['open'] | undefined;
+  /** The title, shown at the top. It names the panel; set it or fill the `label` slot. */
+  'prop:label'?: UiDialog['label'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  'bool:light-dismiss'?: UiDialog['lightDismiss'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  'prop:lightDismiss'?: UiDialog['lightDismiss'] | undefined;
   /** The user is closing the dialog. `detail.source` is `escape`, `close-button`, `backdrop` (with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
   'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 
@@ -1206,6 +1207,56 @@ export type UiDividerSolidJsProps = {
   'prop:orientation'?: UiDivider['orientation'] | undefined;
   /** Text in the middle of the line, also the separator's accessible name. */
   'prop:label'?: UiDivider['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiDrawerProps = {
+  /** The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text. */
+  placement?: UiDrawer['placement'] | undefined;
+  /** A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens. */
+  'non-modal'?: UiDrawer['nonModal'] | undefined;
+  /** A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens. */
+  nonModal?: UiDrawer['nonModal'] | undefined;
+  /** Whether the panel is open. Setting it opens or closes the panel without firing events;
+focus still moves in and back. */
+  open?: UiDrawer['open'] | undefined;
+  /** The title, shown at the top. It names the panel; set it or fill the `label` slot. */
+  label?: UiDrawer['label'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  'light-dismiss'?: UiDrawer['lightDismiss'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  lightDismiss?: UiDrawer['lightDismiss'] | undefined;
+
+  /** The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+  'onui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+};
+
+export type UiDrawerSolidJsProps = {
+  /** The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text. */
+  'prop:placement'?: UiDrawer['placement'] | undefined;
+  /** A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens. */
+  'bool:non-modal'?: UiDrawer['nonModal'] | undefined;
+  /** A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens. */
+  'prop:nonModal'?: UiDrawer['nonModal'] | undefined;
+  /** Whether the panel is open. Setting it opens or closes the panel without firing events;
+focus still moves in and back. */
+  'prop:open'?: UiDrawer['open'] | undefined;
+  /** The title, shown at the top. It names the panel; set it or fill the `label` slot. */
+  'prop:label'?: UiDrawer['label'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  'bool:light-dismiss'?: UiDrawer['lightDismiss'] | undefined;
+  /** A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only. */
+  'prop:lightDismiss'?: UiDrawer['lightDismiss'] | undefined;
+  /** The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -3952,13 +4003,13 @@ export type CustomElements = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
-   * - `open`: Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
-   * firing events; focus still moves in and back.
-   * - `label`: The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).
    * - `size`: Maximum width: `sm`, `md` (the default) or `lg`.
-   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).
    * - `alert`: An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
    * confirmation. It has no close button; Escape still closes it.
+   * - `open`: Whether the panel is open. Setting it opens or closes the panel without firing events;
+   * focus still moves in and back.
+   * - `label`: The title, shown at the top. It names the panel; set it or fill the `label` slot.
+   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.
    *
    * ## Events
    *
@@ -3979,8 +4030,8 @@ export type CustomElements = {
    *
    * Methods that can be called to access component functionality.
    *
-   * - `show() => void`: Opens the dialog. Fires no event.
-   * - `hide() => void`: Closes the dialog. Fires no event.
+   * - `show() => void`: Opens the panel. Fires no event.
+   * - `hide() => void`: Closes the panel. Fires no event.
    *
    * ## CSS Custom Properties
    *
@@ -4042,6 +4093,79 @@ export type CustomElements = {
    * - `label`: Wrapper around the label. Hidden without a label.
    */
   'ui-divider': Partial<UiDividerProps & BaseProps<UiDivider> & BaseEvents>;
+
+  /**
+   * A panel that slides in from an edge of the viewport (start, end or bottom) with a title,
+   * content and actions: navigation, filters, details of a selected row. Modal by default: a
+   * native `<dialog>` in the top layer that makes the rest of the page inert and locks page
+   * scrolling. With `non-modal`, it is a `popover="manual"` panel in the top layer and the page
+   * stays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the
+   * backdrop close it with a cancelable `ui-close`.
+   *
+   * Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,
+   * else the first focusable element in the content, else the drawer, and returns where it was
+   * when the drawer closes with focus inside it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `placement`: The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text.
+   * - `non-modal`/`nonModal`: A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+   * Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens.
+   * - `open`: Whether the panel is open. Setting it opens or closes the panel without firing events;
+   * focus still moves in and back.
+   * - `label`: The title, shown at the top. It names the panel; set it or fill the `label` slot.
+   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-close`: The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content.
+   * - `label`: The title, when it needs markup. Use the `label` attribute for plain text.
+   * - `footer`: Actions, such as Cancel and Apply buttons, at the bottom.
+   * - `live`: Reserved: the toast region and the `announce()` live regions move here while a modal drawer is open, because the page outside it is inert. Do not put content here.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the panel. Fires no event.
+   * - `hide() => void`: Closes the panel. Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-drawer-size`: Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport. (default: `undefined`)
+   * - `--ui-drawer-padding`: Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. (default: `undefined`)
+   * - `--ui-drawer-bg`: Background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The drawer: a native `<dialog>`, or a `popover="manual"` element with `role="dialog"` when `non-modal`.
+   * - `header`: Wrapper around the title and the close button.
+   * - `label`: The title (a heading that names the drawer).
+   * - `control`: The close `<button>`.
+   * - `body`: Wrapper around the content; it scrolls when the content is tall.
+   * - `footer`: Wrapper around the footer. Not rendered when the footer slot is empty.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The drawer is open.
+   */
+  'ui-drawer': Partial<UiDrawerProps & BaseProps<UiDrawer> & BaseEvents>;
 
   /**
    * What a page, table or panel shows when it has nothing to show yet: an icon or illustration,
@@ -7189,13 +7313,13 @@ export type CustomElementsSolidJs = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
-   * - `open`: Whether the dialog is open. Setting it opens (`showModal()`) or closes the dialog without
-   * firing events; focus still moves in and back.
-   * - `label`: The title, shown at the top. It names the dialog; every dialog needs one (or the `label` slot).
    * - `size`: Maximum width: `sm`, `md` (the default) or `lg`.
-   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the dialog (a cancelable `ui-close` with `source: 'backdrop'`).
    * - `alert`: An alert dialog (`role="alertdialog"`): an urgent message that needs a response, such as a
    * confirmation. It has no close button; Escape still closes it.
+   * - `open`: Whether the panel is open. Setting it opens or closes the panel without firing events;
+   * focus still moves in and back.
+   * - `label`: The title, shown at the top. It names the panel; set it or fill the `label` slot.
+   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.
    *
    * ## Events
    *
@@ -7216,8 +7340,8 @@ export type CustomElementsSolidJs = {
    *
    * Methods that can be called to access component functionality.
    *
-   * - `show() => void`: Opens the dialog. Fires no event.
-   * - `hide() => void`: Closes the dialog. Fires no event.
+   * - `show() => void`: Opens the panel. Fires no event.
+   * - `hide() => void`: Closes the panel. Fires no event.
    *
    * ## CSS Custom Properties
    *
@@ -7279,6 +7403,79 @@ export type CustomElementsSolidJs = {
    * - `label`: Wrapper around the label. Hidden without a label.
    */
   'ui-divider': Partial<UiDividerProps & UiDividerSolidJsProps & BaseProps<UiDivider> & BaseEvents>;
+
+  /**
+   * A panel that slides in from an edge of the viewport (start, end or bottom) with a title,
+   * content and actions: navigation, filters, details of a selected row. Modal by default: a
+   * native `<dialog>` in the top layer that makes the rest of the page inert and locks page
+   * scrolling. With `non-modal`, it is a `popover="manual"` panel in the top layer and the page
+   * stays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the
+   * backdrop close it with a cancelable `ui-close`.
+   *
+   * Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,
+   * else the first focusable element in the content, else the drawer, and returns where it was
+   * when the drawer closes with focus inside it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `placement`: The edge it slides in from: `start`, `end` (the default) or `bottom`. Mirrored in right-to-left text.
+   * - `non-modal`/`nonModal`: A non-modal drawer: the page stays usable while it is open (no backdrop, no scroll lock,
+   * Tab moves on to the page). Escape still closes it. A change while open applies the next time it opens.
+   * - `open`: Whether the panel is open. Setting it opens or closes the panel without firing events;
+   * focus still moves in and back.
+   * - `label`: The title, shown at the top. It names the panel; set it or fill the `label` slot.
+   * - `light-dismiss`/`lightDismiss`: A click on the backdrop closes the panel (a cancelable `ui-close` with `source: 'backdrop'`). Modal panels only.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-close`: The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The content.
+   * - `label`: The title, when it needs markup. Use the `label` attribute for plain text.
+   * - `footer`: Actions, such as Cancel and Apply buttons, at the bottom.
+   * - `live`: Reserved: the toast region and the `announce()` live regions move here while a modal drawer is open, because the page outside it is inert. Do not put content here.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `show() => void`: Opens the panel. Fires no event.
+   * - `hide() => void`: Closes the panel. Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-drawer-size`: Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport. (default: `undefined`)
+   * - `--ui-drawer-padding`: Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. (default: `undefined`)
+   * - `--ui-drawer-bg`: Background. Defaults to `--ui-color-surface-overlay`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `panel`: The drawer: a native `<dialog>`, or a `popover="manual"` element with `role="dialog"` when `non-modal`.
+   * - `header`: Wrapper around the title and the close button.
+   * - `label`: The title (a heading that names the drawer).
+   * - `control`: The close `<button>`.
+   * - `body`: Wrapper around the content; it scrolls when the content is tall.
+   * - `footer`: Wrapper around the footer. Not rendered when the footer slot is empty.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The drawer is open.
+   */
+  'ui-drawer': Partial<UiDrawerProps & UiDrawerSolidJsProps & BaseProps<UiDrawer> & BaseEvents>;
 
   /**
    * What a page, table or panel shows when it has nothing to show yet: an icon or illustration,
@@ -9522,6 +9719,12 @@ export type CustomCssProperties = {
   '--ui-divider-width'?: string | undefined;
   /** Space before and after the divider. Defaults to `--ui-space-gap-md`. */
   '--ui-divider-spacing'?: string | undefined;
+  /** Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport. */
+  '--ui-drawer-size'?: string | undefined;
+  /** Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. */
+  '--ui-drawer-padding'?: string | undefined;
+  /** Background. Defaults to `--ui-color-surface-overlay`. */
+  '--ui-drawer-bg'?: string | undefined;
   /** Size of an icon in the icon slot. Defaults to `--ui-space-12` (`sm`: `--ui-space-8`, `lg`: `--ui-space-16`). */
   '--ui-empty-state-icon-size'?: string | undefined;
   /** Colour of the icon. Defaults to `--ui-color-text-muted`. */
