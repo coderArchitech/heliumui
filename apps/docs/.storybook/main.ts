@@ -1,5 +1,6 @@
 // Storybook 10 configuration for the docs site (TDD §22).
 import type { StorybookConfig } from '@storybook/web-components-vite';
+import remarkGfm from 'remark-gfm';
 import type { Plugin } from 'vite';
 
 /**
@@ -24,7 +25,16 @@ const config: StorybookConfig = {
     '../stories/**/*.stories.ts',
     '../../../packages/components/src/**/*.stories.ts',
   ],
-  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
+  addons: [
+    // MDX 3 has no GitHub-flavoured Markdown, so pipe tables in the docs pages would render as
+    // text without remark-gfm.
+    {
+      name: '@storybook/addon-docs',
+      options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } },
+    },
+    '@storybook/addon-a11y',
+    '@storybook/addon-vitest',
+  ],
   staticDirs: ['../public'],
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
   // Storybook's own manager and docs chunks are large by design; this is not shipped code.
