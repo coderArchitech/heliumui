@@ -1,0 +1,71 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/grid/grid.stories';
+
+<Meta of={Stories} />
+
+# Grid <StatusBadge tag="ui-grid" /> <SizeBadge tag="ui-grid" />
+
+Lays out its children in responsive columns with a token gap.
+
+## Overview
+
+Use `ui-grid` for cards, stats and form sections that should sit in columns when there is room and wrap when there is not.
+
+- Columns are at least `--ui-grid-min-column-width` wide (16rem by default). The grid drops columns as its own width shrinks, so it works the same on a page, in a side panel or in a dialog, with no media queries.
+- `columns` sets the most columns (1 to 12). Without it, as many columns fit as the minimum width allows.
+- Set `--ui-grid-min-column-width: 0px` to keep exactly `columns` columns at any width.
+- `gap` (`none`, `sm`, `md`, `lg`) uses the gap tokens; `--ui-grid-gap` overrides it. `align` sets how items line up in a row.
+- A child spans columns with `style="grid-column: span 2"`.
+- Use `ui-stack` for a single row or column, and `ui-table` or `ui-data-grid` for data.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.AutoColumns} />
+
+<Canvas of={Stories.Columns} />
+
+<Canvas of={Stories.FixedColumns} />
+
+<Canvas of={Stories.Gaps} />
+
+<Canvas of={Stories.SpansAndAlignment} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-grid" />
+
+There are no events or bindings; set `columns`, `gap` and `align` as props or attributes.
+
+## API
+
+<ApiTables tag="ui-grid" />
+
+## Accessibility
+
+- **Roles:** none. The grid is a layout container; it is not an ARIA grid (use `ui-data-grid` for that).
+- **Order:** items show in DOM order, so reading and focus order match the layout. Don't reorder items visually with `order`.
+- **RTL:** columns start at the inline start, on the right in right-to-left text.
+
+## Do and don't
+
+- **Do** pick a minimum column width at which the content still reads well.
+- **Do** keep related items next to each other in the DOM.
+- **Don't** use it for tabular data; use `ui-table`.
+- **Don't** reorder items with CSS; screen reader and keyboard order would no longer match.
+
+## Related components
+
+- `ui-stack`: one row or column.
+- `ui-card`: a common grid item.
+- `ui-app-shell`: page regions.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-grid`; responsive columns from the grid's own width, `columns` as a maximum, `--ui-grid-min-column-width`, gaps, alignment.

@@ -2,10 +2,12 @@
 import type { UiElementType } from '../src/types.js';
 import type { UiAccordion as UiAccordionElement } from '@heliumui/ui/accordion';
 import type { UiAlert as UiAlertElement } from '@heliumui/ui/alert';
+import type { UiAppShell as UiAppShellElement } from '@heliumui/ui/app-shell';
 import type { UiAvatar as UiAvatarElement } from '@heliumui/ui/avatar';
 import type { UiAvatarGroup as UiAvatarGroupElement } from '@heliumui/ui/avatar-group';
 import type { UiBadge as UiBadgeElement } from '@heliumui/ui/badge';
 import type { UiButton as UiButtonElement } from '@heliumui/ui/button';
+import type { UiButtonGroup as UiButtonGroupElement } from '@heliumui/ui/button-group';
 import type { UiCalendar as UiCalendarElement, CalendarChangeDetail } from '@heliumui/ui/calendar';
 import type { UiCard as UiCardElement } from '@heliumui/ui/card';
 import type { UiCheckbox as UiCheckboxElement } from '@heliumui/ui/checkbox';
@@ -31,6 +33,7 @@ import type { UiDivider as UiDividerElement } from '@heliumui/ui/divider';
 import type { UiEmptyState as UiEmptyStateElement } from '@heliumui/ui/empty-state';
 import type { UiField as UiFieldElement } from '@heliumui/ui/field';
 import type { UiFileUpload as UiFileUploadElement } from '@heliumui/ui/file-upload';
+import type { UiGrid as UiGridElement } from '@heliumui/ui/grid';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
@@ -50,9 +53,12 @@ import type { UiPopover as UiPopoverElement } from '@heliumui/ui/popover';
 import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiRadio as UiRadioElement } from '@heliumui/ui/radio-group';
 import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-group';
+import type { UiSegment as UiSegmentElement } from '@heliumui/ui/segmented-control';
+import type { UiSegmentedControl as UiSegmentedControlElement } from '@heliumui/ui/segmented-control';
 import type { UiSelect as UiSelectElement } from '@heliumui/ui/select';
 import type { UiSkeleton as UiSkeletonElement } from '@heliumui/ui/skeleton';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
+import type { UiSplitButton as UiSplitButtonElement } from '@heliumui/ui/split-button';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
 import type { UiStat as UiStatElement } from '@heliumui/ui/stat';
 import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
@@ -82,6 +88,7 @@ import { UiInput } from './UiInput.js';
 import { UiMultiSelect } from './UiMultiSelect.js';
 import { UiNumberInput } from './UiNumberInput.js';
 import { UiRadioGroup } from './UiRadioGroup.js';
+import { UiSegmentedControl } from './UiSegmentedControl.js';
 import { UiSelect } from './UiSelect.js';
 import { UiSwitch } from './UiSwitch.js';
 import { UiTextarea } from './UiTextarea.js';
@@ -96,6 +103,7 @@ export { UiInput };
 export { UiMultiSelect };
 export { UiNumberInput };
 export { UiRadioGroup };
+export { UiSegmentedControl };
 export { UiSelect };
 export { UiSwitch };
 export { UiTextarea };
@@ -122,6 +130,8 @@ declare module 'vue' {
     UiNumberInput: typeof UiNumberInput;
     /** `v-model` wrapper for `<ui-radio-group>`. */
     UiRadioGroup: typeof UiRadioGroup;
+    /** `v-model` wrapper for `<ui-segmented-control>`. */
+    UiSegmentedControl: typeof UiSegmentedControl;
     /** `v-model` wrapper for `<ui-select>`. */
     UiSelect: typeof UiSelect;
     /** `v-model` wrapper for `<ui-switch>`. */
@@ -135,6 +145,15 @@ declare module 'vue' {
       UiAlertElement,
       'variant' | 'label' | 'dismissible',
       { 'ui-close': CustomEvent<void> & { currentTarget: UiAlertElement } }
+    >;
+    /** The page frame of an application: a header, a side navigation, the main content and a footer, each in its landmark (`banner`, `navigation`, `main`, `contentinfo`), with a skip link to the main content. When the shell is narrower than 48rem, the navigation collapses behind a button in the header and shows above the main content when opened. Put plain content in the slots, not `<header>`, `<nav>`, `<main>` or `<footer>` elements: the shell already renders the landmarks. */
+    'ui-app-shell': UiElementType<
+      UiAppShellElement,
+      'navLabel' | 'skipLabel' | 'navOpen',
+      {
+        'ui-close': CustomEvent<void> & { currentTarget: UiAppShellElement };
+        'ui-open': CustomEvent<void> & { currentTarget: UiAppShellElement };
+      }
     >;
     /** A picture of a person or an organisation: an image (`src`), else initials (from `initials` or `label`), else the `icon` slot, else a generic person glyph (`initials=""` skips the initials). An image that fails to load falls back the same way. `label` is the name screen readers hear, as an image ("Ada Lovelace"). Without it the avatar is decorative and hidden from them, which suits an avatar next to the visible name. */
     'ui-avatar': UiElementType<
@@ -156,6 +175,8 @@ declare module 'vue' {
       'variant' | 'size' | 'disabled' | 'loading' | 'type' | 'name' | 'value' | 'href' | 'target',
       {}
     >;
+    /** Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key focus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native buttons; the group fires no events. */
+    'ui-button-group': UiElementType<UiButtonGroupElement, 'label' | 'orientation' | 'roving', {}>;
     /** A month grid for picking one day, with previous and next month buttons. Dates are ISO 8601 strings; month and weekday names, digits and the first day of the week follow the locale. For a form field with typed entry, use `ui-date-picker`. */
     'ui-calendar': UiElementType<
       UiCalendarElement,
@@ -372,6 +393,8 @@ declare module 'vue' {
         input: Event & { currentTarget: UiFileUploadElement };
       }
     >;
+    /** Lays out its children in responsive columns with a token gap. Columns are at least `--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own width shrinks, without media queries. `columns` sets the most columns there may be. It is a CSS grid container with no semantics of its own. A child spans several columns with `grid-column: span 2` in its own style. */
+    'ui-grid': UiElementType<UiGridElement, 'columns' | 'gap' | 'align', {}>;
     /** Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default; set `label` when the icon carries meaning on its own. Register icons once with `registerIcons({ save, mail })` (for example from `@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and parsed once, through the `heliumui-icons` Trusted Types policy. */
     'ui-icon': UiElementType<UiIconElement, 'name' | 'label' | 'src', {}>;
     /** A square button that shows only an icon, for compact actions such as close, edit or more. `label` is required: it is the button's accessible name. The icon comes from the icon registry by name (`icon`, the same registry and resolver as `ui-icon`), or from the default slot, for example an inline SVG or a `<ui-icon>`. */
@@ -409,7 +432,7 @@ declare module 'vue' {
     /** A list of commands that opens from a trigger button: plain items, checkbox and radio items, groups and submenus, in the top layer next to the trigger. Activating an item fires `ui-select` and closes the menu. Put the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group` elements. An item with items in its `submenu` slot opens a submenu. */
     'ui-menu': UiElementType<
       UiMenuElement,
-      'open' | 'placement' | 'label',
+      'label' | 'open' | 'placement',
       {
         'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiMenuElement };
         'ui-open': CustomEvent<void> & { currentTarget: UiMenuElement };
@@ -498,9 +521,9 @@ declare module 'vue' {
     /** A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one value under `name`. Arrow keys move between the options and check them. */
     'ui-radio-group': UiElementType<
       UiRadioGroupElement,
+      | 'orientation'
       | 'label'
       | 'hint'
-      | 'orientation'
       | 'name'
       | 'value'
       | 'defaultValue'
@@ -510,6 +533,26 @@ declare module 'vue' {
       {
         change: Event & { currentTarget: UiRadioGroupElement };
         input: Event & { currentTarget: UiRadioGroupElement };
+      }
+    >;
+    /** One option of a `ui-segmented-control`. The control checks it, moves focus to it with the arrow keys and submits its `value`; the segment fires no events and is not a form control of its own. It behaves like a `ui-radio` (role `radio` on the host). */
+    'ui-segment': UiElementType<UiSegmentElement, 'label' | 'value' | 'disabled' | 'checked', {}>;
+    /** A compact single choice of two to five `ui-segment` options shown as attached segments, submitted as one value under `name`, for example a view (List / Board) or a period (Day / Week / Month). Arrow keys move between the segments and check them. It shares `ui-radio-group`'s behaviour: the same `radiogroup` semantics, keyboard, validation and form value. */
+    'ui-segmented-control': UiElementType<
+      UiSegmentedControlElement,
+      | 'size'
+      | 'orientation'
+      | 'label'
+      | 'hint'
+      | 'name'
+      | 'value'
+      | 'defaultValue'
+      | 'disabled'
+      | 'required'
+      | 'readonly',
+      {
+        change: Event & { currentTarget: UiSegmentedControlElement };
+        input: Event & { currentTarget: UiSegmentedControlElement };
       }
     >;
     /** A button that opens a list of `ui-option` choices, of which the user picks one, submitted as one value under `name`. Options can be grouped with `ui-option-group`; typing selects the option that starts with the typed text. */
@@ -537,6 +580,17 @@ declare module 'vue' {
     'ui-skeleton': UiElementType<UiSkeletonElement, 'variant' | 'lines', {}>;
     /** A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers announce it as a busy progress bar named "Loading" (translated), or `label`. Use `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a button's own action. */
     'ui-spinner': UiElementType<UiSpinnerElement, 'size' | 'label', {}>;
+    /** A main action button joined to a menu button that opens a list of related actions, for example "Save" with "Save as draft" and "Save as template". Put `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group` elements, as in `ui-menu`. Activating the main button fires `ui-activate`; picking an item fires `ui-select`. */
+    'ui-split-button': UiElementType<
+      UiSplitButtonElement,
+      'label' | 'menuLabel' | 'variant' | 'size' | 'disabled' | 'open' | 'placement',
+      {
+        'ui-activate': CustomEvent<void> & { currentTarget: UiSplitButtonElement };
+        'ui-close': CustomEvent<OverlayCloseDetail> & { currentTarget: UiSplitButtonElement };
+        'ui-open': CustomEvent<void> & { currentTarget: UiSplitButtonElement };
+        'ui-select': CustomEvent<MenuSelectDetail> & { currentTarget: UiSplitButtonElement };
+      }
+    >;
     /** Lays out its children in a column or a row with a token gap, optional wrapping and alignment. It is a flex container with no semantics of its own. The same layout is available without JavaScript as CSS classes in `@heliumui/ui/styles/layout.css`: `ui-stack`, `ui-stack-row`, `ui-stack-wrap`, `ui-stack-gap-{none|sm|md|lg}`, `ui-stack-align-{start|center|end|stretch|baseline}` and `ui-stack-justify-{start|center|end|between}`. */
     'ui-stack': UiElementType<
       UiStackElement,

@@ -86,36 +86,16 @@ interface Level {
 }
 
 /**
- * A list of commands that opens from a trigger button: plain items, checkbox and radio items,
- * groups and submenus, in the top layer next to the trigger. Activating an item fires
- * `ui-select` and closes the menu.
- *
- * Put the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the
- * default slot, directly or inside `ui-menu-group` elements. An item with items in its
- * `submenu` slot opens a submenu.
- *
- * @tag ui-menu
- * @status experimental
- * @since 0.1.0
- * @size medium
- * @reserve display: inline-block
- * @slot - The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).
- * @slot trigger - The button that opens and closes the menu.
- * @csspart panel - The menu (role `menu`), a popover in the top layer.
- * @cssprop --ui-menu-panel-max-height - Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.
- * @cssprop --ui-menu-min-width - Minimum inline size of the menu. Defaults to `10rem`.
- * @cssstate open - The menu is open.
- * @fires {CustomEvent<MenuSelectDetail>} ui-select - The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.
- * @fires {CustomEvent<void>} ui-open - The user opened the menu from the trigger. Not fired when `open` is set from code.
- * @fires {CustomEvent<OverlayCloseDetail>} ui-close - The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.
+ * Behaviour shared by `ui-menu` and `ui-split-button` (TDD §11, APG menu button): the
+ * `role="menu"` popover of slotted `ui-menu-item` elements with groups, checkable items and
+ * submenus, roving focus and typeahead per level, `ui-select`, and opening from a trigger.
+ * Subclasses render the trigger inside a `.anchor` wrapper and the panel with `renderPanel()`,
+ * and say which element is the trigger (`trigger`). Not an element of its own.
  */
-export class UiMenu extends UiElement {
-  static override styles = [UiElement.baseStyles, styles];
-
+export abstract class MenuBase extends UiElement {
   static override properties: PropertyDeclarations = {
     open: { type: Boolean, reflect: true, useDefault: true },
     placement: { reflect: true, useDefault: true },
-    label: { reflect: true, useDefault: true },
   };
 
   /**
@@ -126,9 +106,6 @@ export class UiMenu extends UiElement {
 
   /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
   placement: MenuPlacement = 'block-end';
-
-  /** Accessible name of the menu. Defaults to the trigger's text. */
-  label = '';
 
   readonly #internals = this.attachInternals();
   readonly #options: OverlayOptions = {
@@ -141,9 +118,9 @@ export class UiMenu extends UiElement {
   readonly #levels = new WeakMap<HTMLElement, Level>();
   /** The menu was open when the pointer went down on the trigger (light dismiss closes it first). */
   #wasOpen = false;
-  #trigger: HTMLElement | undefined;
-  /** Where the trigger's ARIA state goes (see `ariaTarget`). */
-  #target: Element | undefined;
+
+  /** The element that opens and closes the menu: activating it toggles the menu, and focus returns to it. */
+  protected abstract get trigger(): HTMLElement | undefined;
 
   constructor() {
     super();
@@ -238,7 +215,7 @@ export class UiMenu extends UiElement {
   /** Opens the menu (a user action) and focuses its first or last item. */
   #openMenu(to: 'first' | 'last') {
     if (!this.open) {
-      this.#trigger?.focus(); // Safari does not focus a clicked button: focus returns here
+      this.trigger?.focus(); // Safari does not focus a clicked button: focus returns here
       this.#overlay.requestShow();
     }
     this.#focus(this, to);
@@ -285,7 +262,8 @@ export class UiMenu extends UiElement {
   }
 
   #fromTrigger(event: Event): boolean {
-    return !!this.#trigger && event.composedPath().includes(this.#trigger);
+    const trigger = this.trigger;
+    return !!trigger && event.composedPath().includes(trigger);
   }
 
   #onPointerDown = (event: PointerEvent) => {
@@ -350,6 +328,66 @@ export class UiMenu extends UiElement {
     }
   };
 
+  protected override willUpdate(): void {
+    this.#options.placement = this.placement;
+  }
+
+  protected override updated(changed: PropertyValues): void {
+    if (changed.has('open') && !this.open) {
+      for (const item of this.items) item.open = false;
+    }
+  }
+
+  /** The `role="menu"` panel with the default slot, named `name`. */
+  protected renderPanel(name: string) {
+    return html`<div part="panel" role="menu" popover="auto" aria-label=${name}>
+      <slot @slotchange=${() => this.requestUpdate()}></slot>
+    </div>`;
+  }
+}
+
+/**
+ * A list of commands that opens from a trigger button: plain items, checkbox and radio items,
+ * groups and submenus, in the top layer next to the trigger. Activating an item fires
+ * `ui-select` and closes the menu.
+ *
+ * Put the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the
+ * default slot, directly or inside `ui-menu-group` elements. An item with items in its
+ * `submenu` slot opens a submenu.
+ *
+ * @tag ui-menu
+ * @status experimental
+ * @since 0.1.0
+ * @size medium
+ * @reserve display: inline-block
+ * @slot - The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).
+ * @slot trigger - The button that opens and closes the menu.
+ * @csspart panel - The menu (role `menu`), a popover in the top layer.
+ * @cssprop --ui-menu-panel-max-height - Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.
+ * @cssprop --ui-menu-min-width - Minimum inline size of the menu. Defaults to `10rem`.
+ * @cssstate open - The menu is open.
+ * @fires {CustomEvent<MenuSelectDetail>} ui-select - The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.
+ * @fires {CustomEvent<void>} ui-open - The user opened the menu from the trigger. Not fired when `open` is set from code.
+ * @fires {CustomEvent<OverlayCloseDetail>} ui-close - The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.
+ */
+export class UiMenu extends MenuBase {
+  static override styles = [UiElement.baseStyles, styles];
+
+  static override properties: PropertyDeclarations = {
+    label: { reflect: true, useDefault: true },
+  };
+
+  /** Accessible name of the menu. Defaults to the trigger's text. */
+  label = '';
+
+  #trigger: HTMLElement | undefined;
+  /** Where the trigger's ARIA state goes (see `ariaTarget`). */
+  #target: Element | undefined;
+
+  protected override get trigger(): HTMLElement | undefined {
+    return this.#trigger;
+  }
+
   #onTriggerSlotChange = async (event: Event) => {
     const trigger = (event.target as HTMLSlotElement).assignedElements()[0] as
       HTMLElement | undefined;
@@ -372,15 +410,9 @@ export class UiMenu extends UiElement {
     target.setAttribute('aria-haspopup', 'menu');
   }
 
-  protected override willUpdate(): void {
-    this.#options.placement = this.placement;
-  }
-
   protected override updated(changed: PropertyValues): void {
-    if (changed.has('open')) {
-      this.#syncTrigger();
-      if (!this.open) for (const item of this.items) item.open = false;
-    }
+    super.updated(changed);
+    if (changed.has('open')) this.#syncTrigger();
   }
 
   override render() {
@@ -389,9 +421,7 @@ export class UiMenu extends UiElement {
       <span class="anchor"
         ><slot name="trigger" @slotchange=${this.#onTriggerSlotChange}></slot
       ></span>
-      <div part="panel" role="menu" popover="auto" aria-label=${name}>
-        <slot @slotchange=${() => this.requestUpdate()}></slot>
-      </div>
+      ${this.renderPanel(name)}
     `;
   }
 }

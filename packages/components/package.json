@@ -34,6 +34,14 @@
       "types": "./dist/alert/alert.d.ts",
       "default": "./dist/alert/alert.js"
     },
+    "./app-shell": {
+      "types": "./dist/app-shell/define.d.ts",
+      "default": "./dist/app-shell/define.js"
+    },
+    "./app-shell/class": {
+      "types": "./dist/app-shell/app-shell.d.ts",
+      "default": "./dist/app-shell/app-shell.js"
+    },
     "./avatar": {
       "types": "./dist/avatar/define.d.ts",
       "default": "./dist/avatar/define.js"
@@ -65,6 +73,14 @@
     "./button/class": {
       "types": "./dist/button/button.d.ts",
       "default": "./dist/button/button.js"
+    },
+    "./button-group": {
+      "types": "./dist/button-group/define.d.ts",
+      "default": "./dist/button-group/define.js"
+    },
+    "./button-group/class": {
+      "types": "./dist/button-group/button-group.d.ts",
+      "default": "./dist/button-group/button-group.js"
     },
     "./calendar": {
       "types": "./dist/calendar/define.d.ts",
@@ -186,6 +202,14 @@
       "types": "./dist/file-upload/file-upload.d.ts",
       "default": "./dist/file-upload/file-upload.js"
     },
+    "./grid": {
+      "types": "./dist/grid/define.d.ts",
+      "default": "./dist/grid/define.js"
+    },
+    "./grid/class": {
+      "types": "./dist/grid/grid.d.ts",
+      "default": "./dist/grid/grid.js"
+    },
     "./icon": {
       "types": "./dist/icon/define.d.ts",
       "default": "./dist/icon/define.js"
@@ -274,6 +298,14 @@
       "types": "./dist/radio-group/radio-group.d.ts",
       "default": "./dist/radio-group/radio-group.js"
     },
+    "./segmented-control": {
+      "types": "./dist/segmented-control/define.d.ts",
+      "default": "./dist/segmented-control/define.js"
+    },
+    "./segmented-control/class": {
+      "types": "./dist/segmented-control/segmented-control.d.ts",
+      "default": "./dist/segmented-control/segmented-control.js"
+    },
     "./select": {
       "types": "./dist/select/define.d.ts",
       "default": "./dist/select/define.js"
@@ -297,6 +329,14 @@
     "./spinner/class": {
       "types": "./dist/spinner/spinner.d.ts",
       "default": "./dist/spinner/spinner.js"
+    },
+    "./split-button": {
+      "types": "./dist/split-button/define.d.ts",
+      "default": "./dist/split-button/define.js"
+    },
+    "./split-button/class": {
+      "types": "./dist/split-button/split-button.d.ts",
+      "default": "./dist/split-button/split-button.js"
     },
     "./stack": {
       "types": "./dist/stack/define.d.ts",

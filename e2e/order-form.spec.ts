@@ -1,6 +1,7 @@
-// The order form scenario through each adapter: ui-combobox, ui-number-input, ui-file-upload
-// and ui-multi-select as React controlled components, with Angular Reactive Forms
-// (UiTextValueAccessor, UiNumberValueAccessor, UiFileValueAccessor, UiMultiValueAccessor), Vue
+// The order form scenario through each adapter: ui-combobox, ui-number-input, ui-file-upload,
+// ui-multi-select and ui-segmented-control as React controlled components, with Angular Reactive
+// Forms (UiTextValueAccessor, UiNumberValueAccessor, UiFileValueAccessor, UiMultiValueAccessor,
+// UiSelectValueAccessor), Vue
 // v-model (an array for the multi-select) and plain listeners in HTML. Files come from the real file chooser and from a drop. Filtering and picking by
 // keyboard and pointer, typing and stepping a number in the locale format, value binding both
 // ways, events only on user input, focus staying in the text field, required and range
@@ -153,7 +154,7 @@ test.describe('ui-number-input in a form', () => {
     await expect(quantity).toHaveValue('99');
     await page.getByRole('button', { name: 'Submit' }).click();
     await expect(out('form-result')).toHaveText(
-      'country=gr&quantity=99&attachments=order.pdf&tags=gift&tags=fragile',
+      'country=gr&quantity=99&attachments=order.pdf&tags=gift&tags=fragile&delivery=express',
     );
   });
 
@@ -343,5 +344,62 @@ test.describe('ui-multi-select in a form', () => {
     await page.getByRole('button', { name: 'Reset' }).click();
     await expect(chips(page)).toHaveCount(0);
     await expect(out('tags-value')).toBeEmpty();
+  });
+});
+
+test.describe('ui-segmented-control in a form', () => {
+  const segment = (page: Page, name: string) => page.getByRole('radio', { name });
+
+  test('checks a segment with the pointer and binds its value', async ({ page }) => {
+    const { out } = await open(page);
+    await expect(page.getByRole('radiogroup', { name: 'Delivery' })).toBeVisible();
+    await expect(segment(page, 'Standard')).toHaveAttribute('aria-checked', 'false');
+    await segment(page, 'Express').click();
+    await expect(segment(page, 'Express')).toHaveAttribute('aria-checked', 'true');
+    await expect(out('delivery-value')).toHaveText('express');
+    await expect(out('event-log')).toHaveText('input:delivery change:delivery');
+    await segment(page, 'Express').click(); // already checked: nothing
+    await expect(out('event-log')).toHaveText('input:delivery change:delivery');
+  });
+
+  test('is one tab stop; the arrow keys move, check and wrap', async ({ page }) => {
+    const { out } = await open(page);
+    await segment(page, 'Standard').click();
+    await expect(segment(page, 'Standard')).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(segment(page, 'Express')).toBeFocused();
+    await expect(out('delivery-value')).toHaveText('express');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowLeft');
+    await expect(segment(page, 'Pickup')).toBeFocused();
+    await expect(out('delivery-value')).toHaveText('pickup');
+    await expect(segment(page, 'Standard')).toHaveAttribute('tabindex', '-1');
+    await expect(segment(page, 'Pickup')).toHaveAttribute('tabindex', '0');
+    await expect(out('event-log')).toHaveText(
+      'input:delivery change:delivery input:delivery change:delivery' +
+        ' input:delivery change:delivery input:delivery change:delivery',
+    );
+  });
+
+  test('takes a value set from code without firing events', async ({ page }) => {
+    const { out } = await open(page);
+    await page.getByRole('button', { name: 'Fill from code' }).click();
+    await expect(segment(page, 'Express')).toHaveAttribute('aria-checked', 'true');
+    await expect(out('delivery-value')).toHaveText('express');
+    await expect(out('event-log')).toBeEmpty();
+  });
+
+  test('submits the checked value; reset clears it and the framework state', async ({ page }) => {
+    const { country, out } = await open(page);
+    await country.fill('aus');
+    await country.press('Enter');
+    await page.getByRole('button', { name: 'Submit' }).click();
+    await expect(out('form-result')).toHaveText('country=at&quantity='); // nothing checked yet
+    await segment(page, 'Pickup').click();
+    await page.getByRole('button', { name: 'Submit' }).click();
+    await expect(out('form-result')).toHaveText('country=at&quantity=&delivery=pickup');
+    await page.getByRole('button', { name: 'Reset' }).click();
+    await expect(segment(page, 'Pickup')).toHaveAttribute('aria-checked', 'false');
+    await expect(out('delivery-value')).toBeEmpty();
   });
 });

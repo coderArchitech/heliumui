@@ -133,6 +133,102 @@
           }
         },
         {
+          "name": "ui-app-shell",
+          "description": "The page frame of an application: a header, a side navigation, the main content and a\nfooter, each in its landmark (`banner`, `navigation`, `main`, `contentinfo`), with a skip\nlink to the main content. When the shell is narrower than 48rem, the navigation collapses\nbehind a button in the header and shows above the main content when opened.\n\nPut plain content in the slots, not `<header>`, `<nav>`, `<main>` or `<footer>`\nelements: the shell already renders the landmarks.\n\n---\n\n\n### **Events:**\n - **ui-open** - The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code.\n- **ui-close** - The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code.\n\n### **Slots:**\n - _default_ - The main content, in the `main` landmark.\n- **header** - Header content, in the `banner` landmark: product name, search, account menu.\n- **nav** - Side navigation content, in a `navigation` landmark named by `nav-label`.\n- **footer** - Footer content, in the `contentinfo` landmark. Not rendered when empty.\n\n### **CSS Properties:**\n - **--ui-app-shell-nav-width** - Width of the side navigation. Defaults to `16rem`. _(default: undefined)_\n- **--ui-app-shell-min-height** - Minimum block size of the shell. Defaults to `100dvh`. _(default: undefined)_\n\n### **CSS Parts:**\n - **header** - The `<header>`.\n- **nav** - The `<nav>`.\n- **body** - The `<main>`.\n- **footer** - The `<footer>`.\n- **control** - The button that shows and hides the navigation in the narrow layout.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "nav-label",
+              "description": "Accessible name of the navigation landmark and of the button that shows it, for example\n\"Main\". Needed when the `nav` slot has content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "skip-label",
+              "description": "Text of the skip link, for example \"Skip to main content\". The skip link is rendered only\nwhen this is set.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "nav-open",
+              "description": "Whether the navigation is shown in the narrow layout. It is always shown in the wide layout.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The main content, in the `main` landmark."
+            },
+            {
+              "name": "header",
+              "description": "Header content, in the `banner` landmark: product name, search, account menu."
+            },
+            {
+              "name": "nav",
+              "description": "Side navigation content, in a `navigation` landmark named by `nav-label`."
+            },
+            {
+              "name": "footer",
+              "description": "Footer content, in the `contentinfo` landmark. Not rendered when empty."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-open",
+              "type": "CustomEvent<void>",
+              "description": "The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code."
+            },
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<void>",
+              "description": "The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "navLabel",
+                "description": "Accessible name of the navigation landmark and of the button that shows it, for example\n\"Main\". Needed when the `nav` slot has content.",
+                "type": "string"
+              },
+              {
+                "name": "skipLabel",
+                "description": "Text of the skip link, for example \"Skip to main content\". The skip link is rendered only\nwhen this is set.",
+                "type": "string"
+              },
+              {
+                "name": "navOpen",
+                "description": "Whether the navigation is shown in the narrow layout. It is always shown in the wide layout.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-open",
+                "type": "CustomEvent<void>",
+                "description": "The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code."
+              },
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<void>",
+                "description": "The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiAppShell",
+            "module": "@heliumui/ui/app-shell"
+          }
+        },
+        {
           "name": "ui-avatar-group",
           "description": "A row of overlapping avatars, such as the members of a team. With `max` it shows the first\n`max` avatars and a \"+N\" count for the rest.\n\nPut `ui-avatar` elements (or images of the same size) inside it; the group sets their size\nthrough `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says\nwhat the people have in common (\"Project members\").\n\n---\n\n\n### **Slots:**\n - _default_ - The avatars.\n\n### **CSS Properties:**\n - **--ui-avatar-group-overlap** - How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. _(default: undefined)_\n- **--ui-avatar-group-ring-color** - The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **count** - The \"+N\" count of avatars beyond `max`. Hidden when all avatars show.",
           "doc-url": "",
@@ -374,6 +470,73 @@
           "source": {
             "symbol": "UiBadge",
             "module": "@heliumui/ui/badge"
+          }
+        },
+        {
+          "name": "ui-button-group",
+          "description": "Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key\nfocus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native\nbuttons; the group fires no events.\n\n---\n\n\n### **Slots:**\n - _default_ - The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.\n\n### **CSS Properties:**\n - **--ui-button-group-radius** - Outer corner radius of the group. Defaults to `--ui-radius-control`. _(default: undefined)_\n\n### **CSS Parts:**\n - **body** - The box around the buttons (role `group`, or `toolbar` with `roving`).",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Accessible name of the group, for example \"Text formatting\". Not shown.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "orientation",
+              "description": "Attach the buttons in a row (`horizontal`) or a column (`vertical`).",
+              "value": {
+                "type": "'horizontal' | 'vertical'",
+                "default": "'horizontal'"
+              }
+            },
+            {
+              "name": "roving",
+              "description": "Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).\nThe group then has the `toolbar` role.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Accessible name of the group, for example \"Text formatting\". Not shown.",
+                "type": "string"
+              },
+              {
+                "name": "orientation",
+                "description": "Attach the buttons in a row (`horizontal`) or a column (`vertical`).",
+                "type": "'horizontal' | 'vertical'"
+              },
+              {
+                "name": "roving",
+                "description": "Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).\nThe group then has the `toolbar` role.",
+                "type": "boolean"
+              },
+              {
+                "name": "buttons",
+                "description": "The buttons: the group's element children, hidden ones left out.",
+                "type": "HTMLElement[]"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiButtonGroup",
+            "module": "@heliumui/ui/button-group"
           }
         },
         {
@@ -725,7 +888,7 @@
               "name": "orientation",
               "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
               "value": {
-                "type": "'vertical' | 'horizontal'",
+                "type": "'horizontal' | 'vertical'",
                 "default": "'vertical'"
               }
             },
@@ -809,7 +972,7 @@
               {
                 "name": "orientation",
                 "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
-                "type": "'vertical' | 'horizontal'"
+                "type": "'horizontal' | 'vertical'"
               },
               {
                 "name": "checkboxes",
@@ -1464,7 +1627,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -2084,7 +2247,7 @@
               "name": "orientation",
               "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
               "value": {
-                "type": "'vertical' | 'horizontal'",
+                "type": "'horizontal' | 'vertical'",
                 "default": "'horizontal'"
               }
             }
@@ -2101,7 +2264,7 @@
               {
                 "name": "orientation",
                 "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
-                "type": "'vertical' | 'horizontal'"
+                "type": "'horizontal' | 'vertical'"
               }
             ],
             "events": []
@@ -2324,7 +2487,7 @@
               "name": "orientation",
               "description": "Direction of the line. A vertical divider stretches to the height of its row.",
               "value": {
-                "type": "'vertical' | 'horizontal'",
+                "type": "'horizontal' | 'vertical'",
                 "default": "'horizontal'"
               }
             },
@@ -2348,7 +2511,7 @@
               {
                 "name": "orientation",
                 "description": "Direction of the line. A vertical divider stretches to the height of its row.",
-                "type": "'vertical' | 'horizontal'"
+                "type": "'horizontal' | 'vertical'"
               },
               {
                 "name": "label",
@@ -2725,6 +2888,67 @@
           "source": {
             "symbol": "UiFileUpload",
             "module": "@heliumui/ui/file-upload"
+          }
+        },
+        {
+          "name": "ui-grid",
+          "description": "Lays out its children in responsive columns with a token gap. Columns are at least\n`--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own\nwidth shrinks, without media queries. `columns` sets the most columns there may be. It is a\nCSS grid container with no semantics of its own.\n\nA child spans several columns with `grid-column: span 2` in its own style.\n\n---\n\n\n### **Slots:**\n - _default_ - The children to lay out. Each one is a grid item.\n\n### **CSS Properties:**\n - **--ui-grid-min-column-width** - Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here). _(default: undefined)_\n- **--ui-grid-gap** - Space between rows and columns. Overrides `gap`. _(default: undefined)_",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "columns",
+              "description": "Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than\n`--ui-grid-min-column-width`. Unset: as many as fit.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "gap",
+              "description": "Space between rows and columns.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg' | 'none'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "align",
+              "description": "Block-axis alignment of the children in their row.",
+              "value": {
+                "type": "'start' | 'end' | 'center' | 'stretch'",
+                "default": "'stretch'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The children to lay out. Each one is a grid item."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "columns",
+                "description": "Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than\n`--ui-grid-min-column-width`. Unset: as many as fit.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "gap",
+                "description": "Space between rows and columns.",
+                "type": "'sm' | 'md' | 'lg' | 'none'"
+              },
+              {
+                "name": "align",
+                "description": "Block-axis alignment of the children in their row.",
+                "type": "'start' | 'end' | 'center' | 'stretch'"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiGrid",
+            "module": "@heliumui/ui/grid"
           }
         },
         {
@@ -3375,9 +3599,17 @@
         },
         {
           "name": "ui-menu",
-          "description": "A list of commands that opens from a trigger button: plain items, checkbox and radio items,\ngroups and submenus, in the top layer next to the trigger. Activating an item fires\n`ui-select` and closes the menu.\n\nPut the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the\ndefault slot, directly or inside `ui-menu-group` elements. An item with items in its\n`submenu` slot opens a submenu.\n\n---\n\n\n### **Events:**\n - **ui-select** - The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.\n- **ui-open** - The user opened the menu from the trigger. Not fired when `open` is set from code.\n- **ui-close** - The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the menu. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the menu (and its submenus). Fires no event.\n\n### **Slots:**\n - _default_ - The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).\n- **trigger** - The button that opens and closes the menu.\n\n### **CSS Properties:**\n - **--ui-menu-panel-max-height** - Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. _(default: undefined)_\n- **--ui-menu-min-width** - Minimum inline size of the menu. Defaults to `10rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The menu (role `menu`), a popover in the top layer.",
+          "description": "A list of commands that opens from a trigger button: plain items, checkbox and radio items,\ngroups and submenus, in the top layer next to the trigger. Activating an item fires\n`ui-select` and closes the menu.\n\nPut the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the\ndefault slot, directly or inside `ui-menu-group` elements. An item with items in its\n`submenu` slot opens a submenu.\n\n---\n\n\n### **Events:**\n - **ui-select** - The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.\n- **ui-open** - The user opened the menu from the trigger. Not fired when `open` is set from code.\n- **ui-close** - The menu closed after a user action. `detail.source` is `select` (an item was activated), `trigger` (the trigger was activated again), `tab` (Tab moved focus out) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the menu. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the menu (and its submenus). Fires no event.\n\n\n### **Slots:**\n - _default_ - The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).\n- **trigger** - The button that opens and closes the menu.\n\n### **CSS Properties:**\n - **--ui-menu-panel-max-height** - Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. _(default: undefined)_\n- **--ui-menu-min-width** - Minimum inline size of the menu. Defaults to `10rem`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The menu (role `menu`), a popover in the top layer.",
           "doc-url": "",
           "attributes": [
+            {
+              "name": "label",
+              "description": "Accessible name of the menu. Defaults to the trigger's text.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
             {
               "name": "open",
               "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
@@ -3392,14 +3624,6 @@
               "value": {
                 "type": "'block-end' | 'block-start'",
                 "default": "'block-end'"
-              }
-            },
-            {
-              "name": "label",
-              "description": "Accessible name of the menu. Defaults to the trigger's text.",
-              "value": {
-                "type": "string",
-                "default": "''"
               }
             }
           ],
@@ -3433,6 +3657,11 @@
           "js": {
             "properties": [
               {
+                "name": "label",
+                "description": "Accessible name of the menu. Defaults to the trigger's text.",
+                "type": "string"
+              },
+              {
                 "name": "open",
                 "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
                 "type": "boolean"
@@ -3441,11 +3670,6 @@
                 "name": "placement",
                 "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
                 "type": "'block-end' | 'block-start'"
-              },
-              {
-                "name": "label",
-                "description": "Accessible name of the menu. Defaults to the trigger's text.",
-                "type": "string"
               },
               {
                 "name": "items",
@@ -4218,6 +4442,14 @@
           "doc-url": "",
           "attributes": [
             {
+              "name": "orientation",
+              "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
+              "value": {
+                "type": "'horizontal' | 'vertical'",
+                "default": "'vertical'"
+              }
+            },
+            {
               "name": "label",
               "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
               "value": {
@@ -4231,14 +4463,6 @@
               "value": {
                 "type": "string",
                 "default": "''"
-              }
-            },
-            {
-              "name": "orientation",
-              "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
-              "value": {
-                "type": "'vertical' | 'horizontal'",
-                "default": "'vertical'"
               }
             },
             {
@@ -4311,6 +4535,11 @@
           "js": {
             "properties": [
               {
+                "name": "orientation",
+                "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
+                "type": "'horizontal' | 'vertical'"
+              },
+              {
                 "name": "label",
                 "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
                 "type": "string"
@@ -4321,14 +4550,9 @@
                 "type": "string"
               },
               {
-                "name": "orientation",
-                "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
-                "type": "'vertical' | 'horizontal'"
-              },
-              {
                 "name": "radios",
                 "description": "The radios in the group, in tree order.",
-                "type": "UiRadio[]"
+                "type": "RadioBase[]"
               },
               {
                 "name": "validationMessage",
@@ -4464,6 +4688,282 @@
           "source": {
             "symbol": "UiRadio",
             "module": "@heliumui/ui/radio-group"
+          }
+        },
+        {
+          "name": "ui-segment",
+          "description": "One option of a `ui-segmented-control`. The control checks it, moves focus to it with the\narrow keys and submits its `value`; the segment fires no events and is not a form control of\nits own. It behaves like a `ui-radio` (role `radio` on the host).\n\n---\n\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **icon** - An icon before the label. For an icon-only segment, leave the label out and set `aria-label` on the segment.\n\n### **CSS Parts:**\n - **label** - The label text.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Value the group takes, and submits, when this radio is checked.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "Rich label content. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "icon",
+              "description": "An icon before the label. For an icon-only segment, leave the label out and set `aria-label` on the segment."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Value the group takes, and submits, when this radio is checked.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+                "type": "boolean"
+              },
+              {
+                "name": "checked",
+                "description": "Whether the radio is checked. The group sets it from its `value`; set the group's `value`\nto change it.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiSegment",
+            "module": "@heliumui/ui/segmented-control"
+          }
+        },
+        {
+          "name": "ui-segmented-control",
+          "description": "A compact single choice of two to five `ui-segment` options shown as attached segments,\nsubmitted as one value under `name`, for example a view (List / Board) or a period\n(Day / Week / Month). Arrow keys move between the segments and check them.\n\nIt shares `ui-radio-group`'s behaviour: the same `radiogroup` semantics, keyboard,\nvalidation and form value.\n\n---\n\n\n### **Events:**\n - **input** - Fires when the user checks a segment. Not fired when `value` is set from code.\n- **change** - Fires when the user checks a segment. Not fired when `value` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the checked radio if it is enabled, else the first enabled one.\n\n- **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - _default_ - The `ui-segment` elements.\n- **label** - Rich group label. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-segmented-control-bg** - Background of the track. Defaults to `--ui-color-surface-sunken`. _(default: undefined)_\n- **--ui-segmented-control-radius** - Corner radius of the track. Defaults to `--ui-radius-control`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The group label.\n- **hint** - The help text. Not rendered when there is none.\n- **body** - The track around the segments.\n- **error** - The validation message, a polite live region.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "size",
+              "description": "Control size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "orientation",
+              "description": "Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`).",
+              "value": {
+                "type": "'horizontal' | 'vertical'",
+                "default": "'horizontal'"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "name",
+              "description": "Form field name. The value is submitted under it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "value",
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "required",
+              "description": "The control must have a value to submit.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-segment` elements."
+            },
+            {
+              "name": "label",
+              "description": "Rich group label. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "hint",
+              "description": "Help text under the label. Use the `hint` attribute for plain text."
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": "Event",
+              "description": "Fires when the user checks a segment. Not fired when `value` is set from code."
+            },
+            {
+              "name": "change",
+              "type": "Event",
+              "description": "Fires when the user checks a segment. Not fired when `value` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "size",
+                "description": "Control size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "orientation",
+                "description": "Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`).",
+                "type": "'horizontal' | 'vertical'"
+              },
+              {
+                "name": "segments",
+                "description": "The segments in the control, in tree order.",
+                "type": "UiSegment[]"
+              },
+              {
+                "name": "label",
+                "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "hint",
+                "description": "Help text under the label. The `hint` slot takes rich content.",
+                "type": "string"
+              },
+              {
+                "name": "radios",
+                "description": "The radios in the group, in tree order.",
+                "type": "RadioBase[]"
+              },
+              {
+                "name": "validationMessage",
+                "description": "The browser's message for the hidden radio (\"Please select one of these options.\") does not\nfit a labelled group, so a missing value reads `selectOne` from the translations instead (\"Select an option.\").",
+                "type": "string"
+              },
+              {
+                "name": "name",
+                "description": "Form field name. The value is submitted under it.",
+                "type": "string"
+              },
+              {
+                "name": "value",
+                "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+                "type": "string"
+              },
+              {
+                "name": "defaultValue",
+                "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+                "type": "boolean"
+              },
+              {
+                "name": "required",
+                "description": "The control must have a value to submit.",
+                "type": "boolean"
+              },
+              {
+                "name": "readonly",
+                "description": "The value cannot be edited. Read-only controls are not validated.",
+                "type": "boolean"
+              },
+              {
+                "name": "form",
+                "description": "The associated `<form>`, or `null`.",
+                "type": "HTMLFormElement | null"
+              },
+              {
+                "name": "validity",
+                "description": "The validity state.",
+                "type": "ValidityState"
+              },
+              {
+                "name": "willValidate",
+                "description": "Whether the control takes part in constraint validation.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "input",
+                "type": "Event",
+                "description": "Fires when the user checks a segment. Not fired when `value` is set from code."
+              },
+              {
+                "name": "change",
+                "type": "Event",
+                "description": "Fires when the user checks a segment. Not fired when `value` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiSegmentedControl",
+            "module": "@heliumui/ui/segmented-control"
           }
         },
         {
@@ -4885,6 +5385,175 @@
           "source": {
             "symbol": "UiSpinner",
             "module": "@heliumui/ui/spinner"
+          }
+        },
+        {
+          "name": "ui-split-button",
+          "description": "A main action button joined to a menu button that opens a list of related actions, for\nexample \"Save\" with \"Save as draft\" and \"Save as template\".\n\nPut `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group`\nelements, as in `ui-menu`. Activating the main button fires `ui-activate`; picking an item\nfires `ui-select`.\n\n---\n\n\n### **Events:**\n - **ui-activate** - The user activated the main button (click, Enter or Space).\n- **ui-select** - The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.\n- **ui-open** - The user opened the menu from the menu button. Not fired when `open` is set from code.\n- **ui-close** - The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.\n\n### **Methods:**\n - **focus(options: _FocusOptions_): _void_** - Focuses the main button.\n- **show(): _void_** - Opens the menu. Fires no event and does not move focus.\n- **hide(): _void_** - Closes the menu (and its submenus). Fires no event.\n\n\n### **Slots:**\n - _default_ - The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).\n- **label** - Rich label of the main button. Use the `label` attribute for plain text.\n- **prefix** - Content before the main button's label, usually an icon.\n\n### **CSS Properties:**\n - **--ui-split-button-radius** - Outer corner radius. Defaults to `--ui-radius-control`. _(default: undefined)_\n- **--ui-menu-panel-max-height** - Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. _(default: undefined)_\n- **--ui-menu-min-width** - Minimum inline size of the menu. Defaults to `10rem`; the menu is never narrower than the split button. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The main native `<button>`.\n- **label** - Wrapper around the main button's label.\n- **prefix** - Wrapper around the prefix slot. Not rendered when the slot is empty.\n- **trigger** - The native `<button>` that opens the menu.\n- **icon** - The chevron in the menu button.\n- **panel** - The menu (role `menu`), a popover in the top layer.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "label",
+              "description": "Label of the main button. Every split button needs one, from this attribute or the `label` slot.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "menu-label",
+              "description": "Accessible name of the menu button and the menu, for example \"More save options\".\nDefaults to the main button's label.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "variant",
+              "description": "Visual weight. Use one `primary` button per view.",
+              "value": {
+                "type": "'primary' | 'secondary' | 'danger'",
+                "default": "'secondary'"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Control size.",
+              "value": {
+                "type": "'sm' | 'md' | 'lg'",
+                "default": "'md'"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "Disables both buttons.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "placement",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "value": {
+                "type": "'block-end' | 'block-start'",
+                "default": "'block-end'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items)."
+            },
+            {
+              "name": "label",
+              "description": "Rich label of the main button. Use the `label` attribute for plain text."
+            },
+            {
+              "name": "prefix",
+              "description": "Content before the main button's label, usually an icon."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-activate",
+              "type": "CustomEvent<void>",
+              "description": "The user activated the main button (click, Enter or Space)."
+            },
+            {
+              "name": "ui-select",
+              "type": "CustomEvent<MenuSelectDetail>",
+              "description": "The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open."
+            },
+            {
+              "name": "ui-open",
+              "type": "CustomEvent<void>",
+              "description": "The user opened the menu from the menu button. Not fired when `open` is set from code."
+            },
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<OverlayCloseDetail>",
+              "description": "The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "label",
+                "description": "Label of the main button. Every split button needs one, from this attribute or the `label` slot.",
+                "type": "string"
+              },
+              {
+                "name": "menuLabel",
+                "description": "Accessible name of the menu button and the menu, for example \"More save options\".\nDefaults to the main button's label.",
+                "type": "string"
+              },
+              {
+                "name": "variant",
+                "description": "Visual weight. Use one `primary` button per view.",
+                "type": "'primary' | 'secondary' | 'danger'"
+              },
+              {
+                "name": "size",
+                "description": "Control size.",
+                "type": "'sm' | 'md' | 'lg'"
+              },
+              {
+                "name": "disabled",
+                "description": "Disables both buttons.",
+                "type": "boolean"
+              },
+              {
+                "name": "open",
+                "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+                "type": "boolean"
+              },
+              {
+                "name": "placement",
+                "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+                "type": "'block-end' | 'block-start'"
+              },
+              {
+                "name": "items",
+                "description": "The items of the menu's first level, in order, grouped ones included.",
+                "type": "UiMenuItem[]"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-activate",
+                "type": "CustomEvent<void>",
+                "description": "The user activated the main button (click, Enter or Space)."
+              },
+              {
+                "name": "ui-select",
+                "type": "CustomEvent<MenuSelectDetail>",
+                "description": "The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open."
+              },
+              {
+                "name": "ui-open",
+                "type": "CustomEvent<void>",
+                "description": "The user opened the menu from the menu button. Not fired when `open` is set from code."
+              },
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<OverlayCloseDetail>",
+                "description": "The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiSplitButton",
+            "module": "@heliumui/ui/split-button"
           }
         },
         {
@@ -5545,7 +6214,7 @@
               "name": "orientation",
               "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
               "value": {
-                "type": "'vertical' | 'horizontal'",
+                "type": "'horizontal' | 'vertical'",
                 "default": "'horizontal'"
               }
             }
@@ -5591,7 +6260,7 @@
               {
                 "name": "orientation",
                 "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
-                "type": "'vertical' | 'horizontal'"
+                "type": "'horizontal' | 'vertical'"
               },
               {
                 "name": "tabs",
@@ -6400,6 +7069,14 @@
           "description": "Space inside the alert. Defaults to `--ui-space-inset-md`."
         },
         {
+          "name": "--ui-app-shell-nav-width",
+          "description": "Width of the side navigation. Defaults to `16rem`."
+        },
+        {
+          "name": "--ui-app-shell-min-height",
+          "description": "Minimum block size of the shell. Defaults to `100dvh`."
+        },
+        {
           "name": "--ui-avatar-group-overlap",
           "description": "How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size."
         },
@@ -6438,6 +7115,10 @@
         {
           "name": "--ui-badge-radius",
           "description": "Corner radius. Defaults to `--ui-radius-full`."
+        },
+        {
+          "name": "--ui-button-group-radius",
+          "description": "Outer corner radius of the group. Defaults to `--ui-radius-control`."
         },
         {
           "name": "--ui-button-radius",
@@ -6684,6 +7365,14 @@
           "description": "Drop zone border colour. Defaults to `--ui-color-border-default`."
         },
         {
+          "name": "--ui-grid-min-column-width",
+          "description": "Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here)."
+        },
+        {
+          "name": "--ui-grid-gap",
+          "description": "Space between rows and columns. Overrides `gap`."
+        },
+        {
           "name": "--ui-icon-button-size",
           "description": "Width and height. Defaults to the size's `--ui-control-height-*`."
         },
@@ -6820,6 +7509,14 @@
           "description": "Circle colour when checked. Defaults to `--ui-color-action-primary-bg`."
         },
         {
+          "name": "--ui-segmented-control-bg",
+          "description": "Background of the track. Defaults to `--ui-color-surface-sunken`."
+        },
+        {
+          "name": "--ui-segmented-control-radius",
+          "description": "Corner radius of the track. Defaults to `--ui-radius-control`."
+        },
+        {
           "name": "--ui-select-radius",
           "description": "Corner radius of the button. Defaults to `--ui-radius-control`."
         },
@@ -6858,6 +7555,18 @@
         {
           "name": "--ui-spinner-size",
           "description": "Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`."
+        },
+        {
+          "name": "--ui-split-button-radius",
+          "description": "Outer corner radius. Defaults to `--ui-radius-control`."
+        },
+        {
+          "name": "--ui-menu-panel-max-height",
+          "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`."
+        },
+        {
+          "name": "--ui-menu-min-width",
+          "description": "Minimum inline size of the menu. Defaults to `10rem`; the menu is never narrower than the split button."
         },
         {
           "name": "--ui-stack-gap",
@@ -7006,12 +7715,36 @@
           "description": "The dismiss `<button>`. Rendered only with `dismissible`."
         },
         {
+          "name": "part(header)",
+          "description": "The `<header>`."
+        },
+        {
+          "name": "part(nav)",
+          "description": "The `<nav>`."
+        },
+        {
+          "name": "part(body)",
+          "description": "The `<main>`."
+        },
+        {
+          "name": "part(footer)",
+          "description": "The `<footer>`."
+        },
+        {
+          "name": "part(control)",
+          "description": "The button that shows and hides the navigation in the narrow layout."
+        },
+        {
           "name": "part(count)",
           "description": "The \"+N\" count of avatars beyond `max`. Hidden when all avatars show."
         },
         {
           "name": "part(icon)",
           "description": "Wrapper around the fallback icon."
+        },
+        {
+          "name": "part(body)",
+          "description": "The box around the buttons (role `group`, or `toolbar` with `roving`)."
         },
         {
           "name": "part(control)",
@@ -7491,6 +8224,26 @@
         },
         {
           "name": "part(label)",
+          "description": "The label text."
+        },
+        {
+          "name": "part(label)",
+          "description": "The group label."
+        },
+        {
+          "name": "part(hint)",
+          "description": "The help text. Not rendered when there is none."
+        },
+        {
+          "name": "part(body)",
+          "description": "The track around the segments."
+        },
+        {
+          "name": "part(error)",
+          "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(label)",
           "description": "The group heading."
         },
         {
@@ -7524,6 +8277,30 @@
         {
           "name": "part(error)",
           "description": "The validation message, a polite live region."
+        },
+        {
+          "name": "part(control)",
+          "description": "The main native `<button>`."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the main button's label."
+        },
+        {
+          "name": "part(prefix)",
+          "description": "Wrapper around the prefix slot. Not rendered when the slot is empty."
+        },
+        {
+          "name": "part(trigger)",
+          "description": "The native `<button>` that opens the menu."
+        },
+        {
+          "name": "part(icon)",
+          "description": "The chevron in the menu button."
+        },
+        {
+          "name": "part(panel)",
+          "description": "The menu (role `menu`), a popover in the top layer."
         },
         {
           "name": "part(label)",

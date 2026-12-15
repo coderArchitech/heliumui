@@ -26,6 +26,11 @@
         multiple
       ></ui-file-upload>
       <ui-multi-select label="Tags" name="tags"></ui-multi-select>
+      <ui-segmented-control label="Delivery" name="delivery">
+        <ui-segment label="Standard" value="standard"></ui-segment>
+        <ui-segment label="Express" value="express"></ui-segment>
+        <ui-segment label="Pickup" value="pickup"></ui-segment>
+      </ui-segmented-control>
       <div class="actions">
         <ui-button type="submit" variant="primary">Submit</ui-button>
         <ui-button type="reset">Reset</ui-button>
@@ -41,6 +46,8 @@
       <dd><output data-testid="attachments-value"></output></dd>
       <dt>Tags (bound)</dt>
       <dd><output data-testid="tags-value"></output></dd>
+      <dt>Delivery (bound)</dt>
+      <dd><output data-testid="delivery-value"></output></dd>
       <dt>Events</dt>
       <dd><output data-testid="event-log"></output></dd>
       <dt>Submitted FormData</dt>

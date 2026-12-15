@@ -3,10 +3,12 @@
 import type { HTMLAttributes } from 'svelte/elements';
 import type { UiAccordion } from '../dist/accordion/accordion.js';
 import type { UiAlert } from '../dist/alert/alert.js';
+import type { UiAppShell } from '../dist/app-shell/app-shell.js';
 import type { UiAvatar } from '../dist/avatar/avatar.js';
 import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
 import type { UiBadge } from '../dist/badge/badge.js';
 import type { UiButton } from '../dist/button/button.js';
+import type { UiButtonGroup } from '../dist/button-group/button-group.js';
 import type { UiCalendar } from '../dist/calendar/calendar.js';
 import type { UiCard } from '../dist/card/card.js';
 import type { UiCheckbox } from '../dist/checkbox/checkbox.js';
@@ -22,6 +24,7 @@ import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { UiFileUpload } from '../dist/file-upload/file-upload.js';
+import type { UiGrid } from '../dist/grid/grid.js';
 import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
@@ -38,9 +41,12 @@ import type { UiPopover } from '../dist/popover/popover.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio } from '../dist/radio-group/radio.js';
 import type { UiRadioGroup } from '../dist/radio-group/radio-group.js';
+import type { UiSegment } from '../dist/segmented-control/segment.js';
+import type { UiSegmentedControl } from '../dist/segmented-control/segmented-control.js';
 import type { UiSelect } from '../dist/select/select.js';
 import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
+import type { UiSplitButton } from '../dist/split-button/split-button.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiStat } from '../dist/stat/stat.js';
 import type { UiSwitch } from '../dist/switch/switch.js';
@@ -73,6 +79,20 @@ declare module 'svelte/elements' {
       dismissible?: UiAlert['dismissible'] | null;
       /** The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code. */
       'onui-close'?: (event: CustomEvent<void> & { currentTarget: UiAlert }) => void;
+    };
+    'ui-app-shell': HTMLAttributes<UiAppShell> & {
+      /** Accessible name of the navigation landmark and of the button that shows it, for example
+      "Main". Needed when the `nav` slot has content. */
+      'nav-label'?: UiAppShell['navLabel'] | null;
+      /** Text of the skip link, for example "Skip to main content". The skip link is rendered only
+      when this is set. */
+      'skip-label'?: UiAppShell['skipLabel'] | null;
+      /** Whether the navigation is shown in the narrow layout. It is always shown in the wide layout. */
+      'nav-open'?: UiAppShell['navOpen'] | null;
+      /** The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code. */
+      'onui-open'?: (event: CustomEvent<void> & { currentTarget: UiAppShell }) => void;
+      /** The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code. */
+      'onui-close'?: (event: CustomEvent<void> & { currentTarget: UiAppShell }) => void;
     };
     'ui-avatar': HTMLAttributes<UiAvatar> & {
       /** Image URL. If it fails to load, the avatar shows the initials or the icon instead. */
@@ -129,6 +149,15 @@ declare module 'svelte/elements' {
       href?: UiButton['href'] | null;
       /** Where to open `href`. `_blank` adds `rel="noopener noreferrer"`. */
       target?: UiButton['target'] | null;
+    };
+    'ui-button-group': HTMLAttributes<UiButtonGroup> & {
+      /** Accessible name of the group, for example "Text formatting". Not shown. */
+      label?: UiButtonGroup['label'] | null;
+      /** Attach the buttons in a row (`horizontal`) or a column (`vertical`). */
+      orientation?: UiButtonGroup['orientation'] | null;
+      /** Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).
+      The group then has the `toolbar` role. */
+      roving?: UiButtonGroup['roving'] | null;
     };
     'ui-calendar': HTMLAttributes<UiCalendar> & {
       /** The selected day as an ISO 8601 date (`2026-11-26`), or empty. Setting it from code fires no event. */
@@ -438,6 +467,15 @@ declare module 'svelte/elements' {
       /** Fires with `input`. */
       onchange?: (event: Event & { currentTarget: UiFileUpload }) => void;
     };
+    'ui-grid': HTMLAttributes<UiGrid> & {
+      /** Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
+      `--ui-grid-min-column-width`. Unset: as many as fit. */
+      columns?: UiGrid['columns'] | null;
+      /** Space between rows and columns. */
+      gap?: UiGrid['gap'] | null;
+      /** Block-axis alignment of the children in their row. */
+      align?: UiGrid['align'] | null;
+    };
     'ui-icon': HTMLAttributes<UiIcon> & {
       /** Name of a registered icon, or one the icon resolver can load. */
       name?: UiIcon['name'] | null;
@@ -511,13 +549,13 @@ declare module 'svelte/elements' {
       external?: UiLink['external'] | null;
     };
     'ui-menu': HTMLAttributes<UiMenu> & {
+      /** Accessible name of the menu. Defaults to the trigger's text. */
+      label?: UiMenu['label'] | null;
       /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
       firing `ui-open`/`ui-close`. */
       open?: UiMenu['open'] | null;
       /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
       placement?: UiMenu['placement'] | null;
-      /** Accessible name of the menu. Defaults to the trigger's text. */
-      label?: UiMenu['label'] | null;
       /** The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
       'onui-select'?: (event: CustomEvent<MenuSelectDetail> & { currentTarget: UiMenu }) => void;
       /** The user opened the menu from the trigger. Not fired when `open` is set from code. */
@@ -670,12 +708,12 @@ declare module 'svelte/elements' {
       disabled?: UiRadio['disabled'] | null;
     };
     'ui-radio-group': HTMLAttributes<UiRadioGroup> & {
+      /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
+      orientation?: UiRadioGroup['orientation'] | null;
       /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
       label?: UiRadioGroup['label'] | null;
       /** Help text under the label. The `hint` slot takes rich content. */
       hint?: UiRadioGroup['hint'] | null;
-      /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
-      orientation?: UiRadioGroup['orientation'] | null;
       /** Form field name. The value is submitted under it. */
       name?: UiRadioGroup['name'] | null;
       /** Initial value, from the `value` attribute. `form.reset()` restores it. */
@@ -690,6 +728,38 @@ declare module 'svelte/elements' {
       oninput?: (event: Event & { currentTarget: UiRadioGroup }) => void;
       /** Fires when the user checks a radio. Not fired when `value` is set from code. */
       onchange?: (event: Event & { currentTarget: UiRadioGroup }) => void;
+    };
+    'ui-segment': HTMLAttributes<UiSegment> & {
+      /** Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot. */
+      label?: UiSegment['label'] | null;
+      /** Value the group takes, and submits, when this radio is checked. */
+      value?: UiSegment['value'] | null;
+      /** The radio cannot be checked; arrow keys skip it. A disabled group disables every radio. */
+      disabled?: UiSegment['disabled'] | null;
+    };
+    'ui-segmented-control': HTMLAttributes<UiSegmentedControl> & {
+      /** Control size. */
+      size?: UiSegmentedControl['size'] | null;
+      /** Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`). */
+      orientation?: UiSegmentedControl['orientation'] | null;
+      /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
+      label?: UiSegmentedControl['label'] | null;
+      /** Help text under the label. The `hint` slot takes rich content. */
+      hint?: UiSegmentedControl['hint'] | null;
+      /** Form field name. The value is submitted under it. */
+      name?: UiSegmentedControl['name'] | null;
+      /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+      value?: UiSegmentedControl['defaultValue'] | null;
+      /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+      disabled?: UiSegmentedControl['disabled'] | null;
+      /** The control must have a value to submit. */
+      required?: UiSegmentedControl['required'] | null;
+      /** The value cannot be edited. Read-only controls are not validated. */
+      readonly?: UiSegmentedControl['readonly'] | null;
+      /** Fires when the user checks a segment. Not fired when `value` is set from code. */
+      oninput?: (event: Event & { currentTarget: UiSegmentedControl }) => void;
+      /** Fires when the user checks a segment. Not fired when `value` is set from code. */
+      onchange?: (event: Event & { currentTarget: UiSegmentedControl }) => void;
     };
     'ui-select': HTMLAttributes<UiSelect> & {
       /** Visible label. Every select needs one, from this attribute or the `label` slot. */
@@ -733,6 +803,36 @@ declare module 'svelte/elements' {
       size?: UiSpinner['size'] | null;
       /** What screen readers hear, for example "Loading invoices". Defaults to the translated "Loading". */
       label?: UiSpinner['label'] | null;
+    };
+    'ui-split-button': HTMLAttributes<UiSplitButton> & {
+      /** Label of the main button. Every split button needs one, from this attribute or the `label` slot. */
+      label?: UiSplitButton['label'] | null;
+      /** Accessible name of the menu button and the menu, for example "More save options".
+      Defaults to the main button's label. */
+      'menu-label'?: UiSplitButton['menuLabel'] | null;
+      /** Visual weight. Use one `primary` button per view. */
+      variant?: UiSplitButton['variant'] | null;
+      /** Control size. */
+      size?: UiSplitButton['size'] | null;
+      /** Disables both buttons. */
+      disabled?: UiSplitButton['disabled'] | null;
+      /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
+      firing `ui-open`/`ui-close`. */
+      open?: UiSplitButton['open'] | null;
+      /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
+      placement?: UiSplitButton['placement'] | null;
+      /** The user activated the main button (click, Enter or Space). */
+      'onui-activate'?: (event: CustomEvent<void> & { currentTarget: UiSplitButton }) => void;
+      /** The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
+      'onui-select'?: (
+        event: CustomEvent<MenuSelectDetail> & { currentTarget: UiSplitButton },
+      ) => void;
+      /** The user opened the menu from the menu button. Not fired when `open` is set from code. */
+      'onui-open'?: (event: CustomEvent<void> & { currentTarget: UiSplitButton }) => void;
+      /** The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
+      'onui-close'?: (
+        event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiSplitButton },
+      ) => void;
     };
     'ui-stack': HTMLAttributes<UiStack> & {
       /** Main axis. `row` follows the writing direction, so it mirrors in RTL. */

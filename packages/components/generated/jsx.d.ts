@@ -2,9 +2,11 @@
 
 import type { accordionKeyboard, UiAccordion } from '../dist/accordion/accordion.js';
 import type { alertKeyboard, UiAlert } from '../dist/alert/alert.js';
+import type { appShellKeyboard, UiAppShell } from '../dist/app-shell/app-shell.js';
 import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
 import type { initialsOf, UiAvatar } from '../dist/avatar/avatar.js';
 import type { UiBadge } from '../dist/badge/badge.js';
+import type { buttonGroupKeyboard, UiButtonGroup } from '../dist/button-group/button-group.js';
 import type { buttonKeyboard, UiButton } from '../dist/button/button.js';
 import type {
   calendarKeyboard,
@@ -64,6 +66,7 @@ import type { UiDivider } from '../dist/divider/divider.js';
 import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { fileUploadKeyboard, UiFileUpload } from '../dist/file-upload/file-upload.js';
+import type { UiGrid } from '../dist/grid/grid.js';
 import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
 import type {
   registerIcons,
@@ -82,6 +85,7 @@ import type {
   MenuItemType,
   OverlayCloseDetail,
   menuKeyboard,
+  MenuBase,
   UiMenu,
   MenuSelectDetail,
 } from '../dist/menu/menu.js';
@@ -102,13 +106,31 @@ import type {
 } from '../dist/pagination/pagination.js';
 import type { OverlayCloseDetail, popoverKeyboard, UiPopover } from '../dist/popover/popover.js';
 import type { UiProgress } from '../dist/progress/progress.js';
-import type { UiRadio, radioGroupKeyboard, UiRadioGroup } from '../dist/radio-group/radio-group.js';
-import type { UiRadio } from '../dist/radio-group/radio.js';
+import type {
+  RadioBase,
+  UiRadio,
+  radioGroupKeyboard,
+  RadioGroupBase,
+  UiRadioGroup,
+} from '../dist/radio-group/radio-group.js';
+import type { RadioBase, UiRadio } from '../dist/radio-group/radio.js';
+import type { UiSegment } from '../dist/segmented-control/segment.js';
+import type {
+  UiSegment,
+  segmentedControlKeyboard,
+  UiSegmentedControl,
+} from '../dist/segmented-control/segmented-control.js';
 import type { UiOptionGroup } from '../dist/select/option-group.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOption, UiOptionGroup, selectKeyboard, UiSelect } from '../dist/select/select.js';
 import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
+import type {
+  MenuSelectDetail,
+  OverlayCloseDetail,
+  splitButtonKeyboard,
+  UiSplitButton,
+} from '../dist/split-button/split-button.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiStat } from '../dist/stat/stat.js';
 import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
@@ -251,6 +273,58 @@ and `danger` are announced at once (`role="alert"`), the others politely (`role=
   textContent?: string | number | undefined;
 };
 
+export type UiAppShellProps = {
+  /** Accessible name of the navigation landmark and of the button that shows it, for example
+"Main". Needed when the `nav` slot has content. */
+  'nav-label'?: UiAppShell['navLabel'] | undefined;
+  /** Accessible name of the navigation landmark and of the button that shows it, for example
+"Main". Needed when the `nav` slot has content. */
+  navLabel?: UiAppShell['navLabel'] | undefined;
+  /** Text of the skip link, for example "Skip to main content". The skip link is rendered only
+when this is set. */
+  'skip-label'?: UiAppShell['skipLabel'] | undefined;
+  /** Text of the skip link, for example "Skip to main content". The skip link is rendered only
+when this is set. */
+  skipLabel?: UiAppShell['skipLabel'] | undefined;
+  /** Whether the navigation is shown in the narrow layout. It is always shown in the wide layout. */
+  'nav-open'?: UiAppShell['navOpen'] | undefined;
+  /** Whether the navigation is shown in the narrow layout. It is always shown in the wide layout. */
+  navOpen?: UiAppShell['navOpen'] | undefined;
+
+  /** The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code. */
+  'onui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code. */
+  'onui-close'?: ((e: CustomEvent<void>) => void) | undefined;
+};
+
+export type UiAppShellSolidJsProps = {
+  /** Accessible name of the navigation landmark and of the button that shows it, for example
+"Main". Needed when the `nav` slot has content. */
+  'attr:nav-label'?: UiAppShell['navLabel'] | undefined;
+  /** Accessible name of the navigation landmark and of the button that shows it, for example
+"Main". Needed when the `nav` slot has content. */
+  'prop:navLabel'?: UiAppShell['navLabel'] | undefined;
+  /** Text of the skip link, for example "Skip to main content". The skip link is rendered only
+when this is set. */
+  'attr:skip-label'?: UiAppShell['skipLabel'] | undefined;
+  /** Text of the skip link, for example "Skip to main content". The skip link is rendered only
+when this is set. */
+  'prop:skipLabel'?: UiAppShell['skipLabel'] | undefined;
+  /** Whether the navigation is shown in the narrow layout. It is always shown in the wide layout. */
+  'bool:nav-open'?: UiAppShell['navOpen'] | undefined;
+  /** Whether the navigation is shown in the narrow layout. It is always shown in the wide layout. */
+  'prop:navOpen'?: UiAppShell['navOpen'] | undefined;
+  /** The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code. */
+  'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<void>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type UiAvatarGroupProps = {
   /** The most avatars to show; the rest are counted as "+N". Unset shows them all. */
   max?: UiAvatarGroup['max'] | undefined;
@@ -335,6 +409,31 @@ export type UiBadgeSolidJsProps = {
   'prop:dot'?: UiBadge['dot'] | undefined;
   /** What screen readers hear instead of the visual content, for example "3 unread messages". */
   'prop:label'?: UiBadge['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiButtonGroupProps = {
+  /** Accessible name of the group, for example "Text formatting". Not shown. */
+  label?: UiButtonGroup['label'] | undefined;
+  /** Attach the buttons in a row (`horizontal`) or a column (`vertical`). */
+  orientation?: UiButtonGroup['orientation'] | undefined;
+  /** Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).
+The group then has the `toolbar` role. */
+  roving?: UiButtonGroup['roving'] | undefined;
+};
+
+export type UiButtonGroupSolidJsProps = {
+  /** Accessible name of the group, for example "Text formatting". Not shown. */
+  'prop:label'?: UiButtonGroup['label'] | undefined;
+  /** Attach the buttons in a row (`horizontal`) or a column (`vertical`). */
+  'prop:orientation'?: UiButtonGroup['orientation'] | undefined;
+  /** Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).
+The group then has the `toolbar` role. */
+  'prop:roving'?: UiButtonGroup['roving'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -1248,6 +1347,31 @@ setting the same files again changes nothing. */
   textContent?: string | number | undefined;
 };
 
+export type UiGridProps = {
+  /** Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
+`--ui-grid-min-column-width`. Unset: as many as fit. */
+  columns?: UiGrid['columns'] | undefined;
+  /** Space between rows and columns. */
+  gap?: UiGrid['gap'] | undefined;
+  /** Block-axis alignment of the children in their row. */
+  align?: UiGrid['align'] | undefined;
+};
+
+export type UiGridSolidJsProps = {
+  /** Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
+`--ui-grid-min-column-width`. Unset: as many as fit. */
+  'prop:columns'?: UiGrid['columns'] | undefined;
+  /** Space between rows and columns. */
+  'prop:gap'?: UiGrid['gap'] | undefined;
+  /** Block-axis alignment of the children in their row. */
+  'prop:align'?: UiGrid['align'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type UiIconButtonProps = {
   /** Accessible name. Required: an icon alone does not name the button. */
   label?: UiIconButton['label'] | undefined;
@@ -1476,13 +1600,13 @@ setting it from code fires no events. */
 };
 
 export type UiMenuProps = {
+  /** Accessible name of the menu. Defaults to the trigger's text. */
+  label?: UiMenu['label'] | undefined;
   /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
 firing `ui-open`/`ui-close`. */
   open?: UiMenu['open'] | undefined;
   /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
   placement?: UiMenu['placement'] | undefined;
-  /** Accessible name of the menu. Defaults to the trigger's text. */
-  label?: UiMenu['label'] | undefined;
 
   /** The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
   'onui-select'?: ((e: CustomEvent<MenuSelectDetail>) => void) | undefined;
@@ -1493,13 +1617,13 @@ firing `ui-open`/`ui-close`. */
 };
 
 export type UiMenuSolidJsProps = {
+  /** Accessible name of the menu. Defaults to the trigger's text. */
+  'prop:label'?: UiMenu['label'] | undefined;
   /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
 firing `ui-open`/`ui-close`. */
   'prop:open'?: UiMenu['open'] | undefined;
   /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
   'prop:placement'?: UiMenu['placement'] | undefined;
-  /** Accessible name of the menu. Defaults to the trigger's text. */
-  'prop:label'?: UiMenu['label'] | undefined;
   /** The user activated an item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
   'on:ui-select'?: ((e: CustomEvent<MenuSelectDetail>) => void) | undefined;
   /** The user opened the menu from the trigger. Not fired when `open` is set from code. */
@@ -1807,12 +1931,12 @@ export type UiProgressSolidJsProps = {
 };
 
 export type UiRadioGroupProps = {
+  /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
+  orientation?: UiRadioGroup['orientation'] | undefined;
   /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
   label?: UiRadioGroup['label'] | undefined;
   /** Help text under the label. The `hint` slot takes rich content. */
   hint?: UiRadioGroup['hint'] | undefined;
-  /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
-  orientation?: UiRadioGroup['orientation'] | undefined;
   /** Form field name. The value is submitted under it. */
   name?: UiRadioGroup['name'] | undefined;
   /** Initial value, from the `value` attribute. `form.reset()` restores it. */
@@ -1833,12 +1957,12 @@ export type UiRadioGroupProps = {
 };
 
 export type UiRadioGroupSolidJsProps = {
+  /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
+  'prop:orientation'?: UiRadioGroup['orientation'] | undefined;
   /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
   'prop:label'?: UiRadioGroup['label'] | undefined;
   /** Help text under the label. The `hint` slot takes rich content. */
   'prop:hint'?: UiRadioGroup['hint'] | undefined;
-  /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
-  'prop:orientation'?: UiRadioGroup['orientation'] | undefined;
   /** Form field name. The value is submitted under it. */
   'prop:name'?: UiRadioGroup['name'] | undefined;
   /** Initial value, from the `value` attribute. `form.reset()` restores it. */
@@ -1884,6 +2008,95 @@ export type UiRadioSolidJsProps = {
   /** Whether the radio is checked. The group sets it from its `value`; set the group's `value`
 to change it. */
   'prop:checked'?: UiRadio['checked'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSegmentProps = {
+  /** Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot. */
+  label?: UiSegment['label'] | undefined;
+  /** Value the group takes, and submits, when this radio is checked. */
+  value?: UiSegment['value'] | undefined;
+  /** The radio cannot be checked; arrow keys skip it. A disabled group disables every radio. */
+  disabled?: UiSegment['disabled'] | undefined;
+  /** Whether the radio is checked. The group sets it from its `value`; set the group's `value`
+to change it. */
+  checked?: UiSegment['checked'] | undefined;
+};
+
+export type UiSegmentSolidJsProps = {
+  /** Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiSegment['label'] | undefined;
+  /** Value the group takes, and submits, when this radio is checked. */
+  'prop:value'?: UiSegment['value'] | undefined;
+  /** The radio cannot be checked; arrow keys skip it. A disabled group disables every radio. */
+  'prop:disabled'?: UiSegment['disabled'] | undefined;
+  /** Whether the radio is checked. The group sets it from its `value`; set the group's `value`
+to change it. */
+  'prop:checked'?: UiSegment['checked'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSegmentedControlProps = {
+  /** Control size. */
+  size?: UiSegmentedControl['size'] | undefined;
+  /** Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`). */
+  orientation?: UiSegmentedControl['orientation'] | undefined;
+  /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
+  label?: UiSegmentedControl['label'] | undefined;
+  /** Help text under the label. The `hint` slot takes rich content. */
+  hint?: UiSegmentedControl['hint'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  name?: UiSegmentedControl['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  value?: UiSegmentedControl['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  defaultValue?: UiSegmentedControl['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  disabled?: UiSegmentedControl['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  required?: UiSegmentedControl['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  readonly?: UiSegmentedControl['readonly'] | undefined;
+
+  /** Fires when the user checks a segment. Not fired when `value` is set from code. */
+  oninput?: ((e: Event) => void) | undefined;
+  /** Fires when the user checks a segment. Not fired when `value` is set from code. */
+  onchange?: ((e: Event) => void) | undefined;
+};
+
+export type UiSegmentedControlSolidJsProps = {
+  /** Control size. */
+  'prop:size'?: UiSegmentedControl['size'] | undefined;
+  /** Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`). */
+  'prop:orientation'?: UiSegmentedControl['orientation'] | undefined;
+  /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiSegmentedControl['label'] | undefined;
+  /** Help text under the label. The `hint` slot takes rich content. */
+  'prop:hint'?: UiSegmentedControl['hint'] | undefined;
+  /** Form field name. The value is submitted under it. */
+  'prop:name'?: UiSegmentedControl['name'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'attr:value'?: UiSegmentedControl['defaultValue'] | undefined;
+  /** Initial value, from the `value` attribute. `form.reset()` restores it. */
+  'prop:defaultValue'?: UiSegmentedControl['defaultValue'] | undefined;
+  /** Disables the control. A disabled ancestor `<fieldset>` disables it too. */
+  'prop:disabled'?: UiSegmentedControl['disabled'] | undefined;
+  /** The control must have a value to submit. */
+  'prop:required'?: UiSegmentedControl['required'] | undefined;
+  /** The value cannot be edited. Read-only controls are not validated. */
+  'prop:readonly'?: UiSegmentedControl['readonly'] | undefined;
+  /** Fires when the user checks a segment. Not fired when `value` is set from code. */
+  'on:input'?: ((e: Event) => void) | undefined;
+  /** Fires when the user checks a segment. Not fired when `value` is set from code. */
+  'on:change'?: ((e: Event) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2040,6 +2253,72 @@ export type UiSpinnerSolidJsProps = {
   'prop:size'?: UiSpinner['size'] | undefined;
   /** What screen readers hear, for example "Loading invoices". Defaults to the translated "Loading". */
   'prop:label'?: UiSpinner['label'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSplitButtonProps = {
+  /** Label of the main button. Every split button needs one, from this attribute or the `label` slot. */
+  label?: UiSplitButton['label'] | undefined;
+  /** Accessible name of the menu button and the menu, for example "More save options".
+Defaults to the main button's label. */
+  'menu-label'?: UiSplitButton['menuLabel'] | undefined;
+  /** Accessible name of the menu button and the menu, for example "More save options".
+Defaults to the main button's label. */
+  menuLabel?: UiSplitButton['menuLabel'] | undefined;
+  /** Visual weight. Use one `primary` button per view. */
+  variant?: UiSplitButton['variant'] | undefined;
+  /** Control size. */
+  size?: UiSplitButton['size'] | undefined;
+  /** Disables both buttons. */
+  disabled?: UiSplitButton['disabled'] | undefined;
+  /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
+firing `ui-open`/`ui-close`. */
+  open?: UiSplitButton['open'] | undefined;
+  /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
+  placement?: UiSplitButton['placement'] | undefined;
+
+  /** The user activated the main button (click, Enter or Space). */
+  'onui-activate'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
+  'onui-select'?: ((e: CustomEvent<MenuSelectDetail>) => void) | undefined;
+  /** The user opened the menu from the menu button. Not fired when `open` is set from code. */
+  'onui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
+  'onui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
+};
+
+export type UiSplitButtonSolidJsProps = {
+  /** Label of the main button. Every split button needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiSplitButton['label'] | undefined;
+  /** Accessible name of the menu button and the menu, for example "More save options".
+Defaults to the main button's label. */
+  'attr:menu-label'?: UiSplitButton['menuLabel'] | undefined;
+  /** Accessible name of the menu button and the menu, for example "More save options".
+Defaults to the main button's label. */
+  'prop:menuLabel'?: UiSplitButton['menuLabel'] | undefined;
+  /** Visual weight. Use one `primary` button per view. */
+  'prop:variant'?: UiSplitButton['variant'] | undefined;
+  /** Control size. */
+  'prop:size'?: UiSplitButton['size'] | undefined;
+  /** Disables both buttons. */
+  'prop:disabled'?: UiSplitButton['disabled'] | undefined;
+  /** Whether the menu is open. Setting it from code opens or closes it without moving focus or
+firing `ui-open`/`ui-close`. */
+  'prop:open'?: UiSplitButton['open'] | undefined;
+  /** Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room. */
+  'prop:placement'?: UiSplitButton['placement'] | undefined;
+  /** The user activated the main button (click, Enter or Space). */
+  'on:ui-activate'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open. */
+  'on:ui-select'?: ((e: CustomEvent<MenuSelectDetail>) => void) | undefined;
+  /** The user opened the menu from the menu button. Not fired when `open` is set from code. */
+  'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<OverlayCloseDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -2708,6 +2987,66 @@ export type CustomElements = {
   'ui-alert': Partial<UiAlertProps & BaseProps<UiAlert> & BaseEvents>;
 
   /**
+   * The page frame of an application: a header, a side navigation, the main content and a
+   * footer, each in its landmark (`banner`, `navigation`, `main`, `contentinfo`), with a skip
+   * link to the main content. When the shell is narrower than 48rem, the navigation collapses
+   * behind a button in the header and shows above the main content when opened.
+   *
+   * Put plain content in the slots, not `<header>`, `<nav>`, `<main>` or `<footer>`
+   * elements: the shell already renders the landmarks.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `nav-label`/`navLabel`: Accessible name of the navigation landmark and of the button that shows it, for example
+   * "Main". Needed when the `nav` slot has content.
+   * - `skip-label`/`skipLabel`: Text of the skip link, for example "Skip to main content". The skip link is rendered only
+   * when this is set.
+   * - `nav-open`/`navOpen`: Whether the navigation is shown in the narrow layout. It is always shown in the wide layout.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code.
+   * - `ui-close`: The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The main content, in the `main` landmark.
+   * - `header`: Header content, in the `banner` landmark: product name, search, account menu.
+   * - `nav`: Side navigation content, in a `navigation` landmark named by `nav-label`.
+   * - `footer`: Footer content, in the `contentinfo` landmark. Not rendered when empty.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-app-shell-nav-width`: Width of the side navigation. Defaults to `16rem`. (default: `undefined`)
+   * - `--ui-app-shell-min-height`: Minimum block size of the shell. Defaults to `100dvh`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `header`: The `<header>`.
+   * - `nav`: The `<nav>`.
+   * - `body`: The `<main>`.
+   * - `footer`: The `<footer>`.
+   * - `control`: The button that shows and hides the navigation in the narrow layout.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `nav-open`: The navigation is shown in the narrow layout.
+   */
+  'ui-app-shell': Partial<UiAppShellProps & BaseProps<UiAppShell> & BaseEvents>;
+
+  /**
    * A row of overlapping avatars, such as the members of a team. With `max` it shows the first
    * `max` avatars and a "+N" count for the rest.
    *
@@ -2820,6 +3159,41 @@ export type CustomElements = {
    * - `--ui-badge-radius`: Corner radius. Defaults to `--ui-radius-full`. (default: `undefined`)
    */
   'ui-badge': Partial<UiBadgeProps & BaseProps<UiBadge> & BaseEvents>;
+
+  /**
+   * Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key
+   * focus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native
+   * buttons; the group fires no events.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the group, for example "Text formatting". Not shown.
+   * - `orientation`: Attach the buttons in a row (`horizontal`) or a column (`vertical`).
+   * - `roving`: Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).
+   * The group then has the `toolbar` role.
+   * - `buttons`: The buttons: the group's element children, hidden ones left out. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-button-group-radius`: Outer corner radius of the group. Defaults to `--ui-radius-control`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The box around the buttons (role `group`, or `toolbar` with `roving`).
+   */
+  'ui-button-group': Partial<UiButtonGroupProps & BaseProps<UiButtonGroup> & BaseEvents>;
 
   /**
    * Triggers an action, submits or resets a form, or navigates when `href` is set.
@@ -3851,6 +4225,38 @@ export type CustomElements = {
   'ui-file-upload': Partial<UiFileUploadProps & BaseProps<UiFileUpload> & BaseEvents>;
 
   /**
+   * Lays out its children in responsive columns with a token gap. Columns are at least
+   * `--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own
+   * width shrinks, without media queries. `columns` sets the most columns there may be. It is a
+   * CSS grid container with no semantics of its own.
+   *
+   * A child spans several columns with `grid-column: span 2` in its own style.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `columns`: Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
+   * `--ui-grid-min-column-width`. Unset: as many as fit.
+   * - `gap`: Space between rows and columns.
+   * - `align`: Block-axis alignment of the children in their row.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The children to lay out. Each one is a grid item.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-grid-min-column-width`: Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here). (default: `undefined`)
+   * - `--ui-grid-gap`: Space between rows and columns. Overrides `gap`. (default: `undefined`)
+   */
+  'ui-grid': Partial<UiGridProps & BaseProps<UiGrid> & BaseEvents>;
+
+  /**
    * A square button that shows only an icon, for compact actions such as close, edit or more.
    * `label` is required: it is the button's accessible name.
    *
@@ -4119,10 +4525,10 @@ export type CustomElements = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
+   * - `label`: Accessible name of the menu. Defaults to the trigger's text.
    * - `open`: Whether the menu is open. Setting it from code opens or closes it without moving focus or
    * firing `ui-open`/`ui-close`.
    * - `placement`: Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.
-   * - `label`: Accessible name of the menu. Defaults to the trigger's text.
    * - `items`: The items of the menu's first level, in order, grouped ones included. (property only) (readonly)
    *
    * ## Events
@@ -4502,9 +4908,9 @@ export type CustomElements = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
+   * - `orientation`: Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).
    * - `label`: Visible group label. Every group needs one, from this attribute or the `label` slot.
    * - `hint`: Help text under the label. The `hint` slot takes rich content.
-   * - `orientation`: Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).
    * - `name`: Form field name. The value is submitted under it.
    * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
    * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
@@ -4607,6 +5013,122 @@ export type CustomElements = {
    * - `checked`: The radio is checked.
    */
   'ui-radio': Partial<UiRadioProps & BaseProps<UiRadio> & BaseEvents>;
+
+  /**
+   * One option of a `ui-segmented-control`. The control checks it, moves focus to it with the
+   * arrow keys and submits its `value`; the segment fires no events and is not a form control of
+   * its own. It behaves like a `ui-radio` (role `radio` on the host).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.
+   * - `value`: Value the group takes, and submits, when this radio is checked.
+   * - `disabled`: The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.
+   * - `checked`: Whether the radio is checked. The group sets it from its `value`; set the group's `value`
+   * to change it. (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `icon`: An icon before the label. For an icon-only segment, leave the label out and set `aria-label` on the segment.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The label text.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `checked`: The segment is checked.
+   */
+  'ui-segment': Partial<UiSegmentProps & BaseProps<UiSegment> & BaseEvents>;
+
+  /**
+   * A compact single choice of two to five `ui-segment` options shown as attached segments,
+   * submitted as one value under `name`, for example a view (List / Board) or a period
+   * (Day / Week / Month). Arrow keys move between the segments and check them.
+   *
+   * It shares `ui-radio-group`'s behaviour: the same `radiogroup` semantics, keyboard,
+   * validation and form value.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `size`: Control size.
+   * - `orientation`: Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`).
+   * - `label`: Visible group label. Every group needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the label. The `hint` slot takes rich content.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `segments`: The segments in the control, in tree order. (property only) (readonly)
+   * - `radios`: The radios in the group, in tree order. (property only) (readonly)
+   * - `validationMessage`: The browser's message for the hidden radio ("Please select one of these options.") does not
+   * fit a labelled group, so a missing value reads `selectOne` from the translations instead ("Select an option."). (property only) (readonly)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user checks a segment. Not fired when `value` is set from code.
+   * - `change`: Fires when the user checks a segment. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-segment` elements.
+   * - `label`: Rich group label. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the label. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the checked radio if it is enabled, else the first enabled one.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-segmented-control-bg`: Background of the track. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   * - `--ui-segmented-control-radius`: Corner radius of the track. Defaults to `--ui-radius-control`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group label.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `body`: The track around the segments.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: Required with nothing checked, after the user left the control or tried to submit.
+   */
+  'ui-segmented-control': Partial<
+    UiSegmentedControlProps & BaseProps<UiSegmentedControl> & BaseEvents
+  >;
 
   /**
    * A labelled group of `ui-option` elements inside a `ui-select`, such as the countries of one
@@ -4803,6 +5325,81 @@ export type CustomElements = {
    * - `--ui-spinner-size`: Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. (default: `undefined`)
    */
   'ui-spinner': Partial<UiSpinnerProps & BaseProps<UiSpinner> & BaseEvents>;
+
+  /**
+   * A main action button joined to a menu button that opens a list of related actions, for
+   * example "Save" with "Save as draft" and "Save as template".
+   *
+   * Put `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group`
+   * elements, as in `ui-menu`. Activating the main button fires `ui-activate`; picking an item
+   * fires `ui-select`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Label of the main button. Every split button needs one, from this attribute or the `label` slot.
+   * - `menu-label`/`menuLabel`: Accessible name of the menu button and the menu, for example "More save options".
+   * Defaults to the main button's label.
+   * - `variant`: Visual weight. Use one `primary` button per view.
+   * - `size`: Control size.
+   * - `disabled`: Disables both buttons.
+   * - `open`: Whether the menu is open. Setting it from code opens or closes it without moving focus or
+   * firing `ui-open`/`ui-close`.
+   * - `placement`: Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.
+   * - `items`: The items of the menu's first level, in order, grouped ones included. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-activate`: The user activated the main button (click, Enter or Space).
+   * - `ui-select`: The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.
+   * - `ui-open`: The user opened the menu from the menu button. Not fired when `open` is set from code.
+   * - `ui-close`: The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).
+   * - `label`: Rich label of the main button. Use the `label` attribute for plain text.
+   * - `prefix`: Content before the main button's label, usually an icon.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the main button.
+   * - `show() => void`: Opens the menu. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the menu (and its submenus). Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-split-button-radius`: Outer corner radius. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-menu-panel-max-height`: Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-menu-min-width`: Minimum inline size of the menu. Defaults to `10rem`; the menu is never narrower than the split button. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The main native `<button>`.
+   * - `label`: Wrapper around the main button's label.
+   * - `prefix`: Wrapper around the prefix slot. Not rendered when the slot is empty.
+   * - `trigger`: The native `<button>` that opens the menu.
+   * - `icon`: The chevron in the menu button.
+   * - `panel`: The menu (role `menu`), a popover in the top layer.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The menu is open.
+   */
+  'ui-split-button': Partial<UiSplitButtonProps & BaseProps<UiSplitButton> & BaseEvents>;
 
   /**
    * Lays out its children in a column or a row with a token gap, optional wrapping and
@@ -5603,6 +6200,68 @@ export type CustomElementsSolidJs = {
   'ui-alert': Partial<UiAlertProps & UiAlertSolidJsProps & BaseProps<UiAlert> & BaseEvents>;
 
   /**
+   * The page frame of an application: a header, a side navigation, the main content and a
+   * footer, each in its landmark (`banner`, `navigation`, `main`, `contentinfo`), with a skip
+   * link to the main content. When the shell is narrower than 48rem, the navigation collapses
+   * behind a button in the header and shows above the main content when opened.
+   *
+   * Put plain content in the slots, not `<header>`, `<nav>`, `<main>` or `<footer>`
+   * elements: the shell already renders the landmarks.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `nav-label`/`navLabel`: Accessible name of the navigation landmark and of the button that shows it, for example
+   * "Main". Needed when the `nav` slot has content.
+   * - `skip-label`/`skipLabel`: Text of the skip link, for example "Skip to main content". The skip link is rendered only
+   * when this is set.
+   * - `nav-open`/`navOpen`: Whether the navigation is shown in the narrow layout. It is always shown in the wide layout.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code.
+   * - `ui-close`: The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The main content, in the `main` landmark.
+   * - `header`: Header content, in the `banner` landmark: product name, search, account menu.
+   * - `nav`: Side navigation content, in a `navigation` landmark named by `nav-label`.
+   * - `footer`: Footer content, in the `contentinfo` landmark. Not rendered when empty.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-app-shell-nav-width`: Width of the side navigation. Defaults to `16rem`. (default: `undefined`)
+   * - `--ui-app-shell-min-height`: Minimum block size of the shell. Defaults to `100dvh`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `header`: The `<header>`.
+   * - `nav`: The `<nav>`.
+   * - `body`: The `<main>`.
+   * - `footer`: The `<footer>`.
+   * - `control`: The button that shows and hides the navigation in the narrow layout.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `nav-open`: The navigation is shown in the narrow layout.
+   */
+  'ui-app-shell': Partial<
+    UiAppShellProps & UiAppShellSolidJsProps & BaseProps<UiAppShell> & BaseEvents
+  >;
+
+  /**
    * A row of overlapping avatars, such as the members of a team. With `max` it shows the first
    * `max` avatars and a "+N" count for the rest.
    *
@@ -5717,6 +6376,43 @@ export type CustomElementsSolidJs = {
    * - `--ui-badge-radius`: Corner radius. Defaults to `--ui-radius-full`. (default: `undefined`)
    */
   'ui-badge': Partial<UiBadgeProps & UiBadgeSolidJsProps & BaseProps<UiBadge> & BaseEvents>;
+
+  /**
+   * Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key
+   * focus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native
+   * buttons; the group fires no events.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the group, for example "Text formatting". Not shown.
+   * - `orientation`: Attach the buttons in a row (`horizontal`) or a column (`vertical`).
+   * - `roving`: Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).
+   * The group then has the `toolbar` role.
+   * - `buttons`: The buttons: the group's element children, hidden ones left out. (property only) (readonly)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-button-group-radius`: Outer corner radius of the group. Defaults to `--ui-radius-control`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The box around the buttons (role `group`, or `toolbar` with `roving`).
+   */
+  'ui-button-group': Partial<
+    UiButtonGroupProps & UiButtonGroupSolidJsProps & BaseProps<UiButtonGroup> & BaseEvents
+  >;
 
   /**
    * Triggers an action, submits or resets a form, or navigates when `href` is set.
@@ -6770,6 +7466,38 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * Lays out its children in responsive columns with a token gap. Columns are at least
+   * `--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own
+   * width shrinks, without media queries. `columns` sets the most columns there may be. It is a
+   * CSS grid container with no semantics of its own.
+   *
+   * A child spans several columns with `grid-column: span 2` in its own style.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `columns`: Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
+   * `--ui-grid-min-column-width`. Unset: as many as fit.
+   * - `gap`: Space between rows and columns.
+   * - `align`: Block-axis alignment of the children in their row.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The children to lay out. Each one is a grid item.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-grid-min-column-width`: Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here). (default: `undefined`)
+   * - `--ui-grid-gap`: Space between rows and columns. Overrides `gap`. (default: `undefined`)
+   */
+  'ui-grid': Partial<UiGridProps & UiGridSolidJsProps & BaseProps<UiGrid> & BaseEvents>;
+
+  /**
    * A square button that shows only an icon, for compact actions such as close, edit or more.
    * `label` is required: it is the button's accessible name.
    *
@@ -7044,10 +7772,10 @@ export type CustomElementsSolidJs = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
+   * - `label`: Accessible name of the menu. Defaults to the trigger's text.
    * - `open`: Whether the menu is open. Setting it from code opens or closes it without moving focus or
    * firing `ui-open`/`ui-close`.
    * - `placement`: Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.
-   * - `label`: Accessible name of the menu. Defaults to the trigger's text.
    * - `items`: The items of the menu's first level, in order, grouped ones included. (property only) (readonly)
    *
    * ## Events
@@ -7435,9 +8163,9 @@ export type CustomElementsSolidJs = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
+   * - `orientation`: Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).
    * - `label`: Visible group label. Every group needs one, from this attribute or the `label` slot.
    * - `hint`: Help text under the label. The `hint` slot takes rich content.
-   * - `orientation`: Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).
    * - `name`: Form field name. The value is submitted under it.
    * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
    * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
@@ -7542,6 +8270,125 @@ export type CustomElementsSolidJs = {
    * - `checked`: The radio is checked.
    */
   'ui-radio': Partial<UiRadioProps & UiRadioSolidJsProps & BaseProps<UiRadio> & BaseEvents>;
+
+  /**
+   * One option of a `ui-segmented-control`. The control checks it, moves focus to it with the
+   * arrow keys and submits its `value`; the segment fires no events and is not a form control of
+   * its own. It behaves like a `ui-radio` (role `radio` on the host).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.
+   * - `value`: Value the group takes, and submits, when this radio is checked.
+   * - `disabled`: The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.
+   * - `checked`: Whether the radio is checked. The group sets it from its `value`; set the group's `value`
+   * to change it. (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: Rich label content. Use the `label` attribute for plain text.
+   * - `icon`: An icon before the label. For an icon-only segment, leave the label out and set `aria-label` on the segment.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The label text.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `checked`: The segment is checked.
+   */
+  'ui-segment': Partial<UiSegmentProps & UiSegmentSolidJsProps & BaseProps<UiSegment> & BaseEvents>;
+
+  /**
+   * A compact single choice of two to five `ui-segment` options shown as attached segments,
+   * submitted as one value under `name`, for example a view (List / Board) or a period
+   * (Day / Week / Month). Arrow keys move between the segments and check them.
+   *
+   * It shares `ui-radio-group`'s behaviour: the same `radiogroup` semantics, keyboard,
+   * validation and form value.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `size`: Control size.
+   * - `orientation`: Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`).
+   * - `label`: Visible group label. Every group needs one, from this attribute or the `label` slot.
+   * - `hint`: Help text under the label. The `hint` slot takes rich content.
+   * - `name`: Form field name. The value is submitted under it.
+   * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
+   * - `disabled`: Disables the control. A disabled ancestor `<fieldset>` disables it too.
+   * - `required`: The control must have a value to submit.
+   * - `readonly`: The value cannot be edited. Read-only controls are not validated.
+   * - `segments`: The segments in the control, in tree order. (property only) (readonly)
+   * - `radios`: The radios in the group, in tree order. (property only) (readonly)
+   * - `validationMessage`: The browser's message for the hidden radio ("Please select one of these options.") does not
+   * fit a labelled group, so a missing value reads `selectOne` from the translations instead ("Select an option."). (property only) (readonly)
+   * - `value`: Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events. (property only)
+   * - `form`: The associated `<form>`, or `null`. (property only) (readonly)
+   * - `validity`: The validity state. (property only) (readonly)
+   * - `willValidate`: Whether the control takes part in constraint validation. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `input`: Fires when the user checks a segment. Not fired when `value` is set from code.
+   * - `change`: Fires when the user checks a segment. Not fired when `value` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-segment` elements.
+   * - `label`: Rich group label. Use the `label` attribute for plain text.
+   * - `hint`: Help text under the label. Use the `hint` attribute for plain text.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the checked radio if it is enabled, else the first enabled one.
+   * - `checkValidity() => void`: Returns `true` when valid; fires `invalid` otherwise.
+   * - `reportValidity() => void`: Like `checkValidity()`, and shows the error inline (no native bubble).
+   * - `setCustomValidity(message: string) => void`: Sets a custom validation error. An empty string clears it.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-segmented-control-bg`: Background of the track. Defaults to `--ui-color-surface-sunken`. (default: `undefined`)
+   * - `--ui-segmented-control-radius`: Corner radius of the track. Defaults to `--ui-radius-control`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The group label.
+   * - `hint`: The help text. Not rendered when there is none.
+   * - `body`: The track around the segments.
+   * - `error`: The validation message, a polite live region.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `user-invalid`: Required with nothing checked, after the user left the control or tried to submit.
+   */
+  'ui-segmented-control': Partial<
+    UiSegmentedControlProps &
+      UiSegmentedControlSolidJsProps &
+      BaseProps<UiSegmentedControl> &
+      BaseEvents
+  >;
 
   /**
    * A labelled group of `ui-option` elements inside a `ui-select`, such as the countries of one
@@ -7742,6 +8589,83 @@ export type CustomElementsSolidJs = {
    * - `--ui-spinner-size`: Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. (default: `undefined`)
    */
   'ui-spinner': Partial<UiSpinnerProps & UiSpinnerSolidJsProps & BaseProps<UiSpinner> & BaseEvents>;
+
+  /**
+   * A main action button joined to a menu button that opens a list of related actions, for
+   * example "Save" with "Save as draft" and "Save as template".
+   *
+   * Put `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group`
+   * elements, as in `ui-menu`. Activating the main button fires `ui-activate`; picking an item
+   * fires `ui-select`.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Label of the main button. Every split button needs one, from this attribute or the `label` slot.
+   * - `menu-label`/`menuLabel`: Accessible name of the menu button and the menu, for example "More save options".
+   * Defaults to the main button's label.
+   * - `variant`: Visual weight. Use one `primary` button per view.
+   * - `size`: Control size.
+   * - `disabled`: Disables both buttons.
+   * - `open`: Whether the menu is open. Setting it from code opens or closes it without moving focus or
+   * firing `ui-open`/`ui-close`.
+   * - `placement`: Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.
+   * - `items`: The items of the menu's first level, in order, grouped ones included. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-activate`: The user activated the main button (click, Enter or Space).
+   * - `ui-select`: The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.
+   * - `ui-open`: The user opened the menu from the menu button. Not fired when `open` is set from code.
+   * - `ui-close`: The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).
+   * - `label`: Rich label of the main button. Use the `label` attribute for plain text.
+   * - `prefix`: Content before the main button's label, usually an icon.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `focus(options?: FocusOptions) => void`: Focuses the main button.
+   * - `show() => void`: Opens the menu. Fires no event and does not move focus.
+   * - `hide() => void`: Closes the menu (and its submenus). Fires no event.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-split-button-radius`: Outer corner radius. Defaults to `--ui-radius-control`. (default: `undefined`)
+   * - `--ui-menu-panel-max-height`: Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-menu-min-width`: Minimum inline size of the menu. Defaults to `10rem`; the menu is never narrower than the split button. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The main native `<button>`.
+   * - `label`: Wrapper around the main button's label.
+   * - `prefix`: Wrapper around the prefix slot. Not rendered when the slot is empty.
+   * - `trigger`: The native `<button>` that opens the menu.
+   * - `icon`: The chevron in the menu button.
+   * - `panel`: The menu (role `menu`), a popover in the top layer.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `open`: The menu is open.
+   */
+  'ui-split-button': Partial<
+    UiSplitButtonProps & UiSplitButtonSolidJsProps & BaseProps<UiSplitButton> & BaseEvents
+  >;
 
   /**
    * Lays out its children in a column or a row with a token gap, optional wrapping and
@@ -8482,6 +9406,10 @@ export type CustomCssProperties = {
   '--ui-alert-radius'?: string | undefined;
   /** Space inside the alert. Defaults to `--ui-space-inset-md`. */
   '--ui-alert-padding'?: string | undefined;
+  /** Width of the side navigation. Defaults to `16rem`. */
+  '--ui-app-shell-nav-width'?: string | undefined;
+  /** Minimum block size of the shell. Defaults to `100dvh`. */
+  '--ui-app-shell-min-height'?: string | undefined;
   /** How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. */
   '--ui-avatar-group-overlap'?: string | undefined;
   /** The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. */
@@ -8502,6 +9430,8 @@ export type CustomCssProperties = {
   '--ui-badge-border-color'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-full`. */
   '--ui-badge-radius'?: string | undefined;
+  /** Outer corner radius of the group. Defaults to `--ui-radius-control`. */
+  '--ui-button-group-radius'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-control`. */
   '--ui-button-radius'?: string | undefined;
   /** Minimum block size. Defaults to the size's `--ui-control-height-*`. */
@@ -8606,6 +9536,10 @@ export type CustomCssProperties = {
   '--ui-file-upload-bg'?: string | undefined;
   /** Drop zone border colour. Defaults to `--ui-color-border-default`. */
   '--ui-file-upload-border-color'?: string | undefined;
+  /** Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here). */
+  '--ui-grid-min-column-width'?: string | undefined;
+  /** Space between rows and columns. Overrides `gap`. */
+  '--ui-grid-gap'?: string | undefined;
   /** Width and height. Defaults to the size's `--ui-control-height-*`. */
   '--ui-icon-button-size'?: string | undefined;
   /** Corner radius. Defaults to `--ui-radius-control`. */
@@ -8674,6 +9608,10 @@ export type CustomCssProperties = {
   '--ui-radio-size'?: string | undefined;
   /** Circle colour when checked. Defaults to `--ui-color-action-primary-bg`. */
   '--ui-radio-checked-bg'?: string | undefined;
+  /** Background of the track. Defaults to `--ui-color-surface-sunken`. */
+  '--ui-segmented-control-bg'?: string | undefined;
+  /** Corner radius of the track. Defaults to `--ui-radius-control`. */
+  '--ui-segmented-control-radius'?: string | undefined;
   /** Corner radius of the button. Defaults to `--ui-radius-control`. */
   '--ui-select-radius'?: string | undefined;
   /** Minimum block size of the button. Defaults to the size's `--ui-control-height-*`. */
@@ -8694,6 +9632,8 @@ export type CustomCssProperties = {
   '--ui-spinner-color'?: string | undefined;
   /** Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`. */
   '--ui-spinner-size'?: string | undefined;
+  /** Outer corner radius. Defaults to `--ui-radius-control`. */
+  '--ui-split-button-radius'?: string | undefined;
   /** Space between children. Overrides `gap`. */
   '--ui-stack-gap'?: string | undefined;
   /** Font of the value. Defaults to `--ui-font-heading-lg`. */

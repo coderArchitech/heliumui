@@ -6,11 +6,11 @@ import { HasSlotController } from '@heliumui/core/has-slot';
 import { LocalizeController, en } from '@heliumui/core/localize';
 import { RovingTabindexController } from '@heliumui/core/roving-tabindex';
 
-import { UiRadio } from './radio.js';
+import { RadioBase, UiRadio } from './radio.js';
 import styles from './radio-group.styles.js';
 
 // The class entry (`@heliumui/ui/radio-group/class`) exports both classes.
-export { UiRadio };
+export { RadioBase, UiRadio };
 
 /** Layout of the radios. The arrow keys work the same in both. */
 export type RadioGroupOrientation = 'vertical' | 'horizontal';
@@ -35,37 +35,18 @@ export const radioGroupKeyboard = [
 
 /** The radio a pointer or key event came from, if any. */
 const radioOf = (event: Event) =>
-  event.composedPath().find((node): node is UiRadio => node instanceof UiRadio);
+  event.composedPath().find((node): node is RadioBase => node instanceof RadioBase);
 
 /**
- * A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one
- * value under `name`. Arrow keys move between the options and check them.
- *
- * @tag ui-radio-group
- * @status experimental
- * @since 0.1.0
- * @size medium
- * @model value change
- * @reserve display: block
- * @slot - The `ui-radio` elements, directly or inside layout wrappers.
- * @slot label - Rich group label. Use the `label` attribute for plain text.
- * @slot hint - Help text under the label. Use the `hint` attribute for plain text.
- * @csspart label - The group label.
- * @csspart hint - The help text. Not rendered when there is none.
- * @csspart body - The box around the radios.
- * @csspart error - The validation message, a polite live region.
- * @cssprop --ui-radio-group-gap - Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row).
- * @cssstate user-invalid - The group is invalid (required and nothing checked) and the user has left it or tried to submit.
- * @event input - Fires when the user checks a radio. Not fired when `value` is set from code.
- * @event change - Fires when the user checks a radio. Not fired when `value` is set from code.
+ * Behaviour shared by `ui-radio-group` and `ui-segmented-control` (TDD §10, §12): a labelled
+ * `radiogroup` of `RadioBase` options (`ui-radio`, `ui-segment`) among its descendants, one tab
+ * stop with the APG radio-group keys (`RovingTabindexController`), the checked option's value
+ * submitted under `name`, and `required` validation. Subclasses add styles and `orientation`.
  */
-export class UiRadioGroup extends FormAssociated(UiElement) {
-  static override styles = [UiElement.baseStyles, styles];
-
+export abstract class RadioGroupBase extends FormAssociated(UiElement) {
   static override properties: PropertyDeclarations = {
     label: { reflect: true, useDefault: true },
     hint: { reflect: true, useDefault: true },
-    orientation: { reflect: true, useDefault: true },
   };
 
   /** Visible group label. Every group needs one, from this attribute or the `label` slot. */
@@ -73,9 +54,6 @@ export class UiRadioGroup extends FormAssociated(UiElement) {
 
   /** Help text under the label. The `hint` slot takes rich content. */
   hint = '';
-
-  /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
-  orientation: RadioGroupOrientation = 'vertical';
 
   /**
    * Hidden required radio, checked while the group has a value: its validity is the group's.
@@ -87,20 +65,20 @@ export class UiRadioGroup extends FormAssociated(UiElement) {
   readonly #slots = new HasSlotController(this, ['label', 'hint']);
   /** Created once the group is required, for its translated error. */
   #localize?: LocalizeController;
-  readonly #roving = new RovingTabindexController<UiRadio>(this, {
+  readonly #roving = new RovingTabindexController<RadioBase>(this, {
     items: () => this.radios,
     // The property, not the attribute: the group's own `disabled` reflects only on the radio's update.
     skip: (radio) => radio.disabled,
     onMove: (radio) => this.#select(radio),
   });
   /** Radios this group disabled, so it only re-enables its own changes. */
-  readonly #forced = new WeakSet<UiRadio>();
+  readonly #forced = new WeakSet<RadioBase>();
   /** The radio checked at the last sync. */
-  #checked: UiRadio | undefined;
+  #checked: RadioBase | undefined;
 
   /** The radios in the group, in tree order. */
-  get radios(): UiRadio[] {
-    return [...this.querySelectorAll('*')].filter((el): el is UiRadio => el instanceof UiRadio);
+  get radios(): RadioBase[] {
+    return [...this.querySelectorAll('*')].filter((el): el is RadioBase => el instanceof RadioBase);
   }
 
   override connectedCallback(): void {
@@ -127,7 +105,7 @@ export class UiRadioGroup extends FormAssociated(UiElement) {
   }
 
   /** The user picked `radio`: check it and fire `input` and `change` if the value changed. */
-  #select(radio: UiRadio) {
+  #select(radio: RadioBase) {
     if (this.readonly || this.isDisabled || radio.disabled || radio.value === this.value) return;
     this.setUserValue(radio.value);
     this.#sync();
@@ -168,7 +146,7 @@ export class UiRadioGroup extends FormAssociated(UiElement) {
    * stop, and applies the group's disabled state and error to every radio.
    */
   #sync() {
-    let checked: UiRadio | undefined;
+    let checked: RadioBase | undefined;
     const error = this.showError;
     for (const radio of this.radios) {
       radio.checked = !!this.value && radio.value === this.value && !checked;
@@ -268,4 +246,37 @@ export class UiRadioGroup extends FormAssociated(UiElement) {
       />
     `;
   }
+}
+
+/**
+ * A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one
+ * value under `name`. Arrow keys move between the options and check them.
+ *
+ * @tag ui-radio-group
+ * @status experimental
+ * @since 0.1.0
+ * @size medium
+ * @model value change
+ * @reserve display: block
+ * @slot - The `ui-radio` elements, directly or inside layout wrappers.
+ * @slot label - Rich group label. Use the `label` attribute for plain text.
+ * @slot hint - Help text under the label. Use the `hint` attribute for plain text.
+ * @csspart label - The group label.
+ * @csspart hint - The help text. Not rendered when there is none.
+ * @csspart body - The box around the radios.
+ * @csspart error - The validation message, a polite live region.
+ * @cssprop --ui-radio-group-gap - Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row).
+ * @cssstate user-invalid - The group is invalid (required and nothing checked) and the user has left it or tried to submit.
+ * @event input - Fires when the user checks a radio. Not fired when `value` is set from code.
+ * @event change - Fires when the user checks a radio. Not fired when `value` is set from code.
+ */
+export class UiRadioGroup extends RadioGroupBase {
+  static override styles = [UiElement.baseStyles, styles];
+
+  static override properties: PropertyDeclarations = {
+    orientation: { reflect: true, useDefault: true },
+  };
+
+  /** Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`). */
+  orientation: RadioGroupOrientation = 'vertical';
 }

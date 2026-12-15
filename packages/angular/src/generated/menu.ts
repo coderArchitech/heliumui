@@ -10,7 +10,7 @@ import type {
 import { proxyInputs } from '../proxy';
 import type { ProxyInputs } from '../proxy';
 
-const inputs = ['open', 'placement', 'label'];
+const inputs = ['label', 'open', 'placement'];
 
 /** A list of commands that opens from a trigger button: plain items, checkbox and radio items, groups and submenus, in the top layer next to the trigger. Activating an item fires `ui-select` and closes the menu. Put the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group` elements. An item with items in its `submenu` slot opens a submenu. Proxy for `<ui-menu>`: inputs set the element's properties. */
 @Directive({
@@ -51,7 +51,7 @@ export class UiMenuComponent {
 /** Inputs: each sets the element property of the same name. Boolean and number inputs also take attribute strings. */
 export interface UiMenuComponent extends ProxyInputs<
   UiMenuElement,
-  'placement' | 'label',
+  'label' | 'placement',
   'open',
   never
 > {}

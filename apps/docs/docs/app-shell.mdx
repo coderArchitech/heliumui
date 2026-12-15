@@ -1,0 +1,70 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/app-shell/app-shell.stories';
+
+<Meta of={Stories} />
+
+# App shell <StatusBadge tag="ui-app-shell" /> <SizeBadge tag="ui-app-shell" />
+
+The page frame of an application: header, side navigation, main content and footer, with a skip link.
+
+## Overview
+
+Use `ui-app-shell` once per page, around everything else. It renders the page landmarks and the skip link, so every screen gets them right.
+
+- Put the product name, search and account menu in the `header` slot, the navigation links (or a `ui-side-nav`) in the `nav` slot, the page content in the default slot, and legal links in the `footer` slot. Slot plain content: the shell already renders `<header>`, `<nav>`, `<main>` and `<footer>`.
+- Set `skip-label` ("Skip to main content") to render the skip link, and `nav-label` ("Main") to name the navigation and its button.
+- When the shell is narrower than 48rem, the navigation collapses behind a button in the header and shows above the main content when opened (`nav-open`). The button fires `ui-open` and `ui-close`. Close it from code (`navOpen = false`) after a navigation link is followed.
+- `--ui-app-shell-nav-width` sets the navigation width; `--ui-app-shell-min-height` the shell height (the viewport height by default).
+- Use `ui-grid` and `ui-stack` for the layout inside the main content.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Collapsed} />
+
+<Canvas of={Stories.NavigationOpen} />
+
+<Canvas of={Stories.HeaderOnly} />
+
+<Canvas of={Stories.SkipLink} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-app-shell" />
+
+Bind `navOpen` and listen to `ui-open`/`ui-close` to keep the narrow navigation in framework state: React `navOpen` with `onUiOpen` and `onUiClose` on `AppShell`, Vue `:nav-open` with `@ui-open` and `@ui-close`, Angular `[navOpen]` with `(uiOpen)` and `(uiClose)`.
+
+## API
+
+<ApiTables tag="ui-app-shell" />
+
+## Accessibility
+
+- **Landmarks:** banner (header), navigation named by `nav-label`, main, and contentinfo (footer). Empty regions are left out. Don't put landmark elements in the slots, or the page has them twice.
+- **Skip link:** the first tab stop, shown only while focused; it moves focus to the main content.
+- **Narrow layout:** the navigation button is a disclosure button with `aria-expanded`; Escape inside the shown navigation hides it and returns focus to the button.
+- **Keyboard:** <KeyboardTable tag="ui-app-shell" />
+- **Screen readers:** the landmarks list shows "banner", "Main navigation", "main" and "content information"; the button reads "Main, button, collapsed".
+
+## Do and don't
+
+- **Do** use one app shell per page and give the skip link a clear text.
+- **Do** mark the current page in the navigation with `aria-current="page"`.
+- **Don't** nest app shells or put `<main>` in the default slot.
+- **Don't** put actions the user needs on small screens only in the navigation; the header stays visible.
+
+## Related components
+
+- `ui-grid`: columns inside the main content.
+- `ui-stack`: rows and columns of content.
+- `ui-menu`: an account menu in the header.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-app-shell`; header, navigation, main and footer landmarks, skip link, collapsed navigation below 48rem of its own width with `ui-open`/`ui-close`, Escape, RTL.

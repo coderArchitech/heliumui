@@ -1,0 +1,72 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/split-button/split-button.stories';
+
+<Meta of={Stories} />
+
+# Split button <StatusBadge tag="ui-split-button" /> <SizeBadge tag="ui-split-button" />
+
+A main action button joined to a menu button that opens a list of related actions.
+
+## Overview
+
+Use `ui-split-button` when one action is the usual choice and a few close alternatives should stay one click away: "Save" with "Save as draft", "Export" with formats.
+
+- `import '@heliumui/ui/split-button'` defines `ui-split-button` and the menu items (`ui-menu-item`, `ui-menu-group`).
+- Set the main button's text with `label` (or the `label` slot) and name the menu button with `menu-label`, for example "More save options". Put `ui-menu-item` elements in the default slot, as in `ui-menu`; groups, checkable items and submenus work the same.
+- The main button fires `ui-activate`; picking an item fires `ui-select` with the item's `value`. Opening and closing fire `ui-open` and `ui-close`.
+- `variant` (`secondary`, `primary`, `danger`) and `size` match `ui-button`. `disabled` disables both buttons.
+- Use `ui-menu` with a `ui-button` trigger when there is no main action, and `ui-button-group` for equal actions.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Variants} />
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.WithIcon} />
+
+<Canvas of={Stories.Open} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-split-button" />
+
+Listen to `ui-activate` for the main action and `ui-select` for the menu: React `onUiActivate` and `onUiSelect` on `SplitButton`, Vue `@ui-activate` and `@ui-select`, Angular `(uiActivate)` and `(uiSelect)`.
+
+## API
+
+<ApiTables tag="ui-split-button" />
+
+## Accessibility
+
+- **Roles:** two native buttons in the shadow root. The menu button has `aria-haspopup="menu"` and `aria-expanded`; the menu is a `role="menu"` popover with the slotted items, as in `ui-menu`.
+- **Labelling:** the main button is named by its label. The menu button and the menu are named by `menu-label`, or by the main label when it is not set ("Save, button", then "Save, menu button, collapsed"); prefer a distinct `menu-label`. The chevron is decorative. A missing label logs a development warning.
+- **Focus:** two tab stops. Opening the menu moves focus to an item; closing it returns focus to the menu button.
+- **Keyboard:** <KeyboardTable tag="ui-split-button" />
+- **Screen readers:** "Save, button", then "More save options, menu button, collapsed"; in the menu, "Save as draft, menu item, 1 of 3".
+
+## Do and don't
+
+- **Do** make the main action the one people pick most; put alternatives of the same action in the menu.
+- **Do** give the menu button a `menu-label` that says what the menu holds.
+- **Don't** put unrelated or destructive actions in the menu of a harmless main action.
+- **Don't** use a split button when no action is the obvious default; use `ui-menu` instead.
+
+## Related components
+
+- `ui-menu`: a menu from any trigger.
+- `ui-button`: a single action.
+- `ui-button-group`: attached equal actions.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-split-button`; main action with `ui-activate`, menu items with groups, checkable items and submenus, `menu-label`, variants, sizes, `prefix` icon, disabled, RTL.

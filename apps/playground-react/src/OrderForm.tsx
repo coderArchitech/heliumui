@@ -1,7 +1,15 @@
 'use client';
 import { useState, version } from 'react';
 import type { FormEvent } from 'react';
-import { Button, Combobox, FileUpload, MultiSelect, NumberInput } from '@heliumui/react';
+import {
+  Button,
+  Combobox,
+  FileUpload,
+  MultiSelect,
+  NumberInput,
+  Segment,
+  SegmentedControl,
+} from '@heliumui/react';
 
 /** Fixed options, at module scope so the reference is stable across renders. */
 const countries = [
@@ -29,7 +37,8 @@ const show = (n: number) => (Number.isNaN(n) ? '' : String(n));
  * Scenario `/scenarios/order-form` (e2e/README.md): a controlled `Combobox` (value set on
  * every render, state from `onInput`), a controlled `NumberInput` (`valueAsNumber`), a
  * controlled `FileUpload` (`files` + `onChange`), a controlled `MultiSelect` (the `values`
- * array + `onChange`), a native submit whose FormData is shown as a query
+ * array + `onChange`), a controlled `SegmentedControl` (`value` + `onChange`), a native
+ * submit whose FormData is shown as a query
  * string, and a native reset that the form's `onReset` mirrors into the state. Shared by the
  * Vite (React 18 and 19) and Next.js builds.
  */
@@ -38,6 +47,7 @@ export function OrderForm() {
   const [quantity, setQuantity] = useState(NaN);
   const [files, setFiles] = useState<File[]>([]);
   const [tags, setTags] = useState<string[]>([]);
+  const [delivery, setDelivery] = useState('');
   const [events, setEvents] = useState<string[]>([]);
   const [result, setResult] = useState('');
   const log = (event: string) => setEvents((list) => [...list, event]);
@@ -61,6 +71,7 @@ export function OrderForm() {
           setQuantity(NaN);
           setFiles([]);
           setTags([]);
+          setDelivery('');
           setResult('');
         }}
       >
@@ -112,6 +123,20 @@ export function OrderForm() {
             log('change:tags');
           }}
         />
+        <SegmentedControl
+          label="Delivery"
+          name="delivery"
+          value={delivery}
+          onInput={() => log('input:delivery')}
+          onChange={(e) => {
+            setDelivery(e.currentTarget.value);
+            log('change:delivery');
+          }}
+        >
+          <Segment label="Standard" value="standard" />
+          <Segment label="Express" value="express" />
+          <Segment label="Pickup" value="pickup" />
+        </SegmentedControl>
         <div className="actions">
           <Button type="submit" variant="primary">
             Submit
@@ -124,6 +149,7 @@ export function OrderForm() {
               setQuantity(5);
               setFiles([new File(['%PDF-1.7'], 'order.pdf', { type: 'application/pdf' })]);
               setTags(['gift', 'fragile']);
+              setDelivery('express');
             }}
           >
             Fill from code
@@ -146,6 +172,10 @@ export function OrderForm() {
         <dt>Tags (bound)</dt>
         <dd>
           <output data-testid="tags-value">{tags.join(',')}</output>
+        </dd>
+        <dt>Delivery (bound)</dt>
+        <dd>
+          <output data-testid="delivery-value">{delivery}</output>
         </dd>
         <dt>Events</dt>
         <dd>

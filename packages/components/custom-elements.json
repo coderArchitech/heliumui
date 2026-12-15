@@ -392,6 +392,301 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/app-shell/app-shell.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "appShellKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'Move through the skip link (first, shown while focused), the navigation button, then the header, navigation and main content', }, { keys: ['Enter'], action: 'On the skip link: move focus to the main region' }, { keys: ['Enter', ' '], action: 'On the navigation button (narrow layout): show or hide the navigation', }, { keys: ['Escape'], action: 'In the shown navigation (narrow layout): hide it and return focus to the navigation button', }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support. Below the collapse width (48rem of the shell's own width) the navigation\nis a disclosure behind a button in the header."
+        },
+        {
+          "kind": "class",
+          "description": "The page frame of an application: a header, a side navigation, the main content and a\nfooter, each in its landmark (`banner`, `navigation`, `main`, `contentinfo`), with a skip\nlink to the main content. When the shell is narrower than 48rem, the navigation collapses\nbehind a button in the header and shows above the main content when opened.\n\nPut plain content in the slots, not `<header>`, `<nav>`, `<main>` or `<footer>`\nelements: the shell already renders the landmarks.",
+          "name": "UiAppShell",
+          "cssProperties": [
+            {
+              "description": "Width of the side navigation. Defaults to `16rem`.",
+              "name": "--ui-app-shell-nav-width"
+            },
+            {
+              "description": "Minimum block size of the shell. Defaults to `100dvh`.",
+              "name": "--ui-app-shell-min-height"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<header>`.",
+              "name": "header"
+            },
+            {
+              "description": "The `<nav>`.",
+              "name": "nav"
+            },
+            {
+              "description": "The `<main>`.",
+              "name": "body"
+            },
+            {
+              "description": "The `<footer>`.",
+              "name": "footer"
+            },
+            {
+              "description": "The button that shows and hides the navigation in the narrow layout.",
+              "name": "control"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The main content, in the `main` landmark.",
+              "name": ""
+            },
+            {
+              "description": "Header content, in the `banner` landmark: product name, search, account menu.",
+              "name": "header"
+            },
+            {
+              "description": "Side navigation content, in a `navigation` landmark named by `nav-label`.",
+              "name": "nav"
+            },
+            {
+              "description": "Footer content, in the `contentinfo` landmark. Not rendered when empty.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "navLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark and of the button that shows it, for example\n\"Main\". Needed when the `nav` slot has content.",
+              "attribute": "nav-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "skipLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Text of the skip link, for example \"Skip to main content\". The skip link is rendered only\nwhen this is set.",
+              "attribute": "skip-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "navOpen",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the navigation is shown in the narrow layout. It is always shown in the wide layout.",
+              "attribute": "nav-open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['header', 'nav', 'footer'])"
+            },
+            {
+              "kind": "field",
+              "name": "#warned",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The missing `nav-label` warning was logged."
+            },
+            {
+              "kind": "method",
+              "name": "#part",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#setOpen",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "open",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Shows or hides the navigation as a user action: a cancelable `ui-open`/`ui-close`."
+            },
+            {
+              "kind": "field",
+              "name": "#onSkip",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onToggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code.",
+              "name": "ui-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "nav-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark and of the button that shows it, for example\n\"Main\". Needed when the `nav` slot has content.",
+              "fieldName": "navLabel"
+            },
+            {
+              "name": "skip-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Text of the skip link, for example \"Skip to main content\". The skip link is rendered only\nwhen this is set.",
+              "fieldName": "skipLabel"
+            },
+            {
+              "name": "nav-open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the navigation is shown in the narrow layout. It is always shown in the wide layout.",
+              "fieldName": "navOpen"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The navigation is shown in the narrow layout.",
+              "name": "nav-open"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-app-shell",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block",
+          "keyboardMap": {
+            "name": "appShellKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "Move through the skip link (first, shown while focused), the navigation button, then the header, navigation and main content"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "On the skip link: move focus to the main region"
+              },
+              {
+                "keys": ["Enter", " "],
+                "action": "On the navigation button (narrow layout): show or hide the navigation"
+              },
+              {
+                "keys": ["Escape"],
+                "action": "In the shown navigation (narrow layout): hide it and return focus to the navigation button"
+              }
+            ],
+            "module": "src/app-shell/app-shell.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "appShellKeyboard",
+          "declaration": {
+            "name": "appShellKeyboard",
+            "module": "src/app-shell/app-shell.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiAppShell",
+          "declaration": {
+            "name": "UiAppShell",
+            "module": "src/app-shell/app-shell.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/app-shell/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/app-shell/app-shell.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-app-shell",
+          "declaration": {
+            "name": "UiAppShell",
+            "module": "src/app-shell/app-shell.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/avatar-group/avatar-group.ts",
       "declarations": [
         {
@@ -475,7 +770,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@248: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@248: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@248: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@252: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@252: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@252: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             }
           ],
@@ -1015,6 +1310,231 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/button-group/button-group.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "buttonGroupKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'With roving: move focus into the group (to the last focused button), then out', }, { keys: ['ArrowRight'], action: 'With roving, horizontal: focus the next button (previous in RTL); wraps', }, { keys: ['ArrowLeft'], action: 'With roving, horizontal: focus the previous button (next in RTL); wraps', }, { keys: ['ArrowDown'], action: 'With roving, vertical: focus the next button; wraps' }, { keys: ['ArrowUp'], action: 'With roving, vertical: focus the previous button; wraps' }, { keys: ['Home'], action: 'With roving: focus the first button' }, { keys: ['End'], action: 'With roving: focus the last button' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support with `roving` (APG toolbar pattern): one tab stop, arrows move focus between\nthe buttons. ArrowLeft and ArrowRight swap in right-to-left text. Disabled buttons are\nskipped. Without `roving`, every button is its own tab stop and no keys are added."
+        },
+        {
+          "kind": "class",
+          "description": "Attaches related buttons into one visual unit, with an optional single tab stop and arrow-key\nfocus (`roving`). The buttons are the app's own `ui-button`, `ui-icon-button` or native\nbuttons; the group fires no events.",
+          "name": "UiButtonGroup",
+          "cssProperties": [
+            {
+              "description": "Outer corner radius of the group. Defaults to `--ui-radius-control`.",
+              "name": "--ui-button-group-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The box around the buttons (role `group`, or `toolbar` with `roving`).",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the group, for example \"Text formatting\". Not shown.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "ButtonGroupOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Attach the buttons in a row (`horizontal`) or a column (`vertical`).",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "roving",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).\nThe group then has the `toolbar` role.",
+              "attribute": "roving",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "RovingTabindexOptions"
+              },
+              "readonly": true,
+              "default": "{ items: () => this.buttons }"
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "type": {
+                "text": "RovingTabindexController | undefined"
+              },
+              "description": "Created when `roving` is first set.",
+              "parsedType": {
+                "text": "{ #private: any, active?: HTMLElement, setActive: {  }, sync: {  }, handleKeydown: {  }, hostConnected: {  }, hostUpdated: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "buttons",
+              "type": {
+                "text": "HTMLElement[]"
+              },
+              "description": "The buttons: the group's element children, hidden ones left out.",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the group, for example \"Text formatting\". Not shown.",
+              "fieldName": "label"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "ButtonGroupOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Attach the buttons in a row (`horizontal`) or a column (`vertical`).",
+              "fieldName": "orientation",
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "name": "roving",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the group one tab stop, with the arrow keys moving between the buttons (APG toolbar).\nThe group then has the `toolbar` role.",
+              "fieldName": "roving"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-button-group",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: inline-flex",
+          "keyboardMap": {
+            "name": "buttonGroupKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "With roving: move focus into the group (to the last focused button), then out"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "With roving, horizontal: focus the next button (previous in RTL); wraps"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "With roving, horizontal: focus the previous button (next in RTL); wraps"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "With roving, vertical: focus the next button; wraps"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "With roving, vertical: focus the previous button; wraps"
+              },
+              {
+                "keys": ["Home"],
+                "action": "With roving: focus the first button"
+              },
+              {
+                "keys": ["End"],
+                "action": "With roving: focus the last button"
+              }
+            ],
+            "module": "src/button-group/button-group.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "buttonGroupKeyboard",
+          "declaration": {
+            "name": "buttonGroupKeyboard",
+            "module": "src/button-group/button-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiButtonGroup",
+          "declaration": {
+            "name": "UiButtonGroup",
+            "module": "src/button-group/button-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/button-group/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/button-group/button-group.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-button-group",
+          "declaration": {
+            "name": "UiButtonGroup",
+            "module": "src/button-group/button-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/button/button.ts",
       "declarations": [
         {
@@ -1490,7 +2010,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@955: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1017: string } } & HTMLElement"
               }
             },
             {
@@ -2350,7 +2870,7 @@
               "attribute": "orientation",
               "reflects": true,
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             },
             {
@@ -2737,7 +3257,7 @@
               "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
               "fieldName": "orientation",
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             },
             {
@@ -3790,7 +4310,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
               }
             },
             {
@@ -5162,7 +5682,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -6394,7 +6914,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@402: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -6647,7 +7167,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
               }
             },
             {
@@ -6742,7 +7262,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@248: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@248: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@248: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@252: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@252: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@252: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -11522,7 +12042,7 @@
               "attribute": "orientation",
               "reflects": true,
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             }
           ],
@@ -11536,7 +12056,7 @@
               "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
               "fieldName": "orientation",
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             }
           ],
@@ -12296,7 +12816,7 @@
               "attribute": "orientation",
               "reflects": true,
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             },
             {
@@ -12328,7 +12848,7 @@
               "description": "Direction of the line. A vertical divider stretches to the height of its row.",
               "fieldName": "orientation",
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             },
             {
@@ -13624,6 +14144,154 @@
           "declaration": {
             "name": "UiFileUpload",
             "module": "src/file-upload/file-upload.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/grid/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/grid/grid.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-grid",
+          "declaration": {
+            "name": "UiGrid",
+            "module": "src/grid/grid.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/grid/grid.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays out its children in responsive columns with a token gap. Columns are at least\n`--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own\nwidth shrinks, without media queries. `columns` sets the most columns there may be. It is a\nCSS grid container with no semantics of its own.\n\nA child spans several columns with `grid-column: span 2` in its own style.",
+          "name": "UiGrid",
+          "cssProperties": [
+            {
+              "description": "Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here).",
+              "name": "--ui-grid-min-column-width"
+            },
+            {
+              "description": "Space between rows and columns. Overrides `gap`.",
+              "name": "--ui-grid-gap"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The children to lay out. Each one is a grid item.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "columns",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than\n`--ui-grid-min-column-width`. Unset: as many as fit.",
+              "attribute": "columns",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "gap",
+              "privacy": "public",
+              "type": {
+                "text": "GridGap"
+              },
+              "default": "'md'",
+              "description": "Space between rows and columns.",
+              "attribute": "gap",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg' | 'none'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "GridAlign"
+              },
+              "default": "'stretch'",
+              "description": "Block-axis alignment of the children in their row.",
+              "attribute": "align",
+              "reflects": true,
+              "parsedType": {
+                "text": "'start' | 'end' | 'center' | 'stretch'"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "columns",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than\n`--ui-grid-min-column-width`. Unset: as many as fit.",
+              "fieldName": "columns"
+            },
+            {
+              "name": "gap",
+              "type": {
+                "text": "GridGap"
+              },
+              "default": "'md'",
+              "description": "Space between rows and columns.",
+              "fieldName": "gap",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg' | 'none'"
+              }
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "GridAlign"
+              },
+              "default": "'stretch'",
+              "description": "Block-axis alignment of the children in their row.",
+              "fieldName": "align",
+              "parsedType": {
+                "text": "'start' | 'end' | 'center' | 'stretch'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-grid",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: grid"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiGrid",
+          "declaration": {
+            "name": "UiGrid",
+            "module": "src/grid/grid.ts"
           }
         }
       ]
@@ -15582,34 +16250,8 @@
         },
         {
           "kind": "class",
-          "description": "A list of commands that opens from a trigger button: plain items, checkbox and radio items,\ngroups and submenus, in the top layer next to the trigger. Activating an item fires\n`ui-select` and closes the menu.\n\nPut the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the\ndefault slot, directly or inside `ui-menu-group` elements. An item with items in its\n`submenu` slot opens a submenu.",
-          "name": "UiMenu",
-          "cssProperties": [
-            {
-              "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.",
-              "name": "--ui-menu-panel-max-height"
-            },
-            {
-              "description": "Minimum inline size of the menu. Defaults to `10rem`.",
-              "name": "--ui-menu-min-width"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The menu (role `menu`), a popover in the top layer.",
-              "name": "panel"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).",
-              "name": ""
-            },
-            {
-              "description": "The button that opens and closes the menu.",
-              "name": "trigger"
-            }
-          ],
+          "description": "Behaviour shared by `ui-menu` and `ui-split-button` (TDD §11, APG menu button): the\n`role=\"menu\"` popover of slotted `ui-menu-item` elements with groups, checkable items and\nsubmenus, roving focus and typeahead per level, `ui-select`, and opening from a trigger.\nSubclasses render the trigger inside a `.anchor` wrapper and the panel with `renderPanel()`,\nand say which element is the trigger (`trigger`). Not an element of its own.",
+          "name": "MenuBase",
           "members": [
             {
               "kind": "field",
@@ -15637,18 +16279,6 @@
               "parsedType": {
                 "text": "'block-end' | 'block-start'"
               }
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Accessible name of the menu. Defaults to the trigger's text.",
-              "attribute": "label",
-              "reflects": true
             },
             {
               "kind": "field",
@@ -15693,20 +16323,13 @@
             },
             {
               "kind": "field",
-              "name": "#trigger",
-              "privacy": "private",
+              "name": "trigger",
               "type": {
                 "text": "HTMLElement | undefined"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#target",
-              "privacy": "private",
-              "type": {
-                "text": "Element | undefined"
               },
-              "description": "Where the trigger's ARIA state goes (see `ariaTarget`)."
+              "privacy": "protected",
+              "description": "The element that opens and closes the menu: activating it toggles the menu, and focus returns to it.",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -15917,6 +16540,181 @@
               "privacy": "private"
             },
             {
+              "kind": "method",
+              "name": "renderPanel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The `role=\"menu\"` panel with the default slot, named `name`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "fieldName": "open"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "fieldName": "placement",
+              "parsedType": {
+                "text": "'block-end' | 'block-start'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "keyboardMap": {
+            "name": "menuKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " ", "ArrowDown"],
+                "action": "On the trigger: open the menu and focus the first item"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "On the trigger: open the menu and focus the last item"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Focus the next item (wraps to the first)"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Focus the previous item (wraps to the last)"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Focus the first item"
+              },
+              {
+                "keys": ["End"],
+                "action": "Focus the last item"
+              },
+              {
+                "keys": ["a"],
+                "action": "Type characters to focus the next item whose text starts with them"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "Activate the focused item, close the menu and return focus to the trigger; on an item with a submenu, open it"
+              },
+              {
+                "keys": [" "],
+                "action": "Activate the focused item; a checkbox or radio item toggles and the menu stays open"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "On an item with a submenu: open it and focus its first item (ArrowLeft in RTL)"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "In a submenu: close it and return focus to its item (ArrowRight in RTL)"
+              },
+              {
+                "keys": ["Escape"],
+                "action": "Close the submenu and return focus to its item; in the menu, close it and return focus to the trigger"
+              },
+              {
+                "keys": ["Tab"],
+                "action": "Close the menu and move focus on from the trigger"
+              }
+            ],
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "class",
+          "description": "A list of commands that opens from a trigger button: plain items, checkbox and radio items,\ngroups and submenus, in the top layer next to the trigger. Activating an item fires\n`ui-select` and closes the menu.\n\nPut the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the\ndefault slot, directly or inside `ui-menu-group` elements. An item with items in its\n`submenu` slot opens a submenu.",
+          "name": "UiMenu",
+          "cssProperties": [
+            {
+              "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.",
+              "name": "--ui-menu-panel-max-height"
+            },
+            {
+              "description": "Minimum inline size of the menu. Defaults to `10rem`.",
+              "name": "--ui-menu-min-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The menu (role `menu`), a popover in the top layer.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).",
+              "name": ""
+            },
+            {
+              "description": "The button that opens and closes the menu.",
+              "name": "trigger"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the menu. Defaults to the trigger's text.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#trigger",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#target",
+              "privacy": "private",
+              "type": {
+                "text": "Element | undefined"
+              },
+              "description": "Where the trigger's ARIA state goes (see `ariaTarget`)."
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "description": "The element that opens and closes the menu: activating it toggles the menu, and focus returns to it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#onTriggerSlotChange",
               "privacy": "private"
@@ -15926,6 +16724,392 @@
               "name": "#syncTrigger",
               "privacy": "private",
               "description": "`aria-expanded` and `aria-haspopup` on the trigger (light DOM, so no ID reference)."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "attribute": "open",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "attribute": "placement",
+              "reflects": true,
+              "parsedType": {
+                "text": "'block-end' | 'block-start'"
+              },
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "OverlayOptions"
+              },
+              "readonly": true,
+              "default": "{ panel: () => this.#panel, anchor: () => this.renderRoot.querySelector('.anchor'), internals: this.#internals, }",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#overlay",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new OverlayController(this, this.#options)",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#levels",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakMap<HTMLElement, Level>()",
+              "description": "Roving focus and typeahead per level, created when a level is first used.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#wasOpen",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The menu was open when the pointer went down on the trigger (light dismiss closes it first).",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "UiMenuItem[]"
+              },
+              "description": "The items of the menu's first level, in order, grouped ones included.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#panel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              },
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the menu. Fires no event and does not move focus.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the menu (and its submenus). Fires no event.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#itemsOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UiMenuItem[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "The items of one level: the menu's default slot, or an item's `submenu` slot.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#ownerOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                }
+              ],
+              "description": "The level an item belongs to: the item whose submenu it is in, or the menu.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#level",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Level"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#focus",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Focuses the first or last enabled item of a level.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#openMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Opens the menu (a user action) and focuses its first or last item.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#openSubmenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                },
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Opens an item's submenu, closing the other submenus of its level, and optionally focuses into it.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                },
+                {
+                  "name": "keepOpen",
+                  "default": "false"
+                }
+              ],
+              "description": "The user activated `item`. Opens its submenu, or toggles a checkable item and fires a\ncancelable `ui-select`; unless cancelled (or `keepOpen`), the menu closes.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#fromTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerOver",
+              "privacy": "private",
+              "description": "Hovering an item with a mouse focuses it and opens its submenu (closing its siblings').",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderPanel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The `role=\"menu\"` panel with the default slot, named `name`.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
             }
           ],
           "events": [
@@ -15953,13 +17137,26 @@
           ],
           "attributes": [
             {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the menu. Defaults to the trigger's text.",
+              "fieldName": "label"
+            },
+            {
               "name": "open",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
               "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
-              "fieldName": "open"
+              "fieldName": "open",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
             },
             {
               "name": "placement",
@@ -15971,16 +17168,11 @@
               "fieldName": "placement",
               "parsedType": {
                 "text": "'block-end' | 'block-start'"
-              }
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
               },
-              "default": "''",
-              "description": "Accessible name of the menu. Defaults to the trigger's text.",
-              "fieldName": "label"
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
             }
           ],
           "cssStates": [
@@ -15990,8 +17182,8 @@
             }
           ],
           "superclass": {
-            "name": "UiElement",
-            "package": "@heliumui/core"
+            "name": "MenuBase",
+            "module": "src/menu/menu.ts"
           },
           "tagName": "ui-menu",
           "customElement": true,
@@ -16097,6 +17289,14 @@
           "name": "menuKeyboard",
           "declaration": {
             "name": "menuKeyboard",
+            "module": "src/menu/menu.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MenuBase",
+          "declaration": {
+            "name": "MenuBase",
             "module": "src/menu/menu.ts"
           }
         },
@@ -16827,7 +18027,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -19501,46 +20701,8 @@
         },
         {
           "kind": "class",
-          "description": "A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one\nvalue under `name`. Arrow keys move between the options and check them.",
-          "name": "UiRadioGroup",
-          "cssProperties": [
-            {
-              "description": "Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row).",
-              "name": "--ui-radio-group-gap"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The group label.",
-              "name": "label"
-            },
-            {
-              "description": "The help text. Not rendered when there is none.",
-              "name": "hint"
-            },
-            {
-              "description": "The box around the radios.",
-              "name": "body"
-            },
-            {
-              "description": "The validation message, a polite live region.",
-              "name": "error"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The `ui-radio` elements, directly or inside layout wrappers.",
-              "name": ""
-            },
-            {
-              "description": "Rich group label. Use the `label` attribute for plain text.",
-              "name": "label"
-            },
-            {
-              "description": "Help text under the label. Use the `hint` attribute for plain text.",
-              "name": "hint"
-            }
-          ],
+          "description": "Behaviour shared by `ui-radio-group` and `ui-segmented-control` (TDD §10, §12): a labelled\n`radiogroup` of `RadioBase` options (`ui-radio`, `ui-segment`) among its descendants, one tab\nstop with the APG radio-group keys (`RovingTabindexController`), the checked option's value\nsubmitted under `name`, and `required` validation. Subclasses add styles and `orientation`.",
+          "name": "RadioGroupBase",
           "members": [
             {
               "kind": "field",
@@ -19565,21 +20727,6 @@
               "description": "Help text under the label. The `hint` slot takes rich content.",
               "attribute": "hint",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "orientation",
-              "privacy": "public",
-              "type": {
-                "text": "RadioGroupOrientation"
-              },
-              "default": "'vertical'",
-              "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
-              "attribute": "orientation",
-              "reflects": true,
-              "parsedType": {
-                "text": "'vertical' | 'horizontal'"
-              }
             },
             {
               "kind": "field",
@@ -19618,14 +20765,14 @@
               "name": "#roving",
               "privacy": "private",
               "readonly": true,
-              "default": "new RovingTabindexController<UiRadio>(this, { items: () => this.radios, // The property, not the attribute: the group's own `disabled` reflects only on the radio's update. skip: (radio) => radio.disabled, onMove: (radio) => this.#select(radio), })"
+              "default": "new RovingTabindexController<RadioBase>(this, { items: () => this.radios, // The property, not the attribute: the group's own `disabled` reflects only on the radio's update. skip: (radio) => radio.disabled, onMove: (radio) => this.#select(radio), })"
             },
             {
               "kind": "field",
               "name": "#forced",
               "privacy": "private",
               "readonly": true,
-              "default": "new WeakSet<UiRadio>()",
+              "default": "new WeakSet<RadioBase>()",
               "description": "Radios this group disabled, so it only re-enables its own changes."
             },
             {
@@ -19633,7 +20780,7 @@
               "name": "#checked",
               "privacy": "private",
               "type": {
-                "text": "UiRadio | undefined"
+                "text": "RadioBase | undefined"
               },
               "description": "The radio checked at the last sync."
             },
@@ -19641,7 +20788,7 @@
               "kind": "field",
               "name": "radios",
               "type": {
-                "text": "UiRadio[]"
+                "text": "RadioBase[]"
               },
               "description": "The radios in the group, in tree order.",
               "readonly": true
@@ -19673,7 +20820,7 @@
                 {
                   "name": "radio",
                   "type": {
-                    "text": "UiRadio"
+                    "text": "RadioBase"
                   }
                 }
               ],
@@ -19902,15 +21049,13 @@
               "name": "input",
               "type": {
                 "text": "Event"
-              },
-              "description": "Fires when the user checks a radio. Not fired when `value` is set from code."
+              }
             },
             {
               "name": "change",
               "type": {
                 "text": "Event"
-              },
-              "description": "Fires when the user checks a radio. Not fired when `value` is set from code."
+              }
             }
           ],
           "attributes": [
@@ -19933,6 +21078,620 @@
               "fieldName": "hint"
             },
             {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "fieldName": "name",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "fieldName": "defaultValue",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "fieldName": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "fieldName": "required",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "fieldName": "readonly",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "mixins": [
+            {
+              "name": "FormAssociated",
+              "package": "@heliumui/core/form-associated"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "keyboardMap": {
+            "name": "radioGroupKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "Move focus into the group (to the checked radio, else the first), then out"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Check the next radio; wraps from the last to the first"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "Check the next radio (previous in RTL); wraps"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Check the previous radio; wraps from the first to the last"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "Check the previous radio (next in RTL); wraps"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Check the first radio"
+              },
+              {
+                "keys": ["End"],
+                "action": "Check the last radio"
+              },
+              {
+                "keys": [" "],
+                "action": "Check the focused radio"
+              }
+            ],
+            "module": "src/radio-group/radio-group.ts"
+          }
+        },
+        {
+          "kind": "class",
+          "description": "A labelled set of `ui-radio` options of which the user picks exactly one, submitted as one\nvalue under `name`. Arrow keys move between the options and check them.",
+          "name": "UiRadioGroup",
+          "cssProperties": [
+            {
+              "description": "Space between the radios. Defaults to `--ui-space-2` (`--ui-space-4` in a row).",
+              "name": "--ui-radio-group-gap"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The group label.",
+              "name": "label"
+            },
+            {
+              "description": "The help text. Not rendered when there is none.",
+              "name": "hint"
+            },
+            {
+              "description": "The box around the radios.",
+              "name": "body"
+            },
+            {
+              "description": "The validation message, a polite live region.",
+              "name": "error"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-radio` elements, directly or inside layout wrappers.",
+              "name": ""
+            },
+            {
+              "description": "Rich group label. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Help text under the label. Use the `hint` attribute for plain text.",
+              "name": "hint"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "RadioGroupOrientation"
+              },
+              "default": "'vertical'",
+              "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "attribute": "hint",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationTarget",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "protected",
+              "default": "null",
+              "description": "Hidden required radio, checked while the group has a value: its validity is the group's.\nNamed, because browsers validate `required` only for radios in a named group (here the\nshadow root's, never submitted).",
+              "parsedType": {
+                "text": "null | HTMLInputElement"
+              },
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'hint'])",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "description": "Created once the group is required, for its translated error.",
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RovingTabindexController<RadioBase>(this, { items: () => this.radios, // The property, not the attribute: the group's own `disabled` reflects only on the radio's update. skip: (radio) => radio.disabled, onMove: (radio) => this.#select(radio), })",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#forced",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakSet<RadioBase>()",
+              "description": "Radios this group disabled, so it only re-enables its own changes.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#checked",
+              "privacy": "private",
+              "type": {
+                "text": "RadioBase | undefined"
+              },
+              "description": "The radio checked at the last sync.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "radios",
+              "type": {
+                "text": "RadioBase[]"
+              },
+              "description": "The radios in the group, in tree order.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the checked radio if it is enabled, else the first enabled one.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "radio",
+                  "type": {
+                    "text": "RadioBase"
+                  }
+                }
+              ],
+              "description": "The user picked `radio`: check it and fire `input` and `change` if the value changed.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "description": "Checks the radio whose `value` is the group's and unchecks the others, makes it the tab\nstop, and applies the group's disabled state and error to every radio.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "FormValue"
+                }
+              },
+              "description": "The checked radio's value; nothing is submitted while no radio is checked.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's message for the hidden radio (\"Please select one of these options.\") does not\nfit a labelled group, so a missing value reads `selectOne` from the translations instead (\"Select an option.\").",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "updateValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated `<form>`, or `null`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "The validity state.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the control takes part in constraint validation.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Returns `true` when valid; fires `invalid` otherwise.",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Like `checkValidity()`, and shows the error inline (no native bubble).",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Sets a custom validation error. An empty string clears it.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the user checks a radio. Not fired when `value` is set from code.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the user checks a radio. Not fired when `value` is set from code.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
               "name": "orientation",
               "type": {
                 "text": "RadioGroupOrientation"
@@ -19941,7 +21700,33 @@
               "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
               "fieldName": "orientation",
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "fieldName": "hint",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
               }
             },
             {
@@ -20016,15 +21801,9 @@
               "name": "user-invalid"
             }
           ],
-          "mixins": [
-            {
-              "name": "FormAssociated",
-              "package": "@heliumui/core/form-associated"
-            }
-          ],
           "superclass": {
-            "name": "UiElement",
-            "package": "@heliumui/core"
+            "name": "RadioGroupBase",
+            "module": "src/radio-group/radio-group.ts"
           },
           "tagName": "ui-radio-group",
           "customElement": true,
@@ -20079,6 +21858,14 @@
       "exports": [
         {
           "kind": "js",
+          "name": "RadioBase",
+          "declaration": {
+            "name": "RadioBase",
+            "module": "src/radio-group/radio-group.ts"
+          }
+        },
+        {
+          "kind": "js",
           "name": "UiRadio",
           "declaration": {
             "name": "UiRadio",
@@ -20090,6 +21877,14 @@
           "name": "radioGroupKeyboard",
           "declaration": {
             "name": "radioGroupKeyboard",
+            "module": "src/radio-group/radio-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "RadioGroupBase",
+          "declaration": {
+            "name": "RadioGroupBase",
             "module": "src/radio-group/radio-group.ts"
           }
         },
@@ -20109,38 +21904,8 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys\nand submits its `value`; the radio fires no events and is not a form control of its own.",
-          "name": "UiRadio",
-          "cssProperties": [
-            {
-              "description": "Size of the circle. Defaults to `--ui-icon-size-md`.",
-              "name": "--ui-radio-size"
-            },
-            {
-              "description": "Circle colour when checked. Defaults to `--ui-color-action-primary-bg`.",
-              "name": "--ui-radio-checked-bg"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The circle.",
-              "name": "control"
-            },
-            {
-              "description": "The dot inside the circle, shown when checked.",
-              "name": "icon"
-            },
-            {
-              "description": "The label text.",
-              "name": "label"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Rich label content. Use the `label` attribute for plain text.",
-              "name": "label"
-            }
-          ],
+          "description": "Behaviour shared by `ui-radio` and `ui-segment`: the `radio` role, `aria-checked` and the\n`checked` state, `aria-disabled`, and the missing-label warning. A radio group checks any\n`RadioBase` among its descendants. Not an element of its own.",
+          "name": "RadioBase",
           "members": [
             {
               "kind": "field",
@@ -20225,6 +21990,120 @@
               "fieldName": "disabled"
             }
           ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          }
+        },
+        {
+          "kind": "class",
+          "description": "One option of a `ui-radio-group`. The group checks it, moves focus to it with the arrow keys\nand submits its `value`; the radio fires no events and is not a form control of its own.",
+          "name": "UiRadio",
+          "cssProperties": [
+            {
+              "description": "Size of the circle. Defaults to `--ui-icon-size-md`.",
+              "name": "--ui-radio-size"
+            },
+            {
+              "description": "Circle colour when checked. Defaults to `--ui-color-action-primary-bg`.",
+              "name": "--ui-radio-checked-bg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The circle.",
+              "name": "control"
+            },
+            {
+              "description": "The dot inside the circle, shown when checked.",
+              "name": "icon"
+            },
+            {
+              "description": "The label text.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value the group takes, and submits, when this radio is checked.",
+              "attribute": "value",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the radio is checked. The group sets it from its `value`; set the group's `value`\nto change it.",
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "description": "For the `checked` custom state.",
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            }
+          ],
           "cssStates": [
             {
               "description": "The radio is checked.",
@@ -20232,24 +22111,1023 @@
             }
           ],
           "superclass": {
-            "name": "UiElement",
-            "package": "@heliumui/core"
+            "name": "RadioBase",
+            "module": "src/radio-group/radio.ts"
           },
           "tagName": "ui-radio",
           "customElement": true,
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
-          "reserve": "display: block; min-block-size: 24px"
+          "reserve": "display: block; min-block-size: 24px",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value the group takes, and submits, when this radio is checked.",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            }
+          ]
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "RadioBase",
+          "declaration": {
+            "name": "RadioBase",
+            "module": "src/radio-group/radio.ts"
+          }
+        },
         {
           "kind": "js",
           "name": "UiRadio",
           "declaration": {
             "name": "UiRadio",
             "module": "src/radio-group/radio.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/segmented-control/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/segmented-control/segment.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/segmented-control/segmented-control.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-segmented-control",
+          "declaration": {
+            "name": "UiSegmentedControl",
+            "module": "src/segmented-control/segmented-control.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-segment",
+          "declaration": {
+            "name": "UiSegment",
+            "module": "src/segmented-control/segment.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/segmented-control/segment.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One option of a `ui-segmented-control`. The control checks it, moves focus to it with the\narrow keys and submits its `value`; the segment fires no events and is not a form control of\nits own. It behaves like a `ui-radio` (role `radio` on the host).",
+          "name": "UiSegment",
+          "cssParts": [
+            {
+              "description": "The label text.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Rich label content. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "An icon before the label. For an icon-only segment, leave the label out and set `aria-label` on the segment.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value the group takes, and submits, when this radio is checked.",
+              "attribute": "value",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the radio is checked. The group sets it from its `value`; set the group's `value`\nto change it.",
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "description": "For the `checked` custom state.",
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The segment is checked.",
+              "name": "checked"
+            }
+          ],
+          "superclass": {
+            "name": "RadioBase",
+            "module": "src/radio-group/radio.ts"
+          },
+          "tagName": "ui-segment",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: inline-flex; min-block-size: 24px",
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value the group takes, and submits, when this radio is checked.",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "RadioBase",
+                "module": "src/radio-group/radio.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiSegment",
+          "declaration": {
+            "name": "UiSegment",
+            "module": "src/segmented-control/segment.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/segmented-control/segmented-control.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "segmentedControlKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'Move focus into the control (to the checked segment, else the first), then out', }, { keys: ['ArrowRight'], action: 'Check the next segment (previous in RTL); wraps' }, { keys: ['ArrowLeft'], action: 'Check the previous segment (next in RTL); wraps' }, { keys: ['ArrowDown'], action: 'Check the next segment; wraps from the last to the first' }, { keys: ['ArrowUp'], action: 'Check the previous segment; wraps from the first to the last' }, { keys: ['Home'], action: 'Check the first segment' }, { keys: ['End'], action: 'Check the last segment' }, { keys: [' '], action: 'Check the focused segment' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support (APG radio group pattern, from `ui-radio-group`): one tab stop, arrows move\nand check. ArrowLeft and ArrowRight swap in right-to-left text. Disabled segments are skipped."
+        },
+        {
+          "kind": "class",
+          "description": "A compact single choice of two to five `ui-segment` options shown as attached segments,\nsubmitted as one value under `name`, for example a view (List / Board) or a period\n(Day / Week / Month). Arrow keys move between the segments and check them.\n\nIt shares `ui-radio-group`'s behaviour: the same `radiogroup` semantics, keyboard,\nvalidation and form value.",
+          "name": "UiSegmentedControl",
+          "cssProperties": [
+            {
+              "description": "Background of the track. Defaults to `--ui-color-surface-sunken`.",
+              "name": "--ui-segmented-control-bg"
+            },
+            {
+              "description": "Corner radius of the track. Defaults to `--ui-radius-control`.",
+              "name": "--ui-segmented-control-radius"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The group label.",
+              "name": "label"
+            },
+            {
+              "description": "The help text. Not rendered when there is none.",
+              "name": "hint"
+            },
+            {
+              "description": "The track around the segments.",
+              "name": "body"
+            },
+            {
+              "description": "The validation message, a polite live region.",
+              "name": "error"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-segment` elements.",
+              "name": ""
+            },
+            {
+              "description": "Rich group label. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Help text under the label. Use the `hint` attribute for plain text.",
+              "name": "hint"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "SegmentedControlSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "RadioGroupOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`).",
+              "attribute": "orientation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "segments",
+              "type": {
+                "text": "UiSegment[]"
+              },
+              "description": "The segments in the control, in tree order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hint",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "attribute": "hint",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationTarget",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "protected",
+              "default": "null",
+              "description": "Hidden required radio, checked while the group has a value: its validity is the group's.\nNamed, because browsers validate `required` only for radios in a named group (here the\nshadow root's, never submitted).",
+              "parsedType": {
+                "text": "null | HTMLInputElement"
+              },
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label', 'hint'])",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "type": {
+                "text": "LocalizeController | undefined"
+              },
+              "description": "Created once the group is required, for its translated error.",
+              "parsedType": {
+                "text": "{ #private: any, lang: string, dir: 'ltr' | 'rtl', term: {  }, date: {  }, number: {  }, parseNumber: {  }, relativeTime: {  }, hostConnected: {  }, hostDisconnected: {  } } | undefined"
+              },
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#roving",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new RovingTabindexController<RadioBase>(this, { items: () => this.radios, // The property, not the attribute: the group's own `disabled` reflects only on the radio's update. skip: (radio) => radio.disabled, onMove: (radio) => this.#select(radio), })",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#forced",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakSet<RadioBase>()",
+              "description": "Radios this group disabled, so it only re-enables its own changes.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#checked",
+              "privacy": "private",
+              "type": {
+                "text": "RadioBase | undefined"
+              },
+              "description": "The radio checked at the last sync.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "radios",
+              "type": {
+                "text": "RadioBase[]"
+              },
+              "description": "The radios in the group, in tree order.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the checked radio if it is enabled, else the first enabled one.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "radio",
+                  "type": {
+                    "text": "RadioBase"
+                  }
+                }
+              ],
+              "description": "The user picked `radio`: check it and fire `input` and `change` if the value changed.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "description": "Checks the radio whose `value` is the group's and unchecks the others, makes it the tab\nstop, and applies the group's disabled state and error to every radio.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "FormValue"
+                }
+              },
+              "description": "The checked radio's value; nothing is submitted while no radio is checked.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "description": "The browser's message for the hidden radio (\"Please select one of these options.\") does not\nfit a labelled group, so a missing value reads `selectOne` from the translations instead (\"Select an option.\").",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "updateValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Current value, submitted under `name` (a checkbox submits it only when checked). Setting it from code fires no events.",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultValue",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "default": "''",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "description": "The associated `<form>`, or `null`.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "description": "The validity state.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the control takes part in constraint validation.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "description": "Returns `true` when valid; fires `invalid` otherwise.",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "description": "Like `checkValidity()`, and shows the error inline (no native bubble).",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "description": "Sets a custom validation error. An empty string clears it.",
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the user checks a segment. Not fired when `value` is set from code.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "Fires when the user checks a segment. Not fired when `value` is set from code.",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "SegmentedControlSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "RadioGroupOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`).",
+              "fieldName": "orientation",
+              "parsedType": {
+                "text": "'horizontal' | 'vertical'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible group label. Every group needs one, from this attribute or the `label` slot.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "name": "hint",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the label. The `hint` slot takes rich content.",
+              "fieldName": "hint",
+              "inheritedFrom": {
+                "name": "RadioGroupBase",
+                "module": "src/radio-group/radio-group.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Form field name. The value is submitted under it.",
+              "fieldName": "name",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Initial value, from the `value` attribute. `form.reset()` restores it.",
+              "fieldName": "defaultValue",
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the control. A disabled ancestor `<fieldset>` disables it too.",
+              "fieldName": "disabled",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The control must have a value to submit.",
+              "fieldName": "required",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The value cannot be edited. Read-only controls are not validated.",
+              "fieldName": "readonly",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "package": "@heliumui/core/form-associated"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "Required with nothing checked, after the user left the control or tried to submit.",
+              "name": "user-invalid"
+            }
+          ],
+          "superclass": {
+            "name": "RadioGroupBase",
+            "module": "src/radio-group/radio-group.ts"
+          },
+          "tagName": "ui-segmented-control",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block",
+          "model": {
+            "property": "value",
+            "event": "change"
+          },
+          "keyboardMap": {
+            "name": "segmentedControlKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "Move focus into the control (to the checked segment, else the first), then out"
+              },
+              {
+                "keys": ["ArrowRight"],
+                "action": "Check the next segment (previous in RTL); wraps"
+              },
+              {
+                "keys": ["ArrowLeft"],
+                "action": "Check the previous segment (next in RTL); wraps"
+              },
+              {
+                "keys": ["ArrowDown"],
+                "action": "Check the next segment; wraps from the last to the first"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Check the previous segment; wraps from the first to the last"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Check the first segment"
+              },
+              {
+                "keys": ["End"],
+                "action": "Check the last segment"
+              },
+              {
+                "keys": [" "],
+                "action": "Check the focused segment"
+              }
+            ],
+            "module": "src/segmented-control/segmented-control.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiSegment",
+          "declaration": {
+            "name": "UiSegment",
+            "module": "src/segmented-control/segmented-control.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "segmentedControlKeyboard",
+          "declaration": {
+            "name": "segmentedControlKeyboard",
+            "module": "src/segmented-control/segmented-control.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiSegmentedControl",
+          "declaration": {
+            "name": "UiSegmentedControl",
+            "module": "src/segmented-control/segmented-control.ts"
           }
         }
       ]
@@ -21533,6 +24411,772 @@
           "declaration": {
             "name": "UiSpinner",
             "module": "src/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/split-button/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/split-button/split-button.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-split-button",
+          "declaration": {
+            "name": "UiSplitButton",
+            "module": "src/split-button/split-button.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/split-button/split-button.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "splitButtonKeyboard",
+          "default": "[ { keys: ['Enter', ' '], action: 'On the main button: run the main action (`ui-activate`)' }, ...menuKeyboard, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support: the main button and the menu button are two tab stops. The menu button is\nan APG menu button (`menuKeyboard`, where \"the trigger\" is the menu button)."
+        },
+        {
+          "kind": "class",
+          "description": "A main action button joined to a menu button that opens a list of related actions, for\nexample \"Save\" with \"Save as draft\" and \"Save as template\".\n\nPut `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group`\nelements, as in `ui-menu`. Activating the main button fires `ui-activate`; picking an item\nfires `ui-select`.",
+          "name": "UiSplitButton",
+          "cssProperties": [
+            {
+              "description": "Outer corner radius. Defaults to `--ui-radius-control`.",
+              "name": "--ui-split-button-radius"
+            },
+            {
+              "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.",
+              "name": "--ui-menu-panel-max-height"
+            },
+            {
+              "description": "Minimum inline size of the menu. Defaults to `10rem`; the menu is never narrower than the split button.",
+              "name": "--ui-menu-min-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The main native `<button>`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the main button's label.",
+              "name": "label"
+            },
+            {
+              "description": "Wrapper around the prefix slot. Not rendered when the slot is empty.",
+              "name": "prefix"
+            },
+            {
+              "description": "The native `<button>` that opens the menu.",
+              "name": "trigger"
+            },
+            {
+              "description": "The chevron in the menu button.",
+              "name": "icon"
+            },
+            {
+              "description": "The menu (role `menu`), a popover in the top layer.",
+              "name": "panel"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).",
+              "name": ""
+            },
+            {
+              "description": "Rich label of the main button. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "Content before the main button's label, usually an icon.",
+              "name": "prefix"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label of the main button. Every split button needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "menuLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the menu button and the menu, for example \"More save options\".\nDefaults to the main button's label.",
+              "attribute": "menu-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "SplitButtonVariant"
+              },
+              "default": "'secondary'",
+              "description": "Visual weight. Use one `primary` button per view.",
+              "attribute": "variant",
+              "reflects": true,
+              "parsedType": {
+                "text": "'primary' | 'secondary' | 'danger'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "SplitButtonSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "attribute": "size",
+              "reflects": true,
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables both buttons.",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['prefix'])"
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "protected",
+              "description": "The element that opens and closes the menu: activating it toggles the menu, and focus returns to it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the main button."
+            },
+            {
+              "kind": "field",
+              "name": "#onActivate",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "attribute": "open",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "attribute": "placement",
+              "reflects": true,
+              "parsedType": {
+                "text": "'block-end' | 'block-start'"
+              },
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#options",
+              "privacy": "private",
+              "type": {
+                "text": "OverlayOptions"
+              },
+              "readonly": true,
+              "default": "{ panel: () => this.#panel, anchor: () => this.renderRoot.querySelector('.anchor'), internals: this.#internals, }",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#overlay",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new OverlayController(this, this.#options)",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#levels",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new WeakMap<HTMLElement, Level>()",
+              "description": "Roving focus and typeahead per level, created when a level is first used.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#wasOpen",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The menu was open when the pointer went down on the trigger (light dismiss closes it first).",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "UiMenuItem[]"
+              },
+              "description": "The items of the menu's first level, in order, grouped ones included.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#panel",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true,
+              "parsedType": {
+                "text": "null | HTMLElement"
+              },
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the menu. Fires no event and does not move focus.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the menu (and its submenus). Fires no event.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#itemsOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "UiMenuItem[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "The items of one level: the menu's default slot, or an item's `submenu` slot.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#ownerOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                }
+              ],
+              "description": "The level an item belongs to: the item whose submenu it is in, or the menu.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#level",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Level"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#focus",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "owner",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Focuses the first or last enabled item of a level.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#openMenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "'first' | 'last'"
+                  }
+                }
+              ],
+              "description": "Opens the menu (a user action) and focuses its first or last item.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#openSubmenu",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                },
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Opens an item's submenu, closing the other submenus of its level, and optionally focuses into it.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "UiMenuItem"
+                  }
+                },
+                {
+                  "name": "keepOpen",
+                  "default": "false"
+                }
+              ],
+              "description": "The user activated `item`. Opens its submenu, or toggles a checkable item and fires a\ncancelable `ui-select`; unless cancelled (or `keepOpen`), the menu closes.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#fromTrigger",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerDown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onPointerOver",
+              "privacy": "private",
+              "description": "Hovering an item with a mouse focuses it and opens its submenu (closing its siblings').",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderPanel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The `role=\"menu\"` panel with the default slot, named `name`.",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user activated the main button (click, Enter or Space).",
+              "name": "ui-activate"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<MenuSelectDetail>"
+              },
+              "description": "The user activated a menu item (not one that opens a submenu). A checkbox or radio item has already changed `checked`. Cancelable: `preventDefault()` keeps the menu open.",
+              "name": "ui-select"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user opened the menu from the menu button. Not fired when `open` is set from code.",
+              "name": "ui-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<OverlayCloseDetail>"
+              },
+              "description": "The menu closed after a user action. `detail.source` is `select`, `trigger`, `tab` or `light-dismiss`. Cancelable, except for `light-dismiss`. Not fired when `open` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label of the main button. Every split button needs one, from this attribute or the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "menu-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the menu button and the menu, for example \"More save options\".\nDefaults to the main button's label.",
+              "fieldName": "menuLabel"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "SplitButtonVariant"
+              },
+              "default": "'secondary'",
+              "description": "Visual weight. Use one `primary` button per view.",
+              "fieldName": "variant",
+              "parsedType": {
+                "text": "'primary' | 'secondary' | 'danger'"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "SplitButtonSize"
+              },
+              "default": "'md'",
+              "description": "Control size.",
+              "fieldName": "size",
+              "parsedType": {
+                "text": "'sm' | 'md' | 'lg'"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables both buttons.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the menu is open. Setting it from code opens or closes it without moving focus or\nfiring `ui-open`/`ui-close`.",
+              "fieldName": "open",
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "MenuPlacement"
+              },
+              "default": "'block-end'",
+              "description": "Preferred side of the trigger: `block-end` (below) or `block-start` (above). It flips when there is no room.",
+              "fieldName": "placement",
+              "parsedType": {
+                "text": "'block-end' | 'block-start'"
+              },
+              "inheritedFrom": {
+                "name": "MenuBase",
+                "module": "src/menu/menu.ts"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The menu is open.",
+              "name": "open"
+            }
+          ],
+          "superclass": {
+            "name": "MenuBase",
+            "module": "src/menu/menu.ts"
+          },
+          "tagName": "ui-split-button",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: inline-block; min-block-size: var(--ui-control-height-md)",
+          "keyboardMap": {
+            "name": "splitButtonKeyboard",
+            "entries": [
+              {
+                "keys": ["Enter", " "],
+                "action": "On the main button: run the main action (`ui-activate`)"
+              }
+            ],
+            "module": "src/split-button/split-button.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MenuSelectDetail",
+          "declaration": {
+            "name": "MenuSelectDetail",
+            "module": "../menu/menu.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "OverlayCloseDetail",
+          "declaration": {
+            "name": "OverlayCloseDetail",
+            "module": "../menu/menu.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "splitButtonKeyboard",
+          "declaration": {
+            "name": "splitButtonKeyboard",
+            "module": "src/split-button/split-button.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiSplitButton",
+          "declaration": {
+            "name": "UiSplitButton",
+            "module": "src/split-button/split-button.ts"
           }
         }
       ]
@@ -23310,7 +26954,7 @@
               "attribute": "orientation",
               "reflects": true,
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             },
             {
@@ -23536,7 +27180,7 @@
               "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
               "fieldName": "orientation",
               "parsedType": {
-                "text": "'vertical' | 'horizontal'"
+                "text": "'horizontal' | 'vertical'"
               }
             }
           ],
@@ -25153,7 +28797,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@402: {  }, __@dispose@1182: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
               }
             },
             {

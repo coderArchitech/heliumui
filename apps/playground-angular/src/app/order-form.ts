@@ -6,7 +6,8 @@ import { UiModule } from '@heliumui/angular';
  * Scenario `/scenarios/order-form` (e2e/README.md): `ui-combobox` with Reactive Forms
  * (`UiTextValueAccessor`: writes `value`, reads it on `input`), `ui-number-input` with
  * `UiNumberValueAccessor` (`valueAsNumber`), `ui-file-upload` with `UiFileValueAccessor` (`files`),
- * `ui-multi-select` with `UiMultiValueAccessor` (the `values` array), a native submit whose FormData
+ * `ui-multi-select` with `UiMultiValueAccessor` (the `values` array), `ui-segmented-control`
+ * with `UiSelectValueAccessor` (writes `value`, reads it on `change`), a native submit whose FormData
  * is shown as a query string, and a native reset mirrored into the form model. `ngNoForm`
  * keeps the browser's own reset and validation. OnPush, zoneless and with Zone.js.
  */
@@ -60,6 +61,17 @@ import { UiModule } from '@heliumui/angular';
         (input)="log('input:tags')"
         (change)="log('change:tags')"
       ></ui-multi-select>
+      <ui-segmented-control
+        label="Delivery"
+        name="delivery"
+        [formControl]="delivery"
+        (input)="log('input:delivery')"
+        (change)="log('change:delivery')"
+      >
+        <ui-segment label="Standard" value="standard"></ui-segment>
+        <ui-segment label="Express" value="express"></ui-segment>
+        <ui-segment label="Pickup" value="pickup"></ui-segment>
+      </ui-segmented-control>
       <div class="actions">
         <ui-button type="submit" variant="primary">Submit</ui-button>
         <ui-button type="reset">Reset</ui-button>
@@ -82,6 +94,10 @@ import { UiModule } from '@heliumui/angular';
       <dt>Tags (bound)</dt>
       <dd>
         <output data-testid="tags-value">{{ tagsValue() }}</output>
+      </dd>
+      <dt>Delivery (bound)</dt>
+      <dd>
+        <output data-testid="delivery-value">{{ deliveryValue() }}</output>
       </dd>
       <dt>Events</dt>
       <dd>
@@ -119,6 +135,9 @@ export class OrderFormComponent {
   /** `UiMultiValueAccessor` writes and reports the `values` array. */
   readonly tags = new FormControl<string[]>([], { nonNullable: true });
   readonly tagsValue = signal('');
+  /** `UiSelectValueAccessor` writes `value` and reads it on `change`. */
+  readonly delivery = new FormControl('', { nonNullable: true });
+  readonly deliveryValue = signal('');
   readonly events = signal<string[]>([]);
   readonly result = signal('');
 
@@ -131,6 +150,7 @@ export class OrderFormComponent {
       this.attachmentsValue.set(files.map((f) => f.name).join(',')),
     );
     this.tags.valueChanges.subscribe((tags) => this.tagsValue.set(tags.join(',')));
+    this.delivery.valueChanges.subscribe((value) => this.deliveryValue.set(value));
   }
 
   log(event: string): void {
@@ -142,6 +162,7 @@ export class OrderFormComponent {
     this.quantity.setValue(5);
     this.attachments.setValue([new File(['%PDF-1.7'], 'order.pdf', { type: 'application/pdf' })]);
     this.tags.setValue(['gift', 'fragile']);
+    this.delivery.setValue('express');
   }
 
   /** The controls reset themselves (formResetCallback) without events; reset the model too. */
@@ -150,6 +171,7 @@ export class OrderFormComponent {
     this.quantity.reset();
     this.attachments.reset();
     this.tags.reset();
+    this.delivery.reset();
     this.result.set('');
   }
 
