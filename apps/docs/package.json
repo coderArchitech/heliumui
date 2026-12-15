@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "@heliumui/core": "workspace:*",
+    "@heliumui/icons": "workspace:*",
     "@heliumui/tokens": "workspace:*",
     "@heliumui/ui": "workspace:*",
     "@storybook/addon-a11y": "^10.6.9",

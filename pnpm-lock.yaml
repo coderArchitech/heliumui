@@ -160,6 +160,9 @@ importers:
       '@heliumui/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@heliumui/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@heliumui/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
