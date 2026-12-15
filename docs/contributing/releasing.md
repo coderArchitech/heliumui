@@ -85,6 +85,18 @@ pnpm release --dry-run --out /tmp/pack     # SRI, pack + check, SBOMs, npm publi
 
 No npm token is stored anywhere.
 
+## PR snapshots (`snapshot.yml`)
+
+Add the **`publish-snapshot`** label to a pull request to try it in a real app before merge. [`snapshot.yml`](../../.github/workflows/snapshot.yml) publishes every package as `0.0.0-pr-<n>-<sha7>` under the `pr-<n>` dist-tag and posts a sticky comment with the install command (`npm install @heliumui/ui@pr-123`). Each new commit publishes again while the label is on; remove the label to stop.
+
+- `pack` (read-only, no secrets) checks out the PR head, sets the snapshot version, builds, recomputes SRI, packs and checks, and uploads the tarballs.
+- `publish` (environment `npm-snapshot`, `id-token: write`) runs no PR code: it checks out `tools/release` from the base commit, downloads the tarballs and runs `publish-packed`, which accepts only `@heliumui/*` tarballs at the version it works out from the PR number and head SHA, never `latest`, with `--ignore-scripts` and provenance.
+- `comment` (`pull-requests: write`) updates the sticky comment.
+
+Same-repository PRs only: a fork's PR gets no OIDC token. To snapshot a fork's change, a maintainer pushes the branch to this repository and labels that PR. Snapshot versions are never deleted from npm (unpublishing is limited); they sort below every real version, so `latest` and ranges like `^1.0.0` never pick them.
+
+Maintainers configure: a **second trusted publisher** on each `@heliumui/*` package (workflow `snapshot.yml`, environment `npm-snapshot`, direct publish allowed; npm allows several configurations per package since 2026-09), the `npm-snapshot` environment with required reviewers, and the `publish-snapshot` label.
+
 ## Pack check and trusted publishing
 
 `pnpm pack:check` ([`scripts/pack-check.ts`](../../scripts/pack-check.ts), on the `tools/release` pack and check modules) packs every public `@heliumui/*` package with `pnpm pack` and fails if a tarball still has a `workspace:` or `catalog:` range, misses a file its `exports` point at, lacks `LICENSE`, ships build or test leftovers, or has an internal dependency off the fixed version. `--npm-dry-run` adds `npm publish <tarball> --dry-run`; `--out <dir>` keeps the tarballs for the publish step. Run it after `pnpm build`.

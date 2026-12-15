@@ -63,8 +63,10 @@ Commands:
                    --no-provenance  do not pass --provenance (trusted publishing adds it anyway)
   status           Print needed=true when a package version is not on the registry yet.
   snapshot         --pr <n> --sha <sha> [--out <dir>]: version 0.0.0-pr-<n>-<sha7>, pack, check.
-  publish-packed   --dir <dir> --version <v> [--tag <tag>] [--dry-run] [--stage]: publish the
-                   tarballs in <dir> after checking their names and version.
+                   --version-only  only set the version (run it before the build)
+  publish-packed   --dir <dir> (--version <v> | --pr <n> --sha <sha>) [--tag <tag>] [--dry-run]
+                   [--stage]: publish the tarballs in <dir> after checking their names and
+                   version (with --pr/--sha: the snapshot version, worked out here).
 
 A real publish (no --dry-run) only runs in GitHub Actions (GITHUB_ACTIONS=true).
 `;
@@ -81,6 +83,7 @@ export async function run(argv: string[], io: RunIo): Promise<number> {
       'sbom-dir': { type: 'string' },
       'no-provenance': { type: 'boolean', default: false },
       pr: { type: 'string' },
+      'version-only': { type: 'boolean', default: false },
       sha: { type: 'string' },
       dir: { type: 'string' },
       version: { type: 'string' },
@@ -106,12 +109,19 @@ export async function run(argv: string[], io: RunIo): Promise<number> {
       case 'status':
         return statusCommand(io);
       case 'snapshot':
-        return snapshotCommand(io, { pr: values.pr, sha: values.sha, out: values.out });
+        return snapshotCommand(io, {
+          pr: values.pr,
+          sha: values.sha,
+          out: values.out,
+          versionOnly: values['version-only'],
+        });
       case 'publish-packed':
         return publishPackedCommand(io, {
           mode,
           dir: values.dir,
-          version: values.version,
+          version:
+            values.version ??
+            (values.pr && values.sha ? snapshotVersion(values.pr, values.sha) : undefined),
           tag: values.tag,
           provenance: !values['no-provenance'],
         });
@@ -224,12 +234,17 @@ function statusCommand(io: RunIo): number {
   return 0;
 }
 
-function snapshotCommand(io: RunIo, options: { pr?: string; sha?: string; out?: string }): number {
+function snapshotCommand(
+  io: RunIo,
+  options: { pr?: string; sha?: string; out?: string; versionOnly?: boolean },
+): number {
   if (!options.pr || !options.sha) throw new Error('snapshot needs --pr and --sha');
   const version = snapshotVersion(options.pr, options.sha);
   const packages = publicPackages(io.root);
   setVersions(packages, version);
   io.stdout(`Snapshot ${version} (dist-tag ${distTag(version)})\n`);
+  // Set the version before the build too, so `UiElement.version` reports the snapshot.
+  if (options.versionOnly) return 0;
   sri(io, packages);
   const out = outDir(io, options.out);
   const packed = pack(io, packages, out);
@@ -253,7 +268,8 @@ function publishPackedCommand(
   options: { mode: PublishMode; dir?: string; version?: string; tag?: string; provenance: boolean },
 ): number {
   assertCanPublish(io, options.mode);
-  if (!options.dir || !options.version) throw new Error('publish-packed needs --dir and --version');
+  if (!options.dir || !options.version)
+    throw new Error('publish-packed needs --dir and --version (or --pr and --sha)');
   if (!isSemver(options.version)) throw new Error(`not a semver version: ${options.version}`);
   const tag = options.tag ?? distTag(options.version);
   if (tag === 'latest') throw new Error('publish-packed never publishes to latest');
@@ -292,5 +308,8 @@ function publishPackedCommand(
     provenance: options.provenance,
   });
   summary(io, formatPublishSummary(results, tag));
+  if (io.env.GITHUB_OUTPUT) {
+    appendFileSync(io.env.GITHUB_OUTPUT, `version=${options.version}\ntag=${tag}\n`);
+  }
   return results.some((r) => r.status === 'failed') ? 1 : 0;
 }

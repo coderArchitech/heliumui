@@ -215,6 +215,16 @@ describe('release snapshot + publish-packed', () => {
     assert.match(out.stdout, /dist-tag pr-12/);
   });
 
+  it('only sets the version with --version-only', async () => {
+    const root = fixture();
+    const { exec, calls } = fakeExec();
+    const args = ['snapshot', '--pr', '3', '--sha', '1234567', '--version-only'];
+    assert.equal(await run(args, io(root, exec).io), 0);
+    const manifest = JSON.parse(readFileSync(join(root, 'packages/core/package.json'), 'utf8'));
+    assert.equal(manifest.version, '0.0.0-pr-3-1234567');
+    assert.equal(calls.length, 0);
+  });
+
   it('publishes checked snapshot tarballs under pr-<n>', async () => {
     const root = fixture();
     const { exec } = fakeExec();
@@ -223,11 +233,21 @@ describe('release snapshot + publish-packed', () => {
       io(root, exec).io,
     );
     const { exec: publishExec, calls } = fakeExec();
-    const { io: value, out } = io(root, publishExec, { GITHUB_ACTIONS: 'true' });
+    const outputs = join(root, 'outputs.txt');
+    const { io: value, out } = io(root, publishExec, {
+      GITHUB_ACTIONS: 'true',
+      GITHUB_OUTPUT: outputs,
+    });
     assert.equal(
-      await run(['publish-packed', '--dir', 'pack', '--version', '0.0.0-pr-12-abcdef0'], value),
+      // The version comes from the PR number and SHA, not from the job that packed.
+      await run(['publish-packed', '--dir', 'pack', '--pr', '12', '--sha', 'abcdef0123'], value),
       0,
       out.stderr,
+    );
+    assert.equal(readFileSync(outputs, 'utf8'), 'version=0.0.0-pr-12-abcdef0\ntag=pr-12\n');
+    assert.equal(
+      await run(['publish-packed', '--dir', 'pack', '--pr', '13', '--sha', 'abcdef0123'], value),
+      1,
     );
     const publishes = npmCalls(calls, 'publish');
     assert.equal(publishes.length, 2);
