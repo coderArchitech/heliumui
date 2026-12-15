@@ -392,6 +392,301 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/app-shell/app-shell.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "appShellKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'Move through the skip link (first, shown while focused), the navigation button, then the header, navigation and main content', }, { keys: ['Enter'], action: 'On the skip link: move focus to the main region' }, { keys: ['Enter', ' '], action: 'On the navigation button (narrow layout): show or hide the navigation', }, { keys: ['Escape'], action: 'In the shown navigation (narrow layout): hide it and return focus to the navigation button', }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support. Below the collapse width (48rem of the shell's own width) the navigation\nis a disclosure behind a button in the header."
+        },
+        {
+          "kind": "class",
+          "description": "The page frame of an application: a header, a side navigation, the main content and a\nfooter, each in its landmark (`banner`, `navigation`, `main`, `contentinfo`), with a skip\nlink to the main content. When the shell is narrower than 48rem, the navigation collapses\nbehind a button in the header and shows above the main content when opened.\n\nPut plain content in the slots, not `<header>`, `<nav>`, `<main>` or `<footer>`\nelements: the shell already renders the landmarks.",
+          "name": "UiAppShell",
+          "cssProperties": [
+            {
+              "description": "Width of the side navigation. Defaults to `16rem`.",
+              "name": "--ui-app-shell-nav-width"
+            },
+            {
+              "description": "Minimum block size of the shell. Defaults to `100dvh`.",
+              "name": "--ui-app-shell-min-height"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The `<header>`.",
+              "name": "header"
+            },
+            {
+              "description": "The `<nav>`.",
+              "name": "nav"
+            },
+            {
+              "description": "The `<main>`.",
+              "name": "body"
+            },
+            {
+              "description": "The `<footer>`.",
+              "name": "footer"
+            },
+            {
+              "description": "The button that shows and hides the navigation in the narrow layout.",
+              "name": "control"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The main content, in the `main` landmark.",
+              "name": ""
+            },
+            {
+              "description": "Header content, in the `banner` landmark: product name, search, account menu.",
+              "name": "header"
+            },
+            {
+              "description": "Side navigation content, in a `navigation` landmark named by `nav-label`.",
+              "name": "nav"
+            },
+            {
+              "description": "Footer content, in the `contentinfo` landmark. Not rendered when empty.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "navLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark and of the button that shows it, for example\n\"Main\". Needed when the `nav` slot has content.",
+              "attribute": "nav-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "skipLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Text of the skip link, for example \"Skip to main content\". The skip link is rendered only\nwhen this is set.",
+              "attribute": "skip-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "navOpen",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the navigation is shown in the narrow layout. It is always shown in the wide layout.",
+              "attribute": "nav-open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['header', 'nav', 'footer'])"
+            },
+            {
+              "kind": "field",
+              "name": "#warned",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The missing `nav-label` warning was logged."
+            },
+            {
+              "kind": "method",
+              "name": "#part",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#setOpen",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "open",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Shows or hides the navigation as a user action: a cancelable `ui-open`/`ui-close`."
+            },
+            {
+              "kind": "field",
+              "name": "#onSkip",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onToggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code.",
+              "name": "ui-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "nav-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark and of the button that shows it, for example\n\"Main\". Needed when the `nav` slot has content.",
+              "fieldName": "navLabel"
+            },
+            {
+              "name": "skip-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Text of the skip link, for example \"Skip to main content\". The skip link is rendered only\nwhen this is set.",
+              "fieldName": "skipLabel"
+            },
+            {
+              "name": "nav-open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the navigation is shown in the narrow layout. It is always shown in the wide layout.",
+              "fieldName": "navOpen"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The navigation is shown in the narrow layout.",
+              "name": "nav-open"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-app-shell",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block",
+          "keyboardMap": {
+            "name": "appShellKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "Move through the skip link (first, shown while focused), the navigation button, then the header, navigation and main content"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "On the skip link: move focus to the main region"
+              },
+              {
+                "keys": ["Enter", " "],
+                "action": "On the navigation button (narrow layout): show or hide the navigation"
+              },
+              {
+                "keys": ["Escape"],
+                "action": "In the shown navigation (narrow layout): hide it and return focus to the navigation button"
+              }
+            ],
+            "module": "src/app-shell/app-shell.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "appShellKeyboard",
+          "declaration": {
+            "name": "appShellKeyboard",
+            "module": "src/app-shell/app-shell.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiAppShell",
+          "declaration": {
+            "name": "UiAppShell",
+            "module": "src/app-shell/app-shell.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/app-shell/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/app-shell/app-shell.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-app-shell",
+          "declaration": {
+            "name": "UiAppShell",
+            "module": "src/app-shell/app-shell.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/avatar-group/avatar-group.ts",
       "declarations": [
         {
@@ -475,7 +770,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@251: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@251: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@251: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@252: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@252: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@252: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             }
           ],
@@ -1715,7 +2010,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1002: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1017: string } } & HTMLElement"
               }
             },
             {
@@ -4015,7 +4310,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1229: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
               }
             },
             {
@@ -5387,7 +5682,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1229: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -6619,7 +6914,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@414: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@414: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -6872,7 +7167,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1229: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
               }
             },
             {
@@ -6967,7 +7262,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@251: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@251: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@251: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@252: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@252: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@252: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -17732,7 +18027,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1229: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -28502,7 +28797,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@414: {  }, __@dispose@1229: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@417: {  }, __@dispose@1244: {  } } | undefined"
               }
             },
             {

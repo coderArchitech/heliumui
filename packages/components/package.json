@@ -34,6 +34,14 @@
       "types": "./dist/alert/alert.d.ts",
       "default": "./dist/alert/alert.js"
     },
+    "./app-shell": {
+      "types": "./dist/app-shell/define.d.ts",
+      "default": "./dist/app-shell/define.js"
+    },
+    "./app-shell/class": {
+      "types": "./dist/app-shell/app-shell.d.ts",
+      "default": "./dist/app-shell/app-shell.js"
+    },
     "./avatar": {
       "types": "./dist/avatar/define.d.ts",
       "default": "./dist/avatar/define.js"

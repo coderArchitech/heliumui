@@ -96,6 +96,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-app-shell (incremental, medium)",
+    "path": "packages/components/dist/app-shell/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-avatar (incremental, simple)",
     "path": "packages/components/dist/avatar/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from 'svelte/elements';
 import type { UiAccordion } from '../dist/accordion/accordion.js';
 import type { UiAlert } from '../dist/alert/alert.js';
+import type { UiAppShell } from '../dist/app-shell/app-shell.js';
 import type { UiAvatar } from '../dist/avatar/avatar.js';
 import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
 import type { UiBadge } from '../dist/badge/badge.js';
@@ -78,6 +79,20 @@ declare module 'svelte/elements' {
       dismissible?: UiAlert['dismissible'] | null;
       /** The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code. */
       'onui-close'?: (event: CustomEvent<void> & { currentTarget: UiAlert }) => void;
+    };
+    'ui-app-shell': HTMLAttributes<UiAppShell> & {
+      /** Accessible name of the navigation landmark and of the button that shows it, for example
+      "Main". Needed when the `nav` slot has content. */
+      'nav-label'?: UiAppShell['navLabel'] | null;
+      /** Text of the skip link, for example "Skip to main content". The skip link is rendered only
+      when this is set. */
+      'skip-label'?: UiAppShell['skipLabel'] | null;
+      /** Whether the navigation is shown in the narrow layout. It is always shown in the wide layout. */
+      'nav-open'?: UiAppShell['navOpen'] | null;
+      /** The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code. */
+      'onui-open'?: (event: CustomEvent<void> & { currentTarget: UiAppShell }) => void;
+      /** The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code. */
+      'onui-close'?: (event: CustomEvent<void> & { currentTarget: UiAppShell }) => void;
     };
     'ui-avatar': HTMLAttributes<UiAvatar> & {
       /** Image URL. If it fails to load, the avatar shows the initials or the icon instead. */

@@ -2,6 +2,7 @@
 import type { UiElementType } from '../src/types.js';
 import type { UiAccordion as UiAccordionElement } from '@heliumui/ui/accordion';
 import type { UiAlert as UiAlertElement } from '@heliumui/ui/alert';
+import type { UiAppShell as UiAppShellElement } from '@heliumui/ui/app-shell';
 import type { UiAvatar as UiAvatarElement } from '@heliumui/ui/avatar';
 import type { UiAvatarGroup as UiAvatarGroupElement } from '@heliumui/ui/avatar-group';
 import type { UiBadge as UiBadgeElement } from '@heliumui/ui/badge';
@@ -144,6 +145,15 @@ declare module 'vue' {
       UiAlertElement,
       'variant' | 'label' | 'dismissible',
       { 'ui-close': CustomEvent<void> & { currentTarget: UiAlertElement } }
+    >;
+    /** The page frame of an application: a header, a side navigation, the main content and a footer, each in its landmark (`banner`, `navigation`, `main`, `contentinfo`), with a skip link to the main content. When the shell is narrower than 48rem, the navigation collapses behind a button in the header and shows above the main content when opened. Put plain content in the slots, not `<header>`, `<nav>`, `<main>` or `<footer>` elements: the shell already renders the landmarks. */
+    'ui-app-shell': UiElementType<
+      UiAppShellElement,
+      'navLabel' | 'skipLabel' | 'navOpen',
+      {
+        'ui-close': CustomEvent<void> & { currentTarget: UiAppShellElement };
+        'ui-open': CustomEvent<void> & { currentTarget: UiAppShellElement };
+      }
     >;
     /** A picture of a person or an organisation: an image (`src`), else initials (from `initials` or `label`), else the `icon` slot, else a generic person glyph (`initials=""` skips the initials). An image that fails to load falls back the same way. `label` is the name screen readers hear, as an image ("Ada Lovelace"). Without it the avatar is decorative and hidden from them, which suits an avatar next to the visible name. */
     'ui-avatar': UiElementType<

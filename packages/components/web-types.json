@@ -133,6 +133,102 @@
           }
         },
         {
+          "name": "ui-app-shell",
+          "description": "The page frame of an application: a header, a side navigation, the main content and a\nfooter, each in its landmark (`banner`, `navigation`, `main`, `contentinfo`), with a skip\nlink to the main content. When the shell is narrower than 48rem, the navigation collapses\nbehind a button in the header and shows above the main content when opened.\n\nPut plain content in the slots, not `<header>`, `<nav>`, `<main>` or `<footer>`\nelements: the shell already renders the landmarks.\n\n---\n\n\n### **Events:**\n - **ui-open** - The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code.\n- **ui-close** - The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code.\n\n### **Slots:**\n - _default_ - The main content, in the `main` landmark.\n- **header** - Header content, in the `banner` landmark: product name, search, account menu.\n- **nav** - Side navigation content, in a `navigation` landmark named by `nav-label`.\n- **footer** - Footer content, in the `contentinfo` landmark. Not rendered when empty.\n\n### **CSS Properties:**\n - **--ui-app-shell-nav-width** - Width of the side navigation. Defaults to `16rem`. _(default: undefined)_\n- **--ui-app-shell-min-height** - Minimum block size of the shell. Defaults to `100dvh`. _(default: undefined)_\n\n### **CSS Parts:**\n - **header** - The `<header>`.\n- **nav** - The `<nav>`.\n- **body** - The `<main>`.\n- **footer** - The `<footer>`.\n- **control** - The button that shows and hides the navigation in the narrow layout.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "nav-label",
+              "description": "Accessible name of the navigation landmark and of the button that shows it, for example\n\"Main\". Needed when the `nav` slot has content.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "skip-label",
+              "description": "Text of the skip link, for example \"Skip to main content\". The skip link is rendered only\nwhen this is set.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "nav-open",
+              "description": "Whether the navigation is shown in the narrow layout. It is always shown in the wide layout.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The main content, in the `main` landmark."
+            },
+            {
+              "name": "header",
+              "description": "Header content, in the `banner` landmark: product name, search, account menu."
+            },
+            {
+              "name": "nav",
+              "description": "Side navigation content, in a `navigation` landmark named by `nav-label`."
+            },
+            {
+              "name": "footer",
+              "description": "Footer content, in the `contentinfo` landmark. Not rendered when empty."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-open",
+              "type": "CustomEvent<void>",
+              "description": "The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code."
+            },
+            {
+              "name": "ui-close",
+              "type": "CustomEvent<void>",
+              "description": "The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "navLabel",
+                "description": "Accessible name of the navigation landmark and of the button that shows it, for example\n\"Main\". Needed when the `nav` slot has content.",
+                "type": "string"
+              },
+              {
+                "name": "skipLabel",
+                "description": "Text of the skip link, for example \"Skip to main content\". The skip link is rendered only\nwhen this is set.",
+                "type": "string"
+              },
+              {
+                "name": "navOpen",
+                "description": "Whether the navigation is shown in the narrow layout. It is always shown in the wide layout.",
+                "type": "boolean"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-open",
+                "type": "CustomEvent<void>",
+                "description": "The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code."
+              },
+              {
+                "name": "ui-close",
+                "type": "CustomEvent<void>",
+                "description": "The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiAppShell",
+            "module": "@heliumui/ui/app-shell"
+          }
+        },
+        {
           "name": "ui-avatar-group",
           "description": "A row of overlapping avatars, such as the members of a team. With `max` it shows the first\n`max` avatars and a \"+N\" count for the rest.\n\nPut `ui-avatar` elements (or images of the same size) inside it; the group sets their size\nthrough `--ui-avatar-size`. Give each avatar a `label`, and the group a `label` that says\nwhat the people have in common (\"Project members\").\n\n---\n\n\n### **Slots:**\n - _default_ - The avatars.\n\n### **CSS Properties:**\n - **--ui-avatar-group-overlap** - How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. _(default: undefined)_\n- **--ui-avatar-group-ring-color** - The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. _(default: undefined)_\n\n### **CSS Parts:**\n - **count** - The \"+N\" count of avatars beyond `max`. Hidden when all avatars show.",
           "doc-url": "",
@@ -1531,7 +1627,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@414: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@414: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@417: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -6973,6 +7069,14 @@
           "description": "Space inside the alert. Defaults to `--ui-space-inset-md`."
         },
         {
+          "name": "--ui-app-shell-nav-width",
+          "description": "Width of the side navigation. Defaults to `16rem`."
+        },
+        {
+          "name": "--ui-app-shell-min-height",
+          "description": "Minimum block size of the shell. Defaults to `100dvh`."
+        },
+        {
           "name": "--ui-avatar-group-overlap",
           "description": "How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size."
         },
@@ -7609,6 +7713,26 @@
         {
           "name": "part(control)",
           "description": "The dismiss `<button>`. Rendered only with `dismissible`."
+        },
+        {
+          "name": "part(header)",
+          "description": "The `<header>`."
+        },
+        {
+          "name": "part(nav)",
+          "description": "The `<nav>`."
+        },
+        {
+          "name": "part(body)",
+          "description": "The `<main>`."
+        },
+        {
+          "name": "part(footer)",
+          "description": "The `<footer>`."
+        },
+        {
+          "name": "part(control)",
+          "description": "The button that shows and hides the navigation in the narrow layout."
         },
         {
           "name": "part(count)",

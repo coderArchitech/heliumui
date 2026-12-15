@@ -27,7 +27,7 @@ const items = html`
 const meta: Meta = {
   title: 'Actions/Split button',
   component: 'ui-split-button',
-  args: { ...args, label: 'Save', 'menu-label': 'More save options' },
+  args: { ...args, label: 'Save', menuLabel: 'More save options' },
   argTypes,
   render: (a) => template(a, items),
 };

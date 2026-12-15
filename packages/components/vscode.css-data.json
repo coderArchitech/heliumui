@@ -33,6 +33,16 @@
       "values": []
     },
     {
+      "name": "--ui-app-shell-nav-width",
+      "description": "Width of the side navigation. Defaults to `16rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-app-shell-min-height",
+      "description": "Minimum block size of the shell. Defaults to `100dvh`.",
+      "values": []
+    },
+    {
       "name": "--ui-avatar-group-overlap",
       "description": "How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size.",
       "values": []
@@ -823,6 +833,26 @@
     {
       "name": "::part(control)",
       "description": "The dismiss `<button>`. Rendered only with `dismissible`."
+    },
+    {
+      "name": "::part(header)",
+      "description": "The `<header>`."
+    },
+    {
+      "name": "::part(nav)",
+      "description": "The `<nav>`."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The `<main>`."
+    },
+    {
+      "name": "::part(footer)",
+      "description": "The `<footer>`."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The button that shows and hides the navigation in the narrow layout."
     },
     {
       "name": "::part(count)",

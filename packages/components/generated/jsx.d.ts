@@ -2,6 +2,7 @@
 
 import type { accordionKeyboard, UiAccordion } from '../dist/accordion/accordion.js';
 import type { alertKeyboard, UiAlert } from '../dist/alert/alert.js';
+import type { appShellKeyboard, UiAppShell } from '../dist/app-shell/app-shell.js';
 import type { UiAvatarGroup } from '../dist/avatar-group/avatar-group.js';
 import type { initialsOf, UiAvatar } from '../dist/avatar/avatar.js';
 import type { UiBadge } from '../dist/badge/badge.js';
@@ -264,6 +265,58 @@ and `danger` are announced at once (`role="alert"`), the others politely (`role=
   /** Shows a dismiss button. */
   'prop:dismissible'?: UiAlert['dismissible'] | undefined;
   /** The user pressed the dismiss button. Cancelable: `preventDefault()` keeps the alert shown; otherwise it sets `hidden`. Not fired from code. */
+  'on:ui-close'?: ((e: CustomEvent<void>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiAppShellProps = {
+  /** Accessible name of the navigation landmark and of the button that shows it, for example
+"Main". Needed when the `nav` slot has content. */
+  'nav-label'?: UiAppShell['navLabel'] | undefined;
+  /** Accessible name of the navigation landmark and of the button that shows it, for example
+"Main". Needed when the `nav` slot has content. */
+  navLabel?: UiAppShell['navLabel'] | undefined;
+  /** Text of the skip link, for example "Skip to main content". The skip link is rendered only
+when this is set. */
+  'skip-label'?: UiAppShell['skipLabel'] | undefined;
+  /** Text of the skip link, for example "Skip to main content". The skip link is rendered only
+when this is set. */
+  skipLabel?: UiAppShell['skipLabel'] | undefined;
+  /** Whether the navigation is shown in the narrow layout. It is always shown in the wide layout. */
+  'nav-open'?: UiAppShell['navOpen'] | undefined;
+  /** Whether the navigation is shown in the narrow layout. It is always shown in the wide layout. */
+  navOpen?: UiAppShell['navOpen'] | undefined;
+
+  /** The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code. */
+  'onui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code. */
+  'onui-close'?: ((e: CustomEvent<void>) => void) | undefined;
+};
+
+export type UiAppShellSolidJsProps = {
+  /** Accessible name of the navigation landmark and of the button that shows it, for example
+"Main". Needed when the `nav` slot has content. */
+  'attr:nav-label'?: UiAppShell['navLabel'] | undefined;
+  /** Accessible name of the navigation landmark and of the button that shows it, for example
+"Main". Needed when the `nav` slot has content. */
+  'prop:navLabel'?: UiAppShell['navLabel'] | undefined;
+  /** Text of the skip link, for example "Skip to main content". The skip link is rendered only
+when this is set. */
+  'attr:skip-label'?: UiAppShell['skipLabel'] | undefined;
+  /** Text of the skip link, for example "Skip to main content". The skip link is rendered only
+when this is set. */
+  'prop:skipLabel'?: UiAppShell['skipLabel'] | undefined;
+  /** Whether the navigation is shown in the narrow layout. It is always shown in the wide layout. */
+  'bool:nav-open'?: UiAppShell['navOpen'] | undefined;
+  /** Whether the navigation is shown in the narrow layout. It is always shown in the wide layout. */
+  'prop:navOpen'?: UiAppShell['navOpen'] | undefined;
+  /** The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code. */
+  'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code. */
   'on:ui-close'?: ((e: CustomEvent<void>) => void) | undefined;
 
   /** Set the innerHTML of the element */
@@ -2932,6 +2985,66 @@ export type CustomElements = {
    * - `control`: The dismiss `<button>`. Rendered only with `dismissible`.
    */
   'ui-alert': Partial<UiAlertProps & BaseProps<UiAlert> & BaseEvents>;
+
+  /**
+   * The page frame of an application: a header, a side navigation, the main content and a
+   * footer, each in its landmark (`banner`, `navigation`, `main`, `contentinfo`), with a skip
+   * link to the main content. When the shell is narrower than 48rem, the navigation collapses
+   * behind a button in the header and shows above the main content when opened.
+   *
+   * Put plain content in the slots, not `<header>`, `<nav>`, `<main>` or `<footer>`
+   * elements: the shell already renders the landmarks.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `nav-label`/`navLabel`: Accessible name of the navigation landmark and of the button that shows it, for example
+   * "Main". Needed when the `nav` slot has content.
+   * - `skip-label`/`skipLabel`: Text of the skip link, for example "Skip to main content". The skip link is rendered only
+   * when this is set.
+   * - `nav-open`/`navOpen`: Whether the navigation is shown in the narrow layout. It is always shown in the wide layout.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code.
+   * - `ui-close`: The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The main content, in the `main` landmark.
+   * - `header`: Header content, in the `banner` landmark: product name, search, account menu.
+   * - `nav`: Side navigation content, in a `navigation` landmark named by `nav-label`.
+   * - `footer`: Footer content, in the `contentinfo` landmark. Not rendered when empty.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-app-shell-nav-width`: Width of the side navigation. Defaults to `16rem`. (default: `undefined`)
+   * - `--ui-app-shell-min-height`: Minimum block size of the shell. Defaults to `100dvh`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `header`: The `<header>`.
+   * - `nav`: The `<nav>`.
+   * - `body`: The `<main>`.
+   * - `footer`: The `<footer>`.
+   * - `control`: The button that shows and hides the navigation in the narrow layout.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `nav-open`: The navigation is shown in the narrow layout.
+   */
+  'ui-app-shell': Partial<UiAppShellProps & BaseProps<UiAppShell> & BaseEvents>;
 
   /**
    * A row of overlapping avatars, such as the members of a team. With `max` it shows the first
@@ -6087,6 +6200,68 @@ export type CustomElementsSolidJs = {
   'ui-alert': Partial<UiAlertProps & UiAlertSolidJsProps & BaseProps<UiAlert> & BaseEvents>;
 
   /**
+   * The page frame of an application: a header, a side navigation, the main content and a
+   * footer, each in its landmark (`banner`, `navigation`, `main`, `contentinfo`), with a skip
+   * link to the main content. When the shell is narrower than 48rem, the navigation collapses
+   * behind a button in the header and shows above the main content when opened.
+   *
+   * Put plain content in the slots, not `<header>`, `<nav>`, `<main>` or `<footer>`
+   * elements: the shell already renders the landmarks.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `nav-label`/`navLabel`: Accessible name of the navigation landmark and of the button that shows it, for example
+   * "Main". Needed when the `nav` slot has content.
+   * - `skip-label`/`skipLabel`: Text of the skip link, for example "Skip to main content". The skip link is rendered only
+   * when this is set.
+   * - `nav-open`/`navOpen`: Whether the navigation is shown in the narrow layout. It is always shown in the wide layout.
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The user showed the navigation (narrow layout). Cancelable. Not fired when `navOpen` is set from code.
+   * - `ui-close`: The user hid the navigation (button or Escape). Cancelable. Not fired when `navOpen` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The main content, in the `main` landmark.
+   * - `header`: Header content, in the `banner` landmark: product name, search, account menu.
+   * - `nav`: Side navigation content, in a `navigation` landmark named by `nav-label`.
+   * - `footer`: Footer content, in the `contentinfo` landmark. Not rendered when empty.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-app-shell-nav-width`: Width of the side navigation. Defaults to `16rem`. (default: `undefined`)
+   * - `--ui-app-shell-min-height`: Minimum block size of the shell. Defaults to `100dvh`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `header`: The `<header>`.
+   * - `nav`: The `<nav>`.
+   * - `body`: The `<main>`.
+   * - `footer`: The `<footer>`.
+   * - `control`: The button that shows and hides the navigation in the narrow layout.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `nav-open`: The navigation is shown in the narrow layout.
+   */
+  'ui-app-shell': Partial<
+    UiAppShellProps & UiAppShellSolidJsProps & BaseProps<UiAppShell> & BaseEvents
+  >;
+
+  /**
    * A row of overlapping avatars, such as the members of a team. With `max` it shows the first
    * `max` avatars and a "+N" count for the rest.
    *
@@ -9231,6 +9406,10 @@ export type CustomCssProperties = {
   '--ui-alert-radius'?: string | undefined;
   /** Space inside the alert. Defaults to `--ui-space-inset-md`. */
   '--ui-alert-padding'?: string | undefined;
+  /** Width of the side navigation. Defaults to `16rem`. */
+  '--ui-app-shell-nav-width'?: string | undefined;
+  /** Minimum block size of the shell. Defaults to `100dvh`. */
+  '--ui-app-shell-min-height'?: string | undefined;
   /** How far each avatar overlaps the one before it. Defaults to a quarter of the avatar size. */
   '--ui-avatar-group-overlap'?: string | undefined;
   /** The ring that separates overlapping avatars. Defaults to `--ui-color-surface-default`. */
