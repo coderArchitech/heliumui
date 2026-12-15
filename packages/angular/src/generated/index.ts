@@ -45,6 +45,9 @@ import { UiRadioGroupComponent } from './radio-group';
 import { UiSegmentComponent } from './segment';
 import { UiSegmentedControlComponent } from './segmented-control';
 import { UiSelectComponent } from './select';
+import { UiSideNavComponent } from './side-nav';
+import { UiSideNavGroupComponent } from './side-nav-group';
+import { UiSideNavItemComponent } from './side-nav-item';
 import { UiSkeletonComponent } from './skeleton';
 import { UiSpinnerComponent } from './spinner';
 import { UiSplitButtonComponent } from './split-button';
@@ -118,6 +121,9 @@ export { UiRadioGroupComponent } from './radio-group';
 export { UiSegmentComponent } from './segment';
 export { UiSegmentedControlComponent } from './segmented-control';
 export { UiSelectComponent } from './select';
+export { UiSideNavComponent } from './side-nav';
+export { UiSideNavGroupComponent } from './side-nav-group';
+export { UiSideNavItemComponent } from './side-nav-item';
 export { UiSkeletonComponent } from './skeleton';
 export { UiSpinnerComponent } from './spinner';
 export { UiSplitButtonComponent } from './split-button';
@@ -193,6 +199,9 @@ export const UI_COMPONENTS = [
   UiSegmentComponent,
   UiSegmentedControlComponent,
   UiSelectComponent,
+  UiSideNavComponent,
+  UiSideNavGroupComponent,
+  UiSideNavItemComponent,
   UiSkeletonComponent,
   UiSpinnerComponent,
   UiSplitButtonComponent,

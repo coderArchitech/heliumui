@@ -47,6 +47,9 @@ import type { UiRadioGroup } from '../dist/radio-group/radio-group.js';
 import type { UiSegment } from '../dist/segmented-control/segment.js';
 import type { UiSegmentedControl } from '../dist/segmented-control/segmented-control.js';
 import type { UiSelect } from '../dist/select/select.js';
+import type { UiSideNav } from '../dist/side-nav/side-nav.js';
+import type { UiSideNavGroup } from '../dist/side-nav/side-nav-group.js';
+import type { UiSideNavItem } from '../dist/side-nav/side-nav-item.js';
 import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiSplitButton } from '../dist/split-button/split-button.js';
@@ -824,6 +827,31 @@ declare module 'svelte/elements' {
       'onui-open'?: (event: Event & { currentTarget: UiSelect }) => void;
       /** The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
       'onui-close'?: (event: Event & { currentTarget: UiSelect }) => void;
+    };
+    'ui-side-nav': HTMLAttributes<UiSideNav> & {
+      /** Accessible name of the navigation landmark, for example "Main". Without it there is no
+      landmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,
+      which already is one. */
+      label?: UiSideNav['label'] | null;
+      /** Collapses the navigation to its icons (a rail). Names stay the accessible names and show
+      as tooltips. Give every item and group an icon. */
+      collapsed?: UiSideNav['collapsed'] | null;
+    };
+    'ui-side-nav-group': HTMLAttributes<UiSideNavGroup> & {
+      /** The group name. Every group needs one, from this attribute or the `label` slot. */
+      label?: UiSideNavGroup['label'] | null;
+      /** Whether the group's items are shown. Set it on the group that holds the current page. */
+      expanded?: UiSideNavGroup['expanded'] | null;
+      /** The user expanded the group. Cancelable. Not fired when `expanded` is set from code. */
+      'onui-open'?: (event: CustomEvent<void> & { currentTarget: UiSideNavGroup }) => void;
+      /** The user collapsed the group. Cancelable. Not fired when `expanded` is set from code. */
+      'onui-close'?: (event: CustomEvent<void> & { currentTarget: UiSideNavGroup }) => void;
+    };
+    'ui-side-nav-item': HTMLAttributes<UiSideNavItem> & {
+      /** The URL of the page. Without it the item is plain text. */
+      href?: UiSideNavItem['href'] | null;
+      /** The item is the page the user is on (`aria-current="page"`). Mark one item. */
+      current?: UiSideNavItem['current'] | null;
     };
     'ui-skeleton': HTMLAttributes<UiSkeleton> & {
       /** Shape: lines of `text`, a `block` or a `circle`. */

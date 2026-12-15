@@ -330,6 +330,14 @@
       "types": "./dist/select/select.d.ts",
       "default": "./dist/select/select.js"
     },
+    "./side-nav": {
+      "types": "./dist/side-nav/define.d.ts",
+      "default": "./dist/side-nav/define.js"
+    },
+    "./side-nav/class": {
+      "types": "./dist/side-nav/side-nav.d.ts",
+      "default": "./dist/side-nav/side-nav.js"
+    },
     "./skeleton": {
       "types": "./dist/skeleton/define.d.ts",
       "default": "./dist/skeleton/define.js"

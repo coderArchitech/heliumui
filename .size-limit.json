@@ -430,6 +430,12 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-side-nav + ui-side-nav-group + ui-side-nav-item (incremental, medium)",
+    "path": "packages/components/dist/side-nav/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-skeleton (incremental, simple)",
     "path": "packages/components/dist/skeleton/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

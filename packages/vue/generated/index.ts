@@ -59,6 +59,9 @@ import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-gro
 import type { UiSegment as UiSegmentElement } from '@heliumui/ui/segmented-control';
 import type { UiSegmentedControl as UiSegmentedControlElement } from '@heliumui/ui/segmented-control';
 import type { UiSelect as UiSelectElement } from '@heliumui/ui/select';
+import type { UiSideNav as UiSideNavElement } from '@heliumui/ui/side-nav';
+import type { UiSideNavGroup as UiSideNavGroupElement } from '@heliumui/ui/side-nav';
+import type { UiSideNavItem as UiSideNavItemElement } from '@heliumui/ui/side-nav';
 import type { UiSkeleton as UiSkeletonElement } from '@heliumui/ui/skeleton';
 import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
 import type { UiSplitButton as UiSplitButtonElement } from '@heliumui/ui/split-button';
@@ -589,6 +592,19 @@ declare module 'vue' {
         'ui-open': Event & { currentTarget: UiSelectElement };
       }
     >;
+    /** The main navigation of an application, in a navigation landmark named by `label`: a list of `ui-side-nav-item` links and `ui-side-nav-group` sections that expand to show their own items. The app marks the page the user is on with `current` on its item. `collapsed` narrows it to icons (a rail), with each name as the accessible name and tooltip. */
+    'ui-side-nav': UiElementType<UiSideNavElement, 'label' | 'collapsed', {}>;
+    /** A section of a `ui-side-nav` that shows and hides its own items (`ui-side-nav-item`, or nested groups) behind a button, as a disclosure. */
+    'ui-side-nav-group': UiElementType<
+      UiSideNavGroupElement,
+      'label' | 'expanded',
+      {
+        'ui-close': CustomEvent<void> & { currentTarget: UiSideNavGroupElement };
+        'ui-open': CustomEvent<void> & { currentTarget: UiSideNavGroupElement };
+      }
+    >;
+    /** A link in a `ui-side-nav`, with an optional icon. Mark the page the user is on with `current`. When the navigation is `collapsed`, only the icon shows; the text stays the accessible name and becomes the tooltip (`title`). */
+    'ui-side-nav-item': UiElementType<UiSideNavItemElement, 'href' | 'current', {}>;
     /** A placeholder in the shape of content that is still loading: lines of text, a block (an image, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under `prefers-reduced-motion`. Skeletons are hidden from screen readers. Mark the region that is loading with `aria-busy="true"` and give it a visually hidden "Loading" text, or announce when it is ready, so screen-reader users know what is happening. Size a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`; text lines follow the surrounding font. */
     'ui-skeleton': UiElementType<UiSkeletonElement, 'variant' | 'lines', {}>;
     /** A spinning indicator for a wait of unknown length, such as loading a panel. Screen readers announce it as a busy progress bar named "Loading" (translated), or `label`. Use `ui-progress` when the amount of work is known, and `loading` on `ui-button` for a button's own action. */

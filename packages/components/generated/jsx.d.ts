@@ -126,6 +126,9 @@ import type {
 import type { UiOptionGroup } from '../dist/select/option-group.js';
 import type { UiOption } from '../dist/select/option.js';
 import type { UiOption, UiOptionGroup, selectKeyboard, UiSelect } from '../dist/select/select.js';
+import type { UiSideNavGroup } from '../dist/side-nav/side-nav-group.js';
+import type { SideNavEntry, UiSideNavItem } from '../dist/side-nav/side-nav-item.js';
+import type { sideNavKeyboard, UiSideNav } from '../dist/side-nav/side-nav.js';
 import type { UiSkeleton } from '../dist/skeleton/skeleton.js';
 import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type {
@@ -2322,6 +2325,86 @@ focus or firing `ui-open`/`ui-close`. */
   'on:ui-open'?: ((e: Event) => void) | undefined;
   /** The list closed after a user action. `detail.source` is `select` (an option was picked), `trigger` (the button was activated again) or `light-dismiss` (Escape or a click outside). Cancelable, except for `light-dismiss`. */
   'on:ui-close'?: ((e: Event) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSideNavGroupProps = {
+  /** The group name. Every group needs one, from this attribute or the `label` slot. */
+  label?: UiSideNavGroup['label'] | undefined;
+  /** Whether the group's items are shown. Set it on the group that holds the current page. */
+  expanded?: UiSideNavGroup['expanded'] | undefined;
+  /**  */
+  _rail?: UiSideNavGroup['_rail'] | undefined;
+
+  /** The user expanded the group. Cancelable. Not fired when `expanded` is set from code. */
+  'onui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user collapsed the group. Cancelable. Not fired when `expanded` is set from code. */
+  'onui-close'?: ((e: CustomEvent<void>) => void) | undefined;
+};
+
+export type UiSideNavGroupSolidJsProps = {
+  /** The group name. Every group needs one, from this attribute or the `label` slot. */
+  'prop:label'?: UiSideNavGroup['label'] | undefined;
+  /** Whether the group's items are shown. Set it on the group that holds the current page. */
+  'prop:expanded'?: UiSideNavGroup['expanded'] | undefined;
+  /**  */
+  'prop:_rail'?: UiSideNavGroup['_rail'] | undefined;
+  /** The user expanded the group. Cancelable. Not fired when `expanded` is set from code. */
+  'on:ui-open'?: ((e: CustomEvent<void>) => void) | undefined;
+  /** The user collapsed the group. Cancelable. Not fired when `expanded` is set from code. */
+  'on:ui-close'?: ((e: CustomEvent<void>) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSideNavItemProps = {
+  /** The URL of the page. Without it the item is plain text. */
+  href?: UiSideNavItem['href'] | undefined;
+  /** The item is the page the user is on (`aria-current="page"`). Mark one item. */
+  current?: UiSideNavItem['current'] | undefined;
+  /**  */
+  _rail?: UiSideNavItem['_rail'] | undefined;
+};
+
+export type UiSideNavItemSolidJsProps = {
+  /** The URL of the page. Without it the item is plain text. */
+  'prop:href'?: UiSideNavItem['href'] | undefined;
+  /** The item is the page the user is on (`aria-current="page"`). Mark one item. */
+  'prop:current'?: UiSideNavItem['current'] | undefined;
+  /**  */
+  'prop:_rail'?: UiSideNavItem['_rail'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiSideNavProps = {
+  /** Accessible name of the navigation landmark, for example "Main". Without it there is no
+landmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,
+which already is one. */
+  label?: UiSideNav['label'] | undefined;
+  /** Collapses the navigation to its icons (a rail). Names stay the accessible names and show
+as tooltips. Give every item and group an icon. */
+  collapsed?: UiSideNav['collapsed'] | undefined;
+};
+
+export type UiSideNavSolidJsProps = {
+  /** Accessible name of the navigation landmark, for example "Main". Without it there is no
+landmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,
+which already is one. */
+  'prop:label'?: UiSideNav['label'] | undefined;
+  /** Collapses the navigation to its icons (a rail). Names stay the accessible names and show
+as tooltips. Give every item and group an icon. */
+  'prop:collapsed'?: UiSideNav['collapsed'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -5527,6 +5610,129 @@ export type CustomElements = {
    * - `user-invalid`: The value is invalid (for example required and empty) and the user has left the select or tried to submit.
    */
   'ui-select': Partial<UiSelectProps & BaseProps<UiSelect> & BaseEvents>;
+
+  /**
+   * A section of a `ui-side-nav` that shows and hides its own items (`ui-side-nav-item`, or
+   * nested groups) behind a button, as a disclosure.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: The group name. Every group needs one, from this attribute or the `label` slot.
+   * - `expanded`: Whether the group's items are shown. Set it on the group that holds the current page.
+   * - `_rail`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The user expanded the group. Cancelable. Not fired when `expanded` is set from code.
+   * - `ui-close`: The user collapsed the group. Cancelable. Not fired when `expanded` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The group's `ui-side-nav-item` and `ui-side-nav-group` elements.
+   * - `label`: The group name, when it needs markup. Use the `label` attribute for plain text.
+   * - `icon`: An icon before the name; the only thing shown when the navigation is collapsed.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The `<button>` that shows and hides the items.
+   * - `icon`: Wrapper around the icon slot.
+   * - `label`: Wrapper around the group name.
+   * - `suffix`: The chevron, which turns when the group is expanded.
+   * - `body`: The list of the group's items (`role="list"`). Hidden while the group is not expanded.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `rail`: The navigation is collapsed to icons.
+   */
+  'ui-side-nav-group': Partial<UiSideNavGroupProps & BaseProps<UiSideNavGroup> & BaseEvents>;
+
+  /**
+   * A link in a `ui-side-nav`, with an optional icon. Mark the page the user is on with
+   * `current`. When the navigation is `collapsed`, only the icon shows; the text stays the
+   * accessible name and becomes the tooltip (`title`).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `href`: The URL of the page. Without it the item is plain text.
+   * - `current`: The item is the page the user is on (`aria-current="page"`). Mark one item.
+   * - `_rail`: undefined (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The page name.
+   * - `icon`: An icon before the name (for example `ui-icon`); the only thing shown when the navigation is collapsed.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<a>`, or a `<span>` when there is no `href`.
+   * - `icon`: Wrapper around the icon slot.
+   * - `label`: Wrapper around the page name.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `rail`: The navigation is collapsed to icons.
+   */
+  'ui-side-nav-item': Partial<UiSideNavItemProps & BaseProps<UiSideNavItem> & BaseEvents>;
+
+  /**
+   * The main navigation of an application, in a navigation landmark named by `label`: a list of
+   * `ui-side-nav-item` links and `ui-side-nav-group` sections that expand to show their own
+   * items. The app marks the page the user is on with `current` on its item. `collapsed` narrows
+   * it to icons (a rail), with each name as the accessible name and tooltip.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the navigation landmark, for example "Main". Without it there is no
+   * landmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,
+   * which already is one.
+   * - `collapsed`: Collapses the navigation to its icons (a rail). Names stay the accessible names and show
+   * as tooltips. Give every item and group an icon.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-side-nav-item` and `ui-side-nav-group` elements.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-side-nav-indent`: Indent of each nested level. Defaults to the icon size plus the gap, so nested names line up with their group's name. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The list of top-level items (`role="list"`), inside the `<nav>` when there is a `label`.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `collapsed`: The navigation is collapsed to icons.
+   */
+  'ui-side-nav': Partial<UiSideNavProps & BaseProps<UiSideNav> & BaseEvents>;
 
   /**
    * A placeholder in the shape of content that is still loading: lines of text, a block (an
@@ -8942,6 +9148,135 @@ export type CustomElementsSolidJs = {
   'ui-select': Partial<UiSelectProps & UiSelectSolidJsProps & BaseProps<UiSelect> & BaseEvents>;
 
   /**
+   * A section of a `ui-side-nav` that shows and hides its own items (`ui-side-nav-item`, or
+   * nested groups) behind a button, as a disclosure.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: The group name. Every group needs one, from this attribute or the `label` slot.
+   * - `expanded`: Whether the group's items are shown. Set it on the group that holds the current page.
+   * - `_rail`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-open`: The user expanded the group. Cancelable. Not fired when `expanded` is set from code.
+   * - `ui-close`: The user collapsed the group. Cancelable. Not fired when `expanded` is set from code.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The group's `ui-side-nav-item` and `ui-side-nav-group` elements.
+   * - `label`: The group name, when it needs markup. Use the `label` attribute for plain text.
+   * - `icon`: An icon before the name; the only thing shown when the navigation is collapsed.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The `<button>` that shows and hides the items.
+   * - `icon`: Wrapper around the icon slot.
+   * - `label`: Wrapper around the group name.
+   * - `suffix`: The chevron, which turns when the group is expanded.
+   * - `body`: The list of the group's items (`role="list"`). Hidden while the group is not expanded.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `rail`: The navigation is collapsed to icons.
+   */
+  'ui-side-nav-group': Partial<
+    UiSideNavGroupProps & UiSideNavGroupSolidJsProps & BaseProps<UiSideNavGroup> & BaseEvents
+  >;
+
+  /**
+   * A link in a `ui-side-nav`, with an optional icon. Mark the page the user is on with
+   * `current`. When the navigation is `collapsed`, only the icon shows; the text stays the
+   * accessible name and becomes the tooltip (`title`).
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `href`: The URL of the page. Without it the item is plain text.
+   * - `current`: The item is the page the user is on (`aria-current="page"`). Mark one item.
+   * - `_rail`: undefined (property only)
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The page name.
+   * - `icon`: An icon before the name (for example `ui-icon`); the only thing shown when the navigation is collapsed.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<a>`, or a `<span>` when there is no `href`.
+   * - `icon`: Wrapper around the icon slot.
+   * - `label`: Wrapper around the page name.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `rail`: The navigation is collapsed to icons.
+   */
+  'ui-side-nav-item': Partial<
+    UiSideNavItemProps & UiSideNavItemSolidJsProps & BaseProps<UiSideNavItem> & BaseEvents
+  >;
+
+  /**
+   * The main navigation of an application, in a navigation landmark named by `label`: a list of
+   * `ui-side-nav-item` links and `ui-side-nav-group` sections that expand to show their own
+   * items. The app marks the page the user is on with `current` on its item. `collapsed` narrows
+   * it to icons (a rail), with each name as the accessible name and tooltip.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`: Accessible name of the navigation landmark, for example "Main". Without it there is no
+   * landmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,
+   * which already is one.
+   * - `collapsed`: Collapses the navigation to its icons (a rail). Names stay the accessible names and show
+   * as tooltips. Give every item and group an icon.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-side-nav-item` and `ui-side-nav-group` elements.
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-side-nav-indent`: Indent of each nested level. Defaults to the icon size plus the gap, so nested names line up with their group's name. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The list of top-level items (`role="list"`), inside the `<nav>` when there is a `label`.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `collapsed`: The navigation is collapsed to icons.
+   */
+  'ui-side-nav': Partial<
+    UiSideNavProps & UiSideNavSolidJsProps & BaseProps<UiSideNav> & BaseEvents
+  >;
+
+  /**
    * A placeholder in the shape of content that is still loading: lines of text, a block (an
    * image, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under
    * `prefers-reduced-motion`.
@@ -10037,6 +10372,8 @@ export type CustomCssProperties = {
   '--ui-select-border-color'?: string | undefined;
   /** Maximum block size of the list before it scrolls. Defaults to `20rem`. */
   '--ui-select-panel-max-height'?: string | undefined;
+  /** Indent of each nested level. Defaults to the icon size plus the gap, so nested names line up with their group's name. */
+  '--ui-side-nav-indent'?: string | undefined;
   /** Colour of the placeholder. Defaults to `--ui-color-border-subtle`. */
   '--ui-skeleton-color'?: string | undefined;
   /** Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). */

@@ -643,6 +643,11 @@
       "values": []
     },
     {
+      "name": "--ui-side-nav-indent",
+      "description": "Indent of each nested level. Defaults to the icon size plus the gap, so nested names line up with their group's name.",
+      "values": []
+    },
+    {
       "name": "--ui-skeleton-color",
       "description": "Colour of the placeholder. Defaults to `--ui-color-border-subtle`.",
       "values": []
@@ -1458,6 +1463,42 @@
     {
       "name": "::part(error)",
       "description": "The validation message, a polite live region."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The `<button>` that shows and hides the items."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the icon slot."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the group name."
+    },
+    {
+      "name": "::part(suffix)",
+      "description": "The chevron, which turns when the group is expanded."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The list of the group's items (`role=\"list\"`). Hidden while the group is not expanded."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The native `<a>`, or a `<span>` when there is no `href`."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the icon slot."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the page name."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The list of top-level items (`role=\"list\"`), inside the `<nav>` when there is a `label`."
     },
     {
       "name": "::part(control)",

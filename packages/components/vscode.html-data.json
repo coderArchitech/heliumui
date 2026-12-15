@@ -1964,6 +1964,57 @@
       "references": []
     },
     {
+      "name": "ui-side-nav-group",
+      "description": "A section of a `ui-side-nav` that shows and hides its own items (`ui-side-nav-item`, or\nnested groups) behind a button, as a disclosure.\n---\n\n\n### **Events:**\n - **ui-open** - The user expanded the group. Cancelable. Not fired when `expanded` is set from code.\n- **ui-close** - The user collapsed the group. Cancelable. Not fired when `expanded` is set from code.\n\n### **Methods:**\n \n\n### **Slots:**\n - _default_ - The group's `ui-side-nav-item` and `ui-side-nav-group` elements.\n- **label** - The group name, when it needs markup. Use the `label` attribute for plain text.\n- **icon** - An icon before the name; the only thing shown when the navigation is collapsed.\n\n### **CSS Parts:**\n - **control** - The `<button>` that shows and hides the items.\n- **icon** - Wrapper around the icon slot.\n- **label** - Wrapper around the group name.\n- **suffix** - The chevron, which turns when the group is expanded.\n- **body** - The list of the group's items (`role=\"list\"`). Hidden while the group is not expanded.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "The group name. Every group needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "expanded",
+          "description": "Whether the group's items are shown. Set it on the group that holds the current page.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-side-nav-item",
+      "description": "A link in a `ui-side-nav`, with an optional icon. Mark the page the user is on with\n`current`. When the navigation is `collapsed`, only the icon shows; the text stays the\naccessible name and becomes the tooltip (`title`).\n---\n\n\n### **Methods:**\n \n\n### **Slots:**\n - _default_ - The page name.\n- **icon** - An icon before the name (for example `ui-icon`); the only thing shown when the navigation is collapsed.\n\n### **CSS Parts:**\n - **control** - The native `<a>`, or a `<span>` when there is no `href`.\n- **icon** - Wrapper around the icon slot.\n- **label** - Wrapper around the page name.",
+      "attributes": [
+        {
+          "name": "href",
+          "description": "The URL of the page. Without it the item is plain text.",
+          "values": []
+        },
+        {
+          "name": "current",
+          "description": "The item is the page the user is on (`aria-current=\"page\"`). Mark one item.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-side-nav",
+      "description": "The main navigation of an application, in a navigation landmark named by `label`: a list of\n`ui-side-nav-item` links and `ui-side-nav-group` sections that expand to show their own\nitems. The app marks the page the user is on with `current` on its item. `collapsed` narrows\nit to icons (a rail), with each name as the accessible name and tooltip.\n---\n\n\n### **Slots:**\n - _default_ - The `ui-side-nav-item` and `ui-side-nav-group` elements.\n\n### **CSS Properties:**\n - **--ui-side-nav-indent** - Indent of each nested level. Defaults to the icon size plus the gap, so nested names line up with their group's name. _(default: undefined)_\n\n### **CSS Parts:**\n - **body** - The list of top-level items (`role=\"list\"`), inside the `<nav>` when there is a `label`.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Accessible name of the navigation landmark, for example \"Main\". Without it there is no\nlandmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,\nwhich already is one.",
+          "values": []
+        },
+        {
+          "name": "collapsed",
+          "description": "Collapses the navigation to its icons (a rail). Names stay the accessible names and show\nas tooltips. Give every item and group an icon.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-skeleton",
       "description": "A placeholder in the shape of content that is still loading: lines of text, a block (an\nimage, a chart, a card) or a circle (an avatar). It pulses gently, and stays still under\n`prefers-reduced-motion`.\n\nSkeletons are hidden from screen readers. Mark the region that is loading with\n`aria-busy=\"true\"` and give it a visually hidden \"Loading\" text, or announce when it is\nready, so screen-reader users know what is happening.\n\nSize a block with CSS (`inline-size`, `block-size`) and a circle with `--ui-skeleton-size`;\ntext lines follow the surrounding font.\n---\n\n\n### **CSS Properties:**\n - **--ui-skeleton-color** - Colour of the placeholder. Defaults to `--ui-color-border-subtle`. _(default: undefined)_\n- **--ui-skeleton-radius** - Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks). _(default: undefined)_\n- **--ui-skeleton-size** - Diameter of a circle. Defaults to `--ui-space-8`. _(default: undefined)_",
       "attributes": [

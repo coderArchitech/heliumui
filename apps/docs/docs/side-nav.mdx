@@ -1,0 +1,72 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/side-nav/side-nav.stories';
+
+<Meta of={Stories} />
+
+# Side navigation <StatusBadge tag="ui-side-nav" /> <SizeBadge tag="ui-side-nav" />
+
+The main navigation of an application: links and expandable groups, with the current page marked.
+
+## Overview
+
+Use `ui-side-nav` for the vertical navigation of an application, usually in the `nav` slot of `ui-app-shell`.
+
+- `import '@heliumui/ui/side-nav'` defines `ui-side-nav`, `ui-side-nav-group` and `ui-side-nav-item`.
+- `ui-side-nav-item` is a link (`href`) with an optional icon in its `icon` slot. Set `current` on the item for the page the user is on; the app sets it from its route.
+- `ui-side-nav-group` shows and hides its own items (and nested groups) behind a button. The user's toggle fires a cancelable `ui-open` or `ui-close`; setting `expanded` from code fires nothing. Expand the group that holds the current page.
+- `collapsed` narrows the navigation to an icon rail. The names stay the accessible names and show as tooltips, so give every item and group an icon.
+- `label` names the navigation landmark ("Main"). Inside `ui-app-shell`'s `nav` slot, leave it out: the shell already renders the landmark, and the side navigation then renders a plain list.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Collapsed} />
+
+<Canvas of={Stories.Groups} />
+
+<Canvas of={Stories.TextOnly} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-side-nav" />
+
+Render items from your routes and bind `current` to the active route: React `SideNav`, `SideNavGroup` and `SideNavItem` (`current={pathname === href}`), Angular `[current]`, Vue `:current`. Bind `expanded` with `onUiOpen`/`onUiClose` (React), `(uiOpen)`/`(uiClose)` (Angular) or `@ui-open`/`@ui-close` (Vue) if you keep it in state. For client-side routing, handle the `click` on an item and call your router with `preventDefault()`.
+
+## API
+
+<ApiTables tag="ui-side-nav" />
+
+<ApiTables tag="ui-side-nav-group" />
+
+<ApiTables tag="ui-side-nav-item" />
+
+## Accessibility
+
+- **Roles:** a `navigation` landmark named by `label` (none without it), containing a list of items; a group is a button with `aria-expanded` and a nested list. A missing `label` outside a landmark logs a development warning; so does a group without a name.
+- **Current page:** the current item has `aria-current="page"` and the selection colours (Highlight in forced colours).
+- **Collapsed:** the names are visually hidden but remain the accessible names, and show as tooltips.
+- **Keyboard:** <KeyboardTable tag="ui-side-nav" />
+- **Screen readers:** "Main, navigation, list, 4 items", "Orders, button, expanded". The NVDA/VoiceOver pass is pending.
+
+## Do and don't
+
+- **Do** mark exactly one item as `current`, and expand its group.
+- **Do** keep it shallow: one level of groups is usually enough.
+- **Don't** use it for commands; use `ui-menu` or buttons.
+- **Don't** collapse it to icons without an icon on every item and group.
+
+## Related components
+
+- `ui-app-shell`: the page frame whose `nav` slot holds the side navigation.
+- `ui-breadcrumbs`: the path to the current page.
+- `ui-tabs`: switch between views within a page.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-side-nav` (`label`, `collapsed`), `ui-side-nav-group` (`label`, `expanded`, `ui-open`/`ui-close`) and `ui-side-nav-item` (`href`, `current`).

@@ -770,7 +770,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@255: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@255: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@255: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@258: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@258: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@258: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             }
           ],
@@ -2351,7 +2351,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1051: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1056: string } } & HTMLElement"
               }
             },
             {
@@ -4651,7 +4651,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@422: {  }, __@dispose@1278: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@425: {  }, __@dispose@1283: {  } } | undefined"
               }
             },
             {
@@ -6023,7 +6023,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@422: {  }, __@dispose@1278: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@425: {  }, __@dispose@1283: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -7255,7 +7255,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@422: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@422: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@425: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@425: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -7508,7 +7508,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@422: {  }, __@dispose@1278: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@425: {  }, __@dispose@1283: {  } } | undefined"
               }
             },
             {
@@ -7603,7 +7603,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@255: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@255: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@255: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@258: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@258: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@258: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -19247,7 +19247,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@422: {  }, __@dispose@1278: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@425: {  }, __@dispose@1283: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -25391,6 +25391,620 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/side-nav/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/side-nav/side-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/side-nav/side-nav-group.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/side-nav/side-nav-item.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-side-nav",
+          "declaration": {
+            "name": "UiSideNav",
+            "module": "src/side-nav/side-nav.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-side-nav-group",
+          "declaration": {
+            "name": "UiSideNavGroup",
+            "module": "src/side-nav/side-nav-group.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-side-nav-item",
+          "declaration": {
+            "name": "UiSideNavItem",
+            "module": "src/side-nav/side-nav-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/side-nav/side-nav-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A section of a `ui-side-nav` that shows and hides its own items (`ui-side-nav-item`, or\nnested groups) behind a button, as a disclosure.",
+          "name": "UiSideNavGroup",
+          "cssParts": [
+            {
+              "description": "The `<button>` that shows and hides the items.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the icon slot.",
+              "name": "icon"
+            },
+            {
+              "description": "Wrapper around the group name.",
+              "name": "label"
+            },
+            {
+              "description": "The chevron, which turns when the group is expanded.",
+              "name": "suffix"
+            },
+            {
+              "description": "The list of the group's items (`role=\"list\"`). Hidden while the group is not expanded.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The group's `ui-side-nav-item` and `ui-side-nav-group` elements.",
+              "name": ""
+            },
+            {
+              "description": "The group name, when it needs markup. Use the `label` attribute for plain text.",
+              "name": "label"
+            },
+            {
+              "description": "An icon before the name; the only thing shown when the navigation is collapsed.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The group name. Every group needs one, from this attribute or the `label` slot.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the group's items are shown. Set it on the group that holds the current page.",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#icon",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['icon'])",
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderLabel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "description": "The icon slot and the label; the label is visually hidden in the rail layout.",
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_rail",
+              "privacy": "public",
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user expanded the group. Cancelable. Not fired when `expanded` is set from code.",
+              "name": "ui-open"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<void>"
+              },
+              "description": "The user collapsed the group. Cancelable. Not fired when `expanded` is set from code.",
+              "name": "ui-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The group name. Every group needs one, from this attribute or the `label` slot.",
+              "fieldName": "label"
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the group's items are shown. Set it on the group that holds the current page.",
+              "fieldName": "expanded"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The navigation is collapsed to icons.",
+              "name": "rail"
+            }
+          ],
+          "superclass": {
+            "name": "SideNavEntry",
+            "module": "src/side-nav/side-nav-item.ts"
+          },
+          "tagName": "ui-side-nav-group",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiSideNavGroup",
+          "declaration": {
+            "name": "UiSideNavGroup",
+            "module": "src/side-nav/side-nav-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/side-nav/side-nav-item.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Behaviour shared by `ui-side-nav-item` and `ui-side-nav-group`: the `listitem` role, and the\nicon-only (rail) layout that `ui-side-nav` turns on with `collapsed`. Not an element of its own.",
+          "name": "SideNavEntry",
+          "members": [
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#icon",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['icon'])"
+            },
+            {
+              "kind": "method",
+              "name": "renderLabel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "description": "The icon slot and the label; the label is visually hidden in the rail layout."
+            },
+            {
+              "kind": "field",
+              "name": "_rail",
+              "privacy": "public"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          }
+        },
+        {
+          "kind": "class",
+          "description": "A link in a `ui-side-nav`, with an optional icon. Mark the page the user is on with\n`current`. When the navigation is `collapsed`, only the icon shows; the text stays the\naccessible name and becomes the tooltip (`title`).",
+          "name": "UiSideNavItem",
+          "cssParts": [
+            {
+              "description": "The native `<a>`, or a `<span>` when there is no `href`.",
+              "name": "control"
+            },
+            {
+              "description": "Wrapper around the icon slot.",
+              "name": "icon"
+            },
+            {
+              "description": "Wrapper around the page name.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The page name.",
+              "name": ""
+            },
+            {
+              "description": "An icon before the name (for example `ui-icon`); the only thing shown when the navigation is collapsed.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...UiElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The URL of the page. Without it the item is plain text.",
+              "attribute": "href",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The item is the page the user is on (`aria-current=\"page\"`). Mark one item.",
+              "attribute": "current",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#icon",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['icon'])",
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderLabel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "description": "The icon slot and the label; the label is visually hidden in the rail layout.",
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_rail",
+              "privacy": "public",
+              "inheritedFrom": {
+                "name": "SideNavEntry",
+                "module": "src/side-nav/side-nav-item.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "href",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The URL of the page. Without it the item is plain text.",
+              "fieldName": "href"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The item is the page the user is on (`aria-current=\"page\"`). Mark one item.",
+              "fieldName": "current"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The navigation is collapsed to icons.",
+              "name": "rail"
+            }
+          ],
+          "superclass": {
+            "name": "SideNavEntry",
+            "module": "src/side-nav/side-nav-item.ts"
+          },
+          "tagName": "ui-side-nav-item",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SideNavEntry",
+          "declaration": {
+            "name": "SideNavEntry",
+            "module": "src/side-nav/side-nav-item.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiSideNavItem",
+          "declaration": {
+            "name": "UiSideNavItem",
+            "module": "src/side-nav/side-nav-item.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/side-nav/side-nav.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "sideNavKeyboard",
+          "default": "[ { keys: ['Tab'], action: 'Move to the next link or group button' }, { keys: ['Enter'], action: 'Follow the focused link' }, { keys: ['Enter', ' '], action: 'On a group button: show or hide the group’s items' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support ([APG disclosure navigation](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)):\nlinks and group buttons are ordinary tab stops; a collapsed group's items are skipped."
+        },
+        {
+          "kind": "class",
+          "description": "The main navigation of an application, in a navigation landmark named by `label`: a list of\n`ui-side-nav-item` links and `ui-side-nav-group` sections that expand to show their own\nitems. The app marks the page the user is on with `current` on its item. `collapsed` narrows\nit to icons (a rail), with each name as the accessible name and tooltip.",
+          "name": "UiSideNav",
+          "cssProperties": [
+            {
+              "description": "Indent of each nested level. Defaults to the icon size plus the gap, so nested names line up with their group's name.",
+              "name": "--ui-side-nav-indent"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The list of top-level items (`role=\"list\"`), inside the `<nav>` when there is a `label`.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `ui-side-nav-item` and `ui-side-nav-group` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark, for example \"Main\". Without it there is no\nlandmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,\nwhich already is one.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Collapses the navigation to its icons (a rail). Names stay the accessible names and show\nas tooltips. Give every item and group an icon.",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "description": "Tells every item and group whether the navigation is collapsed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the navigation landmark, for example \"Main\". Without it there is no\nlandmark of its own: leave it out inside `ui-app-shell`'s `nav` slot or another `<nav>`,\nwhich already is one.",
+              "fieldName": "label"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Collapses the navigation to its icons (a rail). Names stay the accessible names and show\nas tooltips. Give every item and group an icon.",
+              "fieldName": "collapsed"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The navigation is collapsed to icons.",
+              "name": "collapsed"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-side-nav",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block",
+          "keyboardMap": {
+            "name": "sideNavKeyboard",
+            "entries": [
+              {
+                "keys": ["Tab"],
+                "action": "Move to the next link or group button"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "Follow the focused link"
+              },
+              {
+                "keys": ["Enter", " "],
+                "action": "On a group button: show or hide the group’s items"
+              }
+            ],
+            "module": "src/side-nav/side-nav.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "sideNavKeyboard",
+          "declaration": {
+            "name": "sideNavKeyboard",
+            "module": "src/side-nav/side-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiSideNav",
+          "declaration": {
+            "name": "UiSideNav",
+            "module": "src/side-nav/side-nav.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/skeleton/define.ts",
       "declarations": [],
       "exports": [
@@ -30017,7 +30631,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@422: {  }, __@dispose@1278: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@425: {  }, __@dispose@1283: {  } } | undefined"
               }
             },
             {
