@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Server rendering" />
+
+# Server rendering
+
+Components render on the server with [`@lit-labs/ssr`](https://lit.dev/docs/ssr/overview/) into Declarative Shadow DOM and hydrate on the client. Server rendering is optional: without it, components render on the client and `@heliumui/ui/styles/global.css` reserves their space, so there is no layout shift. `@lit-labs/ssr` is a Lit Labs package, so every component also works client-only.
+
+## Support levels
+
+Each component page shows its level in the **SSR** badge next to its status and size.
+
+| Level           | What the server sends                                                                                                                                                                                                                                  | Components                                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| **Full**        | The shadow root and the slotted content. State that depends on child elements (the selected tab, the current step, a field's error text, an avatar group's overflow count) and translations from an ancestor's `lang` apply when the element hydrates. | Most components: button, input, tabs, card, alert, table, tree, …                                          |
+| **Shell**       | The trigger or frame. Panels (menus, listboxes, calendars, dialog content) render on the client when they open.                                                                                                                                        | Popover, tooltip, menu, select, combobox, multi-select, date pickers, dialog, drawer, split button, toasts |
+| **Client only** | An empty frame: the component measures the viewport to decide what to render.                                                                                                                                                                          | Data grid, virtual list                                                                                    |
+
+## Rendering with Lit SSR
+
+Load the hydrate support before any component module on the client:
+
+```ts
+// client entry
+import '@lit-labs/ssr-client/lit-element-hydrate-support.js';
+import '@heliumui/ui/button';
+```
+
+```ts
+// server (Astro, Eleventy, plain Node)
+import { render } from '@lit-labs/ssr';
+import { collectResult } from '@lit-labs/ssr/lib/render-result.js';
+import { html } from 'lit';
+import '@heliumui/ui/button';
+
+const page = await collectResult(render(html`<ui-button variant="primary">Save</ui-button>`));
+```
+
+- Every entry point imports in plain Node: no `window` or `document` at import time.
+- On the server, an element only knows its own attributes. Put `lang` on the element (or render the page's language into it) if server output must be translated; otherwise the server renders English and the client switches to the nearest `lang` on hydration.
+- Next.js, Nuxt and Angular render the tags and upgrade them on the client; see the framework adapters.
+
+## How it is tested
+
+- `ssr.node.test.ts` renders every element with `@lit-labs/ssr` and keeps its HTML as a snapshot (`packages/components/src/__snapshots__/ssr/`).
+- `ssr-hydration.test.ts` parses those snapshots in Chromium, Firefox and WebKit, hydrates them and fails on any hydration mismatch.
+- `entries.node.test.ts` imports every package entry point in plain Node.

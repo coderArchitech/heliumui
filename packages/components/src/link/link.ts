@@ -29,6 +29,7 @@ export const linkKeyboard = [
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: inline
  * @slot - The link text.
  * @csspart control - The native `<a>`.

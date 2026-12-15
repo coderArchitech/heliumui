@@ -24,11 +24,15 @@ export const DEFAULT_SLOT = '[default]';
  *
  * Keep the `<slot>` in the template even when it is empty (hidden), or `slotchange` never
  * fires when content is added later. On the server `has()` returns `true`, so every wrapper
- * renders and the client prunes empty ones after hydration (TDD §18).
+ * renders. A server-rendered host (its Declarative Shadow DOM exists when it upgrades) keeps
+ * answering `true` for the render that hydrates, so the client's first render matches the
+ * server's, and prunes empty wrappers in the update after it (TDD §18).
  */
 export class HasSlotController implements ReactiveController {
   readonly #host: ReactiveControllerHost & HTMLElement;
   readonly #names: readonly string[];
+  /** The server-rendered shadow root, until the host has hydrated. */
+  #ssr: ShadowRoot | null;
 
   /**
    * @param host - The component.
@@ -38,6 +42,14 @@ export class HasSlotController implements ReactiveController {
     this.#host = host;
     this.#names = names;
     host.addController(this);
+    // Declarative Shadow DOM exists before upgrade: answer as the server did for the render
+    // that hydrates, then prune, after that update (no change-in-update warning).
+    if ((this.#ssr = host.shadowRoot)) {
+      host.updateComplete.then(() => {
+        this.#ssr = null;
+        host.requestUpdate();
+      });
+    }
   }
 
   /**
@@ -47,7 +59,7 @@ export class HasSlotController implements ReactiveController {
    * @param name - A slot name, or `'[default]'`.
    */
   has(name: string): boolean {
-    if (isServer) return true;
+    if (isServer || this.#ssr) return true;
     for (const node of this.#host.childNodes) {
       if (node.nodeType === Node.TEXT_NODE) {
         if (name === DEFAULT_SLOT && node.textContent!.trim()) return true;

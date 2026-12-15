@@ -4,6 +4,7 @@
 // Testing Library queries do not cross shadow roots, so play functions find the host with
 // `canvasElement.querySelector` and reach the inner `<input>` through its `control` part.
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
+import { getTranslation } from '@heliumui/core/localize';
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import { expect, fn, userEvent } from 'storybook/test';
@@ -34,7 +35,7 @@ const host = (root: HTMLElement, index = 0) =>
   root.querySelectorAll<UiNumberInput>('ui-number-input')[index]!;
 const control = (el: UiNumberInput) =>
   el.shadowRoot!.querySelector<HTMLInputElement>('[part="control"]')!;
-const stepper = (el: UiNumberInput, name: 'Increase' | 'Decrease') =>
+const stepper = (el: UiNumberInput, name: string) =>
   el.shadowRoot!.querySelector<HTMLButtonElement>(`button[aria-label="${name}"]`)!;
 
 /** Playground: change the controls. */
@@ -255,7 +256,8 @@ export const RTL: Story = {
   play: async ({ canvasElement }) => {
     const el = host(canvasElement);
     const input = control(el).getBoundingClientRect();
-    const plus = stepper(el, 'Increase').getBoundingClientRect();
+    // The Arabic pack is registered in Storybook's preview; English when it is not.
+    const plus = stepper(el, getTranslation('ar').increment).getBoundingClientRect();
     await expect(plus.right).toBeLessThanOrEqual(input.left);
   },
 };

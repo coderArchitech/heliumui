@@ -13,7 +13,7 @@ const BLOCKS: Record<string, string> = {
 const page = (sections: readonly string[] = REQUIRED_SECTIONS, extra = '') =>
   [
     '<Meta of={Stories} />',
-    '# X <StatusBadge tag="ui-x" /> <SizeBadge tag="ui-x" />',
+    '# X <StatusBadge tag="ui-x" /> <SizeBadge tag="ui-x" /> <SsrBadge tag="ui-x" />',
     ...sections.map((s) => `## ${s}\n\n${BLOCKS[s] ?? 'Text.'}\n`),
     extra,
   ].join('\n');
@@ -42,12 +42,14 @@ describe('MDX completeness check', () => {
     const swapped = [sections[1]!, sections[0]!, ...sections.slice(2)];
     const mdx = page(swapped)
       .replace('<ApiTables tag="ui-x" />', '')
-      .replace('<SizeBadge tag="ui-x" />', '');
+      .replace('<SizeBadge tag="ui-x" />', '')
+      .replace('<SsrBadge tag="ui-x" />', '');
     const messages = checkDocs(manifest, pages({ 'input.mdx': mdx, 'tabs.mdx': page() })).map(
       (p) => p.message,
     );
     expect(messages).toEqual([
       'missing <SizeBadge />.',
+      'missing <SsrBadge />.',
       'section "## Playground" is out of order.',
       'section "## API" must use <ApiTables />.',
       'missing section "## Changelog".',

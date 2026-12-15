@@ -54,6 +54,7 @@ export abstract class SideNavEntry extends UiElement {
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr full
  * @reserve display: block
  * @slot - The page name.
  * @slot icon - An icon before the name (for example `ui-icon`); the only thing shown when the navigation is collapsed.

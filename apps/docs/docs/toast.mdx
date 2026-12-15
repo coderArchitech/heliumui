@@ -1,10 +1,17 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
-import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import {
+  ApiTables,
+  FrameworkTabs,
+  KeyboardTable,
+  SizeBadge,
+  SsrBadge,
+  StatusBadge,
+} from '../blocks';
 import * as Stories from '../../../packages/components/src/toast/toast.stories';
 
 <Meta of={Stories} />
 
-# Toast <StatusBadge tag="ui-toast" /> <SizeBadge tag="ui-toast" />
+# Toast <StatusBadge tag="ui-toast" /> <SizeBadge tag="ui-toast" /> <SsrBadge tag="ui-toast" />
 
 A short, temporary notification in the bottom inline-end corner of the viewport, read by screen readers without moving focus.
 

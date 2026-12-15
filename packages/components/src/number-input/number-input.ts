@@ -45,6 +45,7 @@ const stepConverter = {
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr full
  * @model valueAsNumber input
  * @keyboard numberInputKeyboard
  * @reserve display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)

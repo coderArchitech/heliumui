@@ -5,7 +5,7 @@
  *
  * @module
  */
-import { PRIORITIES, SIZE_TIERS, STATUSES } from './types.ts';
+import { PRIORITIES, SIZE_TIERS, SSR_LEVELS, STATUSES } from './types.ts';
 import type { ElementDoc, Manifest } from './types.ts';
 
 export interface Problem {
@@ -94,6 +94,10 @@ export function checkCompleteness(
     if (blank(el.size)) report(`missing @size (${SIZE_TIERS.join(' | ')}).`);
     else if (!(SIZE_TIERS as readonly string[]).includes(el.size!)) {
       report(`@size "${el.size}" must be one of ${SIZE_TIERS.join(', ')}.`);
+    }
+    if (blank(el.ssr)) report(`missing @ssr (${SSR_LEVELS.join(' | ')}).`);
+    else if (!(SSR_LEVELS as readonly string[]).includes(el.ssr!)) {
+      report(`@ssr "${el.ssr}" must be one of ${SSR_LEVELS.join(', ')}.`);
     }
 
     for (const member of el.members ?? []) {

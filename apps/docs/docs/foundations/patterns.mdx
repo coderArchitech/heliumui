@@ -1,0 +1,23 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Patterns/Introduction" />
+
+# Patterns
+
+Page recipes built only from `ui-*` components, with spacing from `ui-stack` and `ui-grid` and colours from tokens. Each one runs axe in the light, dark and high-contrast themes, and its play function checks the main interaction. Copy them as a starting point; the stories' source is in `apps/docs/stories/patterns/`.
+
+| Recipe                         | Components                                                                | What it shows                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| CRUD list                      | app shell, side nav, breadcrumbs, input, select, table, badge, pagination | Filters, multiple selection with a bulk-action bar, sortable columns, paging        |
+| Filter bar                     | input, select, segmented control, tag                                     | Removable active filters; focus moves to the next filter when one is removed        |
+| Settings                       | tabs, grid, divider, input, textarea, select, radio group, switch, alert  | Sectioned forms, a save confirmation, settings that apply at once                   |
+| Sign-in                        | card, input, checkbox, link, alert, button                                | Native form validation and a failed sign-in message                                 |
+| Wizard                         | stepper, input, select, radio group, description list                     | A linear stepper; the app validates each step and moves focus to the step's heading |
+| Dashboard                      | stat, grid, table, link, progress, badge, segmented control               | Key figures with trends, a short table and progress towards targets                 |
+| Empty, error and loading pages | empty state, alert, skeleton, spinner                                     | What a list page shows before it has data, when loading fails, and while it loads   |
+
+## Page header
+
+The recipes share a page header: breadcrumbs, an `h1`, a short description and the page's actions in a `ui-stack` row with `justify="between"`.
+
+Avoid `align="center"` and `align="end"` on a `ui-stack` or `ui-grid` that holds text. `align` is also an old HTML presentational attribute, and Chromium applies it to custom elements as `text-align`, so the text inside is centred or moved to the end too. Keep the default `stretch` and place a single child with `align-self`. This is a known component bug (see P2-38 in the task list).

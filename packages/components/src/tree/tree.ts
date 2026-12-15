@@ -54,6 +54,7 @@ export const treeKeyboard = [
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr full
  * @reserve display: block
  * @slot - The top-level `ui-tree-item` elements.
  * @slot label - A visible label. Use the `label` attribute for a name that is not shown.

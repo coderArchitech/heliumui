@@ -35,6 +35,7 @@ export const initialsOf = (name: string): string => {
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr full
  * @reserve display: inline-flex; inline-size: var(--ui-space-8); block-size: var(--ui-space-8)
  * @slot icon - A fallback icon shown when there is no image and no initials. Defaults to a person glyph.
  * @csspart icon - Wrapper around the fallback icon.

@@ -18,6 +18,7 @@ export type DescriptionListOrientation = 'horizontal' | 'vertical';
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr full
  * @reserve display: block
  * @slot - The `<dt>` terms and `<dd>` details.
  * @cssprop --ui-description-list-term-width - Width of the term column in the horizontal layout. Defaults to `fit-content(40%)`.

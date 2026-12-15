@@ -35,6 +35,7 @@ export const buttonKeyboard = [
  * @status beta
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: inline-block; min-block-size: var(--ui-control-height-md)
  * @slot - The button label.
  * @slot prefix - Content before the label, usually an icon.

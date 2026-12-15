@@ -1,10 +1,17 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
-import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import {
+  ApiTables,
+  FrameworkTabs,
+  KeyboardTable,
+  SizeBadge,
+  SsrBadge,
+  StatusBadge,
+} from '../blocks';
 import * as Stories from '../../../packages/components/src/list/list.stories';
 
 <Meta of={Stories} />
 
-# List <StatusBadge tag="ui-list" /> <SizeBadge tag="ui-list" />
+# List <StatusBadge tag="ui-list" /> <SizeBadge tag="ui-list" /> <SsrBadge tag="ui-list" />
 
 A list of items the user can move through with the keyboard, select and activate.
 

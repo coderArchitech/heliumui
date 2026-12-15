@@ -19,6 +19,7 @@ export type SpinnerSize = 'sm' | 'md' | 'lg';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: inline-flex; inline-size: var(--ui-icon-size-md); block-size: var(--ui-icon-size-md)
  * @cssprop --ui-spinner-color - Colour of the arc. Defaults to the text colour (`currentColor`).
  * @cssprop --ui-spinner-size - Width and height; overrides `size`. Defaults to `--ui-icon-size-sm`, `-md` or `-lg`.

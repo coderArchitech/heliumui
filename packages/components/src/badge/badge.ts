@@ -20,6 +20,7 @@ export type BadgeSize = 'sm' | 'md' | 'lg';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: inline-flex
  * @slot - The badge text. Ignored with `count` or `dot`.
  * @cssprop --ui-badge-bg - Background. Defaults to the variant's `--ui-color-feedback-*-bg` (neutral: `--ui-color-surface-sunken`).

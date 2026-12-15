@@ -1,0 +1,43 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../../../packages/components/src/translations/translations.stories';
+
+<Meta title="Foundations/Localization" />
+
+# Localization
+
+Components ship English strings only and format numbers and dates with the browser's `Intl` APIs. The nearest `lang` attribute (crossing shadow roots), then `<html lang>`, picks the language; lookup goes `de-CH` → `de` → `en`. `dir="rtl"` on the page or a subtree mirrors layout and arrow-key direction.
+
+## Translation packs
+
+`@heliumui/ui/translations/<code>.js` exports a typed `Translation` object for every built-in string. Packs are plain data with no side effects: register the ones your app needs, and the bundler drops the rest.
+
+```ts
+import { registerTranslation } from '@heliumui/core/localize';
+import ar from '@heliumui/ui/translations/ar.js';
+import de from '@heliumui/ui/translations/de.js';
+
+registerTranslation(de, ar);
+```
+
+| Code | Language                                                                    | Direction     |
+| ---- | --------------------------------------------------------------------------- | ------------- |
+| `ar` | Arabic                                                                      | right to left |
+| `de` | German                                                                      | left to right |
+| `es` | Spanish                                                                     | left to right |
+| `fr` | French                                                                      | left to right |
+| `he` | Hebrew                                                                      | right to left |
+| `it` | Italian                                                                     | left to right |
+| `ja` | Japanese                                                                    | left to right |
+| `nl` | Dutch                                                                       | left to right |
+| `pt` | Portuguese (Brazilian wording)                                              | left to right |
+| `zh` | Chinese, Simplified (also used for `zh-TW` until a Traditional pack exists) | left to right |
+
+**Status: machine-drafted.** These packs have not been reviewed by native speakers yet. Check the wording with your translators before you rely on it, and report fixes. To change a few strings, register your own object on top of a pack: `registerTranslation({ ...de, close: 'Zumachen' })`. TypeScript reports any missing key, so a language without a pack is a `Translation` object you write yourself.
+
+A pack registered after components have rendered re-renders them. The packs add no `Intl` data: dates and numbers are formatted by the browser for the element's language whether a pack is registered or not.
+
+<Canvas of={Stories.AllPacks} />
+
+## In Storybook
+
+The **Locale** toolbar sets `<html lang>` to any shipped pack, or to `pseudo` (`en-XA`): padded, accented strings about 40% longer, to find clipped text. Combine it with **Direction** to check right-to-left layout.

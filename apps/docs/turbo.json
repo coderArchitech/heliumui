@@ -17,7 +17,12 @@
       "dependsOn": ["^build", "^codegen"]
     },
     "lint": {
-      "dependsOn": ["^build", "^codegen"]
+      "dependsOn": ["^build", "^codegen"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/docs/accessibility/acr-components.md",
+        "$TURBO_ROOT$/docs/figma/parity.md"
+      ]
     },
     "dev": {
       "dependsOn": ["^build", "^codegen"],

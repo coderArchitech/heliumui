@@ -66,6 +66,7 @@ let nextId = 0;
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr full
  * @model files change
  * @keyboard fileUploadKeyboard
  * @reserve display: block; min-block-size: 6rem

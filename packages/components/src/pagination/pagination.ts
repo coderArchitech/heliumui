@@ -33,6 +33,7 @@ export function pageItems(page: number, count: number): number[] {
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr full
  * @reserve display: block; min-block-size: 40px
  * @csspart label - The range of items shown ("21–30 of 248"). Not rendered while `total` is 0.
  * @csspart body - The list of page buttons.

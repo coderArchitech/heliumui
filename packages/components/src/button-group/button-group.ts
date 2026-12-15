@@ -44,6 +44,7 @@ export const buttonGroupKeyboard = [
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @priority P1
  * @reserve display: inline-flex
  * @slot - The buttons, in order. A `ui-menu` or `ui-tooltip` around a button is fine; with `roving`, put only buttons here.

@@ -1,10 +1,17 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
-import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import {
+  ApiTables,
+  FrameworkTabs,
+  KeyboardTable,
+  SizeBadge,
+  SsrBadge,
+  StatusBadge,
+} from '../blocks';
 import * as Stories from '../../../packages/components/src/tag/tag.stories';
 
 <Meta of={Stories} />
 
-# Tag <StatusBadge tag="ui-tag" /> <SizeBadge tag="ui-tag" />
+# Tag <StatusBadge tag="ui-tag" /> <SizeBadge tag="ui-tag" /> <SsrBadge tag="ui-tag" />
 
 A compact label for keywords, applied filters and filter chips.
 

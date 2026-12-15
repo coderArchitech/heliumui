@@ -68,6 +68,7 @@ let ids = 0;
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr full
  * @reserve display: block
  * @slot label - A visible caption. Use the `label` attribute for a name that is not shown.
  * @csspart label - The caption. Not rendered without the `label` slot.

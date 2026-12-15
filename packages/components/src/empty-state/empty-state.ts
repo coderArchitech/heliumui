@@ -21,6 +21,7 @@ export type EmptyStateSize = 'sm' | 'md' | 'lg';
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr full
  * @reserve display: flex; flex-direction: column
  * @slot - The message.
  * @slot label - The title, usually a heading. Use the `label` attribute for plain text.

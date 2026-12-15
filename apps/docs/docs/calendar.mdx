@@ -1,10 +1,17 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
-import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import {
+  ApiTables,
+  FrameworkTabs,
+  KeyboardTable,
+  SizeBadge,
+  SsrBadge,
+  StatusBadge,
+} from '../blocks';
 import * as Stories from '../../../packages/components/src/calendar/calendar.stories';
 
 <Meta of={Stories} />
 
-# Calendar <StatusBadge tag="ui-calendar" /> <SizeBadge tag="ui-calendar" />
+# Calendar <StatusBadge tag="ui-calendar" /> <SizeBadge tag="ui-calendar" /> <SsrBadge tag="ui-calendar" />
 
 A month grid for picking one day, with previous and next month buttons.
 

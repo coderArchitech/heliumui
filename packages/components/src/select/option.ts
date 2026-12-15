@@ -12,6 +12,7 @@ import styles from './option.styles.js';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr shell
  * @reserve display: none
  * @slot - The option's content. Plain text is best: the select shows the option's text (or `label`) once it is chosen.
  * @csspart icon - The space for the check mark, drawn when the option is selected.

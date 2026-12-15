@@ -44,6 +44,7 @@ export const segmentedControlKeyboard = [
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr full
  * @model value change
  * @reserve display: block
  * @slot - The `ui-segment` elements.

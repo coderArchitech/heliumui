@@ -31,6 +31,15 @@ export type Priority = (typeof PRIORITIES)[number];
 export const SIZE_TIERS = ['simple', 'medium', 'complex', 'grid'] as const;
 export type SizeTier = (typeof SIZE_TIERS)[number];
 
+/**
+ * `@ssr`: the server-rendering support level shown on the docs page (TDD §18). `full`: the
+ * shadow root renders on the server and hydrates; `shell`: the server renders the trigger or
+ * frame and the panel or content renders on the client (overlays); `client`: the component
+ * measures the viewport, so the server renders an empty frame.
+ */
+export const SSR_LEVELS = ['full', 'shell', 'client'] as const;
+export type SsrLevel = (typeof SSR_LEVELS)[number];
+
 /** One row of an exported keyboard map, read statically from the source (TDD §12). */
 export interface KeyboardEntryDoc {
   keys: string[];
@@ -57,6 +66,8 @@ export interface HeliumElementFields {
   status?: string;
   since?: string;
   size?: string;
+  /** `@ssr full|shell|client` (TDD §18). */
+  ssr?: string;
   /** `@priority P0|P1|P2`; missing means P0. */
   priority?: string;
   model?: ModelDoc;

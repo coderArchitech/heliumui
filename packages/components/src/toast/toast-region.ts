@@ -31,6 +31,7 @@ export const toastRegionKeyboard = [
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr shell
  * @reserve display: contents
  * @slot - The `ui-toast` elements, newest last.
  * @csspart panel - The region (role `region`), a popover in the top layer.

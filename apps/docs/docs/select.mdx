@@ -1,10 +1,17 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
-import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import {
+  ApiTables,
+  FrameworkTabs,
+  KeyboardTable,
+  SizeBadge,
+  SsrBadge,
+  StatusBadge,
+} from '../blocks';
 import * as Stories from '../../../packages/components/src/select/select.stories';
 
 <Meta of={Stories} />
 
-# Select <StatusBadge tag="ui-select" /> <SizeBadge tag="ui-select" />
+# Select <StatusBadge tag="ui-select" /> <SizeBadge tag="ui-select" /> <SsrBadge tag="ui-select" />
 
 A button that opens a list of `ui-option` choices, of which the user picks one, submitted as one value under `name`.
 

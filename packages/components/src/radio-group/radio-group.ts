@@ -256,6 +256,7 @@ export abstract class RadioGroupBase extends FormAssociated(UiElement) {
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr full
  * @model value change
  * @reserve display: block
  * @slot - The `ui-radio` elements, directly or inside layout wrappers.

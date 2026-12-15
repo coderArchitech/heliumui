@@ -1,10 +1,17 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
-import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import {
+  ApiTables,
+  FrameworkTabs,
+  KeyboardTable,
+  SizeBadge,
+  SsrBadge,
+  StatusBadge,
+} from '../blocks';
 import * as Stories from '../../../packages/components/src/data-grid/data-grid.stories';
 
 <Meta of={Stories} />
 
-# Data grid <StatusBadge tag="ui-data-grid" /> <SizeBadge tag="ui-data-grid" />
+# Data grid <StatusBadge tag="ui-data-grid" /> <SizeBadge tag="ui-data-grid" /> <SsrBadge tag="ui-data-grid" />
 
 A data grid for large data sets: virtualised rows and columns, pinned columns and a sticky header.
 

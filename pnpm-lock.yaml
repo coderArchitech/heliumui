@@ -157,6 +157,12 @@ importers:
 
   apps/docs:
     devDependencies:
+      '@heliumui/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@heliumui/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@heliumui/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -190,6 +196,9 @@ importers:
       lit:
         specifier: 'catalog:'
         version: 3.3.3
+      prettier:
+        specifier: ^3.10.1
+        version: 3.10.1
       react:
         specifier: ^19.2.0
         version: 19.3.1
@@ -446,6 +455,12 @@ importers:
       '@heliumui/tokens':
         specifier: workspace:*
         version: link:../tokens
+      '@lit-labs/ssr':
+        specifier: ^4.1.0
+        version: 4.1.0(@types/node@24.19.3)
+      '@lit-labs/ssr-client':
+        specifier: ^1.1.8
+        version: 1.1.8
       '@storybook/web-components-vite':
         specifier: ^10.6.9
         version: 10.6.9(lit@3.3.3)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(vite@8.3.8(@types/node@24.19.3)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))

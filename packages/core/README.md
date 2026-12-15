@@ -20,22 +20,15 @@ Installed automatically with `@heliumui/ui`. Dependency: `lit` 3.
 
 Built-in strings of components ("Close", "Rows per page", …) come from a translation registry. `ui-link` uses `opensInNewTab` ("(opens in a new tab)") and `ui-tag` uses `remove` ("Remove"); later components add their own keys. The nearest `lang` attribute, then `<html lang>`, picks the language; lookup goes `de-CH` → `de` → `en`.
 
-```ts
-import { registerTranslation } from '@heliumui/core';
+`@heliumui/ui` ships translation packs for `ar`, `de`, `es`, `fr`, `he`, `it`, `ja`, `nl`, `pt` and `zh` (machine-drafted, awaiting native-speaker review). Register the ones you need; each is a plain object, so unused packs are never bundled.
 
-registerTranslation({
-  $code: 'de',
-  $dir: 'ltr',
-  close: 'Schließen',
-  clearEntry: 'Eingabe löschen',
-  loading: 'Wird geladen',
-  nextMonth: 'Nächster Monat',
-  opensInNewTab: 'öffnet in einem neuen Tab',
-  previousMonth: 'Vorheriger Monat',
-  remove: 'Entfernen',
-  rowsPerPage: 'Zeilen pro Seite',
-  selectedCount: (count) => (count === 1 ? '1 Element ausgewählt' : `${count} Elemente ausgewählt`),
-});
+```ts
+import { registerTranslation } from '@heliumui/core/localize';
+import de from '@heliumui/ui/translations/de.js';
+
+registerTranslation(de);
+// Your own wording for some keys, or a language without a pack: TypeScript checks every key.
+registerTranslation({ ...de, $code: 'de-CH', close: 'Schliessen' });
 ```
 
 ### Custom tag prefixes

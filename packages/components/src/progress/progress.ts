@@ -14,6 +14,7 @@ import styles from './progress.styles.js';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: block; min-block-size: var(--ui-space-2)
  * @slot label - Rich label content. Use the `label` attribute for plain text.
  * @csspart label - Wrapper around the label. Hidden without a label.

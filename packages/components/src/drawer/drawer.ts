@@ -42,6 +42,7 @@ export const drawerKeyboard = [
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr shell
  * @reserve display: none
  * @slot - The content.
  * @slot label - The title, when it needs markup. Use the `label` attribute for plain text.

@@ -74,6 +74,8 @@ export interface ElementDoc {
   status?: string;
   since?: string;
   size?: string;
+  /** `@ssr full|shell|client` (TDD §18). */
+  ssr?: string;
   model?: { property: string; event: string };
   keyboardMap?: { name: string; module: string; entries: KeyboardEntry[] };
 }

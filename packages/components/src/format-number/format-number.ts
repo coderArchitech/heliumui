@@ -15,6 +15,7 @@ export type FormatNumberType = 'decimal' | 'currency' | 'percent' | 'unit';
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr full
  * @reserve display: inline
  */
 export class UiFormatNumber extends UiElement {

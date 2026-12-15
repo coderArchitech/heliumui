@@ -15,6 +15,7 @@ import styles from './visually-hidden.styles.js';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap
  * @slot - The content for screen readers.
  */

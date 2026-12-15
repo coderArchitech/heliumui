@@ -3,12 +3,27 @@
 // violations as errors, so they fail the `storybook` Vitest project (NFR-A11Y-9).
 import type { Decorator, Preview } from '@storybook/web-components-vite';
 import { setCustomElementsManifest } from '@storybook/web-components-vite';
+import { createPseudoTranslation, registerTranslation } from '@heliumui/core/localize';
 import manifest from '@heliumui/ui/custom-elements.json';
+import ar from '@heliumui/ui/translations/ar.js';
+import de from '@heliumui/ui/translations/de.js';
+import es from '@heliumui/ui/translations/es.js';
+import fr from '@heliumui/ui/translations/fr.js';
+import he from '@heliumui/ui/translations/he.js';
+import it from '@heliumui/ui/translations/it.js';
+import ja from '@heliumui/ui/translations/ja.js';
+import nl from '@heliumui/ui/translations/nl.js';
+import pt from '@heliumui/ui/translations/pt.js';
+import zh from '@heliumui/ui/translations/zh.js';
 import '@heliumui/tokens/all.css';
 import '@heliumui/ui/styles/global.css';
 import './preview.css';
 
 setCustomElementsManifest(manifest);
+
+/** The shipped translation packs (TDD §17) and the pseudo-locale, for the Locale toolbar. */
+const PACKS = [de, fr, es, it, nl, pt, ja, zh, ar, he];
+registerTranslation(...PACKS, createPseudoTranslation());
 
 const THEMES = ['light', 'dark', 'high-contrast'] as const;
 const DENSITIES = ['compact', 'comfortable', 'spacious'] as const;
@@ -48,7 +63,7 @@ const preview: Preview = {
       toolbar: {
         title: 'Locale',
         icon: 'globe',
-        items: ['en', 'de', 'ar', 'pseudo'],
+        items: ['en', ...PACKS.map((t) => t.$code), 'pseudo'],
         dynamicTitle: true,
       },
     },

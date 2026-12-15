@@ -22,6 +22,7 @@ export type GridAlign = 'start' | 'center' | 'end' | 'stretch';
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr full
  * @reserve display: grid
  * @slot - The children to lay out. Each one is a grid item.
  * @cssprop --ui-grid-min-column-width - Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here).

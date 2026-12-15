@@ -1,4 +1,4 @@
-import { html, type PropertyDeclarations, type PropertyValues } from 'lit';
+import { html, isServer, type PropertyDeclarations, type PropertyValues } from 'lit';
 import { UiElement } from '@heliumui/core';
 import type { KeyboardMap } from '@heliumui/core';
 import { OverlayController, type OverlayOptions } from '@heliumui/core/overlay';
@@ -164,6 +164,7 @@ export abstract class MenuBase extends UiElement {
 
   /** The items of one level: the menu's default slot, or an item's `submenu` slot. */
   #itemsOf(owner: HTMLElement): UiMenuItem[] {
+    if (isServer) return []; // No light DOM on the server (TDD §18): the client fills it in after hydration.
     const slot = owner === this ? '' : 'submenu';
     return [...owner.children]
       .filter((child) => child.slot === slot)
@@ -359,6 +360,7 @@ export abstract class MenuBase extends UiElement {
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr shell
  * @reserve display: inline-block
  * @slot - The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).
  * @slot trigger - The button that opens and closes the menu.

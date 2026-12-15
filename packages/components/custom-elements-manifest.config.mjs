@@ -14,6 +14,8 @@ export default {
     'src/autoloader.ts',
     // Internal grid state model (TDD §19); its public API ships with ui-data-grid.
     'src/data-grid/model/**',
+    // Translation packs (TDD §17): data modules, no elements.
+    'src/translations/**',
   ],
   litelement: true,
   outdir: '.',

@@ -59,13 +59,17 @@ Code samples follow the adapter shapes in TDD §15: React components from `@heli
 | `theme` | `light`, `dark`, `high-contrast` | `data-ui-theme` on `<html>` |
 | `density` | `compact`, `comfortable`, `spacious` | `data-ui-density` on `<html>` |
 | `dir` | `ltr`, `rtl` | `dir` on `<html>` |
-| `locale` | `en`, `de`, `ar`, `pseudo` | `lang` on `<html>` (`pseudo` is `en-XA`) |
+| `locale` | `en`, the ten translation packs (`de`, `fr`, `es`, `it`, `nl`, `pt`, `ja`, `zh`, `ar`, `he`), `pseudo` | `lang` on `<html>` (`pseudo` is `en-XA`) |
 
 A story can pin one with `globals: { dir: 'rtl' }`. The initial theme comes from the `STORYBOOK_THEME` environment variable when set (Vite exposes `STORYBOOK_*` variables to the preview), which is how CI sweeps themes (TDD §21).
 
 ## Accessibility checks
 
 `parameters.a11y.test = 'error'`: an axe violation fails the story's test in the `storybook` project and shows as an error in the a11y panel. Do not turn it off; scope a genuine false positive with `parameters.a11y.config.rules` and a comment linking the issue.
+
+## Compliance documents
+
+`pnpm --filter docs compliance` (`scripts/write-compliance.ts`) regenerates two documents from the manifest and the component sources: [`docs/accessibility/acr-components.md`](../accessibility/acr-components.md), the evidence per component for the [ACR draft](../accessibility/acr-draft.md), and [`docs/figma/parity.md`](../figma/parity.md), the [Figma parity](../figma/README.md) checklist. `pnpm lint` runs it with `--check`, so a component change that alters either fails until you regenerate and commit them. The ACR table never records a criterion as met; that takes the manual passes and the audit.
 
 ## Running against a local Chromium
 

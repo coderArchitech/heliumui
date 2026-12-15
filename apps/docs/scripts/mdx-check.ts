@@ -53,7 +53,7 @@ export function checkPage(file: string, mdx: string, elements: ElementInfo[]): M
   const report = (message: string) => problems.push({ file, message });
 
   if (!/<Meta\s+of=\{/.test(mdx)) report('missing <Meta of={Stories} />.');
-  for (const block of ['<StatusBadge', '<SizeBadge']) {
+  for (const block of ['<StatusBadge', '<SizeBadge', '<SsrBadge']) {
     if (!mdx.includes(block)) report(`missing ${block} />.`);
   }
 

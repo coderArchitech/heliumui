@@ -51,6 +51,28 @@ describe('HasSlotController', () => {
     expect(named.slots.has(DEFAULT_SLOT)).toBe(false);
   });
 
+  test('a server-rendered host keeps every wrapper for its hydrating render, then prunes', async () => {
+    const container = document.createElement('div');
+    document.body.append(container);
+    // Declarative Shadow DOM: the shadow root exists before the element upgrades (TDD §18).
+    // setHTMLUnsafe is the only DOM API that parses it; the markup is a constant.
+    // eslint-disable-next-line no-restricted-properties -- test-only DSD parsing of constant markup
+    container.setHTMLUnsafe(
+      '<test-has-slot><template shadowrootmode="open"></template></test-has-slot>',
+    );
+    const el = container.firstElementChild as TestSlots;
+    expect(el.slots.has('prefix')).toBe(true);
+    await el.updateComplete;
+    await expect.poll(() => el.slots.has('prefix')).toBe(false);
+    await expect.poll(() => part(el, 'prefix')).toBeNull();
+    container.remove();
+  });
+
+  test('an element created on the client prunes on its first render', () => {
+    const el = document.createElement('test-has-slot') as TestSlots;
+    expect(el.slots.has('prefix')).toBe(false);
+  });
+
   test('re-renders when content is added to or removed from a watched slot', async () => {
     const el = await fixture<TestSlots>(html`<test-has-slot></test-has-slot>`);
     const icon = Object.assign(document.createElement('b'), { slot: 'prefix' });

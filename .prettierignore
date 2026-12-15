@@ -14,6 +14,8 @@ storybook-static/
 .angular/
 next-env.d.ts
 test-results/
+# Vitest file snapshots (server HTML is compared byte for byte)
+__snapshots__/
 
 # Prose owned outside this repo's formatter
 wiki/
