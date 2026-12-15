@@ -1,0 +1,82 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/segmented-control/segmented-control.stories';
+
+<Meta of={Stories} />
+
+# Segmented control <StatusBadge tag="ui-segmented-control" /> <SizeBadge tag="ui-segmented-control" />
+
+A compact single choice of two to five `ui-segment` options shown as attached segments, submitted as one value under `name`.
+
+## Overview
+
+Use `ui-segmented-control` to switch between a few short, mutually exclusive options that should all stay visible: a view (List / Board), a period (Day / Week / Month). It behaves exactly like `ui-radio-group` (same keyboard, validation and form value) with a compact, button-like look.
+
+- `import '@heliumui/ui/segmented-control'` defines both `ui-segmented-control` and `ui-segment`.
+- Put `ui-segment` elements in the default slot, each with a `label` and a `value`. An `icon` slot puts an icon before the label; for an icon-only segment, leave the label out and set `aria-label` on the segment.
+- `value` is the checked segment's value. The `value` attribute is the initial choice, which `form.reset()` restores. Setting `value` from code checks the matching segment and fires no events.
+- The control fires `input` and `change` when the user checks a segment, not when the checked one is picked again.
+- `size` (`sm`, `md`, `lg`) sets the segment height; `orientation="vertical"` stacks the segments at one width.
+- Use `ui-radio-group` for longer or wordier options, `ui-tabs` to switch panels, and `ui-button-group` for actions.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Sizes} />
+
+<Canvas of={Stories.WithIcons} />
+
+<Canvas of={Stories.IconOnly} />
+
+<Canvas of={Stories.Vertical} />
+
+<Canvas of={Stories.WithHint} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.Invalid} />
+
+<Canvas of={Stories.InForm} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-segmented-control" />
+
+`value` and the `change` event are the binding pair (`@model value change`): Vue `v-model` on `UiSegmentedControl`, Angular `[(ngModel)]`, `formControl` and `formControlName` through `UiSelectValueAccessor`, React `value` plus `onChange` on `SegmentedControl` with `Segment` children.
+
+## API
+
+<ApiTables tag="ui-segmented-control" />
+
+<ApiTables tag="ui-segment" />
+
+## Accessibility
+
+- **Roles:** `radiogroup`, rendered in the control's shadow root around the slotted segments. Each `ui-segment` is a `radio` with `aria-checked` and, when disabled, `aria-disabled` on its host. The choice is exclusive and is a form value, so it is a radio group, not a set of `aria-pressed` buttons.
+- **Labelling:** the `label` attribute or `label` slot names the group; the hint and the error describe it. Each segment is named by its `label` (or `label` slot), or by `aria-label` when it shows only an icon. A segment without either logs a development warning.
+- **Focus:** one tab stop (roving tabindex): Tab lands on the checked segment, or the first enabled one, and the next Tab leaves the control. The focus ring is drawn around the segment.
+- **Validation:** with `required`, the error shows after focus leaves the control or a submit attempt, in a polite live region, and the track gets the danger border. The message is "Select an option." (translation key `selectOne`).
+- **Keyboard:** <KeyboardTable tag="ui-segmented-control" />
+- **Screen readers:** entering the control reads "Period, radio group", then "Week, radio button, checked, 2 of 3".
+
+## Do and don't
+
+- **Do** keep it to two to five short options of similar length.
+- **Do** preselect the current view or period with `value`.
+- **Don't** use it for actions; use `ui-button-group`.
+- **Don't** use it to switch content panels with their own focus order; use `ui-tabs`.
+
+## Related components
+
+- `ui-radio-group`: the same choice for longer lists or longer labels.
+- `ui-button-group`: attached action buttons.
+- `ui-tabs`: switches between panels.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-segmented-control` and `ui-segment`; label and hint, sizes, icons and icon-only segments, vertical layout, roving tabindex with arrow keys (mirrored in RTL), Home, End and Space, required validation, form submission and reset, disabled and read-only.

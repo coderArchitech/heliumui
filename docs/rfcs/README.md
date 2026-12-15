@@ -66,3 +66,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0044](0044-ui-empty-state.md) | `ui-empty-state` | accepted |
 | [RFC-0045](0045-ui-skeleton.md) | `ui-skeleton` | accepted |
 | [RFC-0046](0046-ui-button-group.md) | `ui-button-group` | accepted |
+| [RFC-0047](0047-ui-segmented-control.md) | `ui-segmented-control`, `ui-segment` | accepted |
