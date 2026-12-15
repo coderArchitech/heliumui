@@ -30,6 +30,7 @@ import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
 import { UiLinkComponent } from './link';
+import { UiListComponent } from './list';
 import { UiMenuComponent } from './menu';
 import { UiMenuGroupComponent } from './menu-group';
 import { UiMenuItemComponent } from './menu-item';
@@ -108,6 +109,7 @@ export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
 export { UiLinkComponent } from './link';
+export { UiListComponent } from './list';
 export { UiMenuComponent } from './menu';
 export { UiMenuGroupComponent } from './menu-group';
 export { UiMenuItemComponent } from './menu-item';
@@ -188,6 +190,7 @@ export const UI_COMPONENTS = [
   UiIconButtonComponent,
   UiInputComponent,
   UiLinkComponent,
+  UiListComponent,
   UiMenuComponent,
   UiMenuGroupComponent,
   UiMenuItemComponent,

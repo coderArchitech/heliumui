@@ -770,7 +770,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@260: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@260: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@260: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@261: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@261: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@261: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             }
           ],
@@ -2351,7 +2351,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1062: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1068: string } } & HTMLElement"
               }
             },
             {
@@ -4651,7 +4651,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@427: {  }, __@dispose@1289: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@428: {  }, __@dispose@1295: {  } } | undefined"
               }
             },
             {
@@ -6023,7 +6023,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@427: {  }, __@dispose@1289: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@428: {  }, __@dispose@1295: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -7255,7 +7255,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@427: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@427: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@428: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@428: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -7508,7 +7508,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@427: {  }, __@dispose@1289: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@428: {  }, __@dispose@1295: {  } } | undefined"
               }
             },
             {
@@ -7603,7 +7603,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@260: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@260: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@260: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@261: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@261: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@261: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -17109,6 +17109,501 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/list/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/list/list.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-list",
+          "declaration": {
+            "name": "UiList",
+            "module": "src/list/list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/list/list.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "LIST_VIRTUALIZE_AFTER",
+          "type": {
+            "text": "number"
+          },
+          "default": "100",
+          "description": "Lists longer than this render only the items in view (TDD §20 shared rules)."
+        },
+        {
+          "kind": "variable",
+          "name": "listKeyboard",
+          "default": "[ { keys: ['ArrowDown'], action: 'Move to the next item' }, { keys: ['ArrowUp'], action: 'Move to the previous item' }, { keys: ['Home'], action: 'Move to the first item' }, { keys: ['End'], action: 'Move to the last item' }, { keys: [' '], action: 'Select the item (`single`) or toggle it (`multiple`)' }, { keys: ['Enter'], action: 'Activate the item (`ui-item-activate`)' }, { keys: ['Shift+ArrowDown'], action: 'Move to the next item and toggle it (`multiple`)' }, { keys: ['Shift+ArrowUp'], action: 'Move to the previous item and toggle it (`multiple`)' }, { keys: ['Control+a'], action: 'Select every item, or clear the selection when all are selected (`multiple`)', }, { keys: ['a'], action: 'Type characters to move to the next item whose label starts with them' }, ] as const satisfies KeyboardMap",
+          "description": "Keyboard support (APG listbox), with focus on the list and the current item as its active descendant."
+        },
+        {
+          "kind": "class",
+          "description": "A list of items the user can move through with the keyboard, select (one or several) and\nactivate. Items are data (`items`); lists longer than 100 items render only the items in\nview, so tens of thousands of items stay fast.",
+          "name": "UiList",
+          "cssProperties": [
+            {
+              "description": "Largest block size of the list before it scrolls. Defaults to `20rem`.",
+              "name": "--ui-list-max-height"
+            },
+            {
+              "description": "Inline padding of each item. Defaults to `--ui-space-3`.",
+              "name": "--ui-list-item-padding"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The visible label. Not rendered without the `label` slot.",
+              "name": "label"
+            },
+            {
+              "description": "The scroll container, the element with `role=\"listbox\"` that takes focus.",
+              "name": "body"
+            }
+          ],
+          "slots": [
+            {
+              "description": "A visible label. Use the `label` attribute for a name that is not shown.",
+              "name": "label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "items",
+              "privacy": "public",
+              "type": {
+                "text": "ListItem[]"
+              },
+              "default": "[]",
+              "description": "The data, one entry per item."
+            },
+            {
+              "kind": "field",
+              "name": "renderItem",
+              "privacy": "public",
+              "type": {
+                "text": "ListRenderItem | undefined"
+              },
+              "description": "Draws an item's content. Default: its `label` and `description`. Keep it free of controls.",
+              "parsedType": {
+                "text": "{  } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "The values of the selected items."
+            },
+            {
+              "kind": "field",
+              "name": "selection",
+              "privacy": "public",
+              "type": {
+                "text": "ListSelection"
+              },
+              "default": "'none'",
+              "description": "`none` (items are only activated), `single` or `multiple`.",
+              "attribute": "selection",
+              "reflects": true,
+              "parsedType": {
+                "text": "'none' | 'single' | 'multiple'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#slots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new HasSlotController(this, ['label'])"
+            },
+            {
+              "kind": "field",
+              "name": "#active",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "-1",
+              "description": "Index in `items` of the current item (the active descendant), or -1."
+            },
+            {
+              "kind": "field",
+              "name": "#selected",
+              "privacy": "private",
+              "default": "new Set<string>()"
+            },
+            {
+              "kind": "field",
+              "name": "#virtual",
+              "privacy": "private",
+              "type": {
+                "text": "VirtualizerController | undefined"
+              },
+              "parsedType": {
+                "text": "{ #private: any, range: { start: number, end: number, offset: number, size: number }, scrollToIndex: {  }, hostUpdate: {  }, hostUpdated: {  }, hostDisconnected: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#rowHeight",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "36",
+              "description": "Item block size in px, measured from a rendered item once the list is virtual."
+            },
+            {
+              "kind": "field",
+              "name": "#reveal",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Scroll the current item into view after the next update."
+            },
+            {
+              "kind": "field",
+              "name": "#typeahead",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new TypeaheadController<ListItem>(this, { items: () => this.items, current: () => this.items[this.#active], text: (item) => item.label, skip: (item) => !!item.disabled, listen: false, onMatch: (item) => this.#move(this.items.indexOf(item)), })"
+            },
+            {
+              "kind": "method",
+              "name": "scrollToIndex",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "align",
+                  "default": "'nearest'",
+                  "type": {
+                    "text": "'start' | 'nearest'"
+                  }
+                }
+              ],
+              "description": "Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`)."
+            },
+            {
+              "kind": "field",
+              "name": "#body",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#isVirtual",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#enabled",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#find",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "The nearest enabled item from `index` in `step` direction (±1), or -1."
+            },
+            {
+              "kind": "method",
+              "name": "#move",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "next",
+                  "type": {
+                    "text": "string[]"
+                  }
+                }
+              ],
+              "description": "Emits `ui-selection-change` for `next` and applies it unless cancelled."
+            },
+            {
+              "kind": "method",
+              "name": "#select",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Selects (`single`) or toggles (`multiple`) item `index`."
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onFocus",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#indexOf",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onDblClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderItem",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "item",
+                  "type": {
+                    "text": "ListItem"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent<ListSelectionChangeDetail>"
+              },
+              "description": "The user selected or cleared items (a click, Space, Shift+ArrowUp/ArrowDown or Ctrl+A). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.",
+              "name": "ui-selection-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<ListItemActivateDetail>"
+              },
+              "description": "The user activated an item: Enter, a double click, or a click when `selection` is `none`.",
+              "name": "ui-item-activate"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selection",
+              "type": {
+                "text": "ListSelection"
+              },
+              "default": "'none'",
+              "description": "`none` (items are only activated), `single` or `multiple`.",
+              "fieldName": "selection",
+              "parsedType": {
+                "text": "'none' | 'single' | 'multiple'"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-list",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "medium",
+          "priority": "P1",
+          "reserve": "display: block",
+          "keyboardMap": {
+            "name": "listKeyboard",
+            "entries": [
+              {
+                "keys": ["ArrowDown"],
+                "action": "Move to the next item"
+              },
+              {
+                "keys": ["ArrowUp"],
+                "action": "Move to the previous item"
+              },
+              {
+                "keys": ["Home"],
+                "action": "Move to the first item"
+              },
+              {
+                "keys": ["End"],
+                "action": "Move to the last item"
+              },
+              {
+                "keys": [" "],
+                "action": "Select the item (`single`) or toggle it (`multiple`)"
+              },
+              {
+                "keys": ["Enter"],
+                "action": "Activate the item (`ui-item-activate`)"
+              },
+              {
+                "keys": ["Shift+ArrowDown"],
+                "action": "Move to the next item and toggle it (`multiple`)"
+              },
+              {
+                "keys": ["Shift+ArrowUp"],
+                "action": "Move to the previous item and toggle it (`multiple`)"
+              },
+              {
+                "keys": ["Control+a"],
+                "action": "Select every item, or clear the selection when all are selected (`multiple`)"
+              },
+              {
+                "keys": ["a"],
+                "action": "Type characters to move to the next item whose label starts with them"
+              }
+            ],
+            "module": "src/list/list.ts"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LIST_VIRTUALIZE_AFTER",
+          "declaration": {
+            "name": "LIST_VIRTUALIZE_AFTER",
+            "module": "src/list/list.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "listKeyboard",
+          "declaration": {
+            "name": "listKeyboard",
+            "module": "src/list/list.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UiList",
+          "declaration": {
+            "name": "UiList",
+            "module": "src/list/list.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/menu/define.ts",
       "declarations": [],
       "exports": [
@@ -19247,7 +19742,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@427: {  }, __@dispose@1289: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@428: {  }, __@dispose@1295: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -31140,7 +31635,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@427: {  }, __@dispose@1289: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@428: {  }, __@dispose@1295: {  } } | undefined"
               }
             },
             {

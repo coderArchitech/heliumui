@@ -41,6 +41,11 @@ import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
 import type { UiInput as UiInputElement } from '@heliumui/ui/input';
 import type { UiLink as UiLinkElement } from '@heliumui/ui/link';
+import type {
+  UiList as UiListElement,
+  ListItemActivateDetail,
+  ListSelectionChangeDetail,
+} from '@heliumui/ui/list';
 import type { UiMenu as UiMenuElement, MenuSelectDetail } from '@heliumui/ui/menu';
 import type { UiMenuGroup as UiMenuGroupElement } from '@heliumui/ui/menu';
 import type { UiMenuItem as UiMenuItemElement } from '@heliumui/ui/menu';
@@ -447,6 +452,17 @@ declare module 'vue' {
     >;
     /** Navigates to another page or place: inside running text (`inline`, underlined) or on its own (`standalone`). `external` marks a link to another site with an icon and opens it in a new tab, which screen readers announce. */
     'ui-link': UiElementType<UiLinkElement, 'href' | 'target' | 'rel' | 'variant' | 'external', {}>;
+    /** A list of items the user can move through with the keyboard, select (one or several) and activate. Items are data (`items`); lists longer than 100 items render only the items in view, so tens of thousands of items stay fast. */
+    'ui-list': UiElementType<
+      UiListElement,
+      'items' | 'renderItem' | 'selected' | 'selection' | 'label',
+      {
+        'ui-item-activate': CustomEvent<ListItemActivateDetail> & { currentTarget: UiListElement };
+        'ui-selection-change': CustomEvent<ListSelectionChangeDetail> & {
+          currentTarget: UiListElement;
+        };
+      }
+    >;
     /** A list of commands that opens from a trigger button: plain items, checkbox and radio items, groups and submenus, in the top layer next to the trigger. Activating an item fires `ui-select` and closes the menu. Put the trigger, usually a button, in the `trigger` slot and `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group` elements. An item with items in its `submenu` slot opens a submenu. */
     'ui-menu': UiElementType<
       UiMenuElement,

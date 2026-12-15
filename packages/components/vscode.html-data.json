@@ -1376,6 +1376,33 @@
       "references": []
     },
     {
+      "name": "ui-list",
+      "description": "A list of items the user can move through with the keyboard, select (one or several) and\nactivate. Items are data (`items`); lists longer than 100 items render only the items in\nview, so tens of thousands of items stay fast.\n---\n\n\n### **Events:**\n - **ui-selection-change** - The user selected or cleared items (a click, Space, Shift+ArrowUp/ArrowDown or Ctrl+A). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.\n- **ui-item-activate** - The user activated an item: Enter, a double click, or a click when `selection` is `none`.\n\n### **Methods:**\n - **scrollToIndex(index: _number_, align: _'start' | 'nearest'_): _void_** - Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`).\n\n### **Slots:**\n - **label** - A visible label. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-list-max-height** - Largest block size of the list before it scrolls. Defaults to `20rem`. _(default: undefined)_\n- **--ui-list-item-padding** - Inline padding of each item. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **body** - The scroll container, the element with `role=\"listbox\"` that takes focus.",
+      "attributes": [
+        {
+          "name": "selection",
+          "description": "`none` (items are only activated), `single` or `multiple`.",
+          "values": [
+            {
+              "name": "none"
+            },
+            {
+              "name": "single"
+            },
+            {
+              "name": "multiple"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-menu-group",
       "description": "A labelled group of `ui-menu-item` elements in a `ui-menu` or a submenu, such as a set of\nradio items (\"Sort by\"). Radio items in a group are one set: checking one unchecks the\nothers. The heading is not an item: arrow keys and typeahead pass over it.\n---\n\n\n### **Slots:**\n - _default_ - The group's `ui-menu-item` elements.\n\n### **CSS Parts:**\n - **label** - The group heading. Not rendered without a `label`.",
       "attributes": [

@@ -80,6 +80,13 @@ import type {
 } from '../dist/icon/icon.js';
 import type { inputKeyboard, UiInput } from '../dist/input/input.js';
 import type { linkKeyboard, UiLink } from '../dist/link/link.js';
+import type {
+  LIST_VIRTUALIZE_AFTER,
+  listKeyboard,
+  UiList,
+  ListSelectionChangeDetail,
+  ListItemActivateDetail,
+} from '../dist/list/list.js';
 import type { UiMenuGroup } from '../dist/menu/menu-group.js';
 import type { UiMenuItem } from '../dist/menu/menu-item.js';
 import type {
@@ -1654,6 +1661,46 @@ tells screen readers that the link opens in a new tab. */
   /** The link goes to another site: shows the external-link icon and opens in a new tab unless
 `target` is set. */
   'prop:external'?: UiLink['external'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiListProps = {
+  /** `none` (items are only activated), `single` or `multiple`. */
+  selection?: UiList['selection'] | undefined;
+  /** Accessible name of the list, not shown. The `label` slot shows a visible one instead. */
+  label?: UiList['label'] | undefined;
+  /** The data, one entry per item. */
+  items?: UiList['items'] | undefined;
+  /** Draws an item's content. Default: its `label` and `description`. Keep it free of controls. */
+  renderItem?: UiList['renderItem'] | undefined;
+  /** The values of the selected items. */
+  selected?: UiList['selected'] | undefined;
+
+  /** The user selected or cleared items (a click, Space, Shift+ArrowUp/ArrowDown or Ctrl+A). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+  'onui-selection-change'?: ((e: CustomEvent<ListSelectionChangeDetail>) => void) | undefined;
+  /** The user activated an item: Enter, a double click, or a click when `selection` is `none`. */
+  'onui-item-activate'?: ((e: CustomEvent<ListItemActivateDetail>) => void) | undefined;
+};
+
+export type UiListSolidJsProps = {
+  /** `none` (items are only activated), `single` or `multiple`. */
+  'prop:selection'?: UiList['selection'] | undefined;
+  /** Accessible name of the list, not shown. The `label` slot shows a visible one instead. */
+  'prop:label'?: UiList['label'] | undefined;
+  /** The data, one entry per item. */
+  'prop:items'?: UiList['items'] | undefined;
+  /** Draws an item's content. Default: its `label` and `description`. Keep it free of controls. */
+  'prop:renderItem'?: UiList['renderItem'] | undefined;
+  /** The values of the selected items. */
+  'prop:selected'?: UiList['selected'] | undefined;
+  /** The user selected or cleared items (a click, Space, Shift+ArrowUp/ArrowDown or Ctrl+A). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+  'on:ui-selection-change'?: ((e: CustomEvent<ListSelectionChangeDetail>) => void) | undefined;
+  /** The user activated an item: Enter, a double click, or a click when `selection` is `none`. */
+  'on:ui-item-activate'?: ((e: CustomEvent<ListItemActivateDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -4846,6 +4893,56 @@ export type CustomElements = {
    * - `icon`: Wrapper around the external-link icon. Rendered only with `external`.
    */
   'ui-link': Partial<UiLinkProps & BaseProps<UiLink> & BaseEvents>;
+
+  /**
+   * A list of items the user can move through with the keyboard, select (one or several) and
+   * activate. Items are data (`items`); lists longer than 100 items render only the items in
+   * view, so tens of thousands of items stay fast.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `selection`: `none` (items are only activated), `single` or `multiple`.
+   * - `label`: Accessible name of the list, not shown. The `label` slot shows a visible one instead.
+   * - `items`: The data, one entry per item. (property only)
+   * - `renderItem`: Draws an item's content. Default: its `label` and `description`. Keep it free of controls. (property only)
+   * - `selected`: The values of the selected items. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-selection-change`: The user selected or cleared items (a click, Space, Shift+ArrowUp/ArrowDown or Ctrl+A). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
+   * - `ui-item-activate`: The user activated an item: Enter, a double click, or a click when `selection` is `none`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: A visible label. Use the `label` attribute for a name that is not shown.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `scrollToIndex(index: number, align: 'start' | 'nearest' = 'nearest') => void`: Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`).
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-list-max-height`: Largest block size of the list before it scrolls. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-list-item-padding`: Inline padding of each item. Defaults to `--ui-space-3`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The visible label. Not rendered without the `label` slot.
+   * - `body`: The scroll container, the element with `role="listbox"` that takes focus.
+   */
+  'ui-list': Partial<UiListProps & BaseProps<UiList> & BaseEvents>;
 
   /**
    * A labelled group of `ui-menu-item` elements in a `ui-menu` or a submenu, such as a set of
@@ -8453,6 +8550,56 @@ export type CustomElementsSolidJs = {
   'ui-link': Partial<UiLinkProps & UiLinkSolidJsProps & BaseProps<UiLink> & BaseEvents>;
 
   /**
+   * A list of items the user can move through with the keyboard, select (one or several) and
+   * activate. Items are data (`items`); lists longer than 100 items render only the items in
+   * view, so tens of thousands of items stay fast.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `selection`: `none` (items are only activated), `single` or `multiple`.
+   * - `label`: Accessible name of the list, not shown. The `label` slot shows a visible one instead.
+   * - `items`: The data, one entry per item. (property only)
+   * - `renderItem`: Draws an item's content. Default: its `label` and `description`. Keep it free of controls. (property only)
+   * - `selected`: The values of the selected items. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-selection-change`: The user selected or cleared items (a click, Space, Shift+ArrowUp/ArrowDown or Ctrl+A). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.
+   * - `ui-item-activate`: The user activated an item: Enter, a double click, or a click when `selection` is `none`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `label`: A visible label. Use the `label` attribute for a name that is not shown.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `scrollToIndex(index: number, align: 'start' | 'nearest' = 'nearest') => void`: Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`).
+   *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-list-max-height`: Largest block size of the list before it scrolls. Defaults to `20rem`. (default: `undefined`)
+   * - `--ui-list-item-padding`: Inline padding of each item. Defaults to `--ui-space-3`. (default: `undefined`)
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `label`: The visible label. Not rendered without the `label` slot.
+   * - `body`: The scroll container, the element with `role="listbox"` that takes focus.
+   */
+  'ui-list': Partial<UiListProps & UiListSolidJsProps & BaseProps<UiList> & BaseEvents>;
+
+  /**
    * A labelled group of `ui-menu-item` elements in a `ui-menu` or a submenu, such as a set of
    * radio items ("Sort by"). Radio items in a group are one set: checking one unchecks the
    * others. The heading is not an item: arrow keys and typeahead pass over it.
@@ -10553,6 +10700,10 @@ export type CustomCssProperties = {
   '--ui-link-color'?: string | undefined;
   /** Text colour on hover. Defaults to `--ui-color-text-link-hover`. */
   '--ui-link-color-hover'?: string | undefined;
+  /** Largest block size of the list before it scrolls. Defaults to `20rem`. */
+  '--ui-list-max-height'?: string | undefined;
+  /** Inline padding of each item. Defaults to `--ui-space-3`. */
+  '--ui-list-item-padding'?: string | undefined;
   /** Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`. */
   '--ui-menu-panel-max-height'?: string | undefined;
   /** Minimum inline size of the menu. Defaults to `10rem`. */

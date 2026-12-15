@@ -258,6 +258,14 @@
       "types": "./dist/link/link.d.ts",
       "default": "./dist/link/link.js"
     },
+    "./list": {
+      "types": "./dist/list/define.d.ts",
+      "default": "./dist/list/define.js"
+    },
+    "./list/class": {
+      "types": "./dist/list/list.d.ts",
+      "default": "./dist/list/list.js"
+    },
     "./menu": {
       "types": "./dist/menu/define.d.ts",
       "default": "./dist/menu/define.js"

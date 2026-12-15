@@ -1724,7 +1724,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@427: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@427: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@428: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@428: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -3658,6 +3658,92 @@
           "source": {
             "symbol": "UiLink",
             "module": "@heliumui/ui/link"
+          }
+        },
+        {
+          "name": "ui-list",
+          "description": "A list of items the user can move through with the keyboard, select (one or several) and\nactivate. Items are data (`items`); lists longer than 100 items render only the items in\nview, so tens of thousands of items stay fast.\n\n---\n\n\n### **Events:**\n - **ui-selection-change** - The user selected or cleared items (a click, Space, Shift+ArrowUp/ArrowDown or Ctrl+A). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.\n- **ui-item-activate** - The user activated an item: Enter, a double click, or a click when `selection` is `none`.\n\n### **Methods:**\n - **scrollToIndex(index: _number_, align: _'start' | 'nearest'_): _void_** - Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`).\n\n### **Slots:**\n - **label** - A visible label. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-list-max-height** - Largest block size of the list before it scrolls. Defaults to `20rem`. _(default: undefined)_\n- **--ui-list-item-padding** - Inline padding of each item. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **body** - The scroll container, the element with `role=\"listbox\"` that takes focus.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "selection",
+              "description": "`none` (items are only activated), `single` or `multiple`.",
+              "value": {
+                "type": "'none' | 'single' | 'multiple'",
+                "default": "'none'"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "label",
+              "description": "A visible label. Use the `label` attribute for a name that is not shown."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-selection-change",
+              "type": "CustomEvent<ListSelectionChangeDetail>",
+              "description": "The user selected or cleared items (a click, Space, Shift+ArrowUp/ArrowDown or Ctrl+A). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code."
+            },
+            {
+              "name": "ui-item-activate",
+              "type": "CustomEvent<ListItemActivateDetail>",
+              "description": "The user activated an item: Enter, a double click, or a click when `selection` is `none`."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "items",
+                "description": "The data, one entry per item.",
+                "type": "ListItem[]"
+              },
+              {
+                "name": "renderItem",
+                "description": "Draws an item's content. Default: its `label` and `description`. Keep it free of controls.",
+                "type": "{  } | undefined"
+              },
+              {
+                "name": "selected",
+                "description": "The values of the selected items.",
+                "type": "string[]"
+              },
+              {
+                "name": "selection",
+                "description": "`none` (items are only activated), `single` or `multiple`.",
+                "type": "'none' | 'single' | 'multiple'"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
+                "type": "string"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-selection-change",
+                "type": "CustomEvent<ListSelectionChangeDetail>",
+                "description": "The user selected or cleared items (a click, Space, Shift+ArrowUp/ArrowDown or Ctrl+A). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code."
+              },
+              {
+                "name": "ui-item-activate",
+                "type": "CustomEvent<ListItemActivateDetail>",
+                "description": "The user activated an item: Enter, a double click, or a click when `selection` is `none`."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiList",
+            "module": "@heliumui/ui/list"
           }
         },
         {
@@ -7999,6 +8085,14 @@
           "description": "Text colour on hover. Defaults to `--ui-color-text-link-hover`."
         },
         {
+          "name": "--ui-list-max-height",
+          "description": "Largest block size of the list before it scrolls. Defaults to `20rem`."
+        },
+        {
+          "name": "--ui-list-item-padding",
+          "description": "Inline padding of each item. Defaults to `--ui-space-3`."
+        },
+        {
           "name": "--ui-menu-panel-max-height",
           "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`."
         },
@@ -8711,6 +8805,14 @@
         {
           "name": "part(icon)",
           "description": "Wrapper around the external-link icon. Rendered only with `external`."
+        },
+        {
+          "name": "part(label)",
+          "description": "The visible label. Not rendered without the `label` slot."
+        },
+        {
+          "name": "part(body)",
+          "description": "The scroll container, the element with `role=\"listbox\"` that takes focus."
         },
         {
           "name": "part(label)",

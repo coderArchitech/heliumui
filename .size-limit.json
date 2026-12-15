@@ -352,6 +352,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-list (incremental, medium)",
+    "path": "packages/components/dist/list/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-menu + ui-menu-group + ui-menu-item (incremental, medium)",
     "path": "packages/components/dist/menu/define.js",
     "ignore": [

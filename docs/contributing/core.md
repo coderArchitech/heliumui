@@ -168,6 +168,7 @@ Not covered here, left to `ui-dialog` and `ui-toast` (P1-24, P1-25): the referen
 - Search is a case-insensitive prefix match on `text(item)` (default: trimmed `textContent`), starting after `current()` and wrapping. A longer search may stay on the current item (`ba` after `b` keeps Banana); typing the same character repeatedly cycles through the items that start with it (APG).
 - Space joins the search only when a search is under way, so it still activates or selects otherwise.
 - `onMatch(item, event)` is called and the event's default prevented only on a match. The component decides what a match does: focus the item through `RovingTabindexController.setActive(item, true)` (menu, tree), or change the value directly (a closed select, TDD §20).
+- Items may be data objects as well as elements (`TypeaheadController<T extends object>`, P2-28): a data-driven list (`ui-list`) passes `text` and `skip`; the default `skip` (`disabled`/`aria-disabled`) applies to elements only.
 - Listens for `keydown` on the host while connected; `listen: false` with an explicit `handleKeydown(event)` call covers keys that arrive elsewhere or must run after other handlers. `reset()` clears the buffer (for example when a listbox closes).
 
 ## `VirtualizerController` (TDD §7, §19, §25; ADR-011)

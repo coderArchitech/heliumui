@@ -32,6 +32,7 @@ import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
 import type { UiLink } from '../dist/link/link.js';
+import type { UiList } from '../dist/list/list.js';
 import type { UiMenu } from '../dist/menu/menu.js';
 import type { UiMenuGroup } from '../dist/menu/menu-group.js';
 import type { UiMenuItem } from '../dist/menu/menu-item.js';
@@ -585,6 +586,20 @@ declare module 'svelte/elements' {
       /** The link goes to another site: shows the external-link icon and opens in a new tab unless
       `target` is set. */
       external?: UiLink['external'] | null;
+    };
+    'ui-list': HTMLAttributes<UiList> & {
+      /** `none` (items are only activated), `single` or `multiple`. */
+      selection?: UiList['selection'] | null;
+      /** Accessible name of the list, not shown. The `label` slot shows a visible one instead. */
+      label?: UiList['label'] | null;
+      /** The user selected or cleared items (a click, Space, Shift+ArrowUp/ArrowDown or Ctrl+A). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+      'onui-selection-change'?: (
+        event: CustomEvent<ListSelectionChangeDetail> & { currentTarget: UiList },
+      ) => void;
+      /** The user activated an item: Enter, a double click, or a click when `selection` is `none`. */
+      'onui-item-activate'?: (
+        event: CustomEvent<ListItemActivateDetail> & { currentTarget: UiList },
+      ) => void;
     };
     'ui-menu': HTMLAttributes<UiMenu> & {
       /** Accessible name of the menu. Defaults to the trigger's text. */
