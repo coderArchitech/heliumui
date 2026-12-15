@@ -44,6 +44,7 @@ const check = html`<svg
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr full
  * @reserve display: flex
  * @slot - The step's name.
  * @slot description - Text under the name, such as "Optional" or "2 fields need attention". Say a step's `status` here: the indicator alone is not announced.

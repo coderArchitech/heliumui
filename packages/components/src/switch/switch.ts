@@ -22,6 +22,7 @@ export const switchKeyboard = [
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr full
  * @model checked change
  * @reserve display: block; min-block-size: 24px
  * @slot label - Rich label content. Use the `label` attribute for plain text.

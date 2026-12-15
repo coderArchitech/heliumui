@@ -37,6 +37,7 @@ export const splitButtonKeyboard = [
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr shell
  * @reserve display: inline-block; min-block-size: var(--ui-control-height-md)
  * @slot - The `ui-menu-item` and `ui-menu-group` elements (a `ui-divider` separates items).
  * @slot label - Rich label of the main button. Use the `label` attribute for plain text.

@@ -1,4 +1,4 @@
-import { html, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
+import { html, isServer, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
 import { UiElement } from '@heliumui/core';
 import type { KeyboardMap } from '@heliumui/core';
 
@@ -38,6 +38,7 @@ const keyOf = (step: UiStep, index: number) => step.value || String(index);
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr full
  * @reserve display: block
  * @slot - The `ui-step` elements, in order.
  * @csspart body - The list of steps (`role="list"`).
@@ -73,6 +74,7 @@ export class UiStepper extends UiElement {
 
   /** The `ui-step` children, in order. */
   get steps(): UiStep[] {
+    if (isServer) return []; // No light DOM on the server (TDD §18): the client fills it in after hydration.
     return [...this.children].filter((el): el is UiStep => el instanceof UiStep);
   }
 

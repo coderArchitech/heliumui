@@ -19,6 +19,7 @@ export { ICON_POLICY } from './sanitize.js';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: inline-block; inline-size: var(--ui-icon-size, 1em); block-size: var(--ui-icon-size, 1em)
  * @cssprop --ui-icon-size - Width and height. Defaults to `1em`, so the icon follows `font-size`.
  */

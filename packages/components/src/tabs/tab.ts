@@ -11,6 +11,7 @@ import styles from './tab.styles.js';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: none
  * @slot - The tab's label.
  * @slot prefix - An icon before the label.

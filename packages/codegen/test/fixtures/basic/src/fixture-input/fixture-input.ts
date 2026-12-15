@@ -19,6 +19,7 @@ export const fixtureInputKeyboard = [
  * @status beta
  * @since 1.0.0
  * @size medium
+ * @ssr shell
  * @model value input
  * @reserve display: block; min-block-size: var(--ui-control-height-md)
  * @slot label - Rich label content.

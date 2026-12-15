@@ -31,6 +31,7 @@ export const iconButtonKeyboard = [
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: inline-block; inline-size: var(--ui-control-height-md); block-size: var(--ui-control-height-md)
  * @slot - Icon content, used when `icon` is not set. It is decorative; the name comes from `label`.
  * @slot label - Rich accessible name, visually hidden. Use the `label` attribute for plain text.

@@ -26,6 +26,7 @@ export interface CalendarChangeDetail {
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr full
  * @keyboard calendarKeyboard
  * @reserve display: inline-block; min-block-size: 18rem
  * @slot label - Rich label content. Use the `label` attribute for plain text.

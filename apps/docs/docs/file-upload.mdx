@@ -1,10 +1,17 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
-import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import {
+  ApiTables,
+  FrameworkTabs,
+  KeyboardTable,
+  SizeBadge,
+  SsrBadge,
+  StatusBadge,
+} from '../blocks';
 import * as Stories from '../../../packages/components/src/file-upload/file-upload.stories';
 
 <Meta of={Stories} />
 
-# File upload <StatusBadge tag="ui-file-upload" /> <SizeBadge tag="ui-file-upload" />
+# File upload <StatusBadge tag="ui-file-upload" /> <SizeBadge tag="ui-file-upload" /> <SsrBadge tag="ui-file-upload" />
 
 A drop zone and file list for attaching files to a form, with type and size checks and optional uploads with progress.
 

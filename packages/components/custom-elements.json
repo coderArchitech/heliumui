@@ -76,6 +76,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: block",
           "keyboardMap": {
             "name": "accordionKeyboard",
@@ -335,6 +336,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: flex",
           "keyboardMap": {
             "name": "alertKeyboard",
@@ -617,6 +619,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block",
           "keyboardMap": {
@@ -770,7 +773,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@266: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@266: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@266: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@269: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@269: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@269: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             }
           ],
@@ -813,6 +816,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: inline-flex; block-size: var(--ui-space-8)"
         }
@@ -1046,6 +1050,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: inline-flex; inline-size: var(--ui-space-8); block-size: var(--ui-space-8)"
         }
@@ -1271,6 +1276,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: inline-flex"
         }
       ],
@@ -1400,6 +1406,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: inline-flex"
         }
@@ -1569,6 +1576,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block",
           "keyboardMap": {
@@ -1794,6 +1802,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: inline-flex",
           "keyboardMap": {
@@ -2267,6 +2276,7 @@
           "status": "beta",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: inline-block; min-block-size: var(--ui-control-height-md)",
           "keyboardMap": {
             "name": "buttonKeyboard",
@@ -2351,7 +2361,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1085: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1087: string } } & HTMLElement"
               }
             },
             {
@@ -2884,6 +2894,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: inline-block; min-block-size: 18rem",
           "keyboardMap": {
@@ -3085,6 +3096,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: flex; flex-direction: column"
         }
       ],
@@ -3688,6 +3700,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "reserve": "display: block",
           "model": {
             "property": "values",
@@ -4339,6 +4352,7 @@
           "status": "beta",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "reserve": "display: block; min-block-size: 24px",
           "model": {
             "property": "checked",
@@ -4651,7 +4665,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@433: {  }, __@dispose@1312: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@435: {  }, __@dispose@1314: {  } } | undefined"
               }
             },
             {
@@ -6023,7 +6037,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@433: {  }, __@dispose@1312: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@435: {  }, __@dispose@1314: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -6788,6 +6802,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "complex",
+          "ssr": "shell",
           "priority": "P1",
           "reserve": "display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)",
           "model": {
@@ -7255,7 +7270,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@435: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@435: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -7508,7 +7523,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@433: {  }, __@dispose@1312: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@435: {  }, __@dispose@1314: {  } } | undefined"
               }
             },
             {
@@ -7603,7 +7618,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@266: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@266: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@266: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@269: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@269: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@269: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -8592,6 +8607,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "grid",
+          "ssr": "client",
           "priority": "P1",
           "reserve": "display: block; block-size: var(--ui-data-grid-height, 24rem)",
           "keyboardMap": {
@@ -10780,6 +10796,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "complex",
+          "ssr": "shell",
           "priority": "P1",
           "reserve": "display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)",
           "model": {
@@ -12037,6 +12054,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "complex",
+          "ssr": "shell",
           "priority": "P1",
           "reserve": "display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)",
           "model": {
@@ -12410,6 +12428,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block"
         }
@@ -12636,6 +12655,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: block; min-block-size: 40px"
         }
       ],
@@ -13354,6 +13374,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "shell",
           "reserve": "display: none",
           "keyboardMap": {
             "name": "dialogKeyboard",
@@ -13583,6 +13604,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: block"
         }
       ],
@@ -14058,6 +14080,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "shell",
           "priority": "P1",
           "reserve": "display: none",
           "keyboardMap": {
@@ -14250,6 +14273,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: flex; flex-direction: column"
         }
@@ -14616,6 +14640,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "reserve": "display: block"
         }
       ],
@@ -15327,6 +15352,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block; min-block-size: 6rem",
           "model": {
@@ -15411,7 +15437,7 @@
               "description": "The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain\ndate (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not\napply to it).",
               "attribute": "date",
               "parsedType": {
-                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@435: {  } }"
               }
             },
             {
@@ -15606,7 +15632,7 @@
               "description": "The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain\ndate (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not\napply to it).",
               "fieldName": "date",
               "parsedType": {
-                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@435: {  } }"
               }
             },
             {
@@ -15748,6 +15774,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: inline"
         }
@@ -16085,6 +16112,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: inline"
         }
@@ -16233,6 +16261,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: grid"
         }
@@ -16500,6 +16529,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: inline-block; inline-size: var(--ui-control-height-md); block-size: var(--ui-control-height-md)",
           "keyboardMap": {
             "name": "iconButtonKeyboard",
@@ -16703,6 +16733,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: inline-block; inline-size: var(--ui-icon-size, 1em); block-size: var(--ui-icon-size, 1em)"
         }
       ],
@@ -17554,6 +17585,7 @@
           "status": "beta",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "reserve": "display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)",
           "model": {
             "property": "value",
@@ -17807,6 +17839,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: inline",
           "keyboardMap": {
             "name": "linkKeyboard",
@@ -18257,6 +18290,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block",
           "keyboardMap": {
@@ -18443,6 +18477,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "shell",
           "reserve": "display: none"
         }
       ],
@@ -18671,6 +18706,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "shell",
           "reserve": "display: none"
         }
       ],
@@ -19637,6 +19673,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "shell",
           "reserve": "display: inline-block",
           "keyboardMap": {
             "name": "menuKeyboard",
@@ -20474,7 +20511,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@433: {  }, __@dispose@1312: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@435: {  }, __@dispose@1314: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -21106,6 +21143,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "complex",
+          "ssr": "shell",
           "priority": "P1",
           "reserve": "display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)",
           "model": {
@@ -22143,6 +22181,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)",
           "model": {
@@ -22487,6 +22526,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "reserve": "display: block; min-block-size: 40px"
         },
         {
@@ -22876,6 +22916,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "shell",
           "reserve": "display: inline-block",
           "keyboardMap": {
             "name": "popoverKeyboard",
@@ -23083,6 +23124,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: block; min-block-size: var(--ui-space-2)"
         }
       ],
@@ -24257,6 +24299,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "reserve": "display: block",
           "model": {
             "property": "value",
@@ -24566,6 +24609,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: block; min-block-size: 24px",
           "attributes": [
             {
@@ -24672,7 +24716,7 @@
               "description": "The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date\n(`2026-12-15`) counts whole days from today (\"yesterday\", \"in 3 days\").",
               "attribute": "date",
               "parsedType": {
-                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@435: {  } }"
               }
             },
             {
@@ -24720,7 +24764,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@433: {  }, __@dispose@1312: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@435: {  }, __@dispose@1314: {  } } | undefined"
               }
             },
             {
@@ -24750,7 +24794,7 @@
               "description": "The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date\n(`2026-12-15`) counts whole days from today (\"yesterday\", \"in 3 days\").",
               "fieldName": "date",
               "parsedType": {
-                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@435: {  } }"
               }
             },
             {
@@ -24787,6 +24831,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: inline"
         }
@@ -24955,6 +25000,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: inline-flex; min-block-size: 24px",
           "attributes": [
@@ -25679,6 +25725,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block",
           "model": {
@@ -25861,6 +25908,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "shell",
           "reserve": "display: none"
         }
       ],
@@ -26007,6 +26055,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "shell",
           "reserve": "display: none"
         }
       ],
@@ -26693,6 +26742,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "shell",
           "reserve": "display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)",
           "model": {
             "property": "value",
@@ -27034,6 +27084,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block"
         }
@@ -27240,6 +27291,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block"
         }
@@ -27362,6 +27414,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block",
           "keyboardMap": {
@@ -27509,6 +27562,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block; min-block-size: 1lh"
         }
@@ -27635,6 +27689,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: inline-flex; inline-size: var(--ui-icon-size-md); block-size: var(--ui-icon-size-md)"
         }
       ],
@@ -28366,6 +28421,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "shell",
           "priority": "P1",
           "reserve": "display: inline-block; min-block-size: var(--ui-control-height-md)",
           "keyboardMap": {
@@ -28600,6 +28656,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: flex; flex-direction: column"
         }
       ],
@@ -28856,6 +28913,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block"
         }
@@ -29094,6 +29152,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: flex"
         }
@@ -29343,6 +29402,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block",
           "keyboardMap": {
@@ -29956,6 +30016,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "reserve": "display: block; min-block-size: 24px",
           "model": {
             "property": "checked",
@@ -30327,6 +30388,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "reserve": "display: block"
         },
         {
@@ -30457,6 +30519,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: block"
         }
       ],
@@ -30583,6 +30646,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: none"
         }
       ],
@@ -30942,6 +31006,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "reserve": "display: block",
           "keyboardMap": {
             "name": "tabsKeyboard",
@@ -31268,6 +31333,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: inline-flex; min-block-size: 24px",
           "keyboardMap": {
             "name": "tagKeyboard",
@@ -31939,6 +32005,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "reserve": "display: block; min-block-size: calc(4.5rem + 1.5rem)",
           "model": {
             "property": "value",
@@ -32076,6 +32143,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "display: contents; visibility: visible"
         }
       ],
@@ -32346,6 +32414,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "shell",
           "reserve": "display: contents",
           "keyboardMap": {
             "name": "toastRegionKeyboard",
@@ -32540,7 +32609,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@433: {  }, __@dispose@1312: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@435: {  }, __@dispose@1314: {  } } | undefined"
               }
             },
             {
@@ -32676,6 +32745,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "shell",
           "reserve": "display: none",
           "keyboardMap": {
             "name": "toastKeyboard",
@@ -33101,6 +33171,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "shell",
           "reserve": "display: inline-block",
           "keyboardMap": {
             "name": "tooltipKeyboard",
@@ -33474,6 +33545,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block"
         }
@@ -33650,6 +33722,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "full",
           "priority": "P1",
           "reserve": "display: block",
           "keyboardMap": {
@@ -33908,6 +33981,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "medium",
+          "ssr": "client",
           "priority": "P1",
           "reserve": "display: block; block-size: var(--ui-virtual-list-height, 20rem)"
         }
@@ -33970,6 +34044,7 @@
           "status": "experimental",
           "since": "0.1.0",
           "size": "simple",
+          "ssr": "full",
           "reserve": "position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap"
         }
       ],

@@ -1,4 +1,4 @@
-import { html, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
+import { html, isServer, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
 import { UiElement } from '@heliumui/core';
 import { HasSlotController } from '@heliumui/core/has-slot';
 import { glyphStyles, spinner } from '@heliumui/core/icons';
@@ -31,6 +31,7 @@ const parentOf = (item: Element) => item.parentElement?.closest<UiTreeItem>('ui-
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr full
  * @reserve display: block
  * @slot - Child `ui-tree-item` elements.
  * @slot label - The item's name, when it needs markup. Use the `label` attribute for plain text.
@@ -85,11 +86,13 @@ export class UiTreeItem extends UiElement {
 
   /** The child tree items. */
   get items(): UiTreeItem[] {
+    if (isServer) return []; // No light DOM on the server (TDD §18): the client fills it in after hydration.
     return [...this.querySelectorAll<UiTreeItem>(':scope > ui-tree-item')];
   }
 
   /** The item's name: `label`, else the text of the `label` slot. */
   get text(): string {
+    if (isServer) return this.label;
     return this.label || this.querySelector(':scope > [slot="label"]')?.textContent?.trim() || '';
   }
 
@@ -193,26 +196,24 @@ export class UiTreeItem extends UiElement {
   }
 
   override render() {
+    // Always rendered and hidden for a leaf: the server does not know the children, so a
+    // conditional template would not match on hydration (TDD §18).
     const branch = this.#branch;
     return html`<div part="control">
         <span class="toggle" aria-hidden="true"
-          >${
-            branch
-              ? html`<svg
-                  width="1em"
-                  height="1em"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m9 18 6-6-6-6" />
-                </svg>`
-              : nothing
-          }</span
-        >
+          ><svg
+            ?hidden=${!branch}
+            width="1em"
+            height="1em"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 18 6-6-6-6" /></svg
+        ></span>
         <span part="icon" ?hidden=${!this.#slots.has('icon')}><slot name="icon"></slot></span>
         <span part="label"><slot name="label">${this.label}</slot></span>
         ${this.loading ? html`<span class="busy">${spinner()}</span>` : nothing}

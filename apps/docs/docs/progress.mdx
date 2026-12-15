@@ -1,10 +1,17 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
-import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import {
+  ApiTables,
+  FrameworkTabs,
+  KeyboardTable,
+  SizeBadge,
+  SsrBadge,
+  StatusBadge,
+} from '../blocks';
 import * as Stories from '../../../packages/components/src/progress/progress.stories';
 
 <Meta of={Stories} />
 
-# Progress <StatusBadge tag="ui-progress" /> <SizeBadge tag="ui-progress" />
+# Progress <StatusBadge tag="ui-progress" /> <SizeBadge tag="ui-progress" /> <SsrBadge tag="ui-progress" />
 
 A bar that shows how far a task has got.
 

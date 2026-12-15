@@ -72,6 +72,7 @@ export class RadioBase extends UiElement {
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: block; min-block-size: 24px
  * @slot label - Rich label content. Use the `label` attribute for plain text.
  * @csspart control - The circle.

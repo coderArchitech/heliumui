@@ -26,7 +26,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Setup | 2 | 2 |
 | Phase 0 – Platform and spikes | 45 | 44 |
 | Phase 1 – P0 components | 32 | 31 |
-| Phase 2 – P1 components and data grid | 39 | 36 |
+| Phase 2 – P1 components and data grid | 39 | 37 |
 | Release – v1.0 GA | 14 | 3 |
 
 ---
@@ -244,7 +244,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | P2-36 | Translation packs (`@acme/ui/translations/<code>.js`) | §17 | P0-31 | DONE | `@heliumui/ui/translations/<code>.js` for `ar`, `de`, `es`, `fr`, `he`, `it`, `ja`, `nl`, `pt` (Brazilian wording), `zh` (Simplified): `packages/components/src/translations/<code>.ts`, each a default-exported object typed `Translation` (tsc fails on a missing or extra key), no side effects, type-only import of core. Codegen adds the `./translations/*.js` export pattern; packs are excluded from the manifest. No size entry (the TDD asks for none; about 1 kB brotli each, unminified). `translations.node.test.ts` (34 tests): file list, exact keys and `$dir` per pack, every key a non-empty string with its arguments kept, counts for 0/1/many, a `@ts-expect-error` for a missing key, lookup `de-CH` → `de`. Storybook preview registers every pack and the pseudo-locale (it was not registered before) and the Locale toolbar lists them; `Foundations/Translations` checks visible strings in each pack's subtree (axe in light, dark, high contrast); docs page `Foundations/Localization`. The number-input RTL story now looks up its stepper by the Arabic name. No new keys. Left for people: native-speaker review of all ten packs (marked machine-drafted in the docs, README and module comments) |
-| P2-37 | SSR: `@lit-labs/ssr` snapshot tests, hydration-mismatch test, plain-Node import test; SSR level on each docs page | §18 | P0-39 | TODO | |
+| P2-37 | SSR: `@lit-labs/ssr` snapshot tests, hydration-mismatch test, plain-Node import test; SSR level on each docs page | §18 | P0-39 | DONE | `@lit-labs/ssr` 4.1.0 and `@lit-labs/ssr-client` 1.1.8 as `@heliumui/ui` devDependencies. `entries.node.test.ts` imports all 135 JavaScript entries in plain Node; `ssr.node.test.ts` renders every one of the 75 elements from a fixture (DSD, stable output, file snapshots `__snapshots__/ssr/<tag>.html` without styles; plus server `lang`); `ssr-hydration.test.ts` hydrates every snapshot and fails on a mismatch (rejected update or console report) or a replaced server DOM. New `@ssr full\|shell\|client` JSDoc tag (manifest `ssr`, completeness check, scaffold) and `<SsrBadge>` on all 61 component pages (MDX check enforces it), `Foundations/Server rendering` page. The tests found real bugs, fixed: SSR threw for 17 elements (`LocalizeController` used `Element`/`document`; 8 components read light DOM in render), and hydration mismatched for button, input, number input, menu item and tree item (`HasSlotController` now keeps wrappers for the hydrating render; tree-item chevron uses `hidden`). TDD §18 as-built note; docs/contributing/testing.md. Left: Firefox/WebKit runs of the hydration test (`setHTMLUnsafe`; CI only), a Next.js `withLitSSR` deep-SSR setup (TDD lists it as optional) |
 | P2-38 | Storybook pattern recipes (CRUD list, filter bar, settings, sign-in, wizard, dashboard, empty/error/loading pages) | §22 | P0-40 | TODO | |
 | P2-39 | Figma parity support and accessibility conformance report (ACR) draft | §28 | – | TODO | Gate C |
 

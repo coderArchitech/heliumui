@@ -29,6 +29,7 @@ export const breadcrumbsKeyboard = [
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr full
  * @reserve display: block
  * @slot - The `ui-breadcrumb-item` elements, from the top level to the current page.
  * @csspart body - The list of items (`role="list"`) inside the `<nav>`.

@@ -1,10 +1,17 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
-import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import {
+  ApiTables,
+  FrameworkTabs,
+  KeyboardTable,
+  SizeBadge,
+  SsrBadge,
+  StatusBadge,
+} from '../blocks';
 import * as Stories from '../../../packages/components/src/icon-button/icon-button.stories';
 
 <Meta of={Stories} />
 
-# Icon button <StatusBadge tag="ui-icon-button" /> <SizeBadge tag="ui-icon-button" />
+# Icon button <StatusBadge tag="ui-icon-button" /> <SizeBadge tag="ui-icon-button" /> <SsrBadge tag="ui-icon-button" />
 
 A square button that shows only an icon. `label` is required: it is the button's accessible name.
 

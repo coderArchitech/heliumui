@@ -16,6 +16,7 @@ import styles from './card.styles.js';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: flex; flex-direction: column
  * @slot - The body content.
  * @slot media - An image or video shown edge to edge at the top.

@@ -24,6 +24,7 @@ export interface BreadcrumbItemState {
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr full
  * @reserve display: inline-flex
  * @slot - The page name.
  * @csspart control - The native `<a>`, or a `<span>` when there is no `href`.

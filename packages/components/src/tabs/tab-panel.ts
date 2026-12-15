@@ -12,6 +12,7 @@ import styles from './tab-panel.styles.js';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: block
  * @slot - The panel content, or a `<template>` with it for a lazy panel.
  * @cssprop --ui-tab-panel-padding - Space around the content. Defaults to `--ui-space-4` on the block axis, none on the inline axis.

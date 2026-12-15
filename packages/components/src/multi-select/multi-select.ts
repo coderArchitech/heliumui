@@ -61,6 +61,7 @@ export const multiSelectKeyboard = [
  * @since 0.1.0
  * @priority P1
  * @size complex
+ * @ssr shell
  * @model values change
  * @keyboard multiSelectKeyboard
  * @reserve display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)

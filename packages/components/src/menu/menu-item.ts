@@ -1,4 +1,4 @@
-import { html, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
+import { html, isServer, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
 import { UiElement } from '@heliumui/core';
 import { HasSlotController } from '@heliumui/core/has-slot';
 import { check } from '@heliumui/core/icons';
@@ -24,6 +24,7 @@ const roles: Record<MenuItemType, string> = {
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr shell
  * @reserve display: none
  * @slot - The item's text.
  * @slot prefix - An icon before the text.
@@ -90,6 +91,7 @@ export class UiMenuItem extends UiElement {
 
   /** The item's own text (prefix, suffix and submenu excluded), which typeahead matches. */
   get text(): string {
+    if (isServer) return ''; // No light DOM on the server (TDD §18): the client fills it in after hydration.
     return [...this.childNodes]
       .filter((node) => !(node as Element).slot)
       .map((node) => node.textContent)

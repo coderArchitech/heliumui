@@ -44,6 +44,7 @@ const icons: Record<AlertVariant, string> = {
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: flex
  * @slot - The message.
  * @slot label - The title, when it needs markup. Use the `label` attribute for plain text.

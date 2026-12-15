@@ -43,6 +43,7 @@ const isCheckbox = (el: Element): el is Checkbox =>
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr full
  * @model values change
  * @reserve display: block
  * @slot - The `ui-checkbox` elements, directly or inside layout wrappers. Leave their `name` empty.
@@ -89,6 +90,7 @@ export class UiCheckboxGroup extends FormAssociated(UiElement) {
 
   /** The checkboxes in the group, in tree order. */
   get checkboxes(): Checkbox[] {
+    if (isServer) return []; // No light DOM on the server (TDD §18): the client fills it in after hydration.
     return [...this.querySelectorAll('*')].filter(isCheckbox);
   }
 

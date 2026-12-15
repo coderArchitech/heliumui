@@ -101,13 +101,14 @@ describe('analyzer and heliumui-tags plugin', () => {
     ]);
   });
 
-  test('reads @status, @since, @size, @model, @reserve and the exported keyboard map', async () => {
+  test('reads @status, @since, @size, @ssr, @model, @reserve and the exported keyboard map', async () => {
     const { manifest } = await generate('basic');
     const input = element(manifest, 'ui-fixture-input');
     expect(input).toMatchObject({
       status: 'beta',
       since: '1.0.0',
       size: 'medium',
+      ssr: 'shell',
       model: { property: 'value', event: 'input' },
       reserve: 'display: block; min-block-size: var(--ui-control-height-md)',
       keyboardMap: {
@@ -123,6 +124,7 @@ describe('analyzer and heliumui-tags plugin', () => {
       status: 'stable',
       since: '1.1.0',
       size: 'simple',
+      ssr: 'full',
     });
   });
 
@@ -157,6 +159,7 @@ describe('JSDoc completeness check', () => {
       '@status "alpha" must be one of experimental, beta, stable.',
       '@since "next" is not a version.',
       '@size "huge" must be one of simple, medium, complex, grid.',
+      '@ssr "sometimes" must be one of full, shell, client.',
       'public field "undocumented" has no JSDoc description.',
       'public method "focusFirst" has no JSDoc description.',
       'attribute "undocumented" has no description.',
@@ -186,6 +189,7 @@ describe('JSDoc completeness check', () => {
       (el: ElementDoc) => delete el.size,
       'missing @size (simple | medium | complex | grid).',
     ],
+    ['@ssr', (el: ElementDoc) => delete el.ssr, 'missing @ssr (full | shell | client).'],
     [
       '@model',
       (el: ElementDoc) => delete el.model,

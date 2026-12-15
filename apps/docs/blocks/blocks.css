@@ -30,7 +30,8 @@
   background: #fff3e0;
 }
 .hb-badge[data-status='unknown'],
-.hb-badge[data-size] {
+.hb-badge[data-size],
+.hb-badge[data-ssr] {
   color: #37474f;
   background: #eceff1;
 }

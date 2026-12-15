@@ -234,11 +234,15 @@ function toDate(value: Date | string): Date {
   return plain ? new Date(+plain[1]!, +plain[2]! - 1, +plain[3]!) : new Date(value);
 }
 
-/** Walks `node` and its ancestors, crossing shadow boundaries to the host. */
-function* ancestors(node: Node | null): Generator<Element> {
-  while (node) {
-    if (node instanceof Element) yield node;
-    node = node instanceof ShadowRoot ? node.host : node.parentNode;
+/**
+ * The first `name` attribute value that matches `pattern` on `node` or its ancestors, crossing
+ * shadow boundaries to the host. Duck-typed, so it runs under the SSR DOM shim, which has no
+ * `Element`, `ShadowRoot` or parents: there it reads the host only (TDD §18).
+ */
+function nearest(node: Node | null | undefined, name: string, pattern = /./): string | undefined {
+  for (; node; node = node.nodeType === 11 ? (node as ShadowRoot).host : node.parentNode) {
+    const value = (node as Partial<Element>).getAttribute?.(name);
+    if (value && pattern.test(value)) return value;
   }
 }
 
@@ -265,13 +269,10 @@ export class LocalizeController implements ReactiveController {
 
   /**
    * The nearest `lang` attribute, crossing shadow boundaries, else `<html lang>`, else `en`.
+   * On the server only the host's own `lang` is known.
    */
   get lang(): string {
-    for (const el of ancestors(this.#host)) {
-      const lang = el.getAttribute('lang');
-      if (lang) return lang;
-    }
-    return document.documentElement.lang || 'en';
+    return nearest(this.#host, 'lang') || globalThis.document?.documentElement.lang || 'en';
   }
 
   /**
@@ -282,11 +283,7 @@ export class LocalizeController implements ReactiveController {
     try {
       return this.#host.matches(':dir(rtl)') ? 'rtl' : 'ltr';
     } catch {
-      for (const el of ancestors(this.#host)) {
-        const dir = el.getAttribute('dir');
-        if (dir === 'rtl' || dir === 'ltr') return dir;
-      }
-      return 'ltr';
+      return (nearest(this.#host, 'dir', /^(ltr|rtl)$/) ?? 'ltr') as 'ltr' | 'rtl';
     }
   }
 

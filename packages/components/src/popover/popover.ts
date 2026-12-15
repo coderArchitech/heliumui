@@ -40,6 +40,7 @@ export const popoverKeyboard = [
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr shell
  * @reserve display: inline-block
  * @slot - The panel content.
  * @slot trigger - The element that opens and closes the panel, usually a button.

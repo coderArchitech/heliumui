@@ -9,6 +9,7 @@ import { UiElement } from '@heliumui/core';
  * @status stable
  * @since 1.1.0
  * @size simple
+ * @ssr full
  * @slot - The badge text.
  */
 export class UiFixtureBadge extends UiElement {

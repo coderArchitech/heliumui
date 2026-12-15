@@ -15,6 +15,7 @@ import styles from './side-nav-group.styles.js';
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr full
  * @reserve display: block
  * @slot - The group's `ui-side-nav-item` and `ui-side-nav-group` elements.
  * @slot label - The group name, when it needs markup. Use the `label` attribute for plain text.

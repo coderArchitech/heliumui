@@ -19,6 +19,7 @@ export type AvatarGroupSize = 'sm' | 'md' | 'lg';
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr full
  * @reserve display: inline-flex; block-size: var(--ui-space-8)
  * @slot - The avatars.
  * @csspart count - The "+N" count of avatars beyond `max`. Hidden when all avatars show.
@@ -49,7 +50,8 @@ export class UiAvatarGroup extends UiElement {
   protected override willUpdate(): void {
     const { max } = this;
     const shown = max != null && max >= 0 ? Math.floor(max) : Infinity;
-    this.#extra = Math.max(0, this.children.length - shown);
+    // No light DOM on the server (TDD §18): the overflow count appears after hydration.
+    this.#extra = isServer ? 0 : Math.max(0, this.children.length - shown);
   }
 
   override render() {

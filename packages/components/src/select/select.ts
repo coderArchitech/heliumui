@@ -71,6 +71,7 @@ const skip = (option: UiOption) => option.disabled || option.hidden;
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr shell
  * @model value change
  * @reserve display: block; min-block-size: calc(var(--ui-control-height-md) + 1.5rem)
  * @slot - The `ui-option` and `ui-option-group` elements.

@@ -12,6 +12,7 @@ export const brokenKeyboard = [{ keys: [KEY], action: 'Submit' }] as const satis
  * @status alpha
  * @since next
  * @size huge
+ * @ssr sometimes
  * @reserve width: 10rem
  * @slot footer
  * @csspart control

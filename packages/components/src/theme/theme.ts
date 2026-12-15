@@ -27,6 +27,7 @@ export type ThemeDensity = 'compact' | 'comfortable' | 'spacious';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: contents; visibility: visible
  * @slot - The content to theme.
  */

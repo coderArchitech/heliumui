@@ -11,6 +11,7 @@ import styles from './details.styles.js';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: block; min-block-size: 40px
  * @slot - The content shown when open.
  * @slot label - Rich summary content. Use the `label` attribute for plain text.

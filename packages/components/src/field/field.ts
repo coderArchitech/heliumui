@@ -1,4 +1,4 @@
-import { html, nothing, type PropertyDeclarations } from 'lit';
+import { html, isServer, nothing, type PropertyDeclarations } from 'lit';
 import { UiElement } from '@heliumui/core';
 import { HasSlotController } from '@heliumui/core/has-slot';
 
@@ -24,6 +24,7 @@ const CONTROLS = 'input, select, textarea';
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr full
  * @reserve display: block
  * @slot - The control: one native or form-associated element, or a wrapper around one.
  * @slot label - Rich label content. Use the `label` attribute for plain text.
@@ -165,6 +166,7 @@ export class UiField extends UiElement {
   }
 
   #slotText(name: string): string {
+    if (isServer) return ''; // No light DOM on the server (TDD §18): the client fills it in after hydration.
     return [...this.querySelectorAll(`:scope > [slot="${name}"]`)]
       .map((el) => el.textContent!.trim())
       .join(' ');

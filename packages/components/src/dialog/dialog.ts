@@ -36,6 +36,7 @@ export const dialogKeyboard = [
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr shell
  * @reserve display: none
  * @slot - The content.
  * @slot label - The title, when it needs markup. Use the `label` attribute for plain text.

@@ -14,6 +14,7 @@ import styles from './segment.styles.js';
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr full
  * @reserve display: inline-flex; min-block-size: 24px
  * @slot label - Rich label content. Use the `label` attribute for plain text.
  * @slot icon - An icon before the label. For an icon-only segment, leave the label out and set `aria-label` on the segment.

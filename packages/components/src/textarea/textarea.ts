@@ -21,6 +21,7 @@ export type TextareaResize = 'vertical' | 'none' | 'auto';
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr full
  * @model value input
  * @reserve display: block; min-block-size: calc(4.5rem + 1.5rem)
  * @slot label - Rich label content. Use the `label` attribute for plain text.

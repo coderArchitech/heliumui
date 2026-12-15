@@ -52,6 +52,10 @@ export default css`
     font-size: var(--ui-icon-size-sm);
   }
 
+  .toggle svg[hidden] {
+    display: none;
+  }
+
   .toggle svg {
     transition: transform var(--ui-motion-duration-fast) var(--ui-motion-ease-standard);
   }

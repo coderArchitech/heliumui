@@ -11,6 +11,7 @@ import styles from './option-group.styles.js';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr shell
  * @reserve display: none
  * @slot - The group's `ui-option` elements.
  * @csspart label - The group heading.

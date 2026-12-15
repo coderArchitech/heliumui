@@ -38,6 +38,7 @@ export const toastKeyboard = [
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr shell
  * @reserve display: none
  * @slot - The message.
  * @slot label - A title, when it needs markup. Use the `label` attribute for plain text.

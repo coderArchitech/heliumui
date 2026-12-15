@@ -48,6 +48,7 @@ function relativeParts(ms: number): {
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr full
  * @reserve display: inline
  */
 export class UiRelativeTime extends UiElement {

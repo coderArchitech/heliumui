@@ -15,6 +15,7 @@ export type DividerOrientation = 'horizontal' | 'vertical';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: block
  * @slot label - Rich label content. Use the `label` attribute for plain text.
  * @csspart label - Wrapper around the label. Hidden without a label.

@@ -1,0 +1,59 @@
+<!--lit-part UG0GsUgwgdo=--><ui-select  label="Country"><template shadowroot="open" shadowrootmode="open" shadowrootdelegatesfocus><style></style><!--lit-part hH/+VTOqMLI=-->
+      <!--lit-node 0--><div part="label" id="label" >
+        <slot name="label"><!--lit-part-->Country<!--/lit-part--></slot><!--lit-part--><!--/lit-part-->
+      </div>
+      <!--lit-node 4--><button
+        part="control"
+        id="control"
+        type="button"
+        role="combobox"
+        aria-labelledby="label"
+        aria-describedby="hint error"
+        aria-haspopup="listbox"
+        aria-controls="listbox"
+        aria-expanded="false"
+        
+        
+        aria-invalid="false"
+        
+        
+        
+      >
+        <!--lit-node 5--><span class="value" data-placeholder><!--lit-part--><!--/lit-part--></span>
+        <svg
+          part="icon"
+          aria-hidden="true"
+          width="1em"
+          height="1em"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <!--lit-node 9--><div part="hint" id="hint" ><slot name="hint"><!--lit-part--><!--/lit-part--></slot></div>
+      <div part="error" id="error" aria-live="polite"><!--lit-part--><!--/lit-part--></div>
+      <!--lit-node 14--><div
+        part="panel"
+        id="listbox"
+        role="listbox"
+        aria-labelledby="label"
+        popover="auto"
+        
+      >
+        <slot></slot>
+      </div>
+      <!--lit-node 16--><select  hidden aria-hidden="true" tabindex="-1">
+        <!--lit-node 17--><option value=""></option>
+      </select>
+    <!--/lit-part--></template><ui-option  value="de"><template shadowroot="open" shadowrootmode="open"><style></style><!--lit-part r+w36gdctt8=-->
+      <span part="icon"><!--lit-part--><!--/lit-part--></span>
+      <span part="label"><slot><!--lit-part--><!--/lit-part--></slot></span>
+    <!--/lit-part--></template>Germany</ui-option><ui-option  value="jp"><template shadowroot="open" shadowrootmode="open"><style></style><!--lit-part r+w36gdctt8=-->
+      <span part="icon"><!--lit-part--><!--/lit-part--></span>
+      <span part="label"><slot><!--lit-part--><!--/lit-part--></slot></span>
+    <!--/lit-part--></template>Japan</ui-option></ui-select><!--/lit-part-->

@@ -1,10 +1,17 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
-import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import {
+  ApiTables,
+  FrameworkTabs,
+  KeyboardTable,
+  SizeBadge,
+  SsrBadge,
+  StatusBadge,
+} from '../blocks';
 import * as Stories from '../../../packages/components/src/{{name}}/{{name}}.stories';
 
 <Meta of={Stories} />
 
-# {{title name}} <StatusBadge tag="ui-{{name}}" /> <SizeBadge tag="ui-{{name}}" />
+# {{title name}} <StatusBadge tag="ui-{{name}}" /> <SizeBadge tag="ui-{{name}}" /> <SsrBadge tag="ui-{{name}}" />
 
 {{{summary}}}
 

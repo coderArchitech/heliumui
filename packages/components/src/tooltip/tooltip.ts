@@ -40,6 +40,7 @@ function deepActiveElement(): Element | null {
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr shell
  * @reserve display: inline-block
  * @slot - The tooltip text, when it needs markup. Use the `content` attribute for plain text. No interactive content.
  * @slot trigger - The control the tooltip describes, usually a button.

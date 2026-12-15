@@ -41,6 +41,7 @@ export const appShellKeyboard = [
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr full
  * @reserve display: block
  * @slot - The main content, in the `main` landmark.
  * @slot header - Header content, in the `banner` landmark: product name, search, account menu.

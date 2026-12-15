@@ -32,6 +32,7 @@ const steps: Record<string, number> = {
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: block
  * @slot - The `ui-details` items.
  * @cssprop --ui-accordion-border-color - Colour of the lines between and around the items. Defaults to `--ui-color-border-subtle`.

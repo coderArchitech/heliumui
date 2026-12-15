@@ -23,6 +23,7 @@ export type SkeletonVariant = 'text' | 'block' | 'circle';
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr full
  * @reserve display: block; min-block-size: 1lh
  * @cssprop --ui-skeleton-color - Colour of the placeholder. Defaults to `--ui-color-border-subtle`.
  * @cssprop --ui-skeleton-radius - Corner radius of lines and blocks. Defaults to `--ui-radius-sm` (lines) and `--ui-radius-md` (blocks).

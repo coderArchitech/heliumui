@@ -36,6 +36,7 @@ const removeKeys: readonly string[] = tagKeyboard[1].keys;
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: inline-flex; min-block-size: 24px
  * @slot - The tag text. It also names the remove button ("Remove Design" for a tag "Design").
  * @csspart control - The native toggle `<button>`. Rendered only with `selectable`.

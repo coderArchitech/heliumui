@@ -30,6 +30,7 @@ const ARROWS: Record<StatTrend, string> = {
  * @since 0.1.0
  * @priority P1
  * @size simple
+ * @ssr full
  * @reserve display: block
  * @slot - Rich value content. Use the `value` attribute for plain text.
  * @slot label - Rich label content. Use the `label` attribute for plain text.

@@ -50,6 +50,11 @@ TDD §4 says no package may depend on or import `tools/*`, but TDD §21 has pack
 ## Conventions
 
 - `*.node.test.ts` next to the source runs in the `node` project. Use it for SSR-safety checks, for example `packages/core/src/ssr.node.test.ts` (core imports with no `window`/`document`).
+- Server rendering (TDD §18, P2-37), in `packages/components/src/`:
+  - `entries.node.test.ts` imports every JavaScript entry of `@heliumui/ui`'s `exports` in plain Node.
+  - `ssr.node.test.ts` renders every element from a representative fixture (`FIXTURES`; a new element needs one) with `@lit-labs/ssr`, checks the Declarative Shadow DOM and that the output is stable, and keeps it as `__snapshots__/ssr/<tag>.html` (styles stripped). After a template change run `pnpm exec vitest run --project=node -u packages/components/src/ssr.node.test.ts` and review the diff.
+  - `ssr-hydration.test.ts` (browser project) parses each snapshot with `setHTMLUnsafe`, hydrates it with `@lit-labs/ssr-client` and fails when any element's update rejects (Lit throws on a hydration mismatch) or the console reports one, and checks the server DOM is kept. Its input is the committed snapshot, so update snapshots first.
+  - A render must not branch on light DOM in a way that changes the *template* between server and client: the server sees no children. Use attributes such as `?hidden` (as `ui-tree-item`'s chevron) instead of conditional templates, or `HasSlotController`, which keeps every wrapper for the hydrating render and prunes after it. Reading `this.children` and friends in `render`/`willUpdate` needs an `isServer` guard (the SSR DOM shim has none).
 - Tests run against source. The root config defines `__VERSION__` and aliases core's private `#env` import to `env.dev.ts`, which is what a consumer's dev server resolves through the `development` condition. To test production behaviour, mock it: `vi.mock('#env', () => import('./env.prod.js'))` (see `env.prod.test.ts`).
 - Vitest writes failure screenshots to `__screenshots__/` next to the test, and attachments to `.vitest-attachments/` (git-ignored). Delete the failure screenshots; do not commit them. `__screenshots__/` is not ignored, because visual baselines will live there.
 

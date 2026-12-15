@@ -1,4 +1,4 @@
-import { html, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
+import { html, isServer, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
 import { UiElement } from '@heliumui/core';
 import type { KeyboardMap } from '@heliumui/core';
 import { HasSlotController } from '@heliumui/core/has-slot';
@@ -70,6 +70,7 @@ const keyOf = (tab: UiTab, index: number) => tab.value || String(index);
  * @status experimental
  * @since 0.1.0
  * @size medium
+ * @ssr full
  * @reserve display: block
  * @slot - The `ui-tab-panel` elements, in the order of their tabs.
  * @slot tab - The `ui-tab` elements. A `ui-tab` puts itself in this slot when it has no `slot` attribute.
@@ -124,11 +125,13 @@ export class UiTabs extends UiElement {
 
   /** The `ui-tab` children, in order. */
   get tabs(): UiTab[] {
+    if (isServer) return []; // No light DOM on the server (TDD §18): the client fills it in after hydration.
     return [...this.children].filter((el): el is UiTab => el instanceof UiTab);
   }
 
   /** The `ui-tab-panel` children, in order. */
   get panels(): UiTabPanel[] {
+    if (isServer) return [];
     return [...this.children].filter((el): el is UiTabPanel => el instanceof UiTabPanel);
   }
 

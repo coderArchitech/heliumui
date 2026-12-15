@@ -28,6 +28,7 @@ export type StackJustify = 'start' | 'center' | 'end' | 'between';
  * @status experimental
  * @since 0.1.0
  * @size simple
+ * @ssr full
  * @reserve display: flex; flex-direction: column
  * @slot - The children to lay out. Each one is a flex item.
  * @cssprop --ui-stack-gap - Space between children. Overrides `gap`.

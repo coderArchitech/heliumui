@@ -26,6 +26,7 @@ export const sideNavKeyboard = [
  * @since 0.1.0
  * @priority P1
  * @size medium
+ * @ssr full
  * @reserve display: block
  * @slot - The `ui-side-nav-item` and `ui-side-nav-group` elements.
  * @csspart body - The list of top-level items (`role="list"`), inside the `<nav>` when there is a `label`.
