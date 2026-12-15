@@ -121,7 +121,7 @@ export function formatPublishSummary(results: PublishResult[], tag: string): str
   ];
   for (const r of results) {
     lines.push(
-      `| \`${r.name}\` | ${r.version} | ${r.status}${r.error ? `: ${r.error.replace(/\|/g, '\\|')}` : ''} |`,
+      `| \`${r.name}\` | ${r.version} | ${r.status}${r.error ? `: ${r.error.replace(/[\\|]/g, '\\$&')}` : ''} |`,
     );
   }
   return `${lines.join('\n')}\n`;

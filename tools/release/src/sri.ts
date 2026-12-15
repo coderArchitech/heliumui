@@ -4,7 +4,7 @@
  * so the published hashes always match the published files.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 export const SRI_FILE = 'sri.json';
@@ -45,13 +45,13 @@ export interface SriSync {
 export function syncSri(dir: string): SriSync {
   const file = join(dir, SRI_FILE);
   const hashes = computeSri(dir);
+  // Read without a separate existence check (no check-then-use race): a missing or unreadable
+  // file counts as empty.
   let old: Record<string, string> = {};
-  if (existsSync(file)) {
-    try {
-      old = JSON.parse(readFileSync(file, 'utf8')) as Record<string, string>;
-    } catch {
-      old = {};
-    }
+  try {
+    old = JSON.parse(readFileSync(file, 'utf8')) as Record<string, string>;
+  } catch {
+    old = {};
   }
   const keys = new Set([...Object.keys(old), ...Object.keys(hashes)]);
   const changed = [...keys].filter((k) => old[k] !== hashes[k]).sort();
