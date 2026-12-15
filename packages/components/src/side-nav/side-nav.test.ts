@@ -134,7 +134,9 @@ describe('ui-side-nav', () => {
       const button = page.getByRole('button', { name: 'Orders' });
       await expect.element(button).toHaveAttribute('aria-expanded', 'false');
       expect(part(group, 'body').hidden).toBe(true);
-      expect(page.getByRole('link', { name: 'Archive' }).query()).toBeNull();
+      // WebKit's role query still finds links slotted into a hidden body, so check that the
+      // link has no box instead.
+      await expect.element(page.getByText('Archive')).not.toBeVisible();
       await button.click();
       await expect.element(button).toHaveAttribute('aria-expanded', 'true');
       expect(group.expanded).toBe(true);
