@@ -196,6 +196,9 @@ importers:
       lit:
         specifier: 'catalog:'
         version: 3.3.3
+      prettier:
+        specifier: ^3.10.1
+        version: 3.10.1
       react:
         specifier: ^19.2.0
         version: 19.3.1

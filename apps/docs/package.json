@@ -8,8 +8,9 @@
   "scripts": {
     "build-storybook": "node scripts/size-report.ts && storybook build --quiet",
     "check-mdx": "node scripts/check-mdx.ts",
+    "compliance": "node scripts/write-compliance.ts",
     "dev": "storybook dev -p 6006 --no-open",
-    "lint": "eslint . && node scripts/check-mdx.ts",
+    "lint": "eslint . && node scripts/check-mdx.ts && node scripts/write-compliance.ts --check",
     "test": "vitest run --root ../.. --project=storybook",
     "typecheck": "tsc -p tsconfig.json"
   },
@@ -27,6 +28,7 @@
     "@vitest/browser-playwright": "4.1.12",
     "@wc-toolkit/storybook-helpers": "^10.7.7",
     "lit": "catalog:",
+    "prettier": "^3.10.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "storybook": "^10.6.9",
