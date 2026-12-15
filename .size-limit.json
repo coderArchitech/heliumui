@@ -315,6 +315,18 @@
     "limit": "4 kB"
   },
   {
+    "name": "ui-format-date (incremental, simple)",
+    "path": "packages/components/dist/format-date/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-format-number (incremental, simple)",
+    "path": "packages/components/dist/format-number/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
+  },
+  {
     "name": "ui-grid (incremental, simple)",
     "path": "packages/components/dist/grid/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
@@ -350,6 +362,12 @@
     "path": "packages/components/dist/link/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "1.5 kB"
+  },
+  {
+    "name": "ui-list (incremental, medium)",
+    "path": "packages/components/dist/list/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
   },
   {
     "name": "ui-menu + ui-menu-group + ui-menu-item (incremental, medium)",
@@ -407,6 +425,12 @@
     "path": "packages/components/dist/radio-group/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "4 kB"
+  },
+  {
+    "name": "ui-relative-time (incremental, simple)",
+    "path": "packages/components/dist/relative-time/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "1.5 kB"
   },
   {
     "name": "ui-segment + ui-segmented-control (incremental, medium)",
@@ -540,6 +564,12 @@
       "@heliumui/core",
       "../popover/aria-target.js"
     ],
+    "limit": "4 kB"
+  },
+  {
+    "name": "ui-tree + ui-tree-item (incremental, medium)",
+    "path": "packages/components/dist/tree/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
     "limit": "4 kB"
   },
   {

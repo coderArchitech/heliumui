@@ -7,18 +7,21 @@
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
 
 /** Options for {@link TypeaheadController}. */
-export interface TypeaheadOptions<T extends HTMLElement = HTMLElement> {
-  /** The items in DOM order, disabled ones included. Called on every key press. */
+export interface TypeaheadOptions<T extends object = HTMLElement> {
+  /**
+   * The items in DOM order, disabled ones included. Called on every key press. Items may be
+   * data objects (a data-driven list) when `text` and `skip` are given.
+   */
   items: () => readonly T[];
   /** The item the search starts after, usually the focused or selected one. */
   current?: () => T | undefined;
   /** Called with the matching item. The component focuses or selects it. */
   onMatch: (item: T, event: KeyboardEvent) => void;
-  /** The text an item is matched by. Default: its trimmed `textContent`. */
+  /** The text an item is matched by. Default: its trimmed `textContent` (elements only). */
   text?: (item: T) => string;
   /**
-   * Items that are never matched. Default: items with a `disabled` attribute or
-   * `aria-disabled="true"`.
+   * Items that are never matched. Default: elements with a `disabled` attribute or
+   * `aria-disabled="true"`; data items are never skipped.
    */
   skip?: (item: T) => boolean;
   /**
@@ -31,8 +34,10 @@ export interface TypeaheadOptions<T extends HTMLElement = HTMLElement> {
   timeout?: number;
 }
 
-const isDisabled = (item: HTMLElement) =>
-  item.hasAttribute('disabled') || item.getAttribute('aria-disabled') === 'true';
+const isDisabled = (item: object) =>
+  'hasAttribute' in item &&
+  ((item as Element).hasAttribute('disabled') ||
+    (item as Element).getAttribute('aria-disabled') === 'true');
 
 /**
  * Matches typed characters against the items' text (APG typeahead): case-insensitive prefix
@@ -49,9 +54,7 @@ const isDisabled = (item: HTMLElement) =>
  * });
  * ```
  */
-export class TypeaheadController<
-  T extends HTMLElement = HTMLElement,
-> implements ReactiveController {
+export class TypeaheadController<T extends object = HTMLElement> implements ReactiveController {
   readonly #host: ReactiveControllerHost & HTMLElement;
   readonly #options: TypeaheadOptions<T>;
   #buffer = '';
@@ -99,7 +102,7 @@ export class TypeaheadController<
     const start = index < 0 ? 0 : index + (search.length > 1 ? 0 : 1);
     for (let i = 0; i < items.length; i++) {
       const item = items[(start + i) % items.length]!;
-      const label = text ? text(item) : (item.textContent ?? '').trim();
+      const label = text ? text(item) : ((item as Node).textContent ?? '').trim();
       if (!skip(item) && label.toLocaleLowerCase().startsWith(search)) {
         event.preventDefault();
         this.#options.onMatch(item, event);

@@ -176,4 +176,23 @@ describe('TypeaheadController', () => {
     el.remove();
     expect(spy).toHaveBeenCalledWith('keydown', el.typeahead.handleKeydown);
   });
+
+  test('matches data items by their text (data-driven lists)', async () => {
+    const el = await fruit();
+    const data = [{ name: 'Kiwi' }, { name: 'Lemon' }, { name: 'Lime' }];
+    const found: string[] = [];
+    let current: { name: string } | undefined;
+    const typeahead = new TypeaheadController(el, {
+      items: () => data,
+      current: () => current,
+      text: (item) => item.name,
+      listen: false,
+      onMatch: (item) => {
+        current = item;
+        found.push(item.name);
+      },
+    });
+    for (const key of 'll') typeahead.handleKeydown(new KeyboardEvent('keydown', { key }));
+    expect(found).toEqual(['Lemon', 'Lime']);
+  });
 });

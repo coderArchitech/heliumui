@@ -488,6 +488,16 @@
       "values": []
     },
     {
+      "name": "--ui-list-max-height",
+      "description": "Largest block size of the list before it scrolls. Defaults to `20rem`.",
+      "values": []
+    },
+    {
+      "name": "--ui-list-item-padding",
+      "description": "Inline padding of each item. Defaults to `--ui-space-3`.",
+      "values": []
+    },
+    {
       "name": "--ui-menu-panel-max-height",
       "description": "Maximum block size of the menu and its submenus before they scroll. Defaults to `20rem`.",
       "values": []
@@ -830,6 +840,11 @@
     {
       "name": "--ui-tooltip-radius",
       "description": "Corner radius. Defaults to `--ui-radius-sm`.",
+      "values": []
+    },
+    {
+      "name": "--ui-tree-indent",
+      "description": "Indent per level. Defaults to `--ui-space-5`.",
       "values": []
     },
     {
@@ -1274,6 +1289,14 @@
     },
     {
       "name": "::part(label)",
+      "description": "The visible label. Not rendered without the `label` slot."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The scroll container, the element with `role=\"listbox\"` that takes focus."
+    },
+    {
+      "name": "::part(label)",
       "description": "The group heading. Not rendered without a `label`."
     },
     {
@@ -1667,6 +1690,30 @@
     {
       "name": "::part(panel)",
       "description": "The tooltip (role `tooltip`), a popover in the top layer."
+    },
+    {
+      "name": "::part(control)",
+      "description": "The item's row: indent, expand chevron, icon and name."
+    },
+    {
+      "name": "::part(icon)",
+      "description": "Wrapper around the icon slot. Not rendered without an icon."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the name."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The group of child items (`role=\"group\"`). Hidden while collapsed."
+    },
+    {
+      "name": "::part(label)",
+      "description": "The visible label. Not rendered without the `label` slot."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The element with `role=\"tree\"` around the items."
     },
     {
       "name": "::part(label)",

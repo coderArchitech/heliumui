@@ -1,0 +1,69 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/list/list.stories';
+
+<Meta of={Stories} />
+
+# List <StatusBadge tag="ui-list" /> <SizeBadge tag="ui-list" />
+
+A list of items the user can move through with the keyboard, select and activate.
+
+## Overview
+
+Use `ui-list` for a list the user works with: picking reviewers, choosing a file, opening a recent project. Lists longer than 100 items render only the items in view, so 10,000 items stay fast.
+
+- `import '@heliumui/ui/list'` defines `ui-list`.
+- `items` (a property) is the data: `{ value, label, description?, disabled? }` per item. `renderItem(item, index)` draws the content of an item (text or a Lit template) instead of the label and description.
+- `selection` is `none` (the default: items are actions), `single` or `multiple`. `selected` holds the values of the selected items; the user's changes fire a cancelable `ui-selection-change`.
+- `ui-item-activate` fires on Enter, a double click, or a click when `selection` is `none`.
+- The list grows with its items up to `--ui-list-max-height` (default `20rem`), then scrolls. Past 100 items every item takes the block size of the first one rendered, so keep items one height.
+- `scrollToIndex(index, 'start' | 'nearest')` scrolls an item into view.
+- For a read-only list use `ui-virtual-list`; for choosing a form value use `ui-select`, `ui-combobox` or `ui-checkbox-group`; for rows with columns use `ui-table` or `ui-data-grid`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Multiple} />
+
+<Canvas of={Stories.Actionable} />
+
+<Canvas of={Stories.Virtualised} />
+
+<Canvas of={Stories.CustomItems} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-list" />
+
+`items`, `selected` and `renderItem` are properties: React passes them as props on `List` (`renderItem` returns a Lit template or a string, not JSX), Angular binds `[items]`, Vue uses `.prop` bindings. Keep `selected` in your state and update it from `ui-selection-change`.
+
+## API
+
+<ApiTables tag="ui-list" />
+
+## Accessibility
+
+- **Roles:** the list is a `listbox` named by `label` or by the `label` slot (a missing label logs a development warning); items are `option`s with `aria-selected` when the list is selectable, `aria-disabled` and, past 100 items, `aria-posinset`/`aria-setsize`. `selection="multiple"` sets `aria-multiselectable`.
+- **Focus:** the list is one tab stop; the current item is its `aria-activedescendant` and shows the focus ring. Focus starts on the first selected item, else the first enabled one.
+- **Keyboard:** APG listbox keys (no wrapping; disabled items are skipped): <KeyboardTable tag="ui-list" />
+- **Limits:** item content is presentational (options cannot hold buttons or links). Past 100 items, only rendered items are in the accessibility tree; the position in the whole list is still announced.
+
+## Do and don't
+
+- **Do** give every item a short, unique `label`: it is the option's name and what typeahead matches.
+- **Don't** put buttons, links or inputs in `renderItem`; put item actions in a toolbar that acts on the selection.
+
+## Related components
+
+- `ui-virtual-list`: read-only virtual list.
+- `ui-tree`: hierarchical items.
+- `ui-select`, `ui-combobox`: pick a form value.
+
+## Changelog
+
+Added in 0.1.0 (experimental): data-driven listbox with `none`/`single`/`multiple` selection, activation, typeahead and virtualisation past 100 items.

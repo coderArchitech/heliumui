@@ -115,10 +115,13 @@ export class RovingTabindexController<
     for (const item of items) item.tabIndex = item === this.#active ? 0 : -1;
   }
 
-  /** The item that contains the event's origin, crossing shadow roots. */
+  /**
+   * The innermost item that contains the event's origin, crossing shadow roots (items may
+   * nest, as in a tree).
+   */
   #itemOf(event: Event) {
-    const path = event.composedPath();
-    return this.#options.items().find((item) => path.includes(item));
+    const items: readonly EventTarget[] = this.#options.items();
+    return event.composedPath().find((node) => items.includes(node)) as T | undefined;
   }
 
   /** The step for a key: -1/1 (previous/next), or ±Infinity for Home/End; 0 if unhandled. */

@@ -1088,6 +1088,311 @@
       "references": []
     },
     {
+      "name": "ui-format-date",
+      "description": "A date and time in the reader's language, formatted with `Intl.DateTimeFormat` (no locale\ndata shipped). The language is the nearest `lang` attribute; options are attributes. With\nno option set it shows the date in the `medium` style (\"15 Dec 2026\").\n---\n",
+      "attributes": [
+        {
+          "name": "date",
+          "description": "The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain\ndate (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not\napply to it).",
+          "values": [
+            {
+              "name": "{ toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+            }
+          ]
+        },
+        {
+          "name": "date-style",
+          "description": "`full`, `long`, `medium` or `short` date. Cannot be combined with the single fields.",
+          "values": [
+            {
+              "name": "full"
+            },
+            {
+              "name": "long"
+            },
+            {
+              "name": "medium"
+            },
+            {
+              "name": "short"
+            }
+          ]
+        },
+        {
+          "name": "time-style",
+          "description": "`full`, `long`, `medium` or `short` time. Cannot be combined with the single fields.",
+          "values": [
+            {
+              "name": "full"
+            },
+            {
+              "name": "long"
+            },
+            {
+              "name": "medium"
+            },
+            {
+              "name": "short"
+            }
+          ]
+        },
+        {
+          "name": "weekday",
+          "description": "`long`, `short` or `narrow` weekday.",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "narrow"
+            }
+          ]
+        },
+        {
+          "name": "year",
+          "description": "`numeric` or `2-digit` year.",
+          "values": [
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "2-digit"
+            }
+          ]
+        },
+        {
+          "name": "month",
+          "description": "`numeric`, `2-digit`, `long`, `short` or `narrow` month.",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "narrow"
+            },
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "2-digit"
+            }
+          ]
+        },
+        {
+          "name": "day",
+          "description": "`numeric` or `2-digit` day.",
+          "values": [
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "2-digit"
+            }
+          ]
+        },
+        {
+          "name": "hour",
+          "description": "`numeric` or `2-digit` hour.",
+          "values": [
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "2-digit"
+            }
+          ]
+        },
+        {
+          "name": "minute",
+          "description": "`numeric` or `2-digit` minute.",
+          "values": [
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "2-digit"
+            }
+          ]
+        },
+        {
+          "name": "second",
+          "description": "`numeric` or `2-digit` second.",
+          "values": [
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "2-digit"
+            }
+          ]
+        },
+        {
+          "name": "time-zone-name",
+          "description": "Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`.",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "shortOffset"
+            },
+            {
+              "name": "longOffset"
+            },
+            {
+              "name": "shortGeneric"
+            },
+            {
+              "name": "longGeneric"
+            }
+          ]
+        },
+        {
+          "name": "time-zone",
+          "description": "IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's.",
+          "values": []
+        },
+        {
+          "name": "hour-format",
+          "description": "`12` or `24` hour clock. Default: the language's.",
+          "values": [
+            {
+              "name": "12"
+            },
+            {
+              "name": "24"
+            }
+          ]
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-format-number",
+      "description": "A number in the reader's language, formatted with `Intl.NumberFormat` (no locale data\nshipped): grouping, decimals, currencies, percentages, units and compact notation. The\nlanguage is the nearest `lang` attribute; options are attributes.\n---\n",
+      "attributes": [
+        {
+          "name": "value",
+          "description": "The number. Nothing is shown when it is missing or not a number.",
+          "values": []
+        },
+        {
+          "name": "type",
+          "description": "`decimal` (default), `currency` (needs `currency`), `percent` (0.25 → 25%) or `unit` (needs `unit`).",
+          "values": [
+            {
+              "name": "decimal"
+            },
+            {
+              "name": "currency"
+            },
+            {
+              "name": "percent"
+            },
+            {
+              "name": "unit"
+            }
+          ]
+        },
+        {
+          "name": "currency",
+          "description": "ISO 4217 currency code for `type=\"currency\"`, for example `EUR`.",
+          "values": []
+        },
+        {
+          "name": "currency-display",
+          "description": "How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`.",
+          "values": []
+        },
+        {
+          "name": "unit",
+          "description": "Unit for `type=\"unit\"`, for example `kilobyte` or `kilometer-per-hour`.",
+          "values": []
+        },
+        {
+          "name": "unit-display",
+          "description": "How the unit is shown: `short` (default), `narrow` or `long`.",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "narrow"
+            }
+          ]
+        },
+        {
+          "name": "notation",
+          "description": "`standard` (default), `scientific`, `engineering` or `compact` (1.2K).",
+          "values": [
+            {
+              "name": "compact"
+            },
+            {
+              "name": "standard"
+            },
+            {
+              "name": "scientific"
+            },
+            {
+              "name": "engineering"
+            }
+          ]
+        },
+        {
+          "name": "sign-display",
+          "description": "When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`.",
+          "values": [
+            {
+              "name": "auto"
+            },
+            {
+              "name": "never"
+            },
+            {
+              "name": "always"
+            },
+            {
+              "name": "exceptZero"
+            }
+          ]
+        },
+        {
+          "name": "no-grouping",
+          "description": "Turns off grouping separators (1234567 rather than 1,234,567).",
+          "values": []
+        },
+        {
+          "name": "minimum-integer-digits",
+          "description": "Pads the integer part with zeros to at least this many digits.",
+          "values": []
+        },
+        {
+          "name": "minimum-fraction-digits",
+          "description": "At least this many fraction digits.",
+          "values": []
+        },
+        {
+          "name": "maximum-fraction-digits",
+          "description": "At most this many fraction digits.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-grid",
       "description": "Lays out its children in responsive columns with a token gap. Columns are at least\n`--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own\nwidth shrinks, without media queries. `columns` sets the most columns there may be. It is a\nCSS grid container with no semantics of its own.\n\nA child spans several columns with `grid-column: span 2` in its own style.\n---\n\n\n### **Slots:**\n - _default_ - The children to lay out. Each one is a grid item.\n\n### **CSS Properties:**\n - **--ui-grid-min-column-width** - Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here). _(default: undefined)_\n- **--ui-grid-gap** - Space between rows and columns. Overrides `gap`. _(default: undefined)_",
       "attributes": [
@@ -1370,6 +1675,33 @@
         {
           "name": "external",
           "description": "The link goes to another site: shows the external-link icon and opens in a new tab unless\n`target` is set.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-list",
+      "description": "A list of items the user can move through with the keyboard, select (one or several) and\nactivate. Items are data (`items`); lists longer than 100 items render only the items in\nview, so tens of thousands of items stay fast.\n---\n\n\n### **Events:**\n - **ui-selection-change** - The user selected or cleared items (a click, Space, Shift+ArrowUp/ArrowDown or Ctrl+A). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code.\n- **ui-item-activate** - The user activated an item: Enter, a double click, or a click when `selection` is `none`.\n\n### **Methods:**\n - **scrollToIndex(index: _number_, align: _'start' | 'nearest'_): _void_** - Scrolls item `index` into view: to the top (`start`) or only as far as needed (`nearest`).\n\n### **Slots:**\n - **label** - A visible label. Use the `label` attribute for a name that is not shown.\n\n### **CSS Properties:**\n - **--ui-list-max-height** - Largest block size of the list before it scrolls. Defaults to `20rem`. _(default: undefined)_\n- **--ui-list-item-padding** - Inline padding of each item. Defaults to `--ui-space-3`. _(default: undefined)_\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **body** - The scroll container, the element with `role=\"listbox\"` that takes focus.",
+      "attributes": [
+        {
+          "name": "selection",
+          "description": "`none` (items are only activated), `single` or `multiple`.",
+          "values": [
+            {
+              "name": "none"
+            },
+            {
+              "name": "single"
+            },
+            {
+              "name": "multiple"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "description": "Accessible name of the list, not shown. The `label` slot shows a visible one instead.",
           "values": []
         }
       ],
@@ -1767,6 +2099,49 @@
           "name": "disabled",
           "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
           "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-relative-time",
+      "description": "How long ago or how far ahead a date is, in the reader's language (\"3 minutes ago\",\n\"tomorrow\", \"in 2 weeks\"), with `Intl.RelativeTimeFormat` (no locale data shipped). While\nconnected it updates itself on a timer as time passes, as often as the text can change; the\ntimer stops when it is disconnected.\n---\n",
+      "attributes": [
+        {
+          "name": "date",
+          "description": "The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date\n(`2026-12-15`) counts whole days from today (\"yesterday\", \"in 3 days\").",
+          "values": [
+            {
+              "name": "{ toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "description": "Length of the text: `long` (\"3 minutes ago\"), `short` (\"3 min. ago\") or `narrow`.",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "narrow"
+            }
+          ]
+        },
+        {
+          "name": "numeric",
+          "description": "`auto` uses words where the language has them (\"yesterday\", \"now\"); `always` uses numbers (\"1 day ago\").",
+          "values": [
+            {
+              "name": "auto"
+            },
+            {
+              "name": "always"
+            }
+          ]
         }
       ],
       "references": []
@@ -2806,6 +3181,75 @@
           "name": "open",
           "description": "Whether the tooltip is shown. Setting it from code shows or hides it without firing\n`ui-open`/`ui-close`.",
           "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-tree-item",
+      "description": "One node of a `ui-tree`: a name, an optional icon and, nested inside it, its child\n`ui-tree-item` elements. A `lazy` item has children the app loads when the user first\nexpands it: it fires `ui-load-children` and shows a busy state until children are added.\n---\n\n\n### **Events:**\n - **ui-open** - The user expanded the item (a chevron click, ArrowRight, Enter in a tree without selection, or `*`). Cancelable. Not fired when `expanded` is set from code, nor for a `lazy` item without children, which fires `ui-load-children` instead.\n- **ui-close** - The user collapsed the item. Cancelable. Not fired when `expanded` is set from code.\n- **ui-load-children** - The user expanded a `lazy` item that has no children yet. The app adds child items (and may pass its promise to `detail.waitUntil()`); the item is expanded and busy (`loading`) until then. Cancelable: `preventDefault()` keeps it collapsed.\n\n### **Slots:**\n - _default_ - Child `ui-tree-item` elements.\n- **label** - The item's name, when it needs markup. Use the `label` attribute for plain text.\n- **icon** - An icon before the name.\n\n### **CSS Properties:**\n - **--ui-tree-indent** - Indent per level. Defaults to `--ui-space-5`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The item's row: indent, expand chevron, icon and name.\n- **icon** - Wrapper around the icon slot. Not rendered without an icon.\n- **label** - Wrapper around the name.\n- **body** - The group of child items (`role=\"group\"`). Hidden while collapsed.",
+      "attributes": [
+        {
+          "name": "value",
+          "description": "Identifies the item in the tree's `ui-selection-change`.",
+          "values": []
+        },
+        {
+          "name": "label",
+          "description": "The item's name, also what typeahead matches. Every item needs one, from this attribute or the `label` slot.",
+          "values": []
+        },
+        {
+          "name": "expanded",
+          "description": "Whether the child items are shown.",
+          "values": []
+        },
+        {
+          "name": "selected",
+          "description": "Whether the item is selected (in a tree with `selection`).",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "description": "The item cannot be selected, expanded or focused with the arrow keys.",
+          "values": []
+        },
+        {
+          "name": "lazy",
+          "description": "The item has children the app loads when the user first expands it (`ui-load-children`).",
+          "values": []
+        },
+        {
+          "name": "loading",
+          "description": "Children are loading: shows a spinner and sets `aria-busy`. Set while a `lazy` item waits for its children.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-tree",
+      "description": "A hierarchy the user can expand, collapse and select from: folders and files, categories,\nan organisation chart. Items are nested `ui-tree-item` elements; branches can load their\nchildren on demand (`lazy`). The items' `ui-open`, `ui-close` and `ui-load-children` events\nbubble, so one listener on the tree serves every item (`event.target` is the item).\n---\n\n\n### **Events:**\n - **ui-selection-change** - The user selected or cleared an item (a click, Enter or Space). Cancelable: `preventDefault()` keeps the selection. Not fired when an item's `selected` is set from code.\n\n### **Slots:**\n - _default_ - The top-level `ui-tree-item` elements.\n- **label** - A visible label. Use the `label` attribute for a name that is not shown.\n\n### **CSS Parts:**\n - **label** - The visible label. Not rendered without the `label` slot.\n- **body** - The element with `role=\"tree\"` around the items.",
+      "attributes": [
+        {
+          "name": "label",
+          "description": "Accessible name of the tree, not shown. The `label` slot shows a visible one instead.",
+          "values": []
+        },
+        {
+          "name": "selection",
+          "description": "`none` (items only expand and collapse), `single` or `multiple`.",
+          "values": [
+            {
+              "name": "none"
+            },
+            {
+              "name": "single"
+            },
+            {
+              "name": "multiple"
+            }
+          ]
         }
       ],
       "references": []

@@ -27,11 +27,14 @@ import type { UiDrawer } from '../dist/drawer/drawer.js';
 import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { UiFileUpload } from '../dist/file-upload/file-upload.js';
+import type { UiFormatDate } from '../dist/format-date/format-date.js';
+import type { UiFormatNumber } from '../dist/format-number/format-number.js';
 import type { UiGrid } from '../dist/grid/grid.js';
 import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
 import type { UiInput } from '../dist/input/input.js';
 import type { UiLink } from '../dist/link/link.js';
+import type { UiList } from '../dist/list/list.js';
 import type { UiMenu } from '../dist/menu/menu.js';
 import type { UiMenuGroup } from '../dist/menu/menu-group.js';
 import type { UiMenuItem } from '../dist/menu/menu-item.js';
@@ -44,6 +47,7 @@ import type { UiPopover } from '../dist/popover/popover.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio } from '../dist/radio-group/radio.js';
 import type { UiRadioGroup } from '../dist/radio-group/radio-group.js';
+import type { UiRelativeTime } from '../dist/relative-time/relative-time.js';
 import type { UiSegment } from '../dist/segmented-control/segment.js';
 import type { UiSegmentedControl } from '../dist/segmented-control/segmented-control.js';
 import type { UiSelect } from '../dist/select/select.js';
@@ -68,6 +72,8 @@ import type { UiTheme } from '../dist/theme/theme.js';
 import type { UiToast } from '../dist/toast/toast.js';
 import type { UiToastRegion } from '../dist/toast/toast-region.js';
 import type { UiTooltip } from '../dist/tooltip/tooltip.js';
+import type { UiTree } from '../dist/tree/tree.js';
+import type { UiTreeItem } from '../dist/tree/tree-item.js';
 import type { UiVirtualList } from '../dist/virtual-list/virtual-list.js';
 import type { UiVisuallyHidden } from '../dist/visually-hidden/visually-hidden.js';
 
@@ -505,6 +511,62 @@ declare module 'svelte/elements' {
       /** Fires with `input`. */
       onchange?: (event: Event & { currentTarget: UiFileUpload }) => void;
     };
+    'ui-format-date': HTMLAttributes<UiFormatDate> & {
+      /** The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain
+      date (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not
+      apply to it). */
+      date?: UiFormatDate['date'] | null;
+      /** `full`, `long`, `medium` or `short` date. Cannot be combined with the single fields. */
+      'date-style'?: UiFormatDate['dateStyle'] | null;
+      /** `full`, `long`, `medium` or `short` time. Cannot be combined with the single fields. */
+      'time-style'?: UiFormatDate['timeStyle'] | null;
+      /** `long`, `short` or `narrow` weekday. */
+      weekday?: UiFormatDate['weekday'] | null;
+      /** `numeric` or `2-digit` year. */
+      year?: UiFormatDate['year'] | null;
+      /** `numeric`, `2-digit`, `long`, `short` or `narrow` month. */
+      month?: UiFormatDate['month'] | null;
+      /** `numeric` or `2-digit` day. */
+      day?: UiFormatDate['day'] | null;
+      /** `numeric` or `2-digit` hour. */
+      hour?: UiFormatDate['hour'] | null;
+      /** `numeric` or `2-digit` minute. */
+      minute?: UiFormatDate['minute'] | null;
+      /** `numeric` or `2-digit` second. */
+      second?: UiFormatDate['second'] | null;
+      /** Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`. */
+      'time-zone-name'?: UiFormatDate['timeZoneName'] | null;
+      /** IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's. */
+      'time-zone'?: UiFormatDate['timeZone'] | null;
+      /** `12` or `24` hour clock. Default: the language's. */
+      'hour-format'?: UiFormatDate['hourFormat'] | null;
+    };
+    'ui-format-number': HTMLAttributes<UiFormatNumber> & {
+      /** The number. Nothing is shown when it is missing or not a number. */
+      value?: UiFormatNumber['value'] | null;
+      /** `decimal` (default), `currency` (needs `currency`), `percent` (0.25 → 25%) or `unit` (needs `unit`). */
+      type?: UiFormatNumber['type'] | null;
+      /** ISO 4217 currency code for `type="currency"`, for example `EUR`. */
+      currency?: UiFormatNumber['currency'] | null;
+      /** How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`. */
+      'currency-display'?: UiFormatNumber['currencyDisplay'] | null;
+      /** Unit for `type="unit"`, for example `kilobyte` or `kilometer-per-hour`. */
+      unit?: UiFormatNumber['unit'] | null;
+      /** How the unit is shown: `short` (default), `narrow` or `long`. */
+      'unit-display'?: UiFormatNumber['unitDisplay'] | null;
+      /** `standard` (default), `scientific`, `engineering` or `compact` (1.2K). */
+      notation?: UiFormatNumber['notation'] | null;
+      /** When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`. */
+      'sign-display'?: UiFormatNumber['signDisplay'] | null;
+      /** Turns off grouping separators (1234567 rather than 1,234,567). */
+      'no-grouping'?: UiFormatNumber['noGrouping'] | null;
+      /** Pads the integer part with zeros to at least this many digits. */
+      'minimum-integer-digits'?: UiFormatNumber['minimumIntegerDigits'] | null;
+      /** At least this many fraction digits. */
+      'minimum-fraction-digits'?: UiFormatNumber['minimumFractionDigits'] | null;
+      /** At most this many fraction digits. */
+      'maximum-fraction-digits'?: UiFormatNumber['maximumFractionDigits'] | null;
+    };
     'ui-grid': HTMLAttributes<UiGrid> & {
       /** Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
       `--ui-grid-min-column-width`. Unset: as many as fit. */
@@ -585,6 +647,20 @@ declare module 'svelte/elements' {
       /** The link goes to another site: shows the external-link icon and opens in a new tab unless
       `target` is set. */
       external?: UiLink['external'] | null;
+    };
+    'ui-list': HTMLAttributes<UiList> & {
+      /** `none` (items are only activated), `single` or `multiple`. */
+      selection?: UiList['selection'] | null;
+      /** Accessible name of the list, not shown. The `label` slot shows a visible one instead. */
+      label?: UiList['label'] | null;
+      /** The user selected or cleared items (a click, Space, Shift+ArrowUp/ArrowDown or Ctrl+A). Cancelable: `preventDefault()` keeps the selection. Not fired when `selected` is set from code. */
+      'onui-selection-change'?: (
+        event: CustomEvent<ListSelectionChangeDetail> & { currentTarget: UiList },
+      ) => void;
+      /** The user activated an item: Enter, a double click, or a click when `selection` is `none`. */
+      'onui-item-activate'?: (
+        event: CustomEvent<ListItemActivateDetail> & { currentTarget: UiList },
+      ) => void;
     };
     'ui-menu': HTMLAttributes<UiMenu> & {
       /** Accessible name of the menu. Defaults to the trigger's text. */
@@ -766,6 +842,15 @@ declare module 'svelte/elements' {
       oninput?: (event: Event & { currentTarget: UiRadioGroup }) => void;
       /** Fires when the user checks a radio. Not fired when `value` is set from code. */
       onchange?: (event: Event & { currentTarget: UiRadioGroup }) => void;
+    };
+    'ui-relative-time': HTMLAttributes<UiRelativeTime> & {
+      /** The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date
+      (`2026-12-15`) counts whole days from today ("yesterday", "in 3 days"). */
+      date?: UiRelativeTime['date'] | null;
+      /** Length of the text: `long` ("3 minutes ago"), `short` ("3 min. ago") or `narrow`. */
+      format?: UiRelativeTime['format'] | null;
+      /** `auto` uses words where the language has them ("yesterday", "now"); `always` uses numbers ("1 day ago"). */
+      numeric?: UiRelativeTime['numeric'] | null;
     };
     'ui-segment': HTMLAttributes<UiSegment> & {
       /** Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot. */
@@ -1118,6 +1203,40 @@ declare module 'svelte/elements' {
       /** The tooltip hid after a user action. `detail.source` is `pointer` (the pointer left the trigger and the tooltip), `blur` (focus left the trigger) or `escape`. Cancelable: `preventDefault()` keeps it shown. Not fired when `open` is set from code. */
       'onui-close'?: (
         event: CustomEvent<OverlayCloseDetail> & { currentTarget: UiTooltip },
+      ) => void;
+    };
+    'ui-tree': HTMLAttributes<UiTree> & {
+      /** Accessible name of the tree, not shown. The `label` slot shows a visible one instead. */
+      label?: UiTree['label'] | null;
+      /** `none` (items only expand and collapse), `single` or `multiple`. */
+      selection?: UiTree['selection'] | null;
+      /** The user selected or cleared an item (a click, Enter or Space). Cancelable: `preventDefault()` keeps the selection. Not fired when an item's `selected` is set from code. */
+      'onui-selection-change'?: (
+        event: CustomEvent<TreeSelectionChangeDetail> & { currentTarget: UiTree },
+      ) => void;
+    };
+    'ui-tree-item': HTMLAttributes<UiTreeItem> & {
+      /** Identifies the item in the tree's `ui-selection-change`. */
+      value?: UiTreeItem['value'] | null;
+      /** The item's name, also what typeahead matches. Every item needs one, from this attribute or the `label` slot. */
+      label?: UiTreeItem['label'] | null;
+      /** Whether the child items are shown. */
+      expanded?: UiTreeItem['expanded'] | null;
+      /** Whether the item is selected (in a tree with `selection`). */
+      selected?: UiTreeItem['selected'] | null;
+      /** The item cannot be selected, expanded or focused with the arrow keys. */
+      disabled?: UiTreeItem['disabled'] | null;
+      /** The item has children the app loads when the user first expands it (`ui-load-children`). */
+      lazy?: UiTreeItem['lazy'] | null;
+      /** Children are loading: shows a spinner and sets `aria-busy`. Set while a `lazy` item waits for its children. */
+      loading?: UiTreeItem['loading'] | null;
+      /** The user expanded the item (a chevron click, ArrowRight, Enter in a tree without selection, or `*`). Cancelable. Not fired when `expanded` is set from code, nor for a `lazy` item without children, which fires `ui-load-children` instead. */
+      'onui-open'?: (event: CustomEvent<void> & { currentTarget: UiTreeItem }) => void;
+      /** The user collapsed the item. Cancelable. Not fired when `expanded` is set from code. */
+      'onui-close'?: (event: CustomEvent<void> & { currentTarget: UiTreeItem }) => void;
+      /** The user expanded a `lazy` item that has no children yet. The app adds child items (and may pass its promise to `detail.waitUntil()`); the item is expanded and busy (`loading`) until then. Cancelable: `preventDefault()` keeps it collapsed. */
+      'onui-load-children'?: (
+        event: CustomEvent<TreeLoadChildrenDetail> & { currentTarget: UiTreeItem },
       ) => void;
     };
     'ui-virtual-list': HTMLAttributes<UiVirtualList> & {

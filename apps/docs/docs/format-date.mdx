@@ -1,0 +1,59 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/format-date/format-date.stories';
+
+<Meta of={Stories} />
+
+# Format date <StatusBadge tag="ui-format-date" /> <SizeBadge tag="ui-format-date" />
+
+A date and time in the reader's language.
+
+## Overview
+
+Use `ui-format-date` wherever a date is shown in text: created and due dates, timestamps in tables and cards. It formats with the browser's `Intl.DateTimeFormat`, so no locale data ships with the library.
+
+- `import '@heliumui/ui/format-date'` defines `ui-format-date`.
+- `date` is an ISO 8601 string or a `Date`. A plain date (`2026-12-15`) is a calendar day: it is never shifted by a time zone.
+- Options are attributes: `date-style` and `time-style` (`full`, `long`, `medium`, `short`), or single fields (`weekday`, `year`, `month`, `day`, `hour`, `minute`, `second`, `time-zone-name`), plus `time-zone` (IANA name) and `hour-format` (`12` or `24`). With no option it shows the `medium` date. Styles and single fields cannot be combined (an `Intl` rule): the element then shows nothing and logs a development warning.
+- The language is the nearest `lang` attribute (else `<html lang>`, else English); changes to `<html lang>` re-render it.
+- The output is a `<time datetime>` element. For "3 minutes ago" use `ui-relative-time`.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Formats} />
+
+<Canvas of={Stories.Languages} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-format-date" />
+
+Pass a `Date` through the `date` property (React prop, Angular `[date]`, Vue `.date`), or an ISO string as the attribute.
+
+## API
+
+<ApiTables tag="ui-format-date" />
+
+## Accessibility
+
+- The date is text in the page, read as written; `<time datetime>` gives machines the exact value.
+- Prefer formats with words (`long`, `medium`) where the order of numbers could be ambiguous to readers from other regions.
+
+## Do and don't
+
+- **Do** pass plain dates for calendar days (birthdays, due dates) so no time zone moves them.
+- **Don't** format dates yourself with `toLocaleDateString()` next to these elements: the language would differ from the nearest `lang`.
+
+## Related components
+
+- `ui-relative-time`: "3 minutes ago".
+- `ui-format-number`: numbers, currencies and units.
+- `ui-date-picker`: choosing a date.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `Intl.DateTimeFormat` options as attributes, plain dates without zone shifts, `<time datetime>` output.

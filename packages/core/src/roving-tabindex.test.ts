@@ -251,4 +251,30 @@ describe('RovingTabindexController', () => {
     expect(spy).toHaveBeenCalledWith('keydown', el.roving.handleKeydown);
     expect(spy).toHaveBeenCalledWith('focusin', expect.any(Function));
   });
+
+  test('a key on a nested item moves from that item, not its ancestor (trees)', async () => {
+    class TestRovingNested extends UiElement {
+      readonly roving = new RovingTabindexController(this, {
+        items: () => [...this.querySelectorAll<HTMLElement>('[data-item]')],
+        orientation: 'vertical',
+      });
+      override render() {
+        return html`<slot></slot>`;
+      }
+    }
+    customElements.define('test-roving-nested', TestRovingNested);
+    const el = await fixture<TestRovingNested>(
+      html`<test-roving-nested
+        ><div data-item id="a">
+          A
+          <div data-item id="a1">A1</div>
+        </div>
+        <div data-item id="b">B</div></test-roving-nested
+      >`,
+    );
+    el.querySelector<HTMLElement>('#a1')!.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    expect(document.activeElement?.id).toBe('b');
+    expect(el.roving.active?.id).toBe('b');
+  });
 });

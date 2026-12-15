@@ -25,11 +25,14 @@ import { UiDrawerComponent } from './drawer';
 import { UiEmptyStateComponent } from './empty-state';
 import { UiFieldComponent } from './field';
 import { UiFileUploadComponent } from './file-upload';
+import { UiFormatDateComponent } from './format-date';
+import { UiFormatNumberComponent } from './format-number';
 import { UiGridComponent } from './grid';
 import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
 import { UiInputComponent } from './input';
 import { UiLinkComponent } from './link';
+import { UiListComponent } from './list';
 import { UiMenuComponent } from './menu';
 import { UiMenuGroupComponent } from './menu-group';
 import { UiMenuItemComponent } from './menu-item';
@@ -42,6 +45,7 @@ import { UiPopoverComponent } from './popover';
 import { UiProgressComponent } from './progress';
 import { UiRadioComponent } from './radio';
 import { UiRadioGroupComponent } from './radio-group';
+import { UiRelativeTimeComponent } from './relative-time';
 import { UiSegmentComponent } from './segment';
 import { UiSegmentedControlComponent } from './segmented-control';
 import { UiSelectComponent } from './select';
@@ -66,6 +70,8 @@ import { UiThemeComponent } from './theme';
 import { UiToastComponent } from './toast';
 import { UiToastRegionComponent } from './toast-region';
 import { UiTooltipComponent } from './tooltip';
+import { UiTreeComponent } from './tree';
+import { UiTreeItemComponent } from './tree-item';
 import { UiVirtualListComponent } from './virtual-list';
 import { UiVisuallyHiddenComponent } from './visually-hidden';
 import {
@@ -103,11 +109,14 @@ export { UiDrawerComponent } from './drawer';
 export { UiEmptyStateComponent } from './empty-state';
 export { UiFieldComponent } from './field';
 export { UiFileUploadComponent } from './file-upload';
+export { UiFormatDateComponent } from './format-date';
+export { UiFormatNumberComponent } from './format-number';
 export { UiGridComponent } from './grid';
 export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
 export { UiInputComponent } from './input';
 export { UiLinkComponent } from './link';
+export { UiListComponent } from './list';
 export { UiMenuComponent } from './menu';
 export { UiMenuGroupComponent } from './menu-group';
 export { UiMenuItemComponent } from './menu-item';
@@ -120,6 +129,7 @@ export { UiPopoverComponent } from './popover';
 export { UiProgressComponent } from './progress';
 export { UiRadioComponent } from './radio';
 export { UiRadioGroupComponent } from './radio-group';
+export { UiRelativeTimeComponent } from './relative-time';
 export { UiSegmentComponent } from './segment';
 export { UiSegmentedControlComponent } from './segmented-control';
 export { UiSelectComponent } from './select';
@@ -144,6 +154,8 @@ export { UiThemeComponent } from './theme';
 export { UiToastComponent } from './toast';
 export { UiToastRegionComponent } from './toast-region';
 export { UiTooltipComponent } from './tooltip';
+export { UiTreeComponent } from './tree';
+export { UiTreeItemComponent } from './tree-item';
 export { UiVirtualListComponent } from './virtual-list';
 export { UiVisuallyHiddenComponent } from './visually-hidden';
 export {
@@ -183,11 +195,14 @@ export const UI_COMPONENTS = [
   UiEmptyStateComponent,
   UiFieldComponent,
   UiFileUploadComponent,
+  UiFormatDateComponent,
+  UiFormatNumberComponent,
   UiGridComponent,
   UiIconComponent,
   UiIconButtonComponent,
   UiInputComponent,
   UiLinkComponent,
+  UiListComponent,
   UiMenuComponent,
   UiMenuGroupComponent,
   UiMenuItemComponent,
@@ -200,6 +215,7 @@ export const UI_COMPONENTS = [
   UiProgressComponent,
   UiRadioComponent,
   UiRadioGroupComponent,
+  UiRelativeTimeComponent,
   UiSegmentComponent,
   UiSegmentedControlComponent,
   UiSelectComponent,
@@ -224,6 +240,8 @@ export const UI_COMPONENTS = [
   UiToastComponent,
   UiToastRegionComponent,
   UiTooltipComponent,
+  UiTreeComponent,
+  UiTreeItemComponent,
   UiVirtualListComponent,
   UiVisuallyHiddenComponent,
 ] as const;

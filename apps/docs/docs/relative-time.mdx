@@ -1,0 +1,61 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/relative-time/relative-time.stories';
+
+<Meta of={Stories} />
+
+# Relative time <StatusBadge tag="ui-relative-time" /> <SizeBadge tag="ui-relative-time" />
+
+How long ago or how far ahead a date is, kept up to date.
+
+## Overview
+
+Use `ui-relative-time` for activity feeds, "last updated" notes and deadlines: "3 minutes ago", "yesterday", "in 2 weeks". It formats with the browser's `Intl.RelativeTimeFormat`, so no locale data ships with the library.
+
+- `import '@heliumui/ui/relative-time'` defines `ui-relative-time`.
+- `date` is an ISO 8601 string or a `Date`. The unit is the largest that fits: seconds, minutes, hours, days, weeks, months, years. A plain date (`2026-12-15`) counts whole days from today ("yesterday", "in 3 days").
+- `format` is `long` ("3 minutes ago"), `short` ("3 min. ago") or `narrow`; `numeric="always"` says "1 day ago" instead of "yesterday".
+- **Updates:** while the element is in the document it re-renders on a timer, just when its text would change (every second for seconds, about once a minute for minutes, at most once a day). Removing the element stops the timer; adding it again catches up. Server rendering starts no timer.
+- The language is the nearest `lang` attribute (else `<html lang>`, else English). The output is a `<time datetime>` element.
+- For an exact date use `ui-format-date`; show it next to the relative time where the exact moment matters (an audit log).
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Units} />
+
+<Canvas of={Stories.Formats} />
+
+<Canvas of={Stories.Languages} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-relative-time" />
+
+Pass a `Date` through the `date` property (React prop, Angular `[date]`, Vue `.date`), or an ISO string as the attribute.
+
+## API
+
+<ApiTables tag="ui-relative-time" />
+
+## Accessibility
+
+- The text is not a live region: screen readers read the current value when they reach it, and are not interrupted as it changes.
+- Relative times are approximate (rounded to the unit); give the exact date too where people rely on it.
+
+## Do and don't
+
+- **Do** use it for recent and near-future moments in feeds and lists.
+- **Don't** use it in tables people compare or export; show exact dates there with `ui-format-date`.
+
+## Related components
+
+- `ui-format-date`: exact dates and times.
+- `ui-format-number`: numbers.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `Intl.RelativeTimeFormat` with automatic units, plain dates as whole days, a timer that runs only while connected.
