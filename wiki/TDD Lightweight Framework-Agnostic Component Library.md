@@ -1357,6 +1357,8 @@ As built (P2-11): the helpers are `@heliumui/core/date` (pure functions, no cont
 
 As built (P2-17, RFC-0038): `LocalizeController#parseNumber(text, options)` reads numbers typed in the language's format (digits of its numbering system or Latin digits, its decimal separator, group separators and the currency or unit text of `options` skipped), the inverse of `number()`. `ui-number-input` shows its value with `number()` and reads typed text with it.
 
+As built (P2-30, RFC-0057): `ui-format-date`, `ui-format-number` and `ui-relative-time` are thin elements over `LocalizeController#date`, `#number` and `#relativeTime` (cached formatters, nearest `lang`), each its own `simple` entry, with `Intl` options as attributes and no translation keys. `ui-format-date` formats a plain ISO date as UTC midnight in UTC, so `time-zone` never shifts a calendar day. `ui-relative-time` picks the largest unit that fits (plain dates count whole days from `today()`), and sets a timer in `updated()`, only while connected, for the moment its rounded value changes (at least daily); `disconnectedCallback` clears it and reconnecting re-renders. Invalid `Intl` options render nothing with a development warning. A `lang` change on the element itself is not observed (only `<html lang>` and `dir` are), as for every localised component.
+
 **Pseudo-localisation:** a Storybook global swaps translations for padded, accented strings (`[Ĉĺöşé ····]`), roughly 40% longer, to catch clipping \[FR-I18N-5\].
 
 ## 18. SSR and hydration

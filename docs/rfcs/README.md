@@ -76,3 +76,4 @@ Markdown files in this folder, reviewed and approved through a pull request — 
 | [RFC-0054](0054-ui-stepper.md) | `ui-stepper`, `ui-step` | accepted |
 | [RFC-0055](0055-ui-list.md) | `ui-list` | accepted |
 | [RFC-0056](0056-ui-tree.md) | `ui-tree`, `ui-tree-item` | accepted |
+| [RFC-0057](0057-ui-formatters.md) | `ui-format-date`, `ui-format-number`, `ui-relative-time` | accepted |

@@ -1,0 +1,58 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/format-number/format-number.stories';
+
+<Meta of={Stories} />
+
+# Format number <StatusBadge tag="ui-format-number" /> <SizeBadge tag="ui-format-number" />
+
+A number, currency, percentage or unit in the reader's language.
+
+## Overview
+
+Use `ui-format-number` wherever a number is shown in text: totals, prices, percentages, file sizes, counts. It formats with the browser's `Intl.NumberFormat`, so no locale data ships with the library.
+
+- `import '@heliumui/ui/format-number'` defines `ui-format-number`.
+- `value` is the number; nothing is shown when it is missing or not a number.
+- `type` is `decimal` (default), `currency` (with `currency`, an ISO 4217 code, and `currency-display`), `percent` (`0.25` shows 25%) or `unit` (with `unit`, for example `kilobyte`, and `unit-display`).
+- `notation="compact"` shows 1.3M; `sign-display`, `no-grouping`, `minimum-integer-digits`, `minimum-fraction-digits` and `maximum-fraction-digits` tune the rest. Invalid options (a currency type without a currency) show nothing and log a development warning.
+- The language is the nearest `lang` attribute (else `<html lang>`, else English), which also picks the digits (Arabic-Indic digits in `ar-EG`).
+- To let the user type a number, use `ui-number-input`, which formats the same way.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Formats} />
+
+<Canvas of={Stories.Languages} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-format-number" />
+
+## API
+
+<ApiTables tag="ui-format-number" />
+
+## Accessibility
+
+- The number is text in the page; screen readers read currencies, percentages and units from the formatted text.
+- Compact notation (1.3M) hides precision; show the full value nearby where it matters.
+
+## Do and don't
+
+- **Do** set `currency` from your data, never from the reader's language: the language changes separators, not the money.
+- **Don't** round in your code and again here; use the fraction-digit attributes.
+
+## Related components
+
+- `ui-format-date`, `ui-relative-time`: dates.
+- `ui-stat`: a headline number with its label and trend.
+- `ui-number-input`: typing a number.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `Intl.NumberFormat` styles, currencies, units, notation and digit options as attributes.

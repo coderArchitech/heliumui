@@ -36,6 +36,8 @@ import type { UiDrawer as UiDrawerElement } from '@heliumui/ui/drawer';
 import type { UiEmptyState as UiEmptyStateElement } from '@heliumui/ui/empty-state';
 import type { UiField as UiFieldElement } from '@heliumui/ui/field';
 import type { UiFileUpload as UiFileUploadElement } from '@heliumui/ui/file-upload';
+import type { UiFormatDate as UiFormatDateElement } from '@heliumui/ui/format-date';
+import type { UiFormatNumber as UiFormatNumberElement } from '@heliumui/ui/format-number';
 import type { UiGrid as UiGridElement } from '@heliumui/ui/grid';
 import type { UiIcon as UiIconElement } from '@heliumui/ui/icon';
 import type { UiIconButton as UiIconButtonElement } from '@heliumui/ui/icon-button';
@@ -61,6 +63,7 @@ import type { UiPopover as UiPopoverElement } from '@heliumui/ui/popover';
 import type { UiProgress as UiProgressElement } from '@heliumui/ui/progress';
 import type { UiRadio as UiRadioElement } from '@heliumui/ui/radio-group';
 import type { UiRadioGroup as UiRadioGroupElement } from '@heliumui/ui/radio-group';
+import type { UiRelativeTime as UiRelativeTimeElement } from '@heliumui/ui/relative-time';
 import type { UiSegment as UiSegmentElement } from '@heliumui/ui/segmented-control';
 import type { UiSegmentedControl as UiSegmentedControlElement } from '@heliumui/ui/segmented-control';
 import type { UiSelect as UiSelectElement } from '@heliumui/ui/select';
@@ -418,6 +421,41 @@ declare module 'vue' {
         input: Event & { currentTarget: UiFileUploadElement };
       }
     >;
+    /** A date and time in the reader's language, formatted with `Intl.DateTimeFormat` (no locale data shipped). The language is the nearest `lang` attribute; options are attributes. With no option set it shows the date in the `medium` style ("15 Dec 2026"). */
+    'ui-format-date': UiElementType<
+      UiFormatDateElement,
+      | 'date'
+      | 'dateStyle'
+      | 'timeStyle'
+      | 'weekday'
+      | 'year'
+      | 'month'
+      | 'day'
+      | 'hour'
+      | 'minute'
+      | 'second'
+      | 'timeZoneName'
+      | 'timeZone'
+      | 'hourFormat',
+      {}
+    >;
+    /** A number in the reader's language, formatted with `Intl.NumberFormat` (no locale data shipped): grouping, decimals, currencies, percentages, units and compact notation. The language is the nearest `lang` attribute; options are attributes. */
+    'ui-format-number': UiElementType<
+      UiFormatNumberElement,
+      | 'value'
+      | 'type'
+      | 'currency'
+      | 'currencyDisplay'
+      | 'unit'
+      | 'unitDisplay'
+      | 'notation'
+      | 'signDisplay'
+      | 'noGrouping'
+      | 'minimumIntegerDigits'
+      | 'minimumFractionDigits'
+      | 'maximumFractionDigits',
+      {}
+    >;
     /** Lays out its children in responsive columns with a token gap. Columns are at least `--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own width shrinks, without media queries. `columns` sets the most columns there may be. It is a CSS grid container with no semantics of its own. A child spans several columns with `grid-column: span 2` in its own style. */
     'ui-grid': UiElementType<UiGridElement, 'columns' | 'gap' | 'align', {}>;
     /** Shows an SVG icon by name from the icon registry, or from a URL. Decorative by default; set `label` when the icon carries meaning on its own. Register icons once with `registerIcons({ save, mail })` (for example from `@heliumui/icons`), or set a loader with `setIconResolver()`. Every SVG is sanitised and parsed once, through the `heliumui-icons` Trusted Types policy. */
@@ -571,6 +609,8 @@ declare module 'vue' {
         input: Event & { currentTarget: UiRadioGroupElement };
       }
     >;
+    /** How long ago or how far ahead a date is, in the reader's language ("3 minutes ago", "tomorrow", "in 2 weeks"), with `Intl.RelativeTimeFormat` (no locale data shipped). While connected it updates itself on a timer as time passes, as often as the text can change; the timer stops when it is disconnected. */
+    'ui-relative-time': UiElementType<UiRelativeTimeElement, 'date' | 'format' | 'numeric', {}>;
     /** One option of a `ui-segmented-control`. The control checks it, moves focus to it with the arrow keys and submits its `value`; the segment fires no events and is not a form control of its own. It behaves like a `ui-radio` (role `radio` on the host). */
     'ui-segment': UiElementType<UiSegmentElement, 'label' | 'value' | 'disabled' | 'checked', {}>;
     /** A compact single choice of two to five `ui-segment` options shown as attached segments, submitted as one value under `name`, for example a view (List / Board) or a period (Day / Week / Month). Arrow keys move between the segments and check them. It shares `ui-radio-group`'s behaviour: the same `radiogroup` semantics, keyboard, validation and form value. */

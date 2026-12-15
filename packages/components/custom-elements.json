@@ -770,7 +770,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@263: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@263: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@263: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@266: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@266: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@266: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             }
           ],
@@ -2351,7 +2351,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1073: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1083: string } } & HTMLElement"
               }
             },
             {
@@ -4651,7 +4651,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@430: {  }, __@dispose@1300: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@433: {  }, __@dispose@1310: {  } } | undefined"
               }
             },
             {
@@ -6023,7 +6023,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@430: {  }, __@dispose@1300: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@433: {  }, __@dispose@1310: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -7255,7 +7255,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@430: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@430: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -7508,7 +7508,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@430: {  }, __@dispose@1300: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@433: {  }, __@dispose@1310: {  } } | undefined"
               }
             },
             {
@@ -7603,7 +7603,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@263: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@263: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@263: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@266: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@266: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@266: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -15370,6 +15370,738 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/format-date/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/format-date/format-date.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-format-date",
+          "declaration": {
+            "name": "UiFormatDate",
+            "module": "src/format-date/format-date.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/format-date/format-date.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A date and time in the reader's language, formatted with `Intl.DateTimeFormat` (no locale\ndata shipped). The language is the nearest `lang` attribute; options are attributes. With\nno option set it shows the date in the `medium` style (\"15 Dec 2026\").",
+          "name": "UiFormatDate",
+          "members": [
+            {
+              "kind": "field",
+              "name": "date",
+              "privacy": "public",
+              "type": {
+                "text": "string | Date"
+              },
+              "default": "''",
+              "description": "The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain\ndate (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not\napply to it).",
+              "attribute": "date",
+              "parsedType": {
+                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dateStyle",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['dateStyle'] | undefined"
+              },
+              "description": "`full`, `long`, `medium` or `short` date. Cannot be combined with the single fields.",
+              "attribute": "date-style",
+              "reflects": true,
+              "parsedType": {
+                "text": "'full' | 'long' | 'medium' | 'short' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "timeStyle",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['timeStyle'] | undefined"
+              },
+              "description": "`full`, `long`, `medium` or `short` time. Cannot be combined with the single fields.",
+              "attribute": "time-style",
+              "reflects": true,
+              "parsedType": {
+                "text": "'full' | 'long' | 'medium' | 'short' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "weekday",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['weekday'] | undefined"
+              },
+              "description": "`long`, `short` or `narrow` weekday.",
+              "attribute": "weekday",
+              "reflects": true,
+              "parsedType": {
+                "text": "'long' | 'short' | 'narrow' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "year",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['year'] | undefined"
+              },
+              "description": "`numeric` or `2-digit` year.",
+              "attribute": "year",
+              "reflects": true,
+              "parsedType": {
+                "text": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "month",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['month'] | undefined"
+              },
+              "description": "`numeric`, `2-digit`, `long`, `short` or `narrow` month.",
+              "attribute": "month",
+              "reflects": true,
+              "parsedType": {
+                "text": "'long' | 'short' | 'narrow' | 'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "day",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['day'] | undefined"
+              },
+              "description": "`numeric` or `2-digit` day.",
+              "attribute": "day",
+              "reflects": true,
+              "parsedType": {
+                "text": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hour",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['hour'] | undefined"
+              },
+              "description": "`numeric` or `2-digit` hour.",
+              "attribute": "hour",
+              "reflects": true,
+              "parsedType": {
+                "text": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "minute",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['minute'] | undefined"
+              },
+              "description": "`numeric` or `2-digit` minute.",
+              "attribute": "minute",
+              "reflects": true,
+              "parsedType": {
+                "text": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "second",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['second'] | undefined"
+              },
+              "description": "`numeric` or `2-digit` second.",
+              "attribute": "second",
+              "reflects": true,
+              "parsedType": {
+                "text": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "timeZoneName",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['timeZoneName'] | undefined"
+              },
+              "description": "Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`.",
+              "attribute": "time-zone-name",
+              "reflects": true,
+              "parsedType": {
+                "text": "'long' | 'short' | 'shortOffset' | 'longOffset' | 'shortGeneric' | 'longGeneric' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "timeZone",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's.",
+              "attribute": "time-zone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hourFormat",
+              "privacy": "public",
+              "type": {
+                "text": "'12' | '24' | undefined"
+              },
+              "description": "`12` or `24` hour clock. Default: the language's.",
+              "attribute": "hour-format",
+              "reflects": true,
+              "parsedType": {
+                "text": "'12' | '24' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "formatOptions",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions"
+              },
+              "description": "The `Intl.DateTimeFormat` options from the attributes; `dateStyle: 'medium'` when none is set.",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "date",
+              "type": {
+                "text": "string | Date"
+              },
+              "default": "''",
+              "description": "The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain\ndate (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not\napply to it).",
+              "fieldName": "date",
+              "parsedType": {
+                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+              }
+            },
+            {
+              "name": "date-style",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['dateStyle'] | undefined"
+              },
+              "description": "`full`, `long`, `medium` or `short` date. Cannot be combined with the single fields.",
+              "fieldName": "dateStyle",
+              "parsedType": {
+                "text": "'full' | 'long' | 'medium' | 'short' | undefined"
+              }
+            },
+            {
+              "name": "time-style",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['timeStyle'] | undefined"
+              },
+              "description": "`full`, `long`, `medium` or `short` time. Cannot be combined with the single fields.",
+              "fieldName": "timeStyle",
+              "parsedType": {
+                "text": "'full' | 'long' | 'medium' | 'short' | undefined"
+              }
+            },
+            {
+              "name": "weekday",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['weekday'] | undefined"
+              },
+              "description": "`long`, `short` or `narrow` weekday.",
+              "fieldName": "weekday",
+              "parsedType": {
+                "text": "'long' | 'short' | 'narrow' | undefined"
+              }
+            },
+            {
+              "name": "year",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['year'] | undefined"
+              },
+              "description": "`numeric` or `2-digit` year.",
+              "fieldName": "year",
+              "parsedType": {
+                "text": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "name": "month",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['month'] | undefined"
+              },
+              "description": "`numeric`, `2-digit`, `long`, `short` or `narrow` month.",
+              "fieldName": "month",
+              "parsedType": {
+                "text": "'long' | 'short' | 'narrow' | 'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "name": "day",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['day'] | undefined"
+              },
+              "description": "`numeric` or `2-digit` day.",
+              "fieldName": "day",
+              "parsedType": {
+                "text": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "name": "hour",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['hour'] | undefined"
+              },
+              "description": "`numeric` or `2-digit` hour.",
+              "fieldName": "hour",
+              "parsedType": {
+                "text": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "name": "minute",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['minute'] | undefined"
+              },
+              "description": "`numeric` or `2-digit` minute.",
+              "fieldName": "minute",
+              "parsedType": {
+                "text": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "name": "second",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['second'] | undefined"
+              },
+              "description": "`numeric` or `2-digit` second.",
+              "fieldName": "second",
+              "parsedType": {
+                "text": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "name": "time-zone-name",
+              "type": {
+                "text": "Intl.DateTimeFormatOptions['timeZoneName'] | undefined"
+              },
+              "description": "Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`.",
+              "fieldName": "timeZoneName",
+              "parsedType": {
+                "text": "'long' | 'short' | 'shortOffset' | 'longOffset' | 'shortGeneric' | 'longGeneric' | undefined"
+              }
+            },
+            {
+              "name": "time-zone",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's.",
+              "fieldName": "timeZone"
+            },
+            {
+              "name": "hour-format",
+              "type": {
+                "text": "'12' | '24' | undefined"
+              },
+              "description": "`12` or `24` hour clock. Default: the language's.",
+              "fieldName": "hourFormat",
+              "parsedType": {
+                "text": "'12' | '24' | undefined"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-format-date",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: inline"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiFormatDate",
+          "declaration": {
+            "name": "UiFormatDate",
+            "module": "src/format-date/format-date.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/format-number/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/format-number/format-number.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-format-number",
+          "declaration": {
+            "name": "UiFormatNumber",
+            "module": "src/format-number/format-number.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/format-number/format-number.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A number in the reader's language, formatted with `Intl.NumberFormat` (no locale data\nshipped): grouping, decimals, currencies, percentages, units and compact notation. The\nlanguage is the nearest `lang` attribute; options are attributes.",
+          "name": "UiFormatNumber",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The number. Nothing is shown when it is missing or not a number.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "FormatNumberType"
+              },
+              "default": "'decimal'",
+              "description": "`decimal` (default), `currency` (needs `currency`), `percent` (0.25 → 25%) or `unit` (needs `unit`).",
+              "attribute": "type",
+              "reflects": true,
+              "parsedType": {
+                "text": "'decimal' | 'currency' | 'percent' | 'unit'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "currency",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "ISO 4217 currency code for `type=\"currency\"`, for example `EUR`.",
+              "attribute": "currency",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "currencyDisplay",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.NumberFormatOptions['currencyDisplay'] | undefined"
+              },
+              "description": "How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`.",
+              "attribute": "currency-display",
+              "reflects": true,
+              "parsedType": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "unit",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Unit for `type=\"unit\"`, for example `kilobyte` or `kilometer-per-hour`.",
+              "attribute": "unit",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "unitDisplay",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.NumberFormatOptions['unitDisplay'] | undefined"
+              },
+              "description": "How the unit is shown: `short` (default), `narrow` or `long`.",
+              "attribute": "unit-display",
+              "reflects": true,
+              "parsedType": {
+                "text": "'long' | 'short' | 'narrow' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "notation",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.NumberFormatOptions['notation'] | undefined"
+              },
+              "description": "`standard` (default), `scientific`, `engineering` or `compact` (1.2K).",
+              "attribute": "notation",
+              "reflects": true,
+              "parsedType": {
+                "text": "'compact' | 'standard' | 'scientific' | 'engineering' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "signDisplay",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.NumberFormatOptions['signDisplay'] | undefined"
+              },
+              "description": "When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`.",
+              "attribute": "sign-display",
+              "reflects": true,
+              "parsedType": {
+                "text": "'auto' | 'never' | 'always' | 'exceptZero' | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "noGrouping",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Turns off grouping separators (1234567 rather than 1,234,567).",
+              "attribute": "no-grouping",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "minimumIntegerDigits",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Pads the integer part with zeros to at least this many digits.",
+              "attribute": "minimum-integer-digits",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "minimumFractionDigits",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "At least this many fraction digits.",
+              "attribute": "minimum-fraction-digits",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "maximumFractionDigits",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "At most this many fraction digits.",
+              "attribute": "maximum-fraction-digits",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "formatOptions",
+              "type": {
+                "text": "Intl.NumberFormatOptions"
+              },
+              "description": "The `Intl.NumberFormat` options from the attributes.",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The number. Nothing is shown when it is missing or not a number.",
+              "fieldName": "value"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "FormatNumberType"
+              },
+              "default": "'decimal'",
+              "description": "`decimal` (default), `currency` (needs `currency`), `percent` (0.25 → 25%) or `unit` (needs `unit`).",
+              "fieldName": "type",
+              "parsedType": {
+                "text": "'decimal' | 'currency' | 'percent' | 'unit'"
+              }
+            },
+            {
+              "name": "currency",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "ISO 4217 currency code for `type=\"currency\"`, for example `EUR`.",
+              "fieldName": "currency"
+            },
+            {
+              "name": "currency-display",
+              "type": {
+                "text": "Intl.NumberFormatOptions['currencyDisplay'] | undefined"
+              },
+              "description": "How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`.",
+              "fieldName": "currencyDisplay",
+              "parsedType": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "name": "unit",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Unit for `type=\"unit\"`, for example `kilobyte` or `kilometer-per-hour`.",
+              "fieldName": "unit"
+            },
+            {
+              "name": "unit-display",
+              "type": {
+                "text": "Intl.NumberFormatOptions['unitDisplay'] | undefined"
+              },
+              "description": "How the unit is shown: `short` (default), `narrow` or `long`.",
+              "fieldName": "unitDisplay",
+              "parsedType": {
+                "text": "'long' | 'short' | 'narrow' | undefined"
+              }
+            },
+            {
+              "name": "notation",
+              "type": {
+                "text": "Intl.NumberFormatOptions['notation'] | undefined"
+              },
+              "description": "`standard` (default), `scientific`, `engineering` or `compact` (1.2K).",
+              "fieldName": "notation",
+              "parsedType": {
+                "text": "'compact' | 'standard' | 'scientific' | 'engineering' | undefined"
+              }
+            },
+            {
+              "name": "sign-display",
+              "type": {
+                "text": "Intl.NumberFormatOptions['signDisplay'] | undefined"
+              },
+              "description": "When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`.",
+              "fieldName": "signDisplay",
+              "parsedType": {
+                "text": "'auto' | 'never' | 'always' | 'exceptZero' | undefined"
+              }
+            },
+            {
+              "name": "no-grouping",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Turns off grouping separators (1234567 rather than 1,234,567).",
+              "fieldName": "noGrouping"
+            },
+            {
+              "name": "minimum-integer-digits",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Pads the integer part with zeros to at least this many digits.",
+              "fieldName": "minimumIntegerDigits"
+            },
+            {
+              "name": "minimum-fraction-digits",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "At least this many fraction digits.",
+              "fieldName": "minimumFractionDigits"
+            },
+            {
+              "name": "maximum-fraction-digits",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "At most this many fraction digits.",
+              "fieldName": "maximumFractionDigits"
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-format-number",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: inline"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiFormatNumber",
+          "declaration": {
+            "name": "UiFormatNumber",
+            "module": "src/format-number/format-number.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/grid/define.ts",
       "declarations": [],
       "exports": [
@@ -19742,7 +20474,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@430: {  }, __@dispose@1300: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@433: {  }, __@dispose@1310: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -20826,7 +21558,7 @@
               },
               "description": "`Intl.NumberFormat` options for the shown number, for example\n`{ style: 'currency', currency: 'EUR' }` or `{ useGrouping: false }`. The value keeps its\nprecision: fraction digits are never cut. `style: 'percent'` is not supported.",
               "parsedType": {
-                "text": "{ localeMatcher?: string, style?: string, currency?: string, currencySign?: string, useGrouping?: false | true, minimumIntegerDigits?: number, minimumFractionDigits?: number, maximumFractionDigits?: number, minimumSignificantDigits?: number, maximumSignificantDigits?: number, compactDisplay?: 'short' | 'long', notation?: 'compact' | 'standard' | 'scientific' | 'engineering', signDisplay?: 'auto' | 'never' | 'always' | 'exceptZero', unit?: string, unitDisplay?: 'short' | 'long' | 'narrow', currencyDisplay?: string } | undefined"
+                "text": "{ localeMatcher?: string, style?: string, currency?: string, currencySign?: string, useGrouping?: false | true, minimumIntegerDigits?: number, minimumFractionDigits?: number, maximumFractionDigits?: number, minimumSignificantDigits?: number, maximumSignificantDigits?: number, compactDisplay?: 'long' | 'short', notation?: 'compact' | 'standard' | 'scientific' | 'engineering', signDisplay?: 'auto' | 'never' | 'always' | 'exceptZero', unit?: string, unitDisplay?: 'long' | 'short' | 'narrow', currencyDisplay?: string } | undefined"
               }
             },
             {
@@ -23893,6 +24625,179 @@
           "declaration": {
             "name": "UiRadio",
             "module": "src/radio-group/radio.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/relative-time/define.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/relative-time/relative-time.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui-relative-time",
+          "declaration": {
+            "name": "UiRelativeTime",
+            "module": "src/relative-time/relative-time.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/relative-time/relative-time.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "How long ago or how far ahead a date is, in the reader's language (\"3 minutes ago\",\n\"tomorrow\", \"in 2 weeks\"), with `Intl.RelativeTimeFormat` (no locale data shipped). While\nconnected it updates itself on a timer as time passes, as often as the text can change; the\ntimer stops when it is disconnected.",
+          "name": "UiRelativeTime",
+          "members": [
+            {
+              "kind": "field",
+              "name": "date",
+              "privacy": "public",
+              "type": {
+                "text": "string | Date"
+              },
+              "default": "''",
+              "description": "The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date\n(`2026-12-15`) counts whole days from today (\"yesterday\", \"in 3 days\").",
+              "attribute": "date",
+              "parsedType": {
+                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "format",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.RelativeTimeFormatStyle"
+              },
+              "default": "'long'",
+              "description": "Length of the text: `long` (\"3 minutes ago\"), `short` (\"3 min. ago\") or `narrow`.",
+              "attribute": "format",
+              "reflects": true,
+              "parsedType": {
+                "text": "'long' | 'short' | 'narrow'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "numeric",
+              "privacy": "public",
+              "type": {
+                "text": "Intl.RelativeTimeFormatNumeric"
+              },
+              "default": "'auto'",
+              "description": "`auto` uses words where the language has them (\"yesterday\", \"now\"); `always` uses numbers (\"1 day ago\").",
+              "attribute": "numeric",
+              "reflects": true,
+              "parsedType": {
+                "text": "'auto' | 'always'"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#localize",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LocalizeController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "parsedType": {
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@433: {  }, __@dispose@1310: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#next",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Milliseconds until the text can change, from the last render; 0 when nothing is shown."
+            },
+            {
+              "kind": "method",
+              "name": "#parts",
+              "privacy": "private",
+              "description": "The amount, unit and next update for `date`, or `undefined` when it cannot be read."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "date",
+              "type": {
+                "text": "string | Date"
+              },
+              "default": "''",
+              "description": "The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date\n(`2026-12-15`) counts whole days from today (\"yesterday\", \"in 3 days\").",
+              "fieldName": "date",
+              "parsedType": {
+                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+              }
+            },
+            {
+              "name": "format",
+              "type": {
+                "text": "Intl.RelativeTimeFormatStyle"
+              },
+              "default": "'long'",
+              "description": "Length of the text: `long` (\"3 minutes ago\"), `short` (\"3 min. ago\") or `narrow`.",
+              "fieldName": "format",
+              "parsedType": {
+                "text": "'long' | 'short' | 'narrow'"
+              }
+            },
+            {
+              "name": "numeric",
+              "type": {
+                "text": "Intl.RelativeTimeFormatNumeric"
+              },
+              "default": "'auto'",
+              "description": "`auto` uses words where the language has them (\"yesterday\", \"now\"); `always` uses numbers (\"1 day ago\").",
+              "fieldName": "numeric",
+              "parsedType": {
+                "text": "'auto' | 'always'"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UiElement",
+            "package": "@heliumui/core"
+          },
+          "tagName": "ui-relative-time",
+          "customElement": true,
+          "status": "experimental",
+          "since": "0.1.0",
+          "size": "simple",
+          "priority": "P1",
+          "reserve": "display: inline"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UiRelativeTime",
+          "declaration": {
+            "name": "UiRelativeTime",
+            "module": "src/relative-time/relative-time.ts"
           }
         }
       ]
@@ -31635,7 +32540,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@430: {  }, __@dispose@1300: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@433: {  }, __@dispose@1310: {  } } | undefined"
               }
             },
             {

@@ -69,6 +69,8 @@ import type { OverlayCloseDetail, drawerKeyboard, UiDrawer } from '../dist/drawe
 import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { fileUploadKeyboard, UiFileUpload } from '../dist/file-upload/file-upload.js';
+import type { UiFormatDate } from '../dist/format-date/format-date.js';
+import type { UiFormatNumber } from '../dist/format-number/format-number.js';
 import type { UiGrid } from '../dist/grid/grid.js';
 import type { iconButtonKeyboard, UiIconButton } from '../dist/icon-button/icon-button.js';
 import type {
@@ -124,6 +126,7 @@ import type {
   UiRadioGroup,
 } from '../dist/radio-group/radio-group.js';
 import type { RadioBase, UiRadio } from '../dist/radio-group/radio.js';
+import type { UiRelativeTime } from '../dist/relative-time/relative-time.js';
 import type { UiSegment } from '../dist/segmented-control/segment.js';
 import type {
   UiSegment,
@@ -1468,6 +1471,180 @@ setting the same files again changes nothing. */
   textContent?: string | number | undefined;
 };
 
+export type UiFormatDateProps = {
+  /** The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain
+date (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not
+apply to it). */
+  date?: UiFormatDate['date'] | undefined;
+  /** `full`, `long`, `medium` or `short` date. Cannot be combined with the single fields. */
+  'date-style'?: UiFormatDate['dateStyle'] | undefined;
+  /** `full`, `long`, `medium` or `short` date. Cannot be combined with the single fields. */
+  dateStyle?: UiFormatDate['dateStyle'] | undefined;
+  /** `full`, `long`, `medium` or `short` time. Cannot be combined with the single fields. */
+  'time-style'?: UiFormatDate['timeStyle'] | undefined;
+  /** `full`, `long`, `medium` or `short` time. Cannot be combined with the single fields. */
+  timeStyle?: UiFormatDate['timeStyle'] | undefined;
+  /** `long`, `short` or `narrow` weekday. */
+  weekday?: UiFormatDate['weekday'] | undefined;
+  /** `numeric` or `2-digit` year. */
+  year?: UiFormatDate['year'] | undefined;
+  /** `numeric`, `2-digit`, `long`, `short` or `narrow` month. */
+  month?: UiFormatDate['month'] | undefined;
+  /** `numeric` or `2-digit` day. */
+  day?: UiFormatDate['day'] | undefined;
+  /** `numeric` or `2-digit` hour. */
+  hour?: UiFormatDate['hour'] | undefined;
+  /** `numeric` or `2-digit` minute. */
+  minute?: UiFormatDate['minute'] | undefined;
+  /** `numeric` or `2-digit` second. */
+  second?: UiFormatDate['second'] | undefined;
+  /** Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`. */
+  'time-zone-name'?: UiFormatDate['timeZoneName'] | undefined;
+  /** Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`. */
+  timeZoneName?: UiFormatDate['timeZoneName'] | undefined;
+  /** IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's. */
+  'time-zone'?: UiFormatDate['timeZone'] | undefined;
+  /** IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's. */
+  timeZone?: UiFormatDate['timeZone'] | undefined;
+  /** `12` or `24` hour clock. Default: the language's. */
+  'hour-format'?: UiFormatDate['hourFormat'] | undefined;
+  /** `12` or `24` hour clock. Default: the language's. */
+  hourFormat?: UiFormatDate['hourFormat'] | undefined;
+};
+
+export type UiFormatDateSolidJsProps = {
+  /** The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain
+date (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not
+apply to it). */
+  'prop:date'?: UiFormatDate['date'] | undefined;
+  /** `full`, `long`, `medium` or `short` date. Cannot be combined with the single fields. */
+  'attr:date-style'?: UiFormatDate['dateStyle'] | undefined;
+  /** `full`, `long`, `medium` or `short` date. Cannot be combined with the single fields. */
+  'prop:dateStyle'?: UiFormatDate['dateStyle'] | undefined;
+  /** `full`, `long`, `medium` or `short` time. Cannot be combined with the single fields. */
+  'attr:time-style'?: UiFormatDate['timeStyle'] | undefined;
+  /** `full`, `long`, `medium` or `short` time. Cannot be combined with the single fields. */
+  'prop:timeStyle'?: UiFormatDate['timeStyle'] | undefined;
+  /** `long`, `short` or `narrow` weekday. */
+  'prop:weekday'?: UiFormatDate['weekday'] | undefined;
+  /** `numeric` or `2-digit` year. */
+  'prop:year'?: UiFormatDate['year'] | undefined;
+  /** `numeric`, `2-digit`, `long`, `short` or `narrow` month. */
+  'prop:month'?: UiFormatDate['month'] | undefined;
+  /** `numeric` or `2-digit` day. */
+  'prop:day'?: UiFormatDate['day'] | undefined;
+  /** `numeric` or `2-digit` hour. */
+  'prop:hour'?: UiFormatDate['hour'] | undefined;
+  /** `numeric` or `2-digit` minute. */
+  'prop:minute'?: UiFormatDate['minute'] | undefined;
+  /** `numeric` or `2-digit` second. */
+  'prop:second'?: UiFormatDate['second'] | undefined;
+  /** Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`. */
+  'attr:time-zone-name'?: UiFormatDate['timeZoneName'] | undefined;
+  /** Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`. */
+  'prop:timeZoneName'?: UiFormatDate['timeZoneName'] | undefined;
+  /** IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's. */
+  'attr:time-zone'?: UiFormatDate['timeZone'] | undefined;
+  /** IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's. */
+  'prop:timeZone'?: UiFormatDate['timeZone'] | undefined;
+  /** `12` or `24` hour clock. Default: the language's. */
+  'attr:hour-format'?: UiFormatDate['hourFormat'] | undefined;
+  /** `12` or `24` hour clock. Default: the language's. */
+  'prop:hourFormat'?: UiFormatDate['hourFormat'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiFormatNumberProps = {
+  /** The number. Nothing is shown when it is missing or not a number. */
+  value?: UiFormatNumber['value'] | undefined;
+  /** `decimal` (default), `currency` (needs `currency`), `percent` (0.25 → 25%) or `unit` (needs `unit`). */
+  type?: UiFormatNumber['type'] | undefined;
+  /** ISO 4217 currency code for `type="currency"`, for example `EUR`. */
+  currency?: UiFormatNumber['currency'] | undefined;
+  /** How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`. */
+  'currency-display'?: UiFormatNumber['currencyDisplay'] | undefined;
+  /** How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`. */
+  currencyDisplay?: UiFormatNumber['currencyDisplay'] | undefined;
+  /** Unit for `type="unit"`, for example `kilobyte` or `kilometer-per-hour`. */
+  unit?: UiFormatNumber['unit'] | undefined;
+  /** How the unit is shown: `short` (default), `narrow` or `long`. */
+  'unit-display'?: UiFormatNumber['unitDisplay'] | undefined;
+  /** How the unit is shown: `short` (default), `narrow` or `long`. */
+  unitDisplay?: UiFormatNumber['unitDisplay'] | undefined;
+  /** `standard` (default), `scientific`, `engineering` or `compact` (1.2K). */
+  notation?: UiFormatNumber['notation'] | undefined;
+  /** When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`. */
+  'sign-display'?: UiFormatNumber['signDisplay'] | undefined;
+  /** When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`. */
+  signDisplay?: UiFormatNumber['signDisplay'] | undefined;
+  /** Turns off grouping separators (1234567 rather than 1,234,567). */
+  'no-grouping'?: UiFormatNumber['noGrouping'] | undefined;
+  /** Turns off grouping separators (1234567 rather than 1,234,567). */
+  noGrouping?: UiFormatNumber['noGrouping'] | undefined;
+  /** Pads the integer part with zeros to at least this many digits. */
+  'minimum-integer-digits'?: UiFormatNumber['minimumIntegerDigits'] | undefined;
+  /** Pads the integer part with zeros to at least this many digits. */
+  minimumIntegerDigits?: UiFormatNumber['minimumIntegerDigits'] | undefined;
+  /** At least this many fraction digits. */
+  'minimum-fraction-digits'?: UiFormatNumber['minimumFractionDigits'] | undefined;
+  /** At least this many fraction digits. */
+  minimumFractionDigits?: UiFormatNumber['minimumFractionDigits'] | undefined;
+  /** At most this many fraction digits. */
+  'maximum-fraction-digits'?: UiFormatNumber['maximumFractionDigits'] | undefined;
+  /** At most this many fraction digits. */
+  maximumFractionDigits?: UiFormatNumber['maximumFractionDigits'] | undefined;
+};
+
+export type UiFormatNumberSolidJsProps = {
+  /** The number. Nothing is shown when it is missing or not a number. */
+  'prop:value'?: UiFormatNumber['value'] | undefined;
+  /** `decimal` (default), `currency` (needs `currency`), `percent` (0.25 → 25%) or `unit` (needs `unit`). */
+  'prop:type'?: UiFormatNumber['type'] | undefined;
+  /** ISO 4217 currency code for `type="currency"`, for example `EUR`. */
+  'prop:currency'?: UiFormatNumber['currency'] | undefined;
+  /** How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`. */
+  'attr:currency-display'?: UiFormatNumber['currencyDisplay'] | undefined;
+  /** How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`. */
+  'prop:currencyDisplay'?: UiFormatNumber['currencyDisplay'] | undefined;
+  /** Unit for `type="unit"`, for example `kilobyte` or `kilometer-per-hour`. */
+  'prop:unit'?: UiFormatNumber['unit'] | undefined;
+  /** How the unit is shown: `short` (default), `narrow` or `long`. */
+  'attr:unit-display'?: UiFormatNumber['unitDisplay'] | undefined;
+  /** How the unit is shown: `short` (default), `narrow` or `long`. */
+  'prop:unitDisplay'?: UiFormatNumber['unitDisplay'] | undefined;
+  /** `standard` (default), `scientific`, `engineering` or `compact` (1.2K). */
+  'prop:notation'?: UiFormatNumber['notation'] | undefined;
+  /** When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`. */
+  'attr:sign-display'?: UiFormatNumber['signDisplay'] | undefined;
+  /** When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`. */
+  'prop:signDisplay'?: UiFormatNumber['signDisplay'] | undefined;
+  /** Turns off grouping separators (1234567 rather than 1,234,567). */
+  'bool:no-grouping'?: UiFormatNumber['noGrouping'] | undefined;
+  /** Turns off grouping separators (1234567 rather than 1,234,567). */
+  'prop:noGrouping'?: UiFormatNumber['noGrouping'] | undefined;
+  /** Pads the integer part with zeros to at least this many digits. */
+  'attr:minimum-integer-digits'?: UiFormatNumber['minimumIntegerDigits'] | undefined;
+  /** Pads the integer part with zeros to at least this many digits. */
+  'prop:minimumIntegerDigits'?: UiFormatNumber['minimumIntegerDigits'] | undefined;
+  /** At least this many fraction digits. */
+  'attr:minimum-fraction-digits'?: UiFormatNumber['minimumFractionDigits'] | undefined;
+  /** At least this many fraction digits. */
+  'prop:minimumFractionDigits'?: UiFormatNumber['minimumFractionDigits'] | undefined;
+  /** At most this many fraction digits. */
+  'attr:maximum-fraction-digits'?: UiFormatNumber['maximumFractionDigits'] | undefined;
+  /** At most this many fraction digits. */
+  'prop:maximumFractionDigits'?: UiFormatNumber['maximumFractionDigits'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type UiGridProps = {
   /** Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
 `--ui-grid-min-column-width`. Unset: as many as fit. */
@@ -2169,6 +2346,31 @@ export type UiRadioSolidJsProps = {
   /** Whether the radio is checked. The group sets it from its `value`; set the group's `value`
 to change it. */
   'prop:checked'?: UiRadio['checked'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiRelativeTimeProps = {
+  /** The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date
+(`2026-12-15`) counts whole days from today ("yesterday", "in 3 days"). */
+  date?: UiRelativeTime['date'] | undefined;
+  /** Length of the text: `long` ("3 minutes ago"), `short` ("3 min. ago") or `narrow`. */
+  format?: UiRelativeTime['format'] | undefined;
+  /** `auto` uses words where the language has them ("yesterday", "now"); `always` uses numbers ("1 day ago"). */
+  numeric?: UiRelativeTime['numeric'] | undefined;
+};
+
+export type UiRelativeTimeSolidJsProps = {
+  /** The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date
+(`2026-12-15`) counts whole days from today ("yesterday", "in 3 days"). */
+  'prop:date'?: UiRelativeTime['date'] | undefined;
+  /** Length of the text: `long` ("3 minutes ago"), `short` ("3 min. ago") or `narrow`. */
+  'prop:format'?: UiRelativeTime['format'] | undefined;
+  /** `auto` uses words where the language has them ("yesterday", "now"); `always` uses numbers ("1 day ago"). */
+  'prop:numeric'?: UiRelativeTime['numeric'] | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -4754,6 +4956,59 @@ export type CustomElements = {
   'ui-file-upload': Partial<UiFileUploadProps & BaseProps<UiFileUpload> & BaseEvents>;
 
   /**
+   * A date and time in the reader's language, formatted with `Intl.DateTimeFormat` (no locale
+   * data shipped). The language is the nearest `lang` attribute; options are attributes. With
+   * no option set it shows the date in the `medium` style ("15 Dec 2026").
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `date`: The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain
+   * date (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not
+   * apply to it).
+   * - `date-style`/`dateStyle`: `full`, `long`, `medium` or `short` date. Cannot be combined with the single fields.
+   * - `time-style`/`timeStyle`: `full`, `long`, `medium` or `short` time. Cannot be combined with the single fields.
+   * - `weekday`: `long`, `short` or `narrow` weekday.
+   * - `year`: `numeric` or `2-digit` year.
+   * - `month`: `numeric`, `2-digit`, `long`, `short` or `narrow` month.
+   * - `day`: `numeric` or `2-digit` day.
+   * - `hour`: `numeric` or `2-digit` hour.
+   * - `minute`: `numeric` or `2-digit` minute.
+   * - `second`: `numeric` or `2-digit` second.
+   * - `time-zone-name`/`timeZoneName`: Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`.
+   * - `time-zone`/`timeZone`: IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's.
+   * - `hour-format`/`hourFormat`: `12` or `24` hour clock. Default: the language's.
+   * - `formatOptions`: The `Intl.DateTimeFormat` options from the attributes; `dateStyle: 'medium'` when none is set. (property only) (readonly)
+   */
+  'ui-format-date': Partial<UiFormatDateProps & BaseProps<UiFormatDate> & BaseEvents>;
+
+  /**
+   * A number in the reader's language, formatted with `Intl.NumberFormat` (no locale data
+   * shipped): grouping, decimals, currencies, percentages, units and compact notation. The
+   * language is the nearest `lang` attribute; options are attributes.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The number. Nothing is shown when it is missing or not a number.
+   * - `type`: `decimal` (default), `currency` (needs `currency`), `percent` (0.25 → 25%) or `unit` (needs `unit`).
+   * - `currency`: ISO 4217 currency code for `type="currency"`, for example `EUR`.
+   * - `currency-display`/`currencyDisplay`: How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`.
+   * - `unit`: Unit for `type="unit"`, for example `kilobyte` or `kilometer-per-hour`.
+   * - `unit-display`/`unitDisplay`: How the unit is shown: `short` (default), `narrow` or `long`.
+   * - `notation`: `standard` (default), `scientific`, `engineering` or `compact` (1.2K).
+   * - `sign-display`/`signDisplay`: When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`.
+   * - `no-grouping`/`noGrouping`: Turns off grouping separators (1234567 rather than 1,234,567).
+   * - `minimum-integer-digits`/`minimumIntegerDigits`: Pads the integer part with zeros to at least this many digits.
+   * - `minimum-fraction-digits`/`minimumFractionDigits`: At least this many fraction digits.
+   * - `maximum-fraction-digits`/`maximumFractionDigits`: At most this many fraction digits.
+   * - `formatOptions`: The `Intl.NumberFormat` options from the attributes. (property only) (readonly)
+   */
+  'ui-format-number': Partial<UiFormatNumberProps & BaseProps<UiFormatNumber> & BaseEvents>;
+
+  /**
    * Lays out its children in responsive columns with a token gap. Columns are at least
    * `--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own
    * width shrinks, without media queries. `columns` sets the most columns there may be. It is a
@@ -5592,6 +5847,23 @@ export type CustomElements = {
    * - `checked`: The radio is checked.
    */
   'ui-radio': Partial<UiRadioProps & BaseProps<UiRadio> & BaseEvents>;
+
+  /**
+   * How long ago or how far ahead a date is, in the reader's language ("3 minutes ago",
+   * "tomorrow", "in 2 weeks"), with `Intl.RelativeTimeFormat` (no locale data shipped). While
+   * connected it updates itself on a timer as time passes, as often as the text can change; the
+   * timer stops when it is disconnected.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `date`: The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date
+   * (`2026-12-15`) counts whole days from today ("yesterday", "in 3 days").
+   * - `format`: Length of the text: `long` ("3 minutes ago"), `short` ("3 min. ago") or `narrow`.
+   * - `numeric`: `auto` uses words where the language has them ("yesterday", "now"); `always` uses numbers ("1 day ago").
+   */
+  'ui-relative-time': Partial<UiRelativeTimeProps & BaseProps<UiRelativeTime> & BaseEvents>;
 
   /**
    * One option of a `ui-segmented-control`. The control checks it, moves focus to it with the
@@ -8503,6 +8775,63 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
+   * A date and time in the reader's language, formatted with `Intl.DateTimeFormat` (no locale
+   * data shipped). The language is the nearest `lang` attribute; options are attributes. With
+   * no option set it shows the date in the `medium` style ("15 Dec 2026").
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `date`: The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain
+   * date (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not
+   * apply to it).
+   * - `date-style`/`dateStyle`: `full`, `long`, `medium` or `short` date. Cannot be combined with the single fields.
+   * - `time-style`/`timeStyle`: `full`, `long`, `medium` or `short` time. Cannot be combined with the single fields.
+   * - `weekday`: `long`, `short` or `narrow` weekday.
+   * - `year`: `numeric` or `2-digit` year.
+   * - `month`: `numeric`, `2-digit`, `long`, `short` or `narrow` month.
+   * - `day`: `numeric` or `2-digit` day.
+   * - `hour`: `numeric` or `2-digit` hour.
+   * - `minute`: `numeric` or `2-digit` minute.
+   * - `second`: `numeric` or `2-digit` second.
+   * - `time-zone-name`/`timeZoneName`: Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`.
+   * - `time-zone`/`timeZone`: IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's.
+   * - `hour-format`/`hourFormat`: `12` or `24` hour clock. Default: the language's.
+   * - `formatOptions`: The `Intl.DateTimeFormat` options from the attributes; `dateStyle: 'medium'` when none is set. (property only) (readonly)
+   */
+  'ui-format-date': Partial<
+    UiFormatDateProps & UiFormatDateSolidJsProps & BaseProps<UiFormatDate> & BaseEvents
+  >;
+
+  /**
+   * A number in the reader's language, formatted with `Intl.NumberFormat` (no locale data
+   * shipped): grouping, decimals, currencies, percentages, units and compact notation. The
+   * language is the nearest `lang` attribute; options are attributes.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The number. Nothing is shown when it is missing or not a number.
+   * - `type`: `decimal` (default), `currency` (needs `currency`), `percent` (0.25 → 25%) or `unit` (needs `unit`).
+   * - `currency`: ISO 4217 currency code for `type="currency"`, for example `EUR`.
+   * - `currency-display`/`currencyDisplay`: How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`.
+   * - `unit`: Unit for `type="unit"`, for example `kilobyte` or `kilometer-per-hour`.
+   * - `unit-display`/`unitDisplay`: How the unit is shown: `short` (default), `narrow` or `long`.
+   * - `notation`: `standard` (default), `scientific`, `engineering` or `compact` (1.2K).
+   * - `sign-display`/`signDisplay`: When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`.
+   * - `no-grouping`/`noGrouping`: Turns off grouping separators (1234567 rather than 1,234,567).
+   * - `minimum-integer-digits`/`minimumIntegerDigits`: Pads the integer part with zeros to at least this many digits.
+   * - `minimum-fraction-digits`/`minimumFractionDigits`: At least this many fraction digits.
+   * - `maximum-fraction-digits`/`maximumFractionDigits`: At most this many fraction digits.
+   * - `formatOptions`: The `Intl.NumberFormat` options from the attributes. (property only) (readonly)
+   */
+  'ui-format-number': Partial<
+    UiFormatNumberProps & UiFormatNumberSolidJsProps & BaseProps<UiFormatNumber> & BaseEvents
+  >;
+
+  /**
    * Lays out its children in responsive columns with a token gap. Columns are at least
    * `--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own
    * width shrinks, without media queries. `columns` sets the most columns there may be. It is a
@@ -9357,6 +9686,25 @@ export type CustomElementsSolidJs = {
    * - `checked`: The radio is checked.
    */
   'ui-radio': Partial<UiRadioProps & UiRadioSolidJsProps & BaseProps<UiRadio> & BaseEvents>;
+
+  /**
+   * How long ago or how far ahead a date is, in the reader's language ("3 minutes ago",
+   * "tomorrow", "in 2 weeks"), with `Intl.RelativeTimeFormat` (no locale data shipped). While
+   * connected it updates itself on a timer as time passes, as often as the text can change; the
+   * timer stops when it is disconnected.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `date`: The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date
+   * (`2026-12-15`) counts whole days from today ("yesterday", "in 3 days").
+   * - `format`: Length of the text: `long` ("3 minutes ago"), `short` ("3 min. ago") or `narrow`.
+   * - `numeric`: `auto` uses words where the language has them ("yesterday", "now"); `always` uses numbers ("1 day ago").
+   */
+  'ui-relative-time': Partial<
+    UiRelativeTimeProps & UiRelativeTimeSolidJsProps & BaseProps<UiRelativeTime> & BaseEvents
+  >;
 
   /**
    * One option of a `ui-segmented-control`. The control checks it, moves focus to it with the

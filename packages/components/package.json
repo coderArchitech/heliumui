@@ -218,6 +218,22 @@
       "types": "./dist/file-upload/file-upload.d.ts",
       "default": "./dist/file-upload/file-upload.js"
     },
+    "./format-date": {
+      "types": "./dist/format-date/define.d.ts",
+      "default": "./dist/format-date/define.js"
+    },
+    "./format-date/class": {
+      "types": "./dist/format-date/format-date.d.ts",
+      "default": "./dist/format-date/format-date.js"
+    },
+    "./format-number": {
+      "types": "./dist/format-number/define.d.ts",
+      "default": "./dist/format-number/define.js"
+    },
+    "./format-number/class": {
+      "types": "./dist/format-number/format-number.d.ts",
+      "default": "./dist/format-number/format-number.js"
+    },
     "./grid": {
       "types": "./dist/grid/define.d.ts",
       "default": "./dist/grid/define.js"
@@ -321,6 +337,14 @@
     "./radio-group/class": {
       "types": "./dist/radio-group/radio-group.d.ts",
       "default": "./dist/radio-group/radio-group.js"
+    },
+    "./relative-time": {
+      "types": "./dist/relative-time/define.d.ts",
+      "default": "./dist/relative-time/define.js"
+    },
+    "./relative-time/class": {
+      "types": "./dist/relative-time/relative-time.d.ts",
+      "default": "./dist/relative-time/relative-time.js"
     },
     "./segmented-control": {
       "types": "./dist/segmented-control/define.d.ts",

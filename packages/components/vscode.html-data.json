@@ -1088,6 +1088,311 @@
       "references": []
     },
     {
+      "name": "ui-format-date",
+      "description": "A date and time in the reader's language, formatted with `Intl.DateTimeFormat` (no locale\ndata shipped). The language is the nearest `lang` attribute; options are attributes. With\nno option set it shows the date in the `medium` style (\"15 Dec 2026\").\n---\n",
+      "attributes": [
+        {
+          "name": "date",
+          "description": "The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain\ndate (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not\napply to it).",
+          "values": [
+            {
+              "name": "{ toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+            }
+          ]
+        },
+        {
+          "name": "date-style",
+          "description": "`full`, `long`, `medium` or `short` date. Cannot be combined with the single fields.",
+          "values": [
+            {
+              "name": "full"
+            },
+            {
+              "name": "long"
+            },
+            {
+              "name": "medium"
+            },
+            {
+              "name": "short"
+            }
+          ]
+        },
+        {
+          "name": "time-style",
+          "description": "`full`, `long`, `medium` or `short` time. Cannot be combined with the single fields.",
+          "values": [
+            {
+              "name": "full"
+            },
+            {
+              "name": "long"
+            },
+            {
+              "name": "medium"
+            },
+            {
+              "name": "short"
+            }
+          ]
+        },
+        {
+          "name": "weekday",
+          "description": "`long`, `short` or `narrow` weekday.",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "narrow"
+            }
+          ]
+        },
+        {
+          "name": "year",
+          "description": "`numeric` or `2-digit` year.",
+          "values": [
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "2-digit"
+            }
+          ]
+        },
+        {
+          "name": "month",
+          "description": "`numeric`, `2-digit`, `long`, `short` or `narrow` month.",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "narrow"
+            },
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "2-digit"
+            }
+          ]
+        },
+        {
+          "name": "day",
+          "description": "`numeric` or `2-digit` day.",
+          "values": [
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "2-digit"
+            }
+          ]
+        },
+        {
+          "name": "hour",
+          "description": "`numeric` or `2-digit` hour.",
+          "values": [
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "2-digit"
+            }
+          ]
+        },
+        {
+          "name": "minute",
+          "description": "`numeric` or `2-digit` minute.",
+          "values": [
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "2-digit"
+            }
+          ]
+        },
+        {
+          "name": "second",
+          "description": "`numeric` or `2-digit` second.",
+          "values": [
+            {
+              "name": "numeric"
+            },
+            {
+              "name": "2-digit"
+            }
+          ]
+        },
+        {
+          "name": "time-zone-name",
+          "description": "Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`.",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "shortOffset"
+            },
+            {
+              "name": "longOffset"
+            },
+            {
+              "name": "shortGeneric"
+            },
+            {
+              "name": "longGeneric"
+            }
+          ]
+        },
+        {
+          "name": "time-zone",
+          "description": "IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's.",
+          "values": []
+        },
+        {
+          "name": "hour-format",
+          "description": "`12` or `24` hour clock. Default: the language's.",
+          "values": [
+            {
+              "name": "12"
+            },
+            {
+              "name": "24"
+            }
+          ]
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-format-number",
+      "description": "A number in the reader's language, formatted with `Intl.NumberFormat` (no locale data\nshipped): grouping, decimals, currencies, percentages, units and compact notation. The\nlanguage is the nearest `lang` attribute; options are attributes.\n---\n",
+      "attributes": [
+        {
+          "name": "value",
+          "description": "The number. Nothing is shown when it is missing or not a number.",
+          "values": []
+        },
+        {
+          "name": "type",
+          "description": "`decimal` (default), `currency` (needs `currency`), `percent` (0.25 → 25%) or `unit` (needs `unit`).",
+          "values": [
+            {
+              "name": "decimal"
+            },
+            {
+              "name": "currency"
+            },
+            {
+              "name": "percent"
+            },
+            {
+              "name": "unit"
+            }
+          ]
+        },
+        {
+          "name": "currency",
+          "description": "ISO 4217 currency code for `type=\"currency\"`, for example `EUR`.",
+          "values": []
+        },
+        {
+          "name": "currency-display",
+          "description": "How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`.",
+          "values": []
+        },
+        {
+          "name": "unit",
+          "description": "Unit for `type=\"unit\"`, for example `kilobyte` or `kilometer-per-hour`.",
+          "values": []
+        },
+        {
+          "name": "unit-display",
+          "description": "How the unit is shown: `short` (default), `narrow` or `long`.",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "narrow"
+            }
+          ]
+        },
+        {
+          "name": "notation",
+          "description": "`standard` (default), `scientific`, `engineering` or `compact` (1.2K).",
+          "values": [
+            {
+              "name": "compact"
+            },
+            {
+              "name": "standard"
+            },
+            {
+              "name": "scientific"
+            },
+            {
+              "name": "engineering"
+            }
+          ]
+        },
+        {
+          "name": "sign-display",
+          "description": "When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`.",
+          "values": [
+            {
+              "name": "auto"
+            },
+            {
+              "name": "never"
+            },
+            {
+              "name": "always"
+            },
+            {
+              "name": "exceptZero"
+            }
+          ]
+        },
+        {
+          "name": "no-grouping",
+          "description": "Turns off grouping separators (1234567 rather than 1,234,567).",
+          "values": []
+        },
+        {
+          "name": "minimum-integer-digits",
+          "description": "Pads the integer part with zeros to at least this many digits.",
+          "values": []
+        },
+        {
+          "name": "minimum-fraction-digits",
+          "description": "At least this many fraction digits.",
+          "values": []
+        },
+        {
+          "name": "maximum-fraction-digits",
+          "description": "At most this many fraction digits.",
+          "values": []
+        }
+      ],
+      "references": []
+    },
+    {
       "name": "ui-grid",
       "description": "Lays out its children in responsive columns with a token gap. Columns are at least\n`--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own\nwidth shrinks, without media queries. `columns` sets the most columns there may be. It is a\nCSS grid container with no semantics of its own.\n\nA child spans several columns with `grid-column: span 2` in its own style.\n---\n\n\n### **Slots:**\n - _default_ - The children to lay out. Each one is a grid item.\n\n### **CSS Properties:**\n - **--ui-grid-min-column-width** - Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here). _(default: undefined)_\n- **--ui-grid-gap** - Space between rows and columns. Overrides `gap`. _(default: undefined)_",
       "attributes": [
@@ -1794,6 +2099,49 @@
           "name": "disabled",
           "description": "The radio cannot be checked; arrow keys skip it. A disabled group disables every radio.",
           "values": []
+        }
+      ],
+      "references": []
+    },
+    {
+      "name": "ui-relative-time",
+      "description": "How long ago or how far ahead a date is, in the reader's language (\"3 minutes ago\",\n\"tomorrow\", \"in 2 weeks\"), with `Intl.RelativeTimeFormat` (no locale data shipped). While\nconnected it updates itself on a timer as time passes, as often as the text can change; the\ntimer stops when it is disconnected.\n---\n",
+      "attributes": [
+        {
+          "name": "date",
+          "description": "The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date\n(`2026-12-15`) counts whole days from today (\"yesterday\", \"in 3 days\").",
+          "values": [
+            {
+              "name": "{ toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "description": "Length of the text: `long` (\"3 minutes ago\"), `short` (\"3 min. ago\") or `narrow`.",
+          "values": [
+            {
+              "name": "long"
+            },
+            {
+              "name": "short"
+            },
+            {
+              "name": "narrow"
+            }
+          ]
+        },
+        {
+          "name": "numeric",
+          "description": "`auto` uses words where the language has them (\"yesterday\", \"now\"); `always` uses numbers (\"1 day ago\").",
+          "values": [
+            {
+              "name": "auto"
+            },
+            {
+              "name": "always"
+            }
+          ]
         }
       ],
       "references": []

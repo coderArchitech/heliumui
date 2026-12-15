@@ -25,6 +25,8 @@ import { UiDrawerComponent } from './drawer';
 import { UiEmptyStateComponent } from './empty-state';
 import { UiFieldComponent } from './field';
 import { UiFileUploadComponent } from './file-upload';
+import { UiFormatDateComponent } from './format-date';
+import { UiFormatNumberComponent } from './format-number';
 import { UiGridComponent } from './grid';
 import { UiIconComponent } from './icon';
 import { UiIconButtonComponent } from './icon-button';
@@ -43,6 +45,7 @@ import { UiPopoverComponent } from './popover';
 import { UiProgressComponent } from './progress';
 import { UiRadioComponent } from './radio';
 import { UiRadioGroupComponent } from './radio-group';
+import { UiRelativeTimeComponent } from './relative-time';
 import { UiSegmentComponent } from './segment';
 import { UiSegmentedControlComponent } from './segmented-control';
 import { UiSelectComponent } from './select';
@@ -106,6 +109,8 @@ export { UiDrawerComponent } from './drawer';
 export { UiEmptyStateComponent } from './empty-state';
 export { UiFieldComponent } from './field';
 export { UiFileUploadComponent } from './file-upload';
+export { UiFormatDateComponent } from './format-date';
+export { UiFormatNumberComponent } from './format-number';
 export { UiGridComponent } from './grid';
 export { UiIconComponent } from './icon';
 export { UiIconButtonComponent } from './icon-button';
@@ -124,6 +129,7 @@ export { UiPopoverComponent } from './popover';
 export { UiProgressComponent } from './progress';
 export { UiRadioComponent } from './radio';
 export { UiRadioGroupComponent } from './radio-group';
+export { UiRelativeTimeComponent } from './relative-time';
 export { UiSegmentComponent } from './segment';
 export { UiSegmentedControlComponent } from './segmented-control';
 export { UiSelectComponent } from './select';
@@ -189,6 +195,8 @@ export const UI_COMPONENTS = [
   UiEmptyStateComponent,
   UiFieldComponent,
   UiFileUploadComponent,
+  UiFormatDateComponent,
+  UiFormatNumberComponent,
   UiGridComponent,
   UiIconComponent,
   UiIconButtonComponent,
@@ -207,6 +215,7 @@ export const UI_COMPONENTS = [
   UiProgressComponent,
   UiRadioComponent,
   UiRadioGroupComponent,
+  UiRelativeTimeComponent,
   UiSegmentComponent,
   UiSegmentedControlComponent,
   UiSelectComponent,

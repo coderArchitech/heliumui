@@ -27,6 +27,8 @@ import type { UiDrawer } from '../dist/drawer/drawer.js';
 import type { UiEmptyState } from '../dist/empty-state/empty-state.js';
 import type { UiField } from '../dist/field/field.js';
 import type { UiFileUpload } from '../dist/file-upload/file-upload.js';
+import type { UiFormatDate } from '../dist/format-date/format-date.js';
+import type { UiFormatNumber } from '../dist/format-number/format-number.js';
 import type { UiGrid } from '../dist/grid/grid.js';
 import type { UiIcon } from '../dist/icon/icon.js';
 import type { UiIconButton } from '../dist/icon-button/icon-button.js';
@@ -45,6 +47,7 @@ import type { UiPopover } from '../dist/popover/popover.js';
 import type { UiProgress } from '../dist/progress/progress.js';
 import type { UiRadio } from '../dist/radio-group/radio.js';
 import type { UiRadioGroup } from '../dist/radio-group/radio-group.js';
+import type { UiRelativeTime } from '../dist/relative-time/relative-time.js';
 import type { UiSegment } from '../dist/segmented-control/segment.js';
 import type { UiSegmentedControl } from '../dist/segmented-control/segmented-control.js';
 import type { UiSelect } from '../dist/select/select.js';
@@ -508,6 +511,62 @@ declare module 'svelte/elements' {
       /** Fires with `input`. */
       onchange?: (event: Event & { currentTarget: UiFileUpload }) => void;
     };
+    'ui-format-date': HTMLAttributes<UiFormatDate> & {
+      /** The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain
+      date (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not
+      apply to it). */
+      date?: UiFormatDate['date'] | null;
+      /** `full`, `long`, `medium` or `short` date. Cannot be combined with the single fields. */
+      'date-style'?: UiFormatDate['dateStyle'] | null;
+      /** `full`, `long`, `medium` or `short` time. Cannot be combined with the single fields. */
+      'time-style'?: UiFormatDate['timeStyle'] | null;
+      /** `long`, `short` or `narrow` weekday. */
+      weekday?: UiFormatDate['weekday'] | null;
+      /** `numeric` or `2-digit` year. */
+      year?: UiFormatDate['year'] | null;
+      /** `numeric`, `2-digit`, `long`, `short` or `narrow` month. */
+      month?: UiFormatDate['month'] | null;
+      /** `numeric` or `2-digit` day. */
+      day?: UiFormatDate['day'] | null;
+      /** `numeric` or `2-digit` hour. */
+      hour?: UiFormatDate['hour'] | null;
+      /** `numeric` or `2-digit` minute. */
+      minute?: UiFormatDate['minute'] | null;
+      /** `numeric` or `2-digit` second. */
+      second?: UiFormatDate['second'] | null;
+      /** Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`. */
+      'time-zone-name'?: UiFormatDate['timeZoneName'] | null;
+      /** IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's. */
+      'time-zone'?: UiFormatDate['timeZone'] | null;
+      /** `12` or `24` hour clock. Default: the language's. */
+      'hour-format'?: UiFormatDate['hourFormat'] | null;
+    };
+    'ui-format-number': HTMLAttributes<UiFormatNumber> & {
+      /** The number. Nothing is shown when it is missing or not a number. */
+      value?: UiFormatNumber['value'] | null;
+      /** `decimal` (default), `currency` (needs `currency`), `percent` (0.25 → 25%) or `unit` (needs `unit`). */
+      type?: UiFormatNumber['type'] | null;
+      /** ISO 4217 currency code for `type="currency"`, for example `EUR`. */
+      currency?: UiFormatNumber['currency'] | null;
+      /** How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`. */
+      'currency-display'?: UiFormatNumber['currencyDisplay'] | null;
+      /** Unit for `type="unit"`, for example `kilobyte` or `kilometer-per-hour`. */
+      unit?: UiFormatNumber['unit'] | null;
+      /** How the unit is shown: `short` (default), `narrow` or `long`. */
+      'unit-display'?: UiFormatNumber['unitDisplay'] | null;
+      /** `standard` (default), `scientific`, `engineering` or `compact` (1.2K). */
+      notation?: UiFormatNumber['notation'] | null;
+      /** When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`. */
+      'sign-display'?: UiFormatNumber['signDisplay'] | null;
+      /** Turns off grouping separators (1234567 rather than 1,234,567). */
+      'no-grouping'?: UiFormatNumber['noGrouping'] | null;
+      /** Pads the integer part with zeros to at least this many digits. */
+      'minimum-integer-digits'?: UiFormatNumber['minimumIntegerDigits'] | null;
+      /** At least this many fraction digits. */
+      'minimum-fraction-digits'?: UiFormatNumber['minimumFractionDigits'] | null;
+      /** At most this many fraction digits. */
+      'maximum-fraction-digits'?: UiFormatNumber['maximumFractionDigits'] | null;
+    };
     'ui-grid': HTMLAttributes<UiGrid> & {
       /** Most columns, a whole number from 1 to 12. Fewer show when they would be narrower than
       `--ui-grid-min-column-width`. Unset: as many as fit. */
@@ -783,6 +842,15 @@ declare module 'svelte/elements' {
       oninput?: (event: Event & { currentTarget: UiRadioGroup }) => void;
       /** Fires when the user checks a radio. Not fired when `value` is set from code. */
       onchange?: (event: Event & { currentTarget: UiRadioGroup }) => void;
+    };
+    'ui-relative-time': HTMLAttributes<UiRelativeTime> & {
+      /** The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date
+      (`2026-12-15`) counts whole days from today ("yesterday", "in 3 days"). */
+      date?: UiRelativeTime['date'] | null;
+      /** Length of the text: `long` ("3 minutes ago"), `short` ("3 min. ago") or `narrow`. */
+      format?: UiRelativeTime['format'] | null;
+      /** `auto` uses words where the language has them ("yesterday", "now"); `always` uses numbers ("1 day ago"). */
+      numeric?: UiRelativeTime['numeric'] | null;
     };
     'ui-segment': HTMLAttributes<UiSegment> & {
       /** Visible label and accessible name. Every radio needs one, from this attribute or the `label` slot. */

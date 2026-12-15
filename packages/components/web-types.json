@@ -1724,7 +1724,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@430: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@430: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -3100,6 +3100,353 @@
           }
         },
         {
+          "name": "ui-format-date",
+          "description": "A date and time in the reader's language, formatted with `Intl.DateTimeFormat` (no locale\ndata shipped). The language is the nearest `lang` attribute; options are attributes. With\nno option set it shows the date in the `medium` style (\"15 Dec 2026\").\n\n---\n",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "date",
+              "description": "The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain\ndate (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not\napply to it).",
+              "value": {
+                "type": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }",
+                "default": "''"
+              }
+            },
+            {
+              "name": "date-style",
+              "description": "`full`, `long`, `medium` or `short` date. Cannot be combined with the single fields.",
+              "value": {
+                "type": "'full' | 'long' | 'medium' | 'short' | undefined"
+              }
+            },
+            {
+              "name": "time-style",
+              "description": "`full`, `long`, `medium` or `short` time. Cannot be combined with the single fields.",
+              "value": {
+                "type": "'full' | 'long' | 'medium' | 'short' | undefined"
+              }
+            },
+            {
+              "name": "weekday",
+              "description": "`long`, `short` or `narrow` weekday.",
+              "value": {
+                "type": "'long' | 'short' | 'narrow' | undefined"
+              }
+            },
+            {
+              "name": "year",
+              "description": "`numeric` or `2-digit` year.",
+              "value": {
+                "type": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "name": "month",
+              "description": "`numeric`, `2-digit`, `long`, `short` or `narrow` month.",
+              "value": {
+                "type": "'long' | 'short' | 'narrow' | 'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "name": "day",
+              "description": "`numeric` or `2-digit` day.",
+              "value": {
+                "type": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "name": "hour",
+              "description": "`numeric` or `2-digit` hour.",
+              "value": {
+                "type": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "name": "minute",
+              "description": "`numeric` or `2-digit` minute.",
+              "value": {
+                "type": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "name": "second",
+              "description": "`numeric` or `2-digit` second.",
+              "value": {
+                "type": "'numeric' | '2-digit' | undefined"
+              }
+            },
+            {
+              "name": "time-zone-name",
+              "description": "Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`.",
+              "value": {
+                "type": "'long' | 'short' | 'shortOffset' | 'longOffset' | 'shortGeneric' | 'longGeneric' | undefined"
+              }
+            },
+            {
+              "name": "time-zone",
+              "description": "IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "hour-format",
+              "description": "`12` or `24` hour clock. Default: the language's.",
+              "value": {
+                "type": "'12' | '24' | undefined"
+              }
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "date",
+                "description": "The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain\ndate (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not\napply to it).",
+                "type": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+              },
+              {
+                "name": "dateStyle",
+                "description": "`full`, `long`, `medium` or `short` date. Cannot be combined with the single fields.",
+                "type": "'full' | 'long' | 'medium' | 'short' | undefined"
+              },
+              {
+                "name": "timeStyle",
+                "description": "`full`, `long`, `medium` or `short` time. Cannot be combined with the single fields.",
+                "type": "'full' | 'long' | 'medium' | 'short' | undefined"
+              },
+              {
+                "name": "weekday",
+                "description": "`long`, `short` or `narrow` weekday.",
+                "type": "'long' | 'short' | 'narrow' | undefined"
+              },
+              {
+                "name": "year",
+                "description": "`numeric` or `2-digit` year.",
+                "type": "'numeric' | '2-digit' | undefined"
+              },
+              {
+                "name": "month",
+                "description": "`numeric`, `2-digit`, `long`, `short` or `narrow` month.",
+                "type": "'long' | 'short' | 'narrow' | 'numeric' | '2-digit' | undefined"
+              },
+              {
+                "name": "day",
+                "description": "`numeric` or `2-digit` day.",
+                "type": "'numeric' | '2-digit' | undefined"
+              },
+              {
+                "name": "hour",
+                "description": "`numeric` or `2-digit` hour.",
+                "type": "'numeric' | '2-digit' | undefined"
+              },
+              {
+                "name": "minute",
+                "description": "`numeric` or `2-digit` minute.",
+                "type": "'numeric' | '2-digit' | undefined"
+              },
+              {
+                "name": "second",
+                "description": "`numeric` or `2-digit` second.",
+                "type": "'numeric' | '2-digit' | undefined"
+              },
+              {
+                "name": "timeZoneName",
+                "description": "Time zone name: `short`, `long`, `shortOffset`, `longOffset`, `shortGeneric` or `longGeneric`.",
+                "type": "'long' | 'short' | 'shortOffset' | 'longOffset' | 'shortGeneric' | 'longGeneric' | undefined"
+              },
+              {
+                "name": "timeZone",
+                "description": "IANA time zone to show the time in, for example `Europe/Berlin`. Default: the reader's.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "hourFormat",
+                "description": "`12` or `24` hour clock. Default: the language's.",
+                "type": "'12' | '24' | undefined"
+              },
+              {
+                "name": "formatOptions",
+                "description": "The `Intl.DateTimeFormat` options from the attributes; `dateStyle: 'medium'` when none is set.",
+                "type": "Intl.DateTimeFormatOptions"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiFormatDate",
+            "module": "@heliumui/ui/format-date"
+          }
+        },
+        {
+          "name": "ui-format-number",
+          "description": "A number in the reader's language, formatted with `Intl.NumberFormat` (no locale data\nshipped): grouping, decimals, currencies, percentages, units and compact notation. The\nlanguage is the nearest `lang` attribute; options are attributes.\n\n---\n",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "The number. Nothing is shown when it is missing or not a number.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "type",
+              "description": "`decimal` (default), `currency` (needs `currency`), `percent` (0.25 → 25%) or `unit` (needs `unit`).",
+              "value": {
+                "type": "'decimal' | 'currency' | 'percent' | 'unit'",
+                "default": "'decimal'"
+              }
+            },
+            {
+              "name": "currency",
+              "description": "ISO 4217 currency code for `type=\"currency\"`, for example `EUR`.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "currency-display",
+              "description": "How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "unit",
+              "description": "Unit for `type=\"unit\"`, for example `kilobyte` or `kilometer-per-hour`.",
+              "value": {
+                "type": "string | undefined"
+              }
+            },
+            {
+              "name": "unit-display",
+              "description": "How the unit is shown: `short` (default), `narrow` or `long`.",
+              "value": {
+                "type": "'long' | 'short' | 'narrow' | undefined"
+              }
+            },
+            {
+              "name": "notation",
+              "description": "`standard` (default), `scientific`, `engineering` or `compact` (1.2K).",
+              "value": {
+                "type": "'compact' | 'standard' | 'scientific' | 'engineering' | undefined"
+              }
+            },
+            {
+              "name": "sign-display",
+              "description": "When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`.",
+              "value": {
+                "type": "'auto' | 'never' | 'always' | 'exceptZero' | undefined"
+              }
+            },
+            {
+              "name": "no-grouping",
+              "description": "Turns off grouping separators (1234567 rather than 1,234,567).",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "minimum-integer-digits",
+              "description": "Pads the integer part with zeros to at least this many digits.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "minimum-fraction-digits",
+              "description": "At least this many fraction digits.",
+              "value": {
+                "type": "number | undefined"
+              }
+            },
+            {
+              "name": "maximum-fraction-digits",
+              "description": "At most this many fraction digits.",
+              "value": {
+                "type": "number | undefined"
+              }
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "The number. Nothing is shown when it is missing or not a number.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "type",
+                "description": "`decimal` (default), `currency` (needs `currency`), `percent` (0.25 → 25%) or `unit` (needs `unit`).",
+                "type": "'decimal' | 'currency' | 'percent' | 'unit'"
+              },
+              {
+                "name": "currency",
+                "description": "ISO 4217 currency code for `type=\"currency\"`, for example `EUR`.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "currencyDisplay",
+                "description": "How the currency is shown: `symbol` (default), `narrowSymbol`, `code` or `name`.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "unit",
+                "description": "Unit for `type=\"unit\"`, for example `kilobyte` or `kilometer-per-hour`.",
+                "type": "string | undefined"
+              },
+              {
+                "name": "unitDisplay",
+                "description": "How the unit is shown: `short` (default), `narrow` or `long`.",
+                "type": "'long' | 'short' | 'narrow' | undefined"
+              },
+              {
+                "name": "notation",
+                "description": "`standard` (default), `scientific`, `engineering` or `compact` (1.2K).",
+                "type": "'compact' | 'standard' | 'scientific' | 'engineering' | undefined"
+              },
+              {
+                "name": "signDisplay",
+                "description": "When to show the sign: `auto` (default), `always`, `exceptZero`, `negative` or `never`.",
+                "type": "'auto' | 'never' | 'always' | 'exceptZero' | undefined"
+              },
+              {
+                "name": "noGrouping",
+                "description": "Turns off grouping separators (1234567 rather than 1,234,567).",
+                "type": "boolean"
+              },
+              {
+                "name": "minimumIntegerDigits",
+                "description": "Pads the integer part with zeros to at least this many digits.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "minimumFractionDigits",
+                "description": "At least this many fraction digits.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "maximumFractionDigits",
+                "description": "At most this many fraction digits.",
+                "type": "number | undefined"
+              },
+              {
+                "name": "formatOptions",
+                "description": "The `Intl.NumberFormat` options from the attributes.",
+                "type": "Intl.NumberFormatOptions"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiFormatNumber",
+            "module": "@heliumui/ui/format-number"
+          }
+        },
+        {
           "name": "ui-grid",
           "description": "Lays out its children in responsive columns with a token gap. Columns are at least\n`--ui-grid-min-column-width` wide (16rem by default), so the grid drops columns as its own\nwidth shrinks, without media queries. `columns` sets the most columns there may be. It is a\nCSS grid container with no semantics of its own.\n\nA child spans several columns with `grid-column: span 2` in its own style.\n\n---\n\n\n### **Slots:**\n - _default_ - The children to lay out. Each one is a grid item.\n\n### **CSS Properties:**\n - **--ui-grid-min-column-width** - Narrowest a column may get before the grid drops one. Defaults to `16rem`; `0px` keeps `columns` columns at any width (a unitless `0` is invalid here). _(default: undefined)_\n- **--ui-grid-gap** - Space between rows and columns. Overrides `gap`. _(default: undefined)_",
           "doc-url": "",
@@ -4399,7 +4746,7 @@
               {
                 "name": "formatOptions",
                 "description": "`Intl.NumberFormat` options for the shown number, for example\n`{ style: 'currency', currency: 'EUR' }` or `{ useGrouping: false }`. The value keeps its\nprecision: fraction digits are never cut. `style: 'percent'` is not supported.",
-                "type": "{ localeMatcher?: string, style?: string, currency?: string, currencySign?: string, useGrouping?: false | true, minimumIntegerDigits?: number, minimumFractionDigits?: number, maximumFractionDigits?: number, minimumSignificantDigits?: number, maximumSignificantDigits?: number, compactDisplay?: 'short' | 'long', notation?: 'compact' | 'standard' | 'scientific' | 'engineering', signDisplay?: 'auto' | 'never' | 'always' | 'exceptZero', unit?: string, unitDisplay?: 'short' | 'long' | 'narrow', currencyDisplay?: string } | undefined"
+                "type": "{ localeMatcher?: string, style?: string, currency?: string, currencySign?: string, useGrouping?: false | true, minimumIntegerDigits?: number, minimumFractionDigits?: number, maximumFractionDigits?: number, minimumSignificantDigits?: number, maximumSignificantDigits?: number, compactDisplay?: 'long' | 'short', notation?: 'compact' | 'standard' | 'scientific' | 'engineering', signDisplay?: 'auto' | 'never' | 'always' | 'exceptZero', unit?: string, unitDisplay?: 'long' | 'short' | 'narrow', currencyDisplay?: string } | undefined"
               },
               {
                 "name": "valueAsNumber",
@@ -4983,6 +5330,62 @@
           "source": {
             "symbol": "UiRadio",
             "module": "@heliumui/ui/radio-group"
+          }
+        },
+        {
+          "name": "ui-relative-time",
+          "description": "How long ago or how far ahead a date is, in the reader's language (\"3 minutes ago\",\n\"tomorrow\", \"in 2 weeks\"), with `Intl.RelativeTimeFormat` (no locale data shipped). While\nconnected it updates itself on a timer as time passes, as often as the text can change; the\ntimer stops when it is disconnected.\n\n---\n",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "date",
+              "description": "The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date\n(`2026-12-15`) counts whole days from today (\"yesterday\", \"in 3 days\").",
+              "value": {
+                "type": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }",
+                "default": "''"
+              }
+            },
+            {
+              "name": "format",
+              "description": "Length of the text: `long` (\"3 minutes ago\"), `short` (\"3 min. ago\") or `narrow`.",
+              "value": {
+                "type": "'long' | 'short' | 'narrow'",
+                "default": "'long'"
+              }
+            },
+            {
+              "name": "numeric",
+              "description": "`auto` uses words where the language has them (\"yesterday\", \"now\"); `always` uses numbers (\"1 day ago\").",
+              "value": {
+                "type": "'auto' | 'always'",
+                "default": "'auto'"
+              }
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "date",
+                "description": "The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date\n(`2026-12-15`) counts whole days from today (\"yesterday\", \"in 3 days\").",
+                "type": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@433: {  } }"
+              },
+              {
+                "name": "format",
+                "description": "Length of the text: `long` (\"3 minutes ago\"), `short` (\"3 min. ago\") or `narrow`.",
+                "type": "'long' | 'short' | 'narrow'"
+              },
+              {
+                "name": "numeric",
+                "description": "`auto` uses words where the language has them (\"yesterday\", \"now\"); `always` uses numbers (\"1 day ago\").",
+                "type": "'auto' | 'always'"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiRelativeTime",
+            "module": "@heliumui/ui/relative-time"
           }
         },
         {
