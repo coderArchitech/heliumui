@@ -47,10 +47,13 @@ Code samples follow the adapter shapes in TDD §15: React components from `@heli
 `pnpm --filter docs lint` runs `node scripts/check-mdx.ts` after ESLint, so it runs in CI `verify` (`turbo run lint --affected`; the docs app depends on `@heliumui/ui`, so a component change makes it affected). It reads `@heliumui/ui/custom-elements.json` and fails when:
 
 - a component directory has no `docs/<dir>.mdx`, or a page with `<Meta of={…}>` matches no component;
-- a page lacks `<Meta of>`, `<StatusBadge>` or `<SizeBadge>`;
+- a page lacks `<Meta of>`, `<StatusBadge>`, `<SizeBadge>` or `<SsrBadge>`, or a badge or `<FrameworkTabs>` names an element that is not the page's;
+- an element of the page has no `<ApiTables tag>` of its own, or lacks `@status`, `@size` or `@ssr` in its JSDoc (its badge would read "unknown");
 - a `##` section from the template is missing or out of order: Overview, Playground, Variants, Framework usage, API, Accessibility, Do and don't, Related components, Changelog;
-- Playground has no `<Canvas>`, Framework usage no `<FrameworkTabs>`, API no `<ApiTables>`, or Accessibility no `<KeyboardTable>` when the component exports a keyboard map;
-- a page for a `beta` or `stable` component still contains `TODO` (generated pages may keep them while the component is `experimental`).
+- Playground or Variants has no `<Canvas>`, Framework usage no `<FrameworkTabs>` (HTML, React, Angular and Vue code), API no `<ApiTables>`;
+- Accessibility publishes no key map (NFR-A11Y-1): `<KeyboardTable>` when the component exports a keyboard map, otherwise `<KeyboardTable>` or a `- **Keyboard:**` point saying how native controls (or nothing) take keys;
+- (R-11) Overview or Changelog is empty, Accessibility has fewer than two points besides the key map (roles and ARIA, the consumer's responsibilities, NFR-A11Y-10), Do and don't lacks a **Do** or a **Don't**, or Related components names no `ui-*` element or link;
+- a page for a `beta` or `stable` component still contains `TODO`. A page with a TODO is a draft: generated pages may keep them while the component is `experimental`, and the R-11 content checks in the previous point wait until the TODOs are gone. The structural checks always apply.
 
 ## Toolbar globals
 
@@ -87,7 +90,8 @@ The variable is read in the root `vitest.config.ts`; CI leaves it unset and uses
 | --- | --- | --- |
 | PR previews | Vercel Git integration | Every PR builds `pnpm turbo run build-storybook --filter=docs` and serves `apps/docs/storybook-static`. `ignoreCommand` runs `turbo-ignore --task=build-storybook`, which skips the build when nothing `docs` depends on changed |
 | Production | [`.github/workflows/docs-deploy.yml`](../../.github/workflows/docs-deploy.yml) | A reusable workflow (`workflow_call` only) that the release workflow calls after a publish: `vercel pull --environment=production`, `vercel build --prod`, `vercel deploy --prebuilt --prod`. Nothing else deploys production |
-| Automatic deploys from `main` | Off | `git.deploymentEnabled.main: false` in `apps/docs/vercel.json` |
+| Automatic deploys from `main` and `release/v*` | Off | `git.deploymentEnabled` in `apps/docs/vercel.json` (`main: false`, `release/v*: false`) |
+| Versioned docs (previous major) | `docs-deploy.yml` with `environment: docs-vN` | The release workflow deploys `release/vN` to that major's own Vercel project after it publishes ([below](#versioned-docs)) |
 
 `apps/docs/vercel.json` also sets immutable caching for `/assets/*` (hashed file names) and `X-Content-Type-Options` and `Referrer-Policy` on every response.
 
@@ -100,8 +104,26 @@ These need a Vercel team admin and a GitHub repository admin. Until they are don
 3. **Remote cache.** The same team serves Turborepo's remote cache ([tooling.md](tooling.md#turborepo-remote-cache-vercel)); Vercel builds use it automatically.
 4. **GitHub environment `production-docs`.** Create it under Settings → Environments, add required reviewers (the release approvers), restrict it to the `main` branch, and add the secrets `VERCEL_TOKEN` (a token scoped to the team), `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (from `vercel link` → `.vercel/project.json`, or the project settings).
 5. **Release workflow.** R-01's `release.yml` calls `docs-deploy.yml` after a successful publish (snippet at the top of the workflow file). Until then, production is never deployed.
-6. **Versioned docs** (FR-DOCS-5): when `release/v1` exists, add a second project `docs-v1` with the same root directory and `release/v1` as its production branch.
+6. **Versioned docs** (FR-DOCS-5): when `release/v1` is created, follow [Versioned docs](#versioned-docs).
 7. Check the first preview: open a PR that touches `apps/docs`, confirm the preview URL loads and a PR that touches only `wiki/` is skipped by `turbo-ignore`.
+
+### Versioned docs
+
+FR-DOCS-5 and TDD §22: `latest` is the `heliumui-docs` project, built from `main`; each previous major keeps its docs in a project of its own, built from its `release/vN` branch and served on its own subdomain. The configuration is in the repository (R-11); the projects, domains and environments are created by people when a release branch is cut.
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| No Git production deploys | `apps/docs/vercel.json` | `git.deploymentEnabled` turns off Vercel's own deploys from `main` and from every `release/v*` branch, so a major's docs, too, change only when that major publishes |
+| Deploy step | `.github/workflows/docs-deploy.yml` | Takes `environment` (default `production-docs`). The job runs in that GitHub environment, whose `VERCEL_PROJECT_ID` secret names the Vercel project, and deploys to it |
+| Which project per branch | `.github/workflows/release.yml`, `docs` job | A map from branch to environment: `main` → `production-docs`, `release/v1` → `docs-v1`. A branch that is not in the map publishes no docs (`next` never does) |
+
+When `release/v1` is cut (people, once per major):
+
+1. **Vercel project `heliumui-docs-v1`**: import the same repository with Root Directory `apps/docs`, "Include source files outside of the Root Directory" on, Node.js 24.x, and `release/v1` as its production branch. `apps/docs/vercel.json` on that branch applies unchanged.
+2. **Domain**: give it `v1.<docs domain>` (for example `v1.ui.acme.com`); `latest` keeps the bare docs domain. Turn on Deployment Protection here too if the main project has it (FR-DOCS-6).
+3. **GitHub environment `docs-v1`**: required reviewers as for `production-docs`, deployment branches limited to `release/v1`, and the secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (the new project's id).
+4. **Release workflow**: the `docs-v1` entry is already in the map; for later majors add `"refs/heads/release/vN":"docs-vN"` to both copies of the map in the `docs` job.
+5. **Link the versions**: add the `v1` docs URL to the introduction page on `main` once it is live.
 
 ## Differences from TDD §21 and §22
 

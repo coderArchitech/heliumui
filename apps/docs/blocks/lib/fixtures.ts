@@ -14,6 +14,7 @@ export const manifest: ManifestLike = {
           customElement: true,
           status: 'stable',
           size: 'medium',
+          ssr: 'full',
           model: { property: 'value', event: 'input' },
           keyboardMap: {
             name: 'inputKeyboard',
@@ -78,6 +79,8 @@ export const manifest: ManifestLike = {
           tagName: 'ui-tabs',
           customElement: true,
           status: 'experimental',
+          size: 'medium',
+          ssr: 'full',
         } as never,
         {
           kind: 'class',
@@ -85,6 +88,8 @@ export const manifest: ManifestLike = {
           tagName: 'ui-tab',
           customElement: true,
           status: 'experimental',
+          size: 'medium',
+          ssr: 'full',
         } as never,
         { kind: 'function', name: 'helper' },
       ],

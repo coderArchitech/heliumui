@@ -1744,7 +1744,8 @@ export const Loading = {
 
 - Git integration builds a **preview** for every PR (`turbo-ignore` skips unaffected PRs).
 - **Production** is deployed only by the release workflow with the Vercel CLI (`vercel deploy --prebuilt --prod`), so docs never get ahead of npm. Automatic production deploys from `main` are turned off in `vercel.json`.
-- A separate Vercel project per previous major (`docs-v1` on `release/v1`) serves versioned docs \[FR-DOCS-5\].
+- A separate Vercel project per previous major (`docs-v1` on `release/v1`) serves versioned docs \[FR-DOCS-5\]. As built (R-11): the release workflow's `docs` job maps the branch to a GitHub environment (`main` → `production-docs`, `release/v1` → `docs-v1`) whose `VERCEL_PROJECT_ID` picks the project, `docs-deploy.yml` takes that environment as an input, and `vercel.json` also turns off Git deploys from `release/v*`. Setup steps: [docs-site.md](../docs/contributing/docs-site.md#versioned-docs).
+- A CI script fails when a component has no page or its page is incomplete (`apps/docs/scripts/check-mdx.ts`, part of `pnpm lint`). As built (R-11) it also checks that the badges, framework tabs and API tables cover the page's own elements (API tables for every element), that each element has `@status`, `@size` and `@ssr`, that "Accessibility" publishes a key map (`<KeyboardTable>`, required when the component exports a map, or a `**Keyboard:**` point) and at least two more points, that "Variants" shows a story, that "Do and don't" has both, that "Related components" names one. A page with a TODO is a draft, allowed only for an `experimental` component (the scaffold writes TODOs); the content checks wait until its TODOs are gone.
 
 ```json
 {

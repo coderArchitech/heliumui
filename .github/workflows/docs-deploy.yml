@@ -1,7 +1,14 @@
 # Production deploy of the docs site (TDD §22, task P0-42). Reusable only: the release workflow
 # (R-01) calls it after a publish, so docs never get ahead of npm. There is no push or manual
-# trigger, and Vercel's automatic production deploys from `main` are off (apps/docs/vercel.json).
-# Pull-request previews come from Vercel's Git integration, not from GitHub Actions.
+# trigger, and Vercel's automatic production deploys from `main` and `release/v*` are off
+# (apps/docs/vercel.json). Pull-request previews come from Vercel's Git integration, not from
+# GitHub Actions.
+#
+# Versioned docs (FR-DOCS-5, R-11): `environment` picks the GitHub environment, and with it the
+# Vercel project. `production-docs` (the default) holds the `latest` project, deployed from
+# `main`; `docs-vN` holds the project of a previous major, deployed from `release/vN`. Each
+# environment has its own VERCEL_PROJECT_ID (environment secrets win over the ones the caller
+# passes). docs/contributing/docs-site.md#versioned-docs
 #
 # Caller (release.yml):
 #   docs:
@@ -13,6 +20,11 @@ name: Docs deploy
 
 on:
   workflow_call:
+    inputs:
+      environment:
+        description: GitHub environment of the Vercel project to deploy (production-docs or docs-vN)
+        type: string
+        default: production-docs
     secrets:
       VERCEL_TOKEN:
         required: true
@@ -25,7 +37,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: docs-deploy-production
+  group: docs-deploy-${{ inputs.environment }}
   cancel-in-progress: false
 
 jobs:
@@ -34,7 +46,7 @@ jobs:
     timeout-minutes: 20
     # Holds the Vercel secrets and requires a release approval (docs/contributing/docs-site.md).
     environment:
-      name: production-docs
+      name: ${{ inputs.environment }}
       url: ${{ steps.deploy.outputs.url }}
     env:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
