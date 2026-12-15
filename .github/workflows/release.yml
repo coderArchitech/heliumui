@@ -1,0 +1,120 @@
+# Release (TDD §23, §24; task R-01). Runs on every push to a release branch:
+#
+# 1. `version` (no secrets, no approval): changesets/action opens or updates the
+#    "chore: version packages" PR while changesets are pending. When none are pending it asks the
+#    registry whether the versions on disk are published yet (`tools/release status`).
+# 2. `publish` (only when a version is unpublished; `npm-release` environment, so a maintainer
+#    approves): build, then changesets/action runs `pnpm release` (tools/release: SRI, pack +
+#    check, SBOMs, npm publish with trusted publishing and provenance, skipping versions already
+#    on the registry). The action creates the Git tags and GitHub releases; the SBOMs are attached
+#    to them.
+# 3. `docs`: production docs deploy (docs-deploy.yml) after a publish from `main`.
+#
+# Branches: `main` publishes to `latest`; `next` (Changesets pre mode) to `next`; `release/vN` to
+# `vN-lts`. tools/release works the dist-tag out from the version and branch.
+#
+# Secrets and settings maintainers create: docs/contributing/releasing.md ("Release workflow").
+# No npm token: npm trusted publishing (OIDC) for release.yml + environment npm-release.
+# No Turborepo remote cache here: release builds never read artifacts other runs wrote.
+name: Release
+
+on:
+  push:
+    branches: [main, next, "release/v*"]
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+  # Trusted publishing needs npm 11.5.1+, `npm stage publish` 11.15.0+. Pinned; bump deliberately.
+  NPM_CLI: npm@11.21.3
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # the changeset-release/<branch> branch
+      pull-requests: write # the version PR
+    outputs:
+      has-changesets: ${{ steps.changesets.outputs.has-changesets }}
+      needed: ${{ steps.status.outputs.needed }}
+      version: ${{ steps.status.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - id: changesets
+        name: Version PR
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          version-script: pnpm changeset version
+          pr-title: "chore: version packages"
+          commit-message: "chore: version packages"
+          # A PR opened with GITHUB_TOKEN does not start CI. RELEASE_PR_TOKEN (optional, a GitHub
+          # App token or fine-grained PAT with contents + pull-requests write) makes CI run on it.
+          github-token: ${{ secrets.RELEASE_PR_TOKEN || github.token }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # @changesets/changelog-github reads PR links
+      - id: status
+        name: Is a version waiting to be published?
+        if: steps.changesets.outputs.has-changesets == 'false'
+        run: node tools/release/src/cli.ts status
+
+  publish:
+    needs: version
+    if: needs.version.outputs.has-changesets == 'false' && needs.version.outputs.needed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Required reviewers; the only environment npm's trusted publisher for release.yml accepts.
+    environment: npm-release
+    permissions:
+      contents: write # Git tags, GitHub releases, SBOM uploads
+      id-token: write # npm trusted publishing (OIDC) and provenance
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
+      published-packages: ${{ steps.changesets.outputs.published-packages }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Node from .nvmrc, no `registry-url`: setup-node would inject NODE_AUTH_TOKEN, which
+      # overrides the OIDC exchange (TDD §23).
+      - uses: ./.github/actions/setup
+      - run: npm install --global "$NPM_CLI"
+      - run: pnpm turbo run build codegen
+      - name: Generated files are committed
+        run: git diff --exit-code
+      - id: changesets
+        name: Publish
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          # vars.NPM_STAGE == 'true' stages instead (npm stage publish; approve on npmjs.com).
+          publish-script: pnpm release ${{ vars.NPM_STAGE == 'true' && '--stage' || '' }}
+          github-token: ${{ github.token }}
+      - name: Attach SBOMs to the GitHub releases
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED: ${{ steps.changesets.outputs.published-packages }}
+        run: |
+          echo "$PUBLISHED" | jq -r '.[] | "\(.name)@\(.version)"' | while read -r tag; do
+            file="sbom/$(echo "${tag%@*}" | sed -e 's#^@##' -e 's#/#-#g')-${tag##*@}.cdx.json"
+            gh release upload "$tag" "$file" --clobber --repo "$GITHUB_REPOSITORY"
+          done
+
+  docs:
+    needs: publish
+    if: needs.publish.outputs.published == 'true' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/docs-deploy.yml
+    secrets:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}

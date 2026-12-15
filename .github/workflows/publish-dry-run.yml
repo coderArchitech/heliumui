@@ -1,8 +1,9 @@
 # Spike S5 (TDD §24, task P0-09): trusted-publishing dry run. Manual only.
 #
-# 1. `pack`: builds, packs every public @heliumui/* package with `pnpm pack`, verifies the
-#    tarballs (scripts/pack-check.ts) and runs `npm publish <tarball> --dry-run` on each. This
-#    is the exact sequence tools/release.ts (R-01) runs for real. No secrets, no registry writes.
+# 1. `pack`: builds, then runs the release script in dry-run mode (`tools/release publish
+#    --dry-run`): SRI, `pnpm pack` + tarball checks, SBOMs, `npm publish <tarball> --dry-run` on
+#    each. This is the exact sequence release.yml (R-01) runs for real. No secrets, no registry
+#    writes.
 # 2. `canary` (only with `publish: true`): publishes a throwaway package,
 #    `<scope>/trusted-publishing-canary@0.0.0-spike.<run>`, with npm trusted publishing (OIDC,
 #    no NPM_TOKEN) and provenance, then checks the provenance attestation on the registry.
@@ -41,8 +42,8 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm build
-      - name: Pack and verify tarballs, npm publish --dry-run
-        run: node scripts/pack-check.ts --out pack --npm-dry-run --tag spike | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Release dry run (SRI, pack + check, SBOMs, npm publish --dry-run)
+        run: node tools/release/src/cli.ts publish --dry-run --tag spike --out pack --sbom-dir pack/sbom
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tarballs

@@ -1,0 +1,116 @@
+# Regenerate screenshot baselines (TDD §21, §23, ADR-010; task R-05). Add the `update-snapshots`
+# label to a pull request: the visual suite runs with `--update` in the Playwright image (the only
+# place baselines may come from), and the changed `__visual__/*.png` files are pushed to the PR
+# branch as one commit for review. The label is removed afterwards; add it again to re-run.
+#
+# Security: `pull_request` (never `pull_request_target`), same-repository PRs only (a fork's
+# branch cannot be pushed to). The PR's code runs only in `regenerate`, read-only and without
+# secrets. `commit` runs no PR code and never checks out PR files: it takes tools/ci from the base
+# commit, which accepts only PNG files at baseline paths from the artifact, creates the commit
+# through the Git Data API on top of the PR head's tree, and moves the branch only as a
+# fast-forward, with the job's GITHUB_TOKEN.
+#
+# A push made with GITHUB_TOKEN does not start CI: push another commit, or close and reopen the
+# PR, to run the checks on the new baselines.
+name: Visual baselines update
+
+on:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: visual-update-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  regenerate:
+    if: >-
+      github.event.label.name == 'update-snapshots'
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    container:
+      # Same image as ci.yml; bump together with the `playwright` devDependency.
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
+      options: --user 1001
+    env:
+      TURBO_TELEMETRY_DISABLED: 1
+    outputs:
+      changed: ${{ steps.collect.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm turbo run build --filter=@heliumui/ui...
+      - name: Regenerate baselines (all engines)
+        run: pnpm exec vitest run --project=visual --update
+      - id: collect
+        name: Collect changed baselines
+        run: |
+          mkdir -p "$RUNNER_TEMP/baselines"
+          git -c safe.directory="$PWD" status --porcelain --untracked-files=all -- '*/__visual__/*' \
+            | awk '{ print $NF }' > "$RUNNER_TEMP/changed.txt"
+          while read -r file; do
+            [ -f "$file" ] || continue
+            mkdir -p "$RUNNER_TEMP/baselines/$(dirname "$file")"
+            cp "$file" "$RUNNER_TEMP/baselines/$file"
+          done < "$RUNNER_TEMP/changed.txt"
+          count=$(find "$RUNNER_TEMP/baselines" -type f | wc -l)
+          echo "changed=$count" >> "$GITHUB_OUTPUT"
+          echo "$count baseline(s) changed" >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.collect.outputs.changed != '0'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-baselines
+          path: ${{ runner.temp }}/baselines/
+          retention-days: 3
+
+  commit:
+    needs: regenerate
+    if: needs.regenerate.outputs.changed != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the baseline commit to the PR branch
+    steps:
+      # Only the base commit is checked out (trusted tools/ci). No PR files or objects are fetched:
+      # the commit is created through the Git Data API on top of the PR head's tree.
+      - name: Check out tools/ci from the base commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          sparse-checkout: tools/ci
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: visual-baselines
+          path: ${{ runner.temp }}/baselines
+      - name: Check the baselines (PNG files at __visual__ paths only)
+        run: node tools/ci/src/cli.ts apply-visual --from "$RUNNER_TEMP/baselines" --to "$RUNNER_TEMP/checked"
+      - name: Commit on top of the PR head through the Git Data API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: node tools/ci/src/cli.ts push-visual --from "$RUNNER_TEMP/checked" --repo "$GITHUB_REPOSITORY" --parent "$HEAD_SHA" --branch "$HEAD_REF"
+
+  unlabel:
+    needs: [regenerate, commit]
+    if: always() && needs.regenerate.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write # remove the label
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh api --method DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/update-snapshots" > /dev/null || true

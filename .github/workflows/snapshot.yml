@@ -1,0 +1,135 @@
+# PR snapshots (TDD §23, §24; task R-03). Add the `publish-snapshot` label to a pull request
+# and every package is published as `0.0.0-pr-<n>-<sha7>` under the `pr-<n>` dist-tag, so the
+# change can be tried in a real app before merge:
+#
+#   npm install @heliumui/ui@pr-123
+#
+# New commits on a labelled PR publish again. Same-repository PRs only: a fork's PR gets no OIDC
+# token, and publishing a fork's code under @heliumui needs a maintainer to push the branch here.
+#
+# Security: `pull_request` (never `pull_request_target`). The PR's code runs only in `pack`,
+# which has read-only permissions and no secrets. `publish` runs no PR code: it checks out the
+# release tool from the base commit, downloads the tarballs, and `tools/release publish-packed`
+# checks names and versions (the version is worked out from the PR number and head SHA) before
+# `npm publish --ignore-scripts`. It runs in the `npm-snapshot` environment (required reviewers)
+# with npm trusted publishing (a second trusted publisher, for snapshot.yml) and provenance.
+name: Snapshot
+
+on:
+  pull_request:
+    types: [labeled, synchronize]
+
+concurrency:
+  group: snapshot-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+  NPM_CLI: npm@11.21.3 # trusted publishing needs 11.5.1+; pinned, bump deliberately
+
+jobs:
+  pack:
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'publish-snapshot')
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && (github.event.action != 'labeled' || github.event.label.name == 'publish-snapshot')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Set the snapshot version (before the build stamps it into UiElement.version)
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: node tools/release/src/cli.ts snapshot --pr "$PR" --sha "$SHA" --version-only
+      - run: pnpm turbo run build codegen --filter='./packages/*'
+      - name: SRI, pack and check
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: node tools/release/src/cli.ts snapshot --pr "$PR" --sha "$SHA" --out pack
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: snapshot-tarballs
+          path: |
+            pack/*.tgz
+            pack/snapshot.json
+          retention-days: 7
+
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm-snapshot
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) and provenance
+    outputs:
+      version: ${{ steps.publish.outputs.version }}
+      tag: ${{ steps.publish.outputs.tag }}
+    steps:
+      # The release tool from the base commit, not from the PR. It uses Node built-ins only.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          sparse-checkout: tools/release
+      # No `registry-url`: it would set NODE_AUTH_TOKEN and override the OIDC exchange.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm install --global "$NPM_CLI"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: snapshot-tarballs
+          path: ${{ runner.temp }}/pack
+      - id: publish
+        name: Publish under pr-<n>
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: node tools/release/src/cli.ts publish-packed --dir "$RUNNER_TEMP/pack" --pr "$PR" --sha "$SHA"
+
+  comment:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Sticky PR comment with install commands
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          VERSION: ${{ needs.publish.outputs.version }}
+          TAG: ${{ needs.publish.outputs.tag }}
+        run: |
+          body="$RUNNER_TEMP/body.md"
+          {
+            echo '<!-- heliumui-snapshot -->'
+            echo "### Snapshot published: \`$VERSION\`"
+            echo
+            echo "Every \`@heliumui/*\` package is on npm under the \`$TAG\` dist-tag:"
+            echo
+            echo '```sh'
+            echo "npm install @heliumui/ui@$TAG @heliumui/tokens@$TAG"
+            echo "# adapters: @heliumui/react@$TAG, @heliumui/angular@$TAG, @heliumui/vue@$TAG"
+            echo '```'
+            echo
+            echo "Pin \`$VERSION\` for a reproducible install. New commits publish again while the \`publish-snapshot\` label is on."
+          } > "$body"
+          id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- heliumui-snapshot -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F "body=@$body" > /dev/null
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F "body=@$body" > /dev/null
+          fi
