@@ -609,6 +609,15 @@ importers:
         specifier: 'catalog:'
         version: 5.9.3
 
+  tools/release:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.3
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+
   tools/test:
     dependencies:
       lit:

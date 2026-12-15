@@ -27,7 +27,7 @@ Tasks for building v1.0 of the component library. Taken from the [TDD](TDD%20Lig
 | Phase 0 – Platform and spikes | 45 | 44 |
 | Phase 1 – P0 components | 32 | 31 |
 | Phase 2 – P1 components and data grid | 39 | 39 |
-| Release – v1.0 GA | 14 | 3 |
+| Release – v1.0 GA | 14 | 4 |
 
 ---
 
@@ -254,7 +254,7 @@ Each wave starts when its core modules are stable. Every row is a component task
 
 | ID | Task | Ref | Depends on | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
-| R-01 | `release.yml`: Changesets version PR, `tools/release.ts` (pack + publish, skip existing, SRI, SBOM), docs deploy | §23, §24 | P0-09 | TODO | Docs deploy: call `.github/workflows/docs-deploy.yml` (P0-42) after a publish |
+| R-01 | `release.yml`: Changesets version PR, `tools/release.ts` (pack + publish, skip existing, SRI, SBOM), docs deploy | §23, §24 | P0-09 | DONE | `.github/workflows/release.yml` (push to `main`/`next`/`release/v*`): `version` job (changesets/action v2.1.2, no secrets) opens the "chore: version packages" PR; `publish` job only when `tools/release status` finds the version unpublished, in the `npm-release` environment with `id-token: write`, runs `pnpm release` = `tools/release` (workspace package, node built-ins only, `node --test` with a fake npm): recompute `cdn/sri.json`, `pnpm pack` + tarball checks (moved from `scripts/pack-check.ts`, which now uses them), CycloneDX 1.6 SBOM per package from `pnpm list --prod` (own generator instead of `cdxgen`; releasing.md), `npm publish <tgz> --access public --tag <dist-tag> --ignore-scripts --provenance` dependencies first, skip versions on the registry, stop at the first failure, git-tag events to `CHANGESETS_OUTPUT` (changesets/action v2 no longer parses `New tag:`); SBOMs attached to the GitHub releases; `docs` job calls `docs-deploy.yml` after a publish from `main`. Dist-tags `latest`/`next`/`vN-lts`/`pr-<n>`; optional `NPM_STAGE=true` → `npm stage publish`. A real publish refuses to run outside Actions or at 0.0.0. Dry run here: 7/7 packages packed, checked and `npm publish --dry-run` ok, SBOMs written. **Maintainers must configure:** npm trusted publisher per package (`release.yml`, environment `npm-release`, direct publish allowed or `NPM_STAGE`), `npm-release` environment with reviewers and branch rules, `production-docs` secrets (P0-42), optional `RELEASE_PR_TOKEN`, "Allow GitHub Actions to create pull requests" (docs/contributing/releasing.md). Left: first real run on GitHub |
 | R-02 | Changesets config: fixed version group, GitHub changelog, prerelease `next` channel | §24 | P0-13 | DONE | Fixed group `@heliumui/*`; private packages not versioned |
 | R-03 | `snapshot.yml` PR snapshot publishing (`pr-<n>` dist-tag) | §23 | R-01 | TODO | |
 | R-04 | `nightly.yml`: full browser/framework matrix, full visual suite, memory runs, benchmark trends | §21, §23 | P0-44 | TODO | |

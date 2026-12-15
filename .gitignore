@@ -4,6 +4,7 @@ node_modules/
 # Build and tool output
 dist/
 /packages/*/cdn/
+/sbom/
 coverage/
 storybook-static/
 .turbo/
