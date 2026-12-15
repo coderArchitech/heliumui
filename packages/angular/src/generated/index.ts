@@ -53,6 +53,8 @@ import { UiSpinnerComponent } from './spinner';
 import { UiSplitButtonComponent } from './split-button';
 import { UiStackComponent } from './stack';
 import { UiStatComponent } from './stat';
+import { UiStepComponent } from './step';
+import { UiStepperComponent } from './stepper';
 import { UiSwitchComponent } from './switch';
 import { UiTabComponent } from './tab';
 import { UiTabPanelComponent } from './tab-panel';
@@ -129,6 +131,8 @@ export { UiSpinnerComponent } from './spinner';
 export { UiSplitButtonComponent } from './split-button';
 export { UiStackComponent } from './stack';
 export { UiStatComponent } from './stat';
+export { UiStepComponent } from './step';
+export { UiStepperComponent } from './stepper';
 export { UiSwitchComponent } from './switch';
 export { UiTabComponent } from './tab';
 export { UiTabPanelComponent } from './tab-panel';
@@ -207,6 +211,8 @@ export const UI_COMPONENTS = [
   UiSplitButtonComponent,
   UiStackComponent,
   UiStatComponent,
+  UiStepComponent,
+  UiStepperComponent,
   UiSwitchComponent,
   UiTabComponent,
   UiTabPanelComponent,

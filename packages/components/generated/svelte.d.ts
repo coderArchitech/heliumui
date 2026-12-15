@@ -55,6 +55,8 @@ import type { UiSpinner } from '../dist/spinner/spinner.js';
 import type { UiSplitButton } from '../dist/split-button/split-button.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiStat } from '../dist/stat/stat.js';
+import type { UiStep } from '../dist/stepper/step.js';
+import type { UiStepper } from '../dist/stepper/stepper.js';
 import type { UiSwitch } from '../dist/switch/switch.js';
 import type { UiTab } from '../dist/tabs/tab.js';
 import type { UiTabPanel } from '../dist/tabs/tab-panel.js';
@@ -922,6 +924,33 @@ declare module 'svelte/elements' {
       sentiment?: UiStat['sentiment'] | null;
       /** Context under the value, for example "vs. last month". */
       hint?: UiStat['hint'] | null;
+    };
+    'ui-step': HTMLAttributes<UiStep> & {
+      /** Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is
+      identified by its index (`'0'`, `'1'`, …). */
+      value?: UiStep['value'] | null;
+      /** `complete` shows a check mark and, in a linear stepper, lets the user go on to the next
+      step; `error` shows an exclamation mark. Say it in the description too. */
+      status?: UiStep['status'] | null;
+      /** Text under the name. The `description` slot replaces it. */
+      description?: UiStep['description'] | null;
+      /** The user cannot go to the step. */
+      disabled?: UiStep['disabled'] | null;
+    };
+    'ui-stepper': HTMLAttributes<UiStepper> & {
+      /** The current step's `value` (its index as a string when it has none). Empty or unknown
+      values make the first step current and are replaced with its value. */
+      value?: UiStepper['value'] | null;
+      /** Accessible name of the list of steps, for example "Checkout steps". */
+      label?: UiStepper['label'] | null;
+      /** The user may go to a step only when every step before it is `complete`. */
+      linear?: UiStepper['linear'] | null;
+      /** Steps in a row (`horizontal`) or a column (`vertical`). */
+      orientation?: UiStepper['orientation'] | null;
+      /** The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`. */
+      'onui-change'?: (
+        event: CustomEvent<StepperChangeDetail> & { currentTarget: UiStepper },
+      ) => void;
     };
     'ui-switch': HTMLAttributes<UiSwitch> & {
       /** Visible label. Every switch needs one, from this attribute or the `label` slot. */

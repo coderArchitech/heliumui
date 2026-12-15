@@ -475,6 +475,12 @@
     "limit": "1.5 kB"
   },
   {
+    "name": "ui-step + ui-stepper (incremental, medium)",
+    "path": "packages/components/dist/stepper/define.js",
+    "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],
+    "limit": "4 kB"
+  },
+  {
     "name": "ui-switch (incremental, medium)",
     "path": "packages/components/dist/switch/define.js",
     "ignore": ["lit", "lit-html", "lit-element", "@lit/reactive-element", "@heliumui/core"],

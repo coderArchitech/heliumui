@@ -1542,6 +1542,30 @@
     },
     {
       "name": "::part(control)",
+      "description": "The native `<button>` that goes to the step."
+    },
+    {
+      "name": "::part(indicator)",
+      "description": "The circle with the number, check mark or exclamation mark."
+    },
+    {
+      "name": "::part(label)",
+      "description": "Wrapper around the name."
+    },
+    {
+      "name": "::part(description)",
+      "description": "Wrapper around the description."
+    },
+    {
+      "name": "::part(connector)",
+      "description": "The line to the next step. Hidden on the last step."
+    },
+    {
+      "name": "::part(body)",
+      "description": "The list of steps (`role=\"list\"`)."
+    },
+    {
+      "name": "::part(control)",
       "description": "The native `<input type=\"checkbox\" role=\"switch\">`, drawn as the track."
     },
     {

@@ -1724,7 +1724,7 @@
               {
                 "name": "filters",
                 "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
-                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@425: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@425: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "type": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@427: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@427: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               },
               {
                 "name": "resizable",
@@ -6155,6 +6155,177 @@
           }
         },
         {
+          "name": "ui-step",
+          "description": "One step of a `ui-stepper`: a button with the step's number (a check mark when it is\ncomplete, an exclamation mark when it has an error), its name and an optional description.\nThe app sets `status`; the stepper marks the current step and works out which the user may\ngo to.\n\n---\n\n\n### **Slots:**\n - _default_ - The step's name.\n- **description** - Text under the name, such as \"Optional\" or \"2 fields need attention\". Say a step's `status` here: the indicator alone is not announced.\n\n### **CSS Parts:**\n - **control** - The native `<button>` that goes to the step.\n- **indicator** - The circle with the number, check mark or exclamation mark.\n- **label** - Wrapper around the name.\n- **description** - Wrapper around the description.\n- **connector** - The line to the next step. Hidden on the last step.",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is\nidentified by its index (`'0'`, `'1'`, …).",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "status",
+              "description": "`complete` shows a check mark and, in a linear stepper, lets the user go on to the next\nstep; `error` shows an exclamation mark. Say it in the description too.",
+              "value": {
+                "type": "'error' | 'incomplete' | 'complete'",
+                "default": "'incomplete'"
+              }
+            },
+            {
+              "name": "description",
+              "description": "Text under the name. The `description` slot replaces it.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "disabled",
+              "description": "The user cannot go to the step.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The step's name."
+            },
+            {
+              "name": "description",
+              "description": "Text under the name, such as \"Optional\" or \"2 fields need attention\". Say a step's `status` here: the indicator alone is not announced."
+            }
+          ],
+          "events": [],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is\nidentified by its index (`'0'`, `'1'`, …).",
+                "type": "string"
+              },
+              {
+                "name": "status",
+                "description": "`complete` shows a check mark and, in a linear stepper, lets the user go on to the next\nstep; `error` shows an exclamation mark. Say it in the description too.",
+                "type": "'error' | 'incomplete' | 'complete'"
+              },
+              {
+                "name": "description",
+                "description": "Text under the name. The `description` slot replaces it.",
+                "type": "string"
+              },
+              {
+                "name": "disabled",
+                "description": "The user cannot go to the step.",
+                "type": "boolean"
+              }
+            ],
+            "events": []
+          },
+          "source": {
+            "symbol": "UiStep",
+            "module": "@heliumui/ui/stepper"
+          }
+        },
+        {
+          "name": "ui-stepper",
+          "description": "The steps of a multi-step process (a wizard), with the current one marked and each step's\nstatus. The app shows the current step's content and sets each step's `status`. In a\n`linear` stepper the user may go to a step only when every step before it is complete;\notherwise to any enabled step. Every move the user makes fires a cancelable `ui-change`,\nthe hook for validating the current step before leaving it.\n\n---\n\n\n### **Events:**\n - **ui-change** - The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`.\n\n### **Methods:**\n - **next(): _void_** - Moves to the next step the user may go to, without firing `ui-change`. In a `linear` stepper, mark the current step `complete` first.\n- **previous(): _void_** - Moves to the previous step the user may go to, without firing `ui-change`.\n\n### **Slots:**\n - _default_ - The `ui-step` elements, in order.\n\n### **CSS Parts:**\n - **body** - The list of steps (`role=\"list\"`).",
+          "doc-url": "",
+          "attributes": [
+            {
+              "name": "value",
+              "description": "The current step's `value` (its index as a string when it has none). Empty or unknown\nvalues make the first step current and are replaced with its value.",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "label",
+              "description": "Accessible name of the list of steps, for example \"Checkout steps\".",
+              "value": {
+                "type": "string",
+                "default": "''"
+              }
+            },
+            {
+              "name": "linear",
+              "description": "The user may go to a step only when every step before it is `complete`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
+              "name": "orientation",
+              "description": "Steps in a row (`horizontal`) or a column (`vertical`).",
+              "value": {
+                "type": "'horizontal' | 'vertical'",
+                "default": "'horizontal'"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The `ui-step` elements, in order."
+            }
+          ],
+          "events": [
+            {
+              "name": "ui-change",
+              "type": "CustomEvent<StepperChangeDetail>",
+              "description": "The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`."
+            }
+          ],
+          "js": {
+            "properties": [
+              {
+                "name": "value",
+                "description": "The current step's `value` (its index as a string when it has none). Empty or unknown\nvalues make the first step current and are replaced with its value.",
+                "type": "string"
+              },
+              {
+                "name": "label",
+                "description": "Accessible name of the list of steps, for example \"Checkout steps\".",
+                "type": "string"
+              },
+              {
+                "name": "linear",
+                "description": "The user may go to a step only when every step before it is `complete`.",
+                "type": "boolean"
+              },
+              {
+                "name": "orientation",
+                "description": "Steps in a row (`horizontal`) or a column (`vertical`).",
+                "type": "'horizontal' | 'vertical'"
+              },
+              {
+                "name": "steps",
+                "description": "The `ui-step` children, in order.",
+                "type": "UiStep[]"
+              }
+            ],
+            "events": [
+              {
+                "name": "ui-change",
+                "type": "CustomEvent<StepperChangeDetail>",
+                "description": "The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`."
+              }
+            ]
+          },
+          "source": {
+            "symbol": "UiStepper",
+            "module": "@heliumui/ui/stepper"
+          }
+        },
+        {
           "name": "ui-switch",
           "description": "An on/off switch for a setting, associated with its form like a checkbox.\n\n---\n\n\n### **Events:**\n - **change** - Fires when the user turns the switch on or off. Not fired when `checked` is set from code.\n- **input** - Fires when the user turns the switch on or off. Not fired when `checked` is set from code.\n\n### **Methods:**\n - **checkValidity()** - Returns `true` when valid; fires `invalid` otherwise.\n- **reportValidity()** - Like `checkValidity()`, and shows the error inline (no native bubble).\n- **setCustomValidity(message: _string_)** - Sets a custom validation error. An empty string clears it.\n\n### **Slots:**\n - **label** - Rich label content. Use the `label` attribute for plain text.\n- **hint** - Help text under the label. Use the `hint` attribute for plain text.\n\n### **CSS Properties:**\n - **--ui-switch-width** - Inline size of the track. Defaults to twice the height. _(default: undefined)_\n- **--ui-switch-height** - Block size of the track. Defaults to the size's `--ui-icon-size-*`. _(default: undefined)_\n- **--ui-switch-checked-bg** - Track colour when on. Defaults to `--ui-color-action-primary-bg`. _(default: undefined)_\n\n### **CSS Parts:**\n - **control** - The native `<input type=\"checkbox\" role=\"switch\">`, drawn as the track.\n- **icon** - The thumb that slides along the track.\n- **label** - The label text.\n- **hint** - The help text. Not rendered when there is none.\n- **error** - The validation message, a polite live region.",
           "doc-url": "",
@@ -8808,6 +8979,30 @@
         {
           "name": "part(hint)",
           "description": "Wrapper around the hint. Hidden when empty."
+        },
+        {
+          "name": "part(control)",
+          "description": "The native `<button>` that goes to the step."
+        },
+        {
+          "name": "part(indicator)",
+          "description": "The circle with the number, check mark or exclamation mark."
+        },
+        {
+          "name": "part(label)",
+          "description": "Wrapper around the name."
+        },
+        {
+          "name": "part(description)",
+          "description": "Wrapper around the description."
+        },
+        {
+          "name": "part(connector)",
+          "description": "The line to the next step. Hidden on the last step."
+        },
+        {
+          "name": "part(body)",
+          "description": "The list of steps (`role=\"list\"`)."
         },
         {
           "name": "part(control)",

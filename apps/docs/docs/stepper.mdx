@@ -1,0 +1,70 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { ApiTables, FrameworkTabs, KeyboardTable, SizeBadge, StatusBadge } from '../blocks';
+import * as Stories from '../../../packages/components/src/stepper/stepper.stories';
+
+<Meta of={Stories} />
+
+# Stepper <StatusBadge tag="ui-stepper" /> <SizeBadge tag="ui-stepper" />
+
+The steps of a multi-step process (a wizard): where the user is, which steps are done or have errors, and the way back.
+
+## Overview
+
+Use `ui-stepper` above or beside the content of a process with a few ordered steps, such as a checkout or onboarding.
+
+- `import '@heliumui/ui/stepper'` defines `ui-stepper` and `ui-step`.
+- `value` is the current step's `value`. The app shows that step's content; the stepper only shows the steps.
+- The app sets each step's `status`: `complete` shows a check mark, `error` an exclamation mark. Say the status in the step's `description` ("Done", "Card declined"): the marks alone are not announced, and a step that gets a status without a description logs a development warning.
+- `linear` lets the user go to a step only when every step before it is complete; later steps are disabled. Without it, the user can go to any enabled step.
+- **Validation hook:** choosing a step fires a cancelable `ui-change` with the step's `value`. Call `preventDefault()` to stay, for example while the current step has errors. Your own "Next" and "Back" buttons validate, set `status`, and call `next()` or `previous()`, which fire nothing.
+- `orientation="vertical"` puts the steps in a column. Horizontal steps wrap onto more lines when there is no room.
+
+## Playground
+
+<Canvas of={Stories.Default} />
+
+## Variants
+
+<Canvas of={Stories.Statuses} />
+
+<Canvas of={Stories.Linear} />
+
+<Canvas of={Stories.Vertical} />
+
+<Canvas of={Stories.RTL} />
+
+## Framework usage
+
+<FrameworkTabs tag="ui-stepper" />
+
+Keep the current step in state and bind it: React `Stepper` and `Step` (`value={step}` with `onUiChange={(e) => setStep(e.detail.value)}`), Angular `[value]` and `(uiChange)`, Vue `:value` and `@ui-change`. Bind each step's `status` and `description` from your validation results.
+
+## API
+
+<ApiTables tag="ui-stepper" />
+
+<ApiTables tag="ui-step" />
+
+## Accessibility
+
+- **Roles:** a list (named by `label`) of steps; each step is a button. The current step has `aria-current="step"`. Steps the user cannot go to are disabled buttons.
+- **Status:** the number and the marks are hidden from assistive technology; the description is part of the step's name ("Payment, Card declined").
+- **Keyboard:** <KeyboardTable tag="ui-stepper" />
+- **Screen readers:** "Checkout, list, 4 items", "Shipping, button, current step". The NVDA/VoiceOver pass is pending.
+
+## Do and don't
+
+- **Do** keep it to a few steps (three to six) with short names.
+- **Do** move focus to the new step's content (its heading) after the user moves on.
+- **Don't** use it for views of equal rank; use `ui-tabs`.
+- **Don't** rely on colour or the marks alone: describe errors in the description.
+
+## Related components
+
+- `ui-tabs`: views of equal rank.
+- `ui-progress`: progress without steps.
+- `ui-button`: the "Next" and "Back" buttons of a wizard.
+
+## Changelog
+
+Added in 0.1.0 (experimental): `ui-stepper` (`value`, `label`, `linear`, `orientation`, `ui-change`, `next()`, `previous()`) and `ui-step` (`value`, `status`, `description`, `disabled`).

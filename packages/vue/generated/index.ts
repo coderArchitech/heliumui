@@ -67,6 +67,8 @@ import type { UiSpinner as UiSpinnerElement } from '@heliumui/ui/spinner';
 import type { UiSplitButton as UiSplitButtonElement } from '@heliumui/ui/split-button';
 import type { UiStack as UiStackElement } from '@heliumui/ui/stack';
 import type { UiStat as UiStatElement } from '@heliumui/ui/stat';
+import type { UiStep as UiStepElement } from '@heliumui/ui/stepper';
+import type { UiStepper as UiStepperElement, StepperChangeDetail } from '@heliumui/ui/stepper';
 import type { UiSwitch as UiSwitchElement } from '@heliumui/ui/switch';
 import type { UiTab as UiTabElement } from '@heliumui/ui/tabs';
 import type { UiTabPanel as UiTabPanelElement } from '@heliumui/ui/tabs';
@@ -631,6 +633,14 @@ declare module 'vue' {
       UiStatElement,
       'label' | 'value' | 'change' | 'changeLabel' | 'trend' | 'sentiment' | 'hint',
       {}
+    >;
+    /** One step of a `ui-stepper`: a button with the step's number (a check mark when it is complete, an exclamation mark when it has an error), its name and an optional description. The app sets `status`; the stepper marks the current step and works out which the user may go to. */
+    'ui-step': UiElementType<UiStepElement, 'value' | 'status' | 'description' | 'disabled', {}>;
+    /** The steps of a multi-step process (a wizard), with the current one marked and each step's status. The app shows the current step's content and sets each step's `status`. In a `linear` stepper the user may go to a step only when every step before it is complete; otherwise to any enabled step. Every move the user makes fires a cancelable `ui-change`, the hook for validating the current step before leaving it. */
+    'ui-stepper': UiElementType<
+      UiStepperElement,
+      'value' | 'label' | 'linear' | 'orientation',
+      { 'ui-change': CustomEvent<StepperChangeDetail> & { currentTarget: UiStepperElement } }
     >;
     /** An on/off switch for a setting, associated with its form like a checkbox. */
     'ui-switch': UiElementType<

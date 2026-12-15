@@ -378,6 +378,14 @@
       "types": "./dist/stat/stat.d.ts",
       "default": "./dist/stat/stat.js"
     },
+    "./stepper": {
+      "types": "./dist/stepper/define.d.ts",
+      "default": "./dist/stepper/define.js"
+    },
+    "./stepper/class": {
+      "types": "./dist/stepper/stepper.d.ts",
+      "default": "./dist/stepper/stepper.js"
+    },
     "./switch": {
       "types": "./dist/switch/define.d.ts",
       "default": "./dist/switch/define.js"

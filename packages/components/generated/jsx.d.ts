@@ -139,6 +139,8 @@ import type {
 } from '../dist/split-button/split-button.js';
 import type { UiStack } from '../dist/stack/stack.js';
 import type { UiStat } from '../dist/stat/stat.js';
+import type { UiStep } from '../dist/stepper/step.js';
+import type { stepperKeyboard, UiStepper, StepperChangeDetail } from '../dist/stepper/stepper.js';
 import type { switchKeyboard, UiSwitch } from '../dist/switch/switch.js';
 import type {
   UiTable,
@@ -2583,6 +2585,71 @@ export type UiStatSolidJsProps = {
   'prop:sentiment'?: UiStat['sentiment'] | undefined;
   /** Context under the value, for example "vs. last month". */
   'prop:hint'?: UiStat['hint'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiStepProps = {
+  /** Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is
+identified by its index (`'0'`, `'1'`, …). */
+  value?: UiStep['value'] | undefined;
+  /** `complete` shows a check mark and, in a linear stepper, lets the user go on to the next
+step; `error` shows an exclamation mark. Say it in the description too. */
+  status?: UiStep['status'] | undefined;
+  /** Text under the name. The `description` slot replaces it. */
+  description?: UiStep['description'] | undefined;
+  /** The user cannot go to the step. */
+  disabled?: UiStep['disabled'] | undefined;
+};
+
+export type UiStepSolidJsProps = {
+  /** Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is
+identified by its index (`'0'`, `'1'`, …). */
+  'prop:value'?: UiStep['value'] | undefined;
+  /** `complete` shows a check mark and, in a linear stepper, lets the user go on to the next
+step; `error` shows an exclamation mark. Say it in the description too. */
+  'prop:status'?: UiStep['status'] | undefined;
+  /** Text under the name. The `description` slot replaces it. */
+  'prop:description'?: UiStep['description'] | undefined;
+  /** The user cannot go to the step. */
+  'prop:disabled'?: UiStep['disabled'] | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type UiStepperProps = {
+  /** The current step's `value` (its index as a string when it has none). Empty or unknown
+values make the first step current and are replaced with its value. */
+  value?: UiStepper['value'] | undefined;
+  /** Accessible name of the list of steps, for example "Checkout steps". */
+  label?: UiStepper['label'] | undefined;
+  /** The user may go to a step only when every step before it is `complete`. */
+  linear?: UiStepper['linear'] | undefined;
+  /** Steps in a row (`horizontal`) or a column (`vertical`). */
+  orientation?: UiStepper['orientation'] | undefined;
+
+  /** The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`. */
+  'onui-change'?: ((e: CustomEvent<StepperChangeDetail>) => void) | undefined;
+};
+
+export type UiStepperSolidJsProps = {
+  /** The current step's `value` (its index as a string when it has none). Empty or unknown
+values make the first step current and are replaced with its value. */
+  'prop:value'?: UiStepper['value'] | undefined;
+  /** Accessible name of the list of steps, for example "Checkout steps". */
+  'prop:label'?: UiStepper['label'] | undefined;
+  /** The user may go to a step only when every step before it is `complete`. */
+  'prop:linear'?: UiStepper['linear'] | undefined;
+  /** Steps in a row (`horizontal`) or a column (`vertical`). */
+  'prop:orientation'?: UiStepper['orientation'] | undefined;
+  /** The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`. */
+  'on:ui-change'?: ((e: CustomEvent<StepperChangeDetail>) => void) | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -5941,6 +6008,94 @@ export type CustomElements = {
    * - `hint`: Wrapper around the hint. Hidden when empty.
    */
   'ui-stat': Partial<UiStatProps & BaseProps<UiStat> & BaseEvents>;
+
+  /**
+   * One step of a `ui-stepper`: a button with the step's number (a check mark when it is
+   * complete, an exclamation mark when it has an error), its name and an optional description.
+   * The app sets `status`; the stepper marks the current step and works out which the user may
+   * go to.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is
+   * identified by its index (`'0'`, `'1'`, …).
+   * - `status`: `complete` shows a check mark and, in a linear stepper, lets the user go on to the next
+   * step; `error` shows an exclamation mark. Say it in the description too.
+   * - `description`: Text under the name. The `description` slot replaces it.
+   * - `disabled`: The user cannot go to the step.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The step's name.
+   * - `description`: Text under the name, such as "Optional" or "2 fields need attention". Say a step's `status` here: the indicator alone is not announced.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<button>` that goes to the step.
+   * - `indicator`: The circle with the number, check mark or exclamation mark.
+   * - `label`: Wrapper around the name.
+   * - `description`: Wrapper around the description.
+   * - `connector`: The line to the next step. Hidden on the last step.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `current`: The step is the current one.
+   * - `vertical`: The stepper lays its steps out in a column.
+   */
+  'ui-step': Partial<UiStepProps & BaseProps<UiStep> & BaseEvents>;
+
+  /**
+   * The steps of a multi-step process (a wizard), with the current one marked and each step's
+   * status. The app shows the current step's content and sets each step's `status`. In a
+   * `linear` stepper the user may go to a step only when every step before it is complete;
+   * otherwise to any enabled step. Every move the user makes fires a cancelable `ui-change`,
+   * the hook for validating the current step before leaving it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The current step's `value` (its index as a string when it has none). Empty or unknown
+   * values make the first step current and are replaced with its value.
+   * - `label`: Accessible name of the list of steps, for example "Checkout steps".
+   * - `linear`: The user may go to a step only when every step before it is `complete`.
+   * - `orientation`: Steps in a row (`horizontal`) or a column (`vertical`).
+   * - `steps`: The `ui-step` children, in order. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-change`: The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-step` elements, in order.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `next() => void`: Moves to the next step the user may go to, without firing `ui-change`. In a `linear` stepper, mark the current step `complete` first.
+   * - `previous() => void`: Moves to the previous step the user may go to, without firing `ui-change`.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The list of steps (`role="list"`).
+   */
+  'ui-stepper': Partial<UiStepperProps & BaseProps<UiStepper> & BaseEvents>;
 
   /**
    * An on/off switch for a setting, associated with its form like a checkbox.
@@ -9487,6 +9642,94 @@ export type CustomElementsSolidJs = {
    * - `hint`: Wrapper around the hint. Hidden when empty.
    */
   'ui-stat': Partial<UiStatProps & UiStatSolidJsProps & BaseProps<UiStat> & BaseEvents>;
+
+  /**
+   * One step of a `ui-stepper`: a button with the step's number (a check mark when it is
+   * complete, an exclamation mark when it has an error), its name and an optional description.
+   * The app sets `status`; the stepper marks the current step and works out which the user may
+   * go to.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: Identifies the step in the stepper's `value` and `ui-change`. Without one, the step is
+   * identified by its index (`'0'`, `'1'`, …).
+   * - `status`: `complete` shows a check mark and, in a linear stepper, lets the user go on to the next
+   * step; `error` shows an exclamation mark. Say it in the description too.
+   * - `description`: Text under the name. The `description` slot replaces it.
+   * - `disabled`: The user cannot go to the step.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The step's name.
+   * - `description`: Text under the name, such as "Optional" or "2 fields need attention". Say a step's `status` here: the indicator alone is not announced.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `control`: The native `<button>` that goes to the step.
+   * - `indicator`: The circle with the number, check mark or exclamation mark.
+   * - `label`: Wrapper around the name.
+   * - `description`: Wrapper around the description.
+   * - `connector`: The line to the next step. Hidden on the last step.
+   *
+   * ## CSS States
+   *
+   * These can be used to apply styling when a component is in a given state.
+   *
+   * - `current`: The step is the current one.
+   * - `vertical`: The stepper lays its steps out in a column.
+   */
+  'ui-step': Partial<UiStepProps & UiStepSolidJsProps & BaseProps<UiStep> & BaseEvents>;
+
+  /**
+   * The steps of a multi-step process (a wizard), with the current one marked and each step's
+   * status. The app shows the current step's content and sets each step's `status`. In a
+   * `linear` stepper the user may go to a step only when every step before it is complete;
+   * otherwise to any enabled step. Every move the user makes fires a cancelable `ui-change`,
+   * the hook for validating the current step before leaving it.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `value`: The current step's `value` (its index as a string when it has none). Empty or unknown
+   * values make the first step current and are replaced with its value.
+   * - `label`: Accessible name of the list of steps, for example "Checkout steps".
+   * - `linear`: The user may go to a step only when every step before it is `complete`.
+   * - `orientation`: Steps in a row (`horizontal`) or a column (`vertical`).
+   * - `steps`: The `ui-step` children, in order. (property only) (readonly)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `ui-change`: The user chose another step. Cancelable: `preventDefault()` stays on the current step, for example while it has errors. Not fired when `value` is set from code or by `next()` and `previous()`.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `(default)`: The `ui-step` elements, in order.
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `next() => void`: Moves to the next step the user may go to, without firing `ui-change`. In a `linear` stepper, mark the current step `complete` first.
+   * - `previous() => void`: Moves to the previous step the user may go to, without firing `ui-change`.
+   *
+   * ## CSS Parts
+   *
+   * Custom selectors for styling elements within the component.
+   *
+   * - `body`: The list of steps (`role="list"`).
+   */
+  'ui-stepper': Partial<UiStepperProps & UiStepperSolidJsProps & BaseProps<UiStepper> & BaseEvents>;
 
   /**
    * An on/off switch for a setting, associated with its form like a checkbox.

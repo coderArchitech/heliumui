@@ -53,6 +53,8 @@ export { Spinner } from './spinner.js';
 export { SplitButton } from './split-button.js';
 export { Stack } from './stack.js';
 export { Stat } from './stat.js';
+export { Step } from './step.js';
+export { Stepper } from './stepper.js';
 export { Switch } from './switch.js';
 export { Tab } from './tab.js';
 export { TabPanel } from './tab-panel.js';
