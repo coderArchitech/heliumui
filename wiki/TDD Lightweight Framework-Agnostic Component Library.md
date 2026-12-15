@@ -1991,7 +1991,7 @@ The same harness also bundles and renders the equivalent components from Web Awe
 - Implementation (R-13, [benchmarks.md](../docs/contributing/benchmarks.md#competitor-comparison)): the component list is data (`apps/benchmarks/compare/src/components.ts`), render samples rotate through the libraries, "size above the tolerance" means brotli more than 1% larger, and the label is read live so a re-run picks it up. The sticky comment is posted by a `gh api` step with `GITHUB_TOKEN`; `quality-gates` is the only job with `pull-requests: write`.
 - Competitor numbers are report-only: their releases move on their own schedule.
 - A heliumui number that is worse than on `main` (size above the size-limit tolerance, render time more than 5% slower) fails `quality-gates` unless the PR carries the `perf-regression-accepted` label with a reason in the description.
-- Before GA (task R-14) the full suite runs for every comparable component and a typical page. Any metric where heliumui is not ahead is fixed or its gap explained, and the results are published on the docs site.
+- Before GA (task R-14) the full suite runs for every comparable component and a typical page. Any metric where heliumui is not ahead is fixed or its gap explained, and the results are published on the docs site. As built (R-14): cases with children are markup per library with the same content, composites render 100 instances, the grid and the page one; property-only data (`options`, `rows`) is JSON `props`. The pinned packages have no combobox, date picker or data grid (and Material Web no tooltip), so those rows are heliumui only. Results: docs page "Benchmarks/Comparison".
 
 **Runtime techniques** (lint rules or review checklist items)
 
