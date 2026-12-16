@@ -1,8 +1,8 @@
 import { css } from 'lit';
 
-// One row that wraps: the range, the page buttons, the page-size select. Buttons are at least
-// 24px (WCAG 2.5.8; control height from tokens); the current page is filled. The chevrons of
-// previous and next mirror in RTL.
+// One row that wraps: the range, the page buttons (which wrap too, for 320 CSS px reflow), the
+// page-size select. Buttons are at least 24px (WCAG 2.5.8; control height from tokens); the
+// current page is filled. The chevrons of previous and next mirror in RTL.
 export default css`
   :host {
     display: block;
@@ -24,6 +24,7 @@ export default css`
 
   [part='body'] {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--ui-space-1);
     margin: 0;
