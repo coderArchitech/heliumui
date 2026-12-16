@@ -8,7 +8,7 @@ The benchmarks are data in [`apps/benchmarks/src/benchmarks.ts`](../../apps/benc
 
 | Benchmark | Measures | Rule in CI | State |
 | --- | --- | --- | --- |
-| `render-1000-buttons` | Define, render and paint 1,000 `ui-button` | ≤ 5% slower than the base; 30 ms budget reported only (awaits a decision, see below) | Runs |
+| `render-1000-buttons` | Define, render and paint 1,000 `ui-button` | ≤ 5% slower than the base; 30 ms budget reported only (decided in the R-10 sign-off, see below) | Runs |
 | `form-200-fields` | Upgrade and first render of 100 `ui-input` + 100 `ui-checkbox` | ≤ 5% slower than the base; no long task > 50 ms in the median run | Runs |
 | `select-open-10k` | Open a `ui-combobox` with 10,000 options to first paint of the panel | ≤ 5% slower; 50 ms budget (blocking) | Runs |
 | `dialog-cycle-100` | Open and close 100 `ui-dialog` | ≤ 5% slower | Runs |
@@ -35,7 +35,7 @@ chromedriver must match Chrome's major version; `CHROMEDRIVER_DISABLE_BUILD_CHEC
 
 ### Decisions and deviations from TDD §25
 
-- **Absolute budgets block, with one documented exception** (R-10). A budget fails when the whole 95% confidence interval of the mean is over it. `select-open-10k` (≤ 50 ms) blocks. `render-1000-buttons` (≤ 30 ms) has `budgetReportOnly` with its reason: no shadow-DOM component meets it (see "R-10 performance pass" below), so it reports until the product owner decides the budget; the regression rule against the base still blocks. `budgetReportOnly` is for budgets awaiting such a decision, never for getting a PR through.
+- **Absolute budgets block, with one documented exception** (R-10). A budget fails when the whole 95% confidence interval of the mean is over it. `select-open-10k` (≤ 50 ms) blocks. `render-1000-buttons` (≤ 30 ms) has `budgetReportOnly` with its reason: no shadow-DOM component meets it (see "R-10 performance pass" below), so it reports until it is measured on reference hardware (R-10 sign-off, 2026-12-16); the regression rule against the base still blocks. `budgetReportOnly` needs a recorded product decision, never a way to get a PR through.
 - **`select-open-10k` measures `ui-combobox`** (TDD §20 as built, P1-20): `ui-select` renders the app's light-DOM `ui-option` elements and does not virtualise, so 10,000-option lists belong in the combobox, which renders only the rows in view.
 - **Long tasks gate on the median run.** One run in a few has a 55–65 ms task in the authoring container (the 200 upgrades land in one task); a "worst sample" rule would fail at random. The worst run is in the table. R-10 found the median itself at the limit under Tachometer (see below).
 - **Regression = the whole 95% confidence interval is past +5%** (Tachometer's `percentChange.low > 5`), so an inconclusive run does not fail.
@@ -48,17 +48,17 @@ Authoring container, 4 vCPUs, Chromium 158 headless (smoke: Playwright, 15 runs)
 
 | Benchmark | Result here | Rule | State |
 | --- | --- | --- | --- |
-| `render-1000-buttons` | 88–99 ms (Tachometer 95% CI), 88–97 ms median (smoke) | 30 ms budget | Over; needs a budget decision |
-| `form-200-fields` | 52–58 ms; longest task median 0 ms (smoke) and 50.5 ms (Tachometer), worst 61 ms | No long task > 50 ms (median run) | Borderline; fails in the Tachometer run |
+| `render-1000-buttons` | 88–99 ms (Tachometer 95% CI), 88–97 ms median (smoke) | 30 ms budget | Over; report-only by decision (below) |
+| `form-200-fields` | 44–51 ms (Tachometer 95% CI, without the forced layout); longest task median 0 ms in Tachometer and smoke, worst 62 ms | No long task > 50 ms (median run) | Pass (was 50.5 ms with the forced layout) |
 | `select-open-10k` | 6.5–9.5 ms (`ui-combobox`) | 50 ms budget | Pass |
 | `dialog-cycle-100` | 85–101 ms | Regression only | Pass |
-| `grid-100k-scroll` | 40.6 fps, worst frame 33.5 ms | ≥ 58 fps, no frame > 50 ms | Below; the container is the limit (below) |
+| `grid-100k-scroll` | 40.6 fps, worst frame 33.5 ms | ≥ 58 fps, no frame > 50 ms | Accepted here; re-check with GPU raster before R-12 |
 
-Why the two time budgets are not met here, and why they need people rather than code:
+Why these needed people rather than code, and what was decided (sign-off, 2026-12-16):
 
-- **1,000 buttons in 30 ms.** Same harness, same container: 1,000 native `<button>` elements take ~23 ms (a frame is up to 16.7 ms of it), and 1,000 minimal Lit elements (`<button><slot></slot></button>`, one style rule) take ~56 ms. `ui-button` takes ~92 ms. A trace splits it into script ~34 ms (spread over Lit's template cloning, `attachInternals`, the slot controller and event listeners, with no single hot spot), style ~14 ms and layout ~17 ms. Writing the three default attributes (`useDefault`) changed nothing measurable (94.5 vs 95.1 ms interleaved). The budget is below what one shadow root per element costs, so it needs a product decision (a per-runner budget, or a budget relative to native or minimal Lit), not a code change.
-- **Long task in `form-200-fields`.** Defining the elements upgrades all 200 in one task, and Lit's first renders run in that task's microtasks; the page then forces style and layout (`layout()`) in the same task. In a trace the task is ~46 ms: script ~10 ms in functions plus ~20 ms of define/upgrade and module work, style 7 ms, layout 5 ms, GC 2.5 ms. The forced layout is the harness's (a real page lays out in the next rendering task), so without it the upgrade task would be ~34 ms; changing what the gate measures is a decision for the benchmark owner, so the harness is unchanged.
-- **Grid scroll at 58 fps.** The container rasterises in software: a plain, static 3,000 × 20 HTML `<table>` scrolled the same way reaches 32 fps, while `ui-data-grid` with 100,000 rows reaches 40 fps; an empty page reaches 60 fps. The grid already uses `contain: strict` on the scroller and the cells. The trace needs a machine with GPU raster (or the CI runner) before it can be judged.
+- **1,000 buttons in 30 ms.** Same harness, same container: 1,000 native `<button>` elements take ~23 ms (a frame is up to 16.7 ms of it), and 1,000 minimal Lit elements (`<button><slot></slot></button>`, one style rule) take ~56 ms. `ui-button` takes ~92 ms. A trace splits it into script ~34 ms (spread over Lit's template cloning, `attachInternals`, the slot controller and event listeners, with no single hot spot), style ~14 ms and layout ~17 ms. Writing the three default attributes (`useDefault`) changed nothing measurable (94.5 vs 95.1 ms interleaved). The budget is below what one shadow root per element costs, so it needed a product decision, not a code change. **Decision:** keep the 30 ms target report-only (`budgetReportOnly`) until it is measured on reference hardware; the regression rule against the base still blocks.
+- **Long task in `form-200-fields`.** Defining the elements upgrades all 200 in one task, and Lit's first renders run in that task's microtasks; the page then forces style and layout (`layout()`) in the same task. In a trace the task is ~46 ms: script ~10 ms in functions plus ~20 ms of define/upgrade and module work, style 7 ms, layout 5 ms, GC 2.5 ms. The forced layout is the harness's (a real page lays out in the next rendering task), so without it the upgrade task would be ~34 ms. **Decision:** measure without the forced layout. The page no longer calls `layout()`; the browser's own rendering step still lays the form out before `nextPaint()` resolves, so the timed region includes it, in a separate task as on a real page. The long-task rule keeps blocking.
+- **Grid scroll at 58 fps.** The container rasterises in software: a plain, static 3,000 × 20 HTML `<table>` scrolled the same way reaches 32 fps, while `ui-data-grid` with 100,000 rows reaches 40 fps; an empty page reaches 60 fps. The grid already uses `contain: strict` on the scroller and the cells. **Decision:** accept the result here, since the grid beats a static table in the same container, and re-check on a machine with GPU raster before the release candidate (R-12).
 
 Size: every size-limit entry and every adapter entry passes (`pnpm size`). The tightest adapter entries are the Angular `UiDataGridComponent` (276 of 300 B) and the Angular shared forms code (1,226 of 1,500 B); every other adapter entry has 170 B or more. Headroom of every size-limit entry, tightest first:
 

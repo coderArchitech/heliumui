@@ -48,7 +48,7 @@ export const BENCHMARKS: Benchmark[] = [
       maxRegressionPct: 5,
       budgetMs: 30,
       budgetReportOnly:
-        'not met by any shadow-DOM component in the R-10 measurements (1,000 native buttons take ~23 ms); awaits a budget decision',
+        'not met by any shadow-DOM component in the R-10 measurements (1,000 native buttons take ~23 ms); report-only until measured on reference hardware (R-10 sign-off, 2026-12-16)',
     },
   },
   {
