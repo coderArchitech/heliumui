@@ -56,7 +56,17 @@ TDD §4 says no package may depend on or import `tools/*`, but TDD §21 has pack
   - `ssr-hydration.test.ts` (browser project) parses each snapshot with `setHTMLUnsafe`, hydrates it with `@lit-labs/ssr-client` and fails when any element's update rejects (Lit throws on a hydration mismatch) or the console reports one, and checks the server DOM is kept. Its input is the committed snapshot, so update snapshots first.
   - A render must not branch on light DOM in a way that changes the *template* between server and client: the server sees no children. Use attributes such as `?hidden` (as `ui-tree-item`'s chevron) instead of conditional templates, or `HasSlotController`, which keeps every wrapper for the hydrating render and prunes after it. Reading `this.children` and friends in `render`/`willUpdate` needs an `isServer` guard (the SSR DOM shim has none).
 - Tests run against source. The root config defines `__VERSION__` and aliases core's private `#env` import to `env.dev.ts`, which is what a consumer's dev server resolves through the `development` condition. To test production behaviour, mock it: `vi.mock('#env', () => import('./env.prod.js'))` (see `env.prod.test.ts`).
-- Vitest writes failure screenshots to `__screenshots__/` next to the test, and attachments to `.vitest-attachments/` (git-ignored). Delete the failure screenshots; do not commit them. `__screenshots__/` is not ignored, because visual baselines will live there.
+- Vitest writes failure screenshots to `__screenshots__/` next to the test, and attachments to `.vitest-attachments/` (both git-ignored). Visual baselines live in `__visual__/` instead, so they can be committed while failure captures cannot.
+
+## Visual regression (`visual` project)
+
+TDD §21 and [ADR-010](../adr/0010-self-hosted-vitest-visual-tests.md): `*.visual.test.ts` files (the `browser` project excludes them) take `toMatchScreenshot()` captures in Chromium (with `--disable-partial-raster`), Firefox and WebKit, compared with baselines in `__visual__/<test file>/<name>-<engine>-linux.png` next to the test. The starter suite, [`packages/components/src/visual/reference.visual.test.ts`](../../packages/components/src/visual/reference.visual.test.ts), shoots the reference components (button, input, checkbox) in light, dark and high contrast, LTR and RTL; add a component by adding an entry to its `PANELS`.
+
+- **Baselines come only from the Playwright image** (fonts differ everywhere else). Never commit baselines taken on your machine. To create or update them, add the **`update-snapshots`** label to the PR: [`visual-update.yml`](../../.github/workflows/visual-update.yml) runs `vitest run --project=visual --update` in the image and pushes the changed PNGs as one commit (`test(visual): update screenshot baselines`), then removes the label. Review the images in the PR diff. That push does not start CI (GITHUB_TOKEN); push another commit or close and reopen the PR.
+- The `regenerate` job runs the PR's code read-only; the `commit` job runs no PR code and never fetches or checks out PR files: it accepts only PNG files at `__visual__` paths from the artifact (`tools/ci apply-visual`), then creates the commit on top of the PR head through the Git Data API and moves the branch only as a fast-forward (`tools/ci push-visual`), so it fails instead of overwriting a branch that moved. Same-repository PRs only.
+- Locally, to look (not to update): `PW_CHROMIUM_PATH=/path/to/chromium pnpm exec vitest run --project=visual --browser=chromium` (the first run writes baselines and fails; delete them afterwards), or `docker run --rm --ipc=host -v "$PWD":/work -w /work mcr.microsoft.com/playwright:v1.65.1-noble pnpm exec vitest run --project=visual`.
+- Not a PR check yet: there are no baselines until the first labelled run, and ADR-010 asks for three clean runs per engine in the image first. `nightly.yml` runs it every night. Then add a `visual` job to `ci.yml` and make it required.
+- Forced colours (TDD §21: "a subset") and every-story coverage are not in the starter suite yet.
 
 ## Deviations from TDD §21
 
@@ -93,3 +103,12 @@ PW_CHROMIUM_PATH=/path/to/chromium pnpm e2e             # a local Chromium (no `
 Projects: `react19`, `react18`, `next`, `angular` (Zone.js), `angular-zoneless`, `vue`, `nuxt`, `html-cdn`. Deviations from TDD §21: Next.js lives in `playground-react` and Nuxt in `playground-vue` (as the playwright-e2e skill lays them out), and `nuxt` is a project of its own. Builds are served from production output (`vite preview`, `next start`, the Nitro server, `e2e/serve.ts`), not dev servers.
 
 `checkbox-form.spec.ts` and `input-form.spec.ts` check that the inline error clears while the control still has focus (S2 report, finding 5, fixed in `FormAssociated`), and the specs submit with a real click right after fixing a field, which a late error removal (layout shift) used to swallow.
+
+### Other engines and memory runs (nightly)
+
+- `E2E_BROWSER=firefox` or `webkit` runs the same projects in that engine (Playwright's "Desktop Firefox"/"Desktop Safari" devices). PRs run Chromium; [`nightly.yml`](../../.github/workflows/nightly.yml) runs every project in all three.
+- `E2E_SUITE=memory` runs the `e2e/*.memory.ts` heap checks instead of the specs. [`dialog.memory.ts`](../../e2e/dialog.memory.ts) opens and closes the overlays scenario's dialog 1,000 times through the framework's own handlers and fails when the JS heap (after forced GC, `Runtime.getHeapUsage` over CDP) grew more than 5% (TDD §21). Chromium only. It warms up with 300 cycles first: measured here, the heap grows by about 350 KB over the first few hundred cycles and then stays flat (1,000 and 3,000 cycles after a 50-cycle warm-up both ended about 355 KB higher), which is JIT and cache warm-up rather than a leak. Local run (Chromium 158): html-cdn +1.2%, react19 +1.8%.
+
+```sh
+E2E_SUITE=memory PW_CHROMIUM_PATH=/path/to/chromium pnpm e2e --project=html-cdn   # MEMORY_CYCLES, MEMORY_WARMUP to change counts
+```

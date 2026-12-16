@@ -1,5 +1,5 @@
-// dialog-cycle-100 (TDD §25), scaffold: open and close a ui-dialog 100 times. Skipped until
-// ui-dialog exists (P1-24); check the open/close API against the component when it lands.
+// dialog-cycle-100 (TDD §25): open and close a ui-dialog 100 times (the `open` property, which
+// shows and hides the modal without firing events).
 import { type Load, layout, nextPaint, record, settled } from '../harness.ts';
 
 type DialogLike = HTMLElement & { open?: boolean; updateComplete?: Promise<unknown> };
