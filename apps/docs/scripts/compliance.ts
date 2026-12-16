@@ -35,7 +35,7 @@ export const MANUAL_NOTES: Record<string, string> = {
   'ui-multi-select':
     'Active option and selected count announced (same `scrollable-region-focusable` exception as the combobox).',
   'ui-data-grid':
-    'Grid navigation, sort and selection announcements in each screen reader; 2.5.7 alternatives to column resize and reorder by dragging.',
+    'Grid navigation, sort and selection announcements in each screen reader; confirm the column menu (Move left/right, Wider/Narrower) as the single-pointer alternative to dragging (2.5.7); fixed-width cells truncate text under increased text spacing (1.4.12, pre-audit PA-04).',
   'ui-dialog':
     'Focus moves in and returns on close; the rest of the page is inert (2.4.3, 2.4.11).',
   'ui-drawer': 'Same as the dialog: focus in, focus return, inert page.',
@@ -45,15 +45,19 @@ export const MANUAL_NOTES: Record<string, string> = {
   'ui-tooltip': '1.4.13 Content on hover or focus: dismissible with Escape, hoverable, persistent.',
   'ui-popover': '1.4.13 and focus return to the trigger on Escape.',
   'ui-file-upload':
-    '2.5.7 Dragging movements: the browse button is the alternative to dropping files.',
+    '2.5.7 Dragging movements: the browse button is the alternative to dropping files. Long file names are truncated with no visible full name (pre-audit PA-05).',
   'ui-date-picker': 'Calendar grid navigation and the typed-date format are announced.',
   'ui-date-range-picker': 'Start and end of the range announced in the calendar grid.',
   'ui-calendar': 'Day, today and selected state announced; disabled dates explained.',
   'ui-relative-time': 'The full date is available to assistive technology (not only "2 days ago").',
   'ui-progress': 'Value changes are not over-announced; the label names the task.',
-  'ui-spinner': 'Busy state announced once by the surrounding region.',
+  'ui-spinner':
+    'Busy state announced once by the surrounding region; keeps turning slowly under reduced motion (pre-audit PA-06).',
   'ui-virtual-list': 'Position in the list ("item 40 of 1,000") announced although rows recycle.',
-  'ui-table': 'Sort state and row selection announced.',
+  'ui-table':
+    'Sort state and row selection announced; a focused row control stays clear of the sticky header (2.4.11, fixed in the pre-audit).',
+  'ui-textarea':
+    'The character count is part of the description and is not announced while typing (4.1.3, pre-audit PA-07).',
   'ui-tabs': 'Tab count and selected state announced; panel reachable with Tab.',
   'ui-menu': 'Submenus announced as such; focus returns to the trigger.',
   'ui-split-button': 'Both buttons named; the menu returns focus to the menu button.',

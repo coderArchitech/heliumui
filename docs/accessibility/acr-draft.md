@@ -8,7 +8,7 @@
 | --- | --- |
 | Product | heliumui: `@heliumui/ui` web components, `@heliumui/core`, `@heliumui/tokens` and the React, Angular and Vue adapters |
 | Version | Pre-release (`0.x`, before v1.0) |
-| Report date | 2026-12-15 (draft) |
+| Report date | 2026-12-16 (draft; updated with the [internal pre-audit](./pre-audit-2026-12.md)) |
 | Standard | WCAG 2.2, levels A and AA |
 | Scope | The 75 custom elements in `@heliumui/ui`, in the light, dark and high-contrast themes and the three densities. Apps built with the library are out of scope: several criteria depend on how the app uses the components, and the remarks say which. |
 | Evidence per component | [acr-components.md](./acr-components.md), generated from the Custom Elements Manifest and the component sources by `pnpm --filter docs compliance` (checked by `pnpm lint`) |
@@ -26,13 +26,14 @@ What exists in the repository, and what it does and does not show:
 | Style rules (lint and review) | Logical CSS properties (RTL), a `forced-colors` block, focus ring on `:focus-visible`, durations at 0 under `prefers-reduced-motion` | Per component in [acr-components.md](./acr-components.md) |
 | Server rendering and hydration tests | Content is in the server HTML, so it is readable before scripts run | Every element (P2-37) |
 | Spike S7 (accessibility tree in Chromium) | `aria-activedescendant` and ID references stay inside one shadow root | Chromium accessibility tree only, no screen reader |
+| Internal pre-audit sweep ([pre-audit-2026-12.md](./pre-audit-2026-12.md)) | Every story in Chromium: target size in compact density, reflow at 320 CSS px (LTR and RTL), text spacing, focus visible (also under forced-colours emulation), animations under reduced motion | 2026-12-16, all 494 stories; axe in all three themes (494 of 494 each) and 1,821 Chromium browser tests. Three defects fixed; open findings listed there |
 
 **Not done yet** (needed before any criterion can be marked as supported):
 
 - Screen-reader passes: NVDA with Firefox and Chrome, JAWS with Chrome, VoiceOver with Safari on macOS and iOS, TalkBack with Chrome on Android. None has been run.
 - Manual keyboard pass of every story in Firefox and Safari (only automated keyboard tests exist).
-- Zoom to 200 % and 400 %, reflow at 320 CSS px, text-spacing bookmarklet, Windows High Contrast (forced colours) in Edge.
-- Target-size measurement of the smallest controls in the compact density.
+- Zoom to 200 % and 400 %, reflow and text spacing on real pages (the pre-audit swept every story in Chromium), Windows High Contrast (forced colours) in Edge.
+- Target-size measurement of the smallest controls in real app layouts (the pre-audit measured every story in compact density).
 - The external audit (Gate C) and the audit fixes.
 
 ## Terms
@@ -59,7 +60,7 @@ What exists in the repository, and what it does and does not show:
 | 2.1.2 No keyboard trap | Not yet verified | Modal dialogs and drawers use the native modal dialog (Escape closes); popovers close on Escape and return focus; tests cover focus return. | Manual pass, including the grid's cell editing. |
 | 2.1.4 Character key shortcuts | Not yet verified | Single-key commands (typeahead, arrow keys) are active only while the component has focus; the one page-wide shortcut, Alt+T to the notifications, uses a modifier. | Confirm with the auditor. |
 | 2.2.1 Timing adjustable | Not yet verified | Toasts close after `duration` (5 s by default) but pause while hovered or focused, stay while they have actions, and `duration="0"` keeps them. | Auditor review of the default `duration`; app guidance for important messages. |
-| 2.2.2 Pause, stop, hide | Not yet verified | The skeleton pulse stops under `prefers-reduced-motion`; motion tokens drop to 0 ms there. Loading indicators are the only content that moves on its own. | Check the spinner and indeterminate progress under reduced motion, and how long loading indicators may run. |
+| 2.2.2 Pause, stop, hide | Not yet verified | The skeleton pulse stops under `prefers-reduced-motion`; motion tokens drop to 0 ms there. Loading indicators are the only content that moves on its own: under reduced motion the spinner (also in `ui-button` and lazy tree items) turns once per 2 s and indeterminate progress slides once per 4 s instead of stopping (pre-audit PA-06). | Auditor to accept slowed loading indicators, and how long they may run. |
 | 2.3.1 Three flashes or below threshold | Not yet verified | No flashing content. | Visual check. |
 | 2.4.1 Bypass blocks | App's responsibility | `ui-app-shell` renders a skip link and landmarks. | Skip link with each screen reader. |
 | 2.4.2 Page titled | App's responsibility | — | — |
@@ -90,23 +91,23 @@ What exists in the repository, and what it does and does not show:
 | 1.4.3 Contrast (minimum) | Not yet verified | Token contrast check: 216 of 216 pairs pass in the three themes; axe colour-contrast on every story. | Text over images and custom brand themes (`@heliumui/tokens` brand runtime) are the app's responsibility. |
 | 1.4.4 Resize text | Not yet verified | Sizes in `rem`; controls grow with text. | 200 % zoom and 200 % text-only zoom. |
 | 1.4.5 Images of text | Not applicable | No images of text. | — |
-| 1.4.10 Reflow | Not yet verified | Layout components wrap; tables and the data grid scroll in two dimensions, which the exception for data tables allows. | 320 CSS px check of every story and pattern. |
+| 1.4.10 Reflow | Not yet verified | Layout components wrap; tables and the data grid scroll in two dimensions, which the exception for data tables allows. Pre-audit at 320 CSS px: text fields, the number input, the date pickers and pagination overflowed narrow columns and were fixed (PA-02, PA-03); the remaining overflows are in docs story layouts, not components (PA-11). | 320 CSS px and 400 % zoom check of real pages, in LTR and RTL. |
 | 1.4.11 Non-text contrast | Not yet verified | UI token pairs at 3:1 (borders, focus ring, control states); `forced-colors` blocks (see [acr-components.md](./acr-components.md)). | Visual review of control boundaries and states; forced colours in Edge. |
-| 1.4.12 Text spacing | Not yet verified | No fixed heights on text containers apart from controls, which grow with content. | Text-spacing bookmarklet on every story. |
+| 1.4.12 Text spacing | Not yet verified | No fixed heights on text containers apart from controls, which grow with content. Pre-audit (spacing applied inside shadow roots too): nothing clips vertically; data grid cells in fixed-width columns and long file names in `ui-file-upload` are truncated with an ellipsis (PA-04, PA-05, open). | Text-spacing bookmarklet on real pages; decision on truncated grid cells. |
 | 1.4.13 Content on hover or focus | Not yet verified | Tooltips stay while hovered, close on Escape without moving focus, and show on focus. | Manual check of tooltips and popovers. |
 | 2.4.5 Multiple ways | App's responsibility | — | — |
 | 2.4.6 Headings and labels | App's responsibility | Components take the app's label text. | — |
 | 2.4.7 Focus visible | Not yet verified | Focus ring on `:focus-visible` from tokens, 3:1 against its surroundings, also in forced colours. | Manual keyboard pass in all themes. |
-| 2.4.11 Focus not obscured (minimum) | Not yet verified | Overlays render in the top layer. | Check sticky headers, toasts and the data grid's sticky columns. |
-| 2.5.7 Dragging movements | Not yet verified | Grid column resize and reorder have keyboard alternatives (Alt+Arrow, Alt+Shift+Arrow on a header); file upload has a browse button. A pointer-only alternative to dragging a column edge is not documented. | 2.5.7 asks for a single-pointer alternative: confirm one exists for grid column resize and reorder, or add one. |
-| 2.5.8 Target size (minimum) | Not yet verified | Control heights are at least 24 px in every density (compact `sm` is 1.5rem). | Measure small targets: tag remove buttons, checkbox and radio boxes with their labels, calendar days, pagination, grid header buttons. |
+| 2.4.11 Focus not obscured (minimum) | Not yet verified | Overlays render in the top layer. The data grid keeps focused cells clear of its sticky header and pinned columns (scroll padding); `ui-table` now does the same for its sticky header (PA-01, fixed). Fixed-position toasts can cover content near their corner while shown (PA-08, open). | Check toasts and app-level sticky headers. |
+| 2.5.7 Dragging movements | Not yet verified | Grid column resize and reorder have keyboard alternatives (Alt+Arrow, Alt+Shift+Arrow on a header) and a single-pointer alternative: the header's column menu (in `resizable` and `reorderable` grids) has Move left, Move right, Wider and Narrower (P2-07; PA-09). File upload has a browse button. | Auditor to confirm the column menu satisfies 2.5.7. |
+| 2.5.8 Target size (minimum) | Not yet verified | Control heights are at least 24 px in every density (compact `sm` is 1.5rem). Pre-audit in compact density: the targets under 24 px (checkbox boxes 16–20 px, small switch 16 px high, table and grid row checkboxes 16 px, selectable tags 22 px high) all meet the spacing exception in every story (PA-14). | Measure in real app layouts, where the spacing exception depends on the app. |
 | 3.1.2 Language of parts | Not yet verified | Components translate their own strings from the nearest `lang` (translation packs, P2-36). | Screen-reader pronunciation with a `lang` change. |
 | 3.2.3 Consistent navigation | App's responsibility | — | — |
 | 3.2.4 Consistent identification | App's responsibility | The same component has the same name and role everywhere. | — |
 | 3.3.3 Error suggestion | App's responsibility | Components show the app's error text; native messages come from the browser. | — |
 | 3.3.4 Error prevention (legal, financial, data) | App's responsibility | `ui-dialog` supports confirmation steps. | — |
 | 3.3.8 Accessible authentication (minimum) | App's responsibility | `ui-input` allows paste and password managers (`autocomplete`). | — |
-| 4.1.3 Status messages | Not yet verified | `announce()` from `@heliumui/core` and the toast region use live regions; counts and validation are announced without moving focus. | Screen-reader pass of toasts, character counts, selection counts and loading states. |
+| 4.1.3 Status messages | Not yet verified | `announce()` from `@heliumui/core` and the toast region use live regions; selection counts and validation errors are announced without moving focus. The textarea's character count is part of its description, read on focus, not announced while typing (PA-07, open). Error text is an `aria-live` region inside each control's shadow root (PA-12). | Screen-reader pass of toasts, character counts, selection counts, loading states and error text. |
 
 ## What is left for people
 
