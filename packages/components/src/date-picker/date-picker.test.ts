@@ -489,4 +489,15 @@ describe('ui-date-picker', () => {
       expect(new FormData(form).has('start')).toBe(false);
     });
   });
+
+  test('shrinks to a narrow grid column instead of overflowing it (WCAG 1.4.10)', async () => {
+    const root = await fixture<HTMLDivElement>(
+      html`<div style="display: grid; inline-size: 160px">
+        <ui-date-picker label="Start"></ui-date-picker>
+      </div>`,
+    );
+    const el = root.querySelector<UiDatePicker>('ui-date-picker')!;
+    await el.updateComplete;
+    expect(el.getBoundingClientRect().width).toBeLessThanOrEqual(160);
+  });
 });

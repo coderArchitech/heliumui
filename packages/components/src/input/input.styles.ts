@@ -58,6 +58,9 @@ export default css`
   [part='control'] {
     flex: 1;
     min-inline-size: 0;
+    /* A percentage width lets the field shrink below the input's intrinsic size, so it
+       reflows at 320 CSS px (WCAG 1.4.10); flex still sets the used width. */
+    inline-size: 100%;
     align-self: stretch;
     padding: 0;
     border: 0;

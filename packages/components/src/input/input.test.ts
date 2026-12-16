@@ -401,4 +401,17 @@ describe('ui-input', () => {
       expect(prefix.left).toBeGreaterThan(control.left);
     });
   });
+
+  test('shrinks to a narrow grid column instead of overflowing it (WCAG 1.4.10)', async () => {
+    const root = await fixture<HTMLDivElement>(
+      html`<div style="display: grid; inline-size: 160px">
+        <ui-input label="Price" value="120"
+          ><span slot="prefix">$</span><span slot="suffix">USD</span></ui-input
+        >
+      </div>`,
+    );
+    const el = root.querySelector<UiInput>('ui-input')!;
+    await el.updateComplete;
+    expect(el.getBoundingClientRect().width).toBeLessThanOrEqual(160);
+  });
 });
