@@ -22,6 +22,7 @@
     "size": "size-limit && node scripts/adapter-size.ts",
     "pack:check": "node scripts/pack-check.ts",
     "release": "node tools/release/src/cli.ts publish",
+    "release:readiness": "node tools/release/src/cli.ts readiness",
     "e2e": "playwright test -c e2e/playwright.config.ts",
     "api-diff": "node tools/api-diff/src/cli.ts",
     "new:component": "plop --plopfile scripts/new-component/plopfile.js --dest . component",

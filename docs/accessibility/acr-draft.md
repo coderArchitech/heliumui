@@ -26,7 +26,7 @@ What exists in the repository, and what it does and does not show:
 | Style rules (lint and review) | Logical CSS properties (RTL), a `forced-colors` block, focus ring on `:focus-visible`, durations at 0 under `prefers-reduced-motion` | Per component in [acr-components.md](./acr-components.md) |
 | Server rendering and hydration tests | Content is in the server HTML, so it is readable before scripts run | Every element (P2-37) |
 | Spike S7 (accessibility tree in Chromium) | `aria-activedescendant` and ID references stay inside one shadow root | Chromium accessibility tree only, no screen reader |
-| Internal pre-audit sweep ([pre-audit-2026-12.md](./pre-audit-2026-12.md)) | Every story in Chromium: target size in compact density, reflow at 320 CSS px (LTR and RTL), text spacing, focus visible (also under forced-colours emulation), animations under reduced motion | 2026-12-16, all 494 stories; axe in all three themes (494 of 494 each) and 1,816 Chromium browser tests. Three defects fixed; open findings listed there |
+| Internal pre-audit sweep ([pre-audit-2026-12.md](./pre-audit-2026-12.md)) | Every story in Chromium: target size in compact density, reflow at 320 CSS px (LTR and RTL), text spacing, focus visible (also under forced-colours emulation), animations under reduced motion | 2026-12-16, all 494 stories; axe in all three themes (494 of 494 each) and 1,821 Chromium browser tests. Three defects fixed; open findings listed there |
 
 **Not done yet** (needed before any criterion can be marked as supported):
 

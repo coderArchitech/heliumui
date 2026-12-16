@@ -1923,6 +1923,8 @@ All published packages share one version number (Changesets "fixed" group). User
 | PR snapshot | `pr-<number>` | `snapshot.yml` label | Try a fix in a real app before merge |
 | LTS | `v1-lts` | `release/v1` branch with its own Changesets flow | Previous major, 12 months of fixes |
 
+As built (R-12 prep): `tools/release` takes a prerelease's dist-tag from its first identifier, so the v1.0 release candidate (`changeset pre enter rc` on the `next` branch, versions `1.0.0-rc.N`) publishes under `rc` and leaves `next` free; pre mode is exited on a branch merged into `main`, so `1.0.0` itself is published from `main`. Runbook and entry criteria (`pnpm release:readiness`): docs/contributing/release-candidate.md.
+
 **Semver enforcement**
 
 `tools/api-diff.ts` downloads `custom-elements.json` from the latest published `@acme/ui` and compares it with the PR's manifest:

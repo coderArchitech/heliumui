@@ -48,6 +48,8 @@ Then merge `next` into `main` and the normal stable release runs. Do not merge `
 
 `release.yml` runs on pushes to `next` too, and `tools/release` publishes a `-next.N` version under the `next` dist-tag (never `latest`).
 
+The dist-tag is the prerelease's first identifier, so `pnpm changeset pre enter rc` gives `-rc.N` versions under the `rc` dist-tag. The v1.0 release candidate works that way: see [release-candidate.md](release-candidate.md) for its runbook and `pnpm release:readiness` for its entry criteria. A stable version pushed to `next` would publish to `latest`, so exit pre mode on a branch that merges into `main` rather than versioning on `next`.
+
 ## Release workflow (`release.yml`)
 
 Every push to `main`, `next` or `release/v*` runs [`.github/workflows/release.yml`](../../.github/workflows/release.yml):
