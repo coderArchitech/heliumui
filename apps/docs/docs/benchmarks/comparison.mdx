@@ -1,0 +1,98 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Benchmarks/Comparison" />
+
+# Comparison with other libraries
+
+How heliumui compares with Web Awesome, Shoelace and Material Web on bundle size and render time, for every component the libraries share and for a typical B2B page (task R-14, TDD §25). Measured on 2026-12-15, before v1.0.
+
+## Summary
+
+- **Size:** heliumui is the smallest in every comparable row, minified, gzip and brotli. For the B2B page it ships 18.1 KB brotli against 39.5 KB (Shoelace), 40.2 KB (Material Web) and 58.4 KB (Web Awesome).
+- **Render time:** heliumui is the fastest in every comparable row. For the B2B page: 25.5 ms against 39.3 ms (Shoelace), 47.9 ms (Web Awesome) and 61.0 ms (Material Web).
+- **Not compared:** none of the pinned packages has a combobox, date picker or data grid, and Material Web has no tooltip. Those rows show heliumui's own numbers only, so they say nothing about how it compares.
+
+## Method
+
+|                     |                                                                                                                                                                                                                                                                                                                       |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Versions            | heliumui from the workspace build (0.0.0, before v1.0); `@awesome.me/webawesome` 3.15.0; `@shoelace-style/shoelace` 2.20.1; `@material/web` 2.5.0 (pinned in `apps/benchmarks/package.json`)                                                                                                                          |
+| Browser and machine | Chromium 158.0.8127.36 headless (Playwright), Linux container with 4 vCPUs and no GPU                                                                                                                                                                                                                                 |
+| Bundle              | esbuild, minified ESM, `production` condition; the component modules and everything they import, Lit included; theme CSS excluded for every library. Gzip level 9, brotli quality 11                                                                                                                                  |
+| Render              | Time from creating the instances to the frame after they are rendered and laid out: elements created into a fragment, appended, every element's first update awaited, style and layout forced, one more frame. A fresh page per sample                                                                                |
+| Samples             | Median of 21 samples per library and component. Samples rotate through all libraries, so drift in the machine's speed does not favour one                                                                                                                                                                             |
+| Instances           | 1,000 for button, input and checkbox; 100 for the composite components; ten data grids of 1,000 rows × 8 columns; one page                                                                                                                                                                                            |
+| Same work           | Each library renders the same content (labels, eight options, three tabs, four menu items) with its own elements. Where a library needs more of its own markup for the same job, that is part of its work (Material Web's headline slots); where it lacks a part, plain elements stand in (Material Web's tab panels) |
+
+Overlays (select, dialog, menu, tooltip) are measured closed, as a page first renders them; opening is not compared here. Absolute times depend on the machine; compare the libraries with each other within the table.
+
+Re-run with `PW_CHROMIUM_PATH=/path/to/chromium COMPARE_RUNS=21 pnpm --filter benchmarks compare` after `pnpm build`. Pull requests run the same suite and report heliumui's change against `main` ([benchmarks.md](https://github.com/coderArchitech/heliumui/blob/main/docs/contributing/benchmarks.md#competitor-comparison)).
+
+## Results
+
+Lower is better. "–" rows are left out.
+
+| Component          | Library      | Version           | Min      | Gzip    | Brotli  | Render (median) |
+| ------------------ | ------------ | ----------------- | -------- | ------- | ------- | --------------- |
+| button             | **heliumui** | 0.0.0 (workspace) | 21.7 KB  | 8.3 KB  | 7.4 KB  | 76.3 ms         |
+| button             | Web Awesome  | 3.15.0            | 162.8 KB | 39.7 KB | 33.6 KB | 150.8 ms        |
+| button             | Shoelace     | 2.20.1            | 62.2 KB  | 18.2 KB | 15.7 KB | 141.1 ms        |
+| button             | Material Web | 2.5.0             | 48.4 KB  | 14.1 KB | 12.6 KB | 300.9 ms        |
+| input              | **heliumui** | 0.0.0 (workspace) | 25.6 KB  | 9.2 KB  | 8.3 KB  | 112.1 ms        |
+| input              | Web Awesome  | 3.15.0            | 158.0 KB | 39.2 KB | 33.5 KB | 207.9 ms        |
+| input              | Shoelace     | 2.20.1            | 59.6 KB  | 17.8 KB | 15.6 KB | 209.6 ms        |
+| input              | Material Web | 2.5.0             | 83.9 KB  | 19.5 KB | 16.6 KB | 563.9 ms        |
+| checkbox           | **heliumui** | 0.0.0 (workspace) | 24.9 KB  | 8.9 KB  | 8.0 KB  | 100.1 ms        |
+| checkbox           | Web Awesome  | 3.15.0            | 140.0 KB | 33.8 KB | 28.5 KB | 273.2 ms        |
+| checkbox           | Shoelace     | 2.20.1            | 47.7 KB  | 15.0 KB | 13.2 KB | 140.4 ms        |
+| checkbox           | Material Web | 2.5.0             | 45.2 KB  | 13.5 KB | 12.1 KB | 260.4 ms        |
+| select (×100)      | **heliumui** | 0.0.0 (workspace) | 37.4 KB  | 12.7 KB | 11.5 KB | 66.8 ms         |
+| select (×100)      | Web Awesome  | 3.15.0            | 232.8 KB | 59.3 KB | 49.8 KB | 148.0 ms        |
+| select (×100)      | Shoelace     | 2.20.1            | 106.7 KB | 31.7 KB | 27.5 KB | 129.4 ms        |
+| select (×100)      | Material Web | 2.5.0             | 131.5 KB | 31.2 KB | 26.6 KB | 285.3 ms        |
+| dialog (×100)      | **heliumui** | 0.0.0 (workspace) | 42.7 KB  | 14.4 KB | 13.0 KB | 44.4 ms         |
+| dialog (×100)      | Web Awesome  | 3.15.0            | 192.2 KB | 47.5 KB | 39.6 KB | 109.5 ms        |
+| dialog (×100)      | Shoelace     | 2.20.1            | 98.6 KB  | 25.6 KB | 22.2 KB | 82.0 ms         |
+| dialog (×100)      | Material Web | 2.5.0             | 127.6 KB | 28.8 KB | 24.4 KB | 111.8 ms        |
+| tabs (×100)        | **heliumui** | 0.0.0 (workspace) | 27.4 KB  | 9.7 KB  | 8.7 KB  | 59.5 ms         |
+| tabs (×100)        | Web Awesome  | 3.15.0            | 179.8 KB | 43.0 KB | 36.6 KB | 86.2 ms         |
+| tabs (×100)        | Shoelace     | 2.20.1            | 58.4 KB  | 17.8 KB | 15.7 KB | 82.4 ms         |
+| tabs (×100)        | Material Web | 2.5.0             | 48.3 KB  | 14.0 KB | 12.5 KB | 119.1 ms        |
+| menu (×100)        | **heliumui** | 0.0.0 (workspace) | 38.9 KB  | 13.2 KB | 11.9 KB | 56.8 ms         |
+| menu (×100)        | Web Awesome  | 3.15.0            | 221.1 KB | 57.1 KB | 48.0 KB | 110.3 ms        |
+| menu (×100)        | Shoelace     | 2.20.1            | 116.0 KB | 33.8 KB | 29.5 KB | 439.5 ms        |
+| menu (×100)        | Material Web | 2.5.0             | 85.1 KB  | 23.2 KB | 20.6 KB | 153.0 ms        |
+| tooltip (×100)     | **heliumui** | 0.0.0 (workspace) | 30.3 KB  | 11.0 KB | 9.9 KB  | 35.2 ms         |
+| tooltip (×100)     | Web Awesome  | 3.15.0            | 202.7 KB | 52.4 KB | 44.5 KB | 64.1 ms         |
+| tooltip (×100)     | Shoelace     | 2.20.1            | 95.5 KB  | 28.8 KB | 25.3 KB | 50.9 ms         |
+| combobox (×100)    | **heliumui** | 0.0.0 (workspace) | 43.9 KB  | 15.2 KB | 13.8 KB | 83.3 ms         |
+| date-picker (×100) | **heliumui** | 0.0.0 (workspace) | 44.0 KB  | 15.3 KB | 13.9 KB | 148.9 ms        |
+| data-grid (×10)    | **heliumui** | 0.0.0 (workspace) | 74.7 KB  | 25.6 KB | 22.9 KB | 79.4 ms         |
+| b2b-page (×1)      | **heliumui** | 0.0.0 (workspace) | 76.1 KB  | 20.1 KB | 18.1 KB | 25.5 ms         |
+| b2b-page (×1)      | Web Awesome  | 3.15.0            | 290.2 KB | 71.0 KB | 58.4 KB | 47.9 ms         |
+| b2b-page (×1)      | Shoelace     | 2.20.1            | 196.8 KB | 48.2 KB | 39.5 KB | 39.3 ms         |
+| b2b-page (×1)      | Material Web | 2.5.0             | 233.3 KB | 49.1 KB | 40.2 KB | 61.0 ms         |
+
+Raw numbers, every sample included: [compare-2026-12-15.json](./benchmarks/compare-2026-12-15.json).
+
+### What each case renders
+
+- **button, input, checkbox:** one element per instance with a label.
+- **select:** a labelled select with eight options.
+- **dialog:** a closed dialog with a title, a text field and two footer buttons.
+- **tabs:** three tabs and three panels. Material Web tabs have no panel element; plain `<div role="tabpanel">` elements stand in.
+- **menu:** a closed menu of four items with its trigger button (Web Awesome's dropdown, Shoelace's `sl-dropdown` with `sl-menu`, Material Web's `md-menu` anchored to a button).
+- **tooltip:** a hidden tooltip on a button. Material Web has no tooltip.
+- **combobox:** a filterable text field with 50 options (heliumui only).
+- **date-picker:** a date field with a value (heliumui only).
+- **data-grid:** ten grids of 1,000 rows × 8 columns, each 600 px tall, virtualised (heliumui only). Re-measured on 2026-12-17 with ten grids instead of one, because a single grid (~15–20 ms) was too short for the 5% gate in CI; the other rows are from 2026-12-15.
+- **b2b-page:** a settings page: three tabs, a form of 12 text fields, 4 selects, 6 checkboxes and 2 switches, Save and Cancel, and a closed confirmation dialog.
+
+## Gaps and open questions
+
+heliumui is ahead on every metric where the libraries can be compared. What this comparison does not show, and is tracked for after this run:
+
+- **Combobox, date picker and data grid have no head-to-head.** The pinned libraries have no equivalent. A comparison against libraries that do (for example a data grid library) needs its own pinned versions and is not part of this suite.
+- **Opening overlays is not measured** for any library. `select-open-10k` and `dialog-cycle-100` time heliumui's own overlays against `main` ([benchmarks.md](https://github.com/coderArchitech/heliumui/blob/main/docs/contributing/benchmarks.md)).
+- **The date picker is the slowest heliumui element per instance** here (about 1.5 ms each, 100 in 149 ms); it has no competitor to compare with, but it is worth profiling.
+- heliumui's own absolute budget for 1,000 buttons (30 ms) is not met on this machine (76 ms here, still about half of the next library); see the R-10 notes in the contributing guide.

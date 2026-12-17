@@ -29,7 +29,6 @@ Runs on Node 24 type stripping (no build step). Without `--adapter` it analyses 
 | Import | What it is |
 | --- | --- |
 | `codegen` | `run()`, `runAdapter()` and the generator functions (`src/index.ts`) |
-| `codegen/minify-css` | The Vite plugin that minifies Lit `css` literals in the library and CDN builds |
 
 ## Layout
 

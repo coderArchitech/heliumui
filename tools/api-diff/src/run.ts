@@ -30,6 +30,8 @@ export const USAGE = `Usage: api-diff [options]
   --fallback-base <file>  Used when the package is not published yet or the registry is unreachable
   --changesets <dir>      Fail when the pending changesets request a smaller bump than needed
   --group <pattern>       Packages whose changesets count (default: @heliumui/*)
+  --override              With --changesets: report a too-small bump but exit 0 (the PR has the
+                          reviewed api-diff-override label; CI sets it from API_DIFF_OVERRIDE)
   --format <f>            text | markdown | json (default: text)
   --out <file>            Also write the report to this file
   --summary               Also append the Markdown report to $GITHUB_STEP_SUMMARY
@@ -58,6 +60,7 @@ export async function run(argv: string[], io: RunIo): Promise<number> {
         'fallback-base': { type: 'string' },
         changesets: { type: 'string' },
         group: { type: 'string', default: '@heliumui/*' },
+        override: { type: 'boolean', default: false },
         format: { type: 'string', default: 'text' },
         out: { type: 'string' },
         summary: { type: 'boolean', default: false },
@@ -115,6 +118,16 @@ export async function run(argv: string[], io: RunIo): Promise<number> {
   }
 
   if (requested !== undefined && BUMP_ORDER.indexOf(requested) < BUMP_ORDER.indexOf(result.bump)) {
+    if (values.override || io.env.API_DIFF_OVERRIDE === 'true') {
+      const note =
+        `api-diff: the API changes need a ${result.bump} bump and the changesets request ${requested}; ` +
+        `allowed by the api-diff-override label.\n`;
+      io.stdout(note);
+      if (values.summary && io.env.GITHUB_STEP_SUMMARY) {
+        await appendFile(io.env.GITHUB_STEP_SUMMARY, `\n> [!WARNING]\n> ${note}`);
+      }
+      return 0;
+    }
     io.stderr(
       `api-diff: the API changes need a ${result.bump} bump, but the changesets request ${requested}. ` +
         `Add a changeset with a ${result.bump} bump, or ask a maintainer for the api-diff-override label.\n`,

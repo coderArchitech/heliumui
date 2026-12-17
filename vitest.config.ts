@@ -72,6 +72,7 @@ export default defineConfig({
           // it moves to Vitest. See docs/contributing/testing.md.
           include: [
             'packages/codegen/**/*.test.ts',
+            'tools/minify-css/**/*.test.ts',
             'packages/{core,components}/src/**/*.node.test.ts',
             'packages/components/src/data-grid/model/**/*.test.ts',
             'scripts/**/*.test.ts',
@@ -90,9 +91,57 @@ export default defineConfig({
             '**/dist/**',
             '**/data-grid/model/**',
             '**/*.node.test.ts',
+            '**/*.visual.test.ts',
           ],
           setupFiles: ['tools/test/setup.ts'],
           browser: browser(['chromium', 'firefox', 'webkit']),
+        },
+      },
+      {
+        // Visual regression (TDD §21, ADR-010): screenshots compared with baselines committed in
+        // `__visual__/` (not `__screenshots__/`, which holds ignored failure captures). Baselines
+        // only from the Playwright image; visual-update.yml regenerates them. Not part of PR CI
+        // yet: nightly.yml runs it, and it becomes a required check once ADR-010's three clean
+        // runs per engine have passed in the image.
+        extends: true,
+        test: {
+          name: 'visual',
+          include: ['packages/components/src/**/*.visual.test.ts'],
+          setupFiles: ['tools/test/setup.ts'],
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright(),
+            screenshotFailures: false,
+            expect: {
+              toMatchScreenshot: {
+                resolveScreenshotPath: ({
+                  root,
+                  testFileDirectory,
+                  testFileName,
+                  arg,
+                  browserName,
+                  platform,
+                  ext,
+                }) =>
+                  `${root}/${testFileDirectory}/__visual__/${testFileName}/${arg}-${browserName}-${platform}${ext}`,
+              },
+            },
+            instances: [
+              {
+                browser: 'chromium',
+                // Without it consecutive captures alternate between two images (spike S8).
+                provider: playwright({
+                  launchOptions: {
+                    ...(chromiumPath ? { executablePath: chromiumPath } : {}),
+                    args: ['--disable-partial-raster', ...(chromiumPath ? ['--no-sandbox'] : [])],
+                  },
+                }),
+              },
+              { browser: 'firefox', provider: playwright() },
+              { browser: 'webkit', provider: playwright() },
+            ],
+          },
         },
       },
       {

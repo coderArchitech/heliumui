@@ -1,9 +1,9 @@
 /**
- * Competitor comparison (TDD §25, R-13): bundles each component of `src/components.ts` from
- * heliumui, Web Awesome, Shoelace and Material Web with esbuild (minified ESM, theme CSS left
- * out), reports min/gzip/brotli sizes and the median time to create, render and lay out 1,000
- * instances in Chromium, and compares heliumui with the base branch when `BENCH_BASE_DIR`
- * holds a built checkout of it.
+ * Competitor comparison (TDD §25, R-13, R-14): bundles each component of `src/components.ts`
+ * from heliumui, Web Awesome, Shoelace and Material Web with esbuild (minified ESM, theme CSS
+ * left out), reports min/gzip/brotli sizes and the median time to create, render and lay out
+ * the case's instances (1,000 by default; 100 composites; one grid or page) in Chromium, and
+ * compares heliumui with the base branch when `BENCH_BASE_DIR` holds a built checkout of it.
  *
  * Writes `dist/compare.md` (also `$GITHUB_STEP_SUMMARY`, and `COMPARE_REPORT` when set) and
  * `dist/compare.json`. Exits 1 when a heliumui number got worse than on the base (brotli size
@@ -36,6 +36,7 @@ import {
 const COMPARE_DIR = resolve(import.meta.dirname, '..');
 const DIST = join(COMPARE_DIR, 'dist');
 const INSTANCES = 1000;
+const countOf = (c: ComponentCase) => c.count ?? INSTANCES;
 const SIZE_TOLERANCE_PCT = 1;
 const RENDER_TOLERANCE_PCT = 5;
 export const MARKER = '<!-- heliumui-compare -->';
@@ -46,6 +47,7 @@ const only = env.COMPARE_ONLY?.split(',').map((s) => s.trim());
 
 interface Target {
   component: string;
+  count: number;
   library: LibraryId;
   /** heliumui only: which checkout. */
   impl?: Impl['id'];
@@ -68,7 +70,10 @@ function versionOf(library: LibraryId, impl?: Impl): string {
 async function bundle(target: Target, impl?: Impl): Promise<void> {
   const result = await build({
     stdin: {
-      contents: `import ${JSON.stringify(target.variant.import)};\n`,
+      contents: [target.variant.import]
+        .flat()
+        .map((specifier) => `import ${JSON.stringify(specifier)};\n`)
+        .join(''),
       resolveDir: join(COMPARE_DIR, '..'),
       sourcefile: `${target.component}-${target.library}.entry.js`,
     },
@@ -93,36 +98,64 @@ async function bundle(target: Target, impl?: Impl): Promise<void> {
   };
 }
 
+/** What the page needs to build one sample (`Variant` plus the count). */
+type RenderArgs = [
+  tag: string,
+  text: string | undefined,
+  attrs: Record<string, string>,
+  html: string | undefined,
+  props: Record<string, unknown> | undefined,
+  count: number,
+];
+
 /** Runs in the page: creates, renders and lays out `count` instances; returns ms. */
-async function renderInPage([tag, text, attrs, count]: [
-  string,
-  string | undefined,
-  Record<string, string>,
-  number,
-]) {
+async function renderInPage([tag, text, attrs, html, props, count]: RenderArgs) {
   const fill = (s: string, i: number) => s.replaceAll('{i}', String(i));
   const host = document.getElementById('host')!;
+  const init = props ? (el: Element) => Object.assign(el, props) : null;
+  const template = document.createElement('template');
   await new Promise(requestAnimationFrame);
   const start = performance.now();
   const fragment = document.createDocumentFragment();
   for (let i = 0; i < count; i++) {
-    const el = document.createElement(tag);
-    for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, fill(value, i));
-    if (text) el.textContent = fill(text, i);
-    fragment.append(el);
+    if (html) {
+      // Static markup from compare/src/components.ts, never user input, in a page that only
+      // this harness loads; the TDD §26 markup-sink rule is for shipped code.
+      // eslint-disable-next-line no-restricted-syntax
+      template.innerHTML = fill(html, i);
+      const content = document.importNode(template.content, true);
+      if (init) content.querySelectorAll(tag).forEach(init);
+      fragment.append(content);
+    } else {
+      const el = document.createElement(tag);
+      for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, fill(value, i));
+      if (text) el.textContent = fill(text, i);
+      init?.(el);
+      fragment.append(el);
+    }
   }
   host.append(fragment);
+  // Every library here is Lit-based: wait for each element's first update, children included.
   await Promise.all(
-    [...host.children].map(
+    [...host.querySelectorAll('*')].map(
       (el) => (el as Element & { updateComplete?: Promise<unknown> }).updateComplete,
     ),
   );
   void document.body.offsetHeight; // style and layout
   await new Promise(requestAnimationFrame);
   const ms = performance.now() - start;
-  const rendered = !!host.firstElementChild?.shadowRoot?.childElementCount;
+  const measured = host.querySelectorAll(tag);
+  const rendered = measured.length === count && !!measured[0]?.shadowRoot?.childElementCount;
   return { ms, rendered };
 }
+
+/** Custom elements the instance markup uses, so the page waits until all are defined. */
+const tagsOf = (variant: Variant) => [
+  ...new Set([
+    variant.tag,
+    ...[...(variant.html ?? '').matchAll(/<([a-z]+-[a-z0-9-]+)/g)].map((m) => m[1]!),
+  ]),
+];
 
 const cases: ComponentCase[] = COMPONENTS.filter((c) => !only || only.includes(c.component));
 const implList = impls();
@@ -138,6 +171,7 @@ for (const c of cases) {
       const key = impl ? `${lib.id}-${impl.id}` : lib.id;
       const target: Target = {
         component: c.component,
+        count: countOf(c),
         library: lib.id,
         impl: impl?.id,
         variant,
@@ -164,10 +198,14 @@ const browser = await chromium.launch(
 const browserVersion = browser.version();
 try {
   // Interleave: every run measures each target once, in a rotating order, so drift in the
-  // machine's speed spreads over all libraries instead of favouring one.
+  // machine's speed spreads over all libraries instead of favouring one. Every other run goes
+  // through the list backwards, so the PR and base builds of a component (adjacent in the list)
+  // take turns going first.
+  const reversed = [...targets].reverse();
   for (let run = 0; run < runs; run++) {
-    for (let k = 0; k < targets.length; k++) {
-      const target = targets[(k + run) % targets.length]!;
+    const order = run % 2 ? reversed : targets;
+    for (let k = 0; k < order.length; k++) {
+      const target = order[(k + run) % order.length]!;
       const page = await browser.newPage();
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
@@ -175,13 +213,19 @@ try {
         '<!doctype html><html lang="en"><body><div id="host"></div></body></html>',
       );
       await page.addScriptTag({ path: target.file, type: 'module' });
-      await page.waitForFunction((tag) => !!customElements.get(tag), target.variant.tag);
+      await page.waitForFunction(
+        (tags) => tags.every((tag) => !!customElements.get(tag)),
+        tagsOf(target.variant),
+        { timeout: 10_000 },
+      );
       const { ms, rendered } = await page.evaluate(renderInPage, [
         target.variant.tag,
         target.variant.text,
         target.variant.attrs ?? {},
-        INSTANCES,
-      ] as [string, string | undefined, Record<string, string>, number]);
+        target.variant.html,
+        target.variant.props,
+        target.count,
+      ] satisfies RenderArgs);
       await page.close();
       if (errors.length || !rendered) {
         throw new Error(`${target.variant.tag}: ${errors.join('; ') || 'rendered nothing'}`);
@@ -203,19 +247,21 @@ const find = (component: string, library: LibraryId, impl?: Impl['id']) =>
   targets.find((t) => t.component === component && t.library === library && t.impl === impl);
 
 const regressions: string[] = [];
+const label = (c: ComponentCase) =>
+  countOf(c) === INSTANCES ? c.component : `${c.component} (×${countOf(c).toLocaleString('en')})`;
 const hasMain = implList.some((i) => i.id === 'main');
 const accepted = env.PERF_REGRESSION_ACCEPTED === 'true';
 const lines = [
   MARKER,
   '## Competitor comparison',
   '',
-  `Bundle: esbuild, minified ESM, the component's own module and everything it imports (Lit included), theme CSS excluded. Render: median of ${runs} runs of creating, rendering and laying out ${INSTANCES.toLocaleString('en')} instances in Chromium (lower is better).${
+  `Bundle: esbuild, minified ESM, the component's own module and everything it imports (Lit included), theme CSS excluded. Render: median of ${runs} runs of creating, rendering and laying out the instances in Chromium (lower is better; ${INSTANCES.toLocaleString('en')} unless the table says otherwise).${
     hasMain
       ? ` heliumui is compared with the base branch: more than ${SIZE_TOLERANCE_PCT}% larger (brotli) or ${RENDER_TOLERANCE_PCT}% slower (median, and significant at p < 0.05) fails \`quality-gates\` unless the PR has the \`perf-regression-accepted\` label. Competitor numbers are report-only.`
       : ' The base branch has no built heliumui, so there is no change to report yet.'
   }`,
   '',
-  '| Component | Library | Version | Min | Gzip | Brotli | Render 1,000 (median) | vs base |',
+  '| Component | Library | Version | Min | Gzip | Brotli | Render (median) | vs base |',
   '| --- | --- | --- | --- | --- | --- | --- | --- |',
 ];
 const json: unknown[] = [];
@@ -223,7 +269,7 @@ for (const c of cases) {
   for (const lib of LIBRARIES) {
     const target = find(c.component, lib.id, lib.id === 'heliumui' ? 'pr' : undefined);
     if (!target) {
-      lines.push(`| ${c.component} | ${lib.name} | – | – | – | – | – | |`);
+      lines.push(`| ${label(c)} | ${lib.name} | – | – | – | – | – | |`);
       continue;
     }
     const impl = lib.id === 'heliumui' ? implList[0] : undefined;
@@ -244,10 +290,11 @@ for (const c of cases) {
     }
     const name = lib.id === 'heliumui' ? '**heliumui**' : lib.name;
     lines.push(
-      `| ${c.component} | ${name} | ${versionOf(lib.id, impl)} | ${kb(target.size!.min)} | ${kb(target.size!.gzip)} | ${kb(target.size!.brotli)} | ${time.toFixed(1)} ms | ${delta} |`,
+      `| ${label(c)} | ${name} | ${versionOf(lib.id, impl)} | ${kb(target.size!.min)} | ${kb(target.size!.gzip)} | ${kb(target.size!.brotli)} | ${time.toFixed(1)} ms | ${delta} |`,
     );
     json.push({
       component: c.component,
+      instances: countOf(c),
       library: lib.id,
       version: versionOf(lib.id, impl),
       tag: target.variant.tag,
@@ -259,6 +306,10 @@ for (const c of cases) {
   }
 }
 lines.push('');
+const notes = cases.filter((c) => c.note);
+if (notes.length) {
+  lines.push(...notes.map((c) => `- **${c.component}**: ${c.note}`), '');
+}
 if (regressions.length) {
   lines.push(
     accepted

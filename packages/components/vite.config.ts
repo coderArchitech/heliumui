@@ -5,7 +5,7 @@
 // (`src/autoload*.ts`) and CDN-only component entries (`src/<name>/cdn.ts`) are built by
 // `vite.cdn.config.ts` only.
 import { globSync, readFileSync } from 'node:fs';
-import { minifyCssPlugin } from 'codegen/minify-css';
+import { minifyCssPlugin } from 'minify-css';
 import { defineConfig, type Plugin } from 'vite';
 import pkg from './package.json' with { type: 'json' };
 

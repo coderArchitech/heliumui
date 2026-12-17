@@ -553,4 +553,15 @@ describe('ui-date-range-picker', () => {
       expect([...new FormData(form)]).toEqual([]);
     });
   });
+
+  test('shrinks to a narrow grid column instead of overflowing it (WCAG 1.4.10)', async () => {
+    const root = await fixture<HTMLDivElement>(
+      html`<div style="display: grid; inline-size: 160px">
+        <ui-date-range-picker label="Period"></ui-date-range-picker>
+      </div>`,
+    );
+    const el = root.querySelector<UiDateRangePicker>('ui-date-range-picker')!;
+    await el.updateComplete;
+    expect(el.getBoundingClientRect().width).toBeLessThanOrEqual(160);
+  });
 });

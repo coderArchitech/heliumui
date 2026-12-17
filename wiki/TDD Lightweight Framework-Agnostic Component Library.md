@@ -1744,7 +1744,8 @@ export const Loading = {
 
 - Git integration builds a **preview** for every PR (`turbo-ignore` skips unaffected PRs).
 - **Production** is deployed only by the release workflow with the Vercel CLI (`vercel deploy --prebuilt --prod`), so docs never get ahead of npm. Automatic production deploys from `main` are turned off in `vercel.json`.
-- A separate Vercel project per previous major (`docs-v1` on `release/v1`) serves versioned docs \[FR-DOCS-5\].
+- A separate Vercel project per previous major (`docs-v1` on `release/v1`) serves versioned docs \[FR-DOCS-5\]. As built (R-11): the release workflow's `docs` job maps the branch to a GitHub environment (`main` → `production-docs`, `release/v1` → `docs-v1`) whose `VERCEL_PROJECT_ID` picks the project, `docs-deploy.yml` takes that environment as an input, and `vercel.json` also turns off Git deploys from `release/v*`. Setup steps: [docs-site.md](../docs/contributing/docs-site.md#versioned-docs).
+- A CI script fails when a component has no page or its page is incomplete (`apps/docs/scripts/check-mdx.ts`, part of `pnpm lint`). As built (R-11) it also checks that the badges, framework tabs and API tables cover the page's own elements (API tables for every element), that each element has `@status`, `@size` and `@ssr`, that "Accessibility" publishes a key map (`<KeyboardTable>`, required when the component exports a map, or a `**Keyboard:**` point) and at least two more points, that "Variants" shows a story, that "Do and don't" has both, that "Related components" names one. A page with a TODO is a draft, allowed only for an `experimental` component (the scaffold writes TODOs); the content checks wait until its TODOs are gone.
 
 ```json
 {
@@ -1922,6 +1923,8 @@ All published packages share one version number (Changesets "fixed" group). User
 | PR snapshot | `pr-<number>` | `snapshot.yml` label | Try a fix in a real app before merge |
 | LTS | `v1-lts` | `release/v1` branch with its own Changesets flow | Previous major, 12 months of fixes |
 
+As built (R-12 prep): `tools/release` takes a prerelease's dist-tag from its first identifier, so the v1.0 release candidate (`changeset pre enter rc` on the `next` branch, versions `1.0.0-rc.N`) publishes under `rc` and leaves `next` free; pre mode is exited on a branch merged into `main`, so `1.0.0` itself is published from `main`. Runbook and entry criteria (`pnpm release:readiness`): docs/contributing/release-candidate.md.
+
 **Semver enforcement**
 
 `tools/api-diff.ts` downloads `custom-elements.json` from the latest published `@acme/ui` and compares it with the PR's manifest:
@@ -1981,7 +1984,7 @@ Performance is enforced by three automated measurements: bundle size per entry p
 | `dialog-cycle-100` | Open and close 100 dialogs | ≤ 5% slower than `main` |
 | `grid-100k-scroll` | Scroll 100,000 × 20 grid for 5 s (Playwright trace, not Tachometer) | ≥ 58 fps average; no frame > 50 ms |
 
-Tachometer runs each benchmark against `main` and the PR in the same CI job and browser, so machine noise cancels out. A regression past the threshold fails the `quality-gates` job. Implementation (R-07, [benchmarks.md](../docs/contributing/benchmarks.md)): the benchmark list is data in `apps/benchmarks/src/benchmarks.ts`; a regression means the whole 95% confidence interval is past +5%; absolute budgets are reported but not blocking until R-10; the long-task rule is checked on the median run.
+Tachometer runs each benchmark against `main` and the PR in the same CI job and browser, so machine noise cancels out. A regression past the threshold fails the `quality-gates` job. Implementation (R-07, [benchmarks.md](../docs/contributing/benchmarks.md)): the benchmark list is data in `apps/benchmarks/src/benchmarks.ts`; a regression means the whole 95% confidence interval is past +5%; the long-task rule is checked on the median run. Since R-10 absolute budgets block (the whole 95% CI over the budget), except a budget whose rule carries `budgetReportOnly` with the reason: `render-1000-buttons`, whose 30 ms is below what 1,000 minimal Lit elements cost (~56 ms in the R-10 container, native buttons ~23 ms) and stays report-only until it is measured on reference hardware (R-10 sign-off). `form-200-fields` does not force layout inside the upgrade task, so its long-task rule measures the upgrade as a real page runs it; the browser's rendering step is still in the timed region. `select-open-10k` measures `ui-combobox`, since `ui-select` does not virtualise (section 20).
 
 **Competitor comparison** (`apps/benchmarks/compare`, every PR)
 
@@ -1990,7 +1993,7 @@ The same harness also bundles and renders the equivalent components from Web Awe
 - Implementation (R-13, [benchmarks.md](../docs/contributing/benchmarks.md#competitor-comparison)): the component list is data (`apps/benchmarks/compare/src/components.ts`), render samples rotate through the libraries, "size above the tolerance" means brotli more than 1% larger, and the label is read live so a re-run picks it up. The sticky comment is posted by a `gh api` step with `GITHUB_TOKEN`; `quality-gates` is the only job with `pull-requests: write`.
 - Competitor numbers are report-only: their releases move on their own schedule.
 - A heliumui number that is worse than on `main` (size above the size-limit tolerance, render time more than 5% slower) fails `quality-gates` unless the PR carries the `perf-regression-accepted` label with a reason in the description.
-- Before GA (task R-14) the full suite runs for every comparable component and a typical page. Any metric where heliumui is not ahead is fixed or its gap explained, and the results are published on the docs site.
+- Before GA (task R-14) the full suite runs for every comparable component and a typical page. Any metric where heliumui is not ahead is fixed or its gap explained, and the results are published on the docs site. As built (R-14): cases with children are markup per library with the same content, composites render 100 instances, the grid and the page one; property-only data (`options`, `rows`) is JSON `props`. The pinned packages have no combobox, date picker or data grid (and Material Web no tooltip), so those rows are heliumui only. Results: docs page "Benchmarks/Comparison".
 
 **Runtime techniques** (lint rules or review checklist items)
 

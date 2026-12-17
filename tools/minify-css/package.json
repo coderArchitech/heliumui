@@ -1,0 +1,20 @@
+{
+  "name": "minify-css",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Build-time Vite plugin that minifies the CSS in Lit css`` templates (TDD §25 size budgets), for the @heliumui/core and @heliumui/ui library and CDN builds.",
+  "type": "module",
+  "exports": {
+    ".": "./src/minify-css.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

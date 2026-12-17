@@ -70,8 +70,7 @@ export abstract class UiElement extends LitElement {
     const event = new CustomEvent<T>(type, {
       bubbles: true,
       composed: true,
-      cancelable: false,
-      ...init,
+      ...init, // `cancelable` is false unless `init` sets it
       detail: detail as T,
     });
     this.dispatchEvent(event);

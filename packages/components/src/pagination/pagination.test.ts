@@ -211,4 +211,20 @@ describe('ui-pagination', () => {
     const svg = el.shadowRoot!.querySelector('.step svg')!;
     expect(getComputedStyle(svg).transform).not.toBe('none');
   });
+
+  test('the page buttons wrap in a narrow container instead of overflowing it (WCAG 1.4.10)', async () => {
+    const el = await pagination(
+      html`<div style="inline-size: 160px">
+        <ui-pagination
+          total="248"
+          page="12"
+          style="--ui-control-height-sm: 2rem; --ui-space-1: 4px; --ui-space-2: 8px"
+        ></ui-pagination>
+      </div>`,
+    );
+    const body = el.shadowRoot!.querySelector<HTMLElement>('[part="body"]')!;
+    const host = el.getBoundingClientRect();
+    expect(host.width).toBeLessThanOrEqual(160);
+    expect(body.getBoundingClientRect().right).toBeLessThanOrEqual(host.right + 0.5);
+  });
 });

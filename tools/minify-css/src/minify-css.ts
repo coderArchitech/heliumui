@@ -99,13 +99,19 @@ function skipString(code: string, start: number): number {
   return j;
 }
 
-/** Vite plugin: minifies `css` templates in `*.styles.ts` modules (after TypeScript). */
-export function minifyCssPlugin(): Plugin {
+/**
+ * Vite plugin: minifies `css` templates in matching modules (after TypeScript).
+ *
+ * @param include - Module ids to transform. Default: `*.styles.ts` (component styles).
+ *   `@heliumui/core` passes its source modules, whose `css` templates (base and glyph styles)
+ *   ship in the base runtime.
+ */
+export function minifyCssPlugin(include: RegExp = /\.styles\.ts$/): Plugin {
   return {
     name: 'heliumui:minify-css',
     enforce: 'post',
     transform(code, id) {
-      if (!/\.styles\.ts$/.test(id.split('?')[0]!)) return undefined;
+      if (!include.test(id.split('?')[0]!)) return undefined;
       return { code: minifyCssTemplates(code), map: null };
     },
   };
