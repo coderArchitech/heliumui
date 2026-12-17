@@ -198,10 +198,14 @@ const browser = await chromium.launch(
 const browserVersion = browser.version();
 try {
   // Interleave: every run measures each target once, in a rotating order, so drift in the
-  // machine's speed spreads over all libraries instead of favouring one.
+  // machine's speed spreads over all libraries instead of favouring one. Every other run goes
+  // through the list backwards, so the PR and base builds of a component (adjacent in the list)
+  // take turns going first.
+  const reversed = [...targets].reverse();
   for (let run = 0; run < runs; run++) {
-    for (let k = 0; k < targets.length; k++) {
-      const target = targets[(k + run) % targets.length]!;
+    const order = run % 2 ? reversed : targets;
+    for (let k = 0; k < order.length; k++) {
+      const target = order[(k + run) % order.length]!;
       const page = await browser.newPage();
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
