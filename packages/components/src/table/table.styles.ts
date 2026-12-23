@@ -13,6 +13,8 @@ export default css`
   [part='body'] {
     max-block-size: var(--ui-table-max-height, none);
     overflow: auto;
+    /* Keeps a focused row control clear of the sticky header row (WCAG 2.4.11). */
+    scroll-padding-block-start: var(--ui-row-height);
     border: var(--ui-border-width) solid var(--ui-color-border-subtle);
     border-radius: var(--ui-radius-surface);
   }

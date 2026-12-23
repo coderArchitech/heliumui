@@ -515,10 +515,14 @@ describe('ui-combobox', () => {
     test('loads on open and after a pause in typing; the newest request wins', async () => {
       const signals: AbortSignal[] = [];
       const queries: string[] = [];
+      // The first request (on open) stays pending until the test releases it, so the Loading
+      // state is still there when it is checked, however slow the browser's keyboard round trip.
+      let releaseFirst!: () => void;
+      const firstGate = new Promise<void>((resolve) => (releaseFirst = resolve));
       const loader = vi.fn(async (query: string, signal: AbortSignal) => {
         queries.push(query);
         signals.push(signal);
-        await new Promise((resolve) => setTimeout(resolve, 20));
+        await (queries.length === 1 ? firstGate : new Promise((r) => setTimeout(r, 20)));
         return countries.filter((c) => c.label.toLowerCase().startsWith(query.toLowerCase()));
       });
       const el = await fixture<UiCombobox>(html`
@@ -532,6 +536,7 @@ describe('ui-combobox', () => {
       expect(el.shadowRoot!.querySelector('[role="listbox"]')!.getAttribute('aria-busy')).toBe(
         'true',
       );
+      releaseFirst();
       await expect.poll(() => rows(el).length).toBe(countries.length);
       await userEvent.type(input(el), 'g');
       await userEvent.type(input(el), 'e');

@@ -239,6 +239,31 @@ describe('ui-table', () => {
     expect(Math.abs(th.getBoundingClientRect().top - top)).toBeLessThan(1);
   });
 
+  test('a focused row control is not hidden under the sticky header (WCAG 2.4.11)', async () => {
+    const el = await fixture<UiTable>(
+      html`<ui-table
+        label="Long"
+        style="--ui-table-max-height: 160px; --ui-row-height: 2rem"
+      ></ui-table>`,
+    );
+    el.columns = columns;
+    el.rows = Array.from({ length: 40 }, (_, i) => ({ id: i, name: `Row ${i}`, seats: i }));
+    el.selection = 'multiple';
+    await el.updateComplete;
+    const scroller = el.shadowRoot!.querySelector<HTMLElement>('[part="body"]')!;
+    const box = page
+      .getByRole('checkbox', { name: 'Select Row 3', exact: true })
+      .element() as HTMLElement;
+    // Scroll the row to the top of the scrollport, where the sticky header covers it.
+    const row = box.closest('tr')!;
+    scroller.scrollTop += row.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+    await new Promise(requestAnimationFrame);
+    box.focus();
+    await new Promise(requestAnimationFrame);
+    const headerBottom = header(el, 0).getBoundingClientRect().bottom;
+    expect(box.getBoundingClientRect().top).toBeGreaterThanOrEqual(headerBottom - 1);
+  });
+
   test('aligns end columns to the inline end in RTL', async () => {
     const root = await fixture<HTMLDivElement>(
       html`<div dir="rtl"><ui-table label="R"></ui-table></div>`,

@@ -6,6 +6,7 @@
  *   status          is there a version on disk that is not on the registry yet? (needed=true|false)
  *   snapshot        set 0.0.0-pr-<n>-<sha7>, SRI, pack + check; no publish
  *   publish-packed  publish tarballs packed by `snapshot` in another job, after checking them
+ *   readiness       read-only check of the release-candidate entry criteria (`pnpm release:readiness`)
  */
 import {
   appendFileSync,
@@ -29,6 +30,7 @@ import {
   type PublishTarget,
 } from './publish.ts';
 import { isPublished } from './registry.ts';
+import { formatReadiness, readiness } from './readiness.ts';
 import { packageSbom, sbomFileName, type SbomOptions } from './sbom.ts';
 import { syncSri } from './sri.ts';
 import { readTarball, tarballManifest } from './tarball.ts';
@@ -67,6 +69,9 @@ Commands:
   publish-packed   --dir <dir> (--version <v> | --pr <n> --sha <sha>) [--tag <tag>] [--dry-run]
                    [--stage]: publish the tarballs in <dir> after checking their names and
                    version (with --pr/--sha: the snapshot version, worked out here).
+  readiness        [--since <ref>] [--full]: read-only check of the release-candidate entry
+                   criteria (Task.md, @status, changesets since <ref>, default origin/main);
+                   --full also runs pnpm codegen:check and pnpm size. Exit 1 when one fails.
 
 A real publish (no --dry-run) only runs in GitHub Actions (GITHUB_ACTIONS=true).
 `;
@@ -87,6 +92,8 @@ export async function run(argv: string[], io: RunIo): Promise<number> {
       sha: { type: 'string' },
       dir: { type: 'string' },
       version: { type: 'string' },
+      since: { type: 'string' },
+      full: { type: 'boolean', default: false },
       help: { type: 'boolean', default: false },
     },
     allowPositionals: false,
@@ -125,6 +132,16 @@ export async function run(argv: string[], io: RunIo): Promise<number> {
           tag: values.tag,
           provenance: !values['no-provenance'],
         });
+      case 'readiness': {
+        const report = readiness({
+          root: io.root,
+          exec: io.exec,
+          since: values.since,
+          full: values.full,
+        });
+        io.stdout(formatReadiness(report));
+        return report.checks.some((c) => c.ok === false) ? 1 : 0;
+      }
       default:
         io.stderr(`Unknown command: ${command}\n\n${HELP}`);
         return 2;

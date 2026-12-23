@@ -611,4 +611,15 @@ describe('ui-number-input', () => {
       expect(el.value).toBe('2');
     });
   });
+
+  test('shrinks to a narrow grid column instead of overflowing it (WCAG 1.4.10)', async () => {
+    const root = await fixture<HTMLDivElement>(
+      html`<div style="display: grid; inline-size: 160px">
+        <ui-number-input label="Seats" value="12"></ui-number-input>
+      </div>`,
+    );
+    const el = root.querySelector<UiNumberInput>('ui-number-input')!;
+    await el.updateComplete;
+    expect(el.getBoundingClientRect().width).toBeLessThanOrEqual(160);
+  });
 });

@@ -344,8 +344,10 @@ export const COMPONENTS: ComponentCase[] = [
   },
   {
     component: 'data-grid',
-    count: 1,
-    note: 'One grid of 1,000 rows × 8 columns, 600 px tall. None of the pinned packages has a data grid component, so only heliumui is measured.',
+    // Ten grids, not one: a single grid renders in ~15 ms, short enough that runner noise moved
+    // it past the 5% gate between identical builds (PR #22).
+    count: 10,
+    note: 'Ten grids of 1,000 rows × 8 columns, each 600 px tall. None of the pinned packages has a data grid component, so only heliumui is measured.',
     variants: {
       heliumui: {
         import: '@heliumui/ui/data-grid',
