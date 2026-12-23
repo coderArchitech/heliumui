@@ -1,6 +1,6 @@
 {
   "name": "@heliumui/icons",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "SVG icons for heliumui: one tree-shakable ES module per icon, plain SVG files for the CDN and icons.json metadata.",
   "license": "MIT",
   "type": "module",

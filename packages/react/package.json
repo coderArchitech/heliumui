@@ -1,6 +1,6 @@
 {
   "name": "@heliumui/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React wrappers for @heliumui/ui, generated from its Custom Elements Manifest with @lit/react.",
   "license": "MIT",
   "repository": {
