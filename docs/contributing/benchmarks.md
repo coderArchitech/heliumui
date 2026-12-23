@@ -41,6 +41,10 @@ chromedriver must match Chrome's major version; `CHROMEDRIVER_DISABLE_BUILD_CHEC
 - **Tachometer is patched** (`patches/tachometer@0.7.2.patch`, pnpm `patchedDependencies`): with a `remoteUrl` it no longer imports the `chromedriver` npm package, whose version would have to match the runner's Chrome and whose install script pnpm blocks. `bench.ts` starts the driver and passes its URL.
 - **`grid-100k-scroll`** records frames with `requestAnimationFrame` and saves a Chromium trace (`dist/grid-100k-scroll.trace.json`); it is not wired into CI until the grid renderer exists (then add it to `quality-gates` or `nightly.yml`, R-04).
 
+### Nightly trends
+
+`nightly.yml` runs both suites on `main` every night and keeps a history of the numbers (`tools/ci bench-trend`, artifact `bench-history`). The job summary compares tonight with last night and with the median of the previous seven nights and flags drift over 10%. It only reports; the PR gates above are what block regressions ([ci.md](ci.md#nightly-nightlyyml)).
+
 ## Competitor comparison
 
 TDD §25 "Competitor comparison"; task R-13. Code: [`apps/benchmarks/compare`](../../apps/benchmarks/compare), part of the `benchmarks` package. The competitor versions are exact pins in [`apps/benchmarks/package.json`](../../apps/benchmarks/package.json), bumped deliberately and at least 3 days old for pnpm `minimumReleaseAge`: Web Awesome 3.15.0, Shoelace 2.20.1, Material Web 2.5.0. (TDD §25 put them in `compare/package.json`; a separate package could not share the build helpers with `apps/benchmarks`, because the TDD §4 dependency rules forbid depending on another app.)

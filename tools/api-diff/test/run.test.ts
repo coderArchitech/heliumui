@@ -61,6 +61,19 @@ describe('api-diff run', () => {
     assert.match(out.stderr, /need a major bump, but the changesets request minor/);
   });
 
+  it('lets the api-diff-override label (flag or API_DIFF_OVERRIDE) pass a too-small bump', async () => {
+    const args = ['--base', join(dir, 'base.json'), '--changesets', join(dir, '.changeset')];
+    const summary = join(dir, 'summary.md');
+    const a = io({ env: { GITHUB_STEP_SUMMARY: summary } });
+    assert.equal(await run([...args, '--override', '--summary'], a.io), 0);
+    assert.match(a.out.stdout, /allowed by the api-diff-override label/);
+    assert.match(await readFile(summary, 'utf8'), /\[!WARNING\]/);
+    const b = io({ env: { API_DIFF_OVERRIDE: 'true' } });
+    assert.equal(await run(args, b.io), 0);
+    const c = io({ env: { API_DIFF_OVERRIDE: 'false' } });
+    assert.equal(await run(args, c.io), 1);
+  });
+
   it('passes when the changesets request enough', async () => {
     const { io: i } = io();
     const head = join(dir, 'head-minor.json');
