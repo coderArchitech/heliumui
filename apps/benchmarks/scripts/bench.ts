@@ -4,7 +4,8 @@
  * same browser and run so machine noise cancels out. Writes a Markdown report (to
  * `$GITHUB_STEP_SUMMARY` in CI) and exits 1 when the PR is more than a rule's
  * `maxRegressionPct` slower than `main` (the whole 95% confidence interval past it), or when the
- * median run breaks the long-task rule. Absolute time budgets are report-only until R-10.
+ * median run breaks the long-task rule, or over an absolute time budget (unless the rule's
+ * `budgetReportOnly` gives a reason it only reports).
  *
  * The script starts chromedriver itself and hands Tachometer its URL (`remoteUrl`), so the
  * driver that matches the installed Chrome is used rather than the `chromedriver` npm package
@@ -156,7 +157,7 @@ try {
       let ok = true;
       if (isLongTask && benchmark.rule.maxLongTaskMs !== undefined) {
         // Gate on the median run, so one noisy sample does not fail the job; the worst run is
-        // reported, and R-10 brings it under the limit too.
+        // reported (R-10 status: docs/contributing/benchmarks.md).
         const typical = median(prResult.samples);
         const worst = Math.max(...prResult.samples);
         checks.push(
@@ -172,7 +173,11 @@ try {
         const budget = benchmark.rule.budgetMs ?? benchmark.rule.firstPaintMs;
         if (budget !== undefined) {
           const over = prResult.mean.low > budget;
-          checks.push(`budget ${budget} ms${over ? ' (over; report-only until R-10)' : ''}`);
+          const reportOnly = benchmark.rule.budgetReportOnly;
+          checks.push(
+            `budget ${budget} ms${over ? (reportOnly ? ' (over; report-only)' : ' (over)') : ''}`,
+          );
+          if (over && !reportOnly) ok = false;
         }
       }
       if (!ok) failures.push(`${entry}: ${checks.join('; ')}`);

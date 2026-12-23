@@ -72,6 +72,7 @@ export default defineConfig({
           // it moves to Vitest. See docs/contributing/testing.md.
           include: [
             'packages/codegen/**/*.test.ts',
+            'tools/minify-css/**/*.test.ts',
             'packages/{core,components}/src/**/*.node.test.ts',
             'packages/components/src/data-grid/model/**/*.test.ts',
             'scripts/**/*.test.ts',

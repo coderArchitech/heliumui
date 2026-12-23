@@ -5,7 +5,7 @@
   "buildCommand": "pnpm turbo run build-storybook --filter=docs",
   "outputDirectory": "storybook-static",
   "ignoreCommand": "npx --yes turbo-ignore@2.11.13 --task=build-storybook",
-  "git": { "deploymentEnabled": { "main": false } },
+  "git": { "deploymentEnabled": { "main": false, "release/v*": false } },
   "headers": [
     {
       "source": "/assets/(.*)",

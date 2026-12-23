@@ -107,6 +107,7 @@
     "lit": "catalog:"
   },
   "devDependencies": {
+    "minify-css": "workspace:*",
     "publint": "^0.3.25",
     "test-utils": "workspace:*",
     "typescript": "catalog:",

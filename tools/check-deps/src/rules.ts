@@ -35,11 +35,12 @@ export const TOKENS = '@heliumui/tokens';
 export const ICONS = '@heliumui/icons';
 
 /**
- * Tool packages that packages and apps may use from tests only: listed in `devDependencies`
- * and imported from dev files (tests, stories, configs), never from shipped code. TDD §21 puts
- * the shared `fixture()` / `testKeyboardMap()` helpers in `tools/test`.
+ * Tool packages that packages and apps may use from dev files only: listed in
+ * `devDependencies` and imported from dev files (tests, stories, configs), never from shipped
+ * code. TDD §21 puts the shared `fixture()` / `testKeyboardMap()` helpers in `tools/test`;
+ * `minify-css` is the Vite plugin the core and components build configs run (R-10).
  */
-export const DEV_TOOLS: readonly string[] = ['test-utils'];
+export const DEV_TOOLS: readonly string[] = ['test-utils', 'minify-css'];
 
 /** Adapter package → the framework packages it must take as peer dependencies. */
 export const ADAPTERS: Record<string, string[]> = {

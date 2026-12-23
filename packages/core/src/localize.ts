@@ -382,10 +382,8 @@ export class LocalizeController implements ReactiveController {
     if (!observer) {
       // One observer per page, only while a localised component is connected.
       observer = new MutationObserver(notify);
-      observer.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['lang', 'dir'],
-      });
+      // `attributeFilter` implies `attributes: true`.
+      observer.observe(document.documentElement, { attributeFilter: ['lang', 'dir'] });
     }
   }
 
