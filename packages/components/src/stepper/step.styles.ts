@@ -133,6 +133,7 @@ export default css`
       border-color: Highlight;
       background: Highlight;
       color: HighlightText;
+      forced-color-adjust: none;
     }
 
     [part='control']:disabled {
