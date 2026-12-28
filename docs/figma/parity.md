@@ -170,7 +170,7 @@ One section per element (75). Each lists the Figma component properties the code
 
 | Figma                                            | From the code                               |
 | ------------------------------------------------ | ------------------------------------------- |
-| Variant properties (default in bold)             | `orientation`: **`horizontal`**, `vertical` |
+| Variant properties (default in bold)             | `orientation`: `vertical`, **`horizontal`** |
 | Boolean properties                               | `roving`                                    |
 | Text properties                                  | `label`                                     |
 | Slots (nested instances or swap areas)           | default                                     |
@@ -242,7 +242,7 @@ One section per element (75). Each lists the Figma component properties the code
 
 | Figma                                            | From the code                               |
 | ------------------------------------------------ | ------------------------------------------- |
-| Variant properties (default in bold)             | `orientation`: `horizontal`, **`vertical`** |
+| Variant properties (default in bold)             | `orientation`: **`vertical`**, `horizontal` |
 | Boolean properties                               | `disabled`; `required`; `readonly`          |
 | Text properties                                  | `label`; `hint`                             |
 | Slots (nested instances or swap areas)           | default; `label`; `hint`                    |
@@ -332,7 +332,7 @@ One section per element (75). Each lists the Figma component properties the code
 
 | Figma                                            | From the code                               |
 | ------------------------------------------------ | ------------------------------------------- |
-| Variant properties (default in bold)             | `orientation`: **`horizontal`**, `vertical` |
+| Variant properties (default in bold)             | `orientation`: `vertical`, **`horizontal`** |
 | Boolean properties                               | —                                           |
 | Text properties                                  | —                                           |
 | Slots (nested instances or swap areas)           | default                                     |
@@ -386,7 +386,7 @@ One section per element (75). Each lists the Figma component properties the code
 
 | Figma                                            | From the code                               |
 | ------------------------------------------------ | ------------------------------------------- |
-| Variant properties (default in bold)             | `orientation`: **`horizontal`**, `vertical` |
+| Variant properties (default in bold)             | `orientation`: `vertical`, **`horizontal`** |
 | Boolean properties                               | —                                           |
 | Text properties                                  | `label`                                     |
 | Slots (nested instances or swap areas)           | `label`                                     |
@@ -818,7 +818,7 @@ One section per element (75). Each lists the Figma component properties the code
 
 | Figma                                            | From the code                               |
 | ------------------------------------------------ | ------------------------------------------- |
-| Variant properties (default in bold)             | `orientation`: `horizontal`, **`vertical`** |
+| Variant properties (default in bold)             | `orientation`: **`vertical`**, `horizontal` |
 | Boolean properties                               | `disabled`; `required`; `readonly`          |
 | Text properties                                  | `label`; `hint`                             |
 | Slots (nested instances or swap areas)           | default; `label`; `hint`                    |
@@ -872,7 +872,7 @@ One section per element (75). Each lists the Figma component properties the code
 
 | Figma                                            | From the code                                                             |
 | ------------------------------------------------ | ------------------------------------------------------------------------- |
-| Variant properties (default in bold)             | `size`: `sm`, **`md`**, `lg`; `orientation`: **`horizontal`**, `vertical` |
+| Variant properties (default in bold)             | `size`: `sm`, **`md`**, `lg`; `orientation`: `vertical`, **`horizontal`** |
 | Boolean properties                               | `disabled`; `required`; `readonly`                                        |
 | Text properties                                  | `label`; `hint`                                                           |
 | Slots (nested instances or swap areas)           | default; `label`; `hint`                                                  |
@@ -962,7 +962,7 @@ One section per element (75). Each lists the Figma component properties the code
 
 | Figma                                            | From the code                            |
 | ------------------------------------------------ | ---------------------------------------- |
-| Variant properties (default in bold)             | `variant`: `circle`, **`text`**, `block` |
+| Variant properties (default in bold)             | `variant`: **`text`**, `circle`, `block` |
 | Boolean properties                               | —                                        |
 | Text properties                                  | —                                        |
 | Slots (nested instances or swap areas)           | —                                        |
@@ -1070,7 +1070,7 @@ One section per element (75). Each lists the Figma component properties the code
 
 | Figma                                            | From the code                               |
 | ------------------------------------------------ | ------------------------------------------- |
-| Variant properties (default in bold)             | `orientation`: **`horizontal`**, `vertical` |
+| Variant properties (default in bold)             | `orientation`: `vertical`, **`horizontal`** |
 | Boolean properties                               | `linear`                                    |
 | Text properties                                  | `label`                                     |
 | Slots (nested instances or swap areas)           | default                                     |
@@ -1160,7 +1160,7 @@ One section per element (75). Each lists the Figma component properties the code
 
 | Figma                                            | From the code                                                                        |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| Variant properties (default in bold)             | `activation`: **`automatic`**, `manual`; `orientation`: **`horizontal`**, `vertical` |
+| Variant properties (default in bold)             | `activation`: **`automatic`**, `manual`; `orientation`: `vertical`, **`horizontal`** |
 | Boolean properties                               | —                                                                                    |
 | Text properties                                  | `label`                                                                              |
 | Slots (nested instances or swap areas)           | default; `tab`; `label`                                                              |
