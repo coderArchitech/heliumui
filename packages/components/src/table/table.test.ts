@@ -3,7 +3,7 @@
 // the sticky header and translated strings.
 import { html } from 'lit';
 import { fixture } from 'test-utils/fixture';
-import { highlightPaint, withForcedColors } from 'test-utils/media';
+import { highlightPaint, withForcedHighlight } from 'test-utils/media';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 
@@ -282,7 +282,7 @@ describe('ui-table', () => {
 describe('forced colours', () => {
   test('a selected row keeps its text readable on Highlight', async (context) => {
     const el = await table({ selection: 'multiple', selected: ['b'] });
-    await withForcedColors(context, () => {
+    await withForcedHighlight(context, () => {
       const row = el.shadowRoot!.querySelector('tbody tr[data-selected]')!;
       expect(highlightPaint(row)).toEqual({ highlight: true, adjust: 'none' });
     });

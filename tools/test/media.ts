@@ -49,6 +49,21 @@ export async function withForcedColors(
   }
 }
 
+/**
+ * Like `withForcedColors`, for tests of `forced-color-adjust` (see `highlightPaint`). Also skips
+ * where the engine has no `forced-color-adjust` property (WebKit): it paints no readability
+ * backplate either, so the defect these tests guard against cannot occur there.
+ */
+export async function withForcedHighlight(
+  context: { skip: (note?: string) => void },
+  body: () => unknown,
+): Promise<void> {
+  if (!CSS.supports('forced-color-adjust', 'none')) {
+    context.skip('no forced-color-adjust (and no readability backplate) in this engine');
+  }
+  await withForcedColors(context, body);
+}
+
 /** The computed value of a CSS system colour (`Highlight`, `CanvasText`, …) in this page. */
 export function systemColor(name: string): string {
   const probe = document.createElement('span');

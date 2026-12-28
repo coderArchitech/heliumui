@@ -3,7 +3,7 @@
 // value and events, validation and form association.
 import { html } from 'lit';
 import { fixture } from 'test-utils/fixture';
-import { highlightPaint, withForcedColors } from 'test-utils/media';
+import { highlightPaint, withForcedHighlight } from 'test-utils/media';
 import { testKeyboardMap } from 'test-utils/keyboard';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
@@ -783,7 +783,7 @@ describe('ui-select', () => {
 describe('forced colours', () => {
   test('the focused option keeps its text readable on Highlight', async (context) => {
     const el = await select(fruits('banana'));
-    await withForcedColors(context, async () => {
+    await withForcedHighlight(context, async () => {
       await combobox().click();
       await settle(el);
       expect(active()).toBe(option(el, 'banana'));

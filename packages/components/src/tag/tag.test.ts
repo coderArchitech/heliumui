@@ -2,7 +2,7 @@
 // keyboard, focus, translated strings and RTL.
 import { html } from 'lit';
 import { fixture } from 'test-utils/fixture';
-import { highlightPaint, withForcedColors } from 'test-utils/media';
+import { highlightPaint, withForcedHighlight } from 'test-utils/media';
 import { testKeyboardMap } from 'test-utils/keyboard';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
@@ -282,7 +282,7 @@ describe('ui-tag', () => {
 describe('forced colours', () => {
   test('a selected tag keeps its text readable on Highlight', async (context) => {
     const el = await fixture<UiTag>(html`<ui-tag selectable selected>Open</ui-tag>`);
-    await withForcedColors(context, () => {
+    await withForcedHighlight(context, () => {
       expect(highlightPaint(el)).toEqual({ highlight: true, adjust: 'none' });
     });
   });

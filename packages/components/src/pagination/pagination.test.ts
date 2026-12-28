@@ -2,7 +2,7 @@
 // gaps, the range text, the page-size select, ui-change on user action only, RTL and strings.
 import { html } from 'lit';
 import { fixture } from 'test-utils/fixture';
-import { highlightPaint, withForcedColors } from 'test-utils/media';
+import { highlightPaint, withForcedHighlight } from 'test-utils/media';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { en, registerTranslation } from '@heliumui/core/localize';
@@ -233,7 +233,7 @@ describe('ui-pagination', () => {
 describe('forced colours', () => {
   test('the current page keeps its number readable on Highlight', async (context) => {
     const el = await pagination();
-    await withForcedColors(context, () => {
+    await withForcedHighlight(context, () => {
       const current = el.shadowRoot!.querySelector('[aria-current="page"]')!;
       expect(current.textContent!.trim()).toBe('3');
       expect(highlightPaint(current)).toEqual({ highlight: true, adjust: 'none' });

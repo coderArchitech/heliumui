@@ -3,7 +3,7 @@
 // `next()`/`previous()`, the vertical layout and RTL.
 import { html } from 'lit';
 import { fixture } from 'test-utils/fixture';
-import { highlightPaint, withForcedColors } from 'test-utils/media';
+import { highlightPaint, withForcedHighlight } from 'test-utils/media';
 import { testKeyboardMap } from 'test-utils/keyboard';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
@@ -328,7 +328,7 @@ describe('forced colours', () => {
         <ui-step value="payment">Payment</ui-step>
       </ui-stepper>
     `);
-    await withForcedColors(context, () => {
+    await withForcedHighlight(context, () => {
       for (const step of steps.slice(0, 2)) {
         expect(highlightPaint(part(step, 'indicator'))).toEqual({
           highlight: true,
