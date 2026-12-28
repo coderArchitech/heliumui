@@ -3,6 +3,7 @@
 // manual activation), events from user actions only, lazy panels and overflow scrolling.
 import { html } from 'lit';
 import { fixture } from 'test-utils/fixture';
+import { systemColor, withForcedColors } from 'test-utils/media';
 import { testKeyboardMap } from 'test-utils/keyboard';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
@@ -427,6 +428,48 @@ describe('ui-tabs', () => {
       el.remove();
       expect(remove).toHaveBeenCalledWith('click', expect.any(Function));
       expect(remove).toHaveBeenCalledWith('keydown', expect.any(Function));
+    });
+  });
+});
+
+describe('forced colours', () => {
+  /** The selected tab's indicator bar: forced colours drop the box shadow used elsewhere. */
+  const bar = (tab: Element) => {
+    const style = getComputedStyle(tab, '::after');
+    return {
+      shown: style.content !== 'none',
+      highlight: style.backgroundColor === systemColor('Highlight'),
+      size: [style.inlineSize, style.blockSize],
+    };
+  };
+
+  test('the selected tab shows a Highlight bar on its block-end edge', async (context) => {
+    const el = await tabs(sections({ value: 'billing' }));
+    await withForcedColors(context, () => {
+      const [general, billing] = el.tabs;
+      expect(bar(billing!)).toMatchObject({ shown: true, highlight: true });
+      expect(bar(billing!).size[1]).toBe('3px');
+      expect(bar(general!).shown).toBe(false);
+    });
+  });
+
+  test('in a vertical strip the bar is on the inline-end edge, in either direction', async (context) => {
+    const el = await tabs(sections({ value: 'billing', orientation: 'vertical' }));
+    await withForcedColors(context, async () => {
+      const billing = el.tabs[1]!;
+      const edge = () => {
+        const style = getComputedStyle(billing, '::after');
+        return {
+          width: style.inlineSize,
+          left: parseFloat(style.left),
+          right: parseFloat(style.right),
+        };
+      };
+      expect(bar(billing)).toMatchObject({ shown: true, highlight: true });
+      expect(edge()).toMatchObject({ width: '3px', right: 0 });
+      el.dir = 'rtl';
+      await settle(el);
+      expect(edge()).toMatchObject({ width: '3px', left: 0 });
     });
   });
 });
