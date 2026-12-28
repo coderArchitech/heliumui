@@ -50,6 +50,7 @@ export default css`
     :host(:focus) {
       background: Highlight;
       color: HighlightText;
+      forced-color-adjust: none;
     }
 
     :host(:focus-visible) {
