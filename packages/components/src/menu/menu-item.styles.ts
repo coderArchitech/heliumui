@@ -94,6 +94,7 @@ export default css`
     :host(:state(open)) {
       background: Highlight;
       color: HighlightText;
+      forced-color-adjust: none;
     }
 
     :host(:focus-visible) {
