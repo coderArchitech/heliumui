@@ -382,6 +382,7 @@ export default css`
     .r[data-selected] > * {
       background: Highlight;
       color: HighlightText;
+      forced-color-adjust: none;
     }
 
     [role='gridcell']:focus-visible,
