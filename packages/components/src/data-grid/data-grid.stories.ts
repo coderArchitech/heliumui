@@ -397,7 +397,12 @@ export const CsvExport: Story = {
             >Download CSV</ui-button
           >
         </span>
-        <output style="white-space: pre; font: var(--ui-font-code-md)"></output>
+        <pre
+          role="region"
+          aria-label="CSV preview"
+          tabindex="0"
+          style="margin: 0; max-inline-size: 100%; overflow: auto; font: var(--ui-font-code-md)"
+        ><output></output></pre>
       </div>
     `;
   },

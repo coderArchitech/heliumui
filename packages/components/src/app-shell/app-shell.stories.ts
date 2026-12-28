@@ -28,8 +28,6 @@ const content = html`
   <span slot="footer">© 2026 Acme Inc.</span>
 `;
 
-const wide = 'min-inline-size: 50rem';
-
 const meta: Meta = {
   title: 'Layout/App shell',
   component: 'ui-app-shell',
@@ -40,8 +38,9 @@ const meta: Meta = {
     style: '--ui-app-shell-min-height: 22rem',
   },
   argTypes,
-  // Wide enough for the side-by-side layout (48rem of the shell's own width); see Collapsed.
-  render: (a) => html`<div style=${wide}>${template(a, content)}</div>`,
+  // Full width of the canvas: side by side from 48rem of the shell's own width, one column
+  // below that (see Collapsed), so the example reflows on a narrow screen.
+  render: (a) => template(a, content),
   parameters: { layout: 'fullscreen' },
 };
 export default meta;
@@ -56,8 +55,10 @@ const part = (el: HTMLElement, name: string) =>
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const el = host(canvasElement);
-    await expect(part(el, 'nav').checkVisibility()).toBe(true);
-    await expect(part(el, 'control').checkVisibility()).toBe(false);
+    // The layout follows the shell's own width (the canvas is 1200 px wide in the test run).
+    const wide = el.getBoundingClientRect().width >= 48 * parseFloat(getComputedStyle(el).fontSize);
+    await expect(part(el, 'nav').checkVisibility()).toBe(wide);
+    await expect(part(el, 'control').checkVisibility()).toBe(!wide);
   },
 };
 
@@ -116,20 +117,18 @@ export const SkipLink: Story = {
 export const RTL: Story = {
   globals: { dir: 'rtl' },
   render: () =>
-    html`<div style=${wide}>
-      <ui-app-shell
-        nav-label="رئيسي"
-        skip-label="انتقل إلى المحتوى"
-        style="--ui-app-shell-min-height: 18rem"
-      >
-        <strong slot="header">أكمي</strong>
-        <ul slot="nav" style="margin: 0; padding: 0; list-style: none">
-          <li><a href="#orders" style=${linkStyle}>الطلبات</a></li>
-          <li><a href="#customers" style=${linkStyle}>العملاء</a></li>
-        </ul>
-        <h1 style="margin-block-start: 0; font: var(--ui-font-heading-lg)">الطلبات</h1>
-      </ui-app-shell>
-    </div>`,
+    html`<ui-app-shell
+      nav-label="رئيسي"
+      skip-label="انتقل إلى المحتوى"
+      style="--ui-app-shell-min-height: 18rem"
+    >
+      <strong slot="header">أكمي</strong>
+      <ul slot="nav" style="margin: 0; padding: 0; list-style: none">
+        <li><a href="#orders" style=${linkStyle}>الطلبات</a></li>
+        <li><a href="#customers" style=${linkStyle}>العملاء</a></li>
+      </ul>
+      <h1 style="margin-block-start: 0; font: var(--ui-font-heading-lg)">الطلبات</h1>
+    </ui-app-shell>`,
   play: async ({ canvasElement }) => {
     const el = host(canvasElement);
     await expect(part(el, 'nav').checkVisibility()).toBe(true);
