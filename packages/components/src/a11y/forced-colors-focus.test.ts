@@ -41,8 +41,8 @@ const parse = (markup: string): Node[] => {
   for (const t of doc.querySelectorAll('template[shadowrootmode]')) t.remove();
   for (const el of doc.querySelectorAll('[defer-hydration]')) el.removeAttribute('defer-hydration');
   const comments = doc.createTreeWalker(doc.body, NodeFilter.SHOW_COMMENT);
-  const found: Node[] = [];
-  while (comments.nextNode()) found.push(comments.currentNode);
+  const found: ChildNode[] = [];
+  while (comments.nextNode()) found.push(comments.currentNode as ChildNode);
   for (const c of found) c.remove();
   return [...doc.body.childNodes].map((node) => document.importNode(node, true));
 };
@@ -231,7 +231,7 @@ const EXTRA: { name: string; markup: string; keys?: string[]; setup?: (f: Elemen
 let total = 0;
 
 describe('forced colours: a visible focus ring on every tab stop', () => {
-  test.each(elements)('$tag', async ({ tag }, context) => {
+  test.for(elements)('$tag', async ({ tag }, context) => {
     if (!supported) context.skip(`no forced-colors emulation in ${server.browser}`);
     const { container, fixture } = await mount(snapshots[`../__snapshots__/ssr/${tag}.html`]!);
     try {
@@ -243,7 +243,7 @@ describe('forced colours: a visible focus ring on every tab stop', () => {
     }
   });
 
-  test.each(EXTRA)('$name', async ({ markup, keys, setup }, context) => {
+  test.for(EXTRA)('$name', async ({ markup, keys, setup }, context) => {
     if (!supported) context.skip(`no forced-colors emulation in ${server.browser}`);
     const { container, fixture } = await mount(markup, setup);
     try {
