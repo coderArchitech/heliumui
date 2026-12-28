@@ -4,6 +4,7 @@
 // and RTL placement.
 import { html } from 'lit';
 import { fixture } from 'test-utils/fixture';
+import { highlightPaint, withForcedColors } from 'test-utils/media';
 import { testKeyboardMap } from 'test-utils/keyboard';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
@@ -811,6 +812,20 @@ describe('ui-combobox', () => {
       el.remove();
       expect(isOpen(el)).toBe(false);
       expect(log).toEqual([]);
+    });
+  });
+});
+
+describe('forced colours', () => {
+  test('the active option keeps its text readable on Highlight', async (context) => {
+    const el = await combobox();
+    await withForcedColors(context, async () => {
+      await box().click();
+      await userEvent.keyboard('{ArrowDown}');
+      await el.updateComplete;
+      const row = activeRow(el)!;
+      expect(row).not.toBeNull();
+      expect(highlightPaint(row)).toEqual({ highlight: true, adjust: 'none' });
     });
   });
 });

@@ -243,6 +243,7 @@ export default css`
     .option[data-active] {
       background: Highlight;
       color: HighlightText;
+      forced-color-adjust: none;
     }
 
     .option[data-active] {
