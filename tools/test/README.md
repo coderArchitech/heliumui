@@ -6,6 +6,8 @@ Shared Vitest browser test helpers (TDD §21). Private workspace package named `
 | --- | --- |
 | `test-utils/fixture` | `fixture(template)`: renders a Lit template into a fresh host in `document.body` and resolves with the first element after `updateComplete` |
 | `test-utils/keyboard` | `testKeyboardMap(el, map, options?)`: presses every key of an exported keyboard map with real key events and checks each had an effect (or runs `options.expect[key]`) |
+| `test-utils/media` | `emulateMedia()`, `emulateForcedColors()`, `withForcedColors()`, `systemColor()`, `highlightPaint()`: forced colours and other media emulation through the `emulateMedia` browser command (`commands.ts`, registered in the root `vitest.config.ts`) |
+| `test-utils/target-size` | `targetSizeFailures()`, `findTargets()`, `formatTargetSizeFailures()`: the WCAG 2.5.8 target-size check with the spacing exception (plain DOM; also used by Storybook's preview) |
 | `test-utils/setup` | The browser project's setup file: removes every fixture host after each test |
 
 ```ts

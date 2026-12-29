@@ -6,7 +6,7 @@ One root [`vitest.config.ts`](../../vitest.config.ts) (Vitest 4, TDD §21) with 
 | --- | --- | --- |
 | `node` | Pure logic, no DOM | `packages/codegen/**/*.test.ts`, `packages/{core,components}/src/**/*.node.test.ts`, `packages/components/src/data-grid/model/**/*.test.ts`, `scripts/**/*.test.ts` (the `new:component` generator), `apps/docs/{blocks,scripts}/**/*.test.ts` (doc block helpers, MDX check) |
 | `browser` | Components, core and the test helpers in real Chromium, Firefox and WebKit (`@vitest/browser-playwright`) | `packages/{core,components}/src/**/*.test.ts` (minus `*.node.test.ts`), `tools/test/**/*.test.ts` |
-| `storybook` | Every story as a test in Chromium: renders, `play` passes, no axe violations (`@storybook/addon-vitest` plugin) | `apps/docs/docs/**/*.mdx`, `apps/docs/stories/**/*.stories.ts`, `packages/components/src/**/*.stories.ts` (from `apps/docs/.storybook/main.ts`); see [docs-site.md](docs-site.md) |
+| `storybook` | Every story as a test in Chromium: renders, `play` passes, no axe violations (`@storybook/addon-vitest` plugin), and in the light run the target-size check | `apps/docs/docs/**/*.mdx`, `apps/docs/stories/**/*.stories.ts`, `packages/components/src/**/*.stories.ts` (from `apps/docs/.storybook/main.ts`); see [docs-site.md](docs-site.md) |
 
 Coverage: istanbul, `packages/*/src/**/*.ts`, thresholds 90% lines and 85% branches. It only runs with `--coverage`.
 
@@ -37,6 +37,8 @@ import { testKeyboardMap } from 'test-utils/keyboard';
 Add `"test-utils": "workspace:*"` to the package's `devDependencies`.
 
 - `fixture(template)` renders a Lit template into a new host in `document.body` and returns the first element after `updateComplete` resolves. `tools/test/setup.ts` (the browser project's setup file) removes every host after each test.
+- `emulateMedia(options)` and `emulateForcedColors(active)` (`test-utils/media`) emulate media features for the page through Playwright's `page.emulateMedia()`: forced colours, reduced motion, colour scheme. They call the `emulateMedia` browser command from [`tools/test/commands.ts`](../../tools/test/commands.ts), which the root config registers for the `browser` and `visual` projects. `emulateForcedColors()` resolves `false` where the engine cannot emulate forced colours, so a test skips instead of passing vacuously. `withForcedColors(context, body)` runs a test body with forced colours on and turns them off afterwards (skipping where unsupported); `highlightPaint(el)` reports whether an element has a `Highlight` background and its `forced-color-adjust`.
+- `targetSizeFailures(root, options?)` and `findTargets()` (`test-utils/target-size`) implement the WCAG 2.5.8 check (below). Plain DOM code with no Vitest import, so Storybook's preview can use it.
 - `testKeyboardMap(el, map, options?)` replays every key of every entry in an exported keyboard map with real key presses (`userEvent.keyboard`). Before each key it runs `options.setup` (default `el.focus()`) and checks that focus is inside `el`. After the press, `options.expect[key]` runs if it is given. Otherwise the press must have had a visible effect: focus moved, the element's light DOM or open shadow root changed, the `keydown` default was prevented, or a watched event fired (`click`, `input`, `change`, plus `options.events`). Keys in `options.expect` that are not in the map are an error. Combinations are written `Shift+Tab`.
 
 The TDD gives only `testKeyboardMap(el, map)`. A key map holds descriptions, not expected results, so the helper adds the `setup`/`expect` options and the default "did something" check. Use `expect` for the exact assertion wherever it matters.
@@ -66,7 +68,25 @@ TDD §21 and [ADR-010](../adr/0010-self-hosted-vitest-visual-tests.md): `*.visua
 - The `regenerate` job runs the PR's code read-only; the `commit` job runs no PR code and never fetches or checks out PR files: it accepts only PNG files at `__visual__` paths from the artifact (`tools/ci apply-visual`), then creates the commit on top of the PR head through the Git Data API and moves the branch only as a fast-forward (`tools/ci push-visual`), so it fails instead of overwriting a branch that moved. Same-repository PRs only.
 - Locally, to look (not to update): `PW_CHROMIUM_PATH=/path/to/chromium pnpm exec vitest run --project=visual --browser=chromium` (the first run writes baselines and fails; delete them afterwards), or `docker run --rm --ipc=host -v "$PWD":/work -w /work mcr.microsoft.com/playwright:v1.65.1-noble pnpm exec vitest run --project=visual`.
 - Not a PR check yet: there are no baselines until the first labelled run, and ADR-010 asks for three clean runs per engine in the image first. `nightly.yml` runs it every night. Then add a `visual` job to `ci.yml` and make it required.
-- Forced colours (TDD §21: "a subset") and every-story coverage are not in the starter suite yet.
+- Forced colours (TDD §21: "a subset"): [`packages/components/src/visual/forced-colors.visual.test.ts`](../../packages/components/src/visual/forced-colors.visual.test.ts) shoots button, input, checkbox, radio group, switch, select, combobox, tabs, an open dialog, an open menu (first item focused from the keyboard), an open tooltip, a data grid with a selected row, and a keyboard focus ring, with `forced-colors: active` emulated (`emulateForcedColors`), in the light theme, left to right: 13 captures per engine, `<panel>-forced-colors-<engine>-linux.png`. Where an engine cannot emulate forced colours the test is skipped there and has no baseline (Chromium must support it, or the test fails). The baselines come from the same `update-snapshots` label as the others; until a labelled run has created them, a run without `--update` fails on these tests with "no reference screenshot", which is how R-05 treats every missing baseline.
+- Every-story coverage is not in the visual suite yet.
+
+## Accessibility checks (TDD §12)
+
+Besides axe on every story and `testKeyboardMap`:
+
+| Check | Where | What it asserts |
+| --- | --- | --- |
+| Target size (WCAG 2.5.8) | `storybook` project: the `afterEach` in [`apps/docs/.storybook/preview.ts`](../../apps/docs/.storybook/preview.ts), with `targetSizeFailures` from `test-utils/target-size` | After each story and its `play` function, with the page switched to **compact** density for two frames: every visible, enabled target in the story (native controls, links, ARIA widget roles, `tabindex` ≥ 0, roving-tab-index hosts), through shadow roots and open overlays, is at least 24 × 24 CSS px, or meets the spacing exception (a 24 px circle centred on it does not cross another target or another undersized target's circle). Targets inline in text are exempt; a target partly scrolled out of a scroll container is checked once it is scrolled into view and counts as an obstacle by its visible part; Storybook's own UI is left out, as for axe. The failure lists each target with its size and the target its circle crosses. It runs only in Vitest runs (`VITEST_STORYBOOK` set) and only in the light run of the theme sweep, because colour themes do not change sizes. There is no allow-list: the known small targets (pre-audit PA-14: checkbox boxes, small switch, row checkboxes, selectable tags) pass through the exception, which [`a11y/target-size.test.ts`](../../packages/components/src/a11y/target-size.test.ts) proves in the `browser` project by checking they are under 24 px and still pass, and that stacking them without spacing fails |
+| Focus visible in forced colours (2.4.7, 1.4.11) | `browser` project: [`a11y/forced-colors-focus.test.ts`](../../packages/components/src/a11y/forced-colors-focus.test.ts) | With `forced-colors: active` emulated, every tab stop of every element shows an outline while it has keyboard focus and not after blur (on the focused element, a wrapper or a sibling part; forced colours drop `box-shadow`, so a shadow-only ring fails). Fixtures: the light DOM of every committed server snapshot (`__snapshots__/ssr`, so a new element is covered automatically) plus `EXTRA` fixtures for stops the snapshots do not reach (grid and table with data, open dialog and drawer, menu items, tabs, radios, tree items and segments by arrow keys). Fails if fewer than 80 stops were checked (86 when written). About 6 s in Chromium; skipped in an engine without forced-colours emulation |
+| Forced-colours visuals | `visual` project, see above | Baselines for 13 panels |
+
+Run them locally:
+
+```sh
+PW_CHROMIUM_PATH=/path/to/chromium pnpm exec vitest run --project=storybook          # light run: axe + target size
+pnpm exec vitest run --project=browser --browser=chromium packages/components/src/a11y tools/test
+```
 
 ## Deviations from TDD §21
 

@@ -94,6 +94,7 @@ export default css`
     :host([selected][selectable]) {
       background: Highlight;
       color: HighlightText;
+      forced-color-adjust: none;
     }
   }
 `;

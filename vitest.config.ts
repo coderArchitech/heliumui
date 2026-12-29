@@ -9,13 +9,16 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 import corePkg from './packages/core/package.json' with { type: 'json' };
+import { commands } from './tools/test/commands.ts';
 
 type Engine = 'chromium' | 'firefox' | 'webkit';
 
+// `commands`: browser commands from test-utils (`emulateMedia`, for forced colours).
 const browser = (engines: Engine[]) => ({
   enabled: true,
   headless: true,
   provider: playwright(),
+  commands,
   instances: engines.map((engine) => ({ browser: engine })),
 });
 
@@ -77,6 +80,7 @@ export default defineConfig({
             'packages/components/src/data-grid/model/**/*.test.ts',
             'scripts/**/*.test.ts',
             'apps/docs/{blocks,scripts}/**/*.test.ts',
+            'apps/benchmarks/src/**/*.test.ts',
           ],
           exclude: ['**/node_modules/**', '**/dist/**'],
         },
@@ -112,6 +116,7 @@ export default defineConfig({
             enabled: true,
             headless: true,
             provider: playwright(),
+            commands,
             screenshotFailures: false,
             expect: {
               toMatchScreenshot: {

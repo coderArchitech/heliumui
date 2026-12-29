@@ -956,6 +956,7 @@ As built (P1-26, RFC-0024): `ui-alert` does not use `announce()`. A wrapper in i
 - `testKeyboardMap(el, map)` replays each key and asserts focus or state for every entry.
 - A target-size test renders every story in compact density and asserts every interactive element is at least 24 × 24 px.
 - A forced-colours run (Chromium `forcedColors: 'active'` emulation) adds visual baselines for high-contrast mode.
+- As built (wave 13, pre-audit PA-15): the target-size check is an `afterEach` in Storybook's preview, so it runs after every story's `play` function in the `storybook` Vitest project (light run of the theme sweep only), with the page switched to compact density. It follows WCAG 2.5.8 rather than a flat 24 × 24 px rule: an undersized target passes when a 24 px circle centred on it crosses no other target and no other undersized target's circle (the checkbox boxes, small switch, row checkboxes and selectable tags pass this way, with no allow-list); inline targets in text are exempt, and a target partly scrolled out of a scroll container is checked once scrolled into view. Forced colours: visual baselines for 13 panels of a representative subset in the `visual` project (emulated through a Vitest browser command around Playwright's `page.emulateMedia()`), plus a non-visual `browser`-project test that tabs through every element's server-snapshot fixture with forced colours on and requires an outline at every stop (forced colours drop `box-shadow`). Details: [testing.md](../docs/contributing/testing.md#accessibility-checks-tdd-12).
 - P2: nightly screen-reader smoke tests with Guidepup (VoiceOver on macOS, NVDA on Windows runners) for the most-used flows.
 
 ## 13. Registration, prefixes, scoped registries and version coexistence
@@ -1636,6 +1637,7 @@ Role-based locators prove accessible names compute through the shadow root; test
 **Visual regression**
 
 - `await expect(page.getByTestId('story-root')).toMatchScreenshot()` on every story × light/dark × LTR/RTL, plus forced colours for a subset.
+- As built: the visual suite shoots variant panels rather than every story (`visual/reference.visual.test.ts`), and forced colours are `visual/forced-colors.visual.test.ts` (13 panels, light theme, LTR). Engines without forced-colours emulation skip it and have no baselines for it.
 - Screenshots are taken inside the official Playwright Docker image so fonts and anti-aliasing match on every machine; baselines are committed per engine. Chromium runs with `--disable-partial-raster`, without which consecutive captures alternate between two images (spike S8, ADR-010).
 - A PR label `update-snapshots` triggers a workflow that regenerates baselines and pushes a commit for review.
 - Chromatic is the alternative if the team prefers a hosted review UI (open decision).
@@ -1992,7 +1994,7 @@ The same harness also bundles and renders the equivalent components from Web Awe
 
 - Implementation (R-13, [benchmarks.md](../docs/contributing/benchmarks.md#competitor-comparison)): the component list is data (`apps/benchmarks/compare/src/components.ts`), render samples rotate through the libraries, "size above the tolerance" means brotli more than 1% larger, and the label is read live so a re-run picks it up. The sticky comment is posted by a `gh api` step with `GITHUB_TOKEN`; `quality-gates` is the only job with `pull-requests: write`.
 - Competitor numbers are report-only: their releases move on their own schedule.
-- A heliumui number that is worse than on `main` (size above the size-limit tolerance, render time more than 5% slower) fails `quality-gates` unless the PR carries the `perf-regression-accepted` label with a reason in the description.
+- A heliumui number that is worse than on `main` (size above the size-limit tolerance, render time more than 5% slower: the median of the PR/base ratios, measured back to back in each run, is above 1.05 and its 95% confidence interval lies wholly above 1) fails `quality-gates` unless the PR carries the `perf-regression-accepted` label with a reason in the description.
 - Before GA (task R-14) the full suite runs for every comparable component and a typical page. Any metric where heliumui is not ahead is fixed or its gap explained, and the results are published on the docs site. As built (R-14): cases with children are markup per library with the same content, composites render 100 instances, the grid and the page one; property-only data (`options`, `rows`) is JSON `props`. The pinned packages have no combobox, date picker or data grid (and Material Web no tooltip), so those rows are heliumui only. Results: docs page "Benchmarks/Comparison".
 
 **Runtime techniques** (lint rules or review checklist items)

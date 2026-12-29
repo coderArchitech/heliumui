@@ -15,6 +15,7 @@ import ja from '@heliumui/ui/translations/ja.js';
 import nl from '@heliumui/ui/translations/nl.js';
 import pt from '@heliumui/ui/translations/pt.js';
 import zh from '@heliumui/ui/translations/zh.js';
+import { formatTargetSizeFailures, targetSizeFailures } from 'test-utils/target-size';
 import '@heliumui/tokens/all.css';
 import '@heliumui/ui/styles/global.css';
 import './preview.css';
@@ -44,6 +45,34 @@ const withGlobals: Decorator = (story, { globals }) => {
   return story();
 };
 
+const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
+/**
+ * Target size (WCAG 2.5.8, TDD §12): after each story (and its play function), in compact
+ * density, every visible enabled target is at least 24 × 24 px or meets the spacing exception.
+ * Only in Vitest runs (`VITEST_STORYBOOK` is set), and only in the light run of the theme sweep:
+ * colour themes do not change sizes. Storybook's own UI is left out, as for axe.
+ */
+const checkTargetSize = async (density: string) => {
+  if (import.meta.env.VITEST_STORYBOOK === undefined || initialTheme !== 'light') return;
+  const root = document.documentElement;
+  root.dataset.uiDensity = 'compact';
+  try {
+    await frame();
+    await frame();
+    const failures = targetSizeFailures(document.body, {
+      exclude: '.sb-wrapper, #storybook-docs, #storybook-highlights-root',
+    });
+    if (failures.length) {
+      throw new Error(
+        `Target size (WCAG 2.5.8): ${failures.length} target(s) under 24 × 24 px fail the spacing exception in compact density:\n${formatTargetSizeFailures(failures)}`,
+      );
+    }
+  } finally {
+    root.dataset.uiDensity = density;
+  }
+};
+
 const preview: Preview = {
   globalTypes: {
     theme: {
@@ -70,6 +99,7 @@ const preview: Preview = {
   },
   initialGlobals: { theme: initialTheme, density: 'comfortable', dir: 'ltr', locale: 'en' },
   decorators: [withGlobals],
+  afterEach: ({ globals }) => checkTargetSize(globals.density as string),
   parameters: {
     a11y: { test: 'error' },
     controls: { expanded: true },

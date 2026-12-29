@@ -22,7 +22,10 @@ const panel = (title: string) =>
     <ui-card>
       <h3 slot="header">${title}</h3>
       <p style="margin: 0">Tokens inherit into every component in the scope.</p>
-      <div slot="footer" style="display: flex; gap: var(--ui-space-gap-sm); align-items: center">
+      <div
+        slot="footer"
+        style="display: flex; flex-wrap: wrap; gap: var(--ui-space-gap-sm); align-items: center"
+      >
         <ui-button variant="primary">Save</ui-button>
         <ui-button variant="secondary">Cancel</ui-button>
         <ui-badge variant="success">Active</ui-badge>

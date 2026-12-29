@@ -201,7 +201,7 @@ export const KeyboardInteraction: Story = {
 export const RTL: Story = {
   globals: { dir: 'rtl' },
   render: () => html`
-    <div style="padding-inline: 16rem">
+    <div>
       <ui-menu>
         <ui-button slot="trigger">ملف</ui-button>
         <ui-menu-item value="new">جديد</ui-menu-item>

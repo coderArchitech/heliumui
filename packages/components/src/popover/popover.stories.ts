@@ -57,7 +57,7 @@ export const Open: Story = {
 export const Placements: Story = {
   render: () => html`
     <div
-      style="display: grid; grid-template-columns: repeat(2, max-content); gap: 9rem 14rem; padding: 6rem 12rem"
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); justify-items: center; max-inline-size: 48rem; gap: 9rem 2rem; padding-block: 6rem"
     >
       ${(['block-start', 'block-end', 'inline-start', 'inline-end'] as const).map(
         (placement) => html`
@@ -143,7 +143,7 @@ export const KeyboardInteraction: Story = {
 export const RTL: Story = {
   globals: { dir: 'rtl' },
   render: () => html`
-    <div style="padding-inline: 16rem">
+    <div>
       <ui-popover label="تفاصيل الشحن" placement="inline-end">
         <ui-button slot="trigger">الشحن</ui-button>
         <p style="margin: 0">يتم شحن الطلبات في نفس اليوم.</p>

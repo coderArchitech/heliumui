@@ -107,6 +107,7 @@ export default css`
     [aria-current='page']:hover {
       background: Highlight;
       color: HighlightText;
+      forced-color-adjust: none;
     }
 
     [aria-disabled='true'],

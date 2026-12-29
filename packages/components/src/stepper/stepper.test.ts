@@ -3,6 +3,7 @@
 // `next()`/`previous()`, the vertical layout and RTL.
 import { html } from 'lit';
 import { fixture } from 'test-utils/fixture';
+import { highlightPaint, withForcedHighlight } from 'test-utils/media';
 import { testKeyboardMap } from 'test-utils/keyboard';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
@@ -314,6 +315,27 @@ describe('ui-stepper', () => {
       expect(active()).toBe(button(steps[1]!));
       await userEvent.tab();
       expect(steps.some((s) => active() === button(s))).toBe(false);
+    });
+  });
+});
+
+describe('forced colours', () => {
+  test('the current and complete steps keep their indicator text readable on Highlight', async (context) => {
+    const { steps } = await render(html`
+      <ui-stepper label="Checkout" value="shipping">
+        <ui-step value="cart" status="complete">Cart</ui-step>
+        <ui-step value="shipping">Shipping</ui-step>
+        <ui-step value="payment">Payment</ui-step>
+      </ui-stepper>
+    `);
+    await withForcedHighlight(context, () => {
+      for (const step of steps.slice(0, 2)) {
+        expect(highlightPaint(part(step, 'indicator'))).toEqual({
+          highlight: true,
+          adjust: 'none',
+        });
+      }
+      expect(highlightPaint(part(steps[2]!, 'indicator')).highlight).toBe(false);
     });
   });
 });

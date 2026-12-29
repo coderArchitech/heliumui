@@ -7,13 +7,15 @@
  *
  * Writes `dist/compare.md` (also `$GITHUB_STEP_SUMMARY`, and `COMPARE_REPORT` when set) and
  * `dist/compare.json`. Exits 1 when a heliumui number got worse than on the base (brotli size
- * more than 1% larger, or render median more than 5% slower with a one-sided Mann–Whitney
- * p < 0.05, so noise alone does not fail the job), unless
+ * more than 1% larger, or render more than 5% slower: the median of the paired PR/base ratios
+ * is above 1.05 and their 95% confidence interval lies wholly above 1, so noise alone does not
+ * fail the job), unless
  * `PERF_REGRESSION_ACCEPTED=true` (the `perf-regression-accepted` PR label). Competitor
  * numbers are report-only.
  *
  * Env: `PW_CHROMIUM_PATH` (Chromium/Chrome binary; default Playwright's), `COMPARE_RUNS`
- * (renders per library and component, default 15), `COMPARE_ONLY` (comma-separated component
+ * (renders per library and component, default 15), `COMPARE_GATE_RUNS` (renders of the heliumui
+ * PR and base builds, default `COMPARE_RUNS`), `COMPARE_ONLY` (comma-separated component
  * names), `BENCH_BASE_DIR`.
  *
  * @module
@@ -24,7 +26,7 @@ import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
 
-import { type Impl, heliumuiFrom, impls, mannWhitneyGreater, median } from '../../src/impl.ts';
+import { type Impl, heliumuiFrom, impls, median, pairedRatioInterval } from '../../src/impl.ts';
 import {
   COMPONENTS,
   type ComponentCase,
@@ -43,6 +45,12 @@ export const MARKER = '<!-- heliumui-compare -->';
 
 const env = process.env;
 const runs = Number(env.COMPARE_RUNS ?? 15);
+/**
+ * Runs for the heliumui PR/base pairs, which gate the PR (competitor numbers are report-only):
+ * extra runs narrow the gate's confidence interval (its width shrinks with the square root of
+ * the runs) at a fraction of the cost of measuring every library that often.
+ */
+const gateRuns = Math.max(runs, Number(env.COMPARE_GATE_RUNS ?? runs));
 const only = env.COMPARE_ONLY?.split(',').map((s) => s.trim());
 
 interface Target {
@@ -197,40 +205,50 @@ const browser = await chromium.launch(
 );
 const browserVersion = browser.version();
 try {
-  // Interleave: every run measures each target once, in a rotating order, so drift in the
-  // machine's speed spreads over all libraries instead of favouring one. Every other run goes
-  // through the list backwards, so the PR and base builds of a component (adjacent in the list)
-  // take turns going first.
-  const reversed = [...targets].reverse();
-  for (let run = 0; run < runs; run++) {
-    const order = run % 2 ? reversed : targets;
-    for (let k = 0; k < order.length; k++) {
-      const target = order[(k + run) % order.length]!;
-      const page = await browser.newPage();
-      const errors: string[] = [];
-      page.on('pageerror', (e) => errors.push(e.message));
-      await page.setContent(
-        '<!doctype html><html lang="en"><body><div id="host"></div></body></html>',
-      );
-      await page.addScriptTag({ path: target.file, type: 'module' });
-      await page.waitForFunction(
-        (tags) => tags.every((tag) => !!customElements.get(tag)),
-        tagsOf(target.variant),
-        { timeout: 10_000 },
-      );
-      const { ms, rendered } = await page.evaluate(renderInPage, [
-        target.variant.tag,
-        target.variant.text,
-        target.variant.attrs ?? {},
-        target.variant.html,
-        target.variant.props,
-        target.count,
-      ] satisfies RenderArgs);
-      await page.close();
-      if (errors.length || !rendered) {
-        throw new Error(`${target.variant.tag}: ${errors.join('; ') || 'rendered nothing'}`);
+  // Interleave: every run measures each target once. The PR and base builds of a component
+  // form one unit and are measured back to back, taking turns going first, so each run gives
+  // a PR/base pair measured at the same machine speed (the gate compares these pairs). The
+  // units go in a rotating order, so drift in the machine's speed spreads over all libraries
+  // instead of favouring one.
+  const units: Target[][] = [];
+  for (const target of targets) {
+    const unit = units.find(
+      (u) => u[0]!.component === target.component && u[0]!.library === target.library,
+    );
+    if (unit) unit.push(target);
+    else units.push([target]);
+  }
+  for (let run = 0; run < gateRuns; run++) {
+    for (let k = 0; k < units.length; k++) {
+      const unit = units[(k + run) % units.length]!;
+      if (run >= runs && unit[0]!.library !== 'heliumui') continue;
+      for (const target of run % 2 ? [...unit].reverse() : unit) {
+        const page = await browser.newPage();
+        const errors: string[] = [];
+        page.on('pageerror', (e) => errors.push(e.message));
+        await page.setContent(
+          '<!doctype html><html lang="en"><body><div id="host"></div></body></html>',
+        );
+        await page.addScriptTag({ path: target.file, type: 'module' });
+        await page.waitForFunction(
+          (tags) => tags.every((tag) => !!customElements.get(tag)),
+          tagsOf(target.variant),
+          { timeout: 10_000 },
+        );
+        const { ms, rendered } = await page.evaluate(renderInPage, [
+          target.variant.tag,
+          target.variant.text,
+          target.variant.attrs ?? {},
+          target.variant.html,
+          target.variant.props,
+          target.count,
+        ] satisfies RenderArgs);
+        await page.close();
+        if (errors.length || !rendered) {
+          throw new Error(`${target.variant.tag}: ${errors.join('; ') || 'rendered nothing'}`);
+        }
+        target.times.push(ms);
       }
-      target.times.push(ms);
     }
   }
 } finally {
@@ -255,9 +273,9 @@ const lines = [
   MARKER,
   '## Competitor comparison',
   '',
-  `Bundle: esbuild, minified ESM, the component's own module and everything it imports (Lit included), theme CSS excluded. Render: median of ${runs} runs of creating, rendering and laying out the instances in Chromium (lower is better; ${INSTANCES.toLocaleString('en')} unless the table says otherwise).${
+  `Bundle: esbuild, minified ESM, the component's own module and everything it imports (Lit included), theme CSS excluded. Render: median of ${runs} runs${gateRuns > runs ? ` (${gateRuns} for heliumui, whose PR and base builds are compared)` : ''} of creating, rendering and laying out the instances in Chromium (lower is better; ${INSTANCES.toLocaleString('en')} unless the table says otherwise).${
     hasMain
-      ? ` heliumui is compared with the base branch: more than ${SIZE_TOLERANCE_PCT}% larger (brotli) or ${RENDER_TOLERANCE_PCT}% slower (median, and significant at p < 0.05) fails \`quality-gates\` unless the PR has the \`perf-regression-accepted\` label. Competitor numbers are report-only.`
+      ? ` heliumui is compared with the base branch: more than ${SIZE_TOLERANCE_PCT}% larger (brotli) or ${RENDER_TOLERANCE_PCT}% slower fails \`quality-gates\` unless the PR has the \`perf-regression-accepted\` label. Render change: each run measures the PR and base builds back to back; the figure is the median of their ratios, with its 95% confidence interval in brackets, and it is a regression when the median is over +${RENDER_TOLERANCE_PCT}% and the whole interval is above 0%. Competitor numbers are report-only.`
       : ' The base branch has no built heliumui, so there is no change to report yet.'
   }`,
   '',
@@ -278,15 +296,17 @@ for (const c of cases) {
     const base = lib.id === 'heliumui' ? find(c.component, 'heliumui', 'main') : undefined;
     if (base?.size && target.size) {
       const sizeChange = pct(target.size.brotli, base.size.brotli);
-      const timeChange = pct(time, median(base.times));
+      const ratio = pairedRatioInterval(target.times, base.times);
+      const timeChange = (ratio.median - 1) * 100;
+      const interval = `${signed((ratio.low - 1) * 100)} to ${signed((ratio.high - 1) * 100)}`;
       const bad = [
         sizeChange > SIZE_TOLERANCE_PCT && `size ${signed(sizeChange)}`,
-        timeChange > RENDER_TOLERANCE_PCT &&
-          mannWhitneyGreater(target.times, base.times) < 0.05 &&
-          `render ${signed(timeChange)}`,
+        ratio.median > 1 + RENDER_TOLERANCE_PCT / 100 &&
+          ratio.low > 1 &&
+          `render ${signed(timeChange)} (95% CI ${interval})`,
       ].filter(Boolean) as string[];
       if (bad.length) regressions.push(`${c.component}: ${bad.join(', ')}`);
-      delta = `brotli ${signed(sizeChange)}, render ${signed(timeChange)}${bad.length ? ' **regression**' : ''}`;
+      delta = `brotli ${signed(sizeChange)}, render ${signed(timeChange)} (${interval})${bad.length ? ' **regression**' : ''}`;
     }
     const name = lib.id === 'heliumui' ? '**heliumui**' : lib.name;
     lines.push(
@@ -301,7 +321,9 @@ for (const c of cases) {
       size: target.size,
       renderMedianMs: time,
       renderTimesMs: target.times,
-      baseline: base ? { size: base.size, renderMedianMs: median(base.times) } : undefined,
+      baseline: base
+        ? { size: base.size, renderMedianMs: median(base.times), renderTimesMs: base.times }
+        : undefined,
     });
   }
 }

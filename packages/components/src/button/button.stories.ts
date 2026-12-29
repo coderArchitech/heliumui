@@ -118,7 +118,7 @@ export const InForm: Story = {
   args: { onSubmit: fn() },
   render: ({ onSubmit }) => html`
     <form
-      style="display: flex; gap: var(--ui-space-gap-md); align-items: end"
+      style="display: flex; flex-wrap: wrap; gap: var(--ui-space-gap-md); align-items: end"
       @submit=${(e: SubmitEvent) => {
         e.preventDefault();
         (onSubmit as (data: FormData) => void)(

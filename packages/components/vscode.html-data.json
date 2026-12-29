@@ -263,10 +263,10 @@
           "description": "Attach the buttons in a row (`horizontal`) or a column (`vertical`).",
           "values": [
             {
-              "name": "horizontal"
+              "name": "vertical"
             },
             {
-              "name": "vertical"
+              "name": "horizontal"
             }
           ]
         },
@@ -452,10 +452,10 @@
           "description": "Stack the checkboxes (`vertical`) or flow them in a row that wraps (`horizontal`).",
           "values": [
             {
-              "name": "horizontal"
+              "name": "vertical"
             },
             {
-              "name": "vertical"
+              "name": "horizontal"
             }
           ]
         },
@@ -836,10 +836,10 @@
           "description": "`horizontal`: details beside their term. `vertical`: details under their term.",
           "values": [
             {
-              "name": "horizontal"
+              "name": "vertical"
             },
             {
-              "name": "vertical"
+              "name": "horizontal"
             }
           ]
         }
@@ -919,10 +919,10 @@
           "description": "Direction of the line. A vertical divider stretches to the height of its row.",
           "values": [
             {
-              "name": "horizontal"
+              "name": "vertical"
             },
             {
-              "name": "vertical"
+              "name": "horizontal"
             }
           ]
         },
@@ -1096,7 +1096,7 @@
           "description": "The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain\ndate (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not\napply to it).",
           "values": [
             {
-              "name": "{ toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@435: {  } }"
+              "name": "{ toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@171: {  } }"
             }
           ]
         },
@@ -2036,10 +2036,10 @@
           "description": "Stack the radios (`vertical`) or flow them in a row that wraps (`horizontal`).",
           "values": [
             {
-              "name": "horizontal"
+              "name": "vertical"
             },
             {
-              "name": "vertical"
+              "name": "horizontal"
             }
           ]
         },
@@ -2112,7 +2112,7 @@
           "description": "The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date\n(`2026-12-15`) counts whole days from today (\"yesterday\", \"in 3 days\").",
           "values": [
             {
-              "name": "{ toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@435: {  } }"
+              "name": "{ toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@171: {  } }"
             }
           ]
         },
@@ -2192,10 +2192,10 @@
           "description": "Segments in a row (`horizontal`, the default) or stacked at one width (`vertical`).",
           "values": [
             {
-              "name": "horizontal"
+              "name": "vertical"
             },
             {
-              "name": "vertical"
+              "name": "horizontal"
             }
           ]
         },
@@ -2398,10 +2398,10 @@
           "description": "Shape: lines of `text`, a `block` or a `circle`.",
           "values": [
             {
-              "name": "circle"
+              "name": "text"
             },
             {
-              "name": "text"
+              "name": "circle"
             },
             {
               "name": "block"
@@ -2716,10 +2716,10 @@
           "description": "Steps in a row (`horizontal`) or a column (`vertical`).",
           "values": [
             {
-              "name": "horizontal"
+              "name": "vertical"
             },
             {
-              "name": "vertical"
+              "name": "horizontal"
             }
           ]
         }
@@ -2897,10 +2897,10 @@
           "description": "A strip above the panels (`horizontal`) or beside them (`vertical`).",
           "values": [
             {
-              "name": "horizontal"
+              "name": "vertical"
             },
             {
-              "name": "vertical"
+              "name": "horizontal"
             }
           ]
         }

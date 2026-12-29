@@ -143,7 +143,7 @@ export const KeyboardInteraction: Story = {
 export const RTL: Story = {
   globals: { dir: 'rtl' },
   render: () => html`
-    <div style="padding-inline: 12rem">
+    <div>
       <ui-split-button label="حفظ" menu-label="خيارات الحفظ">
         <ui-menu-item value="draft">حفظ كمسودة</ui-menu-item>
         <ui-menu-item value="copy">حفظ نسخة</ui-menu-item>

@@ -2,6 +2,7 @@
 // columns, cell renderers and the framework bridge, the viewport event and lifecycle.
 import { html } from 'lit';
 import { fixture } from 'test-utils/fixture';
+import { highlightPaint, withForcedHighlight } from 'test-utils/media';
 import { testKeyboardMap } from 'test-utils/keyboard';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
@@ -1420,5 +1421,18 @@ describe('ui-data-grid server data source', () => {
     document.body.append(el);
     fake.release();
     await expect.poll(() => fake.requests.at(-1)).not.toBe(inflight);
+  });
+});
+
+describe('forced colours', () => {
+  test('a selected row keeps its text readable on Highlight', async (context) => {
+    const el = await grid({ selection: 'multiple', selected: ['b'] });
+    await withForcedHighlight(context, async () => {
+      await expect
+        .poll(() => root(el).querySelector('.r[data-selected] > [role="gridcell"]'))
+        .not.toBeNull();
+      const cell = root(el).querySelector('.r[data-selected] > [role="gridcell"]')!;
+      expect(highlightPaint(cell)).toEqual({ highlight: true, adjust: 'none' });
+    });
   });
 });

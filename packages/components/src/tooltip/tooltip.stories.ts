@@ -78,7 +78,7 @@ export const IconButton: Story = {
 export const Placements: Story = {
   render: () => html`
     <div
-      style="display: grid; grid-template-columns: repeat(2, max-content); gap: 5rem 12rem; padding: 3rem 10rem"
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); justify-items: center; max-inline-size: 48rem; gap: 5rem 2rem; padding-block: 3rem"
     >
       ${(['block-start', 'block-end', 'inline-start', 'inline-end'] as const).map(
         (placement) => html`
@@ -94,7 +94,9 @@ export const Placements: Story = {
 /** Text with markup in the default slot, and a long text that wraps at `--ui-tooltip-max-width`. */
 export const RichAndLongText: Story = {
   render: () => html`
-    <div style="display: flex; gap: 14rem; padding-block: 5rem">
+    <div
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); justify-items: center; gap: 2rem; max-inline-size: 48rem; padding-block: 5rem"
+    >
       <ui-tooltip open>
         <ui-button slot="trigger">Shortcut</ui-button>
         Press <kbd>Ctrl</kbd>+<kbd>S</kbd>
@@ -157,7 +159,7 @@ export const Disabled: Story = {
 export const RTL: Story = {
   globals: { dir: 'rtl' },
   render: () => html`
-    <div style="padding: 2rem 12rem">
+    <div style="padding-block: 2rem">
       <ui-tooltip content="حفظ المسودة" placement="inline-end" open>
         <ui-button slot="trigger">حفظ</ui-button>
       </ui-tooltip>

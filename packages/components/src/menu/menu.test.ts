@@ -3,6 +3,7 @@
 // level, checkable items, events and focus return.
 import { html } from 'lit';
 import { fixture } from 'test-utils/fixture';
+import { highlightPaint, withForcedHighlight } from 'test-utils/media';
 import { testKeyboardMap } from 'test-utils/keyboard';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
@@ -691,6 +692,18 @@ describe('ui-menu', () => {
       await settle(el);
       await new Promise((resolve) => requestAnimationFrame(resolve));
       expect(next.getAttribute('aria-expanded')).toBe('false');
+    });
+  });
+});
+
+describe('forced colours', () => {
+  test('the focused item keeps its text readable on Highlight', async (context) => {
+    const el = await menu();
+    await withForcedHighlight(context, async () => {
+      await openMenu(el);
+      // Without forced-color-adjust: none, Chromium paints a Canvas backplate behind the
+      // HighlightText and the label disappears.
+      expect(highlightPaint(item(el, 'cut'))).toEqual({ highlight: true, adjust: 'none' });
     });
   });
 });

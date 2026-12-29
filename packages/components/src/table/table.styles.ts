@@ -139,6 +139,7 @@ export default css`
     tbody tr[data-selected] {
       background: Highlight;
       color: HighlightText;
+      forced-color-adjust: none;
     }
 
     input:focus-visible,

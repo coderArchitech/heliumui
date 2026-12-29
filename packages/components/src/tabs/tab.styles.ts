@@ -3,7 +3,8 @@ import { css } from 'lit';
 // The host is the focusable tab (roving tabindex from ui-tabs), so focus, hover and the
 // selected indicator are drawn on the host. The indicator is an inset box shadow on the
 // block-end edge (inline-end edge in a vertical strip), so it needs no extra element and
-// takes no space. Targets are at least 24px high (WCAG 2.5.8).
+// takes no space. Forced colours drop box shadows, so there it is an ::after bar in
+// Highlight instead. Targets are at least 24px high (WCAG 2.5.8).
 export default css`
   :host {
     display: inline-flex;
@@ -62,17 +63,27 @@ export default css`
   }
 
   @media (forced-colors: active) {
+    :host {
+      position: relative;
+    }
+
     :host(:state(selected)) {
-      box-shadow: inset 0 -3px 0 Highlight;
       color: CanvasText;
     }
 
-    :host([data-orientation='vertical']:state(selected)) {
-      box-shadow: inset -3px 0 0 Highlight;
+    :host(:state(selected))::after {
+      position: absolute;
+      inset: auto 0 0;
+      block-size: 3px;
+      background: Highlight;
+      content: '';
     }
 
-    :host([data-orientation='vertical']:dir(rtl):state(selected)) {
-      box-shadow: inset 3px 0 0 Highlight;
+    :host([data-orientation='vertical']:state(selected))::after {
+      inset-block: 0;
+      inset-inline: auto 0;
+      block-size: auto;
+      inline-size: 3px;
     }
 
     :host(:focus-visible) {

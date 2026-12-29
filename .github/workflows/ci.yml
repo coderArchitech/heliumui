@@ -334,8 +334,20 @@ jobs:
         env:
           PW_CHROMIUM_PATH: /usr/bin/google-chrome
           COMPARE_RUNS: 21
+          # The heliumui PR/base pairs gate the PR: more runs narrow the gate's 95% interval
+          # (docs/contributing/benchmarks.md).
+          COMPARE_GATE_RUNS: 51
           COMPARE_REPORT: ${{ runner.temp }}/compare.md
           PERF_REGRESSION_ACCEPTED: ${{ steps.perf-label.outputs.accepted }}
+      - name: Keep the comparison's raw render times
+        # compare.json holds every sample of the PR and base builds, for checking the gate's
+        # noise across runs (docs/contributing/benchmarks.md).
+        if: ${{ !cancelled() && hashFiles('apps/benchmarks/compare/dist/compare.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compare-json
+          path: apps/benchmarks/compare/dist/compare.json
+          retention-days: 30
       - name: Sticky PR comment with the comparison
         # Same-repository PRs only: a fork's GITHUB_TOKEN cannot write comments.
         if: >-
