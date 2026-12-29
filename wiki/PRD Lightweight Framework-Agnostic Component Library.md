@@ -431,7 +431,7 @@ Every entry point has a hard size budget checked in CI. A pull request that goes
 
 **Measurement:** size-limit posts a size diff on every pull request. Tachometer render benchmarks run in CI and fail on a regression over 5%. Lighthouse CI runs on the reference app. Each release publishes a bundle report.
 
-**Competitor comparison:** every pull request also runs a report-only comparison against popular web component libraries (Web Awesome, Shoelace, Material Web, pinned versions): bundle size (min+brotli) and render time of the same components, measured in the same job and browser. heliumui must be smaller and faster than each of them for every comparable component; where it is not, the gap is fixed or explained before GA. Any heliumui number that gets worse than on `main` is reduced in the same pull request or explicitly accepted with a label.
+**Competitor comparison:** every pull request also runs a report-only comparison against popular web component libraries (Web Awesome, Shoelace, Material Web, pinned versions): bundle size (min+brotli) and render time of the same components, measured in the same job and browser. heliumui must be smaller and faster than each of them for every comparable component; where it is not, the gap is fixed or explained before GA. Any heliumui number that gets worse than on `main` is reduced in the same pull request or explicitly accepted with a label. The pull request's and `main`'s builds are measured in pairs, back to back in the same job, so the speed of the CI machine cannot make a pull request look slower than it is.
 
 ## Internationalisation and RTL
 
