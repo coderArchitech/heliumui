@@ -14,7 +14,8 @@
  * numbers are report-only.
  *
  * Env: `PW_CHROMIUM_PATH` (Chromium/Chrome binary; default Playwright's), `COMPARE_RUNS`
- * (renders per library and component, default 15), `COMPARE_ONLY` (comma-separated component
+ * (renders per library and component, default 15), `COMPARE_GATE_RUNS` (renders of the heliumui
+ * PR and base builds, default `COMPARE_RUNS`), `COMPARE_ONLY` (comma-separated component
  * names), `BENCH_BASE_DIR`.
  *
  * @module
@@ -44,6 +45,12 @@ export const MARKER = '<!-- heliumui-compare -->';
 
 const env = process.env;
 const runs = Number(env.COMPARE_RUNS ?? 15);
+/**
+ * Runs for the heliumui PR/base pairs, which gate the PR (competitor numbers are report-only):
+ * extra runs narrow the gate's confidence interval (its width shrinks with the square root of
+ * the runs) at a fraction of the cost of measuring every library that often.
+ */
+const gateRuns = Math.max(runs, Number(env.COMPARE_GATE_RUNS ?? runs));
 const only = env.COMPARE_ONLY?.split(',').map((s) => s.trim());
 
 interface Target {
@@ -211,9 +218,10 @@ try {
     if (unit) unit.push(target);
     else units.push([target]);
   }
-  for (let run = 0; run < runs; run++) {
+  for (let run = 0; run < gateRuns; run++) {
     for (let k = 0; k < units.length; k++) {
       const unit = units[(k + run) % units.length]!;
+      if (run >= runs && unit[0]!.library !== 'heliumui') continue;
       for (const target of run % 2 ? [...unit].reverse() : unit) {
         const page = await browser.newPage();
         const errors: string[] = [];
@@ -265,7 +273,7 @@ const lines = [
   MARKER,
   '## Competitor comparison',
   '',
-  `Bundle: esbuild, minified ESM, the component's own module and everything it imports (Lit included), theme CSS excluded. Render: median of ${runs} runs of creating, rendering and laying out the instances in Chromium (lower is better; ${INSTANCES.toLocaleString('en')} unless the table says otherwise).${
+  `Bundle: esbuild, minified ESM, the component's own module and everything it imports (Lit included), theme CSS excluded. Render: median of ${runs} runs${gateRuns > runs ? ` (${gateRuns} for heliumui, whose PR and base builds are compared)` : ''} of creating, rendering and laying out the instances in Chromium (lower is better; ${INSTANCES.toLocaleString('en')} unless the table says otherwise).${
     hasMain
       ? ` heliumui is compared with the base branch: more than ${SIZE_TOLERANCE_PCT}% larger (brotli) or ${RENDER_TOLERANCE_PCT}% slower fails \`quality-gates\` unless the PR has the \`perf-regression-accepted\` label. Render change: each run measures the PR and base builds back to back; the figure is the median of their ratios, with its 95% confidence interval in brackets, and it is a regression when the median is over +${RENDER_TOLERANCE_PCT}% and the whole interval is above 0%. Competitor numbers are report-only.`
       : ' The base branch has no built heliumui, so there is no change to report yet.'

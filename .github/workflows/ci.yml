@@ -334,6 +334,9 @@ jobs:
         env:
           PW_CHROMIUM_PATH: /usr/bin/google-chrome
           COMPARE_RUNS: 21
+          # The heliumui PR/base pairs gate the PR: more runs narrow the gate's 95% interval
+          # (docs/contributing/benchmarks.md).
+          COMPARE_GATE_RUNS: 51
           COMPARE_REPORT: ${{ runner.temp }}/compare.md
           PERF_REGRESSION_ACCEPTED: ${{ steps.perf-label.outputs.accepted }}
       - name: Keep the comparison's raw render times
