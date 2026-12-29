@@ -1,8 +1,8 @@
 # @heliumui/vue
 
-Vue 3 bindings for the [`@heliumui/ui`](../components) web components, generated from its Custom Elements Manifest: `v-model` wrappers for the form controls, template types for every raw `ui-*` tag, and `isCustomElement` for the Vue compiler. Other elements are used as plain tags. The wrappers hold no component logic.
+Vue 3 bindings for the [`@heliumui/ui`](../components) web components, generated from its Custom Elements Manifest: `v-model` wrappers for the 14 form controls, template types for every raw `ui-*` tag, and `isCustomElement` for the Vue compiler. Other elements are used as plain tags. The wrappers hold no component logic.
 
-> **Pre-release.** This package is at `0.0.0` and not published to npm yet; the components are `@status beta`. To use it today, build it from the [heliumui repository](https://github.com/coderArchitech/heliumui#using-the-packages-before-they-are-published).
+> **Pre-release.** This package is at `0.0.0` and not published to npm yet. Of the 75 elements, `ui-button`, `ui-checkbox` and `ui-input` are `@status beta` and the rest `experimental`, so their APIs may change before 1.0. To use it today, build it from the [heliumui repository](https://github.com/coderArchitech/heliumui#using-the-packages-before-they-are-published).
 
 ## Install
 
@@ -66,7 +66,7 @@ function submit(event: Event) {
 </template>
 ```
 
-- `v-model` writes `value` or `checked` as a DOM property and updates on the element's own model event (`input` for `UiInput`, `change` for `UiCheckbox`). Leave `v-model` off to keep a control uncontrolled.
+- `v-model` writes the model property (`value`, `checked`, `values`, `valueAsNumber` or `files`) as a DOM property and updates on the element's own model event (table below). Leave `v-model` off to keep a control uncontrolled.
 - Every other attribute, listener (`@input`, `@change`) and the default slot pass through to the element.
 - Events fire on user interaction only, never when a bound ref changes.
 - Raw tags are typed too: `vue-tsc` checks `<ui-button variant="…">` and the event types of `@change` on `<ui-checkbox>`. `ui-*` events are plain DOM events (`@ui-open="…"`).
@@ -75,14 +75,29 @@ function submit(event: Event) {
 
 `@heliumui/vue`:
 
-| Export | What it is |
+| Export | Element | `modelValue` | Updated on |
+| --- | --- | --- | --- |
+| `UiInput` | `<ui-input>` | string | `input` |
+| `UiTextarea` | `<ui-textarea>` | string | `input` |
+| `UiCombobox` | `<ui-combobox>` | string | `input` |
+| `UiNumberInput` | `<ui-number-input>` | number (`valueAsNumber`) | `input` |
+| `UiCheckbox` | `<ui-checkbox>` | boolean (`checked`) | `change` |
+| `UiSwitch` | `<ui-switch>` | boolean (`checked`) | `change` |
+| `UiCheckboxGroup` | `<ui-checkbox-group>` | string[] (`values`) | `change` |
+| `UiMultiSelect` | `<ui-multi-select>` | string[] (`values`) | `change` |
+| `UiRadioGroup` | `<ui-radio-group>` | string | `change` |
+| `UiSegmentedControl` | `<ui-segmented-control>` | string | `change` |
+| `UiSelect` | `<ui-select>` | string | `change` |
+| `UiDatePicker` | `<ui-date-picker>` | ISO date string (`YYYY-MM-DD`) | `change` |
+| `UiDateRangePicker` | `<ui-date-range-picker>` | ISO 8601 interval string (`start/end`) | `change` |
+| `UiFileUpload` | `<ui-file-upload>` | File[] (`files`) | `change` |
+
+| Other export | What it is |
 | --- | --- |
-| `UiInput` | `v-model` wrapper for `<ui-input>` (`modelValue: string`) |
-| `UiCheckbox` | `v-model` wrapper for `<ui-checkbox>` (`modelValue: boolean`) |
 | `isCustomElement` | `(tag) => tag.startsWith('ui-')`, for the Vue compiler options |
 | `UiElementType` (type) | The type used to declare raw tags in `GlobalComponents` |
 
-Importing the package also augments Vue's `GlobalComponents` with the wrappers and every `ui-*` tag. Each wrapper costs about 40 B min + brotli in an app.
+Importing the package also augments Vue's `GlobalComponents` with the wrappers and every `ui-*` tag. Each wrapper adds 15–45 B min + brotli in an app (from `pnpm size`).
 
 ## Links
 

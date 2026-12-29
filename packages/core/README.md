@@ -1,6 +1,6 @@
 # @heliumui/core
 
-The shared runtime behind [`@heliumui/ui`](../components): the `UiElement` base class, the `FormAssociated` mixin, overlay, presence, localisation, slot, resize, roving-tabindex, typeahead, virtualizer and live-region controllers, internal glyphs and safe custom element registration. Its only dependency is `lit`.
+The shared runtime behind [`@heliumui/ui`](../components): the `UiElement` base class, the `FormAssociated` mixin, overlay, presence, localisation, slot, resize, roving-tabindex, typeahead, virtualizer and live-region controllers, the modal stack, date helpers, internal glyphs and safe custom element registration. Its only dependency is `lit`.
 
 > **Pre-release.** This package is at `0.0.0` and not published to npm yet. Its API follows the components' needs and may change before 1.0.
 
@@ -18,7 +18,7 @@ Installed automatically with `@heliumui/ui`. Dependency: `lit` 3.
 
 ### Translations
 
-Built-in strings of components ("Close", "Rows per page", …) come from a translation registry. `ui-link` uses `opensInNewTab` ("(opens in a new tab)") and `ui-tag` uses `remove` ("Remove"); later components add their own keys. The nearest `lang` attribute, then `<html lang>`, picks the language; lookup goes `de-CH` → `de` → `en`.
+Built-in strings of components ("Close", "Rows per page", …) come from a translation registry. 21 elements use it, from `ui-link` (`opensInNewTab`, "(opens in a new tab)") and `ui-dialog` (`close`) to `ui-data-grid` (sorting, filtering and column-menu labels and announcements); the `Translation` type lists every key. The nearest `lang` attribute, then `<html lang>`, picks the language; lookup goes `de-CH` → `de` → `en`.
 
 `@heliumui/ui` ships translation packs for `ar`, `de`, `es`, `fr`, `he`, `it`, `ja`, `nl`, `pt` and `zh` (machine-drafted, awaiting native-speaker review). Register the ones you need; each is a plain object, so unused packs are never bundled.
 
@@ -55,7 +55,7 @@ await announce('3 rows deleted'); // polite by default
 
 | Import | Exports |
 | --- | --- |
-| `@heliumui/core` | `UiElement`, `KeyboardMap` types, and everything below except `define`, `icons`, `position-fallback` and `env` |
+| `@heliumui/core` | `UiElement`, `KeyboardMap` types, and everything below except `define`, `icons`, `position-fallback`, `virtualizer` and `env`. Components import the subpaths, not the root (ADR-013) |
 | `@heliumui/core/define` | `define`, `defineWithPrefix`, `VERSION_REGISTRY` |
 | `@heliumui/core/form-associated` | `FormAssociated` mixin, `focusFirstInvalid`, `FormAssociatedElement` |
 | `@heliumui/core/has-slot` | `HasSlotController`, `DEFAULT_SLOT` |
@@ -64,8 +64,10 @@ await announce('3 rows deleted'); // polite by default
 | `@heliumui/core/overlay` | `OverlayController` (Popover API and `<dialog>`, top layer, CSS anchor positioning), `supportsAnchorPositioning` |
 | `@heliumui/core/position-fallback` | `autoPosition`, `computePosition`: loaded lazily by `OverlayController` only in browsers without anchor positioning |
 | `@heliumui/core/presence` | `PresenceController`, `animationsFinished` |
-| `@heliumui/core/localize` | `LocalizeController`, `registerTranslation`, `getTranslation`, `en`, `pseudoLocalize`, `createPseudoTranslation` |
+| `@heliumui/core/localize` | `LocalizeController`, `registerTranslation`, `getTranslation`, `en`, `cached`, `pseudoLocalize`, `createPseudoTranslation` |
+| `@heliumui/core/date` | `PlainDate` helpers (no `Date` time zones): `plainDate`, `parseISODate`, `toISODate`, `addDays`, `addMonths`, `compareDates`, `clampDate`, `today`, locale week info (`firstDayOfWeek`), locale parsing and formatting (`parseDate`, `parseDateRange`, `formatDate`, `dateFieldOrder`) |
 | `@heliumui/core/announce` | `announce()` |
+| `@heliumui/core/modal` | The open-modal stack with a counted page scroll lock: `modalOpened`, `modalClosed`, `onModalChange`, `topModal`, `placeInModal` (moves live regions and toasts into the topmost modal so they are not inert) |
 | `@heliumui/core/resize` | `ResizeController` (one shared `ResizeObserver`) |
 | `@heliumui/core/roving-tabindex` | `RovingTabindexController`, `rovingTabindexKeyboard` (one tabbable item; arrows, Home, End; RTL aware) |
 | `@heliumui/core/typeahead` | `TypeaheadController` (jump to an item by typing its first letters) |
@@ -76,7 +78,7 @@ The package has no side effects, and no module touches `window` or `document` at
 
 ## Size
 
-Lit plus the base modules the components share (element, forms, define, slots, glyphs, styles) is 6.98 kB min + brotli (budget 7 kB). Each other controller is its own budgeted entry: overlay 1.68 kB, localize 796 B (the bindings components import), position fallback 683 B, roving tabindex 896 B, typeahead 606 B, presence 534 B, resize 447 B, announce 420 B.
+From `pnpm size`, min + brotli: Lit plus the base modules the components share (element, forms, define, slots, glyphs, styles) is 6.97 kB (budget 7 kB). Each other module is its own budgeted entry (1.5 kB, overlay 2 kB): overlay 1.57 kB, localize 1.5 kB, date 963 B, virtualizer 932 B, roving tabindex 687 B, position fallback 683 B, presence 534 B, typeahead 514 B, announce 372 B, modal 343 B, resize 329 B. Lit and every core module the components use together: 12.44 kB (budget 13 kB).
 
 ## Links
 

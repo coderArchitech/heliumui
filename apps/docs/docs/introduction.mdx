@@ -13,7 +13,7 @@ A lightweight component library for B2B web apps, built on Web Components. One s
 | `@heliumui/ui`                                          | The `ui-*` custom elements, one entry point per component (`@heliumui/ui/<name>`), plus `styles/global.css` and the Custom Elements Manifest |
 | `@heliumui/tokens`                                      | Design tokens as CSS custom properties: light, dark and high-contrast themes and three densities                                             |
 | `@heliumui/icons`                                       | The icon set, one module per icon                                                                                                            |
-| `@heliumui/react`, `@heliumui/angular`, `@heliumui/vue` | Thin generated adapters for idiomatic props, events and form binding (in progress)                                                           |
+| `@heliumui/react`, `@heliumui/angular`, `@heliumui/vue` | Thin generated adapters for idiomatic props, events and form binding (React and Angular for every element, Vue for the form controls)        |
 
 ## Quick start
 
@@ -51,6 +51,6 @@ Use the toolbar above the canvas to try each theme, density, direction and local
 Each component page has the same sections: overview, playground, variants, framework usage, API, accessibility, do and don't, related components and changelog. The badges next to the title show:
 
 - **Status**: _Experimental_ (API may change in a minor release), _Beta_ (API stable, still being hardened) or _Stable_.
-- **Size**: the component's size tier (`simple`, `medium` or `complex`) and, in published builds, its measured size, minified and brotlied, without Lit and the shared core.
+- **Size**: the component's size tier (`simple`, `medium`, `complex` or, for the data grid, `grid`) and, in published builds, its measured size, minified and brotlied, without Lit and the shared core.
 
 Every story is also an automated test: it must render, pass its interaction checks and have no axe accessibility violations.

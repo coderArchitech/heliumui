@@ -2,7 +2,7 @@
 
 Framework-agnostic `ui-*` web components built on [Lit](https://lit.dev): small, fast, form-associated and accessible. They work in plain HTML, React, Angular, Vue, Svelte or any other framework.
 
-> **Pre-release.** This package is at `0.0.0` and not published to npm yet; the components are `@status beta` and their API may change before 1.0. To use it today, build it from the [heliumui repository](https://github.com/coderArchitech/heliumui#using-the-packages-before-they-are-published).
+> **Pre-release.** This package is at `0.0.0` and not published to npm yet. Three elements are `@status beta` and 72 `experimental`, so their APIs may change before 1.0. To use it today, build it from the [heliumui repository](https://github.com/coderArchitech/heliumui#using-the-packages-before-they-are-published).
 
 ## Install
 
@@ -51,32 +51,25 @@ The autoloader loads `cdn/components/<name>.js` the first time a tag appears. `<
 
 ## Components
 
-| Element | Status | Attributes | Events | Slots | Size (incremental, min + brotli) |
-| --- | --- | --- | --- | --- | --- |
-| `<ui-badge>` | experimental | `variant` (`neutral` default, `info`, `success`, `warning`, `danger`), `size`, `count`, `max`, `dot`, `label` | – | default | 816 B |
-| `<ui-button>` | beta | `variant` (`primary`, `secondary`, `tertiary`, `danger`, `ghost`), `size` (`sm`, `md`, `lg`), `disabled`, `loading`, `type` (`button` default, `submit`, `reset`), `name`, `value`, `href`, `target` | native `click` | default, `prefix`, `suffix` | 1.49 kB |
-| `<ui-input>` | beta | `label`, `hint`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `size`, `placeholder`, `minlength`, `maxlength`, `pattern`, `autocomplete`, `clearable`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint`, `prefix`, `suffix` | 1.92 kB |
-| `<ui-checkbox>` | beta | `label`, `hint`, `size`, `checked`, `indeterminate`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.67 kB |
-| `<ui-checkbox-group>` | experimental | `label`, `hint`, `orientation` (`vertical`, `horizontal`), `name`, `disabled`, `required` (at least one), `readonly`; property `values` | `input`, `change` | default (the checkboxes), `label`, `hint` | 1.67 kB |
-| `<ui-card>` | experimental | `href` (makes the whole card a link named by its header) | – | default, `media`, `header`, `footer` | 864 B |
-| `<ui-divider>` | experimental | `orientation` (`horizontal` default, `vertical`), `label` | – | `label` | 680 B |
-| `<ui-field>` | experimental | `label`, `hint`, `error`, `required` (marker) | – | default (the control), `label`, `hint`, `error` | 1.33 kB |
-| `<ui-icon>` | experimental | `name`, `label`, `src` | – | – | 1.47 kB |
-| `<ui-icon-button>` | experimental | `label` (required), `icon`, `variant` (`ghost` default, `secondary`, `primary`, `danger`), `size`, `disabled` | native `click` | default (icon), `label` | 1.19 kB (+ the icon module, counted in `ui-icon`) |
-| `<ui-link>` | experimental | `href`, `target`, `rel`, `variant` (`inline` default, `standalone`), `external` | native `click` | default | 875 B |
-| `<ui-progress>` | experimental | `value` (unset: indeterminate), `max` (100), `label` | – | `label` | 968 B |
-| `<ui-radio-group>`, `<ui-radio>` | experimental | group: `label`, `hint`, `orientation` (`vertical`, `horizontal`), `value` (initial choice), `name`, `disabled`, `required`, `readonly`; radio: `label`, `value`, `disabled` | `input`, `change` (group) | group: default (the radios), `label`, `hint`; radio: `label` | 2.24 kB (both) |
-| `<ui-spinner>` | experimental | `size` (`sm`, `md` default, `lg`), `label` (default: translated "Loading") | – | – | 468 B |
-| `<ui-stack>` | experimental | `direction` (`column` default, `row`), `gap` (`none`, `sm`, `md` default, `lg`), `wrap`, `align`, `justify` | – | default | 457 B |
-| `<ui-switch>` | experimental | `label`, `hint`, `size`, `checked`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.79 kB |
-| `<ui-tag>` | experimental | `size`, `removable`, `selectable`, `selected`, `disabled` | `ui-remove`, `ui-change` (`{ selected }`, cancelable) | default | 1.19 kB |
-| `<ui-textarea>` | experimental | `label`, `hint`, `size`, `placeholder`, `rows`, `resize` (`vertical`, `none`, `auto`), `minlength`, `maxlength` (adds a count), `autocomplete`, `name`, `value`, `disabled`, `required`, `readonly` | `input`, `change` | `label`, `hint` | 1.75 kB |
-| `<ui-theme>` | experimental | `data-ui-theme` (`light`, `dark`, `high-contrast`), `data-ui-density` (`compact`, `comfortable`, `spacious`), `data-ui-brand` (properties `theme`, `density`, `brand`) | – | default | 282 B |
-| `<ui-visually-hidden>` | experimental | – (content shown while focus is inside) | – | default | 232 B |
+75 elements, grouped as on the docs site. Each entry point (`@heliumui/ui/<name>`) defines one element and its children (`@heliumui/ui/select` defines `ui-select`, `ui-option` and `ui-option-group`). `ui-button`, `ui-checkbox` and `ui-input` are `beta`; every other element is `experimental`.
+
+| Category | Elements |
+| --- | --- |
+| Actions | `<ui-button>`, `<ui-button-group>`, `<ui-icon-button>`, `<ui-split-button>` |
+| Data display | `<ui-avatar>`, `<ui-avatar-group>`, `<ui-badge>`, `<ui-data-grid>`, `<ui-description-list>`, `<ui-format-date>`, `<ui-format-number>`, `<ui-list>`, `<ui-relative-time>`, `<ui-stat>`, `<ui-table>`, `<ui-tag>`, `<ui-tree>`, `<ui-tree-item>`, `<ui-virtual-list>` |
+| Feedback | `<ui-alert>`, `<ui-empty-state>`, `<ui-progress>`, `<ui-skeleton>`, `<ui-spinner>`, `<ui-toast>`, `<ui-toast-region>` |
+| Forms | `<ui-calendar>`, `<ui-checkbox>`, `<ui-checkbox-group>`, `<ui-combobox>`, `<ui-date-picker>`, `<ui-date-range-picker>`, `<ui-field>`, `<ui-file-upload>`, `<ui-input>`, `<ui-multi-select>`, `<ui-number-input>`, `<ui-radio-group>`, `<ui-radio>`, `<ui-segmented-control>`, `<ui-segment>`, `<ui-select>`, `<ui-option>`, `<ui-option-group>`, `<ui-switch>`, `<ui-textarea>` |
+| Layout | `<ui-app-shell>`, `<ui-card>`, `<ui-divider>`, `<ui-grid>`, `<ui-stack>` |
+| Media | `<ui-icon>` |
+| Navigation | `<ui-accordion>`, `<ui-breadcrumbs>`, `<ui-breadcrumb-item>`, `<ui-details>`, `<ui-link>`, `<ui-pagination>`, `<ui-side-nav>`, `<ui-side-nav-group>`, `<ui-side-nav-item>`, `<ui-stepper>`, `<ui-step>`, `<ui-tabs>`, `<ui-tab>`, `<ui-tab-panel>` |
+| Overlays | `<ui-dialog>`, `<ui-drawer>`, `<ui-menu>`, `<ui-menu-group>`, `<ui-menu-item>`, `<ui-popover>`, `<ui-tooltip>` |
+| Utilities | `<ui-theme>`, `<ui-visually-hidden>` |
+
+The 14 form controls (checkbox, checkbox group, combobox, date picker, date range picker, file upload, input, multi-select, number input, radio group, segmented control, select, switch, textarea) are form-associated. Status, size tier, measured size and framework wrappers of every element are in the [heliumui README](https://github.com/coderArchitech/heliumui#components); attributes, properties, events, slots, CSS parts, custom properties, custom states and keyboard maps are in `custom-elements.json` and on each element's docs page.
 
 `@heliumui/ui/icon` also exports `registerIcons({ name: svg })` (for example with `@heliumui/icons`), `setIconResolver(name => Promise<string>)` and `ICON_POLICY`. Every SVG is sanitised and parsed through the `heliumui-icons` Trusted Types policy; under `require-trusted-types-for 'script'` allow it next to Lit's: `trusted-types lit-html heliumui-icons`.
 
-The shared runtime (Lit and the base of `@heliumui/core`) adds 6.98 kB once; all components together come to 17.34 kB. CSS parts, CSS custom properties, custom states and keyboard maps for each element are in `custom-elements.json` and on the Storybook docs pages (`pnpm dev` in the repository).
+From `pnpm size`, min + brotli: the shared runtime (Lit and every `@heliumui/core` module the components use) adds 12.44 kB once, of which the base (Lit, element, forms, registration, slots, glyphs, styles) is 6.97 kB. On top of it, an element adds 232 B (`ui-visually-hidden`) to 4.77 kB (`ui-combobox`), and 12.96 kB for `ui-data-grid`. All 40 P0 elements together, with the shared runtime, come to 33.22 kB. The Storybook docs pages run with `pnpm dev` in the repository.
 
 ## Entry points
 
