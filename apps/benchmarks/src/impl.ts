@@ -119,6 +119,43 @@ export function mannWhitneyGreater(a: number[], b: number[]): number {
   return 1 - normalCdf(z);
 }
 
+/**
+ * The median of the paired ratios `a[i] / b[i]` and a distribution-free confidence interval
+ * for it (the order statistics of the sign test). `a[i]` and `b[i]` must be measured back to
+ * back in the same run, as the comparison does with a PR build and its base: pairing cancels
+ * the drift in the machine's speed between runs, which an unpaired test (Mann–Whitney) reads
+ * as a difference between the builds. With fewer than six pairs no 95% interval exists, and
+ * the range of the ratios is returned instead.
+ */
+export function pairedRatioInterval(
+  a: number[],
+  b: number[],
+  confidence = 0.95,
+): { median: number; low: number; high: number } {
+  if (a.length !== b.length || a.length === 0) {
+    throw new Error(`pairedRatioInterval: ${a.length} and ${b.length} values`);
+  }
+  const ratios = a.map((v, i) => v / b[i]!).sort((x, y) => x - y);
+  const n = ratios.length;
+  // Largest k with P(X <= k - 1) <= alpha / 2 for X ~ Binomial(n, 1/2): the interval is
+  // [ratios[k - 1], ratios[n - k]] (1-based ranks k and n + 1 - k).
+  const tail = (1 - confidence) / 2;
+  let k = 0;
+  let cdf = 0;
+  let term = 0.5 ** n; // P(X = 0)
+  for (let j = 0; j < n / 2; j++) {
+    cdf += term;
+    if (cdf > tail) break;
+    k = j + 1;
+    term = (term * (n - j)) / (j + 1);
+  }
+  return {
+    median: median(ratios),
+    low: k ? ratios[k - 1]! : ratios[0]!,
+    high: k ? ratios[n - k]! : ratios[n - 1]!,
+  };
+}
+
 /** Standard normal CDF (Abramowitz–Stegun 7.1.26 via erf). */
 function normalCdf(z: number): number {
   const x = Math.abs(z) / Math.SQRT2;
