@@ -74,10 +74,22 @@ export function analyze(packageDir: string, config: AnalyzerConfig): Manifest {
       ...((config.plugins ?? []).filter(Boolean) as Plugin[]),
     ];
     const manifest = create({ modules, plugins, context: { dev: false } });
-    return inheritThroughLocalClasses(normalizePaths(manifest, dir));
+    return stableTypeText(inheritThroughLocalClasses(normalizePaths(manifest, dir)));
   } finally {
     process.chdir(previous);
   }
+}
+
+/**
+ * Replaces TypeScript's internal names for well-known symbol keys in type text, such as
+ * `__@iterator@358`, with `[Symbol.iterator]`. The number is a symbol id that changes whenever
+ * the program changes, so without this an unrelated edit rewrote `parsedType` lines in the
+ * manifest (the type parser plugin prints expanded types with `checker.typeToString`) and
+ * failed the "generated files are committed" check.
+ */
+export function stableTypeText(manifest: Manifest): Manifest {
+  const json = JSON.stringify(manifest).replace(/__@(\w+)@\d+/g, '[Symbol.$1]');
+  return JSON.parse(json) as Manifest;
 }
 
 /**
