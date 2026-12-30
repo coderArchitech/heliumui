@@ -24,7 +24,7 @@ Use `ui-tooltip` for a brief hint about what a control does: the shortcut of a b
 - It stays shown while the pointer moves from the trigger onto the tooltip, and while the trigger has keyboard focus (WCAG 1.4.13: hoverable and persistent). It hides when the pointer leaves both, when focus leaves the trigger, or on Escape (dismissible), which leaves focus on the trigger.
 - The text is also the trigger's description for screen readers (`aria-description`). For a `ui-button` or `ui-icon-button` trigger it goes on the button inside it. A description the author set on the trigger is kept.
 - `ui-open` and `ui-close` (`detail.source`: `pointer`, `blur`, `escape`) fire on user actions; `preventDefault()` on `ui-close` keeps it shown. `open`, `show()` and `hide()` fire nothing. `disabled` turns it off, description included.
-- `placement` picks the side: `block-start` (above, the default, centred), `block-end`, `inline-start` or `inline-end`. It flips when there is no room and mirrors in right-to-left pages.
+- `placement` picks the side: `block-start` (above, the default, centred), `block-end`, `inline-start` or `inline-end`. It flips when there is no room, shifts sideways to stay inside the viewport when it fits on neither side (on narrow screens, near the edge), and mirrors in right-to-left pages.
 
 ## Playground
 

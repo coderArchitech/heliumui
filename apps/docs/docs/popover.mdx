@@ -24,7 +24,7 @@ Use `ui-popover` for extra content or a few controls that belong to one button: 
 - When the user opens it, focus moves to an element with `autofocus` in the content, else to the panel itself. When it closes by Escape or from the trigger, focus returns to the trigger; after a click outside, focus stays where the user clicked.
 - `ui-open` fires when the user opens it. `ui-close` fires when a user action closes it, with `detail.source`: `trigger`, `escape` (Escape while focus is in the popover) or `light-dismiss` (a click outside, or Escape with focus elsewhere). `preventDefault()` on `ui-close` keeps it open, except for `light-dismiss`, which the browser has already done.
 - `open`, `show()`, `hide()` and `toggle()` open and close it from code without events and without moving focus.
-- `placement` picks the preferred side: `block-end` (below, the default), `block-start`, `inline-end` or `inline-start`. The panel aligns with the trigger's start edge and flips to the other side when there is no room. Logical sides follow the direction, so `inline-end` opens to the left in right-to-left pages.
+- `placement` picks the preferred side: `block-end` (below, the default), `block-start`, `inline-end` or `inline-start`. The panel aligns with the trigger's start edge and flips to the other side when there is no room; if it fits on neither side, it shifts sideways to stay 8 px inside the viewport. Logical sides follow the direction, so `inline-end` opens to the left in right-to-left pages.
 - The panel is in the top layer (Popover API), so no `z-index` or portal is needed, and it is never clipped by a parent with `overflow: hidden`.
 
 ## Playground

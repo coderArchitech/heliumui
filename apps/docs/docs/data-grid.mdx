@@ -100,12 +100,14 @@ Use `ui-data-grid` for data people scan, compare and act on in bulk: orders, use
 
 <KeyboardTable tag="ui-data-grid" />
 
+- **Truncated text:** rows have a fixed height (the virtualiser needs it, TDD §19), so text longer than its column ends with an ellipsis, also when users increase text spacing (WCAG 1.4.12). The full text stays in the cell, so screen readers read all of it. In a `resizable` grid, sighted users see the rest by widening the column: Alt+ArrowRight on the header (16 px a press), the Wider item of the column menu (Alt+ArrowDown on the header, or its dots button), or dragging the header's edge. Make grids whose columns can truncate `resizable`, and give columns a `width` that fits their usual content (pre-audit PA-04).
 - **Limits:** rows outside the window are not in the accessibility tree, and the rendered rows are not in visual order in the DOM, so a screen reader's browse mode reads them out of order; navigate the grid with its keyboard model instead.
 
 ## Do and don't
 
 - **Do** give numeric columns `align: 'end'` and a `format`.
 - **Do** pin the column that identifies a row when the grid scrolls sideways.
+- **Do** set `resizable` when a column can be too narrow for its text, so users can widen it to read the rest.
 - **Don't** put stateful content in `cell` templates: recycled cells show other rows.
 - **Don't** use the grid for a short, read-only list of records; `ui-table` reads better.
 

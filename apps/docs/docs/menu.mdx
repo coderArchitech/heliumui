@@ -23,7 +23,7 @@ Use `ui-menu` for actions on something ("Rename", "Duplicate", "Delete") and for
 - Put the trigger, usually a `ui-button`, in the `trigger` slot, and `ui-menu-item` elements in the default slot, directly or inside `ui-menu-group` elements. A `ui-divider` separates sets of items.
 - Activating an item fires `ui-select` from the menu with the item, its `value` and, for checkable items, its new `checked` state; then the menu closes and focus returns to the trigger. `preventDefault()` keeps the menu open.
 - `type="checkbox"` items toggle `checked`; `type="radio"` items are one set with the other radio items of their group (or menu level). Space toggles them and keeps the menu open; Enter and a click close it.
-- An item with `ui-menu-item` elements in its `submenu` slot opens a submenu at its inline end (to the left in RTL), by ArrowRight, Enter, a click or hovering it. Submenus nest inside their parent menu, so the parent stays open.
+- An item with `ui-menu-item` elements in its `submenu` slot opens a submenu at its inline end (to the left in RTL), by ArrowRight, Enter, a click or hovering it. Where it fits on neither side (on a narrow screen) it shifts sideways to stay inside the viewport, over part of its parent menu. Submenus nest inside their parent menu, so the parent stays open.
 - `ui-open` and `ui-close` fire when the user opens and closes the menu. Setting `open`, `checked` or an item's `open` from code fires nothing.
 - Icons go in an item's `prefix` slot, shortcut hints in `suffix`.
 
