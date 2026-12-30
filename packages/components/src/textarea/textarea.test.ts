@@ -21,6 +21,7 @@ const frames = (n = 3) =>
   });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
   document.documentElement.lang = '';
 });
@@ -108,6 +109,95 @@ describe('ui-textarea', () => {
       el.value = 'abc';
       await el.updateComplete;
       expect(part(el, 'count')!.textContent!.trim()).toBe('3 of 20 characters');
+    });
+
+    describe('announcement near the limit (PA-07)', () => {
+      /** Records what the polite `announce()` region reads, from the start of the test. */
+      function recordAnnouncements() {
+        const said: string[] = [];
+        const observer = new MutationObserver((records) => {
+          const region = document.querySelector('[data-ui-announcer="polite"]');
+          if (!region || !records.some((r) => region.contains(r.target))) return;
+          if (region.textContent) said.push(region.textContent);
+        });
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+        return { said, stop: () => observer.disconnect() };
+      }
+      const textarea = async (max: number, value = '') => {
+        const el = await fixture<UiTextarea>(
+          html`<ui-textarea label="Bio" maxlength=${max} value=${value}></ui-textarea>`,
+        );
+        return { el, box: page.getByRole('textbox', { name: 'Bio' }) };
+      };
+
+      test('announces the count once, 500 ms after the user stops typing near the limit', async () => {
+        const { box } = await textarea(20, 'abcdefgh');
+        const { said, stop } = recordAnnouncements();
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        // 9 to 12 characters: within 10 of the limit from the second keystroke on.
+        await userEvent.type(box, 'ijkl');
+        vi.advanceTimersByTime(499);
+        await frames();
+        expect(said).toEqual([]);
+        vi.advanceTimersByTime(1);
+        await expect.poll(() => said).toEqual(['12 of 20 characters']);
+        vi.advanceTimersByTime(2000);
+        await frames();
+        expect(said).toEqual(['12 of 20 characters']); // once per pause, not per keystroke
+        stop();
+      });
+
+      test('announces again when the user reaches the limit', async () => {
+        const { box } = await textarea(20, 'abcdefghijklmnop');
+        const { said, stop } = recordAnnouncements();
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        await userEvent.type(box, 'q');
+        vi.advanceTimersByTime(500);
+        await expect.poll(() => said).toEqual(['17 of 20 characters']);
+        await userEvent.type(box, 'rst');
+        vi.advanceTimersByTime(500);
+        await expect.poll(() => said).toEqual(['17 of 20 characters', '20 of 20 characters']);
+        stop();
+      });
+
+      test('stays quiet further from the limit: 10% of maxlength, at least 10 characters', async () => {
+        const { box } = await textarea(500);
+        const { said, stop } = recordAnnouncements();
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        await userEvent.fill(box, 'a'.repeat(449)); // 51 left
+        vi.advanceTimersByTime(1000);
+        await frames();
+        expect(said).toEqual([]);
+        await userEvent.fill(box, 'a'.repeat(450)); // 50 left: 10% of 500
+        vi.advanceTimersByTime(500);
+        await expect.poll(() => said).toEqual(['450 of 500 characters']);
+        stop();
+      });
+
+      test('never announces when value is set from code', async () => {
+        const { el } = await textarea(20);
+        const { said, stop } = recordAnnouncements();
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        el.value = 'abcdefghijklmnopqrst';
+        await el.updateComplete;
+        vi.advanceTimersByTime(1000);
+        await frames();
+        expect(part(el, 'count')!.textContent!.trim()).toBe('20 of 20 characters');
+        expect(said).toEqual([]);
+        stop();
+      });
+
+      test('a disconnected textarea announces nothing', async () => {
+        const { el, box } = await textarea(20, 'abcdefghijklmnop');
+        const { said, stop } = recordAnnouncements();
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        await userEvent.type(box, 'q');
+        el.remove();
+        vi.advanceTimersByTime(1000);
+        await frames();
+        expect(said).toEqual([]);
+        stop();
+      });
     });
 
     test('uses the translation for the page language', async () => {

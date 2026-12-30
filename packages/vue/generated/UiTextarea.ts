@@ -3,7 +3,7 @@ import { defineComponent, h, mergeProps, type PropType } from 'vue';
 import '@heliumui/ui/textarea';
 import type { UiTextarea as UiTextareaElement } from '@heliumui/ui/textarea';
 
-/** A multi-line text field with a label, hint, inline validation, optional auto-resize and a character count, associated with its form. Wraps `<ui-textarea>` for `v-model` (`value`, updated on `input`); other attributes, listeners and slots pass through. */
+/** A multi-line text field with a label, hint, inline validation, optional auto-resize and a character count, associated with its form. With `maxlength`, the count describes the field, and once the user types to within 10% of the limit (at least 10 characters) it is also announced politely, 500 ms after they stop typing (WCAG 4.1.3), never on every keystroke and never when `value` is set from code. Wraps `<ui-textarea>` for `v-model` (`value`, updated on `input`); other attributes, listeners and slots pass through. */
 export const UiTextarea = defineComponent({
   name: 'UiTextarea',
   inheritAttrs: false,

@@ -1140,7 +1140,8 @@ declare module 'svelte/elements' {
       resize?: UiTextarea['resize'] | null;
       /** Minimum length, checked by constraint validation. */
       minlength?: UiTextarea['minlength'] | null;
-      /** Maximum length. The user cannot type more, and a character count shows under the field. */
+      /** Maximum length. The user cannot type more, and a character count shows under the field. Near
+      the limit the count is announced after the user stops typing. */
       maxlength?: UiTextarea['maxlength'] | null;
       /** Autofill hint. */
       autocomplete?: UiTextarea['autocomplete'] | null;
