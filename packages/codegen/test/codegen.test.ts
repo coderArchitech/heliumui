@@ -17,6 +17,7 @@ import {
   sizeAllModule,
   sizeLimitEntries,
   splitRuntime,
+  stableTypeText,
   typeParserPlugin,
 } from '../src/index.ts';
 import type {
@@ -619,6 +620,37 @@ describe('package.json exports for a directory with several elements', () => {
       types: './dist/radio-group/radio-group.d.ts',
       default: './dist/radio-group/radio-group.js',
     });
+  });
+});
+
+describe('stableTypeText', () => {
+  test('replaces symbol ids in type text with the well-known symbol name', () => {
+    const text = (n: number) =>
+      `{ close: {  }, __@toPrimitive@303: {  }, __@dispose@${n}: {  } } | undefined`;
+    const manifest = (n: number) =>
+      ({
+        schemaVersion: '1.0.0',
+        modules: [
+          {
+            kind: 'javascript-module',
+            path: 'src/a.ts',
+            declarations: [
+              {
+                kind: 'class',
+                name: 'A',
+                members: [
+                  { kind: 'field', name: 't', type: { text: 'T', parsedType: { text: text(n) } } },
+                ],
+              },
+            ],
+          },
+        ],
+      }) as unknown as Manifest;
+    const out = JSON.stringify(stableTypeText(manifest(1326)));
+    expect(out).toContain('[Symbol.toPrimitive]: {  }, [Symbol.dispose]: {  }');
+    expect(out).not.toMatch(/__@\w+@\d+/);
+    // The same type with a different symbol id gives the same manifest.
+    expect(out).toBe(JSON.stringify(stableTypeText(manifest(1331))));
   });
 });
 
