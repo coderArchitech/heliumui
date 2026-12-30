@@ -2,8 +2,8 @@ import { css } from 'lit';
 import { focusRing } from '@heliumui/core/styles';
 
 // The drop zone is a dashed box holding one full-size native button, so the whole zone is the
-// pointer and keyboard target. The file list sits below it; each row is name, status, an
-// optional progress bar and the row's buttons at the inline end.
+// pointer and keyboard target. The file list sits below it; each row is name (wrapped, never
+// truncated), status, an optional progress bar and the row's buttons at the inline end.
 export default css`
   :host {
     display: block;
@@ -105,11 +105,11 @@ export default css`
     font: var(--ui-font-body-sm);
   }
 
+  /* Long names wrap, anywhere if they have no spaces, so the full name is always visible
+     (WCAG 1.4.12, 1.4.10; pre-audit PA-05). */
   .name {
-    overflow: hidden;
     font: var(--ui-font-label-sm);
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
 
   .status {
