@@ -1,5 +1,6 @@
 import { html, isServer, nothing, type PropertyDeclarations, type PropertyValues } from 'lit';
 import { UiElement } from '@heliumui/core';
+import { announce } from '@heliumui/core/announce';
 import { FormAssociated } from '@heliumui/core/form-associated';
 import { HasSlotController } from '@heliumui/core/has-slot';
 import { LocalizeController, en } from '@heliumui/core/localize';
@@ -13,9 +14,16 @@ export type TextareaSize = 'sm' | 'md' | 'lg';
 /** How the textarea changes height: by the user's drag handle, not at all, or with its content. */
 export type TextareaResize = 'vertical' | 'none' | 'auto';
 
+/** Milliseconds after the user stops typing before the count is announced near the limit. */
+const ANNOUNCE_DELAY = 500;
+
 /**
  * A multi-line text field with a label, hint, inline validation, optional auto-resize and a
  * character count, associated with its form.
+ *
+ * With `maxlength`, the count describes the field, and once the user types to within 10% of the
+ * limit (at least 10 characters) it is also announced politely, 500 ms after they stop typing
+ * (WCAG 4.1.3), never on every keystroke and never when `value` is set from code.
  *
  * @tag ui-textarea
  * @status experimental
@@ -83,7 +91,10 @@ export class UiTextarea extends FormAssociated(UiElement) {
   /** Minimum length, checked by constraint validation. */
   minlength?: number;
 
-  /** Maximum length. The user cannot type more, and a character count shows under the field. */
+  /**
+   * Maximum length. The user cannot type more, and a character count shows under the field. Near
+   * the limit the count is announced after the user stops typing.
+   */
   maxlength?: number;
 
   /** Autofill hint. */
@@ -96,12 +107,18 @@ export class UiTextarea extends FormAssociated(UiElement) {
   #localize?: LocalizeController;
   #resizer?: ResizeController;
   #width = -1;
+  #timer = 0;
 
   override connectedCallback(): void {
     super.connectedCallback();
     if (!this.label && !this.#slots.has('label') && !this.hasAttribute('aria-label')) {
       this.warn('needs a label: set the `label` attribute or fill the `label` slot.');
     }
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    clearTimeout(this.#timer);
   }
 
   protected override willUpdate(changed: PropertyValues): void {
@@ -152,7 +169,19 @@ export class UiTextarea extends FormAssociated(UiElement) {
   }
 
   #onInput(event: Event) {
-    this.setUserValue((event.target as HTMLTextAreaElement).value);
+    const value = (event.target as HTMLTextAreaElement).value;
+    this.setUserValue(value);
+    // Near the limit (10%, at least 10 characters left), announce the count once typing pauses.
+    const max = this.maxlength;
+    clearTimeout(this.#timer);
+    if (max != null && max - value.length <= Math.max(10, max / 10)) {
+      const count = this.#count(value.length, max);
+      this.#timer = window.setTimeout(() => void announce(count), ANNOUNCE_DELAY);
+    }
+  }
+
+  #count(length: number, max: number): string {
+    return this.#localize?.term('characterCount', length, max) ?? en.characterCount(length, max);
   }
 
   #onChange() {
@@ -195,12 +224,7 @@ export class UiTextarea extends FormAssociated(UiElement) {
         ${
           max == null
             ? nothing
-            : html`<div part="count" id="count">
-                ${
-                  this.#localize?.term('characterCount', length, max) ??
-                  en.characterCount(length, max)
-                }
-              </div>`
+            : html`<div part="count" id="count">${this.#count(length, max)}</div>`
         }
       </div>
       <div part="error" id="error" aria-live="polite">${error}</div>

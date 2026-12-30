@@ -21,7 +21,7 @@ Use `ui-textarea` for free text that may run over several lines: comments, descr
 
 - `rows` sets the visible lines (default 3).
 - `resize`: `vertical` (default) lets the user drag the height, `none` fixes it, `auto` grows and shrinks with the content from `rows` up to `--ui-textarea-max-height`, then scrolls.
-- `maxlength` stops input at the limit and shows a character count under the field ("12 of 200 characters", translated).
+- `maxlength` stops input at the limit and shows a character count under the field ("12 of 200 characters", translated). Near the limit the count is also announced to screen readers when the user pauses.
 - Use `ui-input` for a single line.
 
 ## Playground
@@ -58,7 +58,8 @@ Use `ui-textarea` for free text that may run over several lines: comments, descr
 
 - **Role:** `textbox` (multi-line), from the native `<textarea>` in the shadow root.
 - **Labelling:** the `label` attribute or `label` slot is a `<label for>` in the same shadow root. A missing label logs a development warning.
-- **Description:** the hint, the character count and the error are linked with `aria-describedby`, so the count is read when the field gets focus. It is not a live region, so typing is not interrupted by announcements.
+- **Description:** the hint, the character count and the error are linked with `aria-describedby`, so the count is read when the field gets focus. The count is not a live region, so typing is not interrupted on every keystroke.
+- **Near the limit:** once the user has typed to within 10% of `maxlength` (at least 10 characters), the count ("190 of 200 characters") is announced through the polite `announce()` region 500 ms after they stop typing, and again each time they pause, so the limit is never reached silently. Setting `value` from code announces nothing.
 - **Errors:** after the user leaves the field or tries to submit, the browser's validation message shows in the error part (a polite live region) and `aria-invalid="true"` is set.
 - **Keyboard:** <KeyboardTable tag="ui-textarea" /> Enter inserts a line break; it does not submit the form.
 - **Forced colours:** the field border uses `FieldText`; an invalid field gets a double border.

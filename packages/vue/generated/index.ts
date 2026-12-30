@@ -757,7 +757,7 @@ declare module 'vue' {
         'ui-remove': CustomEvent<void> & { currentTarget: UiTagElement };
       }
     >;
-    /** A multi-line text field with a label, hint, inline validation, optional auto-resize and a character count, associated with its form. */
+    /** A multi-line text field with a label, hint, inline validation, optional auto-resize and a character count, associated with its form. With `maxlength`, the count describes the field, and once the user types to within 10% of the limit (at least 10 characters) it is also announced politely, 500 ms after they stop typing (WCAG 4.1.3), never on every keystroke and never when `value` is set from code. */
     'ui-textarea': UiElementType<
       UiTextareaElement,
       | 'label'
