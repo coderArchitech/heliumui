@@ -36,8 +36,9 @@ export interface OverlayOptions {
   /** The panel in the host's shadow root: a `[popover]` element or a `<dialog>`. */
   panel: () => HTMLElement | null | undefined;
   /**
-   * The anchor the panel is placed against. Only used by the JavaScript fallback in engines
-   * without CSS anchor positioning; leave it out for dialogs.
+   * The anchor the panel is placed against. With it, the panel is shifted into view at the
+   * viewport edge, and engines without CSS anchor positioning place it with the JavaScript
+   * fallback. Leave it out for dialogs and panels pinned to the viewport.
    */
   anchor?: () => Element | null | undefined;
   /** Placement for the fallback positioner. Default `block-end`. */
@@ -61,6 +62,52 @@ const stack: OverlayController[] = [];
 /** `true` when CSS anchor positioning is supported, so the fallback is not needed. */
 export const supportsAnchorPositioning = (): boolean =>
   typeof CSS !== 'undefined' && CSS.supports('anchor-name: --a');
+
+/**
+ * Shift step for anchored panels where CSS anchor positioning is supported (TDD §11, PA-16).
+ * `position-try-fallbacks` only flips, so a panel that fits on neither side (a centred
+ * tooltip near the inline edge, a submenu at 320 px) would be cut by the viewport. While the
+ * panel is open this measures it on open (the `ResizeObserver`'s first callback, after
+ * layout) and again when it resizes or the page scrolls or resizes (one read per frame). If
+ * the viewport cuts it, it moves the panel on the inline axis with an inline `transform` to
+ * `8px` inside the viewport, keeping its left edge in view if it is wider. A panel that is
+ * in view stays aligned with its trigger, even at the edge. It never moves the panel on
+ * the block axis, so the panel stays next to its trigger. The fit checks of
+ * `position-try-fallbacks` ignore transforms, so the shift cannot make the panel flip.
+ *
+ * @param panel - The open `[popover]` panel.
+ * @returns Cleanup: stops tracking and removes the transform.
+ */
+function shiftIntoView(panel: HTMLElement): () => void {
+  const style = panel.style;
+  let frame = 0;
+  let dx = 0;
+  const shift = () => {
+    frame = 0;
+    const rect = panel.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    // Where the panel would be without the shift.
+    const left = rect.left - dx;
+    const right = rect.right - dx;
+    dx = left < 0 ? 8 - left : right > width ? Math.max(width - 8 - right, 8 - left) : 0;
+    style.transform = dx ? `translateX(${dx}px)` : '';
+  };
+  const later = () => {
+    frame ||= requestAnimationFrame(shift);
+  };
+  const observer = new ResizeObserver(shift);
+  observer.observe(panel);
+  const opts = { capture: true, passive: true };
+  addEventListener('scroll', later, opts);
+  addEventListener('resize', later, opts);
+  return () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    removeEventListener('scroll', later, opts);
+    removeEventListener('resize', later, opts);
+    style.transform = '';
+  };
+}
 
 /** The focused element, following open shadow roots down. */
 function deepActiveElement(): Element | null {
@@ -91,7 +138,9 @@ const isDialog = (el: HTMLElement): el is HTMLDialogElement => el.localName === 
  *   `popover="manual"` panels get a cancelable `ui-close` with `source: 'escape'`.
  * - On open it records the deeply focused element; on close it returns focus there if focus
  *   was inside the panel (or lost to `<body>`), unless `returnFocus` is `false`.
- * - Where CSS anchor positioning is missing, it loads `position-fallback` on first open.
+ * - Anchored panels (an `anchor` option) that the viewport would cut are shifted on the
+ *   inline axis to `8px` inside it (CSS anchor positioning only flips); where anchor
+ *   positioning is missing, it loads `position-fallback` on first open, which also shifts.
  * - Document listeners exist only while the overlay is open, and are removed on disconnect.
  *
  * ```ts
@@ -211,7 +260,11 @@ export class OverlayController implements ReactiveController {
 
   #position(panel: HTMLElement) {
     const anchor = this.#options.anchor?.();
-    if (!anchor || supportsAnchorPositioning()) return;
+    if (!anchor) return;
+    if (supportsAnchorPositioning()) {
+      this.#unposition = shiftIntoView(panel);
+      return;
+    }
     void import('./position-fallback.js').then(({ autoPosition }) => {
       if (this.#panel !== panel || this.#unposition) return; // closed or reopened meanwhile
       this.#unposition = autoPosition(anchor, panel, { placement: this.#options.placement });

@@ -336,7 +336,7 @@ describe('ui-date-picker', () => {
           dir="rtl"
           label="Start"
           value="2026-11-26"
-          style="inline-size: 30rem; margin-inline-start: 10rem"
+          style="inline-size: 20rem"
         ></ui-date-picker>
       `);
       await userEvent.click(toggle(el));

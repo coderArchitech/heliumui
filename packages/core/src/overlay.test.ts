@@ -481,3 +481,79 @@ describe('position fallback', () => {
     expect(el.panel!.style.position).toBe('');
   });
 });
+
+describe('shift into view (PA-16)', () => {
+  /** Opens the test popover with its panel placed by `css` (fixed, as the top layer is). */
+  async function placed(css: string) {
+    const { el } = await popover();
+    el.panel!.style.cssText = `position: fixed; inset: auto; top: 10px; margin: 0; ${css}`;
+    el.overlay.show();
+    const rect = () => el.panel!.getBoundingClientRect();
+    return { el, rect };
+  }
+  const vw = () => document.documentElement.clientWidth;
+
+  test('moves a panel cut at the inline-start edge 8px inside the viewport', async () => {
+    const { el, rect } = await placed('left: -50px; width: 100px;');
+    await expect.poll(() => Math.round(rect().left)).toBe(8);
+    expect(el.panel!.style.transform).toBe('translateX(58px)');
+    expect(rect().top).toBe(10); // never on the block axis
+  });
+
+  test('moves a panel cut at the inline-end edge 8px inside the viewport', async () => {
+    const { rect } = await placed('left: calc(100vw - 50px); width: 100px;');
+    await expect.poll(() => Math.round(rect().right)).toBe(vw() - 8);
+  });
+
+  test('keeps the inline-start edge in view when the panel is wider than the viewport', async () => {
+    const { rect } = await placed('left: 40px; width: calc(100vw + 20px);');
+    await expect.poll(() => Math.round(rect().left)).toBe(8);
+  });
+
+  test('leaves a panel that is in view alone, also at the very edge', async () => {
+    const { el } = await placed('left: 0; width: 100px;');
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    expect(el.panel!.style.transform).toBe('');
+  });
+
+  test('measures again when the panel resizes, and removes the shift on close', async () => {
+    const { el, rect } = await placed('left: calc(100vw - 150px); width: 100px;');
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    expect(el.panel!.style.transform).toBe('');
+    el.panel!.style.width = '200px';
+    await expect.poll(() => Math.round(rect().right)).toBe(vw() - 8);
+    el.overlay.hide();
+    expect(el.panel!.style.transform).toBe('');
+  });
+
+  test('measures again after a scroll, one read per frame', async () => {
+    const { el, rect } = await placed('left: 20px; width: 100px;');
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const read = vi.spyOn(el.panel!, 'getBoundingClientRect');
+    el.panel!.style.left = '-40px'; // the anchor moved; no resize
+    dispatchEvent(new Event('scroll'));
+    dispatchEvent(new Event('scroll'));
+    await expect.poll(() => el.panel!.style.transform).toBe('translateX(48px)');
+    expect(read).toHaveBeenCalledTimes(1);
+    read.mockRestore();
+    expect(Math.round(rect().left)).toBe(8);
+  });
+
+  test('stops measuring once closed', async () => {
+    const { el } = await placed('left: 20px; width: 100px;');
+    el.overlay.hide();
+    const read = vi.spyOn(el.panel!, 'getBoundingClientRect');
+    dispatchEvent(new Event('resize'));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    expect(read).not.toHaveBeenCalled();
+  });
+
+  test('does not shift an overlay without an anchor (a dialog)', async () => {
+    const el = await fixture<TestDialog>(html`<test-dialog></test-dialog>`);
+    el.dialog.style.cssText = 'margin: 0; inset: auto; left: -50px; top: 10px; width: 100px';
+    el.overlay.show();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    expect(el.dialog.style.transform).toBe('');
+    el.overlay.hide();
+  });
+});
