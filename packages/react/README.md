@@ -2,7 +2,7 @@
 
 React 18 and 19 wrappers for the [`@heliumui/ui`](../components) web components, generated from its Custom Elements Manifest with [`@lit/react`](https://www.npmjs.com/package/@lit/react). The wrappers set properties instead of attributes, so controlled `value` and `checked` work, and turn every documented event into a typed `on*` prop. They hold no component logic.
 
-> **Pre-release.** This package is at `0.0.0` and not published to npm yet; the components are `@status beta`. To use it today, build it from the [heliumui repository](https://github.com/coderArchitech/heliumui#using-the-packages-before-they-are-published).
+> **Pre-release.** This package is at `0.0.0` and not published to npm yet. Of the 75 elements, `ui-button`, `ui-checkbox` and `ui-input` are `@status beta` and the rest `experimental`, so their APIs may change before 1.0. To use it today, build it from the [heliumui repository](https://github.com/coderArchitech/heliumui#using-the-packages-before-they-are-published).
 
 ## Install
 
@@ -64,10 +64,10 @@ export function SignUp() {
 
 | Import | Exports |
 | --- | --- |
-| `@heliumui/react` | `Button` (`<ui-button>`), `Checkbox` (`<ui-checkbox>`), `Input` (`<ui-input>`) |
-| `@heliumui/react/<name>` | One wrapper (`@heliumui/react/input` exports `Input`) |
+| `@heliumui/react` | A wrapper for every element (75), named after the tag without `ui-`: `Button` (`<ui-button>`), `DatePicker` (`<ui-date-picker>`), `TabPanel` (`<ui-tab-panel>`), `DataGrid` (`<ui-data-grid>`), … |
+| `@heliumui/react/<name>` | One wrapper (`@heliumui/react/input` exports `Input`, `@heliumui/react/tab-panel` exports `TabPanel`) |
 
-Importing a wrapper defines its element. Each wrapper adds about 20 B min + brotli on top of the shared `@lit/react` runtime (454 B).
+Importing a wrapper defines its element. `ui-*` events become typed `on*` props in camel case (`ui-close` → `onUiClose`). Each wrapper adds 5–103 B min + brotli (most under 40 B; `DataGrid` is the largest) on top of the shared `@lit/react` runtime (454 B), from `pnpm size`.
 
 React 19 apps can also use the raw tags (`<ui-input>`) with the types from `@heliumui/ui/jsx`; React 18 needs the wrappers for properties and events.
 
