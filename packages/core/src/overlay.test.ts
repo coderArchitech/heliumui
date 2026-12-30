@@ -526,7 +526,7 @@ describe('shift into view (PA-16)', () => {
     expect(el.panel!.style.transform).toBe('');
   });
 
-  test('measures again after a scroll, one read per frame', async () => {
+  test('measures again after a scroll, one read per frame, until the shift is stable', async () => {
     const { el, rect } = await placed('left: 20px; width: 100px;');
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     const read = vi.spyOn(el.panel!, 'getBoundingClientRect');
@@ -534,7 +534,11 @@ describe('shift into view (PA-16)', () => {
     dispatchEvent(new Event('scroll'));
     dispatchEvent(new Event('scroll'));
     await expect.poll(() => el.panel!.style.transform).toBe('translateX(48px)');
-    expect(read).toHaveBeenCalledTimes(1);
+    // Two scroll events, one read; the shift changed, so one more read on the next frame
+    // confirms it (an engine may settle the anchored position a frame late), then it stops.
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await new Promise((r) => requestAnimationFrame(r));
+    expect(read).toHaveBeenCalledTimes(2);
     read.mockRestore();
     expect(Math.round(rect().left)).toBe(8);
   });

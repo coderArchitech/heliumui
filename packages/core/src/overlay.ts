@@ -82,6 +82,10 @@ function shiftIntoView(panel: HTMLElement): () => void {
   const style = panel.style;
   let frame = 0;
   let dx = 0;
+  let checks = 0;
+  const later = () => {
+    frame ||= requestAnimationFrame(shift);
+  };
   const shift = () => {
     frame = 0;
     const rect = panel.getBoundingClientRect();
@@ -89,11 +93,14 @@ function shiftIntoView(panel: HTMLElement): () => void {
     // Where the panel would be without the shift.
     const left = rect.left - dx;
     const right = rect.right - dx;
+    const before = dx;
     dx = left < 0 ? 8 - left : right > width ? Math.max(width - 8 - right, 8 - left) : 0;
     style.transform = dx ? `translateX(${dx}px)` : '';
-  };
-  const later = () => {
-    frame ||= requestAnimationFrame(shift);
+    // An engine may settle the anchored position (or switch to a position-try fallback) a
+    // frame after the ResizeObserver's first callback, which moves the panel without resizing
+    // it (WebKit). So while the shift keeps changing, check again on the next frame (bounded).
+    if (dx === before) checks = 0;
+    else if (++checks < 5) later();
   };
   const observer = new ResizeObserver(shift);
   observer.observe(panel);
