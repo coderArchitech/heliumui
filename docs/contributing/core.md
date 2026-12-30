@@ -149,6 +149,7 @@ Not covered here, left to `ui-dialog` and `ui-toast` (P1-24, P1-25): the referen
 - One `ResizeObserver` for the page, created on the first observation and disconnected when nothing is observed.
 - `target` is re-evaluated when the host connects and after every update, so a shadow-root element can be observed once rendered. Default target: the host.
 - When a second callback subscribes to an element that is already observed, the element is re-observed so the new callback also gets an initial entry.
+- A microtask after the first `observe()` of a batch, the controller reads one target's bounding rectangle, which lays the document out once. WebKit gathers observations without laying out first, so a target observed while the document waits for its first layout (an Angular production build loads its stylesheet asynchronously) was reported at 0 × 0; its real size then changed within the same rendering update, too shallow to deliver, and WebKit logged "ResizeObserver loop completed with undelivered notifications". Components still read layout only in the callback.
 - The controller calls `callback(entry)` only. It does not call `requestUpdate()`; components decide whether a size change needs a render, and read layout only in the callback (TDD §25).
 - WebKit (Playwright on Windows) delivers resize observations with rendering updates, so the tests let a few animation frames run after changing a size before polling.
 

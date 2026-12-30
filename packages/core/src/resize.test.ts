@@ -110,4 +110,18 @@ describe('ResizeController', () => {
     await expect.poll(() => seen.includes(el)).toBe(true);
     controller.hostDisconnected();
   });
+
+  test('lays the document out once per batch of new targets, before the first observation', async () => {
+    const spy = vi.spyOn(Element.prototype, 'getBoundingClientRect');
+    const el = document.createElement('test-resize') as TestResize;
+    document.body.append(el);
+    await el.updateComplete; // host and inner target observed in this batch
+    await Promise.resolve();
+    expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
+    // The first entries carry the laid-out size, not 0 × 0 (WebKit reported 0 × 0 before).
+    await expect.poll(() => el.sizes[0]).toBeGreaterThan(0);
+    expect(el.sizes[0]).toBe(el.getBoundingClientRect().width);
+    el.remove();
+  });
 });
