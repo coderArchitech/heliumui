@@ -1,4 +1,4 @@
-// Text spacing (WCAG 1.4.12) and reflow at 320 CSS px (1.4.10), pre-audit PA-05. The
+// Text spacing (WCAG 1.4.12) and reflow at 320 CSS px (1.4.10), pre-audit PA-04 and PA-05. The
 // WCAG text-spacing values are applied to the document and to every shadow root, as the
 // pre-audit sweep did.
 import '@heliumui/tokens/all.css';
@@ -7,7 +7,9 @@ import { fixture } from 'test-utils/fixture';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { page } from 'vitest/browser';
 
+import '../data-grid/define.js';
 import '../file-upload/define.js';
+import type { ColumnDef, UiDataGrid } from '../data-grid/data-grid.js';
 import type { UiFileUpload } from '../file-upload/file-upload.js';
 
 const spacing = new CSSStyleSheet();
@@ -81,4 +83,39 @@ describe('ui-file-upload file names (PA-05)', () => {
       }
     });
   }
+});
+
+describe('ui-data-grid truncated cells (PA-04)', () => {
+  test('keep their full text for assistive technology under text spacing', async () => {
+    type Row = { id: string; due: string; owner: string };
+    const columns: ColumnDef<Row>[] = [
+      { id: 'due', header: 'Due date of the next review', width: 80 },
+      { id: 'owner', header: 'Owner', width: 80 },
+    ];
+    const rows: Row[] = [{ id: '1', due: 'Thursday, 30 December 2026', owner: 'Alexandra Smith' }];
+    const el = await fixture<UiDataGrid<Row>>(
+      html`<ui-data-grid
+        label="Reviews"
+        style="--ui-data-grid-height: 12rem"
+        .columns=${columns}
+        .rows=${rows}
+      ></ui-data-grid>`,
+    );
+    await el.updateComplete;
+    applyTextSpacing();
+    await frame();
+
+    // Visually truncated (accepted, PA-04; the user can widen the column) ...
+    const cell = [...el.shadowRoot!.querySelectorAll<HTMLElement>('[role="gridcell"]')].find((c) =>
+      c.textContent!.includes('Thursday'),
+    )!;
+    expect(cell.scrollWidth).toBeGreaterThan(cell.clientWidth);
+    // ... but the full text is the cell's and the header's accessible name.
+    await expect
+      .element(page.getByRole('gridcell', { name: 'Thursday, 30 December 2026', exact: true }))
+      .toBeInTheDocument();
+    await expect
+      .element(page.getByRole('columnheader', { name: 'Due date of the next review' }))
+      .toBeInTheDocument();
+  });
 });
