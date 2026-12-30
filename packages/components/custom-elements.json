@@ -773,7 +773,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@226: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@226: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@226: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@358: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@358: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@358: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             }
           ],
@@ -2361,7 +2361,7 @@
               "readonly": true,
               "default": "host",
               "parsedType": {
-                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@1091: string } } & HTMLElement"
+                "text": "{ addController: {  }, removeController: {  }, requestUpdate: {  }, updateComplete: { then: {  }, catch: {  }, finally: {  }, __@toStringTag@267: string } } & HTMLElement"
               }
             },
             {
@@ -4665,7 +4665,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@171: {  }, __@dispose@1318: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@303: {  }, __@dispose@1331: {  } } | undefined"
               }
             },
             {
@@ -6037,7 +6037,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@171: {  }, __@dispose@1318: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@303: {  }, __@dispose@1331: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -7270,7 +7270,7 @@
               "default": "[]",
               "description": "The filters: `[{ id, type, ... }]` (text, number, date or set; a row must match all).\nA column with `filter` gets a control in the filter row below the header.",
               "parsedType": {
-                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@171: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@171: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
+                "text": "{ id: string, type: 'text', value: string, op?: 'contains' | 'equals' | 'startsWith' | 'endsWith' } | { id: string, type: 'number', min?: number, max?: number } | { id: string, type: 'date', from?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@303: {  } }, to?: string | number | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@303: {  } } } | { id: string, type: 'set', values: unknown[] }[]"
               }
             },
             {
@@ -7523,7 +7523,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@171: {  }, __@dispose@1318: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@303: {  }, __@dispose@1331: {  } } | undefined"
               }
             },
             {
@@ -7618,7 +7618,7 @@
                 "text": "CSSStyleSheet | undefined"
               },
               "parsedType": {
-                "text": "{ cssRules: { length: number, item: {  }, __@iterator@226: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@226: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@226: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
+                "text": "{ cssRules: { length: number, item: {  }, __@iterator@358: {  } }, ownerRule: null | { cssText: string, parentRule: null | CSSRule, parentStyleSheet: null | CSSStyleSheet, type: number, STYLE_RULE: 1, CHARSET_RULE: 2, IMPORT_RULE: 3, MEDIA_RULE: 4, FONT_FACE_RULE: 5, PAGE_RULE: 6, NAMESPACE_RULE: 10, KEYFRAMES_RULE: 7, KEYFRAME_RULE: 8, SUPPORTS_RULE: 12, COUNTER_STYLE_RULE: 11, FONT_FEATURE_VALUES_RULE: 14 }, rules: { length: number, item: {  }, __@iterator@358: {  } }, addRule: {  }, deleteRule: {  }, insertRule: {  }, removeRule: {  }, replace: {  }, replaceSync: {  }, disabled: boolean, href: null | string, media: { length: number, mediaText: string, toString: {  }, appendMedium: {  }, deleteMedium: {  }, item: {  }, __@iterator@358: {  } }, ownerNode: null | Element | ProcessingInstruction, parentStyleSheet: null | CSSStyleSheet, title: null | string, type: string } | undefined"
               }
             },
             {
@@ -15437,7 +15437,7 @@
               "description": "The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain\ndate (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not\napply to it).",
               "attribute": "date",
               "parsedType": {
-                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@171: {  } }"
+                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@303: {  } }"
               }
             },
             {
@@ -15632,7 +15632,7 @@
               "description": "The date: an ISO 8601 string (`2026-12-15`, `2026-12-15T09:30:00Z`) or a `Date`. A plain\ndate (no time) is a calendar day, shown without a time-zone shift (`time-zone` does not\napply to it).",
               "fieldName": "date",
               "parsedType": {
-                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@171: {  } }"
+                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@303: {  } }"
               }
             },
             {
@@ -20511,7 +20511,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@171: {  }, __@dispose@1318: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@303: {  }, __@dispose@1331: {  } } | undefined"
               },
               "inheritedFrom": {
                 "name": "ComboboxBase",
@@ -24716,7 +24716,7 @@
               "description": "The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date\n(`2026-12-15`) counts whole days from today (\"yesterday\", \"in 3 days\").",
               "attribute": "date",
               "parsedType": {
-                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@171: {  } }"
+                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@303: {  } }"
               }
             },
             {
@@ -24764,7 +24764,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@171: {  }, __@dispose@1318: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@303: {  }, __@dispose@1331: {  } } | undefined"
               }
             },
             {
@@ -24794,7 +24794,7 @@
               "description": "The date: an ISO 8601 string (`2026-12-15T09:30:00Z`) or a `Date`. A plain date\n(`2026-12-15`) counts whole days from today (\"yesterday\", \"in 3 days\").",
               "fieldName": "date",
               "parsedType": {
-                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@171: {  } }"
+                "text": "string | { toString: {  }, toDateString: {  }, toTimeString: {  }, toLocaleString: {  }, toLocaleDateString: {  }, toLocaleTimeString: {  }, valueOf: {  }, getTime: {  }, getFullYear: {  }, getUTCFullYear: {  }, getMonth: {  }, getUTCMonth: {  }, getDate: {  }, getUTCDate: {  }, getDay: {  }, getUTCDay: {  }, getHours: {  }, getUTCHours: {  }, getMinutes: {  }, getUTCMinutes: {  }, getSeconds: {  }, getUTCSeconds: {  }, getMilliseconds: {  }, getUTCMilliseconds: {  }, getTimezoneOffset: {  }, setTime: {  }, setMilliseconds: {  }, setUTCMilliseconds: {  }, setSeconds: {  }, setUTCSeconds: {  }, setMinutes: {  }, setUTCMinutes: {  }, setHours: {  }, setUTCHours: {  }, setDate: {  }, setUTCDate: {  }, setMonth: {  }, setUTCMonth: {  }, setFullYear: {  }, setUTCFullYear: {  }, toUTCString: {  }, toISOString: {  }, toJSON: {  }, __@toPrimitive@303: {  } }"
               }
             },
             {
@@ -31399,7 +31399,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A multi-line text field with a label, hint, inline validation, optional auto-resize and a\ncharacter count, associated with its form.",
+          "description": "A multi-line text field with a label, hint, inline validation, optional auto-resize and a\ncharacter count, associated with its form.\n\nWith `maxlength`, the count describes the field, and once the user types to within 10% of the\nlimit (at least 10 characters) it is also announced politely, 500 ms after they stop typing\n(WCAG 4.1.3), never on every keystroke and never when `value` is set from code.",
           "name": "UiTextarea",
           "cssProperties": [
             {
@@ -31556,7 +31556,7 @@
               "type": {
                 "text": "number | undefined"
               },
-              "description": "Maximum length. The user cannot type more, and a character count shows under the field.",
+              "description": "Maximum length. The user cannot type more, and a character count shows under the field. Near\nthe limit the count is announced after the user stops typing.",
               "attribute": "maxlength",
               "reflects": true
             },
@@ -31623,6 +31623,15 @@
               "default": "-1"
             },
             {
+              "kind": "field",
+              "name": "#timer",
+              "privacy": "private",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
               "kind": "method",
               "name": "#fit",
               "privacy": "private",
@@ -31637,6 +31646,30 @@
                   "name": "event",
                   "type": {
                     "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#count",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "length",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "max",
+                  "type": {
+                    "text": "number"
                   }
                 }
               ]
@@ -31907,7 +31940,7 @@
               "type": {
                 "text": "number | undefined"
               },
-              "description": "Maximum length. The user cannot type more, and a character count shows under the field.",
+              "description": "Maximum length. The user cannot type more, and a character count shows under the field. Near\nthe limit the count is announced after the user stops typing.",
               "fieldName": "maxlength"
             },
             {
@@ -32609,7 +32642,7 @@
                 "text": "ReturnType<typeof setTimeout> | undefined"
               },
               "parsedType": {
-                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@171: {  }, __@dispose@1318: {  } } | undefined"
+                "text": "{ close: {  }, hasRef: {  }, ref: {  }, refresh: {  }, unref: {  }, _onTimeout: {  }, __@toPrimitive@303: {  }, __@dispose@1331: {  } } | undefined"
               }
             },
             {

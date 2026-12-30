@@ -25,7 +25,7 @@ Use `ui-select` when people pick one value from a list that is too long to keep 
 - The select fires `input` and `change` when the user picks a different option, and `ui-open` and `ui-close` when the user opens and closes the list.
 - Typing on the closed select picks the next option that starts with the typed text, without opening the list, as a native select does.
 - `disabled` on an option takes it out (the arrow keys and typing skip it). A `readonly` select shows its value and does not open.
-- The list opens in the top layer, below the button (above it when there is no room), at least as wide as the button, and scrolls past `--ui-select-panel-max-height`.
+- The list opens in the top layer, below the button (above it when there is no room), at least as wide as the button but never wider than the viewport, shifted sideways to stay inside it on narrow screens, and scrolls past `--ui-select-panel-max-height`.
 - The options are elements the page renders, so a select does not virtualise them: for thousands of options, or to search, use a combobox.
 
 ## Playground

@@ -9,7 +9,7 @@ A small, fast, framework-agnostic component library for B2B web apps. Components
 
 ## Why heliumui
 
-- **Small.** The shared runtime (Lit plus every `@heliumui/core` module the components use) is 12.44 kB min + brotli, and its base (Lit, element, forms, registration, slots, glyphs, styles) is 6.97 kB. On top of that most components add 0.2–3.6 kB; the largest are the combobox (4.77 kB) and the data grid (12.96 kB, with its optional features loaded on demand). Size budgets are enforced in CI for every component, core module and adapter wrapper.
+- **Small.** The shared runtime (Lit plus every `@heliumui/core` module the components use) is 12.61 kB min + brotli, and its base (Lit, element, forms, registration, slots, glyphs, styles) is 6.97 kB. On top of that most components add 0.2–3.6 kB; the largest are the combobox (4.79 kB) and the data grid (12.96 kB, with its optional features loaded on demand). Size budgets are enforced in CI for every component, core module and adapter wrapper.
 - **Fast.** Components render without layout reads, ship static constructable stylesheets, and are benchmarked against the base branch on every pull request.
 - **Framework-agnostic.** Custom elements work everywhere. React and Angular get a generated wrapper for every element, and Vue gets `v-model` wrappers for the form controls; each wrapper adds under 0.3 kB.
 - **Native forms.** The 14 form controls are form-associated custom elements: they take part in `<form>`, `FormData`, `form.reset()`, constraint validation and `<fieldset disabled>`.
@@ -89,19 +89,19 @@ Incremental size is from `pnpm size`: the entry point's own code, minified + bro
 | `<ui-calendar>` | experimental | P1 | medium (4 kB) | 3.03 kB | — |
 | `<ui-checkbox>` | beta | P0 | medium (4 kB) | 1.69 kB | `UiBooleanValueAccessor` / `UiCheckbox` |
 | `<ui-checkbox-group>` | experimental | P0 | medium (4 kB) | 1.79 kB | `UiMultiValueAccessor` / `UiCheckboxGroup` |
-| `<ui-combobox>` | experimental | P1 | complex (8 kB) | 4.77 kB | `UiTextValueAccessor` / `UiCombobox` |
+| `<ui-combobox>` | experimental | P1 | complex (8 kB) | 4.79 kB | `UiTextValueAccessor` / `UiCombobox` |
 | `<ui-date-picker>` | experimental | P1 | complex (8 kB) | 3.34 kB | `UiSelectValueAccessor` / `UiDatePicker` |
 | `<ui-date-range-picker>` | experimental | P1 | complex (8 kB) | 2.01 kB | `UiSelectValueAccessor` / `UiDateRangePicker` |
 | `<ui-field>` | experimental | P0 | medium (4 kB) | 1.39 kB | — |
-| `<ui-file-upload>` | experimental | P1 | medium (4 kB) | 3.47 kB | `UiFileValueAccessor` / `UiFileUpload` |
+| `<ui-file-upload>` | experimental | P1 | medium (4 kB) | 3.46 kB | `UiFileValueAccessor` / `UiFileUpload` |
 | `<ui-input>` | beta | P0 | medium (4 kB) | 1.95 kB | `UiTextValueAccessor` / `UiInput` |
 | `<ui-multi-select>` | experimental | P1 | complex (8 kB) | 2.02 kB | `UiMultiValueAccessor` / `UiMultiSelect` |
 | `<ui-number-input>` | experimental | P1 | medium (4 kB) | 3.07 kB | `UiNumberValueAccessor` / `UiNumberInput` |
 | `<ui-radio-group>`, `<ui-radio>` | experimental | P0 | medium (4 kB) | 2.43 kB | `UiSelectValueAccessor` / `UiRadioGroup` |
 | `<ui-segmented-control>`, `<ui-segment>` | experimental | P1 | medium (4 kB) | 1.14 kB | `UiSelectValueAccessor` / `UiSegmentedControl` |
-| `<ui-select>`, `<ui-option>`, `<ui-option-group>` | experimental | P0 | medium (4 kB) | 3.55 kB | `UiSelectValueAccessor` / `UiSelect` |
+| `<ui-select>`, `<ui-option>`, `<ui-option-group>` | experimental | P0 | medium (4 kB) | 3.56 kB | `UiSelectValueAccessor` / `UiSelect` |
 | `<ui-switch>` | experimental | P0 | medium (4 kB) | 1.81 kB | `UiBooleanValueAccessor` / `UiSwitch` |
-| `<ui-textarea>` | experimental | P0 | medium (4 kB) | 1.76 kB | `UiTextValueAccessor` / `UiTextarea` |
+| `<ui-textarea>` | experimental | P0 | medium (4 kB) | 1.86 kB | `UiTextValueAccessor` / `UiTextarea` |
 
 ### Layout
 
@@ -138,7 +138,7 @@ Incremental size is from `pnpm size`: the entry point's own code, minified + bro
 | --- | --- | --- | --- | --- | --- |
 | `<ui-dialog>` | experimental | P0 | medium (4 kB) | 2.22 kB | — |
 | `<ui-drawer>` | experimental | P1 | medium (4 kB) | 1.08 kB | — |
-| `<ui-menu>`, `<ui-menu-group>`, `<ui-menu-item>` | experimental | P0 | medium (4 kB) | 3.52 kB | — |
+| `<ui-menu>`, `<ui-menu-group>`, `<ui-menu-item>` | experimental | P0 | medium (4 kB) | 3.54 kB | — |
 | `<ui-popover>` | experimental | P0 | medium (4 kB) | 1.6 kB | — |
 | `<ui-tooltip>` | experimental | P0 | medium (4 kB) | 1.62 kB | — |
 
@@ -151,7 +151,7 @@ Incremental size is from `pnpm size`: the entry point's own code, minified + bro
 
 The data grid's optional features are separate modules loaded on first use: filtering 1.33 kB, column menu 813 B, CSV export 606 B, column reorder 416 B, editing 239 B, column resize 208 B.
 
-All 40 P0 elements together, with the shared runtime: 33.22 kB min + brotli (budget 45 kB). The tokens' light theme CSS is 1.7 kB. Status values follow TDD §27: `experimental` → `beta` → `stable`; CSS parts, custom properties, custom states, events, slots and keyboard maps of each element are in [`custom-elements.json`](packages/components/custom-elements.json) and on its docs page.
+All 40 P0 elements together, with the shared runtime: 33.41 kB min + brotli (budget 45 kB). The tokens' light theme CSS is 1.7 kB. Status values follow TDD §27: `experimental` → `beta` → `stable`; CSS parts, custom properties, custom states, events, slots and keyboard maps of each element are in [`custom-elements.json`](packages/components/custom-elements.json) and on its docs page.
 
 ## Browser and framework support
 

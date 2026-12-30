@@ -72,7 +72,7 @@ attachments.upload = async (file, onProgress, signal) => {
 ## Accessibility
 
 - **Drop zone:** a native `button` named by the label and its visible text ("Drop files here or browse", translation key `dropFiles`), so the spoken name contains what is on screen; described by the hint and the error (a polite live region). Enter, Space or a click opens the file picker; dragging is never the only way to add files (WCAG 2.5.7).
-- **File list:** a `list` named by the label. Each file shows its name, its size in the language's format and its status; uploads show a native `progressbar` named by the file name. Remove and Retry buttons are named with the file ("Remove report.pdf", keys `remove`, `retry`).
+- **File list:** a `list` named by the label. Each file shows its name, its size in the language's format and its status; long names wrap (anywhere, if they have no spaces) instead of being cut off, so the full name stays visible at 320 px and with increased text spacing (WCAG 1.4.10, 1.4.12); uploads show a native `progressbar` named by the file name. Remove and Retry buttons are named with the file ("Remove report.pdf", keys `remove`, `retry`).
 - **Focus:** removing a file moves focus to the next file's Remove button, else the previous one, else the drop zone; Retry keeps focus in the row.
 - **Announcements:** rejected files ("report.exe: File type not allowed", keys `fileTypeNotAllowed`, `fileTooLarge`), finished uploads ("Uploaded", key `uploaded`) and failed uploads ("Upload failed", key `uploadFailed`, assertive) are announced through `announce()`.
 - **Keyboard:** <KeyboardTable tag="ui-file-upload" />

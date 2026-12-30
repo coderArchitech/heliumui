@@ -61,7 +61,7 @@ await announce('3 rows deleted'); // polite by default
 | `@heliumui/core/has-slot` | `HasSlotController`, `DEFAULT_SLOT` |
 | `@heliumui/core/styles` | `focusRing()` |
 | `@heliumui/core/icons` | Internal glyphs (`check`, `minus`, `close`, `chevronDown`, `externalLink`, …) and `glyphStyles` |
-| `@heliumui/core/overlay` | `OverlayController` (Popover API and `<dialog>`, top layer, CSS anchor positioning), `supportsAnchorPositioning` |
+| `@heliumui/core/overlay` | `OverlayController` (Popover API and `<dialog>`, top layer, CSS anchor positioning; shifts anchored panels that the viewport would cut back into view, 8 px from its edge), `supportsAnchorPositioning` |
 | `@heliumui/core/position-fallback` | `autoPosition`, `computePosition`: loaded lazily by `OverlayController` only in browsers without anchor positioning |
 | `@heliumui/core/presence` | `PresenceController`, `animationsFinished` |
 | `@heliumui/core/localize` | `LocalizeController`, `registerTranslation`, `getTranslation`, `en`, `cached`, `pseudoLocalize`, `createPseudoTranslation` |
@@ -78,7 +78,7 @@ The package has no side effects, and no module touches `window` or `document` at
 
 ## Size
 
-From `pnpm size`, min + brotli: Lit plus the base modules the components share (element, forms, define, slots, glyphs, styles) is 6.97 kB (budget 7 kB). Each other module is its own budgeted entry (1.5 kB, overlay 2 kB): overlay 1.57 kB, localize 1.5 kB, date 963 B, virtualizer 932 B, roving tabindex 687 B, position fallback 683 B, presence 534 B, typeahead 514 B, announce 372 B, modal 343 B, resize 329 B. Lit and every core module the components use together: 12.44 kB (budget 13 kB).
+From `pnpm size`, min + brotli: Lit plus the base modules the components share (element, forms, define, slots, glyphs, styles) is 6.97 kB (budget 7 kB). Each other module is its own budgeted entry (1.5 kB, overlay 2 kB): overlay 1.79 kB, localize 1.5 kB, date 963 B, virtualizer 932 B, roving tabindex 687 B, position fallback 683 B, presence 534 B, typeahead 514 B, announce 372 B, modal 343 B, resize 329 B. Lit and every core module the components use together: 12.61 kB (budget 13 kB).
 
 ## Links
 

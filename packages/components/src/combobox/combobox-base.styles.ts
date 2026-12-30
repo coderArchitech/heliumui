@@ -102,7 +102,7 @@ export default css`
     position-try-fallbacks: flip-block;
     box-sizing: border-box;
     min-inline-size: anchor-size(inline);
-    max-inline-size: max(anchor-size(inline), 24rem);
+    max-inline-size: min(max(anchor-size(inline), 24rem), calc(100vw - 2 * var(--ui-space-2)));
     max-block-size: var(--_panel-max);
     margin: 0;
     margin-block: var(--ui-space-1);

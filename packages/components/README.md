@@ -69,7 +69,7 @@ The 14 form controls (checkbox, checkbox group, combobox, date picker, date rang
 
 `@heliumui/ui/icon` also exports `registerIcons({ name: svg })` (for example with `@heliumui/icons`), `setIconResolver(name => Promise<string>)` and `ICON_POLICY`. Every SVG is sanitised and parsed through the `heliumui-icons` Trusted Types policy; under `require-trusted-types-for 'script'` allow it next to Lit's: `trusted-types lit-html heliumui-icons`.
 
-From `pnpm size`, min + brotli: the shared runtime (Lit and every `@heliumui/core` module the components use) adds 12.44 kB once, of which the base (Lit, element, forms, registration, slots, glyphs, styles) is 6.97 kB. On top of it, an element adds 232 B (`ui-visually-hidden`) to 4.77 kB (`ui-combobox`), and 12.96 kB for `ui-data-grid`. All 40 P0 elements together, with the shared runtime, come to 33.22 kB. The Storybook docs pages run with `pnpm dev` in the repository.
+From `pnpm size`, min + brotli: the shared runtime (Lit and every `@heliumui/core` module the components use) adds 12.61 kB once, of which the base (Lit, element, forms, registration, slots, glyphs, styles) is 6.97 kB. On top of it, an element adds 232 B (`ui-visually-hidden`) to 4.79 kB (`ui-combobox`), and 12.96 kB for `ui-data-grid`. All 40 P0 elements together, with the shared runtime, come to 33.41 kB. The Storybook docs pages run with `pnpm dev` in the repository.
 
 ## Entry points
 

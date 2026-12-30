@@ -91,6 +91,7 @@ export default css`
     position-try-fallbacks: flip-block;
     box-sizing: border-box;
     min-inline-size: anchor-size(inline);
+    max-inline-size: calc(100vw - 2 * var(--ui-space-2));
     max-block-size: var(--ui-select-panel-max-height, 20rem);
     margin: 0;
     margin-block: var(--ui-space-1);

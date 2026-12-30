@@ -371,7 +371,7 @@ describe('ui-date-range-picker', () => {
           dir="rtl"
           label="Stay"
           value="2026-11-26/2026-11-27"
-          style="inline-size: 30rem; margin-inline-start: 20rem"
+          style="inline-size: 24rem"
         ></ui-date-range-picker>
       `);
       await userEvent.click(toggle(el));

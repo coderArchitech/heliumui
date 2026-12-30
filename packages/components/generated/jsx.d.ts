@@ -3178,7 +3178,8 @@ with the content, from `rows` up to `--ui-textarea-max-height`. */
   resize?: UiTextarea['resize'] | undefined;
   /** Minimum length, checked by constraint validation. */
   minlength?: UiTextarea['minlength'] | undefined;
-  /** Maximum length. The user cannot type more, and a character count shows under the field. */
+  /** Maximum length. The user cannot type more, and a character count shows under the field. Near
+the limit the count is announced after the user stops typing. */
   maxlength?: UiTextarea['maxlength'] | undefined;
   /** Autofill hint. */
   autocomplete?: UiTextarea['autocomplete'] | undefined;
@@ -3217,7 +3218,8 @@ with the content, from `rows` up to `--ui-textarea-max-height`. */
   'prop:resize'?: UiTextarea['resize'] | undefined;
   /** Minimum length, checked by constraint validation. */
   'prop:minlength'?: UiTextarea['minlength'] | undefined;
-  /** Maximum length. The user cannot type more, and a character count shows under the field. */
+  /** Maximum length. The user cannot type more, and a character count shows under the field. Near
+the limit the count is announced after the user stops typing. */
   'prop:maxlength'?: UiTextarea['maxlength'] | undefined;
   /** Autofill hint. */
   'prop:autocomplete'?: UiTextarea['autocomplete'] | undefined;
@@ -6850,6 +6852,10 @@ export type CustomElements = {
    * A multi-line text field with a label, hint, inline validation, optional auto-resize and a
    * character count, associated with its form.
    *
+   * With `maxlength`, the count describes the field, and once the user types to within 10% of the
+   * limit (at least 10 characters) it is also announced politely, 500 ms after they stop typing
+   * (WCAG 4.1.3), never on every keystroke and never when `value` is set from code.
+   *
    * ## Attributes & Properties
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
@@ -6862,7 +6868,8 @@ export type CustomElements = {
    * - `resize`: `vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks
    * with the content, from `rows` up to `--ui-textarea-max-height`.
    * - `minlength`: Minimum length, checked by constraint validation.
-   * - `maxlength`: Maximum length. The user cannot type more, and a character count shows under the field.
+   * - `maxlength`: Maximum length. The user cannot type more, and a character count shows under the field. Near
+   * the limit the count is announced after the user stops typing.
    * - `autocomplete`: Autofill hint.
    * - `name`: Form field name. The value is submitted under it.
    * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
@@ -10708,6 +10715,10 @@ export type CustomElementsSolidJs = {
    * A multi-line text field with a label, hint, inline validation, optional auto-resize and a
    * character count, associated with its form.
    *
+   * With `maxlength`, the count describes the field, and once the user types to within 10% of the
+   * limit (at least 10 characters) it is also announced politely, 500 ms after they stop typing
+   * (WCAG 4.1.3), never on every keystroke and never when `value` is set from code.
+   *
    * ## Attributes & Properties
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
@@ -10720,7 +10731,8 @@ export type CustomElementsSolidJs = {
    * - `resize`: `vertical`: the user can drag the height. `none`: fixed height. `auto`: grows and shrinks
    * with the content, from `rows` up to `--ui-textarea-max-height`.
    * - `minlength`: Minimum length, checked by constraint validation.
-   * - `maxlength`: Maximum length. The user cannot type more, and a character count shows under the field.
+   * - `maxlength`: Maximum length. The user cannot type more, and a character count shows under the field. Near
+   * the limit the count is announced after the user stops typing.
    * - `autocomplete`: Autofill hint.
    * - `name`: Form field name. The value is submitted under it.
    * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
