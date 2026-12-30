@@ -168,7 +168,7 @@ export const Invalid: Story = {
   },
 };
 
-/** Long file names are truncated; the full name stays the accessible name. */
+/** Long file names wrap, anywhere if they have no spaces, so the full name is always visible. */
 export const LongNames: Story = {
   render: () =>
     stack(html`
@@ -185,6 +185,14 @@ export const LongNames: Story = {
         ]}
       ></ui-file-upload>
     `),
+  play: async ({ canvasElement }) => {
+    const el = canvasElement.querySelector<UiFileUpload>('ui-file-upload')!;
+    const name = el.shadowRoot!.querySelector<HTMLElement>('.name')!;
+    await expect(name.textContent).toBe(
+      'quarterly-financial-report-2026-q3-final-reviewed-by-legal-v7.pdf',
+    );
+    await expect(name.scrollWidth).toBeLessThanOrEqual(name.clientWidth + 1); // not cut off
+  },
 };
 
 /** Inside a form: submit validates, the files are in FormData, reset clears them. */
