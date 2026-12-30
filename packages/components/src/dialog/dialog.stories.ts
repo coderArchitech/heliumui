@@ -40,15 +40,22 @@ type Story = StoryObj;
 
 const host = (root: HTMLElement) => root.querySelector<UiDialog>('ui-dialog')!;
 const panel = (el: UiDialog) => el.shadowRoot!.querySelector('dialog')!;
-/** Opens the dialog and waits for its fade-in, so axe checks the final colours. */
-async function open(el: UiDialog) {
-  el.show();
+/**
+ * Waits for the panel's fade in or out, so axe checks the final colours. A transition the
+ * engine cancels (the panel leaving the top layer) counts as done.
+ */
+async function settled(el: UiDialog) {
   await el.updateComplete;
-  await Promise.all(
+  await Promise.allSettled(
     panel(el)
       .getAnimations()
       .map((a) => a.finished),
   );
+}
+/** Opens the dialog and waits for its fade-in. */
+async function open(el: UiDialog) {
+  el.show();
+  await settled(el);
 }
 
 /** Playground: change the controls; the button opens the dialog. */
@@ -136,6 +143,8 @@ export const KeyboardInteraction: Story = {
     await userEvent.click(el.shadowRoot!.querySelector<HTMLElement>('[part="control"]')!);
     await expect(el.open).toBe(false);
     await expect(args.onClose).toHaveBeenCalledOnce();
+    // Light dismiss starts the fade-out; axe runs after play, so let it finish first.
+    await settled(el);
   },
 };
 
