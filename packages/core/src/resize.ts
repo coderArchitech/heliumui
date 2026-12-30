@@ -22,6 +22,24 @@ export interface ResizeControllerOptions {
 
 const callbacks = new Map<Element, Set<ResizeCallback>>();
 let shared: ResizeObserver | undefined;
+let laidOut: Element | undefined;
+
+/**
+ * Lays out the document once, a microtask after the first `observe()` of a batch. WebKit
+ * gathers observations without laying out first, so a target observed while the document
+ * waits for its first layout (an Angular production build loads its stylesheet asynchronously)
+ * had no box and was reported at 0 × 0. Its real size then changed within the same rendering
+ * update, too shallow to deliver, and WebKit logged "ResizeObserver loop completed with
+ * undelivered notifications".
+ */
+function layOut(el: Element) {
+  if (laidOut) return;
+  laidOut = el;
+  queueMicrotask(() => {
+    if (laidOut?.isConnected) laidOut.getBoundingClientRect();
+    laidOut = undefined;
+  });
+}
 
 function observe(el: Element, callback: ResizeCallback) {
   shared ??= new ResizeObserver((entries) => {
@@ -32,6 +50,7 @@ function observe(el: Element, callback: ResizeCallback) {
   else shared.unobserve(el); // re-observe so the new callback gets an initial entry too
   set.add(callback);
   shared.observe(el);
+  layOut(el);
 }
 
 function unobserve(el: Element, callback: ResizeCallback) {
