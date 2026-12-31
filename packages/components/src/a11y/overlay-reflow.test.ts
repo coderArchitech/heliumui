@@ -101,12 +101,23 @@ describe('anchored panels stay inside a 320px viewport (PA-16)', () => {
           `);
           const { panel, anchor } = await open(wrapper);
           const vw = document.documentElement.clientWidth;
+          const inside = () => {
+            const p = panel.getBoundingClientRect();
+            return Math.round(p.left) >= 0 && Math.round(p.right) <= vw;
+          };
+          // On failure, say where the panel ended up and why it could not fit.
+          const where = () => {
+            const p = panel.getBoundingClientRect();
+            const a = anchor.getBoundingClientRect();
+            const root = document.documentElement;
+            return `panel ${p.left}..${p.right} (${p.width}) trigger ${a.left}..${a.right} vw ${vw} (now ${root.clientWidth}, window ${innerWidth}, scroll ${root.scrollWidth}x${root.scrollHeight}) transform '${panel.style.transform}'`;
+          };
           await expect
-            .poll(() => {
-              const p = panel.getBoundingClientRect();
-              return Math.round(p.left) >= 0 && Math.round(p.right) <= vw;
-            })
-            .toBe(true);
+            .poll(inside)
+            .toBe(true)
+            .catch(() => {
+              expect.fail(`outside the viewport: ${where()}`);
+            });
           const p = panel.getBoundingClientRect();
           const a = anchor.getBoundingClientRect();
           const debug = `${dir} panel ${p.left}..${p.right} trigger ${a.left}..${a.right}`;
