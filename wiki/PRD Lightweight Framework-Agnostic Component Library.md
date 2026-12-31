@@ -724,7 +724,7 @@ The biggest risks are data-grid scope creep and low adoption. Both are handled b
 | Risk | Impact | Likelihood | Mitigation |
 | --- | --- | --- | --- |
 | Data grid scope creep delays v1.0 | High | High | Own package; core first, features lazy-loaded and phased; decide early whether to build on a headless grid engine |
-| Low adoption: teams keep their current kits | High | Medium | Pilot team from week 1; migration guides and codemods; office hours; publish size and speed comparisons |
+| Low adoption: teams keep their current kits | High | Medium | Pilot team from week 1; migration guides and codemods; office hours; publish size and speed comparisons; example pages of whole screens (catalogue, dashboards, admin, checkout) to start from |
 | Maintainer bandwidth for about 70 components | High | Medium | Strict priorities, generators, heavy automation, contribution model |
 | Cross-shadow ARIA limits (labels, descriptions) | High | Medium | Components own their labels; ARIA element reflection; adopt Reference Target as it ships; screen-reader matrix |
 | Framework friction (Angular typing and forms, React 18 events) | High | Medium | Generated typed wrappers and `ControlValueAccessor`s; React 19 native support; playground tests in CI |

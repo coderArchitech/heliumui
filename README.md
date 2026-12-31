@@ -391,6 +391,7 @@ apps/
   docs/         Storybook 10 docs site
   benchmarks/   Tachometer render benchmarks and the competitor comparison
   playground-react/ playground-angular/ playground-vue/ playground-html/   e2e playgrounds
+  examples/     example pages: catalogue, dashboards, team management, checkout
 tools/
   api-diff/     public API diff and semver check
   check-deps/   workspace dependency rules
@@ -461,6 +462,7 @@ Vitest 4 runs node tests (codegen, data grid model, SSR snapshots), browser test
 - [Contributor docs](docs/contributing): packages, core, codegen, adapters, reference components, new components, testing, docs site, CI, benchmarks, releasing, release candidate, tooling
 - [Phase 0 spike reports](docs/spikes): S1–S8
 - Storybook docs site: `pnpm dev` locally; hosting is not set up yet
+- [Example pages](apps/examples): a product catalogue, an operations dashboard, an analytics dashboard, team management and checkout, built only with heliumui (`pnpm --filter examples dev`)
 
 ## Contributing
 

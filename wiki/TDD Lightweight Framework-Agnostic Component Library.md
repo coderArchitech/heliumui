@@ -1249,6 +1249,8 @@ Svelte 5 uses the elements natively. `@acme/ui/svelte` ships a generated augment
 | `playground-vue` | Vue 3 latest; Nuxt smoke | `v-model` on all form controls, slots, events |
 | `playground-html` | No build; CDN autoloader | Autoload, forms with `FormData`, strict CSP page |
 
+**Example pages** (`apps/examples`, P1-32). The playgrounds test adapter behaviour with small scenarios; the example pages show whole screens built the way a product team would: a Vite multi-page app that imports `@heliumui/ui/<name>` entries, `@heliumui/tokens` and `@heliumui/icons` from npm (workspace links), and renders with Lit. Pages: product catalogue, operations dashboard, analytics dashboard, team management (data grid, dialogs, drawer, bulk actions) and checkout (stepper and native form validation). The library has no chart component, so the dashboards draw SVG charts in app code with tokens. The app is built and linted with the rest of the repo; it has no e2e tests of its own. Findings from building it are listed in its README.
+
 ## 16. Icons pipeline
 
 Icons are SVG files optimised at build time and shipped as one ES module per icon. Apps register only the icons they use, so unused icons never reach a bundle. `<ui-icon>` itself is about 1 KB.
