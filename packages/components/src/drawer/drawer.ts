@@ -37,6 +37,9 @@ export const drawerKeyboard = [
  * else the first focusable element in the content, else the drawer, and returns where it was
  * when the drawer closes with focus inside it.
  *
+ * While a modal drawer is open, toasts stack above its footer (above the whole drawer at the
+ * `bottom`) instead of covering its actions.
+ *
  * @tag ui-drawer
  * @status experimental
  * @since 0.1.0
@@ -87,6 +90,45 @@ export class UiDrawer extends DialogBase {
   protected override willUpdate(changed: PropertyValues): void {
     if (!this.overlay.isOpen) this.#modal = !this.nonModal;
     super.willUpdate(changed);
+  }
+
+  protected override updated(changed: PropertyValues): void {
+    super.updated(changed);
+    this.#trackToastOffset();
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.#trackToastOffset();
+  }
+
+  /** Watches the footer (or, at the bottom, the whole panel) while open; see `#trackToastOffset`. */
+  #resize?: ResizeObserver;
+
+  /**
+   * While a modal drawer is open the toast region sits in its `live` slot, still pinned to the
+   * bottom inline-end corner of the viewport, where it would cover the drawer's footer. So the
+   * drawer sets `--ui-toast-region-offset` on itself (the region inherits it through the slot)
+   * to the height it covers at the bottom edge: its footer, or all of it when at the bottom.
+   */
+  #trackToastOffset() {
+    const on = this.isConnected && this.modal && this.overlay.isOpen;
+    if (on && !this.#resize) {
+      const panel = this.panel!;
+      const footer = panel.querySelector<HTMLElement>('[part="footer"]')!;
+      this.#resize = new ResizeObserver(() =>
+        this.style.setProperty(
+          '--ui-toast-region-offset',
+          `${(this.placement === 'bottom' ? panel : footer).offsetHeight}px`,
+        ),
+      );
+      this.#resize.observe(panel);
+      this.#resize.observe(footer);
+    } else if (!on && this.#resize) {
+      this.#resize.disconnect();
+      this.#resize = undefined;
+      this.style.removeProperty('--ui-toast-region-offset');
+    }
   }
 
   override render() {

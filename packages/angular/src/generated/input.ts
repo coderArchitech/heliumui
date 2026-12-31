@@ -16,6 +16,7 @@ const inputs = [
   'maxlength',
   'pattern',
   'autocomplete',
+  'inputmode',
   'clearable',
   'name',
   'value',
@@ -49,6 +50,7 @@ export interface UiInputComponent extends ProxyInputs<
   | 'placeholder'
   | 'pattern'
   | 'autocomplete'
+  | 'inputmode'
   | 'name'
   | 'value'
   | 'defaultValue',

@@ -70,7 +70,7 @@ Hints describe the field; prefix and suffix hold icons or units. The `label` and
 
 - **Do** always give a visible label, even when a placeholder shows an example.
 - **Do** use `hint` for format requirements before the user types, not only in the error.
-- **Do** set `type` and `autocomplete` so mobile keyboards and autofill help.
+- **Do** set `type` and `autocomplete` so mobile keyboards and autofill help. For digits kept as text (a card number, a one-time code), add `inputmode="numeric"`.
 - **Don't** validate on every keystroke with custom errors; errors show after the user leaves the field.
 - **Don't** put interactive controls in `prefix` or `suffix`; they are decorative or units.
 

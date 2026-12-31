@@ -11,13 +11,14 @@ export default css`
   [part='panel'] {
     position: fixed;
     inset: auto;
-    inset-block-end: var(--ui-space-4);
+    /* Space for a modal drawer's footer (set by ui-drawer while it is open, see its source). */
+    inset-block-end: calc(var(--ui-space-4) + var(--ui-toast-region-offset, 0px));
     inset-inline-end: var(--ui-space-4);
     display: none;
     flex-direction: column;
     align-items: flex-end;
     gap: var(--ui-space-gap-sm);
-    max-block-size: calc(100dvh - 2 * var(--ui-space-4));
+    max-block-size: calc(100dvh - 2 * var(--ui-space-4) - var(--ui-toast-region-offset, 0px));
     margin: 0;
     padding: 0;
     border: 0;

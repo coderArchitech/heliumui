@@ -808,6 +808,11 @@
       "values": []
     },
     {
+      "name": "--ui-toast-region-offset",
+      "description": "Extra space between the toasts and the bottom edge of the viewport. Default `0px`. A modal `ui-drawer` sets it to the height it covers at the bottom (its footer, or all of it at the bottom) while it is open, so toasts do not cover its actions.",
+      "values": []
+    },
+    {
       "name": "--ui-toast-width",
       "description": "Inline size of a toast. Defaults to `22rem`, never wider than the viewport.",
       "values": []

@@ -26,7 +26,7 @@ Use `ui-drawer` for secondary work next to the page: filters for a list, the det
 - Escape, the close button and, on a modal drawer with `light-dismiss`, a click on the backdrop fire a cancelable `ui-close` with `detail.source` (`escape`, `close-button`, `backdrop`). `preventDefault()` keeps the drawer open.
 - Focus moves to the element with `autofocus`, else the first focusable element in the content, else the drawer; it returns where it was when the drawer closes with focus inside it.
 - `--ui-drawer-size` sets the width of a side drawer (24rem by default) or the height of a bottom drawer (its content by default), never larger than the viewport.
-- The `live` slot is reserved, as in `ui-dialog`: toasts and `announce()` messages move into an open modal drawer.
+- The `live` slot is reserved, as in `ui-dialog`: toasts and `announce()` messages move into an open modal drawer. Toasts then stack above the drawer's footer (above the whole drawer at the `bottom`), so they do not cover its actions.
 
 ## Playground
 
