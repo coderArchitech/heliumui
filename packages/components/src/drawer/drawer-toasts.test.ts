@@ -25,9 +25,12 @@ async function drawer() {
   return { el };
 }
 
-/** Waits for the slide-in transition, then returns the panel's box. */
+/**
+ * Waits for the slide-in transition, then returns the panel's box. A transition the engine
+ * cancels (WebKit restarts it when a style changes as the drawer opens) counts as done.
+ */
 async function settledRect(el: UiDrawer) {
-  await Promise.all(
+  await Promise.allSettled(
     panel(el)
       .getAnimations()
       .map((a) => a.finished),
