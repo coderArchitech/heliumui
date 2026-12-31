@@ -83,8 +83,14 @@ function shiftIntoView(panel: HTMLElement): () => void {
   let frame = 0;
   let dx = 0;
   let checks = 0;
+  let held = 0;
   const later = () => {
     frame ||= requestAnimationFrame(shift);
+  };
+  // Each resize, scroll or viewport resize starts a new short run of checks.
+  const start = () => {
+    checks = held = 0;
+    later();
   };
   const shift = () => {
     frame = 0;
@@ -97,21 +103,25 @@ function shiftIntoView(panel: HTMLElement): () => void {
     dx = left < 0 ? 8 - left : right > width ? Math.max(width - 8 - right, 8 - left) : 0;
     style.transform = dx ? `translateX(${dx}px)` : '';
     // An engine may settle the anchored position (or switch to a position-try fallback) a
-    // frame after the ResizeObserver's first callback, which moves the panel without resizing
-    // it (WebKit). So while the shift keeps changing, check again on the next frame (bounded).
-    if (dx === before) checks = 0;
-    else if (++checks < 5) later();
+    // frame or two after the ResizeObserver's first callback, which moves the panel without
+    // resizing it (WebKit), even when the first measurement needed no shift. So check again on
+    // the next frames until the shift has held for two frames (at most 6 checks).
+    held = dx === before ? held + 1 : 0;
+    if (held < 2 && ++checks < 6) later();
   };
-  const observer = new ResizeObserver(shift);
+  const observer = new ResizeObserver(() => {
+    checks = held = 0;
+    shift();
+  });
   observer.observe(panel);
   const opts = { capture: true, passive: true };
-  addEventListener('scroll', later, opts);
-  addEventListener('resize', later, opts);
+  addEventListener('scroll', start, opts);
+  addEventListener('resize', start, opts);
   return () => {
     cancelAnimationFrame(frame);
     observer.disconnect();
-    removeEventListener('scroll', later, opts);
-    removeEventListener('resize', later, opts);
+    removeEventListener('scroll', start, opts);
+    removeEventListener('resize', start, opts);
     style.transform = '';
   };
 }

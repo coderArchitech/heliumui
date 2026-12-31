@@ -534,12 +534,24 @@ describe('shift into view (PA-16)', () => {
     dispatchEvent(new Event('scroll'));
     dispatchEvent(new Event('scroll'));
     await expect.poll(() => el.panel!.style.transform).toBe('translateX(48px)');
-    // Two scroll events, one read; the shift changed, so one more read on the next frame
-    // confirms it (an engine may settle the anchored position a frame late), then it stops.
+    // Two scroll events, one read; then one read per frame until the shift has held for two
+    // frames (an engine may settle the anchored position a frame or two late), then it stops.
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    await new Promise((r) => requestAnimationFrame(r));
-    expect(read).toHaveBeenCalledTimes(2);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    expect(read).toHaveBeenCalledTimes(3);
     read.mockRestore();
+    expect(Math.round(rect().left)).toBe(8);
+  });
+
+  test('checks again on the next frames even when the first read needs no shift', async () => {
+    const { el, rect } = await placed('left: 20px; width: 100px;');
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    // A late anchored-position change after an in-bounds first read (WebKit), with no resize
+    // and no scroll: the follow-up checks catch it.
+    el.panel!.style.width = '101px'; // resize: first read, in bounds
+    await new Promise((r) => requestAnimationFrame(r));
+    el.panel!.style.left = '-40px'; // then it moves, without resizing
+    await expect.poll(() => el.panel!.style.transform).toBe('translateX(48px)');
     expect(Math.round(rect().left)).toBe(8);
   });
 
