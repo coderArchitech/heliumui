@@ -35,6 +35,7 @@ export const toastRegionKeyboard = [
  * @reserve display: contents
  * @slot - The `ui-toast` elements, newest last.
  * @csspart panel - The region (role `region`), a popover in the top layer.
+ * @cssprop --ui-toast-region-offset - Extra space between the toasts and the bottom edge of the viewport. Default `0px`. A modal `ui-drawer` sets it to the height it covers at the bottom (its footer, or all of it at the bottom) while it is open, so toasts do not cover its actions.
  */
 export class UiToastRegion extends UiElement {
   static override styles = [UiElement.baseStyles, styles];

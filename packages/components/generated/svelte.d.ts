@@ -617,6 +617,9 @@ declare module 'svelte/elements' {
       pattern?: UiInput['pattern'] | null;
       /** Autofill hint, for example `email` or `current-password`. */
       autocomplete?: UiInput['autocomplete'] | null;
+      /** The on-screen keyboard to show, for example `numeric` for a card number or a one-time code
+      kept as text. Prefer `type` (`email`, `tel`, `url`) when it fits; this changes only the keyboard. */
+      inputmode?: UiInput['inputmode'] | null;
       /** Shows a clear button while there is a value; Escape clears too. */
       clearable?: UiInput['clearable'] | null;
       /** Form field name. The value is submitted under it. */

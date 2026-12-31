@@ -10,6 +10,10 @@ import styles from './input.styles.js';
 /** Text input types `ui-input` supports. Numbers and dates have their own components. */
 export type InputType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url';
 
+/** The on-screen keyboard (`inputmode`). */
+export type InputMode =
+  'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url';
+
 /** Control size, shared by every sized component. */
 export type InputSize = 'sm' | 'md' | 'lg';
 
@@ -71,6 +75,7 @@ export class UiInput extends FormAssociated(UiElement) {
     maxlength: { type: Number, reflect: true },
     pattern: { reflect: true },
     autocomplete: { reflect: true },
+    inputmode: { reflect: true },
     clearable: { type: Boolean, reflect: true, useDefault: true },
   };
 
@@ -100,6 +105,12 @@ export class UiInput extends FormAssociated(UiElement) {
 
   /** Autofill hint, for example `email` or `current-password`. */
   autocomplete?: string;
+
+  /**
+   * The on-screen keyboard to show, for example `numeric` for a card number or a one-time code
+   * kept as text. Prefer `type` (`email`, `tel`, `url`) when it fits; this changes only the keyboard.
+   */
+  inputmode?: InputMode;
 
   /** Shows a clear button while there is a value; Escape clears too. */
   clearable = false;
@@ -201,6 +212,7 @@ export class UiInput extends FormAssociated(UiElement) {
           maxlength=${this.maxlength ?? nothing}
           pattern=${this.pattern ?? nothing}
           autocomplete=${(this.autocomplete ?? nothing) as never}
+          inputmode=${this.inputmode ?? nothing}
           aria-invalid=${error ? 'true' : 'false'}
           aria-describedby="hint error"
           @input=${this.#onInput}

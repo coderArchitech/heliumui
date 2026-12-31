@@ -1747,6 +1747,9 @@ export type UiInputProps = {
   pattern?: UiInput['pattern'] | undefined;
   /** Autofill hint, for example `email` or `current-password`. */
   autocomplete?: UiInput['autocomplete'] | undefined;
+  /** The on-screen keyboard to show, for example `numeric` for a card number or a one-time code
+kept as text. Prefer `type` (`email`, `tel`, `url`) when it fits; this changes only the keyboard. */
+  inputmode?: UiInput['inputmode'] | undefined;
   /** Shows a clear button while there is a value; Escape clears too. */
   clearable?: UiInput['clearable'] | undefined;
   /** Form field name. The value is submitted under it. */
@@ -1787,6 +1790,9 @@ export type UiInputSolidJsProps = {
   'prop:pattern'?: UiInput['pattern'] | undefined;
   /** Autofill hint, for example `email` or `current-password`. */
   'prop:autocomplete'?: UiInput['autocomplete'] | undefined;
+  /** The on-screen keyboard to show, for example `numeric` for a card number or a one-time code
+kept as text. Prefer `type` (`email`, `tel`, `url`) when it fits; this changes only the keyboard. */
+  'prop:inputmode'?: UiInput['inputmode'] | undefined;
   /** Shows a clear button while there is a value; Escape clears too. */
   'prop:clearable'?: UiInput['clearable'] | undefined;
   /** Form field name. The value is submitted under it. */
@@ -4715,6 +4721,9 @@ export type CustomElements = {
    * else the first focusable element in the content, else the drawer, and returns where it was
    * when the drawer closes with focus inside it.
    *
+   * While a modal drawer is open, toasts stack above its footer (above the whole drawer at the
+   * `bottom`) instead of covering its actions.
+   *
    * ## Attributes & Properties
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
@@ -5125,6 +5134,8 @@ export type CustomElements = {
    * - `maxlength`: Maximum length. The user cannot type more.
    * - `pattern`: Regular expression the whole value must match.
    * - `autocomplete`: Autofill hint, for example `email` or `current-password`.
+   * - `inputmode`: The on-screen keyboard to show, for example `numeric` for a card number or a one-time code
+   * kept as text. Prefer `type` (`email`, `tel`, `url`) when it fits; this changes only the keyboard.
    * - `clearable`: Shows a clear button while there is a value; Escape clears too.
    * - `name`: Form field name. The value is submitted under it.
    * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
@@ -6990,6 +7001,12 @@ export type CustomElements = {
    *
    * - `add(toast: UiToast) => void`: Adds a toast: shown at once if there is room, else queued.
    *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-toast-region-offset`: Extra space between the toasts and the bottom edge of the viewport. Default `0px`. A modal `ui-drawer` sets it to the height it covers at the bottom (its footer, or all of it at the bottom) while it is open, so toasts do not cover its actions. (default: `undefined`)
+   *
    * ## CSS Parts
    *
    * Custom selectors for styling elements within the component.
@@ -8535,6 +8552,9 @@ export type CustomElementsSolidJs = {
    * else the first focusable element in the content, else the drawer, and returns where it was
    * when the drawer closes with focus inside it.
    *
+   * While a modal drawer is open, toasts stack above its footer (above the whole drawer at the
+   * `bottom`) instead of covering its actions.
+   *
    * ## Attributes & Properties
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
@@ -8955,6 +8975,8 @@ export type CustomElementsSolidJs = {
    * - `maxlength`: Maximum length. The user cannot type more.
    * - `pattern`: Regular expression the whole value must match.
    * - `autocomplete`: Autofill hint, for example `email` or `current-password`.
+   * - `inputmode`: The on-screen keyboard to show, for example `numeric` for a card number or a one-time code
+   * kept as text. Prefer `type` (`email`, `tel`, `url`) when it fits; this changes only the keyboard.
    * - `clearable`: Shows a clear button while there is a value; Escape clears too.
    * - `name`: Form field name. The value is submitted under it.
    * - `value`/`defaultValue`: Initial value, from the `value` attribute. `form.reset()` restores it.
@@ -10855,6 +10877,12 @@ export type CustomElementsSolidJs = {
    *
    * - `add(toast: UiToast) => void`: Adds a toast: shown at once if there is room, else queued.
    *
+   * ## CSS Custom Properties
+   *
+   * CSS variables available for styling the component.
+   *
+   * - `--ui-toast-region-offset`: Extra space between the toasts and the bottom edge of the viewport. Default `0px`. A modal `ui-drawer` sets it to the height it covers at the bottom (its footer, or all of it at the bottom) while it is open, so toasts do not cover its actions. (default: `undefined`)
+   *
    * ## CSS Parts
    *
    * Custom selectors for styling elements within the component.
@@ -11456,6 +11484,8 @@ export type CustomCssProperties = {
   '--ui-textarea-border-color'?: string | undefined;
   /** Largest block size `resize="auto"` grows to before it scrolls. Defaults to `none`. */
   '--ui-textarea-max-height'?: string | undefined;
+  /** Extra space between the toasts and the bottom edge of the viewport. Default `0px`. A modal `ui-drawer` sets it to the height it covers at the bottom (its footer, or all of it at the bottom) while it is open, so toasts do not cover its actions. */
+  '--ui-toast-region-offset'?: string | undefined;
   /** Inline size of a toast. Defaults to `22rem`, never wider than the viewport. */
   '--ui-toast-width'?: string | undefined;
   /** Background. Defaults to `--ui-color-surface-overlay`. */

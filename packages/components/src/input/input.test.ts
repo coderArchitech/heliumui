@@ -72,6 +72,7 @@ describe('ui-input', () => {
           maxlength="20"
           pattern=".+@.+"
           autocomplete="email"
+          inputmode="numeric"
           readonly
         ></ui-input>
       `);
@@ -83,6 +84,7 @@ describe('ui-input', () => {
       expect(input.pattern).toBe('.+@.+');
       // The attribute, not the IDL property: Firefox reports `autocomplete` as '' on a read-only input.
       expect(input.getAttribute('autocomplete')).toBe('email');
+      expect(input.inputMode).toBe('numeric');
       expect(input.readOnly).toBe(true);
       expect(el.getAttribute('maxlength')).toBe('20');
     });

@@ -13654,7 +13654,7 @@
         },
         {
           "kind": "class",
-          "description": "A panel that slides in from an edge of the viewport (start, end or bottom) with a title,\ncontent and actions: navigation, filters, details of a selected row. Modal by default: a\nnative `<dialog>` in the top layer that makes the rest of the page inert and locks page\nscrolling. With `non-modal`, it is a `popover=\"manual\"` panel in the top layer and the page\nstays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the\nbackdrop close it with a cancelable `ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the drawer, and returns where it was\nwhen the drawer closes with focus inside it.",
+          "description": "A panel that slides in from an edge of the viewport (start, end or bottom) with a title,\ncontent and actions: navigation, filters, details of a selected row. Modal by default: a\nnative `<dialog>` in the top layer that makes the rest of the page inert and locks page\nscrolling. With `non-modal`, it is a `popover=\"manual\"` panel in the top layer and the page\nstays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the\nbackdrop close it with a cancelable `ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the drawer, and returns where it was\nwhen the drawer closes with focus inside it.\n\nWhile a modal drawer is open, toasts stack above its footer (above the whole drawer at the\n`bottom`) instead of covering its actions.",
           "name": "UiDrawer",
           "cssProperties": [
             {
@@ -13769,6 +13769,24 @@
                 "name": "DialogBase",
                 "module": "src/dialog/dialog-base.ts"
               }
+            },
+            {
+              "kind": "field",
+              "name": "#resize",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "description": "Watches the footer (or, at the bottom, the whole panel) while open; see `#trackToastOffset`.",
+              "parsedType": {
+                "text": "{ disconnect: {  }, observe: {  }, unobserve: {  } } | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#trackToastOffset",
+              "privacy": "private",
+              "description": "While a modal drawer is open the toast region sits in its `live` slot, still pinned to the\nbottom inline-end corner of the viewport, where it would cover the drawer's footer. So the\ndrawer sets `--ui-toast-region-offset` on itself (the region inherits it through the slot)\nto the height it covers at the bottom edge: its footer, or all of it when at the bottom."
             },
             {
               "kind": "field",
@@ -15507,7 +15525,7 @@
               "attribute": "month",
               "reflects": true,
               "parsedType": {
-                "text": "'long' | 'short' | 'narrow' | 'numeric' | '2-digit' | undefined"
+                "text": "'numeric' | 'long' | 'short' | 'narrow' | '2-digit' | undefined"
               }
             },
             {
@@ -15687,7 +15705,7 @@
               "description": "`numeric`, `2-digit`, `long`, `short` or `narrow` month.",
               "fieldName": "month",
               "parsedType": {
-                "text": "'long' | 'short' | 'narrow' | 'numeric' | '2-digit' | undefined"
+                "text": "'numeric' | 'long' | 'short' | 'narrow' | '2-digit' | undefined"
               }
             },
             {
@@ -17123,6 +17141,20 @@
             },
             {
               "kind": "field",
+              "name": "inputmode",
+              "privacy": "public",
+              "type": {
+                "text": "InputMode | undefined"
+              },
+              "description": "The on-screen keyboard to show, for example `numeric` for a card number or a one-time code\nkept as text. Prefer `type` (`email`, `tel`, `url`) when it fits; this changes only the keyboard.",
+              "attribute": "inputmode",
+              "reflects": true,
+              "parsedType": {
+                "text": "'text' | 'none' | 'email' | 'search' | 'tel' | 'url' | 'decimal' | 'numeric' | undefined"
+              }
+            },
+            {
+              "kind": "field",
               "name": "clearable",
               "privacy": "public",
               "type": {
@@ -17488,6 +17520,17 @@
               },
               "description": "Autofill hint, for example `email` or `current-password`.",
               "fieldName": "autocomplete"
+            },
+            {
+              "name": "inputmode",
+              "type": {
+                "text": "InputMode | undefined"
+              },
+              "description": "The on-screen keyboard to show, for example `numeric` for a card number or a one-time code\nkept as text. Prefer `type` (`email`, `tel`, `url`) when it fits; this changes only the keyboard.",
+              "fieldName": "inputmode",
+              "parsedType": {
+                "text": "'text' | 'none' | 'email' | 'search' | 'tel' | 'url' | 'decimal' | 'numeric' | undefined"
+              }
             },
             {
               "name": "clearable",
@@ -32287,6 +32330,12 @@
           "kind": "class",
           "description": "The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a\n`popover=\"manual\"` panel in the top layer, shown while it has toasts. It shows at most `max`\ntoasts and queues the rest, pauses their timers while the pointer is over it or focus is in\nit, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above\nthe dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds\ntoasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not\nbubble past it; listen on the toast (`toast().element`).",
           "name": "UiToastRegion",
+          "cssProperties": [
+            {
+              "description": "Extra space between the toasts and the bottom edge of the viewport. Default `0px`. A modal `ui-drawer` sets it to the height it covers at the bottom (its footer, or all of it at the bottom) while it is open, so toasts do not cover its actions.",
+              "name": "--ui-toast-region-offset"
+            }
+          ],
           "cssParts": [
             {
               "description": "The region (role `region`), a popover in the top layer.",

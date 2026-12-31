@@ -2625,7 +2625,7 @@
         },
         {
           "name": "ui-drawer",
-          "description": "A panel that slides in from an edge of the viewport (start, end or bottom) with a title,\ncontent and actions: navigation, filters, details of a selected row. Modal by default: a\nnative `<dialog>` in the top layer that makes the rest of the page inert and locks page\nscrolling. With `non-modal`, it is a `popover=\"manual\"` panel in the top layer and the page\nstays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the\nbackdrop close it with a cancelable `ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the drawer, and returns where it was\nwhen the drawer closes with focus inside it.\n\n---\n\n\n### **Events:**\n - **ui-close** - The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the panel. Fires no event.\n- **hide(): _void_** - Closes the panel. Fires no event.\n\n\n### **Slots:**\n - _default_ - The content.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **footer** - Actions, such as Cancel and Apply buttons, at the bottom.\n- **live** - Reserved: the toast region and the `announce()` live regions move here while a modal drawer is open, because the page outside it is inert. Do not put content here.\n\n### **CSS Properties:**\n - **--ui-drawer-size** - Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport. _(default: undefined)_\n- **--ui-drawer-padding** - Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. _(default: undefined)_\n- **--ui-drawer-bg** - Background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The drawer: a native `<dialog>`, or a `popover=\"manual\"` element with `role=\"dialog\"` when `non-modal`.\n- **header** - Wrapper around the title and the close button.\n- **label** - The title (a heading that names the drawer).\n- **control** - The close `<button>`.\n- **body** - Wrapper around the content; it scrolls when the content is tall.\n- **footer** - Wrapper around the footer. Not rendered when the footer slot is empty.",
+          "description": "A panel that slides in from an edge of the viewport (start, end or bottom) with a title,\ncontent and actions: navigation, filters, details of a selected row. Modal by default: a\nnative `<dialog>` in the top layer that makes the rest of the page inert and locks page\nscrolling. With `non-modal`, it is a `popover=\"manual\"` panel in the top layer and the page\nstays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the\nbackdrop close it with a cancelable `ui-close`.\n\nOpen it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`,\nelse the first focusable element in the content, else the drawer, and returns where it was\nwhen the drawer closes with focus inside it.\n\nWhile a modal drawer is open, toasts stack above its footer (above the whole drawer at the\n`bottom`) instead of covering its actions.\n\n---\n\n\n### **Events:**\n - **ui-close** - The user is closing the drawer. `detail.source` is `escape`, `close-button`, `backdrop` (modal, with `light-dismiss`) or `light-dismiss` (the browser closed it). Cancelable, except for `light-dismiss`: `preventDefault()` keeps it open. Not fired when `open` is set from code.\n\n### **Methods:**\n - **show(): _void_** - Opens the panel. Fires no event.\n- **hide(): _void_** - Closes the panel. Fires no event.\n\n\n### **Slots:**\n - _default_ - The content.\n- **label** - The title, when it needs markup. Use the `label` attribute for plain text.\n- **footer** - Actions, such as Cancel and Apply buttons, at the bottom.\n- **live** - Reserved: the toast region and the `announce()` live regions move here while a modal drawer is open, because the page outside it is inert. Do not put content here.\n\n### **CSS Properties:**\n - **--ui-drawer-size** - Inline size of a `start` or `end` drawer (default `24rem`), block size of a `bottom` drawer (default: its content). Never larger than the viewport. _(default: undefined)_\n- **--ui-drawer-padding** - Space inside the header, body and footer. Defaults to `--ui-space-inset-lg`. _(default: undefined)_\n- **--ui-drawer-bg** - Background. Defaults to `--ui-color-surface-overlay`. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The drawer: a native `<dialog>`, or a `popover=\"manual\"` element with `role=\"dialog\"` when `non-modal`.\n- **header** - Wrapper around the title and the close button.\n- **label** - The title (a heading that names the drawer).\n- **control** - The close `<button>`.\n- **body** - Wrapper around the content; it scrolls when the content is tall.\n- **footer** - Wrapper around the footer. Not rendered when the footer slot is empty.",
           "doc-url": "",
           "attributes": [
             {
@@ -3144,7 +3144,7 @@
               "name": "month",
               "description": "`numeric`, `2-digit`, `long`, `short` or `narrow` month.",
               "value": {
-                "type": "'long' | 'short' | 'narrow' | 'numeric' | '2-digit' | undefined"
+                "type": "'numeric' | 'long' | 'short' | 'narrow' | '2-digit' | undefined"
               }
             },
             {
@@ -3228,7 +3228,7 @@
               {
                 "name": "month",
                 "description": "`numeric`, `2-digit`, `long`, `short` or `narrow` month.",
-                "type": "'long' | 'short' | 'narrow' | 'numeric' | '2-digit' | undefined"
+                "type": "'numeric' | 'long' | 'short' | 'narrow' | '2-digit' | undefined"
               },
               {
                 "name": "day",
@@ -3723,6 +3723,13 @@
               }
             },
             {
+              "name": "inputmode",
+              "description": "The on-screen keyboard to show, for example `numeric` for a card number or a one-time code\nkept as text. Prefer `type` (`email`, `tel`, `url`) when it fits; this changes only the keyboard.",
+              "value": {
+                "type": "'text' | 'none' | 'email' | 'search' | 'tel' | 'url' | 'decimal' | 'numeric' | undefined"
+              }
+            },
+            {
               "name": "clearable",
               "description": "Shows a clear button while there is a value; Escape clears too.",
               "value": {
@@ -3847,6 +3854,11 @@
                 "name": "autocomplete",
                 "description": "Autofill hint, for example `email` or `current-password`.",
                 "type": "string | undefined"
+              },
+              {
+                "name": "inputmode",
+                "description": "The on-screen keyboard to show, for example `numeric` for a card number or a one-time code\nkept as text. Prefer `type` (`email`, `tel`, `url`) when it fits; this changes only the keyboard.",
+                "type": "'text' | 'none' | 'email' | 'search' | 'tel' | 'url' | 'decimal' | 'numeric' | undefined"
               },
               {
                 "name": "clearable",
@@ -7762,7 +7774,7 @@
         },
         {
           "name": "ui-toast-region",
-          "description": "The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a\n`popover=\"manual\"` panel in the top layer, shown while it has toasts. It shows at most `max`\ntoasts and queues the rest, pauses their timers while the pointer is over it or focus is in\nit, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above\nthe dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds\ntoasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not\nbubble past it; listen on the toast (`toast().element`).\n\n---\n\n\n### **Methods:**\n - **add(toast: _UiToast_): _void_** - Adds a toast: shown at once if there is room, else queued.\n\n### **Slots:**\n - _default_ - The `ui-toast` elements, newest last.\n\n### **CSS Parts:**\n - **panel** - The region (role `region`), a popover in the top layer.",
+          "description": "The stack of `ui-toast` notifications in the bottom inline-end corner of the viewport: a\n`popover=\"manual\"` panel in the top layer, shown while it has toasts. It shows at most `max`\ntoasts and queues the rest, pauses their timers while the pointer is over it or focus is in\nit, and moves into the topmost open modal dialog (its `live` slot) so its toasts stay above\nthe dialog and usable (spike S4). `toast()` creates one region in `document.body` and adds\ntoasts to it; you rarely use this element yourself. Its toasts' `ui-close` events do not\nbubble past it; listen on the toast (`toast().element`).\n\n---\n\n\n### **Methods:**\n - **add(toast: _UiToast_): _void_** - Adds a toast: shown at once if there is room, else queued.\n\n### **Slots:**\n - _default_ - The `ui-toast` elements, newest last.\n\n### **CSS Properties:**\n - **--ui-toast-region-offset** - Extra space between the toasts and the bottom edge of the viewport. Default `0px`. A modal `ui-drawer` sets it to the height it covers at the bottom (its footer, or all of it at the bottom) while it is open, so toasts do not cover its actions. _(default: undefined)_\n\n### **CSS Parts:**\n - **panel** - The region (role `region`), a popover in the top layer.",
           "doc-url": "",
           "attributes": [
             {
@@ -8981,6 +8993,10 @@
         {
           "name": "--ui-textarea-max-height",
           "description": "Largest block size `resize=\"auto\"` grows to before it scrolls. Defaults to `none`."
+        },
+        {
+          "name": "--ui-toast-region-offset",
+          "description": "Extra space between the toasts and the bottom edge of the viewport. Default `0px`. A modal `ui-drawer` sets it to the height it covers at the bottom (its footer, or all of it at the bottom) while it is open, so toasts do not cover its actions."
         },
         {
           "name": "--ui-toast-width",

@@ -390,7 +390,7 @@ declare module 'vue' {
     >;
     /** A line that separates groups of content, horizontal (between sections) or vertical (between items in a row), with an optional label in the middle ("or"). */
     'ui-divider': UiElementType<UiDividerElement, 'orientation' | 'label', {}>;
-    /** A panel that slides in from an edge of the viewport (start, end or bottom) with a title, content and actions: navigation, filters, details of a selected row. Modal by default: a native `<dialog>` in the top layer that makes the rest of the page inert and locks page scrolling. With `non-modal`, it is a `popover="manual"` panel in the top layer and the page stays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the backdrop close it with a cancelable `ui-close`. Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`, else the first focusable element in the content, else the drawer, and returns where it was when the drawer closes with focus inside it. */
+    /** A panel that slides in from an edge of the viewport (start, end or bottom) with a title, content and actions: navigation, filters, details of a selected row. Modal by default: a native `<dialog>` in the top layer that makes the rest of the page inert and locks page scrolling. With `non-modal`, it is a `popover="manual"` panel in the top layer and the page stays usable. Escape, the close button and (modal, with `light-dismiss`) a click on the backdrop close it with a cancelable `ui-close`. Open it by setting `open` or calling `show()`. Focus moves to the element with `autofocus`, else the first focusable element in the content, else the drawer, and returns where it was when the drawer closes with focus inside it. While a modal drawer is open, toasts stack above its footer (above the whole drawer at the `bottom`) instead of covering its actions. */
     'ui-drawer': UiElementType<
       UiDrawerElement,
       'placement' | 'nonModal' | 'open' | 'label' | 'lightDismiss',
@@ -478,6 +478,7 @@ declare module 'vue' {
       | 'maxlength'
       | 'pattern'
       | 'autocomplete'
+      | 'inputmode'
       | 'clearable'
       | 'name'
       | 'value'
