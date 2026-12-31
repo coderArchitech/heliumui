@@ -38,6 +38,6 @@ pnpm --filter examples build     # type-check, then a production build in dist/
 
 What came up while building these pages:
 
-- `aria-label` on `<ui-button>` does not reach the native button inside it. To give repeated buttons distinct names ("Add to cart" on every product), put visually hidden text in the button, as `catalog.ts` does.
-- A toast at the bottom inline end covers the footer of a drawer at the inline end while both are showing.
-- `<ui-input>` has no `inputmode` attribute, so card number and security code fields get the full keyboard on phones.
+- `aria-label` on `<ui-button>` does not reach the native button inside it. To give repeated buttons distinct names ("Add to cart" on every product), put visually hidden text in the button, as `catalog.ts` does. Still open: forwarding the attribute does not fit the button's size budget yet.
+- Fixed in coderArchitech/heliumui#30: a toast used to cover the footer of an open modal drawer. Toasts now stack above the drawer's footer.
+- Fixed in coderArchitech/heliumui#30: `<ui-input>` now has an `inputmode` attribute. The checkout's card number and security code fields use `inputmode="numeric"`, so phones show the number keypad.

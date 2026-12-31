@@ -232,6 +232,7 @@ function paymentStep() {
       name="card"
       label="Card number"
       autocomplete="cc-number"
+      inputmode="numeric"
       required
       pattern="[0-9 ]{12,23}"
       placeholder="1234 5678 9012 3456"
@@ -252,6 +253,7 @@ function paymentStep() {
       name="cvc"
       label="Security code"
       autocomplete="cc-csc"
+      inputmode="numeric"
       required
       pattern="[0-9]{3,4}"
       hint="3 or 4 digits on the back"
