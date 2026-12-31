@@ -1,0 +1,25 @@
+{
+  "name": "examples",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Example pages built with heliumui the way a pilot app would use it (P1-32): a product catalogue, an operations dashboard, an analytics dashboard, team management and checkout.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@heliumui/icons": "workspace:*",
+    "@heliumui/tokens": "workspace:*",
+    "@heliumui/ui": "workspace:*",
+    "lit": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}
