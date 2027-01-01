@@ -146,7 +146,7 @@ describe('server rendering with @lit-labs/ssr', () => {
   // `ui-relative-time` and `ui-calendar` read today's date: pin it so snapshots are stable.
   beforeAll(() => {
     vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date('2026-12-01T12:00:00Z'));
+    vi.setSystemTime(new Date('2026-12-01T12:00:00Z')); // ssr-hydration.test.ts uses the same day
   });
   afterAll(() => {
     vi.useRealTimers();
