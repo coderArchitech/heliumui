@@ -40,6 +40,10 @@ let warn: ReturnType<typeof vi.spyOn>;
 let error: ReturnType<typeof vi.spyOn>;
 
 beforeEach(() => {
+  // The day the server snapshots were rendered on (ssr.node.test.ts): calendars show the month
+  // of "today", so the client's first render must see the same day to match the markup.
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-12-01T12:00:00Z'));
   container = document.createElement('div');
   document.body.append(container);
   warn = vi.spyOn(console, 'warn');
@@ -49,6 +53,7 @@ beforeEach(() => {
 afterEach(() => {
   container.remove();
   vi.restoreAllMocks();
+  vi.useRealTimers();
 });
 
 const hydrationMessages = (spy: ReturnType<typeof vi.spyOn>) =>
