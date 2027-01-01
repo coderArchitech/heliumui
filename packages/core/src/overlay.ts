@@ -68,7 +68,8 @@ export const supportsAnchorPositioning = (): boolean =>
  * `position-try-fallbacks` only flips, so a panel that fits on neither side (a centred
  * tooltip near the inline edge, a submenu at 320 px) would be cut by the viewport. While the
  * panel is open this measures it on open (the `ResizeObserver`'s first callback, after
- * layout) and again when it resizes or the page scrolls or resizes (one read per frame). If
+ * layout) and again when it resizes, crosses a viewport edge (an `IntersectionObserver`: the
+ * trigger moved, with no resize or scroll), or the page scrolls or resizes (one read per frame). If
  * the viewport cuts it, it moves the panel on the inline axis with an inline `transform` to
  * `8px` inside the viewport, keeping its left edge in view if it is wider. A panel that is
  * in view stays aligned with its trigger, even at the edge. It never moves the panel on
@@ -114,12 +115,16 @@ function shiftIntoView(panel: HTMLElement): () => void {
     shift();
   });
   observer.observe(panel);
+  // Fires when the panel starts or stops fitting in the viewport, whatever moved it.
+  const edges = new IntersectionObserver(start, { threshold: 1 });
+  edges.observe(panel);
   const opts = { capture: true, passive: true };
   addEventListener('scroll', start, opts);
   addEventListener('resize', start, opts);
   return () => {
     cancelAnimationFrame(frame);
     observer.disconnect();
+    edges.disconnect();
     removeEventListener('scroll', start, opts);
     removeEventListener('resize', start, opts);
     style.transform = '';

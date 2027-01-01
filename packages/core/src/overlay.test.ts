@@ -555,6 +555,16 @@ describe('shift into view (PA-16)', () => {
     expect(Math.round(rect().left)).toBe(8);
   });
 
+  test('shifts a panel that moves out of view long after it opened, with no resize or scroll', async () => {
+    const { el, rect } = await placed('left: 20px; width: 100px;');
+    // Let every follow-up check finish, as when the trigger moves much later (its row lays out).
+    for (let i = 0; i < 10; i++) await new Promise((r) => requestAnimationFrame(r));
+    expect(el.panel!.style.transform).toBe('');
+    el.panel!.style.left = '-40px';
+    await expect.poll(() => el.panel!.style.transform).toBe('translateX(48px)');
+    expect(Math.round(rect().left)).toBe(8);
+  });
+
   test('stops measuring once closed', async () => {
     const { el } = await placed('left: 20px; width: 100px;');
     el.overlay.hide();
