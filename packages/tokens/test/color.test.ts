@@ -119,6 +119,16 @@ describe('parseColor / formatOklch', () => {
       h: 265,
       alpha: 0.5,
     });
+    assert.deepEqual(parseColor('oklch( 0.54 0.17 265 / 0.5 )'), {
+      l: 0.54,
+      c: 0.17,
+      h: 265,
+      alpha: 0.5,
+    });
+    // Rejected in linear time, not after heavy backtracking.
+    const start = performance.now();
+    assert.throws(() => parseColor(`oklch(. . .${' '.repeat(50_000)}`));
+    assert.ok(performance.now() - start < 200);
   });
 
   it('rejects other syntaxes', () => {

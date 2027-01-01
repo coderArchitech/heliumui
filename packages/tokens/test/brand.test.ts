@@ -125,6 +125,22 @@ describe('createBrandTheme', () => {
     );
     assert.throws(() => createBrandTheme({ ...base, primary: 'red' }), /Unsupported colour/);
   });
+
+  it('accepts the usual lengths and rejects malformed or very long ones quickly', () => {
+    const base = { id: 'ok', primary: '#3d66d0' };
+    for (const radius of ['0', '4px', '0.25rem', '.5em', '50%', '12.5px']) {
+      assert.doesNotThrow(() => createBrandTheme({ ...base, radius }), radius);
+    }
+    for (const radius of ['1.px', '.px', 'px', '1.5.5px', '-1px']) {
+      assert.throws(() => createBrandTheme({ ...base, radius }), /invalid radius/, radius);
+    }
+    const start = performance.now();
+    assert.throws(
+      () => createBrandTheme({ ...base, radius: '9'.repeat(50_000) }),
+      /invalid radius/,
+    );
+    assert.ok(performance.now() - start < 200);
+  });
 });
 
 describe('adoptTheme', () => {

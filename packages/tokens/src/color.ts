@@ -89,7 +89,7 @@ export function parseColor(input: string): Oklch {
     return rgbToOklch({ r: r! / 255, g: g! / 255, b: b! / 255, alpha: a / 255 });
   }
   const m =
-    /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)(?:deg)?\s*(?:\/\s*([\d.]+)(%?))?\s*\)$/.exec(
+    /^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)(?:deg)?\s*(?:\/\s*([\d.]+)(%?)\s*)?\)$/.exec(
       value,
     );
   if (m) {

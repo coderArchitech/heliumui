@@ -110,7 +110,7 @@ const LENGTH = /^-?(?:\d+\.?\d*|\.\d+)(?:px|%)?$/;
 const NUMBER_LIST = /^[\d\s,.eE+-]*$/;
 const PATH_DATA = /^[MmZzLlHhVvCcSsQqTtAa\d\s,.eE+-]*$/;
 const TRANSFORM =
-  /^(?:\s*(?:matrix|translate|scale|rotate|skewX|skewY)\s*\([\d\s,.eE+-]*\)\s*,?)*\s*$/;
+  /^\s*(?:(?:matrix|translate|scale|rotate|skewX|skewY)\s*\([\d\s,.eE+-]*\)[\s,]*)*$/;
 const ID = /^[A-Za-z][\w-]*$/;
 const LOCAL_URL = /^url\(#[A-Za-z][\w-]*\)$/;
 /**

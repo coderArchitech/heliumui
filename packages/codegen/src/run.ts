@@ -74,6 +74,16 @@ async function format(file: GeneratedFile): Promise<GeneratedFile> {
 }
 
 /** Writes, compares (`check`) or only returns formatted files; returns the stale ones. */
+/** The file's text, or undefined when it does not exist (one read: no check-then-read race). */
+function readIfExists(path: string): string | undefined {
+  try {
+    return readFileSync(path, 'utf8');
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
+    throw error;
+  }
+}
+
 async function emit(
   files: GeneratedFile[],
   mode: 'write' | 'check' | 'none',
@@ -82,14 +92,15 @@ async function emit(
   const stale: string[] = [];
   if (mode === 'check') {
     for (const file of files.filter((f) => f.committed)) {
-      const current = existsSync(file.path) ? lf(readFileSync(file.path, 'utf8')) : undefined;
+      const found = readIfExists(file.path);
+      const current = found === undefined ? undefined : lf(found);
       if (current !== file.content)
         stale.push(relative(workspaceRoot, file.path).split(sep).join('/'));
     }
   } else if (mode === 'write') {
     for (const file of files) {
       mkdirSync(dirname(file.path), { recursive: true });
-      const current = existsSync(file.path) ? readFileSync(file.path, 'utf8') : undefined;
+      const current = readIfExists(file.path);
       if (current !== file.content) writeFileSync(file.path, file.content);
     }
   }

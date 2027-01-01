@@ -9,14 +9,24 @@ import { join } from 'node:path';
 
 import { maxBump, type BumpOrNone } from './diff.ts';
 
+const BUMPS = new Set(['major', 'minor', 'patch', 'none']);
+
 /** Parses the YAML front matter of one changeset: `"pkg": major|minor|patch` lines. */
 export function parseChangeset(source: string): Map<string, BumpOrNone> {
   const out = new Map<string, BumpOrNone>();
   const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source);
   if (!match) return out;
   for (const line of match[1]!.split(/\r?\n/)) {
-    const entry = /^\s*(['"]?)([^'":]+)\1\s*:\s*(major|minor|patch|none)\s*$/.exec(line);
-    if (entry) out.set(entry[2]!, entry[3] as BumpOrNone);
+    const colon = line.lastIndexOf(':');
+    if (colon < 0) continue;
+    const bump = line.slice(colon + 1).trim();
+    let name = line.slice(0, colon).trim();
+    const quote = name[0];
+    if ((quote === '"' || quote === "'") && name.length > 1 && name.endsWith(quote)) {
+      name = name.slice(1, -1);
+    }
+    if (!BUMPS.has(bump) || !name || /['":]/.test(name) || name !== name.trim()) continue;
+    out.set(name, bump as BumpOrNone);
   }
   return out;
 }

@@ -16,13 +16,25 @@
  */
 import type { Plugin } from 'vite';
 
+/** Removes `/* … *\/` comments; an unterminated comment runs to the end. */
+function stripComments(css: string): string {
+  let out = '';
+  let from = 0;
+  for (let start = css.indexOf('/*'); start >= 0; start = css.indexOf('/*', from)) {
+    out += css.slice(from, start);
+    const end = css.indexOf('*/', start + 2);
+    if (end < 0) return out;
+    from = end + 2;
+  }
+  return out + css.slice(from);
+}
+
 /**
  * Minifies one run of CSS text (no template expressions inside). Whitespace at either end
  * collapses to one space, because the run may sit next to a `${…}` expression.
  */
 export function minifyCssText(css: string): string {
-  return css
-    .replace(/\/\*[\s\S]*?\*\//g, '')
+  return stripComments(css)
     .replace(/\s+/g, ' ')
     .replace(/ ?([{};]) ?/g, '$1')
     .replace(/([,:]) /g, '$1');
