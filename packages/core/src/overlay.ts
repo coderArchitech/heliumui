@@ -115,8 +115,10 @@ function shiftIntoView(panel: HTMLElement): () => void {
     shift();
   });
   observer.observe(panel);
-  // Fires when the panel starts or stops fitting in the viewport, whatever moved it.
-  const edges = new IntersectionObserver(start, { threshold: 1 });
+  // Fires when the panel starts or stops fitting in the viewport, whatever moved it. Several
+  // thresholds: an engine may never report a fitting panel as exactly 1 (fractional pixels),
+  // and a callback fires only when the visible fraction crosses one.
+  const edges = new IntersectionObserver(start, { threshold: [0, 0.5, 0.9, 0.99, 1] });
   edges.observe(panel);
   const opts = { capture: true, passive: true };
   addEventListener('scroll', start, opts);
