@@ -1,6 +1,6 @@
 {
   "name": "@heliumui/tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Design tokens for heliumui: theme CSS (light, dark, high contrast), density, TypeScript constants, Figma variables, a Tailwind v4 theme and runtime brand themes.",
   "license": "MIT",
   "type": "module",

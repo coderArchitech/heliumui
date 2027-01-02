@@ -1,6 +1,6 @@
 {
   "name": "@heliumui/angular",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Angular standalone proxies and form value accessors for @heliumui/ui, generated from its Custom Elements Manifest.",
   "license": "MIT",
   "repository": {

@@ -1,6 +1,6 @@
 {
   "name": "@heliumui/vue",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Vue 3 v-model wrappers and template types for @heliumui/ui, generated from its Custom Elements Manifest.",
   "license": "MIT",
   "repository": {
