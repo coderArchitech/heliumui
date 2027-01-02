@@ -4,6 +4,14 @@ import { describe, expect, test } from 'vitest';
 import { minifyCssPlugin, minifyCssTemplates, minifyCssText } from '../src/minify-css.ts';
 
 describe('minifyCssText', () => {
+  test('drops every comment, and an unterminated one to the end, in linear time', () => {
+    expect(minifyCssText('a{}/* x */b{}/**/c{}')).toBe('a{}b{}c{}');
+    expect(minifyCssText('a{} /* never closed')).toBe('a{}');
+    const start = performance.now();
+    minifyCssText(`/*${'a/*'.repeat(50_000)}`);
+    expect(performance.now() - start).toBeLessThan(200);
+  });
+
   test('drops comments and the whitespace around braces, semicolons, commas and colons', () => {
     const css = `
       /* a comment */

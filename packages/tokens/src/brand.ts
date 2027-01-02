@@ -96,7 +96,7 @@ const WHITE: Oklch = { l: 1, c: 0, h: 0, alpha: 1 };
 const BLACK: Oklch = { l: 0, c: 0, h: 0, alpha: 1 };
 
 const ID = /^[a-z][a-z0-9-]*$/;
-const LENGTH = /^(0|\d*\.?\d+(px|rem|em|%))$/;
+const LENGTH = /^(0|(\d+(\.\d+)?|\.\d+)(px|rem|em|%))$/;
 const FONT = /^[\w\s,'"-]+$/;
 
 function check(value: string | undefined, pattern: RegExp, label: string): void {

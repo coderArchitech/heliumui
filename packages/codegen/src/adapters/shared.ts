@@ -58,7 +58,11 @@ export interface ForwardedProperty {
 }
 
 function kindOf(type: string): ForwardedProperty['kind'] {
-  const t = type.replace(/\s*\|\s*(undefined|null)\b/g, '').trim();
+  const t = type
+    .split('|')
+    .map((part) => part.trim())
+    .filter((part) => part !== 'undefined' && part !== 'null')
+    .join(' | ');
   if (t === 'boolean') return 'boolean';
   if (t === 'number') return 'number';
   if (t === 'string') return 'string';

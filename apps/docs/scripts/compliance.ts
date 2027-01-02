@@ -80,7 +80,8 @@ export const ACR_COLUMNS = [
 ] as const;
 
 const yes = (value: boolean) => (value ? 'Yes' : 'No');
-const cell = (text: string) => text.replace(/\|/g, '\\|').replace(/\n/g, ' ');
+const cell = (text: string) =>
+  text.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 /** One table row per element, sorted by tag. */
 export function acrRows(manifest: ManifestLike, evidenceOf: (tag: string) => Evidence): string[][] {

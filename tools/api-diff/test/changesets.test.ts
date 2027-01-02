@@ -7,6 +7,13 @@ import { describe, it } from 'node:test';
 import { matchesPackage, parseChangeset, requestedBump } from '../src/changesets.ts';
 
 describe('changesets', () => {
+  it('ignores malformed entries, in linear time', () => {
+    const parsed = parseChangeset(
+      `---\n  "@heliumui/ui" :  minor  \nno-bump:\n"bad: x": patch\nweird': major\n${' '.repeat(50_000)}x\n---\n`,
+    );
+    assert.deepEqual([...parsed], [['@heliumui/ui', 'minor']]);
+  });
+
   it('parses front matter with any quoting', () => {
     const parsed = parseChangeset(
       `---\n"@heliumui/ui": minor\n'@heliumui/core': patch\nother: major\n---\n\nText: major\n`,

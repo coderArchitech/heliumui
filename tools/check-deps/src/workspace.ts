@@ -1,5 +1,5 @@
 /** Loads a workspace snapshot (package manifests and import specifiers) from disk. */
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 import type { ImportRef, WorkspacePackage } from './rules.ts';
@@ -108,11 +108,20 @@ export function loadWorkspace(root: string): WorkspacePackage[] {
     const dir = toPosix(relative(root, abs));
     const imports: ImportRef[] = [];
     for (const file of walk(abs)) {
-      if (!statSync(file).isFile()) continue;
+      // Read directly rather than stat first (no check-then-read race); a symlink to a
+      // directory or a file that went away is skipped.
+      let text: string;
+      try {
+        text = readFileSync(file, 'utf8');
+      } catch (error) {
+        const code = (error as NodeJS.ErrnoException).code;
+        if (code === 'EISDIR' || code === 'ENOENT') continue;
+        throw error;
+      }
       const rel = toPosix(relative(root, file));
       const inSrc = rel.startsWith(`${dir}/src/`);
       const kind = inSrc && !DEV_FILE.test(rel) ? 'source' : 'dev';
-      for (const specifier of extractImports(readFileSync(file, 'utf8'))) {
+      for (const specifier of extractImports(text)) {
         imports.push({ file: rel, specifier, kind });
       }
     }

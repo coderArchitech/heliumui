@@ -43,9 +43,10 @@ export async function readManifestFile(path: string): Promise<Baseline> {
  */
 export async function fetchPublishedManifest(options: RegistryOptions): Promise<Baseline | null> {
   const fetchFn = options.fetch ?? globalThis.fetch;
-  const registry = (options.registry ?? 'https://registry.npmjs.org').replace(/\/+$/, '');
+  let registry = options.registry ?? 'https://registry.npmjs.org';
+  while (registry.endsWith('/')) registry = registry.slice(0, -1);
   const tag = options.tag ?? 'latest';
-  const encoded = options.packageName.replace('/', '%2f');
+  const encoded = options.packageName.replaceAll('/', '%2f');
 
   const get = async (url: string, accept: string) => {
     let res: Response;
@@ -110,8 +111,13 @@ export function extractFile(tar: Uint8Array, path: string): Buffer | null {
     offset = dataStart + Math.ceil(size / 512) * 512;
 
     if (type === 'x') {
-      const match = /\d+ path=([^\n]*)\n/.exec(data.toString('utf8'));
-      paxPath = match?.[1];
+      // PAX records are `<length> <key>=<value>\n` lines.
+      const record = data
+        .toString('utf8')
+        .split('\n')
+        .map((line) => line.slice(line.indexOf(' ') + 1))
+        .find((entry) => entry.startsWith('path='));
+      paxPath = record?.slice('path='.length);
       continue;
     }
     const fullName = paxPath ?? (prefix ? `${prefix}/${name}` : name);

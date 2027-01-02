@@ -52,7 +52,13 @@ describe('ui-grid', () => {
 
     test('renders only a slot and has no role', async () => {
       const el = await grid('');
-      expect(el.shadowRoot!.innerHTML.replace(/<!--[^>]*-->/g, '').trim()).toBe('<slot></slot>');
+      // Lit's comment markers aside, the shadow root holds one slot.
+      const nodes = [...el.shadowRoot!.childNodes].filter(
+        (n) =>
+          n.nodeType !== Node.COMMENT_NODE &&
+          !(n.nodeType === Node.TEXT_NODE && !n.textContent!.trim()),
+      );
+      expect(nodes.map((n) => (n as Element).outerHTML)).toEqual(['<slot></slot>']);
       expect(el.hasAttribute('role')).toBe(false);
     });
 

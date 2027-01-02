@@ -14,7 +14,7 @@ const entries = Object.entries(exportsMap)
   .flatMap(([key, file]) =>
     key.includes('*')
       ? ['ar', 'de', 'es', 'fr', 'he', 'it', 'ja', 'nl', 'pt', 'zh'].map((code) =>
-          file.replace('*', code),
+          file.replaceAll('*', code),
         )
       : [file],
   )
